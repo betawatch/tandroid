@@ -4,7 +4,7 @@ import android.view.ViewGroup;
 import java.util.WeakHashMap;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class qp implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,22 +27,22 @@ public final class qp implements Runnable {
                     bqVar.j(0);
                 }
                 if ((bqVar.j0 & TLObject.FLAG_12) != 0) {
-                    bqVar.j(rv7.s1);
+                    bqVar.j(sv7.s1);
                 }
                 bqVar.i0 = false;
                 bqVar.j0 = 0;
                 break;
             default:
                 bqVar.F.showAtLocation(bqVar.E, 55, 0, 0);
-                htc htcVar = bqVar.H;
-                if (htcVar != null) {
-                    htcVar.b();
+                jtc jtcVar = bqVar.H;
+                if (jtcVar != null) {
+                    jtcVar.b();
                 }
                 if (bqVar.J && (viewGroup = bqVar.K) != null) {
-                    WeakHashMap weakHashMap = rrc.a;
+                    WeakHashMap weakHashMap = trc.a;
                     if (viewGroup.isLaidOut()) {
                         bqVar.E.setAlpha(0.0f);
-                        htc a = rrc.a(bqVar.E);
+                        jtc a = trc.a(bqVar.E);
                         a.a(1.0f);
                         bqVar.H = a;
                         a.d(new rp(this, b2));

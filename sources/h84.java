@@ -1,21 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public enum h84 implements qy7 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1);
+public final class h84 {
+    public final e84[] a;
+    public final long[] b;
+    public final String c;
+    public final String d;
 
-    public final boolean a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    h84(int i) {
-        this.a = i;
+    public h84(String str, String str2, long[] jArr, e84[] e84VarArr) {
+        this.c = str;
+        this.d = str2;
+        this.b = jArr;
+        this.a = e84VarArr;
     }
 
-    @Override // qy7
-    public final int a() {
-        return this.a ? 1 : 0;
+    public final String a() {
+        return this.c + "/" + this.d;
     }
 }

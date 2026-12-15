@@ -1,34 +1,19 @@
 // default package
 
-import java.util.Arrays;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class us5 {
-    public static final us5 b;
-    public final float a;
+public final class us5 extends fn7 implements ts5 {
+    public final yb4 f;
 
-    static {
-        uo4 uo4Var = new uo4();
-        uo4Var.a = 0.5f;
-        b = new us5(uo4Var);
+    public us5(lp6 lp6Var, Executor executor, yb4 yb4Var) {
+        super(lp6Var, executor);
+        this.f = yb4Var;
     }
 
-    public us5(uo4 uo4Var) {
-        this.a = uo4Var.a;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof us5) {
-            return us5.class.equals(us5.class) && Float.compare(this.a, ((us5) obj).a) == 0 && h6f.a(null, null);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{us5.class, Float.valueOf(this.a), null});
+    @Override // m28
+    public final yb4[] a() {
+        return new yb4[]{this.f};
     }
 }

@@ -6,22 +6,22 @@ import android.graphics.Paint;
 import android.text.Layout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class na1 extends TextView {
     public final Paint a;
-    public final /* synthetic */ yxb b;
+    public final /* synthetic */ ayb b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public na1(Context context, yxb yxbVar) {
+    public na1(Context context, ayb aybVar) {
         super(context);
-        this.b = yxbVar;
+        this.b = aybVar;
         this.a = new Paint(1);
     }
 
     @Override // android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        int p1 = cyb.p1(0.8f, cyb.u0(cyb.t6, this.b));
+        int p1 = eyb.p1(0.8f, eyb.u0(eyb.t6, this.b));
         Paint paint = this.a;
         paint.setColor(p1);
         paint.setStyle(Paint.Style.STROKE);

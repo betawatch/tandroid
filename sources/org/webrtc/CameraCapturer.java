@@ -9,7 +9,7 @@ import java.util.List;
 import org.webrtc.CameraSession;
 import org.webrtc.CameraVideoCapturer;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 abstract class CameraCapturer implements CameraVideoCapturer {
     private static final int MAX_OPEN_CAMERA_ATTEMPTS = 3;
@@ -179,7 +179,7 @@ abstract class CameraCapturer implements CameraVideoCapturer {
     private final Object stateLock = new Object();
     private SwitchState switchState = SwitchState.IDLE;
 
-    /* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+    /* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
     enum SwitchState {
         IDLE,
         PENDING,
@@ -217,13 +217,13 @@ abstract class CameraCapturer implements CameraVideoCapturer {
         List asList = Arrays.asList(cameraEnumerator.getDeviceNames());
         this.uiThreadHandler = new Handler(Looper.getMainLooper());
         if (asList.isEmpty()) {
-            km4.j("No cameras attached.");
+            lm4.j("No cameras attached.");
             throw null;
         }
         if (asList.contains(this.cameraName)) {
             return;
         }
-        gi6.j(o40.l(new StringBuilder("Camera name "), this.cameraName, " does not match any known camera device."));
+        hi6.j(o40.l(new StringBuilder("Camera name "), this.cameraName, " does not match any known camera device."));
         throw null;
     }
 
@@ -233,7 +233,7 @@ abstract class CameraCapturer implements CameraVideoCapturer {
             return;
         }
         Logging.e(TAG, "Check is on camera thread failed.");
-        km4.j("Not on camera thread.");
+        lm4.j("Not on camera thread.");
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -378,7 +378,7 @@ abstract class CameraCapturer implements CameraVideoCapturer {
         n.append(i3);
         Logging.d(TAG, n.toString());
         if (this.applicationContext == null) {
-            km4.j("CameraCapturer must be initialized before calling startCapture.");
+            lm4.j("CameraCapturer must be initialized before calling startCapture.");
             return;
         }
         synchronized (this.stateLock) {

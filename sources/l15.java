@@ -1,26 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class l15 implements qv3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o15 b;
+import android.view.View;
 
-    public /* synthetic */ l15(o15 o15Var, byte b) {
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class l15 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p15 b;
+    public final /* synthetic */ Runnable c;
+
+    public /* synthetic */ l15(p15 p15Var, Runnable runnable, byte b) {
         this.a = b;
-        this.b = o15Var;
+        this.b = p15Var;
+        this.c = runnable;
     }
 
-    @Override // qv3
-    public final void a(mza mzaVar, float f, float f2) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        o15 o15Var = this.b;
+        Runnable runnable = this.c;
+        p15 p15Var = this.b;
         switch (b) {
             case 0:
-                o15Var.b(f / 1000.0f);
+                p15Var.c(runnable);
                 break;
             default:
-                o15Var.b(Math.max(0.0f, f / 1000.0f));
+                p15Var.c(runnable);
                 break;
         }
     }

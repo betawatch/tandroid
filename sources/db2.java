@@ -3,7 +3,7 @@
 import android.text.Editable;
 import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class db2 implements TextWatcher {
     public final /* synthetic */ byte a = 0;
@@ -26,7 +26,7 @@ public final class db2 implements TextWatcher {
         byte b = this.a;
     }
 
-    public db2(thc thcVar) {
+    public db2(vhc vhcVar) {
     }
 
     private final void a(Editable editable) {

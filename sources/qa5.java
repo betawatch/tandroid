@@ -1,87 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class qa5 implements xmc {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ o61 b;
-    public final /* synthetic */ o61 c;
-    public final /* synthetic */ gr7 d;
-    public final /* synthetic */ yxb e;
-    public final /* synthetic */ ab5 f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Object h;
+import android.graphics.Point;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.PopupWindow;
+import org.telegram.ui.LaunchActivity;
 
-    public /* synthetic */ qa5(o61 o61Var, o61 o61Var2, eb5 eb5Var, ab5 ab5Var, gr7 gr7Var, yxb yxbVar, oj4 oj4Var) {
-        this.b = o61Var;
-        this.c = o61Var2;
-        this.g = eb5Var;
-        this.f = ab5Var;
-        this.d = gr7Var;
-        this.e = yxbVar;
-        this.h = oj4Var;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qa5 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ qa5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // xmc
-    public final void a(Object obj) {
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
         byte b = this.a;
-        boolean z = false;
-        Object obj2 = this.h;
-        Object obj3 = this.g;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                eb5 eb5Var = (eb5) obj3;
-                oj4 oj4Var = (oj4) obj2;
-                Boolean bool = (Boolean) obj;
-                o61 o61Var = this.b;
-                o61Var.setEnabled(false);
-                o61 o61Var2 = this.c;
-                o61Var2.setEnabled(false);
-                (bool.booleanValue() ? o61Var2 : o61Var).setLoading(true);
-                boolean booleanValue = bool.booleanValue();
-                gr7 gr7Var = this.d;
-                yxb yxbVar = this.e;
-                ab5 ab5Var = this.f;
-                eb5Var.e(ab5Var, booleanValue, new sa5(o61Var, o61Var2, gr7Var, yxbVar, oj4Var, ab5Var));
+                ((pj4) obj).run();
                 break;
-            default:
-                boolean[] zArr = (boolean[]) obj3;
-                boolean[] zArr2 = (boolean[]) obj2;
-                String str = (String) obj;
-                o61 o61Var3 = this.b;
-                o61Var3.setLoading(false);
-                o61 o61Var4 = this.c;
-                o61Var4.setLoading(false);
-                gr7 gr7Var2 = this.d;
-                if (str != null) {
-                    if (!zArr[0]) {
-                        m41.d0(str, gr7Var2.E, this.e);
-                        ab5 ab5Var2 = this.f;
-                        o61Var3.setEnabled(!ab5Var2.n && zArr2[0]);
-                        if (!ab5Var2.n && !ab5Var2.o) {
-                            z = true;
-                        }
-                        o61Var4.setEnabled(z);
-                        break;
-                    } else {
-                        m41.c0(str);
+            case 1:
+                ((e46) obj).d();
+                break;
+            case 2:
+                String str = LaunchActivity.D1;
+                int measuredHeight = ((View) obj).getMeasuredHeight();
+                StringBuilder l = qs9.l(measuredHeight, "height = ", " displayHeight = ");
+                Point point = bm.q;
+                o40.q(point.y, l);
+                int i = (measuredHeight - bm.n) - bm.m;
+                if (i > bm.M(100.0f) && i < point.y && bm.M(100.0f) + i > point.y) {
+                    point.y = i;
+                    if (o21.a) {
+                        o40.q(point.y, new StringBuilder("fix display size y to "));
                         break;
                     }
-                } else {
-                    gr7Var2.dismiss();
+                }
+                break;
+            case 3:
+                y0c y0cVar = (y0c) obj;
+                y0cVar.R = SystemClock.elapsedRealtime() + 1500;
+                y0cVar.m0.invalidate();
+                break;
+            default:
+                y5d y5dVar = (y5d) obj;
+                PopupWindow popupWindow = y5dVar.s;
+                if (popupWindow != null && popupWindow.isShowing()) {
+                    y5dVar.c();
                     break;
                 }
                 break;
         }
-    }
-
-    public /* synthetic */ qa5(o61 o61Var, o61 o61Var2, gr7 gr7Var, boolean[] zArr, yxb yxbVar, ab5 ab5Var, boolean[] zArr2) {
-        this.b = o61Var;
-        this.c = o61Var2;
-        this.d = gr7Var;
-        this.g = zArr;
-        this.e = yxbVar;
-        this.f = ab5Var;
-        this.h = zArr2;
     }
 }

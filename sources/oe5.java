@@ -1,42 +1,39 @@
 // default package
 
-import android.graphics.Canvas;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.LaunchActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class oe5 extends a {
-    public final /* synthetic */ rj2 I1;
-    public final /* synthetic */ uf5 J1;
+public final class oe5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wg5 b;
+    public final /* synthetic */ vf5 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oe5(uf5 uf5Var, LaunchActivity launchActivity, rj2 rj2Var) {
-        super(launchActivity, null);
-        this.J1 = uf5Var;
-        this.I1 = rj2Var;
+    public /* synthetic */ oe5(vf5 vf5Var, wg5 wg5Var, byte b) {
+        this.a = b;
+        this.c = vf5Var;
+        this.b = wg5Var;
     }
 
-    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (getAdditionalSubtitleTextView().getVisibility() == 0) {
-            canvas.save();
-            canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - bm.M(1.0f));
-            int alpha = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
-            rj2 rj2Var = this.I1;
-            rj2Var.f = alpha;
-            rj2Var.draw(canvas);
-            canvas.restore();
-            invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        if (getAlpha() != f) {
-            super.setAlpha(f);
-            this.J1.b.invalidate();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        vf5 vf5Var = this.c;
+        wg5 wg5Var = this.b;
+        switch (b) {
+            case 0:
+                if (wg5Var.getParent() != null) {
+                    vf5Var.b.removeView(wg5Var);
+                    break;
+                }
+                break;
+            default:
+                if (wg5Var.getParent() != null) {
+                    vf5Var.b.removeView(wg5Var);
+                    break;
+                }
+                break;
         }
     }
 }

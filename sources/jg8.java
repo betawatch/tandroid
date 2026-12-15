@@ -1,91 +1,49 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class jg8 implements xh8 {
+public final /* synthetic */ class jg8 implements ey4, m8, bk {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ HashMap b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ mg8 d;
+    public final /* synthetic */ ng8 b;
 
-    public /* synthetic */ jg8(mg8 mg8Var, HashMap hashMap, ArrayList arrayList, byte b) {
+    public /* synthetic */ jg8(ng8 ng8Var, byte b) {
         this.a = b;
-        this.d = mg8Var;
-        this.b = hashMap;
-        this.c = arrayList;
+        this.b = ng8Var;
     }
 
-    @Override // xh8
-    public final boolean e() {
+    @Override // bk
+    public final void H(int i, int i2, boolean z) {
         byte b = this.a;
-        return true;
-    }
-
-    @Override // xh8
-    public final void h() {
-        byte b = this.a;
-    }
-
-    @Override // xh8
-    public final void i(Editable editable) {
-        byte b = this.a;
-        mg8 mg8Var = this.d;
+        ng8 ng8Var = this.b;
         switch (b) {
-            case 0:
-                lx3 lx3Var = mg8Var.P;
-                mg8Var.a = editable;
-                lx3Var.setText(editable);
+            case 3:
+                ng8Var.b0(ng8Var.b, ng8Var.c, z, i);
+                ng8Var.finishFragment();
                 break;
             default:
-                lx3 lx3Var2 = mg8Var.P;
-                mg8Var.a = editable;
-                lx3Var2.setText(editable);
+                ng8Var.b0(ng8Var.b, ng8Var.c, z, i);
+                ng8Var.finishFragment();
                 break;
         }
     }
 
-    @Override // xh8
-    public final void j() {
+    @Override // ey4
+    public final boolean d(uu6 uu6Var) {
         byte b = this.a;
-    }
-
-    @Override // xh8
-    public final void l(int i, boolean z, boolean z2) {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        HashMap hashMap = this.b;
-        mg8 mg8Var = this.d;
+        ng8 ng8Var = this.b;
         switch (b) {
-            case 0:
-                mg8Var.removeSelfFromStack();
-                if (!z) {
-                    mg8Var.b0(hashMap, arrayList, z2, i);
-                    break;
-                }
-                break;
-            default:
-                mg8Var.removeSelfFromStack();
-                if (!z) {
-                    mg8Var.b0(hashMap, arrayList, z2, i);
-                    break;
-                }
-                break;
         }
+        return ng8Var.b.containsValue(uu6Var);
     }
 
-    private final void a() {
-    }
-
-    private final void b() {
-    }
-
-    private final void c() {
-    }
-
-    private final void d() {
+    @Override // m8
+    public final void n(KeyEvent keyEvent) {
+        ng8 ng8Var;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (ng8Var = this.b).L) != null && o8Var.isShowing()) {
+            ng8Var.L.d(true);
+        }
     }
 }

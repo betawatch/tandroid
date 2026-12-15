@@ -3,19 +3,19 @@
 import android.view.View;
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class rq2 implements vmc, vz7 {
+public final /* synthetic */ class rq2 implements xmc, wz7 {
     public final /* synthetic */ tq2 a;
 
-    @Override // vmc
+    @Override // xmc
     public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.b0((gic) obj);
+        this.a.b0((iic) obj);
     }
 
-    @Override // vz7
-    public final ndd r1(View view, ndd nddVar) {
-        this.a.a0(nddVar.a.f(519).d);
-        return ndd.b;
+    @Override // wz7
+    public final pdd r1(View view, pdd pddVar) {
+        this.a.a0(pddVar.a.f(519).d);
+        return pdd.b;
     }
 }

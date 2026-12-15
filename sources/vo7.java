@@ -1,45 +1,29 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vo7 implements View.OnClickListener {
+public final /* synthetic */ class vo7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bp7 b;
+    public final /* synthetic */ cp7 b;
 
-    public /* synthetic */ vo7(bp7 bp7Var, byte b) {
+    public /* synthetic */ vo7(cp7 cp7Var, byte b) {
         this.a = b;
-        this.b = bp7Var;
+        this.b = cp7Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        bp7 bp7Var = this.b;
+        cp7 cp7Var = this.b;
         switch (b) {
             case 0:
-                ap7 ap7Var = bp7Var.h2;
-                HashSet hashSet = bp7Var.U1;
-                if (hashSet.size() != 0 && ap7Var != null) {
-                    ArrayList arrayList = new ArrayList();
-                    for (TLRPC.User user : bp7Var.Z1.values()) {
-                        if (hashSet.contains(Long.valueOf(user.id))) {
-                            arrayList.add(Long.valueOf(user.id));
-                        }
-                    }
-                    ap7Var.a(arrayList);
-                    bp7Var.dismiss();
-                    break;
-                }
+                cp7Var.dismiss();
+                break;
+            case 1:
+                cp7Var.W0(true, false);
                 break;
             default:
-                bp7Var.U1.clear();
-                bp7Var.P1.d.b(true);
-                bp7Var.W0(true, false);
+                cp7Var.W0(true, false);
                 break;
         }
     }

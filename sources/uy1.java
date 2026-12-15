@@ -5,15 +5,15 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class uy1 implements View.OnTouchListener {
-    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ byte a = 2;
     public final Rect b = new Rect();
-    public final /* synthetic */ nv7 c;
+    public final /* synthetic */ ov7 c;
 
-    public uy1(mg8 mg8Var) {
-        this.c = mg8Var;
+    public uy1(ng8 ng8Var) {
+        this.c = ng8Var;
     }
 
     @Override // android.view.View.OnTouchListener
@@ -22,11 +22,11 @@ public final class uy1 implements View.OnTouchListener {
         o8 o8Var;
         o8 o8Var2;
         byte b = this.a;
-        nv7 nv7Var = this.c;
+        ov7 ov7Var = this.c;
         Rect rect = this.b;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) nv7Var;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) ov7Var;
                 if (motionEvent.getActionMasked() == 0 && (vy1Var = chatActivityEnterView.O0) != null && vy1Var.isShowing()) {
                     view.getHitRect(rect);
                     if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
@@ -36,21 +36,21 @@ public final class uy1 implements View.OnTouchListener {
                 }
                 break;
             case 1:
-                mg8 mg8Var = (mg8) nv7Var;
-                if (motionEvent.getActionMasked() == 0 && (o8Var = mg8Var.L) != null && o8Var.isShowing()) {
+                ng8 ng8Var = (ng8) ov7Var;
+                if (motionEvent.getActionMasked() == 0 && (o8Var = ng8Var.L) != null && o8Var.isShowing()) {
                     view.getHitRect(rect);
                     if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        mg8Var.L.d(true);
+                        ng8Var.L.d(true);
                         break;
                     }
                 }
                 break;
             default:
-                zh8 zh8Var = (zh8) nv7Var;
-                if (motionEvent.getActionMasked() == 0 && (o8Var2 = zh8Var.n0) != null && o8Var2.isShowing()) {
+                ai8 ai8Var = (ai8) ov7Var;
+                if (motionEvent.getActionMasked() == 0 && (o8Var2 = ai8Var.n0) != null && o8Var2.isShowing()) {
                     view.getHitRect(rect);
                     if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        zh8Var.n0.d(true);
+                        ai8Var.n0.d(true);
                         break;
                     }
                 }
@@ -59,8 +59,8 @@ public final class uy1 implements View.OnTouchListener {
         return false;
     }
 
-    public uy1(zh8 zh8Var) {
-        this.c = zh8Var;
+    public uy1(ai8 ai8Var) {
+        this.c = ai8Var;
     }
 
     public uy1(ChatActivityEnterView chatActivityEnterView) {

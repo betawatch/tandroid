@@ -1,177 +1,143 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.content.Context;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class gma extends jma {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ kma g;
+public final class gma {
+    public static final ur3 m = new ur3("ShapeDetector", true);
+    public static final double n = 176.7766952966369d;
+    public int a;
+    public ArrayList b;
+    public ArrayList c;
+    public boolean d;
+    public bi3 e;
+    public Context f;
+    public SharedPreferences g;
+    public boolean h;
+    public ArrayList i;
+    public AtomicBoolean j;
+    public AtomicBoolean k;
+    public dma l;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ gma(kma kmaVar, byte b, boolean z) {
-        super(0);
-        this.f = b;
-        this.g = kmaVar;
-    }
-
-    @Override // jma
-    public final void a() {
-        byte b = this.f;
-        kma kmaVar = this.g;
-        switch (b) {
-            case 0:
-                bma bmaVar = kmaVar.h;
-                double atan2 = Math.atan2(bmaVar.c - bmaVar.j, bmaVar.b - bmaVar.i) + 3.141592653589793d;
-                bma bmaVar2 = kmaVar.h;
-                double d = bmaVar2.k / 5.5f;
-                float cos = bmaVar2.b + ((float) (Math.cos(atan2) * d));
-                float sin = kmaVar.h.c + ((float) (Math.sin(atan2) * d));
-                this.d = cos;
-                this.e = sin;
-                break;
-            case 1:
-                bma bmaVar3 = kmaVar.h;
-                float f = bmaVar3.b + bmaVar3.d;
-                float f2 = bmaVar3.c;
-                this.d = f;
-                this.e = f2;
-                break;
-            case 2:
-                bma bmaVar4 = kmaVar.h;
-                float min = Math.min(bmaVar4.d, bmaVar4.e);
-                bma bmaVar5 = kmaVar.h;
-                float f3 = (0.95105654f * min) + bmaVar5.b;
-                float f4 = ((-0.309017f) * min) + bmaVar5.c;
-                this.d = f3;
-                this.e = f4;
-                break;
-            case 3:
-                bma bmaVar6 = kmaVar.h;
-                float f5 = bmaVar6.b;
-                float abs = bmaVar6.c - Math.abs(bmaVar6.e);
-                this.d = f5;
-                this.e = abs;
-                break;
-            case 4:
-                bma bmaVar7 = kmaVar.h;
-                float f6 = bmaVar7.i;
-                float f7 = bmaVar7.j;
-                bmaVar7.i = f6;
-                bmaVar7.j = f7;
-                this.d = f6;
-                this.e = f7;
-                break;
-            default:
-                bma bmaVar8 = kmaVar.h;
-                this.d = bmaVar8.b;
-                this.e = bmaVar8.c;
-                break;
+    public static d66 a(ArrayList arrayList) {
+        if (arrayList.size() <= 0) {
+            return null;
         }
-    }
-
-    @Override // jma
-    public final void b(float f, float f2) {
-        byte b = this.f;
-        int i = 0;
-        kma kmaVar = this.g;
-        switch (b) {
-            case 0:
-                bma bmaVar = kmaVar.h;
-                double atan2 = Math.atan2(bmaVar.c - bmaVar.j, bmaVar.b - bmaVar.i) + 1.5707963267948966d;
-                bma bmaVar2 = kmaVar.h;
-                float a = (l4f.a(bmaVar2.b, bmaVar2.c, bmaVar2.i, bmaVar2.j) * 5.5f) / 2.0f;
-                bma bmaVar3 = kmaVar.h;
-                float f3 = bmaVar3.b;
-                float f4 = bmaVar3.c;
-                kmaVar.getClass();
-                bmaVar3.k = Math.min(a, Math.max(100.0f, (-((float) ((Math.cos(atan2) * (f4 - f2)) - (Math.sin(atan2) * (f3 - f))))) * 5.5f));
-                a();
-                return;
-            case 1:
-                this.d = f;
-                this.e = f2;
-                bma bmaVar4 = kmaVar.h;
-                float a2 = l4f.a(bmaVar4.b, bmaVar4.c, f, f2);
-                bmaVar4.e = a2;
-                bmaVar4.d = a2;
-                return;
-            case 2:
-                bma bmaVar5 = kmaVar.h;
-                float a3 = l4f.a(bmaVar5.b, bmaVar5.c, f, f2);
-                bmaVar5.e = a3;
-                bmaVar5.d = a3;
-                kmaVar.h.h = (float) ((((float) Math.atan2(r0.c - f2, f - r0.b)) - 0.3141592653589793d) + r0.h);
-                a();
-                return;
-            case 3:
-                kmaVar.h.h = (float) ((((float) Math.atan2(r12.c - f2, f - r12.b)) - 1.5707963267948966d) + r12.h);
-                while (i < kmaVar.m.size()) {
-                    jma jmaVar = (jma) kmaVar.m.get(i);
-                    if (jmaVar instanceof ima) {
-                        jmaVar.a();
-                    }
-                    i++;
-                }
-                return;
-            case 4:
-                bma bmaVar6 = kmaVar.h;
-                bmaVar6.i = f;
-                bmaVar6.j = f2;
-                this.d = f;
-                this.e = f2;
-                float f5 = bmaVar6.c;
-                float f6 = bmaVar6.e;
-                float f7 = f5 - f6;
-                if (f2 > f7 && f2 < f5 + f6) {
-                    float f8 = bmaVar6.b;
-                    if (f <= f8) {
-                        float f9 = f8 - bmaVar6.d;
-                        if (f > f9) {
-                            this.d = f9;
-                            f = f9;
-                        }
-                    }
-                    if (f > f5) {
-                        float f10 = f8 + bmaVar6.d;
-                        if (f < f10) {
-                            this.d = f10;
-                            f = f10;
-                        }
-                    }
-                }
-                float f11 = bmaVar6.b;
-                float f12 = bmaVar6.d;
-                if (f > f11 - f12 && f < f11 + f12) {
-                    if (f2 <= f5 && f2 > f7) {
-                        this.e = f7;
-                        f2 = f7;
-                    } else if (f2 > f5) {
-                        float f13 = f5 + f6;
-                        if (f2 < f13) {
-                            this.e = f13;
-                            f2 = f13;
-                        }
-                    }
-                }
-                bmaVar6.i = f;
-                bmaVar6.j = f2;
-                return;
-        }
-        while (i < kmaVar.m.size()) {
-            jma jmaVar2 = (jma) kmaVar.m.get(i);
-            if (jmaVar2 != this) {
-                jmaVar2.a();
+        double d = ((ema) arrayList.get(0)).a;
+        double d2 = ((ema) arrayList.get(0)).b;
+        d66 d66Var = new d66((byte) 1);
+        d66Var.b = d;
+        d66Var.c = d2;
+        d66Var.d = d;
+        d66Var.e = d2;
+        for (int i = 1; i < arrayList.size(); i++) {
+            ema emaVar = (ema) arrayList.get(i);
+            double d3 = emaVar.a;
+            double d4 = emaVar.b;
+            if (d66Var.b >= d3) {
+                d66Var.b = d3;
             }
-            i++;
+            if (d66Var.c >= d4) {
+                d66Var.c = d4;
+            }
+            if (d66Var.d <= d3) {
+                d66Var.d = d3;
+            }
+            if (d66Var.e <= d4) {
+                d66Var.e = d4;
+            }
         }
-        bma bmaVar7 = kmaVar.h;
-        bmaVar7.b = f;
-        bmaVar7.c = f2;
-        this.d = f;
-        this.e = f2;
+        return d66Var;
     }
 
-    public /* synthetic */ gma(kma kmaVar, byte b) {
-        this.f = b;
-        this.g = kmaVar;
+    public static ema b(ArrayList arrayList) {
+        ema emaVar = new ema(0.0d, 0.0d);
+        for (int i = 0; i < arrayList.size(); i++) {
+            ema emaVar2 = (ema) arrayList.get(i);
+            emaVar.a += emaVar2.a;
+            emaVar.b += emaVar2.b;
+        }
+        emaVar.a /= arrayList.size();
+        emaVar.b /= arrayList.size();
+        return emaVar;
+    }
+
+    public static double d(ArrayList arrayList, ema emaVar, ArrayList arrayList2, double d) {
+        ema emaVar2 = emaVar;
+        double cos = Math.cos(d);
+        double sin = Math.sin(d);
+        int min = Math.min(arrayList.size(), arrayList2.size());
+        double d2 = 0.0d;
+        int i = 0;
+        while (i < min) {
+            ema emaVar3 = (ema) arrayList.get(i);
+            ema emaVar4 = (ema) arrayList2.get(i);
+            double d3 = emaVar3.a;
+            double d4 = cos;
+            double d5 = emaVar2.a;
+            double d6 = d3 - d5;
+            double d7 = emaVar3.b;
+            double d8 = emaVar2.b;
+            double d9 = d7 - d8;
+            d2 += emaVar4.a(((d6 * d4) - (d9 * sin)) + d5, (d9 * d4) + (d6 * sin) + d8);
+            i++;
+            emaVar2 = emaVar;
+            cos = d4;
+        }
+        return d2 / arrayList.size();
+    }
+
+    public static int e(int i, ArrayList arrayList) {
+        int max = Math.max(1, arrayList.size() / 4);
+        while (max < arrayList.size() - 1) {
+            ema emaVar = (ema) arrayList.get(max - 1);
+            ema emaVar2 = (ema) arrayList.get(max);
+            int i2 = max + 1;
+            ema emaVar3 = (ema) arrayList.get(i2);
+            emaVar.getClass();
+            double a = emaVar.a(emaVar2.a, emaVar2.b);
+            double a2 = emaVar.a(emaVar3.a, emaVar3.b);
+            double a3 = emaVar2.a(emaVar3.a, emaVar3.b);
+            if ((Math.acos((((a2 * a2) + (a * a)) - (a3 * a3)) / ((a * 2.0d) * a2)) / 3.141592653589793d) * 180.0d > 18.0d) {
+                if (i <= 0) {
+                    return max;
+                }
+                i--;
+            }
+            max = i2;
+        }
+        return -1;
+    }
+
+    public static ArrayList f(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        for (int i = 0; i < arrayList.size(); i++) {
+            ema emaVar = (ema) arrayList.get(i);
+            arrayList2.add(new ema(emaVar.a, emaVar.b));
+        }
+        return arrayList2;
+    }
+
+    public final void c() {
+        ArrayList arrayList;
+        synchronized (this) {
+            this.b.clear();
+        }
+        m.cancelRunnable(this.l);
+        this.k.set(false);
+        this.d = false;
+        if (!this.h || (arrayList = this.i) == null) {
+            return;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.f);
+        alertDialog$Builder.a.S = "Shape?";
+        alertDialog$Builder.e(new String[]{"Log all", "Circle", "Rectangle", "Star", "Bubble", "Arrow", "None"}, new ii((Object) this, arrayList, (byte) 12));
+        alertDialog$Builder.o();
+        this.i = null;
     }
 }

@@ -1,29 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class iw5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kw5 b;
-    public final /* synthetic */ z98 c;
+    public final /* synthetic */ lw5 b;
 
-    public /* synthetic */ iw5(kw5 kw5Var, z98 z98Var, byte b) {
+    public /* synthetic */ iw5(lw5 lw5Var, byte b) {
         this.a = b;
-        this.b = kw5Var;
-        this.c = z98Var;
+        this.b = lw5Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        z98 z98Var = this.c;
-        kw5 kw5Var = this.b;
+        lw5 lw5Var = this.b;
         switch (b) {
             case 0:
-                bm.f3(new iw5(kw5Var, z98Var, (byte) 1));
+                e21 e21Var = lw5Var.A;
+                if (e21Var != null) {
+                    lw5Var.a.g(e21Var);
+                    lw5Var.A = null;
+                    break;
+                }
                 break;
             default:
-                kw5Var.i = z98Var.a;
+                lw5Var.a(null, true, null);
                 break;
         }
     }

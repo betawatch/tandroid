@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class t60 implements fz7 {
+public final class t60 implements gz7 {
     public static final t60 a = new t60();
-    public static final re4 b = re4.c("clearBlob");
-    public static final re4 c = re4.c("encryptedBlob");
+    public static final se4 b = se4.c("clearBlob");
+    public static final se4 c = se4.c("encryptedBlob");
 
-    @Override // l64
+    @Override // m64
     public final void a(Object obj, Object obj2) {
-        da4 da4Var = (da4) obj;
-        gz7 gz7Var = (gz7) obj2;
-        gz7Var.a(b, ((cb0) da4Var).a);
-        gz7Var.a(c, ((cb0) da4Var).b);
+        ea4 ea4Var = (ea4) obj;
+        hz7 hz7Var = (hz7) obj2;
+        hz7Var.a(b, ((cb0) ea4Var).a);
+        hz7Var.a(c, ((cb0) ea4Var).b);
     }
 }

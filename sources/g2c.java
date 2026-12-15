@@ -1,87 +1,111 @@
 // default package
 
-import android.net.Uri;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class g2c {
-    public static final String A;
-    public static final String B;
-    public static final String C;
-    public static final String D;
-    public static final String E;
-    public static final Object p = new Object();
-    public static final kz6 q;
-    public static final String r;
-    public static final String s;
-    public static final String t;
-    public static final String u;
-    public static final String v;
-    public static final String w;
-    public static final String x;
-    public static final String y;
-    public static final String z;
-    public Object a = p;
-    public kz6 b = q;
-    public Object c;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public Object a;
+    public Object b;
+    public int c;
     public long d;
     public long e;
-    public long f;
-    public boolean g;
-    public boolean h;
-    public ez6 i;
-    public boolean j;
-    public long k;
-    public long l;
-    public int m;
-    public int n;
-    public long o;
+    public boolean f;
 
     static {
-        xy6 xy6Var = new xy6();
-        xy6Var.a = "androidx.media3.common.Timeline";
-        xy6Var.b = Uri.EMPTY;
-        q = xy6Var.a();
-        r = "1";
-        s = "2";
-        t = "3";
-        u = "4";
-        v = "5";
-        w = "6";
-        x = "7";
-        y = "8";
-        z = "9";
-        A = "a";
-        B = "b";
-        C = "c";
-        D = "d";
-        E = "e";
+        String str = pmc.a;
+        g = "0";
+        h = "1";
+        i = "2";
+        j = "3";
+        k = "4";
+        l = "5";
+        m = "6";
     }
 
-    public final boolean a() {
-        return this.i != null;
+    public g2c() {
+        ha haVar = ha.c;
     }
 
-    public final void b(Object obj, kz6 kz6Var, Object obj2, long j, long j2, long j3, boolean z2, boolean z3, ez6 ez6Var, long j4, long j5, int i, int i2, long j6) {
-        this.a = obj;
-        if (kz6Var == null) {
-            kz6Var = q;
+    public final long a(int i2, int i3) {
+        fa a = ha.c.a(i2);
+        if (a.a != -1) {
+            return a.e[i3];
         }
-        this.b = kz6Var;
-        this.c = obj2;
-        this.d = j;
-        this.e = j2;
-        this.f = j3;
-        this.g = z2;
-        this.h = z3;
-        this.i = ez6Var;
-        this.k = j4;
-        this.l = j5;
-        this.m = i;
-        this.n = i2;
-        this.o = j6;
-        this.j = false;
+        return -9223372036854775807L;
+    }
+
+    public final int b(long j2) {
+        fa a;
+        int i2;
+        ha haVar = ha.c;
+        long j3 = this.d;
+        int i3 = haVar.a;
+        if (j2 != Long.MIN_VALUE && (j3 == -9223372036854775807L || j2 < j3)) {
+            int i4 = 0;
+            while (i4 < i3) {
+                haVar.a(i4).getClass();
+                haVar.a(i4).getClass();
+                if (0 > j2 && ((i2 = (a = haVar.a(i4)).a) == -1 || a.a(-1) < i2)) {
+                    break;
+                }
+                i4++;
+            }
+            if (i4 < i3) {
+                if (j3 != -9223372036854775807L) {
+                    haVar.a(i4).getClass();
+                    if (0 <= j3) {
+                    }
+                }
+                return i4;
+            }
+        }
+        return -1;
+    }
+
+    public final int c(long j2) {
+        int i2;
+        ha haVar = ha.c;
+        int i3 = haVar.a;
+        int i4 = i3 - 1;
+        if (i4 == i3 - 1) {
+            haVar.a(i4).getClass();
+        }
+        while (i4 >= 0 && j2 != Long.MIN_VALUE) {
+            haVar.a(i4).getClass();
+            if (j2 >= 0) {
+                break;
+            }
+            i4--;
+        }
+        if (i4 >= 0) {
+            fa a = haVar.a(i4);
+            int i5 = a.a;
+            if (i5 != -1) {
+                while (i2 < i5) {
+                    int i6 = a.d[i2];
+                    i2 = (i6 == 0 || i6 == 1) ? 0 : i2 + 1;
+                }
+            }
+            return i4;
+        }
+        return -1;
+    }
+
+    public final long d(int i2) {
+        ha.c.a(i2).getClass();
+        return 0L;
+    }
+
+    public final int e(int i2) {
+        return ha.c.a(i2).a(-1);
     }
 
     public final boolean equals(Object obj) {
@@ -92,26 +116,46 @@ public final class g2c {
             return false;
         }
         g2c g2cVar = (g2c) obj;
-        return Objects.equals(this.a, g2cVar.a) && Objects.equals(this.b, g2cVar.b) && Objects.equals(this.c, g2cVar.c) && Objects.equals(this.i, g2cVar.i) && this.d == g2cVar.d && this.e == g2cVar.e && this.f == g2cVar.f && this.g == g2cVar.g && this.h == g2cVar.h && this.j == g2cVar.j && this.k == g2cVar.k && this.l == g2cVar.l && this.m == g2cVar.m && this.n == g2cVar.n && this.o == g2cVar.o;
+        if (!Objects.equals(this.a, g2cVar.a) || !Objects.equals(this.b, g2cVar.b) || this.c != g2cVar.c || this.d != g2cVar.d || this.e != g2cVar.e || this.f != g2cVar.f) {
+            return false;
+        }
+        ha haVar = ha.c;
+        return haVar.equals(haVar);
+    }
+
+    public final boolean f(int i2) {
+        ha haVar = ha.c;
+        int i3 = haVar.a;
+        if (i2 != i3 - 1 || i2 != i3 - 1) {
+            return false;
+        }
+        haVar.a(i2).getClass();
+        return false;
+    }
+
+    public final boolean g(int i2) {
+        ha.c.a(i2).getClass();
+        return false;
+    }
+
+    public final void h(Object obj, Object obj2, int i2, long j2, long j3, boolean z) {
+        ha haVar = ha.c;
+        this.a = obj;
+        this.b = obj2;
+        this.c = i2;
+        this.d = j2;
+        this.e = j3;
+        this.f = z;
     }
 
     public final int hashCode() {
-        int hashCode = (this.b.hashCode() + ((this.a.hashCode() + rv7.t3) * 31)) * 31;
-        Object obj = this.c;
-        int hashCode2 = (hashCode + (obj == null ? 0 : obj.hashCode())) * 31;
-        ez6 ez6Var = this.i;
-        int hashCode3 = (hashCode2 + (ez6Var != null ? ez6Var.hashCode() : 0)) * 31;
-        long j = this.d;
-        int i = (hashCode3 + ((int) (j ^ (j >>> 32)))) * 31;
-        long j2 = this.e;
-        int i2 = (i + ((int) (j2 ^ (j2 >>> 32)))) * 31;
-        long j3 = this.f;
-        int i3 = (((((((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0)) * 31) + (this.j ? 1 : 0)) * 31;
-        long j4 = this.k;
-        int i4 = (i3 + ((int) (j4 ^ (j4 >>> 32)))) * 31;
-        long j5 = this.l;
-        int i5 = (((((i4 + ((int) (j5 ^ (j5 >>> 32)))) * 31) + this.m) * 31) + this.n) * 31;
-        long j6 = this.o;
-        return i5 + ((int) (j6 ^ (j6 >>> 32)));
+        Object obj = this.a;
+        int hashCode = (sv7.t3 + (obj == null ? 0 : obj.hashCode())) * 31;
+        Object obj2 = this.b;
+        int hashCode2 = (((hashCode + (obj2 != null ? obj2.hashCode() : 0)) * 31) + this.c) * 31;
+        long j2 = this.d;
+        int i2 = (hashCode2 + ((int) (j2 ^ (j2 >>> 32)))) * 31;
+        long j3 = this.e;
+        return ha.c.hashCode() + ((((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.f ? 1 : 0)) * 31);
     }
 }

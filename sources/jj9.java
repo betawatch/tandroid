@@ -1,41 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jj9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kj9 b;
+    public final /* synthetic */ pj9 b;
 
-    public /* synthetic */ jj9(kj9 kj9Var, byte b) {
+    public /* synthetic */ jj9(pj9 pj9Var, byte b) {
         this.a = b;
-        this.b = kj9Var;
+        this.b = pj9Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        kj9 kj9Var = this.b;
+        pj9 pj9Var = this.b;
         switch (b) {
             case 0:
-                mj9 mj9Var = kj9Var.b.d;
-                if (mj9Var != null) {
-                    mj9Var.postRunnable(mj9Var.x);
+                oj9 oj9Var = pj9Var.a;
+                if (oj9Var != null) {
+                    oj9Var.u();
                     break;
                 }
                 break;
             case 1:
-                mj9 mj9Var2 = kj9Var.b.d;
-                if (mj9Var2 != null) {
-                    mj9Var2.postRunnable(mj9Var2.x);
-                    break;
-                }
+                pj9Var.c.a(pj9Var.r);
+                nj9 nj9Var = pj9Var.d;
+                nj9Var.getClass();
+                nj9Var.postRunnable(new mj9(nj9Var, (byte) 1));
+                pj9Var.d = null;
                 break;
             default:
-                oj9 oj9Var = kj9Var.b;
-                mj9 mj9Var3 = oj9Var.d;
-                mj9Var3.getClass();
-                mj9Var3.postRunnable(new lj9(mj9Var3, (byte) 1));
-                oj9Var.d = null;
+                pj9Var.c.q(pj9Var.y);
                 break;
         }
     }

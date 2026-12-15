@@ -4,9 +4,9 @@ import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class d42 extends sh4 {
+public final class d42 extends th4 {
     public final /* synthetic */ byte U;
     public final /* synthetic */ p22 V;
 
@@ -17,7 +17,7 @@ public final class d42 extends sh4 {
         this.V = i62Var;
     }
 
-    @Override // pg9
+    @Override // qg9
     public final int[] t(View view, Rect rect) {
         switch (this.U) {
             case 3:
@@ -35,8 +35,8 @@ public final class d42 extends sh4 {
         }
     }
 
-    @Override // pg9
-    public final void u0(RecyclerView recyclerView, bh9 bh9Var, int i) {
+    @Override // qg9
+    public final void u0(RecyclerView recyclerView, ch9 ch9Var, int i) {
         switch (this.U) {
             case 0:
                 c42 c42Var = new c42(this, recyclerView.getContext());
@@ -66,22 +66,22 @@ public final class d42 extends sh4 {
         }
     }
 
-    @Override // nb6
-    public final void y0(bh9 bh9Var, int[] iArr) {
+    @Override // ob6
+    public final void y0(ch9 ch9Var, int[] iArr) {
         switch (this.U) {
             case 2:
-                super.y0(bh9Var, iArr);
+                super.y0(ch9Var, iArr);
                 iArr[1] = Math.max(iArr[1], ((i62) this.V).g0.getHeight());
                 break;
             default:
-                super.y0(bh9Var, iArr);
+                super.y0(ch9Var, iArr);
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ d42(p22 p22Var, int i, dg9 dg9Var, byte b) {
-        super(i, 0, dg9Var);
+    public /* synthetic */ d42(p22 p22Var, int i, eg9 eg9Var, byte b) {
+        super(i, 0, eg9Var);
         this.U = b;
         this.V = p22Var;
     }

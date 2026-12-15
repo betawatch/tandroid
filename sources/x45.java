@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public final class x45 {
-    public final w45 a;
-    public final w45 b;
-    public float c;
-    public float d;
+    public static final x45 c = new x45(false, Float.POSITIVE_INFINITY);
+    public final float a;
+    public final boolean b;
 
-    static {
-        w45 w45Var = w45.c;
-    }
-
-    public x45(w45 w45Var, w45 w45Var2) {
-        this.a = w45Var;
-        this.b = w45Var2;
+    public x45(boolean z, float f) {
+        if (Float.isNaN(f) || f < 0.0f) {
+            hi6.j("distance must be >= 0");
+            throw null;
+        }
+        this.a = f;
+        this.b = z;
     }
 }

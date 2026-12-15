@@ -1,58 +1,199 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.view.MotionEvent;
+import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class bjb extends FrameLayout {
-    public final Paint a;
-    public final gn b;
-    public final /* synthetic */ yxb c;
-    public final /* synthetic */ ejb d;
+public abstract class bjb extends FrameLayout implements oo4 {
+    public final ajb a;
+    public final FrameLayout b;
+    public final TextView c;
+    public final FrameLayout d;
+    public final TextView e;
+    public final FrameLayout f;
+    public final TextView h;
+    public float n;
+    public float r;
+    public int s;
+    public ValueAnimator w;
+    public zmc x;
+    public zmc y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bjb(ejb ejbVar, Context context, yxb yxbVar) {
-        super(context);
-        this.d = ejbVar;
-        this.c = yxbVar;
-        this.a = new Paint(1);
-        this.b = new gn(this, 0L, 350L, f73.h);
+    public bjb(Activity activity) {
+        super(activity);
+        ajb ajbVar = new ajb(this, activity);
+        this.a = ajbVar;
+        final byte b = 0;
+        ajbVar.setOrientation(0);
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.b = frameLayout;
+        TextView textView = new TextView(activity);
+        this.c = textView;
+        final byte b2 = 1;
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(bm.o());
+        textView.setTextColor(-1);
+        textView.setText(ii6.M0(2131744188, null));
+        frameLayout.addView(textView, j3f.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        ajbVar.addView(frameLayout, j3f.s(-2, -1, sv7.w1, 0.0f, 0.0f, 6.66f, 0.0f));
+        frameLayout.setOnClickListener(new View.OnClickListener(this) { // from class: zib
+            public final /* synthetic */ bjb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                bjb bjbVar = this.b;
+                switch (b3) {
+                    case 0:
+                        bjbVar.b(-1);
+                        break;
+                    case 1:
+                        bjbVar.b(0);
+                        break;
+                    default:
+                        bjbVar.b(1);
+                        break;
+                }
+            }
+        });
+        t9f.a(frameLayout);
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        this.d = frameLayout2;
+        TextView textView2 = new TextView(activity);
+        this.e = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTypeface(bm.o());
+        textView2.setTextColor(-1);
+        textView2.setText(ii6.M0(2131744142, null));
+        frameLayout2.addView(textView2, j3f.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        ajbVar.addView(frameLayout2, j3f.s(-2, -1, sv7.w1, 0.0f, 0.0f, 6.66f, 0.0f));
+        frameLayout2.setOnClickListener(new View.OnClickListener(this) { // from class: zib
+            public final /* synthetic */ bjb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                bjb bjbVar = this.b;
+                switch (b3) {
+                    case 0:
+                        bjbVar.b(-1);
+                        break;
+                    case 1:
+                        bjbVar.b(0);
+                        break;
+                    default:
+                        bjbVar.b(1);
+                        break;
+                }
+            }
+        });
+        t9f.a(frameLayout2);
+        FrameLayout frameLayout3 = new FrameLayout(activity);
+        this.f = frameLayout3;
+        TextView textView3 = new TextView(activity);
+        this.h = textView3;
+        textView3.setTextSize(1, 14.0f);
+        textView3.setTypeface(bm.o());
+        textView3.setTextColor(-1);
+        textView3.setText(ii6.M0(2131744007, null));
+        frameLayout3.addView(textView3, j3f.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        ajbVar.addView(frameLayout3, j3f.t(-2, -1, sv7.w1, 0, 0, 0, 0));
+        final byte b3 = 2;
+        frameLayout3.setOnClickListener(new View.OnClickListener(this) { // from class: zib
+            public final /* synthetic */ bjb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b3;
+                bjb bjbVar = this.b;
+                switch (b32) {
+                    case 0:
+                        bjbVar.b(-1);
+                        break;
+                    case 1:
+                        bjbVar.b(0);
+                        break;
+                    default:
+                        bjbVar.b(1);
+                        break;
+                }
+            }
+        });
+        t9f.a(frameLayout3);
+        addView(ajbVar, j3f.e(-2, -1, sv7.x1));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int u0 = cyb.u0(cyb.b5, this.c);
-        Paint paint = this.a;
-        paint.setColor(u0);
-        ejb ejbVar = this.d;
-        float max = Math.max(0.0f, ejbVar.y0());
-        boolean z = max < ((float) bm.m);
-        gn gnVar = this.b;
-        float U1 = bm.U1(max, 0.0f, gnVar.d(z));
-        RectF rectF = bm.P;
-        rectF.set(ejbVar.s0, U1, getWidth() - ejbVar.s0, bm.M(14.0f) + getHeight());
-        float M = (1.0f - gnVar.c) * bm.M(14.0f);
-        canvas.drawRoundRect(rectF, M, M, paint);
-        ejbVar.m1.setTranslationY(Math.max(bm.M(8.0f) + bm.m, bm.M(14.0f) + U1));
-        canvas.save();
-        canvas.clipRect(ejbVar.s0, bm.M(14.0f) + bm.m, getWidth() - ejbVar.s0, getHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public final void a(int i) {
+        if (this.s == i) {
+            return;
+        }
+        this.s = i;
+        ValueAnimator valueAnimator = this.w;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.r, i);
+        this.w = ofFloat;
+        ofFloat.addUpdateListener(new eaa(this, (byte) 28));
+        this.w.setDuration(320L);
+        this.w.setInterpolator(f73.h);
+        this.w.start();
+    }
+
+    public final void b(int i) {
+        if (this.s != i) {
+            a(i);
+            zmc zmcVar = this.x;
+            if (zmcVar != null) {
+                zmcVar.a(Integer.valueOf(i));
+            }
+        }
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float y = motionEvent.getY();
-        ejb ejbVar = this.d;
-        if (y >= ejbVar.y0()) {
-            return super.dispatchTouchEvent(motionEvent);
+        if (((ukb) this).E.H()) {
+            return false;
         }
-        ejbVar.dismiss();
-        return true;
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View, oo4
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+    }
+
+    @Override // oo4
+    public void setInvert(float f) {
+        this.n = f;
+        this.c.setTextColor(hp2.f(f, -1, -16777216));
+        this.e.setTextColor(hp2.f(f, -1, -16777216));
+        this.h.setTextColor(hp2.f(f, -1, -16777216));
+    }
+
+    public void setOnSwitchModeListener(zmc zmcVar) {
+        this.x = zmcVar;
+    }
+
+    public void setOnSwitchingModeListener(zmc zmcVar) {
+        this.y = zmcVar;
     }
 }

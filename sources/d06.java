@@ -1,23 +1,6 @@
 // default package
 
-import androidx.car.app.model.CarText;
-import androidx.car.app.model.ItemList;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class d06 {
-    public final ArrayList a;
-    public final int b;
-    public final p08 c;
-    public final l08 d;
-    public final CarText e;
-
-    public d06(ItemList itemList) {
-        this.b = itemList.getSelectedIndex();
-        this.c = itemList.getOnSelectedDelegate();
-        this.d = itemList.getOnItemVisibilityChangedDelegate();
-        this.e = itemList.getNoItemsMessage();
-        this.a = new ArrayList(itemList.getItems());
-    }
+public interface d06 {
 }

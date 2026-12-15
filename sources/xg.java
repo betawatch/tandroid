@@ -16,7 +16,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xg implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -61,8 +61,8 @@ public final /* synthetic */ class xg implements View.OnClickListener {
                     }
                     ji1 G0 = fb2Var.getMessagesController().G0();
                     final long j2 = this.c;
-                    G0.a(j2, new xmc() { // from class: ab2
-                        @Override // xmc
+                    G0.a(j2, new zmc() { // from class: ab2
+                        @Override // zmc
                         public final void a(Object obj3) {
                             TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj3;
                             fb2 fb2Var2 = fb2.this;
@@ -82,12 +82,12 @@ public final /* synthetic */ class xg implements View.OnClickListener {
                                 zArr2[0] = false;
                                 ji1 G02 = fb2Var2.getMessagesController().G0();
                                 long j3 = j2;
-                                G02.b(j3, tL_premium_boostsStatus, new xec(fb2Var2, deVar2, tL_premium_boostsStatus, j3, (byte) 1));
+                                G02.b(j3, tL_premium_boostsStatus, new zec(fb2Var2, deVar2, tL_premium_boostsStatus, j3, (byte) 1));
                                 return;
                             }
                             TLRPC.TL_channels_toggleAutotranslation tL_channels_toggleAutotranslation = new TLRPC.TL_channels_toggleAutotranslation();
                             fb2Var2.getMessagesController();
-                            tL_channels_toggleAutotranslation.channel = lj7.i1(fb2Var2.x0);
+                            tL_channels_toggleAutotranslation.channel = mj7.i1(fb2Var2.x0);
                             tL_channels_toggleAutotranslation.enabled = z2;
                             fb2Var2.N.setChecked(z2);
                             zArr2[0] = false;
@@ -110,34 +110,34 @@ public final /* synthetic */ class xg implements View.OnClickListener {
                 om3Var.finishPreviewFragment();
                 break;
             case 4:
-                wz5 wz5Var = (wz5) obj2;
+                xz5 xz5Var = (xz5) obj2;
                 Context context = (Context) obj;
-                to6 to6Var = wz5Var.V1;
-                if ((wz5Var.c2 != null || !to6Var.i()) && (X = bm.X(context)) != null) {
-                    if (wz5Var.c2 != null) {
+                uo6 uo6Var = xz5Var.V1;
+                if ((xz5Var.c2 != null || !uo6Var.i()) && (X = bm.X(context)) != null) {
+                    if (xz5Var.c2 != null) {
                         ArrayList arrayList = new ArrayList();
-                        for (int i = 0; i < to6Var.m(); i++) {
-                            arrayList.add(Long.valueOf(to6Var.j(i)));
+                        for (int i = 0; i < uo6Var.m(); i++) {
+                            arrayList.add(Long.valueOf(uo6Var.j(i)));
                         }
-                        tx3 tx3Var = (tx3) wz5Var.c2.b;
-                        ArrayList arrayList2 = tx3Var.e;
+                        ux3 ux3Var = (ux3) xz5Var.c2.b;
+                        ArrayList arrayList2 = ux3Var.e;
                         arrayList2.clear();
                         arrayList2.addAll(arrayList);
-                        tx3Var.f0();
-                        sx3 sx3Var = tx3Var.f;
-                        if (sx3Var != null) {
-                            sx3Var.a();
+                        ux3Var.f0();
+                        tx3 tx3Var = ux3Var.f;
+                        if (tx3Var != null) {
+                            tx3Var.a();
                         }
-                        wz5Var.dismiss();
+                        xz5Var.dismiss();
                         break;
                     } else {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(X);
-                        String G = hi6.G(to6Var.m(), "AddManyMembersAlertTitle", new Object[0]);
+                        String G = ii6.G(uo6Var.m(), "AddManyMembersAlertTitle", new Object[0]);
                         de deVar2 = alertDialog$Builder.a;
                         deVar2.S = G;
                         StringBuilder sb = new StringBuilder();
-                        for (int i2 = 0; i2 < to6Var.m(); i2++) {
-                            TLRPC.User X1 = lj7.s1(wz5Var.a).X1(Long.valueOf(to6Var.j(i2)));
+                        for (int i2 = 0; i2 < uo6Var.m(); i2++) {
+                            TLRPC.User X1 = mj7.s1(xz5Var.a).X1(Long.valueOf(uo6Var.j(i2)));
                             if (X1 != null) {
                                 if (sb.length() > 0) {
                                     sb.append(", ");
@@ -147,20 +147,20 @@ public final /* synthetic */ class xg implements View.OnClickListener {
                                 sb.append("**");
                             }
                         }
-                        TLRPC.Chat M0 = lj7.s1(wz5Var.a).M0(Long.valueOf(j));
-                        if (to6Var.m() > 5) {
-                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(bm.V2(hi6.G(to6Var.m(), "AddManyMembersAlertNamesText", M0.title)));
-                            String format = String.format("%d", Integer.valueOf(to6Var.m()));
+                        TLRPC.Chat M0 = mj7.s1(xz5Var.a).M0(Long.valueOf(j));
+                        if (uo6Var.m() > 5) {
+                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(bm.V2(ii6.G(uo6Var.m(), "AddManyMembersAlertNamesText", M0.title)));
+                            String format = String.format("%d", Integer.valueOf(uo6Var.m()));
                             int indexOf = TextUtils.indexOf(spannableStringBuilder, format);
                             if (indexOf >= 0) {
-                                spannableStringBuilder.setSpan(new dic(bm.o()), indexOf, format.length() + indexOf, 33);
+                                spannableStringBuilder.setSpan(new fic(bm.o()), indexOf, format.length() + indexOf, 33);
                             }
                             deVar2.U = spannableStringBuilder;
                         } else {
-                            deVar2.U = bm.V2(hi6.a0("AddMembersAlertNamesText", null, 2131754392, sb, M0.title));
+                            deVar2.U = bm.V2(ii6.a0("AddMembersAlertNamesText", null, 2131754392, sb, M0.title));
                         }
-                        alertDialog$Builder.j(hi6.M0(2131754479, null), new z55((Object) wz5Var, (byte) 14));
-                        alertDialog$Builder.g(hi6.M0(2131752564, null), null);
+                        alertDialog$Builder.j(ii6.M0(2131754479, null), new a65((Object) xz5Var, (byte) 14));
+                        alertDialog$Builder.g(ii6.M0(2131752564, null), null);
                         alertDialog$Builder.o();
                         break;
                     }
@@ -171,7 +171,7 @@ public final /* synthetic */ class xg implements View.OnClickListener {
                 long longValue = ((Long) ((TextView) obj).getTag()).longValue();
                 Long l = pVar.I0;
                 if (l == null || longValue != l.longValue()) {
-                    pVar.f[0].setText(hi6.D0().q(this.c, false, true, true, pVar.D0.invoice.currency));
+                    pVar.f[0].setText(ii6.D0().q(this.c, false, true, true, pVar.D0.invoice.currency));
                 } else {
                     pVar.n0 = true;
                     pVar.f[0].setText("");
@@ -183,15 +183,15 @@ public final /* synthetic */ class xg implements View.OnClickListener {
                 editTextBoldCursor.setSelection(editTextBoldCursor.length());
                 break;
             default:
-                s4b s4bVar = (s4b) obj2;
+                t4b t4bVar = (t4b) obj2;
                 String str = (String) obj;
                 e Q = LaunchActivity.Q();
                 if (Q != null) {
                     kh0 kh0Var = new kh0();
                     kh0Var.a = true;
-                    hm9 hm9Var = new hm9(s4bVar.O1, str, this.c, s4bVar.H0);
-                    hm9Var.f = new d1b(s4bVar, b2);
-                    Q.showAsSheet(hm9Var, kh0Var);
+                    im9 im9Var = new im9(t4bVar.O1, str, this.c, t4bVar.H0);
+                    im9Var.f = new e1b(t4bVar, b2);
+                    Q.showAsSheet(im9Var, kh0Var);
                     break;
                 }
                 break;

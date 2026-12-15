@@ -1,72 +1,32 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ipa implements Runnable {
+public final /* synthetic */ class ipa implements zmc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ de[] b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ rsa b;
 
-    public /* synthetic */ ipa(de[] deVarArr, int i, int i2, byte b) {
+    public /* synthetic */ ipa(rsa rsaVar, byte b) {
         this.a = b;
-        this.b = deVarArr;
-        this.c = i;
-        this.d = i2;
+        this.b = rsaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // zmc
+    public final void a(Object obj) {
+        uy9 uy9Var;
         byte b = this.a;
-        final int i = this.d;
-        final int i2 = this.c;
-        de[] deVarArr = this.b;
-        final byte b2 = 0;
+        rsa rsaVar = this.b;
+        wfb wfbVar = (wfb) obj;
         switch (b) {
             case 0:
-                de deVar = deVarArr[0];
-                if (deVar != null) {
-                    deVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: noa
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (b2) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                            }
-                        }
-                    });
-                    deVarArr[0].show();
-                    break;
-                }
+                rsaVar.getClass();
+                uy9Var = new uy9(rsaVar, wfbVar, (byte) 29);
                 break;
             default:
-                de deVar2 = deVarArr[0];
-                if (deVar2 != null) {
-                    final byte b3 = 1;
-                    deVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: noa
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (b3) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                            }
-                        }
-                    });
-                    deVarArr[0].show();
-                    break;
-                }
+                int[] iArr = rsa.y2;
+                uy9Var = new uy9(rsaVar, wfbVar, (byte) 29);
                 break;
         }
+        bm.g3(uy9Var, 100L);
     }
 }

@@ -1,103 +1,118 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Color;
+import android.content.Context;
 import android.util.Log;
-import android.util.SparseArray;
-import java.nio.ByteBuffer;
-import java.util.HashSet;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class hb4 extends x43 {
-    public final vj2 b;
-    public final drd c;
-    public final Object d;
-    public boolean e;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class hb4 {
+    public static hb4 e;
+    public boolean a = false;
+    public boolean b = true;
+    public boolean c = false;
+    public Object d;
 
-    public hb4(drd drdVar) {
-        super((byte) 2);
-        this.b = new vj2((byte) 3);
-        this.d = new Object();
-        this.e = true;
-        this.c = drdVar;
+    public hb4(Context context) {
+        this.d = context;
     }
 
-    @Override // x43
-    public final void d() {
-        super.d();
-        synchronized (this.d) {
-            if (this.e) {
-                this.c.l();
-                this.e = false;
-            }
+    public static hb4 c() {
+        hb4 hb4Var = e;
+        if (hb4Var != null) {
+            return hb4Var;
         }
+        hb4 hb4Var2 = new hb4();
+        e = hb4Var2;
+        return hb4Var2;
     }
 
-    public final void finalize() {
-        try {
-            synchronized (this.d) {
-                if (this.e) {
-                    Log.w("FaceDetector", "FaceDetector was not released with FaceDetector.release()");
-                    d();
-                }
-            }
-        } finally {
-            super.finalize();
-        }
-    }
-
-    public final SparseArray h(lp3 lp3Var) {
-        ByteBuffer u;
-        fb4[] n;
-        Bitmap bitmap = (Bitmap) lp3Var.d;
-        if (bitmap != null) {
-            int width = bitmap.getWidth();
-            int height = bitmap.getHeight();
-            int i = width * height;
-            u = ByteBuffer.allocateDirect(((((height + 1) / 2) * ((width + 1) / 2)) << 1) + i);
-            int i2 = i;
-            for (int i3 = 0; i3 < i; i3++) {
-                int i4 = i3 % width;
-                int i5 = i3 / width;
-                int pixel = bitmap.getPixel(i4, i5);
-                float red = Color.red(pixel);
-                float green = Color.green(pixel);
-                float blue = Color.blue(pixel);
-                u.put(i3, (byte) ((0.114f * blue) + (0.587f * green) + (0.299f * red)));
-                if (i5 % 2 == 0 && i4 % 2 == 0) {
-                    float f = zu2.f(blue, 0.5f, ((-0.331f) * green) + ((-0.169f) * red), 128.0f);
-                    float f2 = zu2.f(blue, -0.081f, (green * (-0.419f)) + (red * 0.5f), 128.0f);
-                    int i6 = i2 + 1;
-                    u.put(i2, (byte) f);
-                    i2 += 2;
-                    u.put(i6, (byte) f2);
-                }
-            }
+    /* JADX WARN: Multi-variable type inference failed */
+    public final ib4 a() {
+        boolean z;
+        lee leeVar = new lee();
+        boolean z2 = this.c;
+        leeVar.a = z2 ? 1 : 0;
+        boolean z3 = this.a;
+        leeVar.b = z3 ? 1 : 0;
+        boolean z4 = false;
+        leeVar.c = 0;
+        leeVar.d = false;
+        leeVar.e = this.b;
+        leeVar.f = -1.0f;
+        if (z2 == 2 || z3 != 2) {
+            z = true;
         } else {
-            u = lp3Var.u();
+            Log.e("FaceDetector", "Contour is not supported for non-SELFIE mode.");
+            z = false;
         }
-        synchronized (this.d) {
-            if (!this.e) {
-                throw new IllegalStateException("Cannot use detector after release()");
-            }
-            drd drdVar = this.c;
-            j7f.h(u);
-            n = drdVar.n(u, lsf.b(lp3Var));
+        if (leeVar.b == 2 && leeVar.c == 1) {
+            Log.e("FaceDetector", "Classification is not supported with contour.");
+        } else {
+            z4 = z;
         }
-        HashSet hashSet = new HashSet();
-        SparseArray sparseArray = new SparseArray(n.length);
-        int i7 = 0;
-        for (fb4 fb4Var : n) {
-            int i8 = fb4Var.a;
-            i7 = Math.max(i7, i8);
-            if (hashSet.contains(Integer.valueOf(i8))) {
-                i8 = i7 + 1;
-                i7 = i8;
-            }
-            hashSet.add(Integer.valueOf(i8));
-            sparseArray.append(this.b.R(i8), fb4Var);
+        if (z4) {
+            return new ib4(new frd((Context) this.d, leeVar));
         }
-        return sparseArray;
+        hi6.j("Invalid build options");
+        return null;
+    }
+
+    public final b9d b(String str) {
+        d();
+        b9d b9dVar = (b9d) ((HashMap) this.d).get(str);
+        if (b9dVar == null) {
+            return null;
+        }
+        b9dVar.a = Math.max(b9dVar.a, System.currentTimeMillis());
+        e();
+        return b9dVar;
+    }
+
+    public final void d() {
+        if (this.a || this.b) {
+            return;
+        }
+        this.b = true;
+        if (((HashMap) this.d) == null) {
+            this.d = new HashMap();
+        }
+        Utilities.e.b(new y8d(this, (byte) 1));
+    }
+
+    public final void e() {
+        byte b = 0;
+        bm.r(new y8d(this, b));
+        if (this.c) {
+            return;
+        }
+        y8d y8dVar = new y8d(this, b);
+        boolean z = o21.a;
+        bm.g3(y8dVar, 1000L);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void f(int i) {
+        if (i == 0 || i == 1 || i == 2) {
+            this.a = i;
+            return;
+        }
+        StringBuilder sb = new StringBuilder(34);
+        sb.append("Invalid landmark type: ");
+        sb.append(i);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void g(int i) {
+        if (i == 0 || i == 1 || i == 2) {
+            this.c = i;
+            return;
+        }
+        StringBuilder sb = new StringBuilder(25);
+        sb.append("Invalid mode: ");
+        sb.append(i);
+        throw new IllegalArgumentException(sb.toString());
     }
 }

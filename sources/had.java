@@ -1,15 +1,32 @@
 // default package
 
-import android.webkit.WebView;
-import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
-import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
+import java.lang.reflect.InvocationTargetException;
+import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public interface had {
-    String[] M0();
+public abstract class had {
+    public static final jad a;
 
-    WebViewProviderBoundaryInterface createWebView(WebView webView);
-
-    StaticsBoundaryInterface getStatics();
+    static {
+        jad bm2Var;
+        try {
+            bm2Var = new jv8((WebViewProviderFactoryBoundaryInterface) yz0.a(WebViewProviderFactoryBoundaryInterface.class, jef.a()), (byte) 27);
+        } catch (ClassNotFoundException unused) {
+            bm2Var = new bm2((byte) 2);
+        } catch (IllegalAccessException e) {
+            e = e;
+            trb.c(e);
+            return;
+        } catch (NoSuchMethodException e2) {
+            e = e2;
+            trb.c(e);
+            return;
+        } catch (InvocationTargetException e3) {
+            e = e3;
+            trb.c(e);
+            return;
+        }
+        a = bm2Var;
+    }
 }

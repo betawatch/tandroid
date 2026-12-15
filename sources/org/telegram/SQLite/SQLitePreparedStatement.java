@@ -5,7 +5,7 @@ import java.nio.ByteBuffer;
 import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public class SQLitePreparedStatement {
     private boolean isFinalized = false;
@@ -90,7 +90,7 @@ public class SQLitePreparedStatement {
                 sb.append(this.query);
                 sb.append(" took ");
                 sb.append(elapsedRealtime);
-                ps9.r("ms", sb);
+                qs9.r("ms", sb);
             }
         }
         try {
@@ -98,7 +98,7 @@ public class SQLitePreparedStatement {
             finalize(this.sqliteStatementHandle);
         } catch (SQLiteException e) {
             if (o21.a) {
-                bg4.e(e.getMessage(), e);
+                cg4.e(e.getMessage(), e);
             }
         }
     }
@@ -112,7 +112,7 @@ public class SQLitePreparedStatement {
     public SQLiteCursor query(Object[] objArr) {
         SQLitePreparedStatement sQLitePreparedStatement;
         if (objArr == null) {
-            id8.h();
+            jd8.h();
             return null;
         }
         checkFinalized();
@@ -135,7 +135,7 @@ public class SQLitePreparedStatement {
                         sQLitePreparedStatement.bindString(sQLitePreparedStatement.sqliteStatementHandle, i2, (String) obj);
                     } else {
                         if (!(obj instanceof Long)) {
-                            id8.h();
+                            jd8.h();
                             return null;
                         }
                         sQLitePreparedStatement.bindLong(sQLitePreparedStatement.sqliteStatementHandle, i2, ((Long) obj).longValue());

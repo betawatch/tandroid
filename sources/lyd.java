@@ -1,52 +1,39 @@
 // default package
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class lyd implements Cloneable {
-    public final nyd a;
-    public nyd b;
-    public boolean c = false;
+public final class lyd extends c4 {
+    public static final Parcelable.Creator<lyd> CREATOR = new bwd((byte) 13);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-    public lyd(nyd nydVar) {
-        this.a = nydVar;
-        this.b = (nyd) nydVar.a(4);
+    public lyd(int i, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
+        this.e = z4;
     }
 
-    public final void a(nyd nydVar) {
-        b();
-        nyd nydVar2 = this.b;
-        k9e k9eVar = k9e.c;
-        k9eVar.getClass();
-        k9eVar.a(nydVar2.getClass()).d(nydVar2, nydVar);
-    }
-
-    public final void b() {
-        if (this.c) {
-            nyd nydVar = (nyd) this.b.a(4);
-            nyd nydVar2 = this.b;
-            k9e k9eVar = k9e.c;
-            k9eVar.getClass();
-            k9eVar.a(nydVar.getClass()).d(nydVar, nydVar2);
-            this.b = nydVar;
-            this.c = false;
-        }
-    }
-
-    public final nyd c() {
-        boolean z = this.c;
-        nyd nydVar = this.b;
-        if (z) {
-            return nydVar;
-        }
-        k9e k9eVar = k9e.c;
-        k9eVar.getClass();
-        k9eVar.a(nydVar.getClass()).b(nydVar);
-        this.c = true;
-        return this.b;
-    }
-
-    public final /* synthetic */ Object clone() {
-        lyd lydVar = (lyd) this.a.a(5);
-        lydVar.a(c());
-        return lydVar;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        o9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        o9f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        o9f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        o9f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        o9f.s(parcel, r);
     }
 }

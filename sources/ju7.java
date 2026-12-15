@@ -1,53 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ju7 extends ve3 {
-    public final /* synthetic */ lu7 F;
+public final /* synthetic */ class ju7 implements zmc {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ yl4 d;
+    public final /* synthetic */ boolean e;
 
-    public ju7(lu7 lu7Var) {
-        this.F = lu7Var;
+    public /* synthetic */ ju7(boolean[] zArr, int[] iArr, boolean z, yl4 yl4Var, boolean z2) {
+        this.a = zArr;
+        this.b = iArr;
+        this.c = z;
+        this.d = yl4Var;
+        this.e = z2;
     }
 
-    @Override // ve3
-    public final long K(long j, long j2, long j3) {
-        return (j > 0 ? 150L : 0L) + ((j2 > 0 || j3 > 0) ? 150L : 0L);
-    }
-
-    @Override // ve3
-    public final long L() {
-        return 150L;
-    }
-
-    @Override // ve3
-    public final void M() {
-        za zaVar = this.F.a;
-        if (zaVar != null) {
-            zaVar.invalidate();
+    @Override // zmc
+    public final void a(Object obj) {
+        yl4 yl4Var;
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        boolean[] zArr = this.a;
+        if (!booleanValue) {
+            zArr[0] = true;
         }
-    }
-
-    @Override // ve3
-    public final void O() {
-        za zaVar = this.F.a;
-        if (zaVar != null) {
-            zaVar.invalidate();
+        int[] iArr = this.b;
+        int i = iArr[0] - 1;
+        iArr[0] = i;
+        if (i != 0 || zArr[0] || !this.c || (yl4Var = this.d) == null) {
+            return;
         }
-    }
-
-    @Override // ve3
-    public final void P(eh9 eh9Var) {
-        za zaVar = this.F.a;
-        if (zaVar != null) {
-            zaVar.invalidate();
+        nt7 nt7Var = (nt7) yl4Var.b;
+        if (nt7Var.h) {
+            return;
         }
-    }
-
-    @Override // ve3
-    public final void Q() {
-        za zaVar = this.F.a;
-        if (zaVar != null) {
-            zaVar.invalidate();
+        if (this.e) {
+            nt7Var.t1(1, true);
         }
+        bm.g3(new ms7(nt7Var, (byte) 3), 150L);
     }
 }

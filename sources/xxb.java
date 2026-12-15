@@ -1,77 +1,11 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import org.json.JSONObject;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class xxb {
-    public String a = "";
-    public String b = "";
-    public String c = "";
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public boolean i;
-    public boolean j;
-    public float k;
-    public long l;
-    public long m;
-    public long n;
-    public boolean o;
-    public byb p;
-    public ayb q;
-    public float r;
-    public ArrayList s;
-    public TLRPC.WallPaper t;
+public interface xxb {
+    void addColorKeys(HashSet hashSet);
 
-    public final void a() {
-        a.b.getSharedPreferences("themeconfig", 0).edit().remove(b()).commit();
-        d6d.e(this.a).delete();
-        d6d.e(this.b).delete();
-    }
-
-    public final String b() {
-        ayb aybVar = this.q;
-        byb bybVar = this.p;
-        if (aybVar == null) {
-            return o40.l(new StringBuilder(), bybVar.a, "_owp");
-        }
-        StringBuilder sb = new StringBuilder();
-        sb.append(bybVar.a);
-        sb.append("_");
-        return ps9.k(sb, this.q.a, "_owp");
-    }
-
-    public final void c() {
-        try {
-            String b = b();
-            SharedPreferences.Editor edit = a.b.getSharedPreferences("themeconfig", 0).edit();
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("wall", this.a);
-            jSONObject.put("owall", this.b);
-            jSONObject.put("pColor", this.d);
-            jSONObject.put("pGrColor", this.e);
-            jSONObject.put("pGrColor2", this.f);
-            jSONObject.put("pGrColor3", this.g);
-            jSONObject.put("pGrAngle", this.h);
-            String str = this.c;
-            if (str == null) {
-                str = "";
-            }
-            jSONObject.put("wallSlug", str);
-            jSONObject.put("wBlur", this.i);
-            jSONObject.put("wMotion", this.j);
-            jSONObject.put("pIntensity", this.k);
-            edit.putString(b, jSONObject.toString());
-            edit.commit();
-        } catch (Throwable th) {
-            bg4.g(th, true);
-        }
-    }
+    void updateColors();
 }

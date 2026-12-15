@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzgc extends zpb implements gw4 {
+final class zzgc extends dqb implements hw4 {
     Object zza;
     double zzb;
     int zzc;
@@ -30,9 +30,9 @@ final class zzgc extends zpb implements gw4 {
         return zzgcVar;
     }
 
-    @Override // gw4
+    @Override // hw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzgc) create((zzhk) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((zzgc) create((zzhk) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:25:0x0101, code lost:
@@ -73,12 +73,12 @@ final class zzgc extends zpb implements gw4 {
         m03 m03Var = m03.a;
         try {
             if (i == 0) {
-                a9f.b(obj);
+                c9f.b(obj);
                 zzhkVar = (zzhk) this.zzh;
                 zzge zzgeVar = this.zzd;
                 zzdvVar = zzgeVar.zzb;
                 zzdsVar = zzdv.zzb;
-                if (!dy5.a(zzdvVar, zzdsVar)) {
+                if (!ey5.a(zzdvVar, zzdsVar)) {
                     throw new zzcg(zzce.zzb, zzcd.zzas, null, null, 12, null);
                 }
                 double d3 = this.zze;
@@ -101,14 +101,14 @@ final class zzgc extends zpb implements gw4 {
                 d = this.zzb;
                 zzhkVar = (zzhk) this.zza;
                 zzhk zzhkVar4 = (zzhk) this.zzh;
-                a9f.b(obj);
+                c9f.b(obj);
                 zzhkVar2 = zzhkVar4;
                 zzl = obj;
             } else {
                 if (i == 2) {
                     d2 = this.zzb;
                     zzhk zzhkVar5 = (zzhk) this.zzh;
-                    a9f.b(obj);
+                    c9f.b(obj);
                     zzhkVar2 = zzhkVar5;
                     zza = obj;
                     zzxx zzxxVar = (zzxx) zza;
@@ -137,7 +137,7 @@ final class zzgc extends zpb implements gw4 {
                 if (i == 3) {
                     zzhk zzhkVar6 = (zzhk) this.zza;
                     zzhkVar3 = (zzhk) this.zzh;
-                    a9f.b(obj);
+                    c9f.b(obj);
                     zzhkVar2 = zzhkVar6;
                     zzm = obj;
                     this.zzh = zzhkVar3;
@@ -148,12 +148,12 @@ final class zzgc extends zpb implements gw4 {
                     if (i != 4) {
                         if (i != 5) {
                             zzygVar2 = (zzyg) this.zzh;
-                            a9f.b(obj);
+                            c9f.b(obj);
                             return zzygVar2.zzj();
                         }
                         zzhk zzhkVar7 = (zzhk) this.zza;
                         zzyg zzygVar3 = (zzyg) this.zzh;
-                        a9f.b(obj);
+                        c9f.b(obj);
                         zzhkVar3 = zzhkVar7;
                         zzygVar = zzygVar3;
                         zzo = obj;
@@ -167,7 +167,7 @@ final class zzgc extends zpb implements gw4 {
                         return m03Var;
                     }
                     zzhk zzhkVar8 = (zzhk) this.zzh;
-                    a9f.b(obj);
+                    c9f.b(obj);
                     zzhkVar3 = zzhkVar8;
                     zza2 = obj;
                     zzygVar = (zzyg) zza2;

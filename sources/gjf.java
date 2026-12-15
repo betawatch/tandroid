@@ -1,30 +1,29 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class gjf {
-    public final djf a;
-    public final Integer b;
+public final class gjf implements qjf {
+    public final ArrayList a;
 
-    public /* synthetic */ gjf(qgc qgcVar) {
-        this.a = (djf) qgcVar.b;
-        this.b = (Integer) qgcVar.c;
+    public gjf(Context context, zif zifVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        zifVar.getClass();
+        arrayList.add(new ikf(context, zifVar));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // qjf
+    public final void a(oy oyVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((qjf) obj).a(oyVar);
         }
-        if (!(obj instanceof gjf)) {
-            return false;
-        }
-        gjf gjfVar = (gjf) obj;
-        return h6f.a(this.a, gjfVar.a) && h6f.a(this.b, gjfVar.b) && h6f.a(null, null) && h6f.a(null, null);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

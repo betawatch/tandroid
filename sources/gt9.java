@@ -3,45 +3,45 @@
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
-import android.graphics.RectF;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class gt9 extends ys9 {
+public final class gt9 extends zs9 {
     public final Paint Z;
 
-    public gt9(cu9 cu9Var, Rect rect, int i) {
-        super(cu9Var, rect, i);
+    public gt9(du9 du9Var, Rect rect, int i) {
+        super(du9Var, rect, i);
         this.Z = new Paint(1);
     }
 
-    @Override // ys9
+    @Override // zs9
     public final int J() {
         Rect rect = this.b;
-        return bm.M(12.0f) + rect.top + rect.bottom;
+        return qs9.v(6.0f, rect.top, 1) + rect.bottom;
     }
 
-    @Override // ys9
+    @Override // zs9
     public final int L() {
-        return bm.M(32.0f);
+        Rect rect = this.b;
+        return bm.M(32.0f) + rect.left + rect.right;
     }
 
-    @Override // ys9
+    @Override // zs9
     public final void X(Canvas canvas) {
-        cu9 cu9Var = this.a;
-        int i = cu9Var.C;
-        int i2 = cu9Var.S;
-        int i3 = i + i2 + cu9Var.T;
-        Rect rect = this.b;
-        int i4 = rect.left;
-        int i5 = ((i3 - i4) - rect.right) / 2;
-        float f = (((r1 - i5) / 2.0f) - i2) + i4;
-        float M = (bm.M(12.0f) - bm.M(1.0f)) / 2.0f;
-        int u0 = cyb.u0(cu9Var.D() ? cyb.fl : cyb.el, cu9Var.D);
+        du9 du9Var = this.a;
+        int u0 = eyb.u0(du9Var.D() ? eyb.pl : eyb.ol, du9Var.D);
         Paint paint = this.Z;
         paint.setColor(u0);
-        RectF rectF = bm.P;
-        rectF.set(f, M, i5 + f, bm.M(1.0f) + M);
-        canvas.drawRoundRect(rectF, bm.M(0.5f), bm.M(0.5f), paint);
+        float f = -du9Var.S;
+        int i = du9Var.C + du9Var.T;
+        Rect rect = this.b;
+        float f2 = (i - rect.left) - rect.right;
+        if (du9Var.s) {
+            r2 = bm.U1(this.U ? 1.0f : 0.0f, this.T ? 1.0f : 0.0f, du9Var.t);
+        } else if (this.T) {
+            r2 = 1.0f;
+        }
+        float U1 = bm.U1((-1.0f) - (this.O != null ? r8.b.bottom : 0), bm.M(6.0f), r2);
+        canvas.drawRect(f, U1, f2, U1 + 1.0f, paint);
     }
 }

@@ -1,47 +1,66 @@
 // default package
 
-import android.telephony.PhoneNumberUtils;
-import j$.util.function.Predicate$-CC;
-import java.util.function.Predicate;
+import java.util.Comparator;
+import java.util.List;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y56 implements Predicate {
+public final /* synthetic */ class y56 implements Comparator {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
+    public final /* synthetic */ fi6 b;
 
-    public /* synthetic */ y56(String str, byte b) {
+    public /* synthetic */ y56(fi6 fi6Var, byte b) {
         this.a = b;
-        this.b = str;
+        this.b = fi6Var;
     }
 
-    public final /* synthetic */ Predicate and(Predicate predicate) {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
         byte b = this.a;
-        return Predicate$-CC.$default$and(this, predicate);
-    }
-
-    public final /* synthetic */ Predicate negate() {
-        byte b = this.a;
-        return Predicate$-CC.$default$negate(this);
-    }
-
-    public final /* synthetic */ Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$or(this, predicate);
-    }
-
-    @Override // java.util.function.Predicate
-    public final boolean test(Object obj) {
-        byte b = this.a;
-        String str = this.b;
-        String str2 = (String) obj;
+        fi6 fi6Var = this.b;
+        fi6 fi6Var2 = (fi6) obj;
+        fi6 fi6Var3 = (fi6) obj2;
         switch (b) {
             case 0:
-                return str2 != null && str2.equals(str);
-            case 1:
-                return PhoneNumberUtils.compare(str, str2);
+                if (fi6Var2 != fi6Var) {
+                    if (fi6Var3 != fi6Var) {
+                        int i = fi6Var2.k;
+                        int i2 = fi6Var3.k;
+                        if (i == i2) {
+                            break;
+                        } else if (i <= i2) {
+                            if (i >= i2) {
+                            }
+                        }
+                    }
+                    break;
+                }
+                break;
             default:
-                return str2 != null && str2.equals(str);
+                if (fi6Var2 != fi6Var) {
+                    if (fi6Var3 != fi6Var) {
+                        List list = jfc.O;
+                        int indexOf = list.indexOf(fi6Var2.f);
+                        int indexOf2 = list.indexOf(fi6Var3.f);
+                        if (indexOf >= 0) {
+                            if (indexOf2 >= 0) {
+                                break;
+                            }
+                        } else if (indexOf2 < 0) {
+                            int i3 = fi6Var2.k;
+                            int i4 = fi6Var3.k;
+                            if (i3 == i4) {
+                                break;
+                            } else if (i3 <= i4) {
+                                if (i3 >= i4) {
+                                }
+                            }
+                        }
+                    }
+                    break;
+                }
+                break;
         }
+        return -1;
     }
 }

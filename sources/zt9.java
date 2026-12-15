@@ -1,125 +1,48 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Region;
+import android.view.View;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class zt9 extends MetricAffectingSpan {
-    public final cu9 a;
-    public final int b;
-    public final boolean c;
-    public boolean d;
-    public int e;
+public final class zt9 {
+    public float a;
+    public boolean b;
+    public float c;
+    public float d;
+    public float e;
+    public ValueAnimator f;
+    private final Path g = new Path();
 
-    public zt9(cu9 cu9Var, int i, boolean z) {
-        this.a = cu9Var;
-        this.b = i;
-        this.c = z;
-    }
-
-    public final void a(TextPaint textPaint) {
-        Typeface q1;
-        int M;
-        int u0;
-        int i = this.b;
-        int i2 = i & 15;
-        if (i2 == 8) {
-            q1 = Typeface.MONOSPACE;
-        } else if (i2 == 11) {
-            q1 = bm.o();
-        } else if (i2 >= 1 && i2 <= 6) {
-            q1 = TLObject.hasFlag(i, 32) ? bm.q1("fonts/rmediumitalic.ttf") : bm.o();
-        } else if (TLObject.hasFlag(i, 256)) {
-            q1 = Typeface.MONOSPACE;
-        } else {
-            boolean hasFlag = TLObject.hasFlag(i, 16);
-            boolean z = TLObject.hasFlag(i, 32) || i2 == 12;
-            q1 = hasFlag ? z ? bm.q1("fonts/rmediumitalic.ttf") : bm.o() : z ? bm.q1("fonts/ritalic.ttf") : null;
-        }
-        if (q1 != null) {
-            textPaint.setTypeface(q1);
-        }
-        int i3 = goa.S0;
-        if (i2 != 14 || !this.d) {
-            switch (i2) {
-                case 1:
-                    M = bm.M(i3 + 4);
-                    break;
-                case 2:
-                    M = bm.M(i3 + 2);
-                    break;
-                case 3:
-                    M = bm.M(i3 + 1);
-                    break;
-                case 4:
-                case 5:
-                case 6:
-                    M = bm.M(i3);
-                    break;
-                case 7:
-                case 13:
-                    M = bm.M(i3 - 2);
-                    break;
-                case 8:
-                    int i4 = i3 - 2;
-                    M = bm.M(Math.max(Math.min(10, i4), i4 - this.e));
-                    break;
-                case 9:
-                case 11:
-                case 12:
-                    M = bm.M(i3 - 2);
-                    break;
-                case 10:
-                    M = bm.M(i3 - 2);
-                    break;
-                case 14:
-                    M = bm.M(Math.max(8, i3 - 2));
-                    break;
-                case 15:
-                    M = bm.M(i3 - 2);
-                    break;
-                default:
-                    M = bm.M(i3);
-                    break;
-            }
-        } else {
-            M = bm.M(i3);
-        }
-        if (TLObject.hasFlag(i, 6144)) {
-            M -= bm.M(4.0f);
-        }
-        textPaint.setTextSize(M);
-        if (!this.c) {
-            textPaint.setFlags(TLObject.setFlag(TLObject.setFlag(textPaint.getFlags(), 8, TLObject.hasFlag(i, 64)), 16, TLObject.hasFlag(i, 128)));
-            if (i2 != 8) {
-                cu9 cu9Var = this.a;
-                if (i2 == 11) {
-                    u0 = cyb.u0(cu9Var.D() ? cyb.Nb : cyb.Hd, cu9Var.D);
-                } else if (i2 == 10) {
-                    u0 = cyb.p1(0.5f, cyb.u0(cu9Var.D() ? cyb.Qc : cyb.Pc, cu9Var.D));
-                } else {
-                    u0 = cyb.u0(cu9Var.D() ? cyb.Qc : cyb.Pc, cu9Var.D);
-                }
-                textPaint.setColor(u0);
-            }
-        }
-        if (TLObject.hasFlag(i, TLObject.FLAG_12)) {
-            textPaint.baselineShift -= bm.M(6.0f);
-        } else if (TLObject.hasFlag(i, 2048)) {
-            textPaint.baselineShift = bm.M(2.0f) + textPaint.baselineShift;
+    public final void a(Canvas canvas) {
+        if (this.a > 0.0f) {
+            this.g.rewind();
+            this.g.addCircle(this.c, this.d, this.e * this.a, Path.Direction.CW);
+            canvas.clipPath(this.g, Region.Op.DIFFERENCE);
         }
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        a(textPaint);
+    public final boolean b() {
+        return this.b && this.a >= 1.0f;
     }
 
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        a(textPaint);
+    public final void c(View view, float f, float f2, float f3, float f4) {
+        if (this.b || this.f != null) {
+            return;
+        }
+        this.c = f;
+        this.d = f2;
+        this.e = (float) Math.sqrt((f4 * f4) + (f3 * f3));
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.f = ofFloat;
+        ofFloat.setDuration((long) Utilities.i(this.e * 0.3f, 550.0f, 250.0f));
+        this.f.setInterpolator(f73.j);
+        this.f.addUpdateListener(new fl(this, view, (byte) 29));
+        this.f.addListener(new a98((Object) this, (Object) view, (byte) 12));
+        this.f.start();
     }
 }

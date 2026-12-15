@@ -2,7 +2,7 @@
 
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zo3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -22,12 +22,12 @@ public final /* synthetic */ class zo3 implements Runnable {
                 jp3[] jp3VarArr = DictationAsr.a;
                 jp3 jp3Var = (jp3) lp3Var.b;
                 if (DictationAsr.i(jp3Var) != 0) {
-                    DictationAsr.g0(jp3Var);
+                    DictationAsr.h0(jp3Var);
                     break;
                 }
                 break;
             default:
-                DictationAsr.B0((jp3) lp3Var.b, false, new if6());
+                DictationAsr.C0((jp3) lp3Var.b, false, new jf6());
                 break;
         }
     }

@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzo extends zpb implements gw4 {
+final class zzo extends dqb implements hw4 {
     int zza;
     final /* synthetic */ zzq zzb;
     final /* synthetic */ long zzc;
@@ -24,24 +24,24 @@ final class zzo extends zpb implements gw4 {
         return zzoVar;
     }
 
-    @Override // gw4
+    @Override // hw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzo) create((zzgr) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((zzo) create((zzgr) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        a9f.b(obj);
+        c9f.b(obj);
         if (i == 0) {
             zzn zznVar = new zzn(this.zzb, (zzgr) this.zze, this.zzc, this.zzd, null);
             this.zza = 1;
-            Object b = vpe.b(zznVar, this);
+            Object b = xpe.b(zznVar, this);
             m03 m03Var = m03.a;
             if (b == m03Var) {
                 return m03Var;
             }
         }
-        return mjc.a;
+        return ojc.a;
     }
 }

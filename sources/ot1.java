@@ -9,9 +9,9 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ot1 implements id9 {
+public final class ot1 implements jd9 {
     public final /* synthetic */ gw1 a;
 
     public ot1(gw1 gw1Var) {
@@ -22,27 +22,27 @@ public final class ot1 implements id9 {
     
         if (r4 == null) goto L24;
      */
-    @Override // id9
+    @Override // jd9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void m(View view, xd9 xd9Var, boolean z, boolean z2) {
+    public final void m(View view, yd9 yd9Var, boolean z, boolean z2) {
         TLRPC.Document e;
         HashSet hashSet;
         int i;
         int i2;
-        ab7 ab7Var;
+        bb7 bb7Var;
         TLRPC.Message message;
         gw1 gw1Var = this.a;
         nt1 nt1Var = gw1Var.Yb;
         SparseArray[] sparseArrayArr = gw1Var.o6;
         if (nt1Var != null) {
             if (gw1Var.a() == gw1Var.getUserConfig().e() && !gw1Var.getUserConfig().p()) {
-                new rt8((e) gw1Var, 24, true).show();
+                new st8((e) gw1Var, 24, true).show();
                 gw1Var.K5(false);
                 return;
             }
-            boolean contains = gw1Var.Yb.getSelectedReactions().contains(xd9Var);
+            boolean contains = gw1Var.Yb.getSelectedReactions().contains(yd9Var);
             HashSet hashSet2 = new HashSet();
             int i3 = 0;
             boolean z3 = false;
@@ -54,12 +54,12 @@ public final class ot1 implements id9 {
                 int i5 = i4;
                 int i6 = 0;
                 while (i6 < sparseArrayArr[i3].size()) {
-                    ab7 ab7Var2 = (ab7) sparseArrayArr[i3].valueAt(i6);
-                    if (ab7Var2.B2()) {
-                        va7 r7 = gw1Var.r7(ab7Var2);
+                    bb7 bb7Var2 = (bb7) sparseArrayArr[i3].valueAt(i6);
+                    if (bb7Var2.B2()) {
+                        wa7 r7 = gw1Var.r7(bb7Var2);
                         if (r7 != null && !hashSet2.contains(Long.valueOf(r7.a))) {
                             hashSet2.add(Long.valueOf(r7.a));
-                            ab7Var2 = r7.c();
+                            bb7Var2 = r7.c();
                         }
                         hashSet = hashSet2;
                         i = i3;
@@ -68,13 +68,13 @@ public final class ot1 implements id9 {
                         i3 = i;
                         hashSet2 = hashSet;
                     }
-                    if (ab7Var2.w2(xd9Var) == contains) {
+                    if (bb7Var2.w2(yd9Var) == contains) {
                         int i7 = i3;
-                        ab7Var = ab7Var2;
+                        bb7Var = bb7Var2;
                         i2 = i6;
                         i = i7;
                         hashSet = hashSet2;
-                        gw1Var.tb(gw1Var.K6(ab7Var2.f1(), false), ab7Var, null, null, 0.0f, 0.0f, xd9Var, false, false, false, true);
+                        gw1Var.tb(gw1Var.K6(bb7Var2.f1(), false), bb7Var, null, null, 0.0f, 0.0f, yd9Var, false, false, false, true);
                         if (!contains) {
                             i5++;
                         }
@@ -82,32 +82,32 @@ public final class ot1 implements id9 {
                         hashSet = hashSet2;
                         i = i3;
                         i2 = i6;
-                        ab7Var = ab7Var2;
+                        bb7Var = bb7Var2;
                     }
-                    if (ab7Var.k != null) {
+                    if (bb7Var.k != null) {
                         boolean z7 = gw1Var.D0.O;
                         if (z7) {
-                            ab7 ab7Var3 = (ab7) gw1Var.G6[0].get(ab7Var.f1());
-                            if (ab7Var3 != null && (message = ab7Var3.k) != null) {
-                                message.reactions = ab7Var.k.reactions;
+                            bb7 bb7Var3 = (bb7) gw1Var.G6[0].get(bb7Var.f1());
+                            if (bb7Var3 != null && (message = bb7Var3.k) != null) {
+                                message.reactions = bb7Var.k.reactions;
                             }
                         } else if (!z7 && gw1Var.F3 != null) {
                             z5 = true;
                         }
                     }
-                    if (gw1Var.D0.O && !ab7Var.w2(gw1Var.F3)) {
-                        va7 r72 = gw1Var.r7(ab7Var);
+                    if (gw1Var.D0.O && !bb7Var.w2(gw1Var.F3)) {
+                        wa7 r72 = gw1Var.r7(bb7Var);
                         if (r72 != null) {
                             ArrayList arrayList = r72.d;
                             for (int i8 = 0; i8 < arrayList.size(); i8++) {
-                                gw1Var.getMediaDataController().Q1(((ab7) arrayList.get(i8)).f1());
+                                gw1Var.getMediaDataController().Q1(((bb7) arrayList.get(i8)).f1());
                             }
                         } else {
-                            gw1Var.getMediaDataController().Q1(ab7Var.f1());
+                            gw1Var.getMediaDataController().Q1(bb7Var.f1());
                         }
-                        pj7 pj7Var = gw1Var.b4;
-                        if (pj7Var != null) {
-                            pj7Var.f();
+                        qj7 qj7Var = gw1Var.b4;
+                        if (qj7Var != null) {
+                            qj7Var.f();
                         }
                         z5 = true;
                         z6 = true;
@@ -126,10 +126,10 @@ public final class ot1 implements id9 {
             }
             gw1Var.K5(true);
             if (i4 > 0) {
-                long j = xd9Var.g;
-                int i9 = dlc.t0;
+                long j = yd9Var.g;
+                int i9 = glc.t0;
                 if (j == 0) {
-                    TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) py6.d0(i9).r.get(xd9Var.f);
+                    TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) qy6.d0(i9).r.get(yd9Var.f);
                     if (tL_availableReaction == null) {
                         return;
                     } else {
@@ -145,26 +145,26 @@ public final class ot1 implements id9 {
         }
     }
 
-    @Override // id9
+    @Override // jd9
     public final boolean n() {
         return true;
     }
 
-    @Override // id9
+    @Override // jd9
     public final boolean o() {
         return false;
     }
 
-    @Override // id9
+    @Override // jd9
     public final boolean y() {
         return false;
     }
 
-    @Override // id9
+    @Override // jd9
     public final void u() {
     }
 
-    @Override // id9
+    @Override // jd9
     public final void t(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

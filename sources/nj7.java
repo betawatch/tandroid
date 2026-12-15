@@ -1,24 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class nj7 extends fic {
-    public static final /* synthetic */ int b = 0;
+public final class nj7 implements gi3 {
+    public final /* synthetic */ qj7 a;
 
-    static {
-        fic.h(new nj7());
+    public nj7(qj7 qj7Var) {
+        this.a = qj7Var;
     }
 
-    @Override // fic
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
-        ((oj7) view).a((pfb) gicVar.H);
+    @Override // gi3
+    public final void k(ki3 ki3Var) {
+        qj7 qj7Var = this.a;
+        gw1 gw1Var = qj7Var.f;
+        if (mj7.s1(qj7Var.r).O1().J(ki3Var.getDialogId())) {
+            gw1Var.getOrCreateStoryViewer().getClass();
+            gw1Var.getOrCreateStoryViewer().H(qj7Var.c, ki3Var.getDialogId(), kgb.a((eg9) ki3Var.getParent()));
+        }
     }
 
-    @Override // fic
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        return new oj7(context, yxbVar);
+    @Override // gi3
+    public final boolean l() {
+        return false;
+    }
+
+    @Override // gi3
+    public final void o(ki3 ki3Var) {
+    }
+
+    @Override // gi3
+    public final void r() {
+    }
+
+    @Override // gi3
+    public final void v(ki3 ki3Var) {
+    }
+
+    @Override // gi3
+    public final void w(ki3 ki3Var) {
     }
 }

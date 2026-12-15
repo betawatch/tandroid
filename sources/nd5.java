@@ -1,20 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class nd5 extends ve3 {
-    public final /* synthetic */ uf5 F;
+import android.graphics.Canvas;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.LaunchActivity;
 
-    public nd5(uf5 uf5Var) {
-        this.F = uf5Var;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class nd5 extends eg9 {
+    public final /* synthetic */ vf5 g3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nd5(vf5 vf5Var, LaunchActivity launchActivity) {
+        super(launchActivity, null);
+        this.g3 = vf5Var;
     }
 
-    @Override // ve3
-    public final void P(eh9 eh9Var) {
-        uf5 uf5Var = this.F;
-        uf5Var.F1.invalidate();
-        uf5Var.P3.invalidate();
-        uf5Var.b.invalidate();
-        uf5Var.A1();
+    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        ag5 ag5Var = (ag5) view;
+        vf5 vf5Var = this.g3;
+        ef5 ef5Var = vf5Var.F1;
+        rd5 rd5Var = vf5Var.P3;
+        if (rd5Var.r == null && !vf5Var.z4.k()) {
+            ag5Var.setAlpha(1.0f);
+            ag5Var.setTranslationX(0.0f);
+            ag5Var.setTranslationY(0.0f);
+        }
+        nd5 nd5Var = vf5Var.a4;
+        ag5Var.getClass();
+        nd5Var.getClass();
+        if (RecyclerView.T(ag5Var) == -1 && ag5Var.getRenderer() != null) {
+            return true;
+        }
+        if (ag5Var.getTranslationY() == 0.0f || ag5Var.getRenderer() == null || ag5Var.getRenderer().c == null) {
+            return super.drawChild(canvas, view, j);
+        }
+        float top = ef5Var.getTop() - getTop();
+        float measuredHeight = ef5Var.getMeasuredHeight() + top;
+        float f = rd5Var.c;
+        canvas.save();
+        float f2 = 1.0f - f;
+        canvas.clipRect(0.0f, top * f2, getMeasuredWidth(), (getMeasuredHeight() * f) + (measuredHeight * f2));
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 }

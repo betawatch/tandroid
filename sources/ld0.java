@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ld0 implements fw2 {
     public final /* synthetic */ byte a;
@@ -41,9 +41,9 @@ public final /* synthetic */ class ld0 implements fw2 {
                 }
                 break;
             case 1:
-                xmc xmcVar = (xmc) obj2;
+                zmc zmcVar = (zmc) obj2;
                 if (((qj0) obj3).a == 0) {
-                    bm.f3(new so0(xmcVar, b2));
+                    bm.f3(new so0(zmcVar, b2));
                     break;
                 }
                 break;
@@ -55,19 +55,19 @@ public final /* synthetic */ class ld0 implements fw2 {
                 }
                 break;
             case 3:
-                ((ykb) obj3).p0((qf8) obj2, (Integer) obj);
+                ((blb) obj3).p0((rf8) obj2, (Integer) obj);
                 break;
             case 4:
-                yz4 yz4Var = (yz4) obj2;
+                zz4 zz4Var = (zz4) obj2;
                 int i = ((qj0) obj3).a;
                 z = i == 0;
-                bm.f3(new hy6((Object) yz4Var, z, (Object) (z ? null : mj0.i(i)), (byte) 26));
+                bm.f3(new iy6((Object) zz4Var, z, (Object) (z ? null : mj0.i(i)), (byte) 26));
                 break;
             default:
                 xg2 xg2Var = (xg2) obj2;
                 int i2 = ((qj0) obj3).a;
                 z = i2 == 0;
-                bm.f3(new hy6((Object) xg2Var, z, (Object) (z ? null : mj0.i(i2)), (byte) 27));
+                bm.f3(new iy6((Object) xg2Var, z, (Object) (z ? null : mj0.i(i2)), (byte) 27));
                 break;
         }
     }

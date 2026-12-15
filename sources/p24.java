@@ -1,23 +1,23 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class p24 implements View.OnFocusChangeListener {
-    public final /* synthetic */ o54 a;
+public final class p24 extends d54 {
+    public final /* synthetic */ p54 I;
 
-    public p24(o54 o54Var) {
-        this.a = o54Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p24(p54 p54Var, Context context) {
+        super(p54Var, context, 1);
+        this.I = p54Var;
     }
 
-    @Override // android.view.View.OnFocusChangeListener
-    public final void onFocusChange(View view, boolean z) {
-        if (z) {
-            String[] G0 = bm.G0();
-            o54 o54Var = this.a;
-            o54Var.X0 = G0;
-            py6.d0(o54Var.d1).O(o54Var.X0, false);
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if (f != getTranslationY()) {
+            super.setTranslationY(f);
+            this.I.K.invalidate();
         }
     }
 }

@@ -11,13 +11,13 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public abstract class jn extends LinearLayout {
     public static final Comparator r = Comparator$-EL.thenComparingInt(Comparator$-CC.comparingInt(new hn((byte) 0)), new hn((byte) 1));
     public final HashMap a;
     public final ArrayList b;
-    public final rd6 c;
+    public final sd6 c;
     public boolean d;
     public int e;
     public int f;
@@ -28,7 +28,7 @@ public abstract class jn extends LinearLayout {
         super(context);
         this.a = new HashMap();
         this.b = new ArrayList();
-        this.c = new rd6(new m0(this, (byte) 18), f73.h, 420L);
+        this.c = new sd6(new m0(this, (byte) 18), f73.h, 420L);
     }
 
     public final void a() {
@@ -52,15 +52,15 @@ public abstract class jn extends LinearLayout {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            od6 od6Var = (od6) obj;
-            View view = ((in) od6Var.a).a;
-            RectF b = od6Var.b();
+            pd6 pd6Var = (pd6) obj;
+            View view = ((in) pd6Var.a).a;
+            RectF b = pd6Var.b();
             if (getOrientation() == 1) {
                 view.setTranslationY((getPaddingTop() + b.top) - view.getTop());
             } else {
                 view.setTranslationX((getPaddingLeft() + b.left) - view.getLeft());
             }
-            g(view, od6Var.c());
+            g(view, pd6Var.c());
         }
         float f = getMetadata().g.a;
         if (this.n != f) {
@@ -98,7 +98,7 @@ public abstract class jn extends LinearLayout {
         return this.c.b.size();
     }
 
-    public qd6 getMetadata() {
+    public rd6 getMetadata() {
         return this.c.d;
     }
 

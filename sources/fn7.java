@@ -1,30 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.io.Closeable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public enum fn7 {
-    c(new int[]{0, 0, 0}, 0),
-    d(new int[]{10, 12, 14}, 1),
-    e(new int[]{9, 11, 13}, 2),
-    f(new int[]{0, 0, 0}, 3),
-    h(new int[]{8, 16, 16}, 4),
-    n(new int[]{0, 0, 0}, 7),
-    r(new int[]{8, 10, 12}, 8),
-    s(new int[]{0, 0, 0}, 5),
-    w(new int[]{0, 0, 0}, 9),
-    x(new int[]{8, 10, 12}, 13);
+public abstract class fn7 implements Closeable, x96 {
+    public static final s33 e = new s33("MobileVisionBase", "", (byte) 1);
+    public final AtomicBoolean a = new AtomicBoolean(false);
+    public final lp6 b;
+    public final CancellationTokenSource c;
+    public final Executor d;
 
-    public final int[] a;
-    public final byte b;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    fn7(int[] iArr, int i) {
-        this.a = iArr;
-        this.b = i;
+    public fn7(lp6 lp6Var, Executor executor) {
+        this.b = lp6Var;
+        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        this.c = cancellationTokenSource;
+        this.d = executor;
+        ((AtomicInteger) lp6Var.b).incrementAndGet();
+        lp6Var.a(executor, ird.a, cancellationTokenSource.getToken()).addOnFailureListener(aif.f);
     }
 
-    public final int a(foc focVar) {
-        byte b = focVar.a;
-        return this.a[b <= 9 ? (char) 0 : b <= 26 ? (char) 1 : (char) 2];
+    public final synchronized Task c(tw5 tw5Var) {
+        if (this.a.get()) {
+            return Tasks.forException(new bn7("This detector is already closed!", 14));
+        }
+        if (tw5Var.b < 32 || tw5Var.c < 32) {
+            return Tasks.forException(new bn7("InputImage width and height should be at least 32!", 3));
+        }
+        return this.b.a(this.d, new wta(this, tw5Var), this.c.getToken());
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @n08(o96.ON_DESTROY)
+    public synchronized void close() {
+        if (!this.a.getAndSet(true)) {
+            this.c.cancel();
+            this.b.g(this.d);
+        }
     }
 }

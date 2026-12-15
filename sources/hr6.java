@@ -1,27 +1,18 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class hr6 extends n3 {
-    public final /* synthetic */ Map.Entry b;
-    public final /* synthetic */ kr6 c;
+public final class hr6 implements dw4 {
+    public final /* synthetic */ xl4 a;
+    public final /* synthetic */ Object b;
 
-    public hr6(Map.Entry entry, kr6 kr6Var) {
-        super((byte) 0, false);
-        this.b = entry;
-        this.c = kr6Var;
+    public hr6(xl4 xl4Var, Object obj) {
+        this.a = xl4Var;
+        this.b = obj;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b.getKey();
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        Map.Entry entry = this.b;
-        return this.c.e(entry.getKey(), entry.getValue());
+    @Override // dw4
+    public final Object apply(Object obj) {
+        return ((dw4) this.a.b).apply(obj);
     }
 }

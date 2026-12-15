@@ -28,15 +28,15 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public abstract class dd1 extends FrameLayout {
     public final RectF A0;
     public final RectF B0;
     public boolean C0;
-    public tub D0;
+    public vub D0;
     public final Paint E;
-    public tub E0;
+    public vub E0;
     public final LinearGradient F;
     private Path F0;
     public final Matrix G;
@@ -49,9 +49,9 @@ public abstract class dd1 extends FrameLayout {
     private final Path J0;
     public final FrameLayout K;
     public boolean K0;
-    public final mwa L;
+    public final nwa L;
     public int L0;
-    public final d46 M;
+    public final e46 M;
     public final gn M0;
     public zc1 N;
     public Paint N0;
@@ -68,13 +68,13 @@ public abstract class dd1 extends FrameLayout {
     public gn0 U;
     public int V;
     public boolean W;
-    public yxb a;
+    public ayb a;
     public boolean a0;
     public final FrameLayout b;
     public int b0;
-    public final unb c;
+    public final xnb c;
     public int c0;
-    public final unb d;
+    public final xnb d;
     public final vc1 d0;
     public final Paint e;
     public boolean e0;
@@ -84,8 +84,8 @@ public abstract class dd1 extends FrameLayout {
     public final Drawable h;
     public tm0 h0;
     public rm0 i0;
-    public xmc j0;
-    public xmc k0;
+    public zmc j0;
+    public zmc k0;
     public ObjectAnimator l0;
     public boolean m0;
     public final lp2 n;
@@ -108,12 +108,12 @@ public abstract class dd1 extends FrameLayout {
     public boolean y0;
     public final RectF z0;
 
-    public dd1(Context context, FrameLayout frameLayout, mwa mwaVar, FrameLayout frameLayout2, yxb yxbVar, cn0 cn0Var) {
+    public dd1(Context context, FrameLayout frameLayout, nwa nwaVar, FrameLayout frameLayout2, ayb aybVar, cn0 cn0Var) {
         super(context);
-        unb unbVar = new unb();
-        this.c = unbVar;
-        unb unbVar2 = new unb();
-        this.d = unbVar2;
+        xnb xnbVar = new xnb();
+        this.c = xnbVar;
+        xnb xnbVar2 = new xnb();
+        this.d = xnbVar2;
         Paint paint = new Paint(1);
         this.e = paint;
         Paint paint2 = new Paint(1);
@@ -126,7 +126,7 @@ public abstract class dd1 extends FrameLayout {
         Paint paint3 = new Paint(3);
         this.J = paint3;
         this.O = -4;
-        this.V = dlc.t0;
+        this.V = glc.t0;
         this.d0 = new vc1(this, b);
         this.f0 = new e61(this, 1.0f, 3.0f);
         this.n0 = new vc1(this, (byte) 1);
@@ -138,29 +138,29 @@ public abstract class dd1 extends FrameLayout {
         this.B0 = new RectF();
         this.J0 = new Path();
         this.M0 = new gn(500L, this, f73Var);
-        this.a = yxbVar;
+        this.a = aybVar;
         this.K = frameLayout;
-        this.L = mwaVar;
+        this.L = nwaVar;
         this.b = frameLayout2;
         this.P = cn0Var;
         this.S = new gn0(cn0Var, this, 0, !g());
         this.T = new gn0(cn0Var, this, 8, false);
         this.R = new gn0(cn0Var, this, 9, false);
-        unbVar.l = true;
-        int i = cyb.X5;
+        xnbVar.l = true;
+        int i = eyb.X5;
         float f = 0.0f;
-        unbVar.a = new wc1(yxbVar, i, f, b);
-        unbVar.a();
-        unbVar.g.setColor(0);
-        unbVar.invalidateSelf();
-        unbVar2.l = true;
-        unbVar2.a = new wc1(yxbVar, i, f, (byte) 1);
-        unbVar2.a();
-        unbVar2.g.setColor(0);
-        unbVar2.invalidateSelf();
+        xnbVar.a = new wc1(aybVar, i, f, b);
+        xnbVar.a();
+        xnbVar.g.setColor(0);
+        xnbVar.invalidateSelf();
+        xnbVar2.l = true;
+        xnbVar2.a = new wc1(aybVar, i, f, (byte) 1);
+        xnbVar2.a();
+        xnbVar2.g.setColor(0);
+        xnbVar2.invalidateSelf();
         paint.setColor(TLObject.FLAG_31);
-        this.M = new d46(frameLayout, false, new ah2(this, (byte) 11));
-        xc1 xc1Var = new xc1(this, context, mwaVar, getEditTextStyle(), new s83(), yxbVar, cn0Var);
+        this.M = new e46(frameLayout, false, new ah2(this, (byte) 11));
+        xc1 xc1Var = new xc1(this, context, nwaVar, getEditTextStyle(), new s83(), aybVar, cn0Var);
         this.f = xc1Var;
         xc1Var.a0 = true;
         xc1Var.getEditText().addTextChangedListener(new aj());
@@ -171,10 +171,10 @@ public abstract class dd1 extends FrameLayout {
         xc1Var.getEditText().setSupportRtlHint(true);
         this.Q = new gn0(cn0Var, xc1Var.getEditText(), g() ? 1 : 2, false);
         xc1Var.getEditText().setHintColor(-1);
-        xc1Var.getEditText().s(hi6.M0(2131754447, null), false);
+        xc1Var.getEditText().s(ii6.M0(2131754447, null), false);
         paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
         xc1Var.getEditText().setTranslationX(bm.M(-26.0f));
-        boolean z = this instanceof gk8;
+        boolean z = this instanceof hk8;
         if (z) {
             xc1Var.getEditText().setGravity(48);
         }
@@ -183,14 +183,14 @@ public abstract class dd1 extends FrameLayout {
         xc1Var.setTranslationY(bm.M(z ? 1.0f : -1.0f));
         xc1Var.getEditText().addTextChangedListener(new yc1(this));
         xc1Var.getEditText().setLinkTextColor(-1);
-        addView(xc1Var, h3f.d(-1, -2.0f, (z ? 48 : 80) | 7, 12.0f, 8.0f, b() + 12, 8.0f));
+        addView(xc1Var, j3f.d(-1, -2.0f, (z ? 48 : 80) | 7, 12.0f, 8.0f, b() + 12, 8.0f));
         ad1 ad1Var = new ad1(context);
         this.r = ad1Var;
-        r9f.b(ad1Var, 0.05f, 1.25f);
+        t9f.b(ad1Var, 0.05f, 1.25f);
         Drawable mutate = context.getResources().getDrawable(R.drawable.input_done).mutate();
         this.h = mutate;
-        ezb.x(this, mutate, cyb.O5, null, PorterDuff.Mode.SRC_IN);
-        lp2 lp2Var = new lp2(cyb.H(bm.M(18.0f), cyb.u0(cyb.ig, yxbVar)), mutate, 0, bm.M(1.0f));
+        gzb.x(this, mutate, eyb.O5, null, PorterDuff.Mode.SRC_IN);
+        lp2 lp2Var = new lp2(eyb.H(bm.M(18.0f), eyb.u0(eyb.ig, aybVar)), mutate, 0, bm.M(1.0f));
         this.n = lp2Var;
         int M = bm.M(36.0f);
         int M2 = bm.M(36.0f);
@@ -198,11 +198,11 @@ public abstract class dd1 extends FrameLayout {
         lp2Var.n = M2;
         ad1Var.setImageDrawable(lp2Var);
         ad1Var.setScaleType(ImageView.ScaleType.CENTER);
-        ad1Var.setContentDescription(hi6.M0(2131751313, null));
+        ad1Var.setContentDescription(ii6.M0(2131751313, null));
         ad1Var.setAlpha(0.0f);
         ad1Var.setVisibility(8);
         ad1Var.setOnClickListener(new x81(this, (byte) 4));
-        addView(ad1Var, h3f.d(44, 44.0f, (z ? 48 : 80) | 5, 8.0f, 8.0f, 8.0f, 8.0f));
+        addView(ad1Var, j3f.d(44, 44.0f, (z ? 48 : 80) | 5, 8.0f, 8.0f, 8.0f, 8.0f));
         jo joVar = new jo(context, false, true, true);
         this.w = joVar;
         joVar.setGravity(17);
@@ -213,8 +213,8 @@ public abstract class dd1 extends FrameLayout {
         FrameLayout frameLayout3 = new FrameLayout(context);
         this.s = frameLayout3;
         frameLayout3.setTranslationX(bm.M(2.0f));
-        frameLayout3.addView(joVar, h3f.e(52, 16, (z ? 48 : 80) | 5));
-        addView(frameLayout3, h3f.d(52, 16.0f, (z ? 48 : 80) | 5, 0.0f, z ? 50 : 0, 0.0f, z ? 0 : 50));
+        frameLayout3.addView(joVar, j3f.e(52, 16, (z ? 48 : 80) | 5));
+        addView(frameLayout3, j3f.d(52, 16.0f, (z ? 48 : 80) | 5, 0.0f, z ? 50 : 0, 0.0f, z ? 0 : 50));
         paint2.setShader(linearGradient);
         paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
     }
@@ -275,22 +275,22 @@ public abstract class dd1 extends FrameLayout {
         int e = (int) this.v0.e(false, f7);
         if (e != this.w0) {
             r(e);
-            xmc xmcVar = this.j0;
-            if (xmcVar != null) {
-                xmcVar.a(Integer.valueOf(e));
+            zmc zmcVar = this.j0;
+            if (zmcVar != null) {
+                zmcVar.a(Integer.valueOf(e));
             }
             this.w0 = M;
         }
         y();
         int M2 = bm.M(7.0f);
         int M3 = bm.M(8.0f);
-        boolean z = this instanceof gk8;
+        boolean z = this instanceof hk8;
         RectF rectF4 = this.B0;
         RectF rectF5 = this.A0;
         if (z) {
             if (!this.K0) {
                 float U1 = bm.U1(bm.O(-1.0f), bm.O(1.0f), this.o0);
-                xw3 editText = xc1Var.getEditText();
+                yw3 editText = xc1Var.getEditText();
                 this.x0 = U1;
                 editText.setTranslationY(U1);
             }
@@ -303,7 +303,7 @@ public abstract class dd1 extends FrameLayout {
             f = 82.0f;
             float U12 = (bm.U1(bm.O(1.0f), bm.O(-1.0f), this.o0) + f7) - e;
             if (Math.abs(this.x0 - U12) >= 1.0f && !this.K0) {
-                xw3 editText2 = xc1Var.getEditText();
+                yw3 editText2 = xc1Var.getEditText();
                 this.x0 = U12;
                 editText2.setTranslationY(U12);
             }
@@ -318,7 +318,7 @@ public abstract class dd1 extends FrameLayout {
         if (tm0Var != null) {
             if (this.i0 == null) {
                 rm0 c = tm0Var.c(this, null, false);
-                c.q(q4e.i(this.a));
+                c.q(s4e.i(this.a));
                 c.r(bm.M(5.0f));
                 c.s(bm.M(22.0f));
                 this.i0 = c;
@@ -381,7 +381,7 @@ public abstract class dd1 extends FrameLayout {
         }
         dd1Var.n();
         if (d2 > 0.0f) {
-            canvas2.saveLayerAlpha(rectF, rv7.d4, 31);
+            canvas2.saveLayerAlpha(rectF, sv7.d4, 31);
         }
         if (!dd1Var.C0 || (gn0Var = dd1Var.T) == null || (gn0Var2 = dd1Var.R) == null) {
             i2 = i;
@@ -410,7 +410,7 @@ public abstract class dd1 extends FrameLayout {
                 i2 = i;
                 i3 = 3;
                 rectF2 = rectF;
-                canvas.saveLayerAlpha(rectF.left, rectF.top, rectF.right, rectF.bottom, rv7.d4, 31);
+                canvas.saveLayerAlpha(rectF.left, rectF.top, rectF.right, rectF.bottom, sv7.d4, 31);
                 canvas2 = canvas;
             } else {
                 paint = c3;
@@ -430,10 +430,10 @@ public abstract class dd1 extends FrameLayout {
             Path.Direction direction = Path.Direction.CW;
             path2.addRoundRect(rectF2, X12, X12, direction);
             canvas2.clipPath(dd1Var.F0);
-            tub tubVar = dd1Var.D0;
-            if (tubVar != null) {
-                tubVar.p = (int) (rectF2.width() - bm.M(40.0f));
-                tubVar.c(rectF2.left + bm.M(20.0f), f11 + bm.M(22.0f), 1.0f, -1, canvas2);
+            vub vubVar = dd1Var.D0;
+            if (vubVar != null) {
+                vubVar.p = (int) (rectF2.width() - bm.M(40.0f));
+                vubVar.c(rectF2.left + bm.M(20.0f), f11 + bm.M(22.0f), 1.0f, -1, canvas2);
             }
             Path path3 = dd1Var.H0;
             if (path3 == null) {
@@ -470,10 +470,10 @@ public abstract class dd1 extends FrameLayout {
                 canvas2.restore();
                 canvas2.restore();
             }
-            tub tubVar2 = dd1Var.E0;
-            if (tubVar2 != null) {
-                tubVar2.p = (int) (rectF2.width() - bm.M(40.0f));
-                tubVar2.c(rectF2.left + bm.M(20.0f), f11 + bm.M(40.0f), 1.0f, -1, canvas2);
+            vub vubVar2 = dd1Var.E0;
+            if (vubVar2 != null) {
+                vubVar2.p = (int) (rectF2.width() - bm.M(40.0f));
+                vubVar2.c(rectF2.left + bm.M(20.0f), f11 + bm.M(40.0f), 1.0f, -1, canvas2);
             }
         }
         super.dispatchDraw(canvas);
@@ -481,7 +481,7 @@ public abstract class dd1 extends FrameLayout {
             int i4 = dd1Var.L0;
             float M6 = i4 == Integer.MAX_VALUE ? rectF2.right - bm.M(20.0f) : i4 == Integer.MIN_VALUE ? rectF2.left + bm.M(20.0f) : i4;
             float M7 = rectF2.bottom - bm.M(20.0f);
-            float max2 = Math.max(Math.max(l4f.a(rectF2.left, rectF2.top, M6, M7), l4f.a(rectF2.left, rectF2.bottom, M6, M7)), Math.max(l4f.a(rectF2.right, rectF2.top, M6, M7), l4f.a(rectF2.right, rectF2.bottom, M6, M7))) * d2;
+            float max2 = Math.max(Math.max(n4f.a(rectF2.left, rectF2.top, M6, M7), n4f.a(rectF2.left, rectF2.bottom, M6, M7)), Math.max(n4f.a(rectF2.right, rectF2.top, M6, M7), n4f.a(rectF2.right, rectF2.bottom, M6, M7))) * d2;
             if (dd1Var.N0 == null) {
                 Paint paint6 = new Paint(i2);
                 dd1Var.N0 = paint6;
@@ -512,7 +512,7 @@ public abstract class dd1 extends FrameLayout {
             canvas2.drawRoundRect(rectF2, f2, f2, dd1Var.N0);
             canvas2.restore();
             canvas2.restore();
-            canvas2.saveLayerAlpha(rectF2, rv7.d4, 31);
+            canvas2.saveLayerAlpha(rectF2, sv7.d4, 31);
             dd1Var.j(canvas2, rectF2);
             dd1Var.R0.reset();
             dd1Var.R0.postTranslate(M6, M7);
@@ -522,7 +522,7 @@ public abstract class dd1 extends FrameLayout {
             canvas2.drawRoundRect(rectF2, f2, f2, dd1Var.P0);
             canvas2.restore();
             canvas2.restore();
-            if (!(dd1Var instanceof klb)) {
+            if (!(dd1Var instanceof nlb)) {
                 dd1Var.k(canvas2, rectF2, d2);
             }
         }
@@ -532,10 +532,10 @@ public abstract class dd1 extends FrameLayout {
             dd1Var.J0.addRoundRect(rectF2, f2, f2, Path.Direction.CW);
             canvas2.save();
             canvas2.clipPath(dd1Var.J0);
-            unb unbVar = dd1Var.c;
-            unbVar.m = f2;
-            unbVar.setBounds((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, (int) rectF2.bottom);
-            unbVar.draw(canvas2);
+            xnb xnbVar = dd1Var.c;
+            xnbVar.m = f2;
+            xnbVar.setBounds((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, (int) rectF2.bottom);
+            xnbVar.draw(canvas2);
             canvas2.restore();
         }
     }
@@ -563,13 +563,13 @@ public abstract class dd1 extends FrameLayout {
                         this.M.b(false);
                         xc1Var.getEditText().setForceCursorEnd(true);
                         xc1Var.getEditText().requestFocus();
-                        ex3 ex3Var = xc1Var.a;
-                        ex3Var.requestFocus();
-                        kx3 kx3Var = xc1Var.Q;
-                        if (kx3Var != null) {
-                            ((b32) ((akd) kx3Var).a).w(ex3Var);
+                        fx3 fx3Var = xc1Var.a;
+                        fx3Var.requestFocus();
+                        lx3 lx3Var = xc1Var.Q;
+                        if (lx3Var != null) {
+                            ((b32) ((ckd) lx3Var).a).w(fx3Var);
                         } else {
-                            bm.H3(ex3Var);
+                            bm.H3(fx3Var);
                         }
                         xc1Var.getEditText().setScrollY(0);
                         e61Var.c(true);
@@ -608,12 +608,12 @@ public abstract class dd1 extends FrameLayout {
             canvas.restore();
             return drawChild;
         }
-        if (this instanceof gk8) {
+        if (this instanceof hk8) {
             max = 0.0f;
         } else {
             max = (1.0f - this.o0) * Math.max(0, (r1.getHeight() - bm.M(82.0f)) - r1.getScrollY());
         }
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), rv7.d4, 31);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), sv7.d4, 31);
         canvas.save();
         canvas.clipRect(rectF);
         canvas.translate(0.0f, max);
@@ -658,7 +658,7 @@ public abstract class dd1 extends FrameLayout {
     }
 
     public int getCaptionLimit() {
-        return dlc.h(this.V).p() ? getCaptionPremiumLimit() : getCaptionDefaultLimit();
+        return glc.h(this.V).p() ? getCaptionPremiumLimit() : getCaptionDefaultLimit();
     }
 
     public int getCaptionPremiumLimit() {
@@ -695,7 +695,7 @@ public abstract class dd1 extends FrameLayout {
             try {
                 return xc1Var.getEditText().getSelectionEnd() - xc1Var.getEditText().getSelectionStart();
             } catch (Exception e) {
-                bg4.g(e, true);
+                cg4.g(e, true);
             }
         }
         return 0;
@@ -744,7 +744,7 @@ public abstract class dd1 extends FrameLayout {
             TextPaint textPaint = this.I;
             textPaint.setColor(-16777216);
             textPaint.setTextSize(bm.M(16.0f));
-            String M0 = hi6.M0(2131754447, null);
+            String M0 = ii6.M0(2131754447, null);
             this.H = Bitmap.createBitmap((int) Math.ceil(textPaint.measureText(M0)), (int) Math.ceil(textPaint.getFontMetrics().descent - textPaint.getFontMetrics().ascent), Bitmap.Config.ARGB_8888);
             new Canvas(this.H).drawText(M0, 0.0f, -((int) textPaint.getFontMetrics().ascent), textPaint);
         }
@@ -769,15 +769,15 @@ public abstract class dd1 extends FrameLayout {
     public final boolean p() {
         xc1 xc1Var = this.f;
         boolean z = xc1Var.y;
-        d46 d46Var = this.M;
+        e46 e46Var = this.M;
         if (z && xc1Var.getEmojiView() != null) {
-            if (d46Var.c()) {
+            if (e46Var.c()) {
                 xc1Var.getEmojiView().z();
                 return true;
             }
-            fx3 fx3Var = xc1Var.d;
-            if (fx3Var != null) {
-                fx3Var.z();
+            gx3 gx3Var = xc1Var.d;
+            if (gx3Var != null) {
+                gx3Var.z();
                 xc1Var.d.r(false);
             }
             return true;
@@ -786,7 +786,7 @@ public abstract class dd1 extends FrameLayout {
             xc1Var.m(true);
             return true;
         }
-        if ((!xc1Var.w && !d46Var.c()) || d46Var.d) {
+        if ((!xc1Var.w && !e46Var.c()) || e46Var.d) {
             return false;
         }
         xc1Var.l();
@@ -810,12 +810,12 @@ public abstract class dd1 extends FrameLayout {
         }
     }
 
-    public void setOnHeightUpdate(xmc xmcVar) {
-        this.j0 = xmcVar;
+    public void setOnHeightUpdate(zmc zmcVar) {
+        this.j0 = zmcVar;
     }
 
-    public void setOnKeyboardOpen(xmc xmcVar) {
-        this.k0 = xmcVar;
+    public void setOnKeyboardOpen(zmc zmcVar) {
+        this.k0 = zmcVar;
     }
 
     @Override // android.view.View
@@ -842,11 +842,11 @@ public abstract class dd1 extends FrameLayout {
         if (spannableStringBuilder == null) {
             charSequence2 = "";
         }
-        this.D0 = new tub(charSequence2, 14.0f, bm.o());
+        this.D0 = new vub(charSequence2, 14.0f, bm.o());
         if (charSequence == null) {
             charSequence = "";
         }
-        this.E0 = new tub(charSequence, 14.0f, null);
+        this.E0 = new vub(charSequence, 14.0f, null);
     }
 
     public void w() {
@@ -857,9 +857,9 @@ public abstract class dd1 extends FrameLayout {
     }
 
     public void x(int i) {
-        mwa mwaVar = this.L;
-        if (mwaVar != null) {
-            mwaVar.K();
+        nwa nwaVar = this.L;
+        if (nwaVar != null) {
+            nwaVar.K();
         }
         xc1 xc1Var = this.f;
         if (xc1Var.e) {
@@ -867,10 +867,10 @@ public abstract class dd1 extends FrameLayout {
         } else if (xc1Var.N) {
             i = Math.max(0, xc1Var.getKeyboardHeight() + a());
         }
-        int max = Math.max(0, i - (mwaVar == null ? 0 : mwaVar.getBottomPadding()));
+        int max = Math.max(0, i - (nwaVar == null ? 0 : nwaVar.getBottomPadding()));
         View view = (View) getParent();
         view.clearAnimation();
-        if (!(this instanceof gk8)) {
+        if (!(this instanceof hk8)) {
             ObjectAnimator objectAnimator = this.l0;
             if (objectAnimator != null) {
                 objectAnimator.removeAllListeners();
@@ -918,7 +918,7 @@ public abstract class dd1 extends FrameLayout {
     public void r(int i) {
     }
 
-    public void setUiBlurBitmap(zmc zmcVar) {
+    public void setUiBlurBitmap(bnc bncVar) {
     }
 
     public void t() {

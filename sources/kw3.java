@@ -1,124 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public class kw3 extends View {
-    public final tub a;
-    public final Drawable b;
-    public final ImageReceiver c;
-    public final Rect d;
-    public final RectF e;
-    public rm0 f;
+public final class kw3 {
+    public static final kw3 a;
+    public static final kw3 b;
+    public static final kw3 c;
+    public static final /* synthetic */ kw3[] d;
 
-    public kw3(Context context, String str) {
-        super(context);
-        this.d = new Rect();
-        this.e = new RectF();
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.c = imageReceiver;
-        imageReceiver.q0(bm.M(22.66f));
-        this.a = new tub(str, 14.0f, bm.o());
-        Drawable e = o40.e(context, R.drawable.arrow_newchat);
-        this.b = e;
-        e.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
+    static {
+        kw3 kw3Var = new kw3("NONE", 0);
+        a = kw3Var;
+        kw3 kw3Var2 = new kw3("VERTICAL", 1);
+        b = kw3Var2;
+        kw3 kw3Var3 = new kw3("FULL", 2);
+        c = kw3Var3;
+        d = new kw3[]{kw3Var, kw3Var2, kw3Var3};
     }
 
-    public final void a(TLRPC.Photo photo, Object obj) {
-        TLRPC.PhotoSize x = wf4.x(photo.sizes, bm.M(48.0f), false, null, true);
-        TLRPC.PhotoSize x2 = wf4.x(photo.sizes, bm.M(24.0f), false, x, false);
-        this.c.Z(st5.i(x, photo), "24_24", st5.i(x2, photo), "24_24", null, 0L, null, obj, 0);
+    public static kw3 valueOf(String str) {
+        return (kw3) Enum.valueOf(kw3.class, str);
     }
 
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.d.contains((int) motionEvent.getX(), (int) motionEvent.getY()) || motionEvent.getAction() != 0) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.I();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.K();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        ImageReceiver imageReceiver = this.c;
-        boolean B = imageReceiver.B();
-        int M = bm.M(19.0f) + ((int) Math.ceil(this.a.c)) + bm.M(B ? 30.33f : 11.33f);
-        int M2 = bm.M(24.0f);
-        int width = (getWidth() - M) / 2;
-        int height = getHeight() / 2;
-        int i = height - (M2 / 2);
-        int i2 = M + width;
-        Rect rect = this.d;
-        rect.set(width, i, i2, M2 + i);
-        rect.inset(-bm.M(4.0f), -bm.M(4.0f));
-        rm0 rm0Var = this.f;
-        if (rm0Var != null) {
-            rm0Var.setBounds(rect);
-            this.f.draw(canvas);
-        }
-        if (B) {
-            float M3 = bm.M(0.66f) + width;
-            float f = height;
-            float M4 = f - (bm.M(22.66f) / 2.0f);
-            float M5 = bm.M(23.32f) + width;
-            float M6 = (bm.M(22.66f) / 2.0f) + f;
-            RectF rectF = this.e;
-            rectF.set(M3, M4, M5, M6);
-            imageReceiver.k0(rectF);
-            imageReceiver.h(canvas, null);
-        }
-        this.a.c(width + r2, height, 1.0f, -1, canvas);
-        int M7 = i2 - bm.M(17.0f);
-        int M8 = height - bm.M(6.0f);
-        int M9 = i2 - bm.M(5.0f);
-        int M10 = bm.M(6.0f) + height;
-        Drawable drawable = this.b;
-        drawable.setBounds(M7, M8, M9, M10);
-        drawable.draw(canvas);
-    }
-
-    public void setBlurredBackgroundDrawable(rm0 rm0Var) {
-        rm0Var.r(bm.M(4.0f));
-        rm0Var.s(bm.M(11.0f));
-        this.f = rm0Var;
-    }
-
-    public void setImage(String str) {
-        if (str == null) {
-            setImage((Bitmap) null);
-        } else {
-            Utilities.e.b(new vj3(this, str, (byte) 21));
-        }
-    }
-
-    public void setImage(Bitmap bitmap) {
-        this.c.f0(bitmap);
-        invalidate();
+    public static kw3[] values() {
+        return (kw3[]) d.clone();
     }
 }

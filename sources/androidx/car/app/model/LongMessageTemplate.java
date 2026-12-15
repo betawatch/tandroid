@@ -4,9 +4,9 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class LongMessageTemplate implements oub {
+public final class LongMessageTemplate implements qub {
     private final List<Action> mActionList;
     private final ActionStrip mActionStrip;
     private final Action mHeaderAction;
@@ -63,7 +63,7 @@ public final class LongMessageTemplate implements oub {
         return "LongMessageTemplate";
     }
 
-    public LongMessageTemplate(ro6 ro6Var) {
+    public LongMessageTemplate(so6 so6Var) {
         throw null;
     }
 }

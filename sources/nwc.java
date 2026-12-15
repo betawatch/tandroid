@@ -1,149 +1,33 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.media.AudioManager;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class nwc extends FrameLayout {
-    public TextView[] a;
-    public TextView b;
-    public FrameLayout c;
-    public rwc d;
-    public CharSequence e;
-    public boolean f;
-    public ValueAnimator h;
-    public boolean n;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class nwc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ AudioManager c;
 
-    public final void a(View view, View view2, Runnable runnable) {
-        view.setVisibility(0);
-        view2.setVisibility(0);
-        view2.setTranslationY(bm.M(15.0f));
-        view2.setAlpha(0.0f);
-        this.f = true;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.h = ofFloat;
-        ofFloat.addUpdateListener(new zeb(view2, view, (byte) 3));
-        this.h.addListener(new g22(this, view, view2, runnable, (byte) 6));
-        this.h.setDuration(250L).setInterpolator(f73.f);
-        this.h.start();
+    public /* synthetic */ nwc(VoIPService voIPService, AudioManager audioManager, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = audioManager;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b(String str, boolean z, boolean z2) {
-        View view = this.d;
-        TextView[] textViewArr = this.a;
-        if (z) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
-            SpannableString spannableString = new SpannableString(".");
-            spannableString.setSpan(new buc(textViewArr), 0, 1, 33);
-            spannableStringBuilder.append((CharSequence) spannableString);
-            str = spannableStringBuilder;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        AudioManager audioManager = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$configureDeviceForCall$108(audioManager);
+                break;
+            default:
+                voIPService.lambda$configureDeviceForCall$109(audioManager);
+                break;
         }
-        if (TextUtils.isEmpty(textViewArr[0].getText())) {
-            z2 = false;
-        }
-        if (!z2) {
-            ValueAnimator valueAnimator = this.h;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.f = false;
-            textViewArr[0].setText(str);
-            textViewArr[0].setVisibility(0);
-            textViewArr[1].setVisibility(8);
-            view.setVisibility(8);
-            return;
-        }
-        if (this.f) {
-            this.e = str;
-            return;
-        }
-        if (this.n) {
-            textViewArr[0].setText(str);
-            a(view, textViewArr[0], null);
-        } else {
-            if (textViewArr[0].getText().equals(str)) {
-                return;
-            }
-            textViewArr[1].setText(str);
-            a(textViewArr[0], textViewArr[1], new roc(this, (byte) 20));
-        }
-    }
-
-    public final void c(boolean z) {
-        FrameLayout frameLayout = this.c;
-        if (!z) {
-            if (frameLayout.getVisibility() == 8) {
-                return;
-            }
-            frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setInterpolator(f73.f).setListener(new mwc(this, (byte) 1)).setDuration(300L).start();
-        } else if (frameLayout.getVisibility() != 0) {
-            frameLayout.setVisibility(0);
-            frameLayout.setAlpha(0.0f);
-            frameLayout.setScaleY(0.6f);
-            frameLayout.setScaleX(0.6f);
-            frameLayout.animate().setListener(null).cancel();
-            ct8.u(frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f), f73.k, 300L);
-        }
-    }
-
-    public final void d(boolean z, boolean z2) {
-        TextView textView = this.b;
-        if (!z2) {
-            textView.animate().setListener(null).cancel();
-            textView.setVisibility(z ? 0 : 8);
-        } else {
-            if (!z) {
-                textView.animate().alpha(0.0f).setListener(new mwc(this, (byte) 0)).setDuration(150L).start();
-                return;
-            }
-            if (textView.getVisibility() != 0) {
-                textView.setVisibility(0);
-                textView.setAlpha(0.0f);
-            }
-            textView.animate().setListener(null).cancel();
-            textView.animate().alpha(1.0f).setDuration(150L).start();
-        }
-    }
-
-    public final void e(boolean z) {
-        rwc rwcVar = this.d;
-        TextView[] textViewArr = this.a;
-        if (TextUtils.isEmpty(textViewArr[0].getText())) {
-            z = false;
-        }
-        if (this.n) {
-            return;
-        }
-        rwcVar.a();
-        if (z) {
-            if (this.f) {
-                this.e = "timer";
-                return;
-            } else {
-                this.n = true;
-                a(textViewArr[0], rwcVar, null);
-                return;
-            }
-        }
-        ValueAnimator valueAnimator = this.h;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.n = true;
-        this.f = false;
-        textViewArr[0].setVisibility(8);
-        textViewArr[1].setVisibility(8);
-        rwcVar.setVisibility(0);
-    }
-
-    public void setSignalBarCount(int i) {
-        this.d.setSignalBarCount(i);
     }
 }

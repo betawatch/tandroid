@@ -5,9 +5,9 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ll3 implements fj5 {
+public final class ll3 implements gj5 {
     public final /* synthetic */ de a;
     public final /* synthetic */ om3 b;
 
@@ -16,20 +16,20 @@ public final class ll3 implements fj5 {
         this.a = deVar;
     }
 
-    @Override // fj5
-    public final void a(gj5 gj5Var, final long j) {
+    @Override // gj5
+    public final void a(hj5 hj5Var, final long j) {
         final byte b = 0;
         final byte b2 = 1;
-        final e[] eVarArr = {gj5Var, null};
+        final e[] eVarArr = {hj5Var, null};
         final byte b3 = 0;
-        xmc xmcVar = new xmc(this) { // from class: jl3
+        zmc zmcVar = new zmc(this) { // from class: jl3
             public final /* synthetic */ ll3 b;
 
             {
                 this.b = this;
             }
 
-            @Override // xmc
+            @Override // zmc
             public final void a(Object obj) {
                 byte b4 = b3;
                 e[] eVarArr2 = eVarArr;
@@ -62,14 +62,14 @@ public final class ll3 implements fj5 {
             }
         };
         final byte b4 = 1;
-        xmc xmcVar2 = new xmc(this) { // from class: jl3
+        zmc zmcVar2 = new zmc(this) { // from class: jl3
             public final /* synthetic */ ll3 b;
 
             {
                 this.b = this;
             }
 
-            @Override // xmc
+            @Override // zmc
             public final void a(Object obj) {
                 byte b42 = b4;
                 e[] eVarArr2 = eVarArr;
@@ -102,14 +102,14 @@ public final class ll3 implements fj5 {
             }
         };
         de deVar = this.a;
-        Utilities.u(0, xmcVar, xmcVar2, new vec((Object) this, (Object) deVar, j, (byte) 2), new xmc(this) { // from class: kl3
+        Utilities.u(0, zmcVar, zmcVar2, new xec((Object) this, (Object) deVar, j, (byte) 2), new zmc(this) { // from class: kl3
             public final /* synthetic */ ll3 b;
 
             {
                 this.b = this;
             }
 
-            @Override // xmc
+            @Override // zmc
             public final void a(Object obj) {
                 byte b5 = b;
                 ll3 ll3Var = this.b;
@@ -122,7 +122,7 @@ public final class ll3 implements fj5 {
                             break;
                         } else {
                             TLRPC.User X1 = om3Var.getMessagesController().X1(Long.valueOf(om3Var.I));
-                            lj7 messagesController = om3Var.getMessagesController();
+                            mj7 messagesController = om3Var.getMessagesController();
                             TLRPC.RequestPeerType requestPeerType = om3Var.H;
                             TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.bot_admin_rights;
                             Boolean bool = requestPeerType.bot_participant;
@@ -137,21 +137,21 @@ public final class ll3 implements fj5 {
                             runnable2.run();
                             break;
                         } else {
-                            lj7 messagesController2 = om3Var2.getMessagesController();
+                            mj7 messagesController2 = om3Var2.getMessagesController();
                             long j2 = j;
-                            om3Var2.getMessagesController().e5(j2, dlc.h(om3Var2.getAccountInstance().a).f(), xf2.q0(messagesController2.M0(Long.valueOf(j2)).admin_rights, om3Var2.H.user_admin_rights), null, false, om3Var2, false, true, null, runnable2, new oe(runnable2, (byte) 13));
+                            om3Var2.getMessagesController().e5(j2, glc.h(om3Var2.getAccountInstance().a).f(), xf2.q0(messagesController2.M0(Long.valueOf(j2)).admin_rights, om3Var2.H.user_admin_rights), null, false, om3Var2, false, true, null, runnable2, new oe(runnable2, (byte) 13));
                             break;
                         }
                 }
             }
-        }, new xmc(this) { // from class: kl3
+        }, new zmc(this) { // from class: kl3
             public final /* synthetic */ ll3 b;
 
             {
                 this.b = this;
             }
 
-            @Override // xmc
+            @Override // zmc
             public final void a(Object obj) {
                 byte b5 = b2;
                 ll3 ll3Var = this.b;
@@ -164,7 +164,7 @@ public final class ll3 implements fj5 {
                             break;
                         } else {
                             TLRPC.User X1 = om3Var.getMessagesController().X1(Long.valueOf(om3Var.I));
-                            lj7 messagesController = om3Var.getMessagesController();
+                            mj7 messagesController = om3Var.getMessagesController();
                             TLRPC.RequestPeerType requestPeerType = om3Var.H;
                             TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.bot_admin_rights;
                             Boolean bool = requestPeerType.bot_participant;
@@ -179,13 +179,13 @@ public final class ll3 implements fj5 {
                             runnable2.run();
                             break;
                         } else {
-                            lj7 messagesController2 = om3Var2.getMessagesController();
+                            mj7 messagesController2 = om3Var2.getMessagesController();
                             long j2 = j;
-                            om3Var2.getMessagesController().e5(j2, dlc.h(om3Var2.getAccountInstance().a).f(), xf2.q0(messagesController2.M0(Long.valueOf(j2)).admin_rights, om3Var2.H.user_admin_rights), null, false, om3Var2, false, true, null, runnable2, new oe(runnable2, (byte) 13));
+                            om3Var2.getMessagesController().e5(j2, glc.h(om3Var2.getAccountInstance().a).f(), xf2.q0(messagesController2.M0(Long.valueOf(j2)).admin_rights, om3Var2.H.user_admin_rights), null, false, om3Var2, false, true, null, runnable2, new oe(runnable2, (byte) 13));
                             break;
                         }
                 }
             }
-        }, new xec((Object) this, (Object) deVar, j, (Object) eVarArr, (byte) 3));
+        }, new zec((Object) this, (Object) deVar, j, (Object) eVarArr, (byte) 3));
     }
 }

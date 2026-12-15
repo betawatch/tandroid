@@ -1,18 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class b16 extends v2 {
-    public static final b16 e = new b16(new Object[0]);
-    public final Object[] d;
+import java.util.Iterator;
 
-    public b16(Object[] objArr) {
-        super(objArr.length, 0);
-        this.d = objArr;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class b16 extends fdc {
+    public final /* synthetic */ dw4 b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b16(Iterator it, dw4 dw4Var) {
+        super(it);
+        this.b = dw4Var;
     }
 
-    @Override // v2
-    public final Object a(int i) {
-        return this.d[i];
+    @Override // fdc
+    public final Object a(Object obj) {
+        return this.b.apply(obj);
     }
 }

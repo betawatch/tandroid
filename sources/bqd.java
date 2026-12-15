@@ -1,34 +1,26 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class bqd extends c4 {
-    public static final Parcelable.Creator<bqd> CREATOR = new dpd((byte) 7);
-    public final String a;
+public abstract class bqd {
+    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
 
-    public bqd(String str) {
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof bqd) {
-            return h6f.a(this.a, ((bqd) obj).a);
+    public static String a(int i, byte[] bArr) {
+        int length = bArr.length;
+        char[] cArr = new char[(length << 1) + (i > 0 ? length / i : 0)];
+        int i2 = 0;
+        for (int i3 = 0; i3 < length; i3++) {
+            if (i > 0 && i3 % i == 0 && i2 > 0) {
+                cArr[i2] = '-';
+                i2++;
+            }
+            int i4 = i2 + 1;
+            byte b = bArr[i3];
+            char[] cArr2 = a;
+            cArr[i2] = cArr2[(b & 240) >>> 4];
+            i2 += 2;
+            cArr[i4] = cArr2[b & 15];
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.l(parcel, 1, this.a);
-        m9f.s(parcel, r);
+        return new String(cArr);
     }
 }

@@ -1,23 +1,19 @@
 // default package
 
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class vaf {
-    public static c3e a(fob fobVar) {
-        xwd xwdVar = (xwd) zm7.c().a(xwd.class);
-        l2f l2fVar = (l2f) xwdVar.a.c(fobVar);
-        Executor executor = (Executor) xwdVar.b.a.get();
-        iuf b = quf.b();
-        c3e c3eVar = new c3e(l2fVar, executor);
-        gh4 gh4Var = new gh4();
-        gh4Var.c = lkf.b;
-        eza ezaVar = new eza((byte) 21, false);
-        ezaVar.c = fobVar.a();
-        ezaVar.b = clf.b;
-        gh4Var.d = new nqf(ezaVar);
-        j4c.c(1, new re1(b, new oy(gh4Var, 1), flf.O4, b.c(), (byte) 5));
-        return c3eVar;
+public final class vaf implements gz7 {
+    public static final vaf a = new vaf();
+    public static final se4 b = new se4("errorCode", o40.o(l4c.p(zxd.class, new uvd(1))));
+    public static final se4 c = new se4("durationMs", o40.o(l4c.p(zxd.class, new uvd(2))));
+    public static final se4 d = new se4("subjectSegmenterOptions", o40.o(l4c.p(zxd.class, new uvd(3))));
+
+    @Override // m64
+    public final void a(Object obj, Object obj2) {
+        erf erfVar = (erf) obj;
+        hz7 hz7Var = (hz7) obj2;
+        hz7Var.a(b, erfVar.a);
+        hz7Var.a(c, erfVar.b);
+        hz7Var.a(d, erfVar.c);
     }
 }

@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xj3 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
@@ -50,7 +50,7 @@ public final /* synthetic */ class xj3 implements View.OnLongClickListener {
                             if (i2 < size) {
                                 Object obj = arrayList2.get(i2);
                                 i2++;
-                                if (((tu6) obj).b()) {
+                                if (((uu6) obj).b()) {
                                     z3 = false;
                                 }
                             }
@@ -58,17 +58,17 @@ public final /* synthetic */ class xj3 implements View.OnLongClickListener {
                     }
                     ArrayList arrayList3 = om3Var.F2;
                     boolean z4 = arrayList3 != null && arrayList3.size() > 1;
-                    s06 K = s06.K(om3Var, view);
-                    K.l(R.drawable.msg_sendfile, hi6.M0(z4 ? 2131745269 : 2131745270, null), new nj3(om3Var, (byte) 22), z3);
-                    K.b(R.drawable.input_notify_off, hi6.M0(2131745217, null), new nj3(om3Var, (byte) 23), false);
-                    K.l(R.drawable.msg_calendar2, hi6.M0(z ? 2131745148 : 2131745499, null), new clc((byte) 15, om3Var, z), z2);
+                    t06 K = t06.K(om3Var, view);
+                    K.l(R.drawable.msg_sendfile, ii6.M0(z4 ? 2131745269 : 2131745270, null), new nj3(om3Var, (byte) 22), z3);
+                    K.b(R.drawable.input_notify_off, ii6.M0(2131745217, null), new nj3(om3Var, (byte) 23), false);
+                    K.l(R.drawable.msg_calendar2, ii6.M0(z ? 2131745148 : 2131745499, null), new elc((byte) 15, om3Var, z), z2);
                     K.c0();
                     break;
                 }
                 break;
             case 1:
                 om3 om3Var2 = this.b;
-                om3Var2.L4(om3Var2.K2, rv7.o1, true, true, null);
+                om3Var2.L4(om3Var2.K2, sv7.o1, true, true, null);
                 break;
             case 2:
                 om3Var.F4(view);

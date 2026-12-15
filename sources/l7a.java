@@ -1,13 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class l7a {
-    public final byte[] a;
-    public final byte[] b;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public l7a(byte[] bArr, byte[] bArr2) {
-        this.a = bArr;
-        this.b = bArr2;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class l7a extends TLObject {
+    public final m7a a;
+    public final TLRPC.TL_secureFile b;
+    public final String c;
+    public TLRPC.TL_inputFile d;
+    public final byte[] e;
+    public final byte[] f;
+    public byte i;
+
+    public l7a(m7a m7aVar, TLRPC.TL_secureFile tL_secureFile, String str, byte[] bArr, byte[] bArr2) {
+        this.a = m7aVar;
+        this.b = tL_secureFile;
+        this.c = str;
+        this.f = bArr;
+        this.e = bArr2;
     }
 }

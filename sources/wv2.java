@@ -7,9 +7,9 @@ import com.google.android.play.core.integrity.IntegrityTokenResponse;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class wv2 implements OnSuccessListener, OnFailureListener, lhb {
+public final /* synthetic */ class wv2 implements OnSuccessListener, OnFailureListener, ohb {
     public final /* synthetic */ int a;
     public final /* synthetic */ long b;
     public final /* synthetic */ int c;
@@ -22,44 +22,40 @@ public final /* synthetic */ class wv2 implements OnSuccessListener, OnFailureLi
         this.d = str;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v5, types: [lp3] */
-    /* JADX WARN: Type inference failed for: r6v0, types: [lp3] */
-    @Override // lhb
-    public final void a(khb khbVar, boolean z) {
+    @Override // ohb
+    public final void a(nhb nhbVar, boolean z) {
         String str;
-        shb shbVar = (shb) this.d;
+        vhb vhbVar = (vhb) this.d;
         String[] strArr = new String[1];
+        boolean[] zArr = new boolean[1];
         int i = this.a;
-        String str2 = null;
-        String str3 = null;
-        str2 = null;
-        str2 = null;
-        if (!z && khbVar != null && khbVar.a != null) {
+        lp3 lp3Var = null;
+        if (!z && nhbVar != null && nhbVar.a != null) {
             long elapsedRealtime = SystemClock.elapsedRealtime();
             try {
-                str3 = DictationAsr.t(khbVar.a, strArr);
+                lp3Var = DictationAsr.t(nhbVar.a, strArr, zArr);
             } catch (Throwable th) {
-                bg4.e("Dictation: captions: can't hear the video", th);
+                cg4.e("Dictation: captions: can't hear the video", th);
             }
-            StringBuilder l = ps9.l(i, "Dictation: captions: chunk ", " heard in ");
+            StringBuilder l = qs9.l(i, "Dictation: captions: chunk ", " heard in ");
             l.append(SystemClock.elapsedRealtime() - elapsedRealtime);
             l.append(" ms (decoded in ");
             l.append(elapsedRealtime - this.b);
             l.append(" ms): ");
-            if (str3 != null) {
-                str = str3;
+            if (lp3Var != null) {
+                StringBuilder sb = new StringBuilder();
+                sb.append(lp3Var);
+                sb.append(zArr[0] ? "" : ", unsure");
+                str = sb.toString();
             } else {
                 str = strArr[0];
                 if (str == null) {
                     str = "no verdict";
                 }
             }
-            l.append((Object) str);
-            bg4.b(l.toString());
-            str2 = str3;
+            qs9.r(str, l);
         }
-        bm.f3(new jg7(shbVar, i, z, this.c, (lp3) str2, khbVar, strArr));
+        bm.f3(new pl7(vhbVar, i, z, this.c, lp3Var, zArr, nhbVar, strArr));
     }
 
     @Override // com.google.android.gms.tasks.OnFailureListener
@@ -72,8 +68,8 @@ public final /* synthetic */ class wv2 implements OnSuccessListener, OnFailureLi
         ConnectionsManager.lambda$onIntegrityCheckClassic$25(this.a, this.b, this.c, (String) this.d, (IntegrityTokenResponse) obj);
     }
 
-    public /* synthetic */ wv2(shb shbVar, int i, long j, int i2) {
-        this.d = shbVar;
+    public /* synthetic */ wv2(vhb vhbVar, int i, long j, int i2) {
+        this.d = vhbVar;
         this.a = i;
         this.b = j;
         this.c = i2;

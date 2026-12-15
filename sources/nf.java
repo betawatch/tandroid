@@ -12,7 +12,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nf implements Runnable {
     public final /* synthetic */ byte a;
@@ -26,7 +26,7 @@ public final /* synthetic */ class nf implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         e Q;
-        tr3 tr3Var;
+        ur3 ur3Var;
         byte b = this.a;
         byte b2 = 1;
         int i = 0;
@@ -54,41 +54,41 @@ public final /* synthetic */ class nf implements Runnable {
                 }
                 return;
             case 4:
-                ur3 ur3Var = ur3.k;
-                ur3Var.getClass();
+                vr3 vr3Var = vr3.k;
+                vr3Var.getClass();
                 for (int i2 = 0; i2 < arrayList.size(); i2++) {
                     Runnable runnable = (Runnable) arrayList.get(i2);
                     if (runnable != null) {
                         byte b3 = 10;
-                        if (!ur3Var.c.isEmpty() && (ur3Var.g / 2 <= ur3Var.c.size() || (ur3Var.a.isEmpty() && ur3Var.e >= ur3Var.d))) {
-                            tr3Var = (tr3) ur3Var.c.remove(0);
-                        } else if (ur3Var.a.isEmpty()) {
-                            tr3Var = new tr3("DispatchQueuePoolThreadSafety_" + ur3Var.f + "_" + Utilities.b.nextInt(), true);
-                            tr3Var.setPriority(10);
-                            ur3Var.e = ur3Var.e + 1;
+                        if (!vr3Var.c.isEmpty() && (vr3Var.g / 2 <= vr3Var.c.size() || (vr3Var.a.isEmpty() && vr3Var.e >= vr3Var.d))) {
+                            ur3Var = (ur3) vr3Var.c.remove(0);
+                        } else if (vr3Var.a.isEmpty()) {
+                            ur3Var = new ur3("DispatchQueuePoolThreadSafety_" + vr3Var.f + "_" + Utilities.b.nextInt(), true);
+                            ur3Var.setPriority(10);
+                            vr3Var.e = vr3Var.e + 1;
                         } else {
-                            tr3Var = (tr3) ur3Var.a.remove(0);
+                            ur3Var = (ur3) vr3Var.a.remove(0);
                         }
-                        if (!ur3Var.h) {
-                            Utilities.e.c(ur3Var.i, 30000L);
-                            ur3Var.h = true;
+                        if (!vr3Var.h) {
+                            Utilities.e.c(vr3Var.i, 30000L);
+                            vr3Var.h = true;
                         }
-                        ur3Var.g++;
-                        ur3Var.c.add(tr3Var);
-                        ur3Var.b.put(tr3Var.index, ur3Var.b.get(tr3Var.index, 0) + 1);
-                        if (ap5.b) {
-                            tr3Var.setPriority(1);
-                        } else if (tr3Var.getPriority() != 10) {
-                            tr3Var.setPriority(10);
+                        vr3Var.g++;
+                        vr3Var.c.add(ur3Var);
+                        vr3Var.b.put(ur3Var.index, vr3Var.b.get(ur3Var.index, 0) + 1);
+                        if (bp5.b) {
+                            ur3Var.setPriority(1);
+                        } else if (ur3Var.getPriority() != 10) {
+                            ur3Var.setPriority(10);
                         }
-                        tr3Var.postRunnable(new g33(ur3Var, runnable, tr3Var, b3));
+                        ur3Var.postRunnable(new g33(vr3Var, runnable, ur3Var, b3));
                     }
                 }
                 arrayList.clear();
                 bm.f3(new nf(arrayList, (byte) 5));
                 return;
             case 5:
-                ur3.l.add(arrayList);
+                vr3.l.add(arrayList);
                 return;
             case 6:
                 AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(a.b);
@@ -98,12 +98,12 @@ public final /* synthetic */ class nf implements Runnable {
                 }
                 return;
             case 7:
-                rv7.e().k(rv7.j4, arrayList);
+                sv7.e().k(sv7.j4, arrayList);
                 return;
             case 8:
-                j48.h = arrayList;
-                j48.i = false;
-                rv7.e().k(rv7.H5, new Object[0]);
+                k48.h = arrayList;
+                k48.i = false;
+                sv7.e().k(sv7.H5, new Object[0]);
                 return;
             default:
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
@@ -122,7 +122,7 @@ public final /* synthetic */ class nf implements Runnable {
                 try {
                     bitmap.recycle();
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                 }
             }
             i++;

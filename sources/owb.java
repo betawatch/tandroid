@@ -1,73 +1,15 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.Layout;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public class owb extends rwb {
-    public final dhb p0;
+public interface owb {
+    int getBottom();
 
-    public owb(dhb dhbVar, s83 s83Var) {
-        this.p0 = dhbVar;
-        this.g0 = s83Var;
-    }
+    int getTop();
 
-    public final void V(Canvas canvas) {
-        Layout staticTextLayout = this.p0.getStaticTextLayout();
-        int u0 = cyb.u0(cyb.xe, this.g0);
-        this.o.setColor(u0);
-        this.p.setColor(u0);
-        g(canvas, staticTextLayout, this.u, this.v, true, true, 0.0f);
-    }
+    float getX();
 
-    @Override // rwb
-    public final void h(int i, nl2 nl2Var, boolean z) {
-        nl2Var.d = this.p0.getStaticTextLayout();
-        nl2Var.b = 0.0f;
-        nl2Var.c = 0.0f;
-        nl2Var.a = 0;
-    }
+    float getY();
 
-    @Override // rwb
-    public final int j(int i, int i2, int i3, int i4, mwb mwbVar, boolean z) {
-        nwb nwbVar = (nwb) mwbVar;
-        if (i2 < 0) {
-            i2 = 1;
-        }
-        Layout staticTextLayout = nwbVar.getStaticTextLayout();
-        if (i2 > staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) {
-            i2 = (int) ((staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) - 1.0f);
-        }
-        nl2 nl2Var = this.a0;
-        Layout layout = (Layout) nl2Var.d;
-        if (layout != null) {
-            int i5 = (int) (i - nl2Var.c);
-            int i6 = 0;
-            while (true) {
-                if (i6 >= layout.getLineCount()) {
-                    i6 = -1;
-                    break;
-                }
-                if (i2 > layout.getLineTop(i6) + i4 && i2 < layout.getLineBottom(i6) + i4) {
-                    break;
-                }
-                i6++;
-            }
-            if (i6 >= 0) {
-                try {
-                    return nl2Var.a + layout.getOffsetForHorizontal(i6, i5);
-                } catch (Exception e) {
-                    bg4.g(e, true);
-                }
-            }
-        }
-        return -1;
-    }
-
-    @Override // rwb
-    public final int l() {
-        Layout staticTextLayout = this.p0.getStaticTextLayout();
-        return staticTextLayout.getLineBottom(0) - staticTextLayout.getLineTop(0);
-    }
+    void invalidate();
 }

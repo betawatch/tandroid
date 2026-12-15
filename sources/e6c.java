@@ -1,31 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public enum e6c extends a7c {
+public enum e6c extends c7c {
     public e6c() {
-        super("Doctype", 50);
+        super("CharacterReferenceInRcdata", 3);
     }
 
-    @Override // a7c
-    public final void c(k4c k4cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        f6c f6cVar = a7c.p0;
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            k4cVar.c = f6cVar;
-            return;
+    @Override // c7c
+    public final void c(m4c m4cVar, ul1 ul1Var) {
+        int[] c = m4cVar.c(null, false);
+        if (c == null) {
+            m4cVar.f('&');
+        } else {
+            m4cVar.h(new String(c, 0, c.length));
         }
-        if (d != '>') {
-            if (d != 65535) {
-                k4cVar.m(this);
-                k4cVar.c = f6cVar;
-                return;
-            }
-            k4cVar.l(this);
-        }
-        k4cVar.m(this);
-        k4cVar.m.s();
-        k4cVar.j();
-        k4cVar.c = a7c.a;
+        m4cVar.c = c7c.c;
     }
 }

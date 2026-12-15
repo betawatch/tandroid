@@ -1,150 +1,45 @@
 // default package
 
-import android.os.SystemClock;
-import android.util.SparseArray;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.voip.OpusDred;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ne7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lj7 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ Runnable[] c;
 
-    public /* synthetic */ ne7(lj7 lj7Var, int i, byte b) {
+    public /* synthetic */ ne7(boolean[] zArr, Runnable[] runnableArr, byte b) {
         this.a = b;
-        this.b = lj7Var;
-        this.c = i;
+        this.b = zArr;
+        this.c = runnableArr;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0082  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0094  */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        int i;
-        boolean z;
-        long j;
-        boolean z2;
-        long j2;
-        long j3;
-        int i2 = 0;
-        boolean z3 = true;
-        switch (this.a) {
+        byte b = this.a;
+        Runnable[] runnableArr = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
             case 0:
-                this.b.getConnectionsManager().cancelRequestsForGuid(this.c);
+                zArr[0] = true;
+                Runnable runnable = runnableArr[0];
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
                 break;
             case 1:
-                lj7 lj7Var = this.b;
-                int i3 = this.c;
-                if ((lj7Var.Q1 == null && lj7Var.R1 == null && !lj7Var.O1) || ((i = lj7Var.P1) != 0 && i3 < i)) {
-                    to6 to6Var = null;
-                    Utilities.d.b(new sd7(lj7Var, to6Var, to6Var, (byte) 2));
-                    break;
-                }
-                break;
-            case 2:
-                lj7 lj7Var2 = this.b;
-                int i4 = this.c;
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                to6 to6Var2 = lj7Var2.D0;
-                int m = to6Var2.m();
-                int i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                int i6 = 0;
-                while (i6 < m) {
-                    SparseArray sparseArray = (SparseArray) to6Var2.n(i6);
-                    if (sparseArray == null) {
-                        z = z3;
-                        j = elapsedRealtime;
-                    } else {
-                        int size = sparseArray.size();
-                        int i7 = i2;
-                        while (true) {
-                            int i8 = 1000;
-                            if (i7 < size) {
-                                ab7 ab7Var = (ab7) sparseArray.valueAt(i7);
-                                TLRPC.Poll poll = ((TLRPC.TL_messageMediaPoll) ab7Var.k.media).poll;
-                                int i9 = poll.close_date;
-                                boolean z4 = (i9 == 0 || poll.closed) ? false : z3;
-                                if (z4) {
-                                    if (i9 <= i4) {
-                                        z2 = z3;
-                                        j2 = elapsedRealtime;
-                                        boolean z5 = z2;
-                                        if (Math.abs(j2 - ab7Var.w0) < i8) {
-                                            ab7Var.w0 = j2;
-                                            TLRPC.TL_messages_getPollResults tL_messages_getPollResults = new TLRPC.TL_messages_getPollResults();
-                                            tL_messages_getPollResults.peer = lj7Var2.j1(ab7.B0(ab7Var.k));
-                                            tL_messages_getPollResults.msg_id = ab7Var.f1();
-                                            TLRPC.Message message = ab7Var.k;
-                                            if (message != null && ab7Var.D == 17) {
-                                                TLRPC.MessageMedia o1 = ab7.o1(message);
-                                                if (o1 instanceof TLRPC.TL_messageMediaPoll) {
-                                                    j3 = ((TLRPC.TL_messageMediaPoll) o1).poll.hash;
-                                                    tL_messages_getPollResults.poll_hash = j3;
-                                                    lj7Var2.getConnectionsManager().sendRequest(tL_messages_getPollResults, new fa1((byte) 6, lj7Var2, z4));
-                                                }
-                                            }
-                                            j3 = 0;
-                                            tL_messages_getPollResults.poll_hash = j3;
-                                            lj7Var2.getConnectionsManager().sendRequest(tL_messages_getPollResults, new fa1((byte) 6, lj7Var2, z4));
-                                        } else if (!ab7Var.v0 && !z4) {
-                                            sparseArray.remove(ab7Var.f1());
-                                            size--;
-                                            i7--;
-                                        }
-                                        i7++;
-                                        z3 = z5;
-                                        elapsedRealtime = j2;
-                                    } else {
-                                        i5 = Math.min(i5, i9 - i4);
-                                    }
-                                }
-                                z2 = z3;
-                                i8 = 30000;
-                                j2 = elapsedRealtime;
-                                boolean z52 = z2;
-                                if (Math.abs(j2 - ab7Var.w0) < i8) {
-                                }
-                                i7++;
-                                z3 = z52;
-                                elapsedRealtime = j2;
-                            } else {
-                                z = z3;
-                                j = elapsedRealtime;
-                                if (i5 < 5) {
-                                    lj7Var2.F0 = Math.min(lj7Var2.F0, System.currentTimeMillis() - ((5 - i5) * 1000));
-                                }
-                                if (sparseArray.size() == 0) {
-                                    to6Var2.l(to6Var2.j(i6));
-                                    m--;
-                                    i6--;
-                                }
-                            }
-                        }
-                    }
-                    i6++;
-                    i2 = 0;
-                    z3 = z;
-                    elapsedRealtime = j;
-                }
-                lj7Var2.E0 = to6Var2.m();
+                OpusDred.lambda$whenReadyForGroupCall$1(zArr, runnableArr);
                 break;
             default:
-                lj7 lj7Var3 = this.b;
-                int i10 = this.c;
-                if (i10 != 1) {
-                    lj7Var3.u4(i10);
-                    break;
-                } else {
-                    lj7Var3.j0 = false;
-                    lj7Var3.B();
+                zArr[0] = true;
+                Runnable runnable2 = runnableArr[0];
+                if (runnable2 != null) {
+                    runnable2.run();
                     break;
                 }
+                break;
         }
     }
 }

@@ -1,214 +1,181 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Point;
-import android.text.TextUtils;
-import android.util.Property;
-import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.UsersSelectActivity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class jmc extends ViewGroup {
-    public AnimatorSet a;
-    public boolean b;
-    public final ArrayList c;
-    public ij5 d;
-    public ij5 e;
-    public final /* synthetic */ UsersSelectActivity f;
+public final /* synthetic */ class jmc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kmc b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jmc(UsersSelectActivity usersSelectActivity, Context context) {
-        super(context);
-        this.f = usersSelectActivity;
-        this.c = new ArrayList();
+    public /* synthetic */ jmc(kmc kmcVar, String str, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.b = kmcVar;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
     }
 
-    public final void a(ij5 ij5Var, boolean z) {
-        UsersSelectActivity usersSelectActivity = this.f;
-        usersSelectActivity.Q.add(ij5Var);
-        long uid = ij5Var.getUid();
-        if (uid > -9223372036854775801L) {
-            usersSelectActivity.x++;
-        }
-        usersSelectActivity.P.k(uid, ij5Var);
-        n7 n7Var = usersSelectActivity.c;
-        n7Var.u(false, TextUtils.isEmpty(n7Var.getText()));
-        AnimatorSet animatorSet = this.a;
-        if (animatorSet != null && animatorSet.isRunning()) {
-            this.a.setupEndValues();
-            this.a.cancel();
-        }
-        this.b = false;
-        if (z) {
-            AnimatorSet animatorSet2 = new AnimatorSet();
-            this.a = animatorSet2;
-            animatorSet2.addListener(new hcb(this, (byte) 23));
-            this.a.setDuration(150L);
-            this.d = ij5Var;
-            ArrayList arrayList = this.c;
-            arrayList.clear();
-            arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<ij5, Float>) View.SCALE_X, 0.01f, 1.0f));
-            arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<ij5, Float>) View.SCALE_Y, 0.01f, 1.0f));
-            arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<ij5, Float>) View.ALPHA, 0.0f, 1.0f));
-        }
-        addView(ij5Var);
-    }
-
-    public final void b(ij5 ij5Var) {
-        UsersSelectActivity usersSelectActivity = this.f;
-        usersSelectActivity.w = true;
-        long uid = ij5Var.getUid();
-        if (uid > -9223372036854775801L) {
-            usersSelectActivity.x--;
-        }
-        usersSelectActivity.P.l(uid);
-        usersSelectActivity.Q.remove(ij5Var);
-        ij5Var.setOnClickListener(null);
-        AnimatorSet animatorSet = this.a;
-        if (animatorSet != null) {
-            animatorSet.setupEndValues();
-            this.a.cancel();
-        }
-        this.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.a = animatorSet2;
-        animatorSet2.addListener(new z88((Object) this, (Object) ij5Var, (byte) 22));
-        this.a.setDuration(150L);
-        this.e = ij5Var;
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<ij5, Float>) View.SCALE_X, 1.0f, 0.01f));
-        arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<ij5, Float>) View.SCALE_Y, 1.0f, 0.01f));
-        arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<ij5, Float>) View.ALPHA, 1.0f, 0.0f));
-        requestLayout();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        Property property;
-        Property property2;
-        ArrayList arrayList;
-        int E;
-        int i3;
-        int childCount = getChildCount();
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - bm.M(26.0f);
-        int M2 = bm.M(10.0f);
-        int M3 = bm.M(10.0f);
-        int i4 = 0;
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            property = View.TRANSLATION_Y;
-            property2 = View.TRANSLATION_X;
-            arrayList = this.c;
-            if (i4 >= childCount) {
+    /* JADX WARN: Code restructure failed: missing block: B:77:0x00c3, code lost:
+    
+        if (r3 == false) goto L37;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:79:0x00d3, code lost:
+    
+        if (r0 == false) goto L37;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0177 A[LOOP:1: B:29:0x00f8->B:47:0x0177, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0137 A[SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r8v20 */
+    /* JADX WARN: Type inference failed for: r8v21 */
+    /* JADX WARN: Type inference failed for: r8v8, types: [int] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        String str;
+        boolean z;
+        boolean z2;
+        switch (this.a) {
+            case 0:
+                kmc kmcVar = this.b;
+                String str2 = this.c;
+                boolean z3 = this.d;
+                boolean z4 = this.e;
+                kmcVar.getClass();
+                bm.f3(new jmc(kmcVar, str2, z3, z4, (byte) 1));
                 break;
-            }
-            View childAt = getChildAt(i4);
-            if (childAt instanceof ij5) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), TLObject.FLAG_30));
-                if (childAt != this.e && childAt.getMeasuredWidth() + i5 > M) {
-                    M2 = ps9.v(8.0f, childAt.getMeasuredHeight(), M2);
-                    i5 = 0;
-                }
-                if (childAt.getMeasuredWidth() + i6 > M) {
-                    M3 = ps9.v(8.0f, childAt.getMeasuredHeight(), M3);
-                    i6 = 0;
-                }
-                int M4 = bm.M(13.0f) + i5;
-                if (!this.b) {
-                    ij5 ij5Var = this.e;
-                    if (childAt == ij5Var) {
-                        childAt.setTranslationX(bm.M(13.0f) + i6);
-                        childAt.setTranslationY(M3);
-                    } else if (ij5Var != null) {
-                        float f = M4;
-                        if (childAt.getTranslationX() != f) {
-                            i3 = 1;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property2, f));
-                        } else {
-                            i3 = 1;
-                        }
-                        float f2 = M2;
-                        if (childAt.getTranslationY() != f2) {
-                            float[] fArr = new float[i3];
-                            fArr[0] = f2;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property, fArr));
-                        }
-                    } else {
-                        childAt.setTranslationX(M4);
-                        childAt.setTranslationY(M2);
+            case 1:
+                kmc kmcVar2 = this.b;
+                String str3 = this.c;
+                boolean z5 = this.d;
+                boolean z6 = this.e;
+                kmcVar2.f.g(str3, true, z5, z6, kmcVar2.w.H, 0L, false, 0, 0);
+                tr3 tr3Var = Utilities.g;
+                jmc jmcVar = new jmc(kmcVar2, str3, z6, z5, (byte) 2);
+                kmcVar2.h = jmcVar;
+                tr3Var.b(jmcVar);
+                break;
+            default:
+                kmc kmcVar3 = this.b;
+                String str4 = this.c;
+                boolean z7 = this.d;
+                boolean z8 = this.e;
+                ArrayList arrayList = kmcVar3.r;
+                String lowerCase = str4.trim().toLowerCase();
+                if (lowerCase.length() == 0) {
+                    bm.f3(new hub(kmcVar3, new ArrayList(), new ArrayList(), (byte) 12));
+                    break;
+                } else {
+                    boolean z9 = false;
+                    String S0 = ii6.D0().S0(lowerCase, true, false);
+                    if (lowerCase.equals(S0) || S0.length() == 0) {
+                        S0 = null;
                     }
+                    int i = (S0 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i];
+                    strArr[0] = lowerCase;
+                    if (S0 != null) {
+                        strArr[1] = S0;
+                    }
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    int i2 = 0;
+                    while (i2 < arrayList.size()) {
+                        TLObject tLObject = (TLObject) arrayList.get(i2);
+                        String[] strArr2 = new String[3];
+                        boolean z10 = tLObject instanceof TLRPC.User;
+                        if (!z10) {
+                            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                            strArr2[z9 ? 1 : 0] = chat.title.toLowerCase();
+                            str = chat.username;
+                            break;
+                        } else {
+                            TLRPC.User user = (TLRPC.User) tLObject;
+                            strArr2[z9 ? 1 : 0] = by2.m(z9 ? 1 : 0, user.first_name, user.last_name).toLowerCase();
+                            str = tlc.p(user);
+                            if (tlc.B(user)) {
+                                strArr2[2] = ii6.M0(2131745906, null).toLowerCase();
+                            } else if (tlc.D(user)) {
+                                if (kmcVar3.w.H) {
+                                    strArr2[2] = ii6.M0(2131745541, null).toLowerCase();
+                                }
+                                z = z8;
+                                z2 = z7;
+                            } else if (user.bot) {
+                            }
+                            z = z8;
+                            String S02 = ii6.D0().S0(strArr2[z9 ? 1 : 0], true, z9);
+                            strArr2[1] = S02;
+                            if (strArr2[z9 ? 1 : 0].equals(S02)) {
+                                strArr2[1] = null;
+                            }
+                            int i3 = z9 ? 1 : 0;
+                            int i4 = i3;
+                            boolean z11 = z9;
+                            while (i4 < i) {
+                                String str5 = strArr[i4];
+                                int i5 = i3;
+                                for (?? r8 = z11; r8 < 3; r8++) {
+                                    String str6 = strArr2[r8];
+                                    if (str6 != null) {
+                                        if (str6.startsWith(str5)) {
+                                            z2 = z7;
+                                        } else {
+                                            z2 = z7;
+                                            if (qs9.s(" ", str5, str6)) {
+                                            }
+                                        }
+                                        i3 = 1;
+                                        if (i3 == 0 && str != null && str.toLowerCase().startsWith(str5)) {
+                                            i3 = 2;
+                                        }
+                                        if (i3 == 0) {
+                                            if (i3 != 1) {
+                                                arrayList3.add(bm.s0(o40.j("@", str), null, "@" + str5));
+                                            } else if (z10) {
+                                                TLRPC.User user2 = (TLRPC.User) tLObject;
+                                                arrayList3.add(bm.s0(user2.first_name, user2.last_name, str5));
+                                            } else {
+                                                arrayList3.add(bm.s0(((TLRPC.Chat) tLObject).title, null, str5));
+                                            }
+                                            arrayList2.add(tLObject);
+                                        } else {
+                                            i4++;
+                                            z7 = z2;
+                                            z11 = false;
+                                        }
+                                    } else {
+                                        z2 = z7;
+                                    }
+                                    z7 = z2;
+                                }
+                                z2 = z7;
+                                i3 = i5;
+                                if (i3 == 0) {
+                                    i3 = 2;
+                                }
+                                if (i3 == 0) {
+                                }
+                            }
+                            z2 = z7;
+                        }
+                        i2++;
+                        z8 = z;
+                        z7 = z2;
+                        z9 = false;
+                    }
+                    bm.f3(new hub(kmcVar3, arrayList2, arrayList3, (byte) 12));
+                    break;
                 }
-                if (childAt != this.e) {
-                    i5 = ps9.v(9.0f, childAt.getMeasuredWidth(), i5);
-                }
-                i6 = ps9.v(9.0f, childAt.getMeasuredWidth(), i6);
-            }
-            i4++;
         }
-        if (bm.R1()) {
-            E = bm.M(372.0f) / 3;
-        } else {
-            Point point = bm.q;
-            E = ct8.E(158.0f, Math.min(point.x, point.y), 3);
-        }
-        if (M - i5 < E) {
-            M2 += bm.M(40.0f);
-            i5 = 0;
-        }
-        if (M - i6 < E) {
-            M3 += bm.M(40.0f);
-        }
-        UsersSelectActivity usersSelectActivity = this.f;
-        usersSelectActivity.c.measure(View.MeasureSpec.makeMeasureSpec(M - i5, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), TLObject.FLAG_30));
-        if (!this.b) {
-            int M5 = bm.M(42.0f) + M3;
-            int M6 = bm.M(16.0f) + i5;
-            usersSelectActivity.S = M2;
-            if (this.a != null) {
-                int M7 = bm.M(42.0f) + M2;
-                if (usersSelectActivity.E != M7) {
-                    arrayList.add(ObjectAnimator.ofInt(usersSelectActivity, "containerHeight", M7));
-                }
-                float f3 = M6;
-                if (usersSelectActivity.c.getTranslationX() != f3) {
-                    arrayList.add(ObjectAnimator.ofFloat(usersSelectActivity.c, (Property<n7, Float>) property2, f3));
-                }
-                float translationY = usersSelectActivity.c.getTranslationY();
-                float f4 = usersSelectActivity.S;
-                if (translationY != f4) {
-                    arrayList.add(ObjectAnimator.ofFloat(usersSelectActivity.c, (Property<n7, Float>) property, f4));
-                }
-                usersSelectActivity.c.setAllowDrawCursor(false);
-                this.a.playTogether(arrayList);
-                this.a.start();
-                this.b = true;
-            } else {
-                usersSelectActivity.E = M5;
-                usersSelectActivity.c.setTranslationX(M6);
-                usersSelectActivity.c.setTranslationY(usersSelectActivity.S);
-            }
-        } else if (this.a != null && !usersSelectActivity.w && this.e == null) {
-            n7 n7Var = usersSelectActivity.c;
-            n7Var.bringPointIntoView(n7Var.getSelectionStart());
-        }
-        setMeasuredDimension(size, usersSelectActivity.E);
     }
 }

@@ -10,13 +10,13 @@ import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class pw implements Runnable {
     public static final /* synthetic */ pw b = new pw(14);
     public final /* synthetic */ byte a;
 
-    public pw(zz8 zz8Var, int i) {
+    public pw(a09 a09Var, int i) {
         this.a = (byte) 1;
     }
 
@@ -31,37 +31,37 @@ public final class pw implements Runnable {
             case 5:
                 return;
             case 6:
-                ArrayList arrayList = ur3.j;
+                ArrayList arrayList = vr3.j;
                 if (arrayList == null || arrayList.isEmpty()) {
-                    ur3.j = null;
+                    vr3.j = null;
                     return;
                 }
-                ArrayList arrayList2 = ur3.j;
-                ur3.j = null;
-                if (ur3.k == null) {
+                ArrayList arrayList2 = vr3.j;
+                vr3.j = null;
+                if (vr3.k == null) {
                     int max = Math.max(1, Runtime.getRuntime().availableProcessors());
-                    ur3 ur3Var = new ur3();
-                    ur3Var.a = new ArrayList(10);
-                    ur3Var.b = new SparseIntArray();
-                    ur3Var.c = new ArrayList(10);
-                    ur3Var.i = new p1(ur3Var, (byte) 26);
-                    ur3Var.d = max;
-                    ur3Var.f = Utilities.b.nextInt();
-                    ur3.k = ur3Var;
+                    vr3 vr3Var = new vr3();
+                    vr3Var.a = new ArrayList(10);
+                    vr3Var.b = new SparseIntArray();
+                    vr3Var.c = new ArrayList(10);
+                    vr3Var.i = new p1(vr3Var, (byte) 26);
+                    vr3Var.d = max;
+                    vr3Var.f = Utilities.b.nextInt();
+                    vr3.k = vr3Var;
                 }
                 Utilities.e.b(new nf(arrayList2, (byte) 4));
                 return;
             case 7:
                 try {
-                    int i = tbc.a;
+                    int i = vbc.a;
                     Trace.beginSection("EmojiCompat.EmojiCompatInitializer.run");
-                    if (h04.j != null) {
-                        h04.a().c();
+                    if (i04.j != null) {
+                        i04.a().c();
                     }
                     Trace.endSection();
                     return;
                 } catch (Throwable th) {
-                    int i2 = tbc.a;
+                    int i2 = vbc.a;
                     Trace.endSection();
                     throw th;
                 }
@@ -72,25 +72,25 @@ public final class pw implements Runnable {
                 return;
             case 10:
                 Utilities.b.nextInt();
-                j75[] j75VarArr = rgb.a;
-                rv7.f(dlc.t0).k(2, 0);
-                bm.g3(rgb.o, 1000L);
+                k75[] k75VarArr = sgb.a;
+                sv7.f(glc.t0).k(2, 0);
+                bm.g3(sgb.o, 1000L);
                 LaunchActivity.Q().getFragmentView();
                 return;
             case 11:
-                cyb.j = false;
-                cyb.l(false);
+                eyb.j = false;
+                eyb.l(false);
                 return;
             case 12:
-                cyb.k = false;
-                cyb.l(true);
+                eyb.k = false;
+                eyb.l(true);
                 return;
             case 13:
-                nvc nvcVar = nvc.U;
-                if (nvcVar != null) {
-                    mvc mvcVar = nvcVar.b;
-                    int i3 = mvc.h;
-                    bm.r(mvcVar.f.O);
+                pvc pvcVar = pvc.U;
+                if (pvcVar != null) {
+                    ovc ovcVar = pvcVar.b;
+                    int i3 = ovc.h;
+                    bm.r(ovcVar.f.O);
                     return;
                 }
                 return;

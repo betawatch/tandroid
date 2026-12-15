@@ -16,18 +16,18 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hq3 implements Runnable {
-    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ byte a = 3;
     public final /* synthetic */ int b;
     public final /* synthetic */ long c;
     public final /* synthetic */ boolean d;
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ hq3(iq3 iq3Var, boolean z, float[] fArr, long j, int i) {
-        this.e = iq3Var;
+    public /* synthetic */ hq3(jq3 jq3Var, boolean z, float[] fArr, long j, int i) {
+        this.e = jq3Var;
         this.d = z;
         this.f = fArr;
         this.c = j;
@@ -55,7 +55,7 @@ public final /* synthetic */ class hq3 implements Runnable {
         r3 = null;
         r3 = null;
         SQLitePreparedStatement sQLitePreparedStatement = null;
-        jgb a = null;
+        kgb a = null;
         long j = this.c;
         int i = this.b;
         boolean z = this.d;
@@ -63,10 +63,10 @@ public final /* synthetic */ class hq3 implements Runnable {
         Object obj2 = this.e;
         switch (b) {
             case 0:
-                iq3 iq3Var = (iq3) obj2;
+                jq3 jq3Var = (jq3) obj2;
                 float[] fArr = (float[]) obj;
                 ExecutorService executorService = DictationLid.a;
-                iq3Var.a(z ? fArr : null, j, i);
+                jq3Var.a(z ? fArr : null, j, i);
                 return;
             case 1:
                 LaunchActivity launchActivity = (LaunchActivity) obj2;
@@ -90,31 +90,31 @@ public final /* synthetic */ class hq3 implements Runnable {
                         if (Q != null) {
                             if (Q instanceof om3) {
                                 try {
-                                    a = jgb.a(((om3) Q).F0.h);
+                                    a = kgb.a(((om3) Q).F0.h);
                                 } catch (Exception unused) {
                                 }
                             }
-                            jgb jgbVar = a;
+                            kgb kgbVar = a;
                             Q.getOrCreateStoryViewer().z();
                             ArrayList arrayList = new ArrayList();
                             arrayList.add(Long.valueOf(j));
                             if (z) {
                                 Q.getOrCreateStoryViewer().w1 = true;
                             }
-                            Q.getOrCreateStoryViewer().K(launchActivity, storyItem, arrayList, 0, null, null, jgbVar, false);
+                            Q.getOrCreateStoryViewer().K(launchActivity, storyItem, arrayList, 0, null, null, kgbVar, false);
                             return;
                         }
                         return;
                     }
                 }
-                m41.Y().Q(R.raw.error, 36, hi6.M0(2131744163, null)).k(false);
+                m41.Y().Q(R.raw.error, 36, ii6.M0(2131744163, null)).k(false);
                 return;
             case 2:
-                zl7 zl7Var = (zl7) obj2;
+                am7 am7Var = (am7) obj2;
                 String str2 = (String) obj;
                 if (z) {
                     try {
-                        sQLiteDatabase = zl7Var.b;
+                        sQLiteDatabase = am7Var.b;
                         sb = new StringBuilder();
                         Locale locale = Locale.US;
                     } catch (SQLiteException e) {
@@ -183,7 +183,7 @@ public final /* synthetic */ class hq3 implements Runnable {
                     }
                 }
                 int i3 = r1 + i;
-                SQLiteDatabase sQLiteDatabase2 = zl7Var.getMessagesStorage().b;
+                SQLiteDatabase sQLiteDatabase2 = am7Var.getMessagesStorage().b;
                 Locale locale2 = Locale.US;
                 SQLitePreparedStatement executeFast = sQLiteDatabase2.executeFast("UPDATE dialogs SET " + str2 + " = ? WHERE did = ?");
                 try {
@@ -212,41 +212,41 @@ public final /* synthetic */ class hq3 implements Runnable {
                     throw th;
                 }
             case 3:
-                ((zl7) obj2).H1(this.c, (List) obj, this.d, true, this.b);
+                ((am7) obj2).H1(this.c, (List) obj, this.d, true, this.b);
                 return;
             default:
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                xmc xmcVar = (xmc) obj;
+                zmc zmcVar = (zmc) obj;
                 if (tL_error != null && z && "HIDDEN_CHANNELS_LIMIT".equals(tL_error.text)) {
-                    eu7.e(i).g.remove(Long.valueOf(j));
+                    fu7.e(i).g.remove(Long.valueOf(j));
                 }
-                xmcVar.a(tL_error);
+                zmcVar.a(tL_error);
                 return;
         }
     }
 
-    public /* synthetic */ hq3(zl7 zl7Var, long j, List list, boolean z, int i) {
-        this.e = zl7Var;
+    public /* synthetic */ hq3(am7 am7Var, long j, List list, boolean z, int i) {
+        this.e = am7Var;
         this.c = j;
         this.f = list;
         this.d = z;
         this.b = i;
     }
 
-    public /* synthetic */ hq3(zl7 zl7Var, boolean z, String str, long j, int i, String str2) {
-        this.e = zl7Var;
+    public /* synthetic */ hq3(am7 am7Var, boolean z, String str, long j, int i, String str2) {
+        this.e = am7Var;
         this.d = z;
         this.f = str;
         this.c = j;
         this.b = i;
     }
 
-    public /* synthetic */ hq3(TLRPC.TL_error tL_error, boolean z, int i, long j, xmc xmcVar) {
+    public /* synthetic */ hq3(TLRPC.TL_error tL_error, boolean z, int i, long j, zmc zmcVar) {
         this.e = tL_error;
         this.d = z;
         this.b = i;
         this.c = j;
-        this.f = xmcVar;
+        this.f = zmcVar;
     }
 
     public /* synthetic */ hq3(LaunchActivity launchActivity, TLObject tLObject, int i, long j, boolean z) {

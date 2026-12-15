@@ -1,26 +1,29 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class zn4 extends fi0 {
-    @Override // ca4
-    public final int d() {
-        return 0;
-    }
+public final class zn4 extends ir {
+    public static final zn4 e;
 
-    @Override // ca4
-    public final int o() {
-        return 0;
-    }
-
-    @Override // ca4
-    public final Object r() {
-        return null;
-    }
-
-    @Override // ca4
-    public final void b(long j, long j2, long j3, List list, ys6[] ys6VarArr) {
+    static {
+        int[] iArr = new int[sv7.K4];
+        int i = 0;
+        while (i < 144) {
+            iArr[i] = 8;
+            i++;
+        }
+        while (i < 256) {
+            iArr[i] = 9;
+            i++;
+        }
+        while (i < 280) {
+            iArr[i] = 7;
+            i++;
+        }
+        while (i < 288) {
+            iArr[i] = 8;
+            i++;
+        }
+        e = new zn4(iArr);
     }
 }

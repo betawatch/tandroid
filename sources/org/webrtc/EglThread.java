@@ -18,7 +18,7 @@ import org.webrtc.EglBase14;
 import org.webrtc.EglBase14Impl;
 import org.webrtc.RenderSynchronizer;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public class EglThread implements RenderSynchronizer.Listener {
     private final EglBase.EglConnection eglConnection;
@@ -29,7 +29,7 @@ public class EglThread implements RenderSynchronizer.Listener {
     private final List<RenderUpdate> pendingRenderUpdatesQueued = new ArrayList();
     private boolean renderWindowOpen = true;
 
-    /* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+    /* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
     private static class HandlerWithExceptionCallbacks extends Handler {
         private final Object callbackLock;
         private final List<Runnable> exceptionCallbacks;
@@ -69,12 +69,12 @@ public class EglThread implements RenderSynchronizer.Listener {
         }
     }
 
-    /* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+    /* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
     public interface ReleaseMonitor {
         boolean onRelease(EglThread eglThread);
     }
 
-    /* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+    /* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
     public interface RenderUpdate {
         void update(boolean z);
     }
@@ -95,7 +95,7 @@ public class EglThread implements RenderSynchronizer.Listener {
         HandlerWithExceptionCallbacks handlerWithExceptionCallbacks = new HandlerWithExceptionCallbacks(handlerThread.getLooper());
         EglBase.EglConnection eglConnection = (EglBase.EglConnection) ThreadUtils.invokeAtFrontUninterruptibly(handlerWithExceptionCallbacks, new da3(context, iArr, (byte) 2));
         if (releaseMonitor == null) {
-            releaseMonitor = new vu3((byte) 4);
+            releaseMonitor = new wu3((byte) 4);
         }
         return new EglThread(releaseMonitor, handlerWithExceptionCallbacks, eglConnection, renderSynchronizer);
     }
@@ -111,7 +111,7 @@ public class EglThread implements RenderSynchronizer.Listener {
         if (context instanceof EglBase10.Context) {
             return new EglBase10Impl.EglConnection(((EglBase10.Context) context).getRawContext(), iArr);
         }
-        gi6.j("Unrecognized Context");
+        hi6.j("Unrecognized Context");
         return null;
     }
 
@@ -156,7 +156,7 @@ public class EglThread implements RenderSynchronizer.Listener {
         if (eglConnection instanceof EglBase10Impl.EglConnection) {
             return new EglBase10Impl((EglBase10Impl.EglConnection) eglConnection);
         }
-        gi6.j("Unrecognized EglConnection");
+        hi6.j("Unrecognized EglConnection");
         return null;
     }
 
@@ -166,12 +166,12 @@ public class EglThread implements RenderSynchronizer.Listener {
 
     @Override // org.webrtc.RenderSynchronizer.Listener
     public void onRenderWindowClose() {
-        this.handler.post(new zx3(this, (byte) 1));
+        this.handler.post(new ay3(this, (byte) 1));
     }
 
     @Override // org.webrtc.RenderSynchronizer.Listener
     public void onRenderWindowOpen() {
-        this.handler.post(new zx3(this, (byte) 0));
+        this.handler.post(new ay3(this, (byte) 0));
     }
 
     public void release() {

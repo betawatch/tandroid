@@ -1,46 +1,21 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class g99 {
-    public TLRPC.Document A;
-    public TL_stars.TL_starGiftUnique B;
-    public long C;
-    public Bitmap D;
-    public long E;
-    public h89 F;
-    public boolean G;
-    public byte a;
-    public Drawable[] b;
-    public qm c;
-    public qm d;
-    public Bitmap e;
-    public Bitmap f;
-    public long g;
-    public boolean h;
-    public int j;
-    public Bitmap k;
-    public Bitmap l;
-    public Bitmap m;
-    public Bitmap n;
-    public int o;
-    public int p;
-    public int r;
-    public PorterDuffColorFilter u;
-    public long[] w;
-    public boolean[] x;
-    public long[] y;
-    public TLRPC.Document z;
-    public final Paint i = new Paint(2);
-    public int q = -1;
-    public int s = -1;
-    public int t = -1;
-    public final Paint v = new Paint(2);
+    public final long[] a = new long[TLObject.FLAG_12];
+    public final boolean[] b = new boolean[TLObject.FLAG_12];
+    public final float[] c = new float[TLObject.FLAG_12];
+    public final float[] d = new float[TLObject.FLAG_12];
+    public final float[] e = new float[TLObject.FLAG_12];
+    public final float[] f = new float[TLObject.FLAG_12];
+    public final float[] g = new float[TLObject.FLAG_12];
+    public final float[] h = new float[TLObject.FLAG_12];
+    public final float[] i = new float[TLObject.FLAG_12];
+    public final float[] j = new float[TLObject.FLAG_12];
+    public final int[] k = new int[TLObject.FLAG_12];
+    public final int[] l = new int[TLObject.FLAG_12];
+    public int m;
 }

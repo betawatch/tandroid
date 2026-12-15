@@ -1,33 +1,127 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class b89 extends dg9 {
-    public l13 g3;
-    public o89 h3;
+public final class b89 extends View {
+    public final int a;
+    public qm b;
+    public final Paint c;
+    public long d;
+    public TLRPC.Document e;
+    public String f;
+    public float h;
+    public float n;
+    public float r;
 
-    @Override // dg9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        int i;
-        if (this.h3 != null) {
-            canvas2 = canvas;
-            i = canvas2.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
-        } else {
-            canvas2 = canvas;
-            i = -1;
+    public b89(Context context, int i) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.n = 1.0f;
+        this.r = 1.0f;
+        this.a = i;
+        paint.setColor(738197503);
+    }
+
+    public String getKey() {
+        return this.f;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        qm qmVar = this.b;
+        if (qmVar != null) {
+            qmVar.b(this);
         }
-        l13 l13Var = this.g3;
-        if (l13Var != null) {
-            l13Var.x(canvas2);
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        qm qmVar = this.b;
+        if (qmVar != null) {
+            qmVar.o(this);
         }
-        super.dispatchDraw(canvas2);
-        o89 o89Var = this.h3;
-        if (o89Var != null) {
-            o89Var.x(canvas2);
-            canvas2.restoreToCount(i);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        hm hmVar;
+        float f = isPressed() ? 1.0f : 0.0f;
+        float f2 = this.h;
+        if (f2 != f) {
+            if (Math.abs(f2 - f) >= 0.02f) {
+                float f3 = this.h;
+                f = jo4.z(f, f3, 0.35f, f3);
+            }
+            this.h = f;
+            invalidate();
+        }
+        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
+        if (f4 > 0.01f) {
+            float width = getWidth() * 0.78f * f4;
+            float width2 = getWidth() / 2.0f;
+            float height = getHeight() / 2.0f;
+            qm qmVar = this.b;
+            if (qmVar == null || (hmVar = qmVar.k) == null || !hmVar.B()) {
+                canvas.drawCircle(width2, height, 0.42f * width, this.c);
+            }
+            qm qmVar2 = this.b;
+            if (qmVar2 != null) {
+                float f5 = width / 2.0f;
+                qmVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
+                h89.b(canvas, this.b);
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        setMeasuredDimension(size, size);
+    }
+
+    public void set(TLRPC.Document document) {
+        long j = document.id;
+        if (j == 0) {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.b = null;
+            this.d = 0L;
+            this.e = document;
+            this.f = null;
+            invalidate();
+            return;
+        }
+        if (j != this.d || this.b == null) {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.d = document.id;
+            this.e = document;
+            this.f = "c:" + document.id;
+            this.b = qm.l(this.a, 2, document);
+            if (isAttachedToWindow()) {
+                this.b.b(this);
+            }
+            setContentDescription(document.id + "");
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        if (z != isPressed()) {
+            super.setPressed(z);
+            invalidate();
         }
     }
 }

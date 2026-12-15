@@ -1,23 +1,91 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class fse implements fz7 {
-    public static final fse a = new fse();
-    public static final re4 b = new re4("inferenceCommonLogEvent", o40.o(j4c.q(c0e.class, new uyd(1))));
-    public static final re4 c = new re4("options", o40.o(j4c.q(c0e.class, new uyd(2))));
-    public static final re4 d = new re4("imageInfo", o40.o(j4c.q(c0e.class, new uyd(3))));
-    public static final re4 e = new re4("labelCount", o40.o(j4c.q(c0e.class, new uyd(4))));
-    public static final re4 f = new re4("highestConfidence", o40.o(j4c.q(c0e.class, new uyd(5))));
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
 
-    @Override // l64
-    public final void a(Object obj, Object obj2) {
-        gcf gcfVar = (gcf) obj;
-        gz7 gz7Var = (gz7) obj2;
-        gz7Var.a(b, gcfVar.a);
-        gz7Var.a(c, gcfVar.b);
-        gz7Var.a(d, gcfVar.c);
-        gz7Var.a(e, null);
-        gz7Var.a(f, null);
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public abstract class fse {
+    public static void a(ArrayList arrayList) {
+        HashMap hashMap = new HashMap(arrayList.size());
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            qs2 qs2Var = (qs2) obj;
+            m83 m83Var = new m83(qs2Var);
+            for (n99 n99Var : qs2Var.b) {
+                boolean z = qs2Var.e;
+                n83 n83Var = new n83(n99Var, z);
+                if (!hashMap.containsKey(n83Var)) {
+                    hashMap.put(n83Var, new HashSet());
+                }
+                Set set = (Set) hashMap.get(n83Var);
+                if (!set.isEmpty() && !z) {
+                    throw new IllegalArgumentException("Multiple components provide " + n99Var + ".");
+                }
+                set.add(m83Var);
+            }
+        }
+        Iterator it = hashMap.values().iterator();
+        while (it.hasNext()) {
+            for (m83 m83Var2 : (Set) it.next()) {
+                for (lh3 lh3Var : m83Var2.a.c) {
+                    if (lh3Var.c == 0) {
+                        Set<m83> set2 = (Set) hashMap.get(new n83(lh3Var.a, lh3Var.b == 2));
+                        if (set2 != null) {
+                            for (m83 m83Var3 : set2) {
+                                m83Var2.b.add(m83Var3);
+                                m83Var3.c.add(m83Var2);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        HashSet hashSet = new HashSet();
+        Iterator it2 = hashMap.values().iterator();
+        while (it2.hasNext()) {
+            hashSet.addAll((Set) it2.next());
+        }
+        HashSet hashSet2 = new HashSet();
+        Iterator it3 = hashSet.iterator();
+        while (it3.hasNext()) {
+            m83 m83Var4 = (m83) it3.next();
+            if (m83Var4.c.isEmpty()) {
+                hashSet2.add(m83Var4);
+            }
+        }
+        while (!hashSet2.isEmpty()) {
+            m83 m83Var5 = (m83) hashSet2.iterator().next();
+            hashSet2.remove(m83Var5);
+            i++;
+            Iterator it4 = m83Var5.b.iterator();
+            while (it4.hasNext()) {
+                m83 m83Var6 = (m83) it4.next();
+                m83Var6.c.remove(m83Var5);
+                if (m83Var6.c.isEmpty()) {
+                    hashSet2.add(m83Var6);
+                }
+            }
+        }
+        if (i == arrayList.size()) {
+            return;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        Iterator it5 = hashSet.iterator();
+        while (it5.hasNext()) {
+            m83 m83Var7 = (m83) it5.next();
+            if (!m83Var7.c.isEmpty() && !m83Var7.b.isEmpty()) {
+                arrayList2.add(m83Var7.a);
+            }
+        }
+        throw new mh3("Dependency cycle detected: " + Arrays.toString(arrayList2.toArray()));
     }
 }

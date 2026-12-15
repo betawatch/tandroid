@@ -1,58 +1,36 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.TextPaint;
-import org.telegram.messenger.beta.R;
+import java.io.File;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class zcc extends Drawable {
-    public final db9 a;
-    public int b;
-    public final TextPaint c;
+public final class zcc implements ov7 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ sv7 b;
+    public final /* synthetic */ bb7 c;
 
-    public zcc(TextPaint textPaint) {
-        ko koVar = new ko(this, (byte) 12);
-        this.c = textPaint;
-        float textSize = textPaint.getTextSize() * 0.89f;
-        db9 db9Var = new db9(R.raw.dots_loading, (int) textSize, (int) (textSize * 1.25f));
-        this.a = db9Var;
-        db9Var.setCallback(koVar);
-        db9Var.G(1);
-        db9Var.I((int) ((SystemClock.elapsedRealtime() / 16.0f) % 60.0f));
-        db9Var.F(true);
-        db9Var.start();
+    public zcc(String str, sv7 sv7Var, bb7 bb7Var, sd2 sd2Var) {
+        this.a = str;
+        this.b = sv7Var;
+        this.c = bb7Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int color = this.c.getColor();
-        int i = this.b;
-        db9 db9Var = this.a;
-        if (color != i) {
-            db9Var.a0 = true;
-            db9Var.M(color, "Comp 1");
-            db9Var.j();
-            db9Var.F(true);
-            db9Var.R(0L);
-            this.b = color;
+    @Override // ov7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (this.a.equals(objArr[0])) {
+            sv7 sv7Var = this.b;
+            int i3 = sv7.a2;
+            sv7Var.n(this, i3);
+            sv7Var.n(this, sv7.b2);
+            bb7 bb7Var = this.c;
+            if (i == i3 && objArr.length > 1) {
+                Object obj = objArr[1];
+                if (obj instanceof File) {
+                    cdc.D(bb7Var, ((File) obj).getAbsolutePath());
+                    return;
+                }
+            }
+            cdc.r(bb7Var);
         }
-        db9Var.draw(canvas);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

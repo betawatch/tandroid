@@ -1,29 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class nz4 extends oz4 {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nz4(CharSequence charSequence, byte b) {
-        super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
-        switch (b) {
-            case 2:
-                super(charSequence, "android.credentials.GetCredentialException.TYPE_UNKNOWN");
-                break;
-            case 3:
-                super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_UNSUPPORTED_EXCEPTION");
-                break;
-            default:
-                break;
-        }
-    }
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
 
-    public nz4(CharSequence charSequence, String str) {
-        super(charSequence, str);
-        if (str.length() > 0) {
-            return;
-        }
-        gi6.j("type must not be empty");
-        throw null;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class nz4 extends k53 {
+    public final Context e;
+    public a53 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final j43 i;
+
+    public nz4(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new j43(this, new Handler(Looper.getMainLooper()), (byte) 4);
     }
 }

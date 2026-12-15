@@ -1,20 +1,16 @@
 // default package
 
-import java.util.ArrayList;
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.os.Build;
+import android.os.Process;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
 public abstract class f7f {
-    public static final void a(int i, int i2, oha ohaVar) {
-        ohaVar.getClass();
-        ArrayList arrayList = new ArrayList();
-        int i3 = i2 & (~i);
-        for (int i4 = 0; i4 < 32; i4++) {
-            if ((i3 & 1) != 0) {
-                arrayList.add(ohaVar.g(i4));
-            }
-            i3 >>>= 1;
-        }
-        throw new ym7(ohaVar.a(), arrayList);
+    public static gn8 a;
+
+    public static boolean a(Context context) {
+        return Build.VERSION.SDK_INT >= 26 && context.getPackageManager().hasSystemFeature("android.software.picture_in_picture") && ((AppOpsManager) context.getSystemService("appops")).checkOpNoThrow("android:picture_in_picture", Process.myUid(), context.getPackageName()) == 0;
     }
 }

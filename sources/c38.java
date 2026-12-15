@@ -1,11 +1,32 @@
 // default package
 
-import android.content.pm.PackageManager;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class c38 {
-    public static boolean a(PackageManager packageManager) {
-        return packageManager.hasSystemFeature("android.hardware.fingerprint");
+public final class c38 implements sk2 {
+    public final Class a;
+
+    public c38(Class cls) {
+        cls.getClass();
+        this.a = cls;
+    }
+
+    @Override // sk2
+    public final Class a() {
+        return this.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof c38) {
+            return ey5.a(this.a, ((c38) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a + " (Kotlin reflection is not available)";
     }
 }

@@ -1,42 +1,27 @@
 // default package
 
+import android.os.RemoteException;
 import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class pid extends pgd {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ TaskCompletionSource d;
+public abstract class pid {
+    public final byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pid(pe4 pe4Var, TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 0);
-        this.c = b;
-        this.d = taskCompletionSource;
+    /* JADX WARN: Multi-variable type inference failed */
+    public pid(int i) {
+        this.a = i;
     }
 
-    @Override // pgd
-    public final void T(Status status, kn7 kn7Var) {
-        switch (this.c) {
-            case 0:
-                dbf.b(status, kn7Var, this.d);
-                break;
-            default:
-                super.T(status, kn7Var);
-                break;
-        }
+    public static Status e(RemoteException remoteException) {
+        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
     }
 
-    @Override // pgd
-    public final void V(Status status, mn7 mn7Var) {
-        switch (this.c) {
-            case 1:
-                dbf.b(status, mn7Var, this.d);
-                break;
-            default:
-                super.V(status, mn7Var);
-                break;
-        }
-    }
+    public abstract void a(Status status);
+
+    public abstract void b(RuntimeException runtimeException);
+
+    public abstract void c(sgc sgcVar, boolean z);
+
+    public abstract void d(mhd mhdVar);
 }

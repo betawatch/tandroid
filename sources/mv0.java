@@ -8,9 +8,9 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mv0 implements qmc {
+public final /* synthetic */ class mv0 implements smc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ zw0 b;
     public final /* synthetic */ ww0 c;
@@ -23,10 +23,10 @@ public final /* synthetic */ class mv0 implements qmc {
         this.d = str;
     }
 
-    @Override // qmc
+    @Override // smc
     public final void a(Object obj, Object obj2) {
         int i;
-        bp7 bp7Var;
+        cp7 cp7Var;
         byte b = this.a;
         String str = this.d;
         ww0 ww0Var = this.c;
@@ -34,18 +34,18 @@ public final /* synthetic */ class mv0 implements qmc {
         switch (b) {
             case 0:
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer = (TL_keyboard.TL_buttonTypeRequestPeer) frb.a((TL_keyboard.KeyboardButton) obj, TL_keyboard.TL_buttonTypeRequestPeer.class);
+                TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer = (TL_keyboard.TL_buttonTypeRequestPeer) jrb.a((TL_keyboard.KeyboardButton) obj, TL_keyboard.TL_buttonTypeRequestPeer.class);
                 zw0 zw0Var2 = this.b;
                 ww0 ww0Var2 = this.c;
                 String str2 = this.d;
                 if (tL_buttonTypeRequestPeer == null) {
-                    yxb yxbVar = zw0Var2.e;
+                    ayb aybVar = zw0Var2.e;
                     if (tL_error == null) {
-                        new m41(zw0Var2, yxbVar).f0("UNKNOWN_BUTTON", false);
+                        new m41(zw0Var2, aybVar).f0("UNKNOWN_BUTTON", false);
                         zw0Var2.u(ww0Var2, "requested_chat_failed", zw0.x(str2, "req_id"));
                         break;
                     } else {
-                        new m41(zw0Var2, yxbVar).g0(tL_error, false);
+                        new m41(zw0Var2, aybVar).g0(tL_error, false);
                         zw0Var2.u(ww0Var2, "requested_chat_failed", zw0.x(str2, "req_id"));
                         break;
                     }
@@ -58,25 +58,25 @@ public final /* synthetic */ class mv0 implements qmc {
                             Boolean bool = tL_requestPeerTypeUser.bot;
                             Boolean bool2 = tL_requestPeerTypeUser.premium;
                             uv0 uv0Var = new uv0(zw0Var2, zArr, str2, tL_buttonTypeRequestPeer, ww0Var2);
-                            bp7 bp7Var2 = bp7.l2;
+                            cp7 cp7Var2 = cp7.l2;
                             e Q = LaunchActivity.Q();
                             if (Q == null) {
-                                bp7Var = null;
+                                cp7Var = null;
                             } else {
-                                bp7Var = bp7.l2;
-                                if (bp7Var == null) {
-                                    bp7 bp7Var3 = new bp7(Q, i, bool, bool2, uv0Var);
-                                    bp7Var3.show();
-                                    bp7.l2 = bp7Var3;
-                                    bp7Var = bp7Var3;
+                                cp7Var = cp7.l2;
+                                if (cp7Var == null) {
+                                    cp7 cp7Var3 = new cp7(Q, i, bool, bool2, uv0Var);
+                                    cp7Var3.show();
+                                    cp7.l2 = cp7Var3;
+                                    cp7Var = cp7Var3;
                                 }
                             }
-                            if (bp7Var != null) {
-                                bp7Var.setOnDismissListener(new vv0(zw0Var2, zArr, ww0Var2, str2));
+                            if (cp7Var != null) {
+                                cp7Var.setOnDismissListener(new vv0(zw0Var2, zArr, ww0Var2, str2));
                                 break;
                             }
                         } else {
-                            Bundle j = io4.j(15, "onlySelect", "dialogsType", true);
+                            Bundle j = jo4.j(15, "onlySelect", "dialogsType", true);
                             j.putLong("requestPeerBotId", zw0Var2.V.id);
                             try {
                                 SerializedData serializedData = new SerializedData(tL_buttonTypeRequestPeer.peer_type.getObjectSize());
@@ -84,7 +84,7 @@ public final /* synthetic */ class mv0 implements qmc {
                                 j.putByteArray("requestPeerType", serializedData.toByteArray());
                                 serializedData.cleanup();
                             } catch (Exception e) {
-                                bg4.g(e, true);
+                                cg4.g(e, true);
                             }
                             boolean[] zArr2 = new boolean[1];
                             bw0 bw0Var = new bw0(zw0Var2, j, zArr2, ww0Var2);
@@ -102,8 +102,8 @@ public final /* synthetic */ class mv0 implements qmc {
                         int i2 = zw0Var2.N;
                         TLRPC.User user = zw0Var2.V;
                         tv0 tv0Var = new tv0((Object) zw0Var2, (Object) ww0Var2, (Object) str2, (Object) tL_buttonTypeRequestPeer, (byte) 0);
-                        yxb yxbVar2 = zw0Var2.e;
-                        l33.e(context, i2, user, (TLRPC.TL_requestPeerTypeCreateBot) requestPeerType, false, tv0Var, yxbVar2, new m41(zw0Var2, yxbVar2));
+                        ayb aybVar2 = zw0Var2.e;
+                        l33.e(context, i2, user, (TLRPC.TL_requestPeerTypeCreateBot) requestPeerType, false, tv0Var, aybVar2, new m41(zw0Var2, aybVar2));
                         break;
                     }
                 }
@@ -112,18 +112,18 @@ public final /* synthetic */ class mv0 implements qmc {
                 TLRPC.Updates updates = (TLRPC.Updates) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
                 if (updates == null) {
-                    yxb yxbVar3 = zw0Var.e;
+                    ayb aybVar3 = zw0Var.e;
                     if (tL_error2 == null) {
-                        new m41(zw0Var, yxbVar3).f0("UNKNOWN_BUTTON", false);
+                        new m41(zw0Var, aybVar3).f0("UNKNOWN_BUTTON", false);
                         zw0Var.u(ww0Var, "requested_chat_failed", zw0.x(str, "req_id"));
                         break;
                     } else {
-                        new m41(zw0Var, yxbVar3).g0(tL_error2, false);
+                        new m41(zw0Var, aybVar3).g0(tL_error2, false);
                         zw0Var.u(ww0Var, "requested_chat_failed", zw0.x(str, "req_id"));
                         break;
                     }
                 } else {
-                    lj7.s1(zw0Var.N).Z3(updates, false);
+                    mj7.s1(zw0Var.N).Z3(updates, false);
                     zw0Var.u(ww0Var, "requested_chat_sent", zw0.x(str, "req_id"));
                     break;
                 }
@@ -131,18 +131,18 @@ public final /* synthetic */ class mv0 implements qmc {
                 TLRPC.Updates updates2 = (TLRPC.Updates) obj;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
                 if (updates2 == null) {
-                    yxb yxbVar4 = zw0Var.e;
+                    ayb aybVar4 = zw0Var.e;
                     if (tL_error3 == null) {
-                        new m41(zw0Var, yxbVar4).f0("UNKNOWN_BUTTON", false);
+                        new m41(zw0Var, aybVar4).f0("UNKNOWN_BUTTON", false);
                         zw0Var.u(ww0Var, "requested_chat_failed", zw0.x(str, "req_id"));
                         break;
                     } else {
-                        new m41(zw0Var, yxbVar4).g0(tL_error3, false);
+                        new m41(zw0Var, aybVar4).g0(tL_error3, false);
                         zw0Var.u(ww0Var, "requested_chat_failed", zw0.x(str, "req_id"));
                         break;
                     }
                 } else {
-                    lj7.s1(zw0Var.N).Z3(updates2, false);
+                    mj7.s1(zw0Var.N).Z3(updates2, false);
                     zw0Var.u(ww0Var, "requested_chat_sent", zw0.x(str, "req_id"));
                     break;
                 }

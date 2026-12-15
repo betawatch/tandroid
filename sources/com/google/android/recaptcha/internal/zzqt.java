@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import java.io.IOException;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class zzqt extends IOException {
     /* JADX WARN: Illegal instructions before constructor call */
@@ -13,7 +13,7 @@ public final class zzqt extends IOException {
     public zzqt(long j, long j2, int i, Throwable th) {
         super("CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(r3.toString()), th);
         Locale locale = Locale.US;
-        StringBuilder o = ct8.o(j, "Pos: ", ", limit: ");
+        StringBuilder o = dt8.o(j, "Pos: ", ", limit: ");
         o.append(j2);
         o.append(", len: ");
         o.append(i);

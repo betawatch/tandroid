@@ -3,118 +3,88 @@
 import java.io.DataInputStream;
 import java.io.EOFException;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class rp6 {
-    public final /* synthetic */ byte a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
+public final class rp6 extends sp6 {
+    public final /* synthetic */ byte g;
 
-    public rp6(u61 u61Var, rp6 rp6Var, String str) {
-        this.a = (byte) 0;
-        this.b = u61Var;
-        this.c = rp6Var;
-        this.d = str;
-        this.e = new DataInputStream(u61Var);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ rp6(u61 u61Var, sp6 sp6Var, String str, byte b) {
+        super(u61Var, sp6Var, str);
+        this.g = b;
     }
 
-    public void a(j1e j1eVar) {
-        j1eVar.v(this);
-    }
-
-    public final void b(rp6 rp6Var) {
-        rp6Var.g();
-        rp6Var.e(this);
-        rp6 rp6Var2 = (rp6) this.d;
-        if (rp6Var2 == null) {
-            this.c = rp6Var;
-            this.d = rp6Var;
-        } else {
-            rp6Var2.f = rp6Var;
-            rp6Var.e = rp6Var2;
-            this.d = rp6Var;
+    public static void h(StringBuffer stringBuffer, sp6 sp6Var) {
+        sp6 sp6Var2 = (sp6) sp6Var.c;
+        if (sp6Var2 != null) {
+            h(stringBuffer, sp6Var2);
+            stringBuffer.append("/");
         }
+        stringBuffer.append((String) sp6Var.d);
     }
 
-    public final qp6 c() {
-        u61 u61Var = (u61) this.b;
-        DataInputStream dataInputStream = (DataInputStream) this.e;
-        qp6 qp6Var = (qp6) this.f;
-        if (qp6Var != null) {
-            while (qp6Var.i() > 0) {
-                if (((ob9) ((u61) qp6Var.b)).skip(qp6Var.i()) == 0) {
-                    throw new EOFException("Cannot skip atom");
-                }
+    public final long i() {
+        return ((pb9) ((u61) this.b)).e();
+    }
+
+    public final boolean j() {
+        rp6 rp6Var = (rp6) this.f;
+        return (rp6Var != null ? rp6Var.i() : 0L) < i();
+    }
+
+    public final rp6 k(String str) {
+        while (i() > 0) {
+            rp6 c = c();
+            if (((String) c.d).matches(str)) {
+                return c;
             }
         }
-        int readInt = dataInputStream.readInt();
-        byte[] bArr = new byte[4];
-        dataInputStream.readFully(bArr);
-        qp6 qp6Var2 = new qp6(readInt == 1 ? new ob9(u61Var, 16L, dataInputStream.readLong() - 16) : new ob9(u61Var, 8L, readInt - 8), this, new String(bArr, "ISO8859_1"), (byte) 0);
-        this.f = qp6Var2;
-        return qp6Var2;
-    }
-
-    public final qp6 d(String str) {
-        qp6 c = c();
-        String str2 = (String) c.d;
-        if (str2.matches(str)) {
-            return c;
-        }
-        vu3.d(io4.q("atom type mismatch, expected ", str, ", got ", str2));
+        wu3.d("atom type mismatch, not found: ".concat(str));
         return null;
     }
 
-    public void e(rp6 rp6Var) {
-        this.b = rp6Var;
+    public final short l() {
+        return ((DataInputStream) this.e).readShort();
     }
 
-    public String f() {
-        return "";
+    public final String m() {
+        byte[] bArr = new byte[(int) i()];
+        ((DataInputStream) this.e).readFully(bArr);
+        String str = new String(bArr, "UTF-8");
+        int indexOf = str.indexOf(0);
+        return indexOf < 0 ? str : str.substring(0, indexOf);
     }
 
-    public final void g() {
-        rp6 rp6Var = (rp6) this.e;
-        if (rp6Var != null) {
-            rp6Var.f = (rp6) this.f;
-        } else {
-            rp6 rp6Var2 = (rp6) this.b;
-            if (rp6Var2 != null) {
-                rp6Var2.c = (rp6) this.f;
+    public final void n(int i) {
+        int i2 = 0;
+        while (i2 < i) {
+            int skipBytes = ((DataInputStream) this.e).skipBytes(i - i2);
+            if (skipBytes <= 0) {
+                throw new EOFException();
             }
+            i2 += skipBytes;
         }
-        rp6 rp6Var3 = (rp6) this.f;
-        if (rp6Var3 != null) {
-            rp6Var3.e = rp6Var;
-        } else {
-            rp6 rp6Var4 = (rp6) this.b;
-            if (rp6Var4 != null) {
-                rp6Var4.d = rp6Var;
-            }
-        }
-        this.b = null;
-        this.f = null;
-        this.e = null;
     }
 
-    public String toString() {
-        switch (this.a) {
-            case 1:
-                return getClass().getSimpleName() + "{" + f() + "}";
+    @Override // sp6
+    public final String toString() {
+        switch (this.g) {
+            case 0:
+                StringBuffer stringBuffer = new StringBuffer();
+                h(stringBuffer, this);
+                stringBuffer.append("[off=");
+                long j = ((u61) ((sp6) this.c).b).b;
+                u61 u61Var = (u61) this.b;
+                stringBuffer.append(j - u61Var.b);
+                stringBuffer.append(",pos=");
+                stringBuffer.append(u61Var.b);
+                stringBuffer.append(",len=");
+                pb9 pb9Var = (pb9) u61Var;
+                stringBuffer.append(pb9Var.e() + pb9Var.b);
+                stringBuffer.append("]");
+                return stringBuffer.toString();
             default:
-                return super.toString();
+                return e37.p(new StringBuilder("mp4[pos="), ((u61) this.b).b, "]");
         }
-    }
-
-    public rp6() {
-        this.a = (byte) 1;
-        this.b = null;
-        this.c = null;
-        this.d = null;
-        this.e = null;
-        this.f = null;
     }
 }

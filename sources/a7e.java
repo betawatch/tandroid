@@ -1,17 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class a7e {
-    public static final boolean a(char c, char c2, boolean z) {
-        if (c == c2) {
-            return true;
+public final class a7e implements gz7 {
+    public static final a7e a = new a7e();
+
+    static {
+        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
+    }
+
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (!z) {
-            return false;
-        }
-        char upperCase = Character.toUpperCase(c);
-        char upperCase2 = Character.toUpperCase(c2);
-        return upperCase == upperCase2 || Character.toLowerCase(upperCase) == Character.toLowerCase(upperCase2);
+        throw null;
     }
 }

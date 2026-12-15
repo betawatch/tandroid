@@ -1,25 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class e26 extends sw4 implements iw4 {
-    public static final e26 a = new e26(3, f26.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+public final /* synthetic */ class e26 extends tw4 implements jw4 {
+    public static final e26 a = new e26(3, g26.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
 
-    @Override // iw4
+    @Override // jw4
     public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        f26 f26Var = (f26) obj;
-        if (obj2 != null) {
-            throw new ClassCastException();
+        int i = g26.c;
+        ((g26) obj).getClass();
+        if (obj3 instanceof js2) {
+            throw ((js2) obj3).a;
         }
-        int i = f26.c;
-        do {
-            v = f26Var.v();
-            if (!(v instanceof qv5)) {
-                throw null;
-            }
-        } while (f26Var.K(v) < 0);
-        s1f.c(f26Var, true, new a26());
-        throw null;
+        return obj3;
     }
 }

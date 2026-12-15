@@ -1,10 +1,17 @@
 // default package
 
-import java.util.Collection;
-import java.util.Set;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public interface qud extends Collection {
-    Set zza();
+public abstract class qud {
+    public static final yb4 a;
+    public static final yb4 b;
+    public static final yb4[] c;
+
+    static {
+        yb4 yb4Var = new yb4("EXECUTE", 1L);
+        a = yb4Var;
+        yb4 yb4Var2 = new yb4("INIT", 1L);
+        b = yb4Var2;
+        c = new yb4[]{yb4Var, yb4Var2};
+    }
 }

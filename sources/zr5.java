@@ -1,99 +1,26 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public enum zr5 {
+    c(-15431455, "BLUE"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(-15497247, "BLUE_ALT"),
+    d(-13276952, "BLUE_DEEP"),
+    e(-15431455, "BLUE_LIGHT"),
+    f(-1996271, "ORANGE"),
+    h(-1940716, "ORANGE_DEEP"),
+    n(-14175180, "GREEN"),
+    r(-2148011, "RED"),
+    s(-14836538, "CYAN"),
+    w(-6335009, "PURPLE"),
+    x(-9534569, "GRAY");
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class zr5 implements ca3 {
-    public final ca3 a;
+    public final int a;
     public final int b;
-    public final e59 c;
-    public final byte[] d;
-    public int e;
 
-    public zr5(ca3 ca3Var, int i, e59 e59Var) {
-        k7f.f(i > 0);
-        this.a = ca3Var;
+    zr5(int i, String str) {
+        this.a = r2;
         this.b = i;
-        this.c = e59Var;
-        this.d = new byte[1];
-        this.e = i;
-    }
-
-    @Override // ca3
-    public final void addTransferListener(bdc bdcVar) {
-        bdcVar.getClass();
-        this.a.addTransferListener(bdcVar);
-    }
-
-    @Override // ca3
-    public final void close() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // ca3
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override // ca3
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override // ca3
-    public final long open(ia3 ia3Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // u93
-    public final int read(byte[] bArr, int i, int i2) {
-        int i3 = this.e;
-        ca3 ca3Var = this.a;
-        if (i3 == 0) {
-            byte[] bArr2 = this.d;
-            int i4 = 0;
-            if (ca3Var.read(bArr2, 0, 1) != -1) {
-                int i5 = (bArr2[0] & rv7.d4) << 4;
-                if (i5 != 0) {
-                    byte[] bArr3 = new byte[i5];
-                    int i6 = i5;
-                    while (i6 > 0) {
-                        int read = ca3Var.read(bArr3, i4, i6);
-                        if (read != -1) {
-                            i4 += read;
-                            i6 -= read;
-                        }
-                    }
-                    while (true) {
-                        if (i5 <= 0) {
-                            break;
-                        }
-                        if (bArr3[i5 - 1] == 0) {
-                            i5--;
-                        } else {
-                            s68 s68Var = new s68(i5, bArr3);
-                            e59 e59Var = this.c;
-                            long max = !e59Var.y ? e59Var.s : Math.max(e59Var.E.o(true), e59Var.s);
-                            int a = s68Var.a();
-                            dcc dccVar = e59Var.x;
-                            dccVar.getClass();
-                            dccVar.e(a, s68Var);
-                            dccVar.a(max, 1, a, 0, null);
-                            e59Var.y = true;
-                        }
-                    }
-                }
-                i3 = this.b;
-                this.e = i3;
-            }
-            return -1;
-        }
-        int read2 = ca3Var.read(bArr, i, Math.min(i3, i2));
-        if (read2 != -1) {
-            this.e -= read2;
-        }
-        return read2;
     }
 }

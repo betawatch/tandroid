@@ -1,16 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public abstract class s54 extends e {
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        mwa mwaVar = new mwa(context, null);
-        this.fragmentView = mwaVar;
-        return mwaVar;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public abstract class s54 implements Application.ActivityLifecycleCallbacks {
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityDestroyed(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityPaused(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityResumed(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityStarted(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

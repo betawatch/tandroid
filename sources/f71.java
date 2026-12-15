@@ -4,10 +4,10 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class f71 implements Parcelable {
-    public static final Parcelable.Creator<f71> CREATOR = new sff(15);
+    public static final Parcelable.Creator<f71> CREATOR = new uff(15);
     public final ek a;
 
     public f71(ek ekVar) {
@@ -16,31 +16,31 @@ public final class f71 implements Parcelable {
 
     /* JADX WARN: Multi-variable type inference failed */
     public static f71 a(int i) {
-        hb9 hb9Var;
+        ib9 ib9Var;
         if (i == -262) {
-            hb9Var = hb9.b;
+            ib9Var = ib9.b;
         } else {
-            hb9[] values = hb9.values();
+            ib9[] values = ib9.values();
             int length = values.length;
             int i2 = 0;
             while (true) {
                 if (i2 >= length) {
-                    for (wv3 wv3Var : wv3.values()) {
-                        if (wv3Var.a == i) {
-                            hb9Var = wv3Var;
+                    for (xv3 xv3Var : xv3.values()) {
+                        if (xv3Var.a == i) {
+                            ib9Var = xv3Var;
                         }
                     }
-                    throw new e71(io4.n(i, "Algorithm with COSE value ", " not supported"));
+                    throw new e71(jo4.n(i, "Algorithm with COSE value ", " not supported"));
                 }
-                hb9 hb9Var2 = values[i2];
-                if (hb9Var2.a == i) {
-                    hb9Var = hb9Var2;
+                ib9 ib9Var2 = values[i2];
+                if (ib9Var2.a == i) {
+                    ib9Var = ib9Var2;
                     break;
                 }
                 i2++;
             }
         }
-        return new f71(hb9Var);
+        return new f71(ib9Var);
     }
 
     @Override // android.os.Parcelable
@@ -57,7 +57,7 @@ public final class f71 implements Parcelable {
     }
 
     public final String toString() {
-        return io4.x("COSEAlgorithmIdentifier{algorithm=", String.valueOf(this.a), "}");
+        return jo4.x("COSEAlgorithmIdentifier{algorithm=", String.valueOf(this.a), "}");
     }
 
     @Override // android.os.Parcelable

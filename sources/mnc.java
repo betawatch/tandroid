@@ -1,70 +1,142 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.animation.AnimatorSet;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import java.lang.ref.WeakReference;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.security.MessageDigest;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.Components.ChatActivityEnterView;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class mnc implements c8a {
-    public final long[] a;
-    public final long[] b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final int f;
+public final class mnc implements w34 {
+    public static final long[] d = {128, 64, 32, 16, 8, 4, 2, 1};
+    public boolean a;
+    public int b;
+    public Object c;
 
-    public mnc(long[] jArr, long[] jArr2, long j, long j2, long j3) {
-        this.a = jArr;
-        this.b = jArr2;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
-        this.f = m5f.a(j3 - j2, j);
+    public mnc(MessageDigest messageDigest, int i) {
+        ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN);
+        this.c = messageDigest;
+        this.b = i;
     }
 
-    @Override // c8a
-    public final long a() {
-        return this.e;
+    public static long b(int i, boolean z, byte[] bArr) {
+        long j = bArr[0] & 255;
+        if (z) {
+            j &= ~d[i - 1];
+        }
+        for (int i2 = 1; i2 < i; i2++) {
+            j = (j << 8) | (bArr[i2] & 255);
+        }
+        return j;
     }
 
-    @Override // c8a
-    public final long b() {
-        return this.d;
-    }
-
-    @Override // c8a
-    public final long c(long j) {
-        return this.a[nmc.f(this.b, j, true)];
-    }
-
-    @Override // x7a
-    public final boolean d() {
-        return true;
-    }
-
-    @Override // x7a
-    public final boolean e() {
+    public final boolean a() {
+        h54 h54Var;
+        az1 az1Var;
+        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
+        if (chatActivityEnterView.m4) {
+            return (chatActivityEnterView.o4 || (az1Var = chatActivityEnterView.F0) == null || az1Var.length() <= 0) && (h54Var = chatActivityEnterView.V0.z0) != null && h54Var.b() > 0 && !chatActivityEnterView.Z3;
+        }
         return false;
     }
 
-    @Override // x7a
-    public final w7a f(long j) {
-        long[] jArr = this.a;
-        int f = nmc.f(jArr, j, true);
-        long j2 = jArr[f];
-        long[] jArr2 = this.b;
-        z7a z7aVar = new z7a(j2, jArr2[f]);
-        if (j2 >= j || f == jArr.length - 1) {
-            return new w7a(z7aVar, z7aVar);
+    public final boolean c(Bitmap bitmap) {
+        if (!this.a) {
+            return true;
         }
-        int i = f + 1;
-        return new w7a(z7aVar, new z7a(jArr[i], jArr2[i]));
+        WeakReference weakReference = (WeakReference) this.c;
+        if ((weakReference != null ? (Bitmap) weakReference.get() : null) == bitmap) {
+            return ((bitmap == null || bitmap.isRecycled()) ? 0 : bitmap.getGenerationId()) != this.b;
+        }
+        return true;
     }
 
-    @Override // c8a
-    public final int g() {
-        return this.f;
+    public final void d() {
+        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
+        nwa nwaVar = chatActivityEnterView.b2;
+        if (a()) {
+            AnimatorSet animatorSet = chatActivityEnterView.q4;
+            if (animatorSet != null) {
+                animatorSet.cancel();
+            }
+            chatActivityEnterView.t4 = true;
+            this.a = chatActivityEnterView.o4;
+            chatActivityEnterView.o4 = true;
+            sv7.e().k(sv7.l1, 1);
+            int height = ((((nwaVar.getHeight() - bm.m) - bm.n) - bm.M(6.0f)) - a.getCurrentActionBarHeight()) - chatActivityEnterView.getHeight();
+            chatActivityEnterView.s4 = height;
+            if (chatActivityEnterView.G2 == 2) {
+                int M = bm.M(175.0f);
+                Point point = bm.q;
+                chatActivityEnterView.s4 = Math.min(height, M + (point.x > point.y ? chatActivityEnterView.n3 : chatActivityEnterView.m3));
+            }
+            if (chatActivityEnterView.F7 == null) {
+                chatActivityEnterView.V0.getLayoutParams().height = chatActivityEnterView.s4;
+            }
+            chatActivityEnterView.V0.setLayerType(2, null);
+            nwaVar.requestLayout();
+            if (chatActivityEnterView.i6) {
+                nwaVar.setForeground(new mc1(chatActivityEnterView));
+            }
+            this.b = (int) chatActivityEnterView.getTranslationY();
+            e02 e02Var = chatActivityEnterView.O3;
+            if (e02Var != null) {
+                e02Var.P0();
+            }
+        }
     }
 
-    @Override // x7a
-    public final long h() {
-        return this.c;
+    public final long e(yd3 yd3Var, boolean z, boolean z2, int i) {
+        int i2;
+        byte[] bArr = (byte[]) this.c;
+        if (!this.a) {
+            if (!yd3Var.d(bArr, 0, 1, z)) {
+                return -1L;
+            }
+            int i3 = bArr[0] & 255;
+            int i4 = 0;
+            while (true) {
+                if (i4 >= 8) {
+                    i2 = -1;
+                    break;
+                }
+                if ((d[i4] & i3) != 0) {
+                    i2 = i4 + 1;
+                    break;
+                }
+                i4++;
+            }
+            this.b = i2;
+            if (i2 == -1) {
+                trb.b("No valid varint length mask found");
+                return 0L;
+            }
+            this.a = true;
+        }
+        int i5 = this.b;
+        if (i5 > i) {
+            this.a = false;
+            return -2L;
+        }
+        if (i5 != 1) {
+            yd3Var.d(bArr, 1, i5 - 1, false);
+        }
+        this.a = false;
+        return b(this.b, z2, bArr);
+    }
+
+    public final void f(Bitmap bitmap) {
+        this.c = bitmap != null ? new WeakReference(bitmap) : null;
+        this.b = (bitmap == null || bitmap.isRecycled()) ? 0 : bitmap.getGenerationId();
+        this.a = true;
+    }
+
+    public mnc() {
+        this.c = new byte[8];
     }
 }

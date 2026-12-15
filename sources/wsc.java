@@ -1,46 +1,34 @@
 // default package
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wsc implements sf9, tf9 {
-    public final /* synthetic */ ctc a;
+public final class wsc extends AnimatorListenerAdapter {
+    public boolean a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ ftc d;
 
-    public /* synthetic */ wsc(ctc ctcVar) {
-        this.a = ctcVar;
+    public wsc(ftc ftcVar, View view, float f) {
+        this.d = ftcVar;
+        this.b = view;
+        this.c = f;
     }
 
-    @Override // tf9
-    public final boolean c(int i, View view) {
-        rmc rmcVar = this.a.b;
-        if (rmcVar == null) {
-            return false;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        super.onAnimationCancel(animator);
+        this.a = true;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        if (this.a) {
+            return;
         }
-        return ((Boolean) rmcVar.f(Integer.valueOf(((atc) view).a.a), view)).booleanValue();
-    }
-
-    @Override // sf9
-    public final void g(float f, float f2, int i, View view) {
-        ctc ctcVar = this.a;
-        btc btcVar = ctcVar.E;
-        if (btcVar == null || btcVar.b()) {
-            atc atcVar = (atc) view;
-            if (i != ctcVar.G || ctcVar.E == null) {
-                rmc rmcVar = ctcVar.m0;
-                if (rmcVar == null || !((Boolean) rmcVar.f(Integer.valueOf(atcVar.a.a), Integer.valueOf(i))).booleanValue()) {
-                    ctcVar.f(atcVar.a.a, i);
-                }
-            }
-        }
-    }
-
-    @Override // sf9
-    public final boolean z(View view) {
-        return false;
-    }
-
-    @Override // sf9
-    public final void l(View view, float f, float f2) {
+        this.d.F(this.b, this.c);
     }
 }

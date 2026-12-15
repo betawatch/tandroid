@@ -1,101 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class re8 implements umc {
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class re8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ze8 b;
-    public final /* synthetic */ cf8 c;
+    public final /* synthetic */ af8 b;
 
-    public /* synthetic */ re8(ze8 ze8Var, cf8 cf8Var, byte b) {
+    public /* synthetic */ re8(af8 af8Var, byte b) {
         this.a = b;
-        this.b = ze8Var;
-        this.c = cf8Var;
+        this.b = af8Var;
     }
 
-    @Override // umc
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        cf8 cf8Var = this.c;
-        ze8 ze8Var = this.b;
+        af8 af8Var = this.b;
         switch (b) {
             case 0:
-                Long l = (Long) obj;
-                Runnable runnable = (Runnable) obj2;
-                Boolean bool = (Boolean) obj3;
-                long currentTimeMillis = System.currentTimeMillis();
-                ef8 ef8Var = ze8Var.x;
-                k40 k40Var = ef8Var.n2;
-                mmb mmbVar = (mmb) k40Var.c;
-                if (mmbVar != null) {
-                    mmbVar.firstFrameRendered = false;
-                    k40Var.a = false;
-                    mmbVar.setOnReadyListener(new qd8(runnable, currentTimeMillis, (byte) 1));
-                    ((emb) ef8Var.r1).g(false);
-                    gb9 gb9Var = ef8Var.a0;
-                    if (gb9Var != null) {
-                        gb9Var.setAnimation(cf8Var.u);
-                    }
-                    if (ef8Var.s2 > 0 && l.longValue() > ef8Var.s2 - 1400) {
-                        l = 0L;
-                    }
-                    ef8Var.I0(l.longValue(), true);
-                    ef8Var.u3 = false;
-                    bm.g3(runnable, 400L);
-                    if (bool.booleanValue()) {
-                        ef8Var.W0(false);
-                        break;
-                    }
-                } else {
-                    ((emb) ef8Var.r1).g(false);
-                    ef8Var.setActive(true);
-                    ef8Var.u3 = false;
-                    ef8Var.J0 = new uv2(runnable, (byte) 5);
-                    if (bool.booleanValue()) {
-                        ef8Var.W0(false);
-                    }
-                    bm.g3(runnable, 400L);
-                    break;
+                ff8 ff8Var = af8Var.x;
+                bf8 bf8Var = ff8Var.r1;
+                if (bf8Var != null) {
+                    qmb qmbVar = ((hmb) bf8Var).d;
+                    qmbVar.Z0 = false;
+                    qmbVar.U();
                 }
+                ff8Var.W0(false);
+                ff8Var.I2 = true;
+                ff8Var.l0.E(true);
+                break;
+            case 1:
+                ff8 ff8Var2 = af8Var.x;
+                ff8Var2.u3 = true;
+                ff8Var2.setActive(false);
+                break;
+            case 2:
+                ff8 ff8Var3 = af8Var.x;
+                ff8Var3.u3 = true;
+                ff8Var3.setActive(false);
                 break;
             default:
-                Long l2 = (Long) obj;
-                Runnable runnable2 = (Runnable) obj2;
-                Boolean bool2 = (Boolean) obj3;
-                long currentTimeMillis2 = System.currentTimeMillis();
-                ef8 ef8Var2 = ze8Var.x;
-                k40 k40Var2 = ef8Var2.n2;
-                mmb mmbVar2 = (mmb) k40Var2.c;
-                if (mmbVar2 != null) {
-                    mmbVar2.firstFrameRendered = false;
-                    k40Var2.a = false;
-                    mmbVar2.setOnReadyListener(new qd8(runnable2, currentTimeMillis2, (byte) 2));
-                    ((emb) ef8Var2.r1).g(false);
-                    gb9 gb9Var2 = ef8Var2.a0;
-                    if (gb9Var2 != null) {
-                        gb9Var2.setAnimation(cf8Var.u);
-                    }
-                    if (ef8Var2.s2 > 0 && l2.longValue() > ef8Var2.s2 - 1400) {
-                        l2 = 0L;
-                    }
-                    ef8Var2.I0(l2.longValue(), true);
-                    ef8Var2.u3 = false;
-                    bm.g3(runnable2, 400L);
-                    if (bool2.booleanValue()) {
-                        ef8Var2.W0(false);
-                        break;
-                    }
-                } else {
-                    ((emb) ef8Var2.r1).g(false);
-                    ef8Var2.setActive(true);
-                    ef8Var2.u3 = false;
-                    ef8Var2.J0 = new uv2(runnable2, (byte) 6);
-                    if (bool2.booleanValue()) {
-                        ef8Var2.W0(false);
-                    }
-                    bm.g3(runnable2, 400L);
-                    break;
-                }
+                ((hmb) af8Var.x.r1).g(false);
                 break;
         }
     }

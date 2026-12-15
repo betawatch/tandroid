@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public abstract class hn2 {
     public int a;
@@ -63,7 +63,7 @@ public abstract class hn2 {
             }
             int i = this.a;
             if (i >= 100) {
-                throw new ly5("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+                throw new my5("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
             }
             this.a = i + 1;
             this.a--;

@@ -5,7 +5,7 @@ import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class br implements PopupWindow.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -33,23 +33,23 @@ public final class br implements PopupWindow.OnDismissListener {
                 }
                 break;
             default:
-                s06 s06Var = (s06) obj2;
-                s06Var.m = null;
-                s06Var.w((ViewGroup) obj);
-                View view2 = s06Var.I0;
+                t06 t06Var = (t06) obj2;
+                t06Var.m = null;
+                t06Var.w((ViewGroup) obj);
+                View view2 = t06Var.I0;
                 if (view2 != null) {
                     view2.setPressed(false);
-                    s06Var.I0 = null;
+                    t06Var.I0 = null;
                 }
-                if (s06Var.H0 != null && (view = s06Var.f) != null) {
+                if (t06Var.H0 != null && (view = t06Var.f) != null) {
                     view.setOnTouchListener(null);
                 }
-                s06Var.H0 = null;
-                s06Var.Q();
-                Runnable runnable = s06Var.p;
+                t06Var.H0 = null;
+                t06Var.Q();
+                Runnable runnable = t06Var.p;
                 if (runnable != null) {
                     runnable.run();
-                    s06Var.p = null;
+                    t06Var.p = null;
                     break;
                 }
                 break;

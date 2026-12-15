@@ -1,59 +1,42 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class lnc extends c4 {
-    public static final Parcelable.Creator<lnc> CREATOR = new i5e(7);
-    public final String a;
-    public final String b;
+public final class lnc {
+    public final RectF e = new RectF();
+    public final knc a = new knc(0.0f);
+    public final knc b = new knc(0.0f);
+    public final knc c = new knc(0.0f);
+    public final knc d = new knc(0.0f);
 
-    public lnc(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public final boolean a(float f) {
+        return this.d.a(f) || (this.c.a(f) || (this.b.a(f) || this.a.a(f)));
     }
 
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            String str = this.a;
-            if (str != null) {
-                jSONObject.put("adTagUrl", str);
-            }
-            String str2 = this.b;
-            if (str2 != null) {
-                jSONObject.put("adsResponse", str2);
-            }
-        } catch (JSONException unused) {
-        }
-        return jSONObject;
+    public final boolean b(float f, float f2, float f3, float f4) {
+        return this.a.b(f) || this.b.b(f2) || this.c.b(f3) || this.d.b(f4);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof lnc)) {
-            return false;
-        }
-        lnc lncVar = (lnc) obj;
-        return ef1.d(this.a, lncVar.a) && ef1.d(this.b, lncVar.b);
+    public final void c(boolean z) {
+        this.a.c(z);
+        this.b.c(z);
+        this.c.c(z);
+        this.d.c(z);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    public final void d(float f, float f2, float f3, float f4) {
+        this.a.d(f);
+        this.b.d(f2);
+        this.c.d(f3);
+        this.d.d(f4);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.l(parcel, 2, this.a);
-        m9f.l(parcel, 3, this.b);
-        m9f.s(parcel, r);
+    public final void e(float f, float f2, float f3, float f4) {
+        this.a.c = f;
+        this.b.c = f2;
+        this.c.c = f3;
+        this.d.c = f4;
     }
 }

@@ -1,72 +1,39 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.Build;
-import android.widget.FrameLayout;
-import org.telegram.ui.LaunchActivity;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ce5 extends FrameLayout {
-    public final RectF a;
-    public final RectF b;
-    public final RectF c;
-    public final Paint d;
-    public final /* synthetic */ uf5 e;
+public final class ce5 implements TextWatcher {
+    public final /* synthetic */ vf5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ce5(uf5 uf5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.e = uf5Var;
-        this.a = new RectF();
-        this.b = new RectF();
-        this.c = new RectF();
-        this.d = new Paint(1);
+    public ce5(vf5 vf5Var) {
+        this.a = vf5Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        uf5 uf5Var = this.e;
-        de5 de5Var = uf5Var.u1;
-        float y = de5Var.getY() + de5Var.getMeasuredHeight();
-        qb4 qb4Var = uf5Var.m5;
-        float f = y - qb4Var.f;
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.a;
-        rectF.set(0.0f, f, measuredWidth, measuredHeight);
-        float y2 = de5Var.getY() + de5Var.getMeasuredHeight();
-        float measuredWidth2 = getMeasuredWidth();
-        float measuredHeight2 = getMeasuredHeight();
-        RectF rectF2 = this.b;
-        rectF2.set(0.0f, y2, measuredWidth2, measuredHeight2);
-        float y3 = (de5Var.getY() + de5Var.getMeasuredHeight()) - qb4Var.f;
-        float measuredWidth3 = getMeasuredWidth();
-        float y4 = de5Var.getY() + de5Var.getMeasuredHeight();
-        RectF rectF3 = this.c;
-        rectF3.set(0.0f, y3, measuredWidth3, y4);
-        int i = Build.VERSION.SDK_INT;
-        Paint paint = this.d;
-        if (i < 29 || uf5Var.C4 == null || !canvas.isHardwareAccelerated()) {
-            paint.setColor(-14933463);
-            canvas.drawRect(rectF3, paint);
-            paint.setColor(hp2.k(234881023, -14933463));
-            canvas.drawRect(rectF2, paint);
-        } else {
-            paint.setColor(-14933463);
-            canvas.drawRect(rectF, paint);
-            canvas.save();
-            canvas.clipRect(rectF);
-            canvas.translate(-getX(), -getY());
-            float f2 = uf5Var.D4;
-            canvas.scale(f2, f2);
-            canvas.drawRenderNode(uf5Var.C4);
-            canvas.restore();
-            paint.setColor(234881023);
-            canvas.drawRect(rectF2, paint);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        vf5 vf5Var = this.a;
+        jo joVar = vf5Var.B1;
+        vf5Var.l5.a(TextUtils.isEmpty(editable), true);
+        int codePointCount = Character.codePointCount(editable, 0, editable.length());
+        int i = vf5Var.S1;
+        String valueOf = codePointCount + 25 > i ? String.valueOf(i - codePointCount) : null;
+        joVar.a();
+        joVar.setText(valueOf);
+        joVar.setTextColor(codePointCount >= i ? -1280137 : -1);
+        if (codePointCount > i) {
+            gy0.E.a();
         }
-        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,377 +1,162 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
 import android.graphics.Matrix;
-import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.AbstractSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Components.RLottieNative;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class voc {
-    public boolean A;
-    public TLRPC.Document B;
-    public Object C;
-    public RLottieNative D;
-    public float E;
-    public float F;
-    public Bitmap G;
-    public Matrix H;
-    public View I;
-    public Canvas J;
-    public fn K;
-    public boolean L;
-    public Canvas M;
-    public TL_stories.MediaArea N;
-    public TLRPC.MessageMedia O;
-    public u7d P;
-    public float Q;
-    public long R;
-    public long S;
-    public long T;
-    public long U;
-    public long V;
-    public long W;
-    public int[] X;
-    public int Y;
-    public int Z;
-    public byte a;
-    public wc6 a0;
-    public byte b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public String j;
-    public ArrayList k;
-    public int l;
-    public int m;
-    public j48 n;
-    public String o;
-    public int p;
-    public int q;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class voc extends TextureView implements TextureView.SurfaceTextureListener {
+    public vpc a;
+    public sj4 b;
+    public final bf9 c;
+    public int d;
+    public int e;
+    public fib f;
+    public uoc h;
+    public int n;
     public int r;
-    public float s;
-    public String t;
-    public ku6 u;
-    public float v;
-    public float w;
-    public float x;
-    public float y;
-    public float z;
+    public cn0 s;
 
-    public voc(AbstractSerializedData abstractSerializedData, boolean z, boolean z2) {
-        j48 j48Var;
-        int readInt32;
-        this.j = "";
-        this.k = new ArrayList();
-        this.t = "";
-        this.v = 1.0f;
-        this.a = abstractSerializedData.readByte(z2);
-        this.b = abstractSerializedData.readByte(z2);
-        this.c = abstractSerializedData.readFloat(z2);
-        this.d = abstractSerializedData.readFloat(z2);
-        this.e = abstractSerializedData.readFloat(z2);
-        this.f = abstractSerializedData.readFloat(z2);
-        this.g = abstractSerializedData.readFloat(z2);
-        this.j = abstractSerializedData.readString(z2);
-        int readInt322 = abstractSerializedData.readInt32(z2);
-        for (int i = 0; i < readInt322; i++) {
-            uoc uocVar = new uoc();
-            abstractSerializedData.readInt32(z2);
-            uocVar.readParams(abstractSerializedData, z2);
-            this.k.add(uocVar);
+    public voc(vpc vpcVar, Context context) {
+        super(context);
+        this.c = new bf9();
+        this.a = vpcVar;
+        setSurfaceTextureListener(this);
+    }
+
+    public final void a(float f, float f2, float f3, float f4) {
+        bf9 bf9Var = this.c;
+        bf9Var.a = f;
+        bf9Var.b = f2;
+        bf9Var.c = f3;
+        bf9Var.d = f4;
+    }
+
+    public Bitmap getUiBlurBitmap() {
+        hn0 hn0Var;
+        sj4 sj4Var = this.b;
+        if (sj4Var == null || (hn0Var = sj4Var.J) == null) {
+            return null;
         }
-        this.l = abstractSerializedData.readInt32(z2);
-        this.m = abstractSerializedData.readInt32(z2);
-        this.q = abstractSerializedData.readInt32(z2);
-        this.r = abstractSerializedData.readInt32(z2);
-        this.p = abstractSerializedData.readInt32(z2);
-        String readString = abstractSerializedData.readString(z2);
-        this.o = readString;
-        j48 j48Var2 = j48.e;
-        wc6 wc6Var = null;
-        if (readString != null && !TextUtils.isEmpty(readString)) {
-            List a = j48.a();
-            for (int i2 = 0; i2 < a.size(); i2++) {
-                j48Var = (j48) a.get(i2);
-                if (j48Var != null && TextUtils.equals(readString, j48Var.a)) {
-                    break;
-                }
+        synchronized (hn0Var.n) {
+            if (hn0Var.q) {
+                return hn0Var.p;
             }
-        }
-        j48Var = null;
-        this.n = j48Var;
-        this.v = abstractSerializedData.readFloat(z2);
-        this.w = abstractSerializedData.readFloat(z2);
-        this.x = abstractSerializedData.readFloat(z2);
-        this.y = abstractSerializedData.readFloat(z2);
-        this.z = abstractSerializedData.readFloat(z2);
-        if (z) {
-            int readInt323 = abstractSerializedData.readInt32(z2);
-            if (readInt323 == 1450380236) {
-                this.B = null;
-            } else {
-                this.B = TLRPC.Document.TLdeserialize(abstractSerializedData, readInt323, z2);
-            }
-        }
-        byte b = this.a;
-        if (b == 3) {
-            this.Q = abstractSerializedData.readFloat(z2);
-            this.N = TL_stories.MediaArea.TLdeserialize(abstractSerializedData, abstractSerializedData.readInt32(z2), z2);
-            this.O = TLRPC.MessageMedia.TLdeserialize(abstractSerializedData, abstractSerializedData.readInt32(z2), z2);
-            if (abstractSerializedData.remaining() <= 0 || abstractSerializedData.readInt32(z2) != -559038737) {
-                return;
-            }
-            String readString2 = abstractSerializedData.readString(z2);
-            TLRPC.MessageMedia messageMedia = this.O;
-            if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
-                ((TLRPC.TL_messageMediaVenue) messageMedia).emoji = readString2;
-                return;
-            }
-            return;
-        }
-        if (b == 7) {
-            this.Q = abstractSerializedData.readFloat(z2);
-            this.N = TL_stories.MediaArea.TLdeserialize(abstractSerializedData, abstractSerializedData.readInt32(z2), z2);
-            int readInt324 = abstractSerializedData.readInt32(z2);
-            if (-625858389 != readInt324) {
-                int i3 = wc6.j;
-            } else {
-                wc6Var = new wc6();
-            }
-            this.a0 = (wc6) TLObject.TLdeserialize(wc6.class, wc6Var, abstractSerializedData, readInt324, z2);
-            return;
-        }
-        if (b == 4) {
-            this.N = TL_stories.MediaArea.TLdeserialize(abstractSerializedData, abstractSerializedData.readInt32(z2), z2);
-            return;
-        }
-        if (b == 5) {
-            this.R = abstractSerializedData.readInt64(z2);
-            this.S = abstractSerializedData.readInt64(z2);
-            this.T = abstractSerializedData.readInt64(z2);
-            this.U = abstractSerializedData.readInt64(z2);
-            return;
-        }
-        if (b == 11 || b == 10) {
-            this.V = abstractSerializedData.readInt64(z2);
-            this.W = abstractSerializedData.readInt64(z2);
-            if (this.a == 11 && (readInt32 = abstractSerializedData.readInt32(z2)) > 0 && readInt32 <= 4096) {
-                this.X = new int[readInt32];
-                for (int i4 = 0; i4 < readInt32; i4++) {
-                    this.X[i4] = abstractSerializedData.readInt32(z2);
-                }
-            }
-            this.a = (byte) 11;
-            return;
-        }
-        if (b == 2) {
-            this.t = abstractSerializedData.readString(z2);
-            if (abstractSerializedData.readInt32(z2) == 1151577037) {
-                ku6 ku6Var = new ku6();
-                this.u = ku6Var;
-                ku6Var.readParams(abstractSerializedData, z2);
-                return;
-            }
-            return;
-        }
-        if (b == 8 && abstractSerializedData.readInt32(z2) == 132805945) {
-            u7d u7dVar = new u7d();
-            u7dVar.a = abstractSerializedData.readDouble(false);
-            u7dVar.b = abstractSerializedData.readDouble(false);
-            u7dVar.c = abstractSerializedData.readString(false);
-            u7dVar.d = abstractSerializedData.readFloat(false);
-            this.P = u7dVar;
+            return null;
         }
     }
 
-    public final voc a() {
-        voc vocVar = new voc();
-        vocVar.a = this.a;
-        vocVar.b = this.b;
-        vocVar.c = this.c;
-        vocVar.d = this.d;
-        vocVar.e = this.e;
-        vocVar.f = this.f;
-        vocVar.g = this.g;
-        vocVar.i = this.i;
-        vocVar.j = this.j;
-        if (this.k != null) {
-            ArrayList arrayList = new ArrayList();
-            vocVar.k = arrayList;
-            arrayList.addAll(this.k);
-        }
-        vocVar.l = this.l;
-        vocVar.m = this.m;
-        vocVar.n = this.n;
-        vocVar.o = this.o;
-        vocVar.p = this.p;
-        vocVar.q = this.q;
-        vocVar.r = this.r;
-        vocVar.s = this.s;
-        vocVar.v = this.v;
-        vocVar.w = this.w;
-        vocVar.x = this.x;
-        vocVar.y = this.y;
-        vocVar.z = this.z;
-        vocVar.B = this.B;
-        vocVar.C = this.C;
-        vocVar.D = this.D;
-        vocVar.E = this.E;
-        vocVar.F = this.F;
-        vocVar.G = this.G;
-        vocVar.I = this.I;
-        vocVar.J = this.J;
-        vocVar.K = this.K;
-        vocVar.M = this.M;
-        vocVar.N = this.N;
-        vocVar.O = this.O;
-        vocVar.Q = this.Q;
-        vocVar.Y = this.Y;
-        vocVar.Z = this.Z;
-        vocVar.R = this.R;
-        vocVar.U = this.U;
-        vocVar.S = this.S;
-        vocVar.T = this.T;
-        vocVar.V = this.V;
-        vocVar.W = this.W;
-        vocVar.X = this.X;
-        vocVar.a0 = this.a0;
-        vocVar.P = this.P;
-        return vocVar;
+    public int getVideoHeight() {
+        return this.e;
     }
 
-    public final void b(AbstractSerializedData abstractSerializedData, boolean z) {
-        String str;
-        abstractSerializedData.writeByte(this.a);
-        abstractSerializedData.writeByte(this.b);
-        abstractSerializedData.writeFloat(this.c);
-        abstractSerializedData.writeFloat(this.d);
-        abstractSerializedData.writeFloat(this.e);
-        abstractSerializedData.writeFloat(this.f);
-        abstractSerializedData.writeFloat(this.g);
-        abstractSerializedData.writeString(this.j);
-        abstractSerializedData.writeInt32(this.k.size());
-        for (int i = 0; i < this.k.size(); i++) {
-            ((uoc) this.k.get(i)).serializeToStream(abstractSerializedData);
-        }
-        abstractSerializedData.writeInt32(this.l);
-        abstractSerializedData.writeInt32(this.m);
-        abstractSerializedData.writeInt32(this.q);
-        abstractSerializedData.writeInt32(this.r);
-        abstractSerializedData.writeInt32(this.p);
-        j48 j48Var = this.n;
-        if (j48Var == null) {
-            str = this.o;
-            if (str == null) {
-                str = "";
-            }
-        } else {
-            str = j48Var.a;
-        }
-        abstractSerializedData.writeString(str);
-        abstractSerializedData.writeFloat(this.v);
-        abstractSerializedData.writeFloat(this.w);
-        abstractSerializedData.writeFloat(this.x);
-        abstractSerializedData.writeFloat(this.y);
-        abstractSerializedData.writeFloat(this.z);
-        if (z) {
-            TLRPC.Document document = this.B;
-            if (document == null) {
-                abstractSerializedData.writeInt32(TLRPC.TL_null.constructor);
-            } else {
-                document.serializeToStream(abstractSerializedData);
-            }
-        }
-        byte b = this.a;
-        if (b == 3) {
-            abstractSerializedData.writeFloat(this.Q);
-            this.N.serializeToStream(abstractSerializedData);
-            TLRPC.MessageMedia messageMedia = this.O;
-            if (messageMedia.provider == null) {
-                messageMedia.provider = "";
-            }
-            if (messageMedia.venue_id == null) {
-                messageMedia.venue_id = "";
-            }
-            if (messageMedia.venue_type == null) {
-                messageMedia.venue_type = "";
-            }
-            messageMedia.serializeToStream(abstractSerializedData);
-            TLRPC.MessageMedia messageMedia2 = this.O;
-            if (!(messageMedia2 instanceof TLRPC.TL_messageMediaVenue) || ((TLRPC.TL_messageMediaVenue) messageMedia2).emoji == null) {
-                abstractSerializedData.writeInt32(TLRPC.TL_null.constructor);
-                return;
-            } else {
-                abstractSerializedData.writeInt32(-559038737);
-                abstractSerializedData.writeString(((TLRPC.TL_messageMediaVenue) this.O).emoji);
-                return;
-            }
-        }
-        if (b == 7) {
-            abstractSerializedData.writeFloat(this.Q);
-            this.N.serializeToStream(abstractSerializedData);
-            this.a0.serializeToStream(abstractSerializedData);
+    public int getVideoWidth() {
+        return this.d;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        int i3;
+        if (this.b != null || surfaceTexture == null || this.a == null) {
             return;
         }
-        if (b == 4) {
-            this.N.serializeToStream(abstractSerializedData);
-            return;
-        }
-        if (b == 5) {
-            abstractSerializedData.writeInt64(this.R);
-            abstractSerializedData.writeInt64(this.S);
-            abstractSerializedData.writeInt64(this.T);
-            abstractSerializedData.writeInt64(this.U);
-            return;
-        }
-        if (b == 11) {
-            abstractSerializedData.writeInt64(this.V);
-            abstractSerializedData.writeInt64(this.W);
-            int[] iArr = this.X;
-            int length = (iArr == null || iArr.length > 4096) ? 0 : iArr.length;
-            abstractSerializedData.writeInt32(length);
-            for (int i2 = 0; i2 < length; i2++) {
-                abstractSerializedData.writeInt32(this.X[i2]);
+        sj4 sj4Var = new sj4(surfaceTexture, new f3c(this, (byte) 10), this.f, this.s, i, i2);
+        this.b = sj4Var;
+        sj4Var.f(this.n, this.r);
+        sj4 sj4Var2 = this.b;
+        cn0 cn0Var = this.s;
+        hn0 hn0Var = sj4Var2.J;
+        if (hn0Var != null) {
+            cn0 cn0Var2 = hn0Var.t;
+            if (cn0Var2 != null && cn0Var2.m != null) {
+                cn0Var2.m = null;
             }
-            return;
-        }
-        if (b == 2) {
-            abstractSerializedData.writeString(this.t);
-            ku6 ku6Var = this.u;
-            if (ku6Var != null) {
-                ku6Var.serializeToStream(abstractSerializedData);
-                return;
-            } else {
-                abstractSerializedData.writeInt32(TLRPC.TL_null.constructor);
-                return;
+            hn0Var.t = cn0Var;
+            if (cn0Var != null && cn0Var.m != hn0Var) {
+                cn0Var.m = hn0Var;
+                cn0Var.d();
             }
         }
-        if (b == 8) {
-            if (this.P == null) {
-                abstractSerializedData.writeInt32(-559038737);
+        int i4 = this.d;
+        byte b = 0;
+        if (i4 != 0 && (i3 = this.e) != 0) {
+            sj4 sj4Var3 = this.b;
+            sj4Var3.getClass();
+            sj4Var3.postRunnable(new oj4(sj4Var3, i4, i3, b));
+        }
+        this.b.b(true, true, false);
+        uoc uocVar = this.h;
+        if (uocVar != null) {
+            uocVar.a(this.b);
+        }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        sj4 sj4Var = this.b;
+        if (sj4Var == null) {
+            return true;
+        }
+        sj4Var.postRunnable(new qj4(sj4Var, (byte) 0));
+        this.b = null;
+        return true;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        sj4 sj4Var = this.b;
+        if (sj4Var != null) {
+            sj4Var.postRunnable(new oj4(sj4Var, i, i2, (byte) 1));
+            this.b.b(false, true, false);
+            this.b.postRunnable(new toc(this, (byte) 0));
+        }
+    }
+
+    public void setDelegate(uoc uocVar) {
+        this.h = uocVar;
+        sj4 sj4Var = this.b;
+        if (sj4Var != null) {
+            if (uocVar == null) {
+                sj4Var.c(null);
             } else {
-                abstractSerializedData.writeInt32(132805945);
-                this.P.serializeToStream(abstractSerializedData);
+                uocVar.a(sj4Var);
             }
         }
     }
 
-    public voc() {
-        this.j = "";
-        this.k = new ArrayList();
-        this.t = "";
-        this.v = 1.0f;
+    public void setHDRInfo(fib fibVar) {
+        this.f = fibVar;
+        sj4 sj4Var = this.b;
+        if (sj4Var != null) {
+            sj4Var.postRunnable(new si4(sj4Var, fibVar, (byte) 1));
+        }
+    }
+
+    @Override // android.view.TextureView
+    public void setTransform(Matrix matrix) {
+        super.setTransform(matrix);
+        sj4 sj4Var = this.b;
+        if (sj4Var != null) {
+            int width = getWidth();
+            int height = getHeight();
+            hn0 hn0Var = sj4Var.J;
+            if (hn0Var != null) {
+                Matrix matrix2 = hn0Var.v;
+                matrix.invert(matrix2);
+                float f = width;
+                float f2 = height;
+                matrix2.preScale(f, f2);
+                matrix2.postScale(1.0f / f, 1.0f / f2);
+                hn0Var.c(matrix2);
+                sj4Var.b(false, false, false);
+            }
+        }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

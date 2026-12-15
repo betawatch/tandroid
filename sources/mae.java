@@ -1,18 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public interface mae {
-    Object a();
+public final class mae implements gz7 {
+    public static final mae a = new mae();
 
-    void b(Object obj);
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, mqd mqdVar);
-
-    void d(nyd nydVar, nyd nydVar2);
-
-    int e(nyd nydVar);
-
-    boolean f(nyd nydVar, nyd nydVar2);
-
-    boolean g(Object obj);
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

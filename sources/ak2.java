@@ -3,7 +3,7 @@
 import android.os.Bundle;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class ak2 {
     public ArrayList a;
@@ -30,7 +30,7 @@ public final class ak2 {
             i++;
             String str = (String) obj;
             if (str == null) {
-                gi6.j("category must not be null");
+                hi6.j("category must not be null");
                 return;
             }
             ArrayList arrayList2 = this.a;
@@ -44,17 +44,17 @@ public final class ak2 {
         }
     }
 
-    public final g27 b() {
+    public final h27 b() {
         if (this.a == null) {
-            return g27.c;
+            return h27.c;
         }
         Bundle bundle = new Bundle();
         bundle.putStringArrayList("controlCategories", this.a);
-        return new g27(bundle, this.a);
+        return new h27(bundle, this.a);
     }
 
     public final void c(StringBuilder sb) {
-        sb.append(((Boolean) io4.l(1, this.a)).booleanValue() ? "</ol>" : "</ul>");
+        sb.append(((Boolean) jo4.l(1, this.a)).booleanValue() ? "</ol>" : "</ul>");
     }
 
     public final void d(StringBuilder sb) {

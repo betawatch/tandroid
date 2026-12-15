@@ -1,35 +1,70 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-import java.util.Locale;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class xye extends vhe {
+    private static final xye zzb;
+    private int zzd;
+    private int zze;
+    private int zzg;
+    private int zzi;
+    private String zzf = "";
+    private String zzh = "";
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public abstract class xye {
-    public static boolean a(LinearLayout linearLayout, MotionEvent motionEvent, int i) {
-        float f = i;
-        return motionEvent.getX() >= f && motionEvent.getY() >= f && motionEvent.getX() <= ((float) (linearLayout.getWidth() - i)) && motionEvent.getY() <= ((float) (linearLayout.getHeight() - i));
+    static {
+        xye xyeVar = new xye();
+        zzb = xyeVar;
+        vhe.k(xye.class, xyeVar);
     }
 
-    public static boolean b(String str, String str2) {
-        if (TextUtils.isEmpty(str2)) {
-            return true;
+    public static /* synthetic */ void n(xye xyeVar, String str) {
+        xyeVar.zzd |= 8;
+        xyeVar.zzh = str;
+    }
+
+    public static /* synthetic */ void o(xye xyeVar, String str) {
+        str.getClass();
+        xyeVar.zzd |= 2;
+        xyeVar.zzf = str;
+    }
+
+    public static /* synthetic */ void p(xye xyeVar, int i) {
+        xyeVar.zzd |= 16;
+        xyeVar.zzi = i;
+    }
+
+    public static void q(xye xyeVar, int i) {
+        xyeVar.zzg = l4c.e(i);
+        xyeVar.zzd |= 4;
+    }
+
+    public static /* synthetic */ void r(xye xyeVar, int i) {
+        xyeVar.zzd |= 1;
+        xyeVar.zze = i;
+    }
+
+    public static eye s() {
+        return (eye) zzb.f();
+    }
+
+    @Override // vhe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (str != null) {
-            Locale locale = Locale.ROOT;
-            String lowerCase = str.toLowerCase(locale);
-            String trim = (str2 == null ? "" : str2.toLowerCase(locale)).trim();
-            if (trim.isEmpty()) {
-                return true;
-            }
-            for (int i = 0; i < lowerCase.length(); i++) {
-                if ((i == 0 || Character.isWhitespace(lowerCase.charAt(i - 1))) && lowerCase.startsWith(trim, i)) {
-                    return true;
-                }
-            }
+        if (i2 == 2) {
+            return new nqe(zzb, "\u0004\u0005\u0000\u0001\u0001\u0007\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဈ\u0001\u0004᠌\u0002\u0005ဈ\u0003\u0007င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", r6e.d, "zzh", "zzi"});
         }
-        return false;
+        if (i2 == 3) {
+            return new xye();
+        }
+        if (i2 == 4) {
+            return new eye(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

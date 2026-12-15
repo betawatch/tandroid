@@ -4,7 +4,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class pw2 extends d6 {
     public final /* synthetic */ tw2 a;
@@ -53,9 +53,9 @@ public final class pw2 extends d6 {
         }
         contactsController.getConnectionsManager().sendRequest(tL_contacts_addContact, new km(contactsController, X1, (byte) 27), 6);
         i2 = ((e) tw2Var).currentAccount;
-        lj7.s1(i2).Z3.edit().putInt("dialog_bar_vis3" + tw2Var.I, 3).commit();
+        mj7.s1(i2).Z3.edit().putInt("dialog_bar_vis3" + tw2Var.I, 3).commit();
         tw2Var.getNotificationCenter().k(2, 1);
-        tw2Var.getNotificationCenter().k(rv7.S0, Long.valueOf(tw2Var.I));
+        tw2Var.getNotificationCenter().k(sv7.S0, Long.valueOf(tw2Var.I));
         if (Y1 != null) {
             if (textWithEntities == null || textWithEntities.text.length() <= 0) {
                 Y1.flags2 &= -4194305;
@@ -65,8 +65,8 @@ public final class pw2 extends d6 {
                 Y1.note = textWithEntities;
             }
             i3 = ((e) tw2Var).currentAccount;
-            zl7.a0(i3).p2(Y1, true);
-            tw2Var.getNotificationCenter().k(rv7.G0, Long.valueOf(Y1.id), Y1);
+            am7.a0(i3).p2(Y1, true);
+            tw2Var.getNotificationCenter().k(sv7.G0, Long.valueOf(Y1.id), Y1);
         }
         tw2Var.finishFragment();
         sw2 sw2Var = tw2Var.P;

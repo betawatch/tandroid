@@ -3,7 +3,7 @@
 import java.util.HashMap;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class vx2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -26,8 +26,8 @@ public final /* synthetic */ class vx2 implements Runnable {
                 Utilities.e.b(new vx2(by2Var, this.c, this.d, (byte) 1));
                 if (!by2Var.e) {
                     by2Var.e = true;
-                    zl7 messagesStorage = by2Var.getMessagesStorage();
-                    messagesStorage.a.b(new zk7(messagesStorage, false, (byte) 0));
+                    am7 messagesStorage = by2Var.getMessagesStorage();
+                    messagesStorage.a.b(new al7(messagesStorage, false, (byte) 0));
                     break;
                 }
                 break;

@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class wp implements Window.Callback {
     public final Window.Callback a;
@@ -39,7 +39,7 @@ public final class wp implements Window.Callback {
         if (callback != null) {
             this.a = callback;
         } else {
-            gi6.j("Window callback may not be null");
+            hi6.j("Window callback may not be null");
             throw null;
         }
     }
@@ -62,7 +62,7 @@ public final class wp implements Window.Callback {
     }
 
     public final void d(List list, Menu menu, int i) {
-        ncd.a(this.a, list, menu, i);
+        pcd.a(this.a, list, menu, i);
     }
 
     @Override // android.view.Window.Callback
@@ -87,18 +87,18 @@ public final class wp implements Window.Callback {
     */
     public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
         boolean z;
-        k87 k87Var;
+        l87 l87Var;
         if (!this.a.dispatchKeyShortcutEvent(keyEvent)) {
             int keyCode = keyEvent.getKeyCode();
             bq bqVar = this.e;
-            rcd p = bqVar.p();
+            tcd p = bqVar.p();
             if (p != null) {
-                qcd qcdVar = p.i;
-                if (qcdVar == null || (k87Var = qcdVar.d) == null) {
+                scd scdVar = p.i;
+                if (scdVar == null || (l87Var = scdVar.d) == null) {
                     z = false;
                 } else {
-                    k87Var.setQwertyMode(KeyCharacterMap.load(keyEvent.getDeviceId()).getKeyboardType() != 1);
-                    z = k87Var.performShortcut(keyCode, keyEvent, 0);
+                    l87Var.setQwertyMode(KeyCharacterMap.load(keyEvent.getDeviceId()).getKeyboardType() != 1);
+                    z = l87Var.performShortcut(keyCode, keyEvent, 0);
                 }
             }
             aq aqVar = bqVar.W;
@@ -161,7 +161,7 @@ public final class wp implements Window.Callback {
 
     @Override // android.view.Window.Callback
     public final boolean onCreatePanelMenu(int i, Menu menu) {
-        if (i != 0 || (menu instanceof k87)) {
+        if (i != 0 || (menu instanceof l87)) {
             return this.a.onCreatePanelMenu(i, menu);
         }
         return false;
@@ -184,7 +184,7 @@ public final class wp implements Window.Callback {
 
     @Override // android.view.Window.Callback
     public final boolean onMenuOpened(int i, Menu menu) {
-        rcd p;
+        tcd p;
         b(i, menu);
         if (i == 108 && (p = this.e.p()) != null) {
             ArrayList arrayList = p.m;
@@ -192,7 +192,7 @@ public final class wp implements Window.Callback {
                 p.l = true;
                 if (arrayList.size() > 0) {
                     arrayList.get(0).getClass();
-                    nfc.e();
+                    pfc.e();
                     return false;
                 }
             }
@@ -219,14 +219,14 @@ public final class wp implements Window.Callback {
             }
             return;
         }
-        rcd p = bqVar.p();
+        tcd p = bqVar.p();
         if (p != null) {
             ArrayList arrayList = p.m;
             if (p.l) {
                 p.l = false;
                 if (arrayList.size() > 0) {
                     arrayList.get(0).getClass();
-                    nfc.e();
+                    pfc.e();
                 }
             }
         }
@@ -234,30 +234,30 @@ public final class wp implements Window.Callback {
 
     @Override // android.view.Window.Callback
     public final void onPointerCaptureChanged(boolean z) {
-        ocd.a(this.a, z);
+        qcd.a(this.a, z);
     }
 
     @Override // android.view.Window.Callback
     public final boolean onPreparePanel(int i, View view, Menu menu) {
-        k87 k87Var = menu instanceof k87 ? (k87) menu : null;
-        if (i == 0 && k87Var == null) {
+        l87 l87Var = menu instanceof l87 ? (l87) menu : null;
+        if (i == 0 && l87Var == null) {
             return false;
         }
-        if (k87Var != null) {
-            k87Var.x = true;
+        if (l87Var != null) {
+            l87Var.x = true;
         }
         boolean onPreparePanel = this.a.onPreparePanel(i, view, menu);
-        if (k87Var != null) {
-            k87Var.x = false;
+        if (l87Var != null) {
+            l87Var.x = false;
         }
         return onPreparePanel;
     }
 
     @Override // android.view.Window.Callback
     public final void onProvideKeyboardShortcuts(List list, Menu menu, int i) {
-        k87 k87Var = this.e.o(0).h;
-        if (k87Var != null) {
-            d(list, k87Var, i);
+        l87 l87Var = this.e.o(0).h;
+        if (l87Var != null) {
+            d(list, l87Var, i);
         } else {
             d(list, menu, i);
         }
@@ -265,7 +265,7 @@ public final class wp implements Window.Callback {
 
     @Override // android.view.Window.Callback
     public final boolean onSearchRequested(SearchEvent searchEvent) {
-        return mcd.a(this.a, searchEvent);
+        return ocd.a(this.a, searchEvent);
     }
 
     @Override // android.view.Window.Callback
@@ -291,49 +291,49 @@ public final class wp implements Window.Callback {
         bq bqVar = this.e;
         Context context = bqVar.e;
         if (!bqVar.I || i != 0) {
-            return mcd.b(this.a, callback, i);
+            return ocd.b(this.a, callback, i);
         }
-        o9d o9dVar = new o9d();
-        o9dVar.b = context;
-        o9dVar.a = callback;
-        o9dVar.c = new ArrayList();
+        q9d q9dVar = new q9d();
+        q9dVar.b = context;
+        q9dVar.a = callback;
+        q9dVar.c = new ArrayList();
         boolean z2 = false;
-        o9dVar.d = new lva(0);
+        q9dVar.d = new mva(0);
         i9 i9Var = bqVar.y;
         if (i9Var != null) {
             i9Var.b();
         }
-        vj2 vj2Var = new vj2(bqVar, o9dVar, z2, (byte) 5);
-        rcd p = bqVar.p();
+        vj2 vj2Var = new vj2(bqVar, q9dVar, z2, (byte) 5);
+        tcd p = bqVar.p();
         byte b = 1;
         if (p != null) {
-            qcd qcdVar = p.i;
-            if (qcdVar != null) {
-                qcdVar.b();
+            scd scdVar = p.i;
+            if (scdVar != null) {
+                scdVar.b();
             }
             p.c.setHideOnContentScrollEnabled(false);
             p.f.e();
-            qcd qcdVar2 = new qcd(p, p.f.getContext(), vj2Var);
-            k87 k87Var = qcdVar2.d;
-            k87Var.w();
+            scd scdVar2 = new scd(p, p.f.getContext(), vj2Var);
+            l87 l87Var = scdVar2.d;
+            l87Var.w();
             try {
-                if (((o9d) qcdVar2.e.b).o(qcdVar2, k87Var)) {
-                    p.i = qcdVar2;
-                    qcdVar2.h();
-                    p.f.c(qcdVar2);
+                if (((q9d) scdVar2.e.b).o(scdVar2, l87Var)) {
+                    p.i = scdVar2;
+                    scdVar2.h();
+                    p.f.c(scdVar2);
                     p.a(true);
                 } else {
-                    qcdVar2 = null;
+                    scdVar2 = null;
                 }
-                bqVar.y = qcdVar2;
+                bqVar.y = scdVar2;
             } finally {
-                k87Var.v();
+                l87Var.v();
             }
         }
         if (bqVar.y == null) {
-            htc htcVar = bqVar.H;
-            if (htcVar != null) {
-                htcVar.b();
+            jtc jtcVar = bqVar.H;
+            if (jtcVar != null) {
+                jtcVar.b();
             }
             i9 i9Var2 = bqVar.y;
             if (i9Var2 != null) {
@@ -371,27 +371,27 @@ public final class wp implements Window.Callback {
                 }
             }
             if (bqVar.E != null) {
-                htc htcVar2 = bqVar.H;
-                if (htcVar2 != null) {
-                    htcVar2.b();
+                jtc jtcVar2 = bqVar.H;
+                if (jtcVar2 != null) {
+                    jtcVar2.b();
                 }
                 bqVar.E.e();
                 Context context2 = bqVar.E.getContext();
                 ActionBarContextView actionBarContextView = bqVar.E;
-                k0b k0bVar = new k0b();
-                k0bVar.c = context2;
-                k0bVar.d = actionBarContextView;
-                k0bVar.e = vj2Var;
-                k87 k87Var2 = new k87(actionBarContextView.getContext());
-                k87Var2.l = true;
-                k0bVar.n = k87Var2;
-                k87Var2.e = k0bVar;
-                if (o9dVar.o(k0bVar, k87Var2)) {
-                    k0bVar.h();
-                    bqVar.E.c(k0bVar);
-                    bqVar.y = k0bVar;
+                l0b l0bVar = new l0b();
+                l0bVar.c = context2;
+                l0bVar.d = actionBarContextView;
+                l0bVar.e = vj2Var;
+                l87 l87Var2 = new l87(actionBarContextView.getContext());
+                l87Var2.l = true;
+                l0bVar.n = l87Var2;
+                l87Var2.e = l0bVar;
+                if (q9dVar.o(l0bVar, l87Var2)) {
+                    l0bVar.h();
+                    bqVar.E.c(l0bVar);
+                    bqVar.y = l0bVar;
                     if (bqVar.J && (viewGroup = bqVar.K) != null) {
-                        WeakHashMap weakHashMap = rrc.a;
+                        WeakHashMap weakHashMap = trc.a;
                         if (viewGroup.isLaidOut()) {
                             z = true;
                             ActionBarContextView actionBarContextView2 = bqVar.E;
@@ -400,12 +400,12 @@ public final class wp implements Window.Callback {
                                 bqVar.E.setVisibility(0);
                                 if (bqVar.E.getParent() instanceof View) {
                                     View view = (View) bqVar.E.getParent();
-                                    WeakHashMap weakHashMap2 = rrc.a;
-                                    hrc.c(view);
+                                    WeakHashMap weakHashMap2 = trc.a;
+                                    jrc.c(view);
                                 }
                             } else {
                                 actionBarContextView2.setAlpha(0.0f);
-                                htc a = rrc.a(bqVar.E);
+                                jtc a = trc.a(bqVar.E);
                                 a.a(1.0f);
                                 bqVar.H = a;
                                 a.d(new rp(bqVar, b));
@@ -431,7 +431,7 @@ public final class wp implements Window.Callback {
         bqVar.w();
         i9 i9Var3 = bqVar.y;
         if (i9Var3 != null) {
-            return o9dVar.h(i9Var3);
+            return q9dVar.h(i9Var3);
         }
         return null;
     }

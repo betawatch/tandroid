@@ -1,33 +1,34 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class qkb extends yp7 {
-    private final Path O;
-    public final /* synthetic */ ulb P;
+public final /* synthetic */ class qkb implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xlb b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qkb(ulb ulbVar, Activity activity, s83 s83Var, cn0 cn0Var) {
-        super(activity, s83Var, cn0Var);
-        this.P = ulbVar;
-        this.O = new Path();
+    public /* synthetic */ qkb(xlb xlbVar, byte b) {
+        this.a = b;
+        this.b = xlbVar;
     }
 
-    @Override // yp7
-    public final void a(gn0 gn0Var, Canvas canvas, RectF rectF, float f) {
-        if (canvas.isHardwareAccelerated()) {
-            canvas.save();
-            this.O.rewind();
-            this.O.addRoundRect(rectF, f, f, Path.Direction.CW);
-            canvas.clipPath(this.O);
-            canvas.translate(0.0f, 0.0f);
-            gn0Var.b(canvas, true);
-            canvas.restore();
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        xlb xlbVar = this.b;
+        switch (b) {
+            case 0:
+                xlbVar.Y0.x(3, false);
+                xlbVar.r0 = null;
+                break;
+            default:
+                mlb mlbVar = xlbVar.Y0;
+                if (mlbVar != null) {
+                    mlbVar.x(4, false);
+                    break;
+                }
+                break;
         }
     }
 }

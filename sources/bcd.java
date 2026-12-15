@@ -1,30 +1,28 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
-import org.telegram.utils.twidget.x;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final class bcd implements fs4 {
-    public final /* synthetic */ Context a;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public abstract class bcd {
+    public static final ExecutorService a = Executors.newFixedThreadPool(4, new g40((byte) 12));
+    public static File b;
 
-    public bcd(Context context) {
-        this.a = context;
-    }
-
-    @Override // fs4
-    public final void a() {
-        x xVar = x.w;
-        synchronized (xVar.a) {
-            xVar.l = false;
+    public static String a(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        byte[] bArr = new byte[TLObject.FLAG_14];
+        while (true) {
+            int read = inputStream.read(bArr);
+            if (read == -1) {
+                return new String(byteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8);
+            }
+            byteArrayOutputStream.write(bArr, 0, read);
         }
-        xVar.b.removeCallbacks(xVar.v);
-        xVar.b.postDelayed(xVar.v, 30000L);
-    }
-
-    @Override // fs4
-    public final void b() {
-        Utilities.e.b(new jh1(this.a, (byte) 29));
     }
 }

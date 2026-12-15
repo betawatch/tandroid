@@ -1,56 +1,35 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
+import j$.util.Objects;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class ll5 {
-    public final int c;
-    public k2c e;
-    public boolean f;
-    public int g;
-    public int h;
-    public TLRPC.Peer i;
-    public String k;
-    public int l;
-    public int m;
-    public boolean n;
-    public final ArrayList a = new ArrayList();
-    public final HashMap b = new HashMap();
-    public int d = -1;
-    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public final long a;
+    public final int b;
 
-    public ll5(int i) {
-        this.c = i;
+    public ll5(TLRPC.Message message) {
+        long B0 = bb7.B0(message);
+        int i = message.id;
+        this.a = B0;
+        this.b = i;
     }
 
-    public final void a() {
-        if (this.d >= 0) {
-            ConnectionsManager.getInstance(this.c).cancelRequest(this.d, true);
-            this.d = -1;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        k2c k2cVar = this.e;
-        if (k2cVar != null) {
-            k2cVar.run();
-            this.e = null;
+        if (obj != null && ll5.class == obj.getClass()) {
+            ll5 ll5Var = (ll5) obj;
+            if (this.a == ll5Var.a && this.b == ll5Var.b) {
+                return true;
+            }
         }
-        this.a.clear();
-        this.b.clear();
-        this.g = 0;
-        this.h = 0;
-        this.i = null;
-        this.j = 2147483637;
-        this.k = null;
-        this.l = 0;
-        this.m = 0;
-        this.n = false;
+        return false;
     }
 
-    public final int b() {
-        int i = this.l >= this.a.size() - 1 ? 0 : 1;
-        return this.l > 0 ? i | 2 : i;
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
     }
 }

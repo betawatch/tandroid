@@ -1,23 +1,23 @@
 // default package
 
-import android.util.Log;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class t2f {
-    public static void a(Exception exc, String str, Object... objArr) {
-        if (Log.isLoggable("Vision", 6)) {
-            if (Log.isLoggable("Vision", 3)) {
-                Log.e("Vision", String.format(str, objArr), exc);
-                return;
-            }
-            String format = String.format(str, objArr);
-            String valueOf = String.valueOf(exc);
-            StringBuilder sb = new StringBuilder(valueOf.length() + format.length() + 2);
-            sb.append(format);
-            sb.append(": ");
-            sb.append(valueOf);
-            Log.e("Vision", sb.toString());
-        }
+public final class t2f extends c4 {
+    public static final Parcelable.Creator<t2f> CREATOR = new jxe((byte) 19);
+    public final boolean a;
+
+    public t2f(boolean z) {
+        this.a = z;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        o9f.s(parcel, r);
     }
 }

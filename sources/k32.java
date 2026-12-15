@@ -9,41 +9,41 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class k32 extends FrameLayout implements vxb {
-    public final yxb a;
+public final class k32 extends FrameLayout implements xxb {
+    public final ayb a;
     public final TextView b;
     public final TextView c;
 
-    public k32(Context context, yxb yxbVar) {
+    public k32(Context context, ayb aybVar) {
         super(context);
-        this.a = yxbVar;
+        this.a = aybVar;
         setPadding(0, bm.M(42.0f), 0, bm.M(42.0f));
         setTag(-33024);
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, h3f.r(-1, -2, 17));
+        addView(linearLayout, j3f.r(-1, -2, 17));
         mf0 mf0Var = new mf0(context);
-        mf0Var.setImageDrawable(new db9(R.raw.utyan_empty, bm.M(120.0f), bm.M(120.0f)));
-        linearLayout.addView(mf0Var, h3f.t(rv7.E1, rv7.E1, 17, 0, 0, 0, 0));
+        mf0Var.setImageDrawable(new eb9(R.raw.utyan_empty, bm.M(120.0f), bm.M(120.0f)));
+        linearLayout.addView(mf0Var, j3f.t(sv7.E1, sv7.E1, 17, 0, 0, 0, 0));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(bm.o());
         textView.setGravity(17);
-        TextView m = ct8.m(linearLayout, textView, h3f.t(-1, -2, 17, 32, 12, 32, 8), context);
+        TextView m = dt8.m(linearLayout, textView, j3f.t(-1, -2, 17, 32, 12, 32, 8), context);
         this.c = m;
         m.setTextSize(1, 14.0f);
         m.setGravity(17);
-        linearLayout.addView(m, h3f.t(-1, -2, 17, 32, 0, 32, 0));
+        linearLayout.addView(m, j3f.t(-1, -2, 17, 32, 0, 32, 0));
         updateColors();
     }
 
-    @Override // vxb
+    @Override // xxb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(cyb.A6));
-        hashSet.add(Integer.valueOf(cyb.s6));
+        hashSet.add(Integer.valueOf(eyb.A6));
+        hashSet.add(Integer.valueOf(eyb.s6));
     }
 
     @Override // android.widget.FrameLayout, android.view.View
@@ -51,11 +51,11 @@ public final class k32 extends FrameLayout implements vxb {
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    @Override // vxb
+    @Override // xxb
     public final void updateColors() {
-        int i = cyb.A6;
-        yxb yxbVar = this.a;
-        this.b.setTextColor(cyb.u0(i, yxbVar));
-        this.c.setTextColor(cyb.u0(cyb.s6, yxbVar));
+        int i = eyb.A6;
+        ayb aybVar = this.a;
+        this.b.setTextColor(eyb.u0(i, aybVar));
+        this.c.setTextColor(eyb.u0(eyb.s6, aybVar));
     }
 }

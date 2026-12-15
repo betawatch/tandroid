@@ -1,45 +1,26 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class u97 extends CharacterStyle {
-    public final /* synthetic */ byte a;
+public final class u97 extends bn {
+    public final /* synthetic */ w97 a;
 
-    public u97(v97 v97Var) {
-        this.a = (byte) 0;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u97(w97 w97Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
+        super(document, fontMetricsInt);
+        this.a = w97Var;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                textPaint.setTypeface(bm.o());
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(cyb.v0(null, cyb.h6, false));
-                textPaint.setAlpha(alpha);
-                break;
-            case 1:
-                textPaint.setTextSize(textPaint.getTextSize() * 0.8f);
-                textPaint.setColor(cyb.N2.getColor());
-                break;
-            case 2:
-                textPaint.setColor(cyb.i2.linkColor);
-                break;
-            case 3:
-                break;
-            default:
-                textPaint.setAlpha(128);
-                break;
-        }
-    }
-
-    public /* synthetic */ u97(byte b) {
-        this.a = b;
-    }
-
-    private final void a(TextPaint textPaint) {
+    @Override // bn, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        w97 w97Var = this.a;
+        int i6 = w97Var.E;
+        int i7 = i5 + i3;
+        int i8 = this.measuredSize;
+        w97Var.c.set((int) f, dt8.g(i7, i8, 2, i6), (int) (f + i8), ((i7 + i8) / 2) + i6);
     }
 }

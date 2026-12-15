@@ -1,29 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class q34 extends yp {
-    public final /* synthetic */ o54 c;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public q34(o54 o54Var) {
-        this.c = o54Var;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class q34 extends bc5 {
+    public final /* synthetic */ p54 Q;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q34(p54 p54Var) {
+        super(8);
+        this.Q = p54Var;
     }
 
-    @Override // yp
-    public final int i(int i) {
-        o54 o54Var = this.c;
-        y34 y34Var = o54Var.S;
-        p34 p34Var = o54Var.R;
-        ig9 adapter = o54Var.Q.getAdapter();
-        o44 o44Var = o54Var.T;
-        if (adapter == o44Var) {
-            int d = o44Var.d(i);
-            if (d == 1 || d == 3 || d == 2 || d == 4 || d == 5) {
-                return p34Var.J;
-            }
-        } else if ((o54Var.e0 && i == 0) || i == y34Var.d || i == y34Var.c || i == y34Var.f || y34Var.r.indexOfKey(i) >= 0 || y34Var.w.indexOfKey(i) >= 0) {
-            return p34Var.J;
+    @Override // qg9
+    public final void u0(RecyclerView recyclerView, ch9 ch9Var, int i) {
+        try {
+            dz3 dz3Var = new dz3((byte) 2, recyclerView.getContext(), this);
+            dz3Var.a = i;
+            v0(dz3Var);
+        } catch (Exception e) {
+            cg4.g(e, true);
         }
-        return 1;
     }
 }

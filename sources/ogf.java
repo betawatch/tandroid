@@ -1,32 +1,29 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class ogf {
-    public static boolean a(lka lkaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof ftd) {
-            collection = ((ftd) collection).zza();
+public final class ogf implements hgf {
+    public final ArrayList a;
+
+    public ogf(Context context, cgf cgfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        cgfVar.getClass();
+        arrayList.add(new lhf(context, cgfVar));
+    }
+
+    @Override // hgf
+    public final void a(sgc sgcVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((hgf) obj).a(sgcVar);
         }
-        boolean z = false;
-        if (!(collection instanceof Set) || collection.size() <= lkaVar.size()) {
-            Iterator it = collection.iterator();
-            while (it.hasNext()) {
-                z |= lkaVar.remove(it.next());
-            }
-            return z;
-        }
-        Iterator<E> it2 = lkaVar.iterator();
-        while (it2.hasNext()) {
-            if (collection.contains(it2.next())) {
-                it2.remove();
-                z = true;
-            }
-        }
-        return z;
     }
 }

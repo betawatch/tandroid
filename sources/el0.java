@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class el0 {
-    public final jr5 a;
+    public final kr5 a;
 
-    public el0(jr5 jr5Var, byte b) {
+    public el0(kr5 kr5Var, byte b) {
         switch (b) {
             case 1:
-                j7f.h(jr5Var);
-                this.a = jr5Var;
+                l7f.h(kr5Var);
+                this.a = kr5Var;
                 break;
             default:
-                j7f.h(jr5Var);
-                this.a = jr5Var;
+                l7f.h(kr5Var);
+                this.a = kr5Var;
                 break;
         }
     }

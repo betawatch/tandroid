@@ -1,23 +1,26 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.graphics.Paint;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class yv5 extends c4 {
-    public static final Parcelable.Creator<yv5> CREATOR = new hee((byte) 0);
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class yv5 {
+    public long a;
+    public float b;
+    public float c;
+    public boolean d;
+    public float e;
+    public final RectF f = new RectF();
+    public int g;
+    public final Paint h;
+    public final int i;
 
-    public final boolean equals(Object obj) {
-        return this == obj || (obj instanceof yv5);
-    }
-
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        m9f.s(parcel, m9f.r(parcel, 20293));
+    public yv5(int i) {
+        this.i = i;
+        Paint paint = new Paint(1);
+        this.h = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 }

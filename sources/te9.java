@@ -1,77 +1,70 @@
 // default package
 
-import android.os.SystemClock;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class te9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ve9 b;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class te9 extends FrameLayout {
+    public final ud0 a;
+    public final TextView b;
+    public oe9 c;
 
-    public /* synthetic */ te9(ve9 ve9Var, byte b) {
-        this.a = b;
-        this.b = ve9Var;
+    public te9(int i, ayb aybVar, Context context) {
+        super(context);
+        this.a = new ud0(i, this, bm.M(24.0f), bm.M(10.0f), bm.O(1.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        gzb.X(textView, eyb.y8, aybVar);
+        textView.setLines(1);
+        textView.setSingleLine(true);
+        textView.setGravity(19);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setTextSize(1, 16.0f);
+        setPadding(bm.M(16.0f), 0, bm.M(68.0f), 0);
+        addView(textView, j3f.g());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ve9 ve9Var = this.b;
-        switch (b) {
-            case 0:
-                ve9Var.s0 = false;
-                ve9Var.A0 = false;
-                ve9Var.w0 = SystemClock.elapsedRealtime();
-                ve9Var.v0 = true;
-                ve9Var.x0 = false;
-                ve9Var.K.c(false);
-                ve9Var.L.c(false);
-                ve9Var.M.c(false);
-                ((ukb) ve9Var.a).e(true);
-                break;
-            case 1:
-                ve9Var.R = System.currentTimeMillis();
-                ve9Var.S = 0L;
-                ve9Var.s0 = true;
-                ((ukb) ve9Var.a).a.K0.a(0L, true);
-                break;
-            case 2:
-                if (!ve9Var.s0 && !ve9Var.b()) {
-                    if (!((ukb) ve9Var.a).a.Z()) {
-                        ve9Var.x0 = false;
-                        ve9Var.K.c(false);
-                        ve9Var.L.c(false);
-                        ve9Var.M.c(false);
-                        break;
-                    } else {
-                        ve9Var.A0 = true;
-                        ve9Var.B0 = true;
-                        ((ukb) ve9Var.a).f(new te9(ve9Var, (byte) 4), true);
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                if (!ve9Var.s0 && !ve9Var.b()) {
-                    zkb zkbVar = ((ukb) ve9Var.a).a.C0;
-                    if (zkbVar != null) {
-                        zkbVar.toggleDual();
-                    }
-                    ve9Var.d(360.0f);
-                    ve9Var.x0 = false;
-                    ve9Var.K.c(false);
-                    ve9Var.L.c(false);
-                    ve9Var.M.c(false);
-                    break;
-                }
-                break;
-            default:
-                ve9Var.R = System.currentTimeMillis();
-                ve9Var.s0 = true;
-                ue9 ue9Var = ve9Var.a;
-                ve9Var.S = 0L;
-                ((ukb) ue9Var).a.K0.a(0L, true);
-                break;
+    public final yjc a(e eVar, long j, int i, byte[] bArr, int i2, zmc zmcVar) {
+        oe9 oe9Var = this.c;
+        if (oe9Var != null) {
+            return oe9Var;
         }
+        se9 se9Var = new se9(eVar.getCurrentAccount(), eVar.getMessagesController().j1(j), i, bArr, new j49(this, (byte) 10), zmcVar);
+        bm.g3(new j49(se9Var, (byte) 11), 1000L);
+        oe9 oe9Var2 = new oe9(eVar, new ne9(se9Var, (byte) 0), i2);
+        this.c = oe9Var2;
+        oe9Var2.h3.r = false;
+        oe9Var2.k(new ok1(this, se9Var, (byte) 10));
+        return this.c;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int width = getWidth() - bm.M(11.0f);
+        ud0 ud0Var = this.a;
+        ud0Var.setBounds(width - ((int) ud0Var.c.d.f.a), bm.M(12.0f), getWidth() - bm.M(11.0f), bm.M(24.0f) + bm.M(12.0f));
+        ud0Var.c(canvas);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.b();
+    }
+
+    public void setText(String str) {
+        this.b.setText(str);
     }
 }

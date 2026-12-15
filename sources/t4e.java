@@ -1,32 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class t4e {
-    public final o8f a;
-    public final Boolean b;
-    public final adf c;
+public final class t4e implements gz7 {
+    public static final t4e a = new t4e();
 
-    public /* synthetic */ t4e(zxd zxdVar) {
-        this.a = (o8f) zxdVar.b;
-        this.b = (Boolean) zxdVar.c;
-        this.c = (adf) zxdVar.d;
+    static {
+        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (!(obj instanceof t4e)) {
-            return false;
-        }
-        t4e t4eVar = (t4e) obj;
-        return h6f.a(this.a, t4eVar.a) && h6f.a(this.b, t4eVar.b) && h6f.a(null, null) && h6f.a(this.c, t4eVar.c);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        throw null;
     }
 }

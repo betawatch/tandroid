@@ -1,19 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final class fx5 {
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final long e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.Components.r;
 
-    public fx5(int i, int i2, long j, long j2, boolean z) {
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = j;
-        this.e = j2;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class fx5 extends jx5 {
+    public ImageReceiver a;
+    public float b;
+    public final /* synthetic */ r c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fx5(r rVar, Context context) {
+        super(context);
+        this.c = rVar;
+        setWillNotDraw(false);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        r rVar = this.c;
+        FrameLayout frameLayout = rVar.y;
+        jx9 jx9Var = rVar.x;
+        ex5 ex5Var = rVar.E;
+        super.dispatchDraw(canvas);
+        if (this.a == null) {
+            return;
+        }
+        float f = this.b;
+        if (f < 1.0f) {
+            this.b = Math.min(1.0f, f + 0.064f);
+            invalidate();
+        }
+        canvas.save();
+        canvas.translate(ex5Var.getLeft() + frameLayout.getLeft() + jx9Var.getLeft(), ex5Var.getTop() + frameLayout.getTop() + jx9Var.getTop());
+        if (this.a.N0 != ex5Var.getWidth()) {
+            float width = ex5Var.getWidth() / this.a.N0;
+            canvas.scale(width, width);
+        }
+        ImageReceiver imageReceiver = this.a;
+        canvas.translate(-imageReceiver.L0, -imageReceiver.M0);
+        float alpha = this.a.getAlpha();
+        this.a.setAlpha(this.b);
+        this.a.h(canvas, null);
+        this.a.setAlpha(alpha);
+        canvas.restore();
+    }
+
+    @Override // jx5
+    public final void setImageReceiver(ImageReceiver imageReceiver) {
+        if (this.a == null) {
+            this.b = 0.0f;
+        }
+        this.a = imageReceiver;
+        invalidate();
     }
 }

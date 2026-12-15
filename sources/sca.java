@@ -1,28 +1,38 @@
 // default package
 
 import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class sca extends fc9 {
-    public final /* synthetic */ tca M;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class sca extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uca b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sca(int i, s83 s83Var, tca tcaVar, Context context) {
-        super(1, i, s83Var, context, false, true);
-        this.M = tcaVar;
+    public /* synthetic */ sca(uca ucaVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = ucaVar;
     }
 
-    @Override // fc9
-    public final void b(long j) {
-        e Q = LaunchActivity.Q();
-        if (Q == null) {
-            return;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        uca ucaVar = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(ucaVar.d.e), TLObject.FLAG_30));
+                break;
+            default:
+                yca ycaVar = ucaVar.d;
+                int i3 = ycaVar.y.J;
+                if (i3 >= ycaVar.r.getPaddingTop() && !ycaVar.S) {
+                    i3 = 0;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30));
+                break;
         }
-        nmb createOverlayStoryViewer = Q.createOverlayStoryViewer();
-        createOverlayStoryViewer.getClass();
-        createOverlayStoryViewer.H(getContext(), j, jgb.a(this.M.d.r));
     }
 }

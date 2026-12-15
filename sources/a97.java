@@ -1,11 +1,11 @@
 // default package
 
-import android.content.res.Configuration;
+import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public abstract class a97 {
-    public static int a(Configuration configuration) {
-        return configuration.getLayoutDirection();
+    public static void a(PopupWindow popupWindow, boolean z) {
+        popupWindow.setTouchModal(z);
     }
 }

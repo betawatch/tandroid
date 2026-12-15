@@ -1,219 +1,106 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
+import java.util.List;
 import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class xfb implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ agb b;
+public final class xfb extends vfb {
+    public final ArrayList C;
 
-    public /* synthetic */ xfb(agb agbVar, byte b) {
-        this.a = b;
-        this.b = agbVar;
+    public xfb(int i, ArrayList arrayList) {
+        super(i, 0L, 3, -1, null);
+        this.C = new ArrayList();
+        F(arrayList);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        xt7 xt7Var;
+    public final void F(ArrayList arrayList) {
         int i;
-        boolean z;
-        int i2;
-        int i3;
-        boolean z2;
-        int i4;
-        int i5;
-        ArrayList arrayList;
-        int i6;
-        switch (this.a) {
-            case 0:
-                agb agbVar = this.b;
-                long j = agbVar.K;
-                String str = agbVar.f;
-                boolean z3 = agbVar.b;
-                dib dibVar = agbVar.c;
-                int i7 = agbVar.N.a;
-                byte b = 1;
-                wjb wjbVar = null;
-                if (tLObject instanceof TLRPC.Updates) {
-                    agbVar.J = false;
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    if (dibVar.b0) {
-                        lj7.s1(i7).Z3(updates, false);
-                        bm.f3(new yfb(agbVar, b));
-                        break;
-                    } else {
-                        int i8 = 0;
-                        int i9 = 0;
-                        TL_stories.StoryItem storyItem = null;
-                        while (i8 < updates.updates.size()) {
-                            if (updates.updates.get(i8) instanceof TL_stories.TL_updateStory) {
-                                TL_stories.StoryItem storyItem2 = ((TL_stories.TL_updateStory) updates.updates.get(i8)).story;
-                                storyItem2.attachPath = agbVar.e;
-                                storyItem2.firstFramePath = str;
-                                storyItem2.justUploaded = !z3;
-                                int i10 = storyItem2.id;
-                                if (storyItem == null) {
-                                    storyItem = storyItem2;
-                                } else {
-                                    storyItem.media = storyItem2.media;
-                                }
-                                i9 = i10;
-                            }
-                            if (updates.updates.get(i8) instanceof TL_update.TL_updateStoryID) {
-                                TL_update.TL_updateStoryID tL_updateStoryID = (TL_update.TL_updateStoryID) updates.updates.get(i8);
-                                if (storyItem == null) {
-                                    storyItem = new TL_stories.TL_storyItem();
-                                    int currentTime = ConnectionsManager.getInstance(i7).getCurrentTime();
-                                    storyItem.date = currentTime;
-                                    int i11 = dibVar.I0;
-                                    if (i11 == Integer.MAX_VALUE) {
-                                        i11 = 86400;
-                                    }
-                                    storyItem.expire_date = currentTime + i11;
-                                    storyItem.parsedPrivacy = wjbVar;
-                                    ArrayList arrayList2 = dibVar.F0;
-                                    ArrayList<TLRPC.PrivacyRule> arrayList3 = new ArrayList<>();
-                                    int i12 = 0;
-                                    while (i12 < arrayList2.size()) {
-                                        TLRPC.InputPrivacyRule inputPrivacyRule = (TLRPC.InputPrivacyRule) arrayList2.get(i12);
-                                        int i13 = i8;
-                                        if (inputPrivacyRule != null) {
-                                            if (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueAllowAll) {
-                                                arrayList3.add(new TLRPC.TL_privacyValueAllowAll());
-                                            } else if (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueAllowCloseFriends) {
-                                                arrayList3.add(new TLRPC.TL_privacyValueAllowCloseFriends());
-                                            } else if (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueAllowContacts) {
-                                                arrayList3.add(new TLRPC.TL_privacyValueAllowContacts());
-                                            } else {
-                                                if (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueDisallowUsers) {
-                                                    TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers = (TLRPC.TL_inputPrivacyValueDisallowUsers) inputPrivacyRule;
-                                                    TLRPC.TL_privacyValueDisallowUsers tL_privacyValueDisallowUsers = new TLRPC.TL_privacyValueDisallowUsers();
-                                                    z2 = z3;
-                                                    i4 = i9;
-                                                    int i14 = 0;
-                                                    while (i14 < tL_inputPrivacyValueDisallowUsers.users.size()) {
-                                                        i14 = caf.c(i14, 1, tL_inputPrivacyValueDisallowUsers.users.get(i14).user_id, tL_privacyValueDisallowUsers.users);
-                                                        i7 = i7;
-                                                        arrayList2 = arrayList2;
-                                                        i12 = i12;
-                                                    }
-                                                    i5 = i7;
-                                                    arrayList = arrayList2;
-                                                    i6 = i12;
-                                                    arrayList3.add(tL_privacyValueDisallowUsers);
-                                                } else {
-                                                    z2 = z3;
-                                                    i4 = i9;
-                                                    i5 = i7;
-                                                    arrayList = arrayList2;
-                                                    i6 = i12;
-                                                    if (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueAllowUsers) {
-                                                        TLRPC.TL_inputPrivacyValueAllowUsers tL_inputPrivacyValueAllowUsers = (TLRPC.TL_inputPrivacyValueAllowUsers) inputPrivacyRule;
-                                                        TLRPC.TL_privacyValueAllowUsers tL_privacyValueAllowUsers = new TLRPC.TL_privacyValueAllowUsers();
-                                                        for (int i15 = 0; i15 < tL_inputPrivacyValueAllowUsers.users.size(); i15 = caf.c(i15, 1, tL_inputPrivacyValueAllowUsers.users.get(i15).user_id, tL_privacyValueAllowUsers.users)) {
-                                                        }
-                                                        arrayList3.add(tL_privacyValueAllowUsers);
-                                                    }
-                                                }
-                                                i12 = i6 + 1;
-                                                i8 = i13;
-                                                z3 = z2;
-                                                i9 = i4;
-                                                i7 = i5;
-                                                arrayList2 = arrayList;
-                                            }
-                                        }
-                                        z2 = z3;
-                                        i4 = i9;
-                                        i5 = i7;
-                                        arrayList = arrayList2;
-                                        i6 = i12;
-                                        i12 = i6 + 1;
-                                        i8 = i13;
-                                        z3 = z2;
-                                        i9 = i4;
-                                        i7 = i5;
-                                        arrayList2 = arrayList;
-                                    }
-                                    i = i8;
-                                    z = z3;
-                                    i2 = i9;
-                                    i3 = i7;
-                                    storyItem.privacy = arrayList3;
-                                    storyItem.pinned = dibVar.I0 == Integer.MAX_VALUE;
-                                    storyItem.dialogId = dlc.h(i3).n;
-                                    storyItem.attachPath = agbVar.e;
-                                    storyItem.firstFramePath = str;
-                                    storyItem.id = tL_updateStoryID.id;
-                                    storyItem.justUploaded = !z;
-                                    i8 = i + 1;
-                                    z3 = z;
-                                    i9 = i2;
-                                    i7 = i3;
-                                    wjbVar = null;
-                                }
-                            }
-                            i = i8;
-                            z = z3;
-                            i2 = i9;
-                            i3 = i7;
-                            i8 = i + 1;
-                            z3 = z;
-                            i9 = i2;
-                            i7 = i3;
-                            wjbVar = null;
-                        }
-                        boolean z4 = z3;
-                        int i16 = i7;
-                        if (agbVar.w) {
-                            TL_stories.TL_stories_deleteStories tL_stories_deleteStories = new TL_stories.TL_stories_deleteStories();
-                            tL_stories_deleteStories.peer = lj7.s1(i16).j1(j);
-                            tL_stories_deleteStories.id.add(Integer.valueOf(i9));
-                            ConnectionsManager.getInstance(i16).sendRequest(tL_stories_deleteStories, new xfb(agbVar, (byte) 1));
-                        } else {
-                            if ((i9 == 0 || z4) && storyItem != null) {
-                                TL_stories.TL_updateStory tL_updateStory = new TL_stories.TL_updateStory();
-                                tL_updateStory.peer = lj7.s1(i16).y1(j);
-                                tL_updateStory.story = storyItem;
-                                bm.f3(new seb((Object) agbVar, (Object) tL_updateStory, (byte) 6));
-                            }
-                            TLRPC.MessageMedia messageMedia = storyItem.media;
-                            if (messageMedia != null && storyItem.attachPath != null) {
-                                if (messageMedia.document != null) {
-                                    wf4.H(i16).g0(storyItem.attachPath, storyItem.media.document);
-                                } else {
-                                    TLRPC.Photo photo = messageMedia.photo;
-                                    if (photo != null) {
-                                        wf4.H(i16).g0(storyItem.attachPath, wf4.x(photo.sizes, ConnectionsManager.DEFAULT_DATACENTER_ID, false, null, false));
-                                    }
-                                }
-                            }
-                            bm.f3(new ifb((Object) agbVar, j, (Object) storyItem, (byte) 1));
-                            lj7.s1(i16).Y3(updates.updates, updates.users, updates.chats, false, updates.date);
-                        }
-                    }
-                } else if (tLObject instanceof TL_bots.botPreviewMedia) {
-                    agbVar.M = (TL_bots.botPreviewMedia) tLObject;
-                } else if (tL_error != null && xg4.r(tL_error.text) && dibVar.c0 != null && (xt7Var = dibVar.d0) != null) {
-                    xt7Var.a(new zfb(agbVar, (byte) 0));
-                    dibVar.d0 = null;
-                    break;
-                } else if (tL_error != null && !z3) {
-                    bm.f3(new seb((Object) agbVar, (Object) tL_error, (byte) 7));
-                }
-                bm.f3(new yfb(agbVar, (byte) 1));
+        ArrayList arrayList2 = this.i;
+        arrayList2.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            int size = arrayList.size();
+            i = this.c;
+            if (i2 >= size) {
                 break;
-            default:
-                bm.f3(new efb(this.b.N, (byte) 2));
-                break;
+            }
+            TL_stories.StoryItem storyItem = (TL_stories.StoryItem) arrayList.get(i2);
+            if (storyItem != null) {
+                storyItem.messageId = arrayList2.size();
+                bb7 bb7Var = new bb7(i, storyItem);
+                bb7Var.r0(false);
+                ArrayList arrayList3 = new ArrayList();
+                arrayList3.add(Integer.valueOf(arrayList2.size()));
+                this.C.add(arrayList3);
+                arrayList2.add(bb7Var);
+                i3++;
+            }
+            i2++;
         }
+        if (i3 > 0) {
+            sv7.f(i).k(sv7.C5, this);
+        }
+    }
+
+    @Override // vfb
+    public final bb7 f(int i) {
+        if (i < 0) {
+            return null;
+        }
+        ArrayList arrayList = this.i;
+        if (i < arrayList.size()) {
+            return (bb7) arrayList.get(i);
+        }
+        return null;
+    }
+
+    @Override // vfb
+    public final int g() {
+        return this.i.size();
+    }
+
+    @Override // vfb
+    public final ArrayList h() {
+        return new ArrayList(this.C);
+    }
+
+    @Override // vfb
+    public final int i() {
+        return this.i.size();
+    }
+
+    @Override // vfb
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // vfb
+    public final boolean l() {
+        return false;
+    }
+
+    @Override // vfb
+    public final boolean q(int i, List list, boolean z) {
+        return false;
+    }
+
+    @Override // vfb
+    public final boolean r(int i) {
+        return false;
+    }
+
+    @Override // vfb
+    public final void j() {
+    }
+
+    @Override // vfb
+    public final void s() {
+    }
+
+    @Override // vfb
+    public final void x() {
     }
 }

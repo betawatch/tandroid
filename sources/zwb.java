@@ -1,57 +1,216 @@
 // default package
 
-import android.content.ClipData;
-import android.content.Context;
-import android.text.Editable;
-import android.text.Selection;
-import android.text.Spanned;
-import android.util.Log;
-import android.view.View;
-import android.widget.TextView;
+import android.graphics.Color;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class zwb {
-    public static ry2 a(View view, ry2 ry2Var) {
-        CharSequence coerceToStyledText;
-        if (Log.isLoggable("ReceiveContent", 3)) {
-            Log.d("ReceiveContent", "onReceive: " + ry2Var);
+public final class zwb extends c4 {
+    public static final Parcelable.Creator<zwb> CREATOR = new k5e((byte) 6);
+    public float a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public String r;
+    public int s;
+    public int w;
+    public String x;
+    public JSONObject y;
+
+    public zwb(float f, int i, int i2, int i3, int i4, int i5, int i6, int i7, String str, int i8, int i9, String str2) {
+        this.a = f;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.h = i6;
+        this.n = i7;
+        this.r = str;
+        this.s = i8;
+        this.w = i9;
+        this.x = str2;
+        if (str2 == null) {
+            this.y = null;
+            return;
         }
-        qy2 qy2Var = ry2Var.a;
-        if (qy2Var.f() == 2) {
-            return ry2Var;
+        try {
+            this.y = new JSONObject(this.x);
+        } catch (JSONException unused) {
+            this.y = null;
+            this.x = null;
         }
-        ClipData b = qy2Var.b();
-        int a = qy2Var.a();
-        TextView textView = (TextView) view;
-        Editable editable = (Editable) textView.getText();
-        Context context = textView.getContext();
-        boolean z = false;
-        for (int i = 0; i < b.getItemCount(); i++) {
-            ClipData.Item itemAt = b.getItemAt(i);
-            if ((a & 1) != 0) {
-                coerceToStyledText = itemAt.coerceToText(context);
-                if (coerceToStyledText instanceof Spanned) {
-                    coerceToStyledText = coerceToStyledText.toString();
-                }
-            } else {
-                coerceToStyledText = itemAt.coerceToStyledText(context);
+    }
+
+    public static final int c(String str) {
+        if (str != null && str.length() == 9 && str.charAt(0) == '#') {
+            try {
+                return Color.argb(Integer.parseInt(str.substring(7, 9), 16), Integer.parseInt(str.substring(1, 3), 16), Integer.parseInt(str.substring(3, 5), 16), Integer.parseInt(str.substring(5, 7), 16));
+            } catch (NumberFormatException unused) {
             }
-            if (coerceToStyledText != null) {
-                if (z) {
-                    editable.insert(Selection.getSelectionEnd(editable), "\n");
-                    editable.insert(Selection.getSelectionEnd(editable), coerceToStyledText);
-                } else {
-                    int selectionStart = Selection.getSelectionStart(editable);
-                    int selectionEnd = Selection.getSelectionEnd(editable);
-                    int max = Math.max(0, Math.min(selectionStart, selectionEnd));
-                    int max2 = Math.max(0, Math.max(selectionStart, selectionEnd));
-                    Selection.setSelection(editable, max2);
-                    editable.replace(max, max2, coerceToStyledText);
-                    z = true;
-                }
-            }
         }
-        return null;
+        return 0;
+    }
+
+    public static final String d(int i) {
+        return String.format("#%02X%02X%02X%02X", Integer.valueOf(Color.red(i)), Integer.valueOf(Color.green(i)), Integer.valueOf(Color.blue(i)), Integer.valueOf(Color.alpha(i)));
+    }
+
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            jSONObject.put("fontScale", this.a);
+            int i = this.b;
+            if (i != 0) {
+                jSONObject.put("foregroundColor", d(i));
+            }
+            int i2 = this.c;
+            if (i2 != 0) {
+                jSONObject.put("backgroundColor", d(i2));
+            }
+            int i3 = this.d;
+            if (i3 == 0) {
+                jSONObject.put("edgeType", "NONE");
+            } else if (i3 == 1) {
+                jSONObject.put("edgeType", "OUTLINE");
+            } else if (i3 == 2) {
+                jSONObject.put("edgeType", "DROP_SHADOW");
+            } else if (i3 == 3) {
+                jSONObject.put("edgeType", "RAISED");
+            } else if (i3 == 4) {
+                jSONObject.put("edgeType", "DEPRESSED");
+            }
+            int i4 = this.e;
+            if (i4 != 0) {
+                jSONObject.put("edgeColor", d(i4));
+            }
+            int i5 = this.f;
+            if (i5 == 0) {
+                jSONObject.put("windowType", "NONE");
+            } else if (i5 == 1) {
+                jSONObject.put("windowType", "NORMAL");
+            } else if (i5 == 2) {
+                jSONObject.put("windowType", "ROUNDED_CORNERS");
+            }
+            int i6 = this.h;
+            if (i6 != 0) {
+                jSONObject.put("windowColor", d(i6));
+            }
+            if (this.f == 2) {
+                jSONObject.put("windowRoundedCornerRadius", this.n);
+            }
+            String str = this.r;
+            if (str != null) {
+                jSONObject.put("fontFamily", str);
+            }
+            switch (this.s) {
+                case 0:
+                    jSONObject.put("fontGenericFamily", "SANS_SERIF");
+                    break;
+                case 1:
+                    jSONObject.put("fontGenericFamily", "MONOSPACED_SANS_SERIF");
+                    break;
+                case 2:
+                    jSONObject.put("fontGenericFamily", "SERIF");
+                    break;
+                case 3:
+                    jSONObject.put("fontGenericFamily", "MONOSPACED_SERIF");
+                    break;
+                case 4:
+                    jSONObject.put("fontGenericFamily", "CASUAL");
+                    break;
+                case 5:
+                    jSONObject.put("fontGenericFamily", "CURSIVE");
+                    break;
+                case 6:
+                    jSONObject.put("fontGenericFamily", "SMALL_CAPITALS");
+                    break;
+            }
+            int i7 = this.w;
+            if (i7 == 0) {
+                jSONObject.put("fontStyle", "NORMAL");
+            } else if (i7 == 1) {
+                jSONObject.put("fontStyle", "BOLD");
+            } else if (i7 == 2) {
+                jSONObject.put("fontStyle", "ITALIC");
+            } else if (i7 == 3) {
+                jSONObject.put("fontStyle", "BOLD_ITALIC");
+            }
+            JSONObject jSONObject2 = this.y;
+            if (jSONObject2 != null) {
+                jSONObject.put("customData", jSONObject2);
+            }
+        } catch (JSONException unused) {
+        }
+        return jSONObject;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof zwb)) {
+            return false;
+        }
+        zwb zwbVar = (zwb) obj;
+        JSONObject jSONObject = this.y;
+        boolean z = jSONObject == null;
+        JSONObject jSONObject2 = zwbVar.y;
+        if (z != (jSONObject2 == null)) {
+            return false;
+        }
+        return (jSONObject == null || jSONObject2 == null || n36.a(jSONObject, jSONObject2)) && this.a == zwbVar.a && this.b == zwbVar.b && this.c == zwbVar.c && this.d == zwbVar.d && this.e == zwbVar.e && this.f == zwbVar.f && this.h == zwbVar.h && this.n == zwbVar.n && ef1.d(this.r, zwbVar.r) && this.s == zwbVar.s && this.w == zwbVar.w;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.h), Integer.valueOf(this.n), this.r, Integer.valueOf(this.s), Integer.valueOf(this.w), String.valueOf(this.y)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        JSONObject jSONObject = this.y;
+        this.x = jSONObject == null ? null : jSONObject.toString();
+        int r = o9f.r(parcel, 20293);
+        float f = this.a;
+        o9f.q(parcel, 2, 4);
+        parcel.writeFloat(f);
+        int i2 = this.b;
+        o9f.q(parcel, 3, 4);
+        parcel.writeInt(i2);
+        int i3 = this.c;
+        o9f.q(parcel, 4, 4);
+        parcel.writeInt(i3);
+        int i4 = this.d;
+        o9f.q(parcel, 5, 4);
+        parcel.writeInt(i4);
+        int i5 = this.e;
+        o9f.q(parcel, 6, 4);
+        parcel.writeInt(i5);
+        int i6 = this.f;
+        o9f.q(parcel, 7, 4);
+        parcel.writeInt(i6);
+        int i7 = this.h;
+        o9f.q(parcel, 8, 4);
+        parcel.writeInt(i7);
+        int i8 = this.n;
+        o9f.q(parcel, 9, 4);
+        parcel.writeInt(i8);
+        o9f.l(parcel, 10, this.r);
+        int i9 = this.s;
+        o9f.q(parcel, 11, 4);
+        parcel.writeInt(i9);
+        int i10 = this.w;
+        o9f.q(parcel, 12, 4);
+        parcel.writeInt(i10);
+        o9f.l(parcel, 13, this.x);
+        o9f.s(parcel, r);
     }
 }

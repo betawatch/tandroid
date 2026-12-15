@@ -1,30 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class lld extends zuf {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public final class lld extends bxf {
+    public final transient xld h;
+    public final transient nld n;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public lld(int i, Object[] objArr) {
+    public lld(xld xldVar, nld nldVar) {
         super((byte) 3);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+        this.h = xldVar;
+        this.n = nldVar;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        jjf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.h.get(obj) != null;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override // tod
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final int size() {
-        return this.r ? 1 : 0;
+        this.h.getClass();
+        return 1;
     }
 }

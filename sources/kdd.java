@@ -1,115 +1,39 @@
 // default package
 
-import android.os.Build;
 import android.view.View;
-import j$.util.Objects;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public class kdd {
-    public static final ndd b;
-    public final ndd a;
+public class kdd extends jdd {
+    public static final pdd r;
 
     static {
-        int i = Build.VERSION.SDK_INT;
-        b = (i >= 34 ? new cdd() : i >= 30 ? new bdd() : i >= 29 ? new add() : new zcd()).b().a.a().a.b().a.c();
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        r = pdd.h(null, windowInsets);
     }
 
-    public kdd(ndd nddVar) {
-        this.a = nddVar;
+    public kdd(pdd pddVar, WindowInsets windowInsets) {
+        super(pddVar, windowInsets);
     }
 
-    public ndd a() {
-        return this.a;
+    @Override // gdd, mdd
+    public vw5 f(int i) {
+        return vw5.c(this.c.getInsets(ndd.a(i)));
     }
 
-    public ndd b() {
-        return this.a;
+    @Override // gdd, mdd
+    public vw5 g(int i) {
+        return vw5.c(this.c.getInsetsIgnoringVisibility(ndd.a(i)));
     }
 
-    public ndd c() {
-        return this.a;
-    }
-
-    public bs3 e() {
-        return null;
-    }
-
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof kdd)) {
-            return false;
-        }
-        kdd kddVar = (kdd) obj;
-        return o() == kddVar.o() && n() == kddVar.n() && Objects.equals(k(), kddVar.k()) && Objects.equals(i(), kddVar.i()) && Objects.equals(e(), kddVar.e());
-    }
-
-    public uw5 f(int i) {
-        return uw5.e;
-    }
-
-    public uw5 g(int i) {
-        if ((i & 8) == 0) {
-            return uw5.e;
-        }
-        gi6.j("Unable to query the maximum insets for IME");
-        return null;
-    }
-
-    public uw5 h() {
-        return k();
-    }
-
-    public int hashCode() {
-        return Objects.hash(Boolean.valueOf(o()), Boolean.valueOf(n()), k(), i(), e());
-    }
-
-    public uw5 i() {
-        return uw5.e;
-    }
-
-    public uw5 j() {
-        return k();
-    }
-
-    public uw5 k() {
-        return uw5.e;
-    }
-
-    public uw5 l() {
-        return k();
-    }
-
-    public ndd m(int i, int i2, int i3, int i4) {
-        return b;
-    }
-
-    public boolean n() {
-        return false;
-    }
-
-    public boolean o() {
-        return false;
-    }
-
+    @Override // gdd, mdd
     public boolean p(int i) {
-        return true;
+        return this.c.isVisible(ndd.a(i));
     }
 
-    public void d(View view) {
-    }
-
-    public void q(uw5[] uw5VarArr) {
-    }
-
-    public void r(ndd nddVar) {
-    }
-
-    public void s(uw5 uw5Var) {
-    }
-
-    public void t(int i) {
+    @Override // gdd, mdd
+    public final void d(View view) {
     }
 }

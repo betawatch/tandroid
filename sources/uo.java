@@ -2,39 +2,39 @@
 
 import android.animation.TypeEvaluator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class uo implements TypeEvaluator {
-    public ga8[] a;
+    public ha8[] a;
 
     @Override // android.animation.TypeEvaluator
     public final Object evaluate(float f, Object obj, Object obj2) {
-        ga8[] ga8VarArr = (ga8[]) obj;
-        ga8[] ga8VarArr2 = (ga8[]) obj2;
-        if (!v6f.a(ga8VarArr, ga8VarArr2)) {
-            gi6.j("Can't interpolate between two incompatible pathData");
+        ha8[] ha8VarArr = (ha8[]) obj;
+        ha8[] ha8VarArr2 = (ha8[]) obj2;
+        if (!x6f.a(ha8VarArr, ha8VarArr2)) {
+            hi6.j("Can't interpolate between two incompatible pathData");
             return null;
         }
-        if (!v6f.a(this.a, ga8VarArr)) {
-            this.a = v6f.e(ga8VarArr);
+        if (!x6f.a(this.a, ha8VarArr)) {
+            this.a = x6f.e(ha8VarArr);
         }
         int i = 0;
         while (true) {
-            int length = ga8VarArr.length;
-            ga8[] ga8VarArr3 = this.a;
+            int length = ha8VarArr.length;
+            ha8[] ha8VarArr3 = this.a;
             if (i >= length) {
-                return ga8VarArr3;
+                return ha8VarArr3;
             }
-            ga8 ga8Var = ga8VarArr3[i];
-            ga8 ga8Var2 = ga8VarArr[i];
-            ga8 ga8Var3 = ga8VarArr2[i];
-            ga8Var.getClass();
-            ga8Var.a = ga8Var2.a;
+            ha8 ha8Var = ha8VarArr3[i];
+            ha8 ha8Var2 = ha8VarArr[i];
+            ha8 ha8Var3 = ha8VarArr2[i];
+            ha8Var.getClass();
+            ha8Var.a = ha8Var2.a;
             int i2 = 0;
             while (true) {
-                float[] fArr = ga8Var2.b;
+                float[] fArr = ha8Var2.b;
                 if (i2 < fArr.length) {
-                    ga8Var.b[i2] = (ga8Var3.b[i2] * f) + ((1.0f - f) * fArr[i2]);
+                    ha8Var.b[i2] = (ha8Var3.b[i2] * f) + ((1.0f - f) * fArr[i2]);
                     i2++;
                 }
             }

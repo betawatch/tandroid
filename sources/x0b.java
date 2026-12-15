@@ -1,424 +1,81 @@
 // default package
 
 import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.os.Build;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import android.view.WindowInsets;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import j$.util.Comparator$-CC;
-import j$.util.List;
-import j$.util.Objects;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class x0b extends wz0 {
-    public final int O1;
-    public final LinearLayout P1;
-    public final p91[] Q1;
-    public final ArrayList R1;
-    public final ArrayList S1;
-    public final ArrayList T1;
-    public final ArrayList U1;
-    public final pf0 V1;
-    public final pf0 W1;
-    public final pf0 X1;
-    public final oa4 Y1;
-    public final q0b Z1;
-    public final w0b a2;
-    public s0b b2;
-    public final FrameLayout c2;
-    public final ImageView d2;
-    public final ImageView e2;
-    public final r0b f2;
-    public final TextView g2;
-    public final View h2;
-    public final st3 i2;
-    public final tm0 j2;
-    public t0b k2;
-    public final boolean l2;
-    public boolean m2;
-    public final urc n2;
-    public int o2;
-    public int p2;
-    public int q2;
+public final class x0b extends r55 implements qb4 {
+    public static final /* synthetic */ int w = 0;
+    public final rb4 f;
+    public final ip9 h;
+    public final q55[] n;
+    public final ayb r;
+    public int s;
 
-    public x0b(Context context, yxb yxbVar, int i, String str, ArrayList arrayList, boolean z) {
-        super(context, null, false, false, yxbVar);
-        tm0 tm0Var;
-        byte b = 1;
-        this.q2 = 1;
-        this.O1 = i;
-        this.l2 = z;
-        ArrayList c = j3c.c(TL_stars.starGiftAttributeBackdrop.class, arrayList);
-        this.R1 = c;
-        pf0 pf0Var = new pf0(c);
-        this.V1 = pf0Var;
-        pf0Var.b = false;
-        ArrayList c2 = j3c.c(TL_stars.starGiftAttributePattern.class, arrayList);
-        this.S1 = c2;
-        pf0 pf0Var2 = new pf0(c2);
-        this.W1 = pf0Var2;
-        pf0Var2.b = false;
-        this.T1 = j3c.c(TL_stars.starGiftAttributeModel.class, arrayList);
-        ArrayList arrayList2 = new ArrayList();
-        this.U1 = arrayList2;
-        if (z) {
-            int i2 = 0;
-            while (i2 < this.T1.size()) {
-                TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) this.T1.get(i2);
-                if (stargiftattributemodel.rarity instanceof TL_stars.TL_starGiftAttributeRarity) {
-                    this.U1.add(stargiftattributemodel);
-                    this.T1.remove(i2);
-                    i2--;
-                }
+    public x0b(Context context, ayb aybVar, ip9 ip9Var) {
+        super(context);
+        this.f = new rb4(0, this, f73.h, 1600L);
+        this.h = ip9Var;
+        this.r = aybVar;
+        int i = eyb.Fl;
+        int p1 = eyb.p1(0.09411765f, eyb.u0(i, aybVar));
+        eyb.p1(0.1254902f, eyb.u0(i, aybVar));
+        this.e.setColor(p1);
+        this.n = new q55[]{q55.c(context, aybVar, p55.I, 2131749381), q55.c(context, aybVar, p55.x, 2131749398), q55.c(context, aybVar, p55.L, 2131749379)};
+        int i2 = 0;
+        while (true) {
+            q55[] q55VarArr = this.n;
+            if (i2 >= q55VarArr.length) {
+                q55VarArr[0].f(true, false);
+                return;
+            } else {
+                this.a.addView(q55VarArr[i2], j3f.l(1.0f, 0, -1));
+                this.n[i2].setOnClickListener(new w0(this, i2, (byte) 27));
                 i2++;
             }
-        } else {
-            arrayList2.clear();
-        }
-        List.-EL.sort(this.R1, Comparator$-CC.comparingDouble(new tx7((byte) 3)));
-        List.-EL.sort(this.S1, Comparator$-CC.comparingDouble(new tx7((byte) 4)));
-        List.-EL.sort(this.T1, Comparator$-CC.comparingDouble(new tx7((byte) 5)));
-        List.-EL.sort(this.U1, Comparator$-CC.comparingDouble(new tx7((byte) 5)));
-        pf0 pf0Var3 = new pf0(this.T1);
-        this.X1 = pf0Var3;
-        pf0Var3.b = false;
-        ViewParent parent = this.k1.getParent();
-        if (parent instanceof ViewGroup) {
-            ((ViewGroup) parent).removeView(this.k1);
-        }
-        this.B1 = false;
-        this.A1 = bm.M(6.0f);
-        this.w = true;
-        int T0 = T0();
-        this.p2 = T0;
-        o0(T0);
-        G();
-        i55 d = this.V0.d(new p0b(this));
-        if (Build.VERSION.SDK_INT < 31 || !goa.f()) {
-            this.i2 = null;
-            tm0 tm0Var2 = new tm0(d, d, d);
-            this.j2 = tm0Var2;
-            tm0Var = tm0Var2;
-        } else {
-            st3 st3Var = new st3(false);
-            this.i2 = st3Var;
-            this.V0.a(st3Var);
-            m55 m55Var = new m55(d);
-            m55Var.f = d;
-            m55Var.d = st3Var;
-            m55Var.e = -2;
-            tm0Var = new tm0(m55Var, m55Var, m55Var);
-            this.j2 = tm0Var;
-            tm0Var.k = true;
-            int M = ye6.e(262144) ? bm.M(8.0f) : bm.M(48.0f);
-            tm0Var.d = M;
-            tm0Var.e = M;
-        }
-        tm0Var.j = this.V0;
-        oa4 oa4Var = new oa4(3, false);
-        this.Y1 = oa4Var;
-        oa4Var.O = new is1(this, (byte) 17);
-        this.j1.setPadding(bm.M(16.0f), 0, bm.M(16.0f), bm.M(74.0f));
-        this.j1.setClipToPadding(false);
-        this.j1.setLayoutManager(oa4Var);
-        this.j1.setSelectorType(9);
-        this.j1.setSelectorDrawableColor(0);
-        this.j1.k(new zo7(this, (byte) 28));
-        this.V0.b(this.j1);
-        q0b q0bVar = new q0b();
-        this.Z1 = q0bVar;
-        q0bVar.C = false;
-        q0bVar.m = false;
-        q0bVar.n(280L);
-        q0bVar.o(f73.h);
-        q0bVar.D = (byte) 30;
-        this.j1.setItemAnimator(q0bVar);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c2 = frameLayout;
-        frameLayout.setClipChildren(false);
-        r0b r0bVar = new r0b(this, context, yxbVar, new zea(this, (byte) 18), new f20(b), new f20(b), new f20(b), new f20(b), new f20(b), new f20(b));
-        this.f2 = r0bVar;
-        r0bVar.d(new t3b(1, 1));
-        r0bVar.setPreviewingAttributes(arrayList);
-        r0bVar.removeView(r0bVar.R);
-        int i3 = -1;
-        frameLayout.addView(r0bVar, h3f.c(-1.0f, -1));
-        int i4 = this.s0;
-        frameLayout.setPadding(i4, 0, i4, 0);
-        ImageView imageView = new ImageView(context);
-        this.d2 = imageView;
-        imageView.setBackground(cyb.W(0, 285212671, 16, 16));
-        imageView.setImageResource(R.drawable.ic_ab_back);
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setOnClickListener(new mra(this, (byte) 3));
-        r9f.a(imageView);
-        frameLayout.addView(imageView, h3f.d(32, 32.0f, 51, 12.0f, 14.0f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.e2 = imageView2;
-        imageView2.setBackground(cyb.W(0, 285212671, 16, 16));
-        imageView2.setImageResource(R.drawable.filled_gift_pause_24);
-        imageView2.setScaleType(scaleType);
-        imageView2.setOnClickListener(new ky8(this, arrayList, (byte) 18));
-        r9f.a(imageView2);
-        frameLayout.addView(imageView2, h3f.d(32, 32.0f, 53, 0.0f, 14.0f, 12.0f, 0.0f));
-        TextView textView = new TextView(context);
-        textView.setTypeface(bm.o());
-        textView.setTextSize(1, 21.0f);
-        textView.setText(str);
-        int i5 = 17;
-        textView.setGravity(17);
-        textView.setTextColor(-1);
-        TextView l = ct8.l(frameLayout, textView, h3f.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 102.0f), context);
-        this.g2 = l;
-        zu2.p(13.0f, 1, 2131750009, l, null);
-        l.setGravity(17);
-        int i6 = -1879048193;
-        l.setTextColor(-1879048193);
-        frameLayout.addView(l, h3f.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 82.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.P1 = linearLayout;
-        linearLayout.setOrientation(0);
-        linearLayout.setClipChildren(false);
-        this.Q1 = new p91[3];
-        this.a2 = new w0b(context, yxbVar, new hp9(this, (byte) 9));
-        int i7 = 0;
-        while (true) {
-            p91[] p91VarArr = this.Q1;
-            if (i7 >= p91VarArr.length) {
-                this.c2.addView(this.P1, h3f.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 18.0f));
-                this.b.addView(this.c2, h3f.e(-1, rv7.l5, 55));
-                int T02 = T0();
-                View view = new View(context);
-                this.h2 = view;
-                view.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{hp2.o(T02, rv7.p2), T02 & 16777215}));
-                view.setAlpha(0.0f);
-                FrameLayout.LayoutParams e = h3f.e(-1, 0, 48);
-                e.height = bm.m;
-                this.b.addView(view, e);
-                this.a2.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-                rm0 c3 = this.j2.c(this.a2, null, false);
-                c3.r(bm.M(4.0f));
-                c3.s(bm.M(28.0f));
-                c3.q(new km0(cyb.X5, yxbVar));
-                this.a2.setBackground(c3);
-                this.b.addView(this.a2, h3f.d(rv7.q4, 64.0f, 81, 0.0f, 0.0f, 0.0f, 5.0f));
-                this.k2 = new t0b((TL_stars.starGiftAttributeBackdrop) j3c.d(arrayList, TL_stars.starGiftAttributeBackdrop.class), (TL_stars.starGiftAttributePattern) j3c.d(arrayList, TL_stars.starGiftAttributePattern.class), (TL_stars.starGiftAttributeModel) j3c.d(arrayList, TL_stars.starGiftAttributeModel.class));
-                this.b2.O(false);
-                X0(false);
-                dg9 dg9Var = this.j1;
-                ViewGroup viewGroup = this.b;
-                Objects.requireNonNull(dg9Var);
-                this.n2 = new urc(dg9Var, viewGroup, new ri5(dg9Var, (byte) 0));
-                this.V0.i(this.b);
-                this.V0.a = new p0b(this);
-                return;
-            }
-            p91 p91Var = new p91(context);
-            p91Var.setClipChildren(false);
-            jo joVar = new jo(context, true, false, false);
-            p91Var.c = joVar;
-            joVar.setTypeface(bm.o());
-            joVar.setTextSize(bm.M(13.0f));
-            joVar.setTextColor(i3);
-            joVar.setGravity(i5);
-            p91Var.addView(joVar, h3f.d(-1, 16.0f, 49, 4.0f, 6.0f, 4.0f, 0.0f));
-            TextView textView2 = new TextView(context);
-            p91Var.b = textView2;
-            textView2.setTextSize(1, 12.0f);
-            textView2.setTextColor(i6);
-            textView2.setGravity(i5);
-            p91Var.addView(textView2, h3f.d(-1, -2.0f, 49, 4.0f, 20.0f, 4.0f, 0.0f));
-            jo joVar2 = new jo(context, false, false, false);
-            p91Var.d = joVar2;
-            joVar2.setTypeface(bm.o());
-            joVar2.setTextColor(i3);
-            joVar2.setGravity(5);
-            joVar2.getDrawable().U = true;
-            joVar2.setTextSize(bm.M(11.0f));
-            joVar2.setPadding(bm.M(4.0f), bm.M(1.0f), bm.M(4.0f), bm.M(1.0f));
-            joVar2.setSizeableBackground(new e4b(bm.M(10.0f), 285212671));
-            p91Var.addView(joVar2, h3f.d(-1, 16.0f, 53, 0.0f, -9.0f, -4.0f, 0.0f));
-            p91VarArr[i7] = p91Var;
-            if (i7 == 0) {
-                ((TextView) this.Q1[i7].b).setText(hi6.M0(2131749382, null));
-            } else if (i7 == 1) {
-                ((TextView) this.Q1[i7].b).setText(hi6.M0(2131749399, null));
-            } else if (i7 == 2) {
-                ((TextView) this.Q1[i7].b).setText(hi6.M0(2131749380, null));
-            }
-            r9f.a(this.Q1[i7]);
-            this.Q1[i7].setOnClickListener(new w0(this, i7, (byte) 26));
-            this.Q1[i7].setBackground(cyb.W(0, 285212671, 10, 10));
-            LinearLayout linearLayout2 = this.P1;
-            p91[] p91VarArr2 = this.Q1;
-            linearLayout2.addView(p91VarArr2[i7], h3f.q(0, 42, 1.0f, 7, 0, 0, i7 != p91VarArr2.length - 1 ? 11 : 0, 0));
-            i7++;
-            i5 = 17;
-            i3 = -1;
-            i6 = -1879048193;
         }
     }
 
-    public static double U0(TL_stars.StarGiftAttribute starGiftAttribute) {
-        TL_stars.StarGiftAttributeRarity starGiftAttributeRarity = starGiftAttribute.rarity;
-        if (starGiftAttributeRarity instanceof TL_stars.TL_starGiftAttributeRarity) {
-            return ((TL_stars.TL_starGiftAttributeRarity) starGiftAttributeRarity).permille;
-        }
-        if (starGiftAttributeRarity instanceof TL_stars.TL_starGiftAttributeRarityLegendary) {
-            return 0.01d;
-        }
-        if (starGiftAttributeRarity instanceof TL_stars.TL_starGiftAttributeRarityEpic) {
-            return 0.02d;
-        }
-        if (starGiftAttributeRarity instanceof TL_stars.TL_starGiftAttributeRarityRare) {
-            return 0.03d;
-        }
-        return starGiftAttributeRarity instanceof TL_stars.TL_starGiftAttributeRarityUncommon ? 0.04d : 0.0d;
-    }
-
-    @Override // wz0
-    public final cg9 B0(dg9 dg9Var) {
-        s0b s0bVar = new s0b(this, this.j1, getContext(), this.O1, new fr8(this, (byte) 25), this.H0);
-        this.b2 = s0bVar;
-        s0bVar.r = false;
-        return s0bVar;
-    }
-
-    @Override // wz0
-    public final dg9 C0(Context context) {
-        return new wc9(this, context, this.H0, (byte) 6);
-    }
-
-    @Override // wz0
-    public final CharSequence E0() {
-        return null;
-    }
-
-    @Override // vy0
-    public final boolean R(float f, float f2) {
-        FrameLayout frameLayout = this.c2;
-        return frameLayout.getVisibility() == 0 && frameLayout.getY() > f2;
-    }
-
-    public final int T0() {
-        return hp2.f(0.1f, cyb.u0(cyb.c5, this.H0), cyb.u0(cyb.b5, this.H0));
-    }
-
-    public final boolean V0(t0b t0bVar) {
-        if (this.q2 == 1) {
-            return false;
-        }
-        int i = this.a2.s;
-        t0b t0bVar2 = this.k2;
-        if (t0bVar2 == null) {
-            return false;
-        }
-        if (i == 1) {
-            if (t0bVar.a != t0bVar2.a) {
-                return false;
-            }
-        } else if (i == 2) {
-            if (t0bVar.b != t0bVar2.b) {
-                return false;
-            }
-        } else if (i != 0 || t0bVar.c != t0bVar2.c) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void W0(int i) {
-        if (this.q2 == i) {
-            return;
-        }
-        this.q2 = i;
-        this.e2.setImageResource(i == 2 ? R.drawable.filled_gift_play_24 : R.drawable.filled_gift_pause_24);
-        this.g2.setText(hi6.M0(i == 2 ? 2131750008 : 2131750009, null));
-        Y0();
-    }
-
-    public final void X0(boolean z) {
-        r0b r0bVar = this.f2;
-        if (r0bVar.getUpgradeImageViewAttribute() == null || r0bVar.getUpgradeBackdropAttribute() == null || r0bVar.getUpgradePatternAttribute() == null) {
-            return;
-        }
-        p91[] p91VarArr = this.Q1;
-        ((jo) p91VarArr[0].c).c(r0bVar.getUpgradeImageViewAttribute().name, z, true);
-        ((jo) p91VarArr[0].d).setText(s4b.v1(r0bVar.getUpgradeImageViewAttribute().rarity, new Integer[1]));
-        ((jo) p91VarArr[1].c).c(r0bVar.getUpgradeBackdropAttribute().name, z, true);
-        ((jo) p91VarArr[1].d).c(fc.K0(r0bVar.getUpgradeBackdropAttribute().getRarityPermille()), z, true);
-        ((jo) p91VarArr[2].c).c(r0bVar.getUpgradePatternAttribute().name, z, true);
-        ((jo) p91VarArr[2].d).c(fc.K0(r0bVar.getUpgradePatternAttribute().getRarityPermille()), z, true);
-    }
-
-    public final void Y0() {
-        v0b v0bVar;
-        t0b t0bVar;
-        dg9 dg9Var = this.j1;
-        int childCount = dg9Var.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = dg9Var.getChildAt(i);
-            if ((childAt instanceof v0b) && (t0bVar = (v0bVar = (v0b) childAt).w) != null) {
-                boolean V0 = V0(t0bVar);
-                v0bVar.c.g(V0, true);
-                v0bVar.r.a(V0, true);
-            }
+    public final void a(int i) {
+        int i2 = this.s;
+        if (i2 != i) {
+            q55[] q55VarArr = this.n;
+            q55VarArr[i2].f(false, true);
+            q55VarArr[i].f(true, true);
+            this.s = i;
+            this.f.a(i);
+            this.h.a(Integer.valueOf(i));
         }
     }
 
-    @Override // vy0
-    public final void h0() {
-        WindowInsets windowInsets = this.f;
-        int systemWindowInsetBottom = windowInsets != null ? windowInsets.getSystemWindowInsetBottom() : 0;
-        if (this.o2 != systemWindowInsetBottom) {
-            this.o2 = systemWindowInsetBottom;
-            this.j1.setPadding(bm.M(16.0f), 0, bm.M(16.0f), bm.M(74.0f) + systemWindowInsetBottom);
-            w0b w0bVar = this.a2;
-            ((ViewGroup.MarginLayoutParams) w0bVar.getLayoutParams()).bottomMargin = bm.M(5.0f) + this.o2;
-            w0bVar.requestLayout();
-        }
+    public final void b() {
+        float f = this.f.f;
+        float X1 = bm.X1(f / 3.0f, bm.M(8.0f), getMeasuredWidth() - bm.M(8.0f));
+        float X12 = bm.X1((f + 1.0f) / 3.0f, bm.M(8.0f), getMeasuredWidth() - bm.M(8.0f));
+        int measuredHeight = getMeasuredHeight() - bm.M(8.0f);
+        Rect rect = this.c;
+        rect.set((int) X1, bm.M(8.0f), (int) X12, measuredHeight);
+        int M = bm.M(this.b * 7.0f);
+        Rect rect2 = this.d;
+        rect2.set(rect);
+        int i = -M;
+        rect2.inset(i, i);
     }
 
-    @Override // vy0
-    public final void i0() {
-        this.V0.g();
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        b();
     }
 
-    @Override // vy0
-    public final void l0() {
-        super.l0();
-        try {
-            int T0 = T0();
-            if (T0 != this.p2) {
-                this.p2 = T0;
-                o0(T0);
-                View view = this.h2;
-                if (view != null && (view.getBackground() instanceof GradientDrawable)) {
-                    ((GradientDrawable) view.getBackground()).setColors(new int[]{hp2.o(T0, rv7.p2), T0 & 16777215});
-                }
-            }
-            w0b w0bVar = this.a2;
-            if (w0bVar != null) {
-                int i = cyb.Fl;
-                yxb yxbVar = w0bVar.r;
-                int p1 = cyb.p1(0.09411765f, cyb.u0(i, yxbVar));
-                cyb.p1(0.1254902f, cyb.u0(i, yxbVar));
-                w0bVar.e.setColor(p1);
-                w0bVar.invalidate();
-            }
-        } catch (Exception e) {
-            bg4.g(e, true);
-        }
+    @Override // qb4
+    public final void u(int i, float f, float f2, rb4 rb4Var) {
+        b();
+        invalidate();
+    }
+
+    @Override // qb4
+    public final void E(float f, int i) {
     }
 }

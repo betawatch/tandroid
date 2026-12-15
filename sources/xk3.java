@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class xk3 implements e02, llb {
+public final class xk3 implements e02, olb {
     public final /* synthetic */ om3 a;
 
     public /* synthetic */ xk3(om3 om3Var) {
@@ -34,17 +34,17 @@ public final class xk3 implements e02, llb {
         return false;
     }
 
-    @Override // llb
-    public final plb a(long j) {
+    @Override // olb
+    public final slb a(long j) {
         dl3 dl3Var = this.a.F0;
-        return plb.c(dl3Var != null ? dl3Var.e(j) : null);
+        return slb.c(dl3Var != null ? dl3Var.e(j) : null);
     }
 
-    @Override // llb
-    public final void b(long j, g0b g0bVar) {
+    @Override // olb
+    public final void b(long j, h0b h0bVar) {
         om3 om3Var = this.a;
         if (om3Var.F0 == null) {
-            g0bVar.run();
+            h0bVar.run();
             return;
         }
         om3Var.S4(false, true);
@@ -55,7 +55,7 @@ public final class xk3 implements e02, llb {
         } else {
             om3Var.F0.k(j);
         }
-        om3Var.f0[0].a.getViewTreeObserver().addOnPreDrawListener(new z(this, g0bVar, (byte) 2));
+        om3Var.f0[0].a.getViewTreeObserver().addOnPreDrawListener(new z(this, h0bVar, (byte) 2));
     }
 
     @Override // e02
@@ -82,7 +82,7 @@ public final class xk3 implements e02, llb {
         }
         ArrayList arrayList2 = new ArrayList();
         for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            arrayList2.add(yl7.a(((Long) om3Var.K2.get(i3)).longValue(), 0L));
+            arrayList2.add(zl7.a(((Long) om3Var.K2.get(i3)).longValue(), 0L));
         }
         om3Var.E2.r(om3Var, arrayList2, charSequence, false, z, i, i2, null);
     }
@@ -116,11 +116,11 @@ public final class xk3 implements e02, llb {
     public final void w0(CharSequence charSequence, boolean z, boolean z2) {
         om3 om3Var = this.a;
         bm.g3(new yj3(om3Var, (byte) 18), 100L);
-        boa boaVar = om3Var.I2;
-        if (boaVar != null) {
+        coa coaVar = om3Var.I2;
+        if (coaVar != null) {
             if (z) {
-                if (boaVar.h) {
-                    boaVar.e(charSequence, true);
+                if (coaVar.h) {
+                    coaVar.e(charSequence, true);
                 }
             } else {
                 vj3 vj3Var = om3Var.J2;

@@ -1,176 +1,223 @@
 // default package
 
 import android.content.Context;
+import android.util.SparseArray;
 import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class esa extends yf9 {
-    public final Context r;
-    public final /* synthetic */ qsa s;
+public final class esa extends mf9 {
+    public final Context c;
+    public final byte d;
+    public boolean e;
+    public final /* synthetic */ rsa f;
 
-    public esa(qsa qsaVar, Context context) {
-        this.s = qsaVar;
-        this.r = context;
+    /* JADX WARN: Multi-variable type inference failed */
+    public esa(rsa rsaVar, Context context, int i) {
+        this.f = rsaVar;
+        this.c = context;
+        this.d = i;
     }
 
-    @Override // lf9
+    @Override // dg9
+    public final boolean D(fh9 fh9Var) {
+        return true;
+    }
+
+    @Override // mf9
     public final String F(int i) {
-        return null;
+        ArrayList arrayList = this.f.w1[this.d].e;
+        if (arrayList.isEmpty()) {
+            return "";
+        }
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (i <= ((rra) arrayList.get(i2)).b) {
+                return ((rra) arrayList.get(i2)).a;
+            }
+        }
+        return ((rra) o40.h(1, arrayList)).a;
     }
 
-    @Override // lf9
-    public final void G(dg9 dg9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
+    @Override // mf9
+    public final void G(eg9 eg9Var, float f, int[] iArr) {
+        int measuredHeight = eg9Var.getChildAt(0).getMeasuredHeight();
+        float e = f * ((e() * measuredHeight) - (eg9Var.getMeasuredHeight() - eg9Var.getPaddingTop()));
+        iArr[0] = (int) (e / measuredHeight);
+        iArr[1] = ((int) e) % measuredHeight;
     }
 
-    @Override // yf9
-    public final int M(int i) {
-        fsa[] fsaVarArr = this.s.w1;
-        if ((fsaVarArr[3].c.size() == 0 && !fsaVarArr[3].g) || i >= fsaVarArr[3].c.size()) {
+    @Override // mf9
+    public final void J(eg9 eg9Var) {
+        if (this.e) {
+            this.e = false;
+            int i = 0;
+            for (int i2 = 0; i2 < eg9Var.getChildCount() && (i = rsa.S(eg9Var.getChildAt(i2))) == 0; i2++) {
+            }
+            if (i == 0) {
+                this.f.N(this.d, eg9Var, true);
+            }
+        }
+    }
+
+    @Override // mf9
+    public final void K() {
+        this.e = true;
+        lra R = this.f.R(this.d);
+        if (R != null) {
+            rsa.q1(R, null, false);
+        }
+    }
+
+    @Override // jg9
+    public final int b() {
+        gsa[] gsaVarArr = this.f.w1;
+        byte b = this.d;
+        gsa gsaVar = gsaVarArr[b];
+        if (gsaVar.o) {
+            return gsaVar.e();
+        }
+        if (gsaVar.a.size() == 0 && !gsaVarArr[b].g) {
             return 1;
         }
-        fsa fsaVar = fsaVarArr[3];
-        return ((ArrayList) fsaVar.d.get(fsaVar.c.get(i))).size() + (i == 0 ? 0 : 1);
-    }
-
-    @Override // yf9
-    public final Object O(int i, int i2) {
-        return null;
-    }
-
-    @Override // yf9
-    public final int P(int i, int i2) {
-        fsa[] fsaVarArr = this.s.w1;
-        if (fsaVarArr[3].c.size() == 0 && !fsaVarArr[3].g) {
-            return 5;
-        }
-        if (i < fsaVarArr[3].c.size()) {
-            return (i == 0 || i2 != 0) ? 4 : 3;
-        }
-        return 6;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0034, code lost:
-    
-        if (r5[1] != false) goto L13;
-     */
-    @Override // yf9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int R() {
-        fsa[] fsaVarArr = this.s.w1;
-        int i = 1;
-        if (fsaVarArr[3].c.size() == 0 && !fsaVarArr[3].g) {
-            return 1;
-        }
-        int size = fsaVarArr[3].c.size();
-        if (!fsaVarArr[3].c.isEmpty()) {
-            boolean[] zArr = fsaVarArr[3].i;
-            if (zArr[0]) {
+        if (gsaVarArr[b].a.size() == 0) {
+            gsa gsaVar2 = gsaVarArr[b];
+            boolean[] zArr = gsaVar2.i;
+            if ((!zArr[0] || !zArr[1]) && gsaVar2.l) {
+                return 0;
             }
-            return size + i;
         }
-        i = 0;
-        return size + i;
+        if (gsaVarArr[b].e() != 0) {
+            return Math.max(gsaVarArr[b].e(), gsaVarArr[b].c().size() + gsaVarArr[b].d());
+        }
+        int size = gsaVarArr[b].c().size() + gsaVarArr[b].d();
+        if (size == 0) {
+            return size;
+        }
+        gsa gsaVar3 = gsaVarArr[b];
+        boolean[] zArr2 = gsaVar3.i;
+        if (zArr2[0] && zArr2[1]) {
+            return size;
+        }
+        boolean z = gsaVar3.r;
+        if ((z ? gsaVar3.u : gsaVar3.n) != 0) {
+            return (z ? gsaVar3.u : gsaVar3.n) + size;
+        }
+        return size + 1;
     }
 
-    @Override // yf9
-    public final View T(int i, View view) {
-        qsa qsaVar = this.s;
-        fsa[] fsaVarArr = qsaVar.w1;
-        if (view == null) {
-            view = new ub5(28, qsaVar.I1, this.r);
+    @Override // jg9
+    public final int d(int i) {
+        gsa[] gsaVarArr = this.f.w1;
+        byte b = this.d;
+        if (gsaVarArr[b].c.size() == 0 && !gsaVarArr[b].g) {
+            return 9;
         }
-        if (i == 0) {
-            view.setAlpha(0.0f);
-            return view;
+        gsa gsaVar = gsaVarArr[b];
+        int i2 = gsaVar.m;
+        if (i < i2 || i >= gsaVar.a.size() + i2) {
+            return 8;
         }
-        if (i < fsaVarArr[3].c.size()) {
-            view.setAlpha(1.0f);
-            ((ub5) view).setText(hi6.e0(((ab7) ((ArrayList) fsaVarArr[3].d.get((String) fsaVarArr[3].c.get(i))).get(0)).k.date, false));
-        }
-        return view;
+        return (b == 2 || b == 4) ? 10 : 7;
     }
 
-    @Override // yf9
-    public final boolean V(int i, int i2, eh9 eh9Var) {
-        fsa[] fsaVarArr = this.s.w1;
-        if (fsaVarArr[3].c.size() != 0 || fsaVarArr[3].g) {
-            return i == 0 || i2 != 0;
-        }
-        return false;
+    @Override // jg9
+    public final int e() {
+        return this.f.w1[this.d].e();
     }
 
-    @Override // yf9
-    public final void W(int i, int i2, eh9 eh9Var) {
-        qsa qsaVar = this.s;
-        fsa[] fsaVarArr = qsaVar.w1;
-        int i3 = eh9Var.f;
-        View view = eh9Var.a;
-        if (i3 == 6 || i3 == 5) {
-            return;
-        }
-        ArrayList arrayList = (ArrayList) fsaVarArr[3].d.get((String) fsaVarArr[3].c.get(i));
-        int i4 = eh9Var.f;
-        if (i4 == 3) {
-            ab7 ab7Var = (ab7) arrayList.get(0);
-            if (view instanceof ub5) {
-                ((ub5) view).setText(hi6.e0(ab7Var.k.date, false));
-                return;
+    @Override // jg9
+    public final void t(fh9 fh9Var, int i) {
+        rsa rsaVar = this.f;
+        long j = rsaVar.m1;
+        SparseArray[] sparseArrayArr = rsaVar.c1;
+        gsa gsaVar = rsaVar.w1[this.d];
+        ArrayList arrayList = gsaVar.a;
+        int i2 = fh9Var.f;
+        View view = fh9Var.a;
+        if (i2 == 7) {
+            if (view instanceof joa) {
+                joa joaVar = (joa) view;
+                bb7 bb7Var = (bb7) arrayList.get(i - gsaVar.m);
+                joaVar.c(bb7Var, i != arrayList.size() - 1);
+                if (rsaVar.F1) {
+                    joaVar.b(sparseArrayArr[(bb7.B0(bb7Var.k) > j ? 1 : (bb7.B0(bb7Var.k) == j ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(bb7Var.f1()) >= 0, !rsaVar.e1);
+                    return;
+                } else {
+                    joaVar.b(false, !rsaVar.e1);
+                    return;
+                }
             }
             return;
         }
-        if (i4 == 4) {
-            if (i != 0) {
-                i2--;
-            }
-            if (!(view instanceof loa) || i2 < 0 || i2 >= arrayList.size()) {
-                return;
-            }
-            loa loaVar = (loa) view;
-            ab7 ab7Var2 = (ab7) arrayList.get(i2);
-            loaVar.E = i2 != arrayList.size() - 1 || (i == fsaVarArr[3].c.size() - 1 && fsaVarArr[3].g);
-            loaVar.e();
-            loaVar.c0 = ab7Var2;
-            loaVar.requestLayout();
-            if (qsaVar.F1) {
-                loaVar.f(qsaVar.c1[(ab7.B0(ab7Var2.k) > qsaVar.m1 ? 1 : (ab7.B0(ab7Var2.k) == qsaVar.m1 ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(ab7Var2.f1()) >= 0, !qsaVar.e1);
+        if (i2 == 10 && (view instanceof foa)) {
+            foa foaVar = (foa) view;
+            bb7 bb7Var2 = (bb7) arrayList.get(i - gsaVar.m);
+            foaVar.f(bb7Var2, i != arrayList.size() - 1);
+            if (rsaVar.F1) {
+                foaVar.e(sparseArrayArr[(bb7.B0(bb7Var2.k) > j ? 1 : (bb7.B0(bb7Var2.k) == j ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(bb7Var2.f1()) >= 0, !rsaVar.e1);
             } else {
-                loaVar.f(false, !qsaVar.e1);
+                foaVar.e(false, !rsaVar.e1);
             }
         }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // ig9
-    public final eh9 x(ViewGroup viewGroup, int i) {
-        ub5 ub5Var;
-        qsa qsaVar = this.s;
-        yxb yxbVar = qsaVar.I1;
-        Context context = this.r;
-        if (i == 3) {
-            ub5Var = new ub5(28, yxbVar, context);
-        } else if (i == 4) {
-            loa loaVar = new loa(0, yxbVar, context);
-            loaVar.setDelegate(qsaVar.Y1);
-            ub5Var = loaVar;
-        } else {
-            if (i == 5) {
-                wi H = qsa.H(3, qsaVar.m1, yxbVar, context);
-                H.setLayoutParams(new qg9(-1, -1));
-                return new nf9(H);
+    @Override // jg9
+    public final fh9 x(ViewGroup viewGroup, int i) {
+        View view;
+        View tk4Var;
+        rsa rsaVar = this.f;
+        ro4 ro4Var = rsaVar.E;
+        ArrayList arrayList = rsaVar.J0;
+        ayb aybVar = rsaVar.I1;
+        Context context = this.c;
+        if (i != 7) {
+            byte b = 2;
+            byte b2 = this.d;
+            if (i == 8) {
+                ro4 ro4Var2 = new ro4(context, aybVar);
+                if (b2 == 2) {
+                    ro4Var2.setViewType(4);
+                } else {
+                    ro4Var2.setViewType(3);
+                }
+                ro4Var2.x = false;
+                ro4Var2.setIsSingleCell(true);
+                ro4Var2.setGlobalGradientView(ro4Var);
+                view = ro4Var2;
+            } else {
+                if (i == 9) {
+                    wi H = rsa.H(b2, rsaVar.m1, aybVar, context);
+                    H.setLayoutParams(new rg9(-1, -1));
+                    return new of9(H);
+                }
+                if (b2 != 4 || arrayList.isEmpty()) {
+                    tk4Var = new tk4(this, context, aybVar, b);
+                } else {
+                    View view2 = (View) arrayList.get(0);
+                    arrayList.remove(0);
+                    ViewGroup viewGroup2 = (ViewGroup) view2.getParent();
+                    tk4Var = view2;
+                    if (viewGroup2 != null) {
+                        viewGroup2.removeView(view2);
+                        tk4Var = view2;
+                    }
+                }
+                foa foaVar = (foa) tk4Var;
+                foaVar.setGlobalGradientView(ro4Var);
+                view = tk4Var;
+                if (b2 == 4) {
+                    rsaVar.K0.add(foaVar);
+                    view = tk4Var;
+                }
             }
-            qo4 qo4Var = new qo4(context, yxbVar);
-            qo4Var.setIsSingleCell(true);
-            qo4Var.x = false;
-            qo4Var.setViewType(5);
-            ub5Var = qo4Var;
+        } else {
+            joa joaVar = new joa(0, aybVar, context);
+            joaVar.setGlobalGradientView(ro4Var);
+            view = joaVar;
         }
-        return d37.h(ub5Var, ub5Var, -1, -2);
+        return e37.h(view, view, -1, -2);
     }
 }

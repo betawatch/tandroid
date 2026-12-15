@@ -1,23 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class g78 extends FrameLayout {
-    public final gb9 a;
+public final class g78 implements ActionMode.Callback {
+    public final /* synthetic */ byte a;
 
-    public g78(Context context) {
-        super(context);
-        gb9 gb9Var = new gb9(context);
-        this.a = gb9Var;
-        gb9Var.setOnClickListener(new dc7(this, (byte) 9));
-        int M = bm.M(120.0f);
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(M, M);
-        layoutParams.gravity = 1;
-        addView(gb9Var, layoutParams);
-        setPadding(0, bm.M(32.0f), 0, 0);
-        setLayoutParams(new qg9(-1, -2));
+    @Override // android.view.ActionMode.Callback
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        return false;
+    }
+
+    private final void a(ActionMode actionMode) {
+    }
+
+    private final void b(ActionMode actionMode) {
+    }
+
+    private final void c(ActionMode actionMode) {
+    }
+
+    private final void d(ActionMode actionMode) {
+    }
+
+    private final void e(ActionMode actionMode) {
     }
 }

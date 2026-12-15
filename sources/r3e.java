@@ -1,11 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public abstract class r3e {
-    public void a() {
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class r3e implements gz7 {
+    public static final r3e a = new r3e();
+
+    static {
+        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
     }
 
-    public void b(int i, int i2) {
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

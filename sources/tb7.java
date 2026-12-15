@@ -1,37 +1,60 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class tb7 implements rf9 {
-    public final /* synthetic */ wb7 a;
+public final class tb7 extends cd2 {
+    public int W;
+    public Runnable X;
+    public final /* synthetic */ xb7 Y;
 
-    public tb7(wb7 wb7Var) {
-        this.a = wb7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tb7(xb7 xb7Var, cv cvVar, ayb aybVar) {
+        super(null, cvVar, aybVar);
+        this.Y = xb7Var;
+        this.W = -1;
     }
 
-    @Override // rf9
-    public final void c(int i, View view) {
-        wb7 wb7Var = this.a;
-        if (wb7Var.a != 1 || wb7Var.r.f.size() <= 1) {
-            return;
+    @Override // cd2, ve3
+    public final void N() {
+        super.N();
+        Runnable runnable = this.X;
+        if (runnable != null) {
+            bm.r(runnable);
         }
-        int f1 = ((ab7) wb7Var.r.f.get(i)).f1();
-        boolean z = wb7Var.r.g.get(f1, false);
-        boolean z2 = !z;
-        if (wb7Var.r.g.size() == 1 && z) {
-            return;
+        sb7 sb7Var = new sb7(this, (byte) 0);
+        this.X = sb7Var;
+        bm.f3(sb7Var);
+        xb7 xb7Var = this.Y;
+        if (xb7Var.W) {
+            xb7Var.W = false;
+            bm.f3(new sb7(this, (byte) 1));
         }
-        cb7 cb7Var = wb7Var.r;
-        if (z) {
-            cb7Var.g.delete(f1);
-        } else {
-            cb7Var.g.put(f1, z2);
+    }
+
+    @Override // cd2
+    public final void V() {
+        dc7 dc7Var = this.Y.d0;
+        bm.r(dc7Var.E);
+        dc7Var.E.run();
+        if (this.W == -1) {
+            this.W = sv7.f(dc7Var.x).p(null, this.W, false);
         }
-        if (view instanceof yd2) {
-            ((yd2) view).q3(z2, z2, true);
+        Runnable runnable = this.X;
+        if (runnable != null) {
+            bm.r(runnable);
+            this.X = null;
         }
-        wb7Var.l(true);
+    }
+
+    @Override // cd2, ve3, og9
+    public final void g() {
+        super.g();
+        Runnable runnable = this.X;
+        if (runnable != null) {
+            bm.r(runnable);
+        }
+        sb7 sb7Var = new sb7(this, (byte) 2);
+        this.X = sb7Var;
+        bm.f3(sb7Var);
     }
 }

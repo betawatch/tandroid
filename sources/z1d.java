@@ -1,30 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class z1d extends FrameLayout {
-    public final /* synthetic */ c2d a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z1d(c2d c2dVar, Context context) {
-        super(context);
-        this.a = c2dVar;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(-getLeft(), -getTop());
-        v4d v4dVar = this.a.j;
-        v4dVar.c(canvas);
-        canvas.restore();
-        super.dispatchDraw(canvas);
-        if (v4dVar.d()) {
-            postInvalidateOnAnimation();
-        }
-    }
+public final class z1d {
+    public boolean a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public long h;
+    public long i;
+    public long j;
 }

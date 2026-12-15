@@ -1,23 +1,56 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ie9 extends AnimatorListenerAdapter {
-    public final /* synthetic */ he9 a;
-    public final /* synthetic */ je9 b;
+public final class ie9 extends FrameLayout implements xxb {
+    public final mf0 a;
+    public final hw b;
+    public final Paint c;
+    public TLRPC.Chat d;
+    public final ad0 e;
 
-    public ie9(je9 je9Var, he9 he9Var) {
-        this.b = je9Var;
-        this.a = he9Var;
+    public ie9(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.e = new ad0((ayb) null);
+        mf0 mf0Var = new mf0(getContext());
+        this.a = mf0Var;
+        mf0Var.setRoundRadius(bm.M(30.0f));
+        hw hwVar = new hw(context);
+        Paint paint2 = new Paint(1);
+        hwVar.b = paint2;
+        hwVar.c = hwVar.getContext().getDrawable(R.drawable.mini_boost_remove);
+        int i = eyb.b5;
+        paint2.setColor(eyb.v0(null, i, false));
+        this.b = hwVar;
+        hwVar.setAlpha(0.0f);
+        addView(mf0Var, j3f.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
+        addView(hwVar, j3f.d(28, 28.0f, 85, 0.0f, 0.0f, 0.0f, 3.0f));
+        paint.setColor(eyb.v0(null, i, false));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        he9 he9Var = this.a;
-        he9Var.setLayerType(0, null);
-        this.b.d.removeView(he9Var);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - bm.M(2.0f), this.c);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // xxb
+    public final void updateColors() {
+        this.c.setColor(eyb.v0(null, eyb.b5, false));
+        invalidate();
+    }
+
+    @Override // xxb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

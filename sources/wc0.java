@@ -12,7 +12,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public abstract class wc0 extends FrameLayout {
     public float E;
@@ -30,8 +30,8 @@ public abstract class wc0 extends FrameLayout {
     public long a;
     public TLRPC.Document b;
     public final vc0 c;
-    public final j75 d;
-    public final j75 e;
+    public final k75 d;
+    public final k75 e;
     public float f;
     public sc0 h;
     public boolean n;
@@ -45,8 +45,8 @@ public abstract class wc0 extends FrameLayout {
     public wc0(xc0 xc0Var, Activity activity) {
         super(activity);
         this.P = xc0Var;
-        this.d = new j75();
-        this.e = new j75();
+        this.d = new k75();
+        this.e = new k75();
         this.f = 1.0f;
         this.r = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
         this.s = new gn(200L, this, f73.g);
@@ -57,7 +57,7 @@ public abstract class wc0 extends FrameLayout {
         vc0Var.getImageReceiver().N(1);
         vc0Var.getImageReceiver().S0 = true;
         setClipChildren(false);
-        addView(vc0Var, h3f.e(70, 70, 17));
+        addView(vc0Var, j3f.e(70, 70, 17));
     }
 
     public final void a(Canvas canvas, float f, float f2, float f3, float f4, Paint paint) {
@@ -81,7 +81,7 @@ public abstract class wc0 extends FrameLayout {
         }
         this.h = sc0Var;
         this.n = z;
-        rv7.e().k(rv7.w4, new Object[0]);
+        sv7.e().k(sv7.w4, new Object[0]);
         invalidate();
     }
 
@@ -112,13 +112,13 @@ public abstract class wc0 extends FrameLayout {
             int i2 = sc0Var.d;
             int i3 = sc0Var.e;
             int i4 = sc0Var.f;
-            j75 j75Var = this.d;
-            j75Var.d(i, i2, i3, i4);
-            Paint paint = j75Var.c;
+            k75 k75Var = this.d;
+            k75Var.d(i, i2, i3, i4);
+            Paint paint = k75Var.c;
             float f3 = this.E;
             float f4 = this.y;
             float f5 = this.F;
-            j75Var.b(f3 - f4, f5 - f4, f3 + f4, f5 + f4);
+            k75Var.b(f3 - f4, f5 - f4, f3 + f4, f5 + f4);
             if (this.f != 1.0f) {
                 float f6 = this.E;
                 float f7 = this.y;
@@ -127,10 +127,10 @@ public abstract class wc0 extends FrameLayout {
                 float f10 = f9 - f7;
                 float f11 = f6 + f7;
                 float f12 = f9 + f7;
-                j75 j75Var2 = this.e;
-                j75Var2.b(f8, f10, f11, f12);
-                Paint paint2 = j75Var2.c;
-                paint2.setAlpha(rv7.d4);
+                k75 k75Var2 = this.e;
+                k75Var2.b(f8, f10, f11, f12);
+                Paint paint2 = k75Var2.c;
+                paint2.setAlpha(sv7.d4);
                 wc0Var = this;
                 wc0Var.a(canvas, this.E, this.F, measuredWidth, this.y, paint2);
                 paint.setAlpha((int) (wc0Var.f * 255.0f));
@@ -144,7 +144,7 @@ public abstract class wc0 extends FrameLayout {
                 canvas2 = canvas;
             } else {
                 wc0Var = this;
-                paint.setAlpha(rv7.d4);
+                paint.setAlpha(sv7.d4);
                 canvas2 = canvas;
                 wc0Var.a(canvas2, wc0Var.E, wc0Var.F, measuredWidth, wc0Var.y, paint);
             }
@@ -231,7 +231,7 @@ public abstract class wc0 extends FrameLayout {
             }
             vc0Var.a.w0(false);
         }
-        rv7.e().k(rv7.w4, new Object[0]);
+        sv7.e().k(sv7.w4, new Object[0]);
         invalidate();
     }
 }

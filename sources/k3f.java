@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class k3f implements fz7 {
-    public static final k3f a = new k3f();
-
-    static {
-        j4c.y(j4c.p(xxd.class, new svd(1)));
+public abstract class k3f {
+    public static x86 a(rv4 rv4Var) {
+        am5 am5Var = am5.d;
+        p1a p1aVar = new p1a();
+        p1aVar.a = rv4Var;
+        p1aVar.b = am5Var;
+        return p1aVar;
     }
 
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static yqb b(rv4 rv4Var) {
+        rv4Var.getClass();
+        return new yqb(rv4Var);
     }
 }

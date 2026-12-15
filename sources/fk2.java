@@ -1,22 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class fk2 implements x1a {
+public final class fk2 implements y1a {
     public final gk2 a;
-    public final v1a b;
+    public final w1a b;
     public final int c;
     public boolean d;
     public final /* synthetic */ gk2 e;
 
-    public fk2(gk2 gk2Var, gk2 gk2Var2, v1a v1aVar, int i) {
+    public fk2(gk2 gk2Var, gk2 gk2Var2, w1a w1aVar, int i) {
         this.e = gk2Var;
         this.a = gk2Var2;
-        this.b = v1aVar;
+        this.b = w1aVar;
         this.c = i;
     }
 
-    @Override // x1a
+    @Override // y1a
     public final int a() {
         return 0;
     }
@@ -33,48 +33,48 @@ public final class fk2 implements x1a {
         this.d = true;
     }
 
-    @Override // x1a
+    @Override // y1a
     public final boolean j() {
         gk2 gk2Var = this.e;
         return !gk2Var.B() && this.b.A(gk2Var.S);
     }
 
-    @Override // x1a
+    @Override // y1a
     public final int o(long j) {
         gk2 gk2Var = this.e;
         if (gk2Var.B()) {
             return 0;
         }
         boolean z = gk2Var.S;
-        v1a v1aVar = this.b;
-        int x = v1aVar.x(j, z);
+        w1a w1aVar = this.b;
+        int x = w1aVar.x(j, z);
         zh0 zh0Var = gk2Var.M;
         if (zh0Var != null) {
-            x = Math.min(x, zh0Var.e(this.c + 1) - v1aVar.v());
+            x = Math.min(x, zh0Var.e(this.c + 1) - w1aVar.v());
         }
-        v1aVar.L(x);
+        w1aVar.L(x);
         if (x > 0) {
             c();
         }
         return x;
     }
 
-    @Override // x1a
-    public final int t(qq4 qq4Var, nc3 nc3Var, int i) {
+    @Override // y1a
+    public final int t(rq4 rq4Var, nc3 nc3Var, int i) {
         gk2 gk2Var = this.e;
         if (gk2Var.B()) {
             return -3;
         }
         zh0 zh0Var = gk2Var.M;
-        v1a v1aVar = this.b;
-        if (zh0Var != null && zh0Var.e(this.c + 1) <= v1aVar.v()) {
+        w1a w1aVar = this.b;
+        if (zh0Var != null && zh0Var.e(this.c + 1) <= w1aVar.v()) {
             return -3;
         }
         c();
-        return v1aVar.F(qq4Var, nc3Var, i, gk2Var.S);
+        return w1aVar.F(rq4Var, nc3Var, i, gk2Var.S);
     }
 
-    @Override // x1a
+    @Override // y1a
     public final void b() {
     }
 }

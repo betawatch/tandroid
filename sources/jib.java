@@ -1,46 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class jib extends FrameLayout {
-    private final Path a;
-    public final RectF b;
-    public final /* synthetic */ mib c;
+public final /* synthetic */ class jib implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pib b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jib(mib mibVar, Context context) {
-        super(context);
-        this.c = mibVar;
-        this.a = new Path();
-        this.b = new RectF();
+    public /* synthetic */ jib(pib pibVar, byte b) {
+        this.a = b;
+        this.b = pibVar;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.rewind();
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        this.a.addRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), Path.Direction.CW);
-        kib kibVar = this.c.f;
-        if (kibVar != null) {
-            kibVar.setMaxWidth(getMeasuredWidth() - bm.M(32.0f));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        pib pibVar = this.b;
+        switch (b) {
+            case 0:
+                pibVar.b();
+                break;
+            case 1:
+                bm.f3(new jib(pibVar, (byte) 0));
+                break;
+            case 2:
+                pibVar.dismiss();
+                break;
+            default:
+                ip9 ip9Var = pibVar.I;
+                if (ip9Var != null) {
+                    ip9Var.a(null);
+                    pibVar.I = null;
+                }
+                pibVar.dismiss();
+                break;
         }
     }
 }

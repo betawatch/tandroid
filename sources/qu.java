@@ -2,9 +2,9 @@
 
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class qu extends u4e {
+public final class qu extends w4e {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -13,16 +13,16 @@ public final class qu extends u4e {
         this.b = obj;
     }
 
-    @Override // u4e, qy0
+    @Override // w4e, qy0
     public final void a() {
         switch (this.a) {
             case 3:
-                ((tna) this.b).P1 = true;
+                ((una) this.b).P1 = true;
                 break;
         }
     }
 
-    @Override // u4e, qy0
+    @Override // w4e, qy0
     public final boolean b() {
         boolean z;
         byte b = this.a;
@@ -30,17 +30,17 @@ public final class qu extends u4e {
         switch (b) {
             case 0:
                 o oVar = (o) obj;
-                fwb fwbVar = oVar.R0;
-                if (fwbVar == null || !fwbVar.w()) {
+                hwb hwbVar = oVar.R0;
+                if (hwbVar == null || !hwbVar.w()) {
                     return true;
                 }
                 oVar.R0.e(false);
                 return false;
             case 1:
-                z = ((ab5) obj).m;
+                z = ((bb5) obj).m;
                 break;
             case 2:
-                z = ((sb5) obj).d;
+                z = ((tb5) obj).d;
                 break;
             default:
                 return super.b();

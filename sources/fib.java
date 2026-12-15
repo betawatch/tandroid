@@ -1,33 +1,19 @@
 // default package
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
 public final class fib {
-    public final cf8 a;
-    public final gn b;
-    public final TextPaint c;
-    public final StaticLayout d;
-    public final float e;
-    public final float f;
-    public float g;
-    public boolean h;
-    public int i;
+    public int a;
+    public int b;
 
-    public fib(ef8 ef8Var, cf8 cf8Var) {
-        this.a = cf8Var;
-        this.b = new gn(ef8Var, 0L, 360L, f73.h);
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        textPaint.setTextSize(bm.M(14.0f));
-        textPaint.setColor(-1);
-        textPaint.setShadowLayer(bm.M(3.0f), 0.0f, bm.M(1.0f), 805306368);
-        StaticLayout staticLayout = new StaticLayout(hi6.M0(2131744037, null), textPaint, bm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.d = staticLayout;
-        this.e = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
-        this.f = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
+    public final int a() {
+        if (this.a != 6) {
+            return 0;
+        }
+        int i = this.b;
+        if (i == 7) {
+            return 1;
+        }
+        return i == 6 ? 2 : 0;
     }
 }

@@ -1,77 +1,21 @@
 // default package
 
-import java.util.ListIterator;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class kud extends bkc implements ListIterator {
-    public final int b;
-    public int c;
-    public final wud d;
+public abstract class kud {
+    public static final yb4 a;
+    public static final yb4 b;
+    public static final yb4[] c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kud(wud wudVar, int i) {
-        super((byte) 9);
-        int size = wudVar.size();
-        egf.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = wudVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            g95.p();
-            return null;
-        }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            g95.p();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    static {
+        yb4 yb4Var = new yb4("GET_CREDENTIAL", 1L);
+        a = yb4Var;
+        yb4 yb4Var2 = new yb4("CREDENTIAL_REGISTRY", 1L);
+        yb4 yb4Var3 = new yb4("CLEAR_REGISTRY", 2L);
+        yb4 yb4Var4 = new yb4("CLEAR_CREATION_OPTIONS", 1L);
+        yb4 yb4Var5 = new yb4("CLEAR_CREDENTIAL_STATE", 1L);
+        yb4 yb4Var6 = new yb4("CREATE_CREDENTIAL", 3L);
+        b = yb4Var6;
+        c = new yb4[]{yb4Var, yb4Var2, yb4Var3, yb4Var4, yb4Var5, yb4Var6, new yb4("REGISTER_CREATION_OPTIONS", 1L), new yb4("REGISTER_EXPORT", 1L), new yb4("IMPORT_CREDENTIALS", 1L), new yb4("SIGNAL_CREDENTIAL_STATE", 1L), new yb4("CLEAR_EXPORT", 1L), new yb4("IMPORT_CREDENTIALS_FOR_DEVICE_SETUP", 3L), new yb4("EXPORT_CREDENTIALS_TO_DEVICE_SETUP", 3L), new yb4("GET_CREDENTIAL_TRANSFER_CAPABILITIES", 3L)};
     }
 }

@@ -9,20 +9,20 @@ import android.view.KeyEvent;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class zc1 extends g87 {
+public final class zc1 extends h87 {
     public final /* synthetic */ byte W;
     public final /* synthetic */ KeyEvent.Callback a0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zc1(KeyEvent.Callback callback, Context context, long j, e eVar, yxb yxbVar, byte b) {
-        super(context, j, 0L, eVar, yxbVar);
+    public /* synthetic */ zc1(KeyEvent.Callback callback, Context context, long j, e eVar, ayb aybVar, byte b) {
+        super(context, j, 0L, eVar, aybVar);
         this.W = b;
         this.a0 = callback;
     }
 
-    @Override // g87
+    @Override // h87
     public final void f(Canvas canvas, Rect rect, float f) {
         switch (this.W) {
             case 0:
@@ -54,7 +54,7 @@ public final class zc1 extends g87 {
         }
     }
 
-    @Override // g87
+    @Override // h87
     public final boolean h() {
         switch (this.W) {
             case 0:
@@ -64,7 +64,7 @@ public final class zc1 extends g87 {
         }
     }
 
-    @Override // g87
+    @Override // h87
     public final void i() {
         switch (this.W) {
             case 1:
@@ -77,7 +77,7 @@ public final class zc1 extends g87 {
         }
     }
 
-    @Override // g87
+    @Override // h87
     public final void n(boolean z) {
         switch (this.W) {
             case 1:

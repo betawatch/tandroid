@@ -8,13 +8,13 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class zzcz implements zzda {
-    private final e65 zza;
+    private final f65 zza;
 
     public zzcz() {
-        this.zza = e65.b;
+        this.zza = f65.b;
     }
 
     @Override // com.google.android.recaptcha.internal.zzda
@@ -47,7 +47,7 @@ public final class zzcz implements zzda {
             }
             Iterator<T> it = installedPackages.iterator();
             while (it.hasNext()) {
-                if (dy5.a(((PackageInfo) it.next()).packageName, "com.android.vending")) {
+                if (ey5.a(((PackageInfo) it.next()).packageName, "com.android.vending")) {
                     return true;
                 }
             }
@@ -63,7 +63,7 @@ public final class zzcz implements zzda {
         return (b == 1 || b == 3 || b == 9) ? 4 : 3;
     }
 
-    public zzcz(e65 e65Var) {
-        this.zza = e65Var;
+    public zzcz(f65 f65Var) {
+        this.zza = f65Var;
     }
 }

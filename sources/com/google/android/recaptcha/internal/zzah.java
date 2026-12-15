@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzah extends zpb implements gw4 {
+final class zzah extends dqb implements hw4 {
     Object zza;
     Object zzb;
     Object zzc;
@@ -27,9 +27,9 @@ final class zzah extends zpb implements gw4 {
         return new zzah(this.zze, this.zzf, this.zzg, qz2Var);
     }
 
-    @Override // gw4
+    @Override // hw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzah) create((l03) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((zzah) create((l03) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:12:0x00b4  */
@@ -48,14 +48,14 @@ final class zzah extends zpb implements gw4 {
         int i = this.zzd;
         m03 m03Var = m03.a;
         if (i == 0) {
-            a9f.b(obj);
+            c9f.b(obj);
             zzxn zzxnVar = this.zze;
             if (!zzxnVar.zzU()) {
-                return new cn9(new an9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
+                return new dn9(new bn9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
             }
             zzk = zzxnVar.zzk();
             if (zzk.zzi().zzn()) {
-                return new cn9(new an9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
+                return new dn9(new bn9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
             }
             zzaj zzajVar = this.zzf;
             zzajVar.zzb = zzk.zzi();
@@ -66,7 +66,7 @@ final class zzah extends zpb implements gw4 {
                 zzhkVar = (zzhk) this.zzc;
                 it2 = (Iterator) this.zzb;
                 zzxpVar = (zzxp) this.zza;
-                a9f.b(obj);
+                c9f.b(obj);
                 this.zza = zzxpVar;
                 this.zzb = it2;
                 this.zzc = null;
@@ -79,10 +79,10 @@ final class zzah extends zpb implements gw4 {
             }
             it = (Iterator) this.zzb;
             zzk = (zzxp) this.zza;
-            a9f.b(obj);
+            c9f.b(obj);
         }
         if (!it.hasNext()) {
-            return new cn9(mjc.a);
+            return new dn9(ojc.a);
         }
         zzar zzarVar = (zzar) it.next();
         zzhk zzhkVar2 = this.zzg;

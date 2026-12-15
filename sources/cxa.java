@@ -1,63 +1,46 @@
 // default package
 
-import java.util.ArrayList;
+import j$.util.Objects;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class cxa implements im7 {
-    public final ArrayList a;
+public final class cxa {
+    public final long a;
+    public final long b;
+    public final int c;
 
-    public cxa(ArrayList arrayList) {
-        this.a = arrayList;
-        boolean z = false;
-        if (!arrayList.isEmpty()) {
-            long j = ((bxa) arrayList.get(0)).b;
-            int i = 1;
-            while (true) {
-                if (i >= arrayList.size()) {
-                    break;
-                }
-                if (((bxa) arrayList.get(i)).a < j) {
-                    z = true;
-                    break;
-                } else {
-                    j = ((bxa) arrayList.get(i)).b;
-                    i++;
-                }
-            }
-        }
-        k7f.f(!z);
-    }
-
-    @Override // im7
-    public final hs4 a() {
-        return null;
-    }
-
-    @Override // im7
-    public final byte[] c() {
-        return null;
+    public cxa(long j, int i, long j2) {
+        m7f.f(j < j2);
+        this.a = j;
+        this.b = j2;
+        this.c = i;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj == null || cxa.class != obj.getClass()) {
-            return false;
+        if (obj != null && cxa.class == obj.getClass()) {
+            cxa cxaVar = (cxa) obj;
+            if (this.a == cxaVar.a && this.b == cxaVar.b && this.c == cxaVar.c) {
+                return true;
+            }
         }
-        return this.a.equals(((cxa) obj).a);
+        return false;
     }
 
     public final int hashCode() {
-        return this.a.hashCode();
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
     }
 
     public final String toString() {
-        return "SlowMotion: segments=" + this.a;
-    }
-
-    @Override // im7
-    public final void b(qz6 qz6Var) {
+        String str = pmc.a;
+        Locale locale = Locale.US;
+        StringBuilder o = dt8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
+        o.append(this.b);
+        o.append(", speedDivisor=");
+        o.append(this.c);
+        return o.toString();
     }
 }

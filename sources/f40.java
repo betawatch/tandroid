@@ -2,7 +2,7 @@
 
 import java.io.File;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class f40 implements Runnable {
     public final /* synthetic */ byte a;
@@ -52,7 +52,7 @@ public final /* synthetic */ class f40 implements Runnable {
                     file = (File) ((b40) vj2Var3.c).d.remove(Long.valueOf(j3));
                 }
                 if (file != null) {
-                    ((b40) vj2Var3.c).a.post(new a40(vj2Var3, j3, (cu6) vj2Var3.b, file, (byte) 0));
+                    ((b40) vj2Var3.c).a.post(new a40(vj2Var3, j3, (du6) vj2Var3.b, file, (byte) 0));
                     return;
                 }
                 return;

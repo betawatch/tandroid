@@ -1,69 +1,303 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.text.TextUtils;
+import android.util.Base64;
 import com.google.android.gms.tasks.CancellationToken;
 import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.CancellationException;
+import java.nio.ByteBuffer;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.json.JSONArray;
 import org.json.JSONObject;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class bn4 implements a53 {
-    public final /* synthetic */ CancellationToken a;
-    public final /* synthetic */ TaskCompletionSource b;
-    public final /* synthetic */ z76 c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Runnable[] e;
+public final /* synthetic */ class bn4 implements smc {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
 
-    public bn4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, z76 z76Var, int i, Runnable[] runnableArr) {
-        this.a = cancellationToken;
-        this.b = taskCompletionSource;
-        this.c = z76Var;
-        this.d = i;
+    public /* synthetic */ bn4(int i, c cVar, String str, byte[] bArr, byte[] bArr2, TL_wallet.sendTransfer sendtransfer, tb5 tb5Var) {
+        this.b = i;
+        this.c = cVar;
+        this.d = str;
+        this.e = bArr;
+        this.f = bArr2;
+        this.g = sendtransfer;
+        this.h = tb5Var;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:78:0x0203  */
+    /* JADX WARN: Removed duplicated region for block: B:81:0x0218  */
+    /* JADX WARN: Removed duplicated region for block: B:84:0x0224  */
+    /* JADX WARN: Removed duplicated region for block: B:88:0x020d  */
+    @Override // smc
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(Object obj, Object obj2) {
+        String str;
+        TL_update.TL_updateSentWalletTransaction tL_updateSentWalletTransaction;
+        String str2;
+        String str3;
+        ByteBuffer wrap;
+        switch (this.a) {
+            case 0:
+                CancellationToken cancellationToken = (CancellationToken) this.c;
+                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) this.d;
+                Runnable[] runnableArr = (Runnable[]) this.e;
+                b53 b53Var = (b53) this.f;
+                Context context = (Context) this.g;
+                a86 a86Var = (a86) this.h;
+                int i = this.b;
+                TLRPC.TL_auth_firebasePnvIntent tL_auth_firebasePnvIntent = (TLRPC.TL_auth_firebasePnvIntent) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (!cancellationToken.isCancellationRequested()) {
+                    if (tL_auth_firebasePnvIntent == null || tL_error != null) {
+                        taskCompletionSource.trySetException(new ConnectionsManager.RequestException(tL_error));
+                        break;
+                    } else {
+                        try {
+                            str = zw0.x(new JSONArray().put(zw0.y("protocol", "openid4vp-v1-unsigned", "data", zw0.z("response_type", "vp_token", "response_mode", "dc_api", "nonce", tL_auth_firebasePnvIntent.nonce, "dcql_query", zw0.x(new JSONArray().put(new JSONObject(tL_auth_firebasePnvIntent.digital_credential_payload)), "credentials")))), "requests").toString();
+                        } catch (Exception unused) {
+                            str = null;
+                        }
+                        if (str == null) {
+                            taskCompletionSource.trySetException(new Exception("Failed to create Firebase PNV payload"));
+                            break;
+                        } else {
+                            tz4 tz4Var = new tz4(str);
+                            ArrayList arrayList = new ArrayList();
+                            arrayList.add(tz4Var);
+                            rz4 rz4Var = new rz4(eo2.k(arrayList), false);
+                            CancellationSignal cancellationSignal = new CancellationSignal();
+                            runnableArr[0] = new ll4(cancellationSignal, (byte) 1);
+                            if (cancellationToken.isCancellationRequested()) {
+                                cancellationSignal.cancel();
+                                break;
+                            } else {
+                                b53Var.d(context, rz4Var, cancellationSignal, new tc((byte) 0), new cn4(cancellationToken, taskCompletionSource, a86Var, i, runnableArr));
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
+            default:
+                int i2 = this.b;
+                c cVar = (c) this.c;
+                String str4 = (String) this.d;
+                byte[] bArr = (byte[]) this.e;
+                byte[] bArr2 = (byte[]) this.f;
+                TL_wallet.sendTransfer sendtransfer = (TL_wallet.sendTransfer) this.g;
+                tb5 tb5Var = (tb5) this.h;
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                byte b = 2;
+                if (updates != null) {
+                    TLRPC.Update update = updates.update;
+                    tL_updateSentWalletTransaction = update instanceof TL_update.TL_updateSentWalletTransaction ? (TL_update.TL_updateSentWalletTransaction) update : null;
+                    ArrayList<TLRPC.Update> arrayList2 = updates.updates;
+                    int size = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        TLRPC.Update update2 = arrayList2.get(i3);
+                        i3++;
+                        TLRPC.Update update3 = update2;
+                        if (update3 instanceof TL_update.TL_updateSentWalletTransaction) {
+                            tL_updateSentWalletTransaction = (TL_update.TL_updateSentWalletTransaction) update3;
+                        }
+                    }
+                    Utilities.d.b(new hf(i2, updates, b));
+                } else {
+                    tL_updateSentWalletTransaction = null;
+                }
+                if (tL_error2 != null && "WALLET_KEY_MISMATCH".equals(tL_error2.text)) {
+                    cVar.M();
+                }
+                if (tL_updateSentWalletTransaction == null || TextUtils.isEmpty(tL_updateSentWalletTransaction.msg_hash)) {
+                    m41.c0(fb5.z(tL_error2, "widget sendTransfer"));
+                    jn0 jn0Var = (tL_error2 == null || tL_error2.code != 400) ? new jn0((byte) 14) : new jn0((byte) 13);
+                    tb5Var.d = false;
+                    if (!tb5Var.f) {
+                        tb5Var.f = true;
+                        jn0Var.a(tb5Var.b);
+                    }
+                    if (!tb5Var.e) {
+                        tb5Var.a.dismiss();
+                        break;
+                    }
+                } else {
+                    TLRPC.TL_widgetQueryTypeSentTransaction tL_widgetQueryTypeSentTransaction = new TLRPC.TL_widgetQueryTypeSentTransaction();
+                    TLRPC.TL_userWallet tL_userWallet = new TLRPC.TL_userWallet();
+                    tL_userWallet.address = str4;
+                    tL_userWallet.balance = cVar.A();
+                    if (bArr2 != null) {
+                        tL_userWallet.public_key = bArr;
+                        tL_userWallet.state_init = bArr2;
+                    }
+                    tL_widgetQueryTypeSentTransaction.wallet = tL_userWallet;
+                    String str5 = tL_updateSentWalletTransaction.msg_hash;
+                    byte[] bArr3 = sendtransfer.data_normal;
+                    try {
+                        wrap = ByteBuffer.wrap(bArr3);
+                    } catch (RuntimeException | NoSuchAlgorithmException unused2) {
+                    }
+                    if (wrap.getInt() == -1242653582) {
+                        byte b2 = wrap.get();
+                        int i4 = b2 & 7;
+                        int i5 = wrap.get() & 255;
+                        if (i4 >= 1) {
+                            int i6 = 4;
+                            if (i4 <= 4 && i5 >= 1) {
+                                char c = '\b';
+                                if (i5 <= 8) {
+                                    int d = (int) gef.d(i4, wrap);
+                                    long d2 = gef.d(i4, wrap);
+                                    gef.d(i4, wrap);
+                                    gef.d(i5, wrap);
+                                    if (d2 == 1 && d >= 1 && d <= bArr3.length) {
+                                        int d3 = (int) gef.d(i4, wrap);
+                                        if ((b2 & 128) != 0) {
+                                            wrap.position((i5 * d) + wrap.position());
+                                        }
+                                        byte[][] bArr4 = new byte[d][];
+                                        int[][] iArr = new int[d][];
+                                        int[] iArr2 = new int[d];
+                                        int i7 = 0;
+                                        while (i7 < d) {
+                                            int i8 = wrap.get() & 255;
+                                            int i9 = wrap.get() & 255;
+                                            if (i8 <= i6) {
+                                                iArr2[i7] = i9;
+                                                byte[] bArr5 = new byte[(i9 + 1) / 2];
+                                                bArr4[i7] = bArr5;
+                                                wrap.get(bArr5);
+                                                iArr[i7] = new int[i8];
+                                                int i10 = 0;
+                                                while (i10 < i8) {
+                                                    char c2 = c;
+                                                    iArr[i7][i10] = (int) gef.d(i4, wrap);
+                                                    int i11 = iArr[i7][i10];
+                                                    if (i11 > i7 && i11 < d) {
+                                                        i10++;
+                                                        c = c2;
+                                                    }
+                                                }
+                                                i7++;
+                                                i6 = 4;
+                                            }
+                                        }
+                                        int[] iArr3 = new int[d];
+                                        byte[][] bArr6 = new byte[d][];
+                                        int i12 = d - 1;
+                                        while (i12 >= 0) {
+                                            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+                                            messageDigest.update((byte) iArr[i12].length);
+                                            messageDigest.update((byte) iArr2[i12]);
+                                            messageDigest.update(bArr4[i12]);
+                                            int[] iArr4 = iArr[i12];
+                                            int length = iArr4.length;
+                                            int i13 = 0;
+                                            while (i13 < length) {
+                                                int i14 = iArr4[i13];
+                                                str2 = str5;
+                                                try {
+                                                    iArr3[i12] = Math.max(iArr3[i12], iArr3[i14] + 1);
+                                                    messageDigest.update((byte) (iArr3[i14] >> 8));
+                                                    messageDigest.update((byte) iArr3[i14]);
+                                                    i13++;
+                                                    str5 = str2;
+                                                } catch (RuntimeException | NoSuchAlgorithmException unused3) {
+                                                }
+                                            }
+                                            String str6 = str5;
+                                            for (int i15 : iArr[i12]) {
+                                                messageDigest.update(bArr6[i15]);
+                                            }
+                                            bArr6[i12] = messageDigest.digest();
+                                            i12--;
+                                            str5 = str6;
+                                        }
+                                        str2 = str5;
+                                        int b3 = gef.b(bArr4[d3], iArr[d3]);
+                                        if (b3 >= 0) {
+                                            byte[] bArr7 = new byte[35];
+                                            gef.c(0, bArr7);
+                                            for (int i16 = 0; i16 < 267; i16++) {
+                                                int i17 = i16 + 4;
+                                                if (gef.a(i17, bArr4[d3])) {
+                                                    gef.c(i17, bArr7);
+                                                }
+                                            }
+                                            gef.c(sv7.y4, bArr7);
+                                            gef.c(sv7.z4, bArr7);
+                                            MessageDigest messageDigest2 = MessageDigest.getInstance("SHA-256");
+                                            messageDigest2.update((byte) 1);
+                                            messageDigest2.update((byte) 69);
+                                            messageDigest2.update(bArr7);
+                                            messageDigest2.update((byte) (iArr3[b3] >> 8));
+                                            messageDigest2.update((byte) iArr3[b3]);
+                                            messageDigest2.update(bArr6[b3]);
+                                            str3 = Utilities.f(messageDigest2.digest()).toLowerCase(Locale.ROOT);
+                                            tL_widgetQueryTypeSentTransaction.msg_hash = str3 != null ? Base64.encodeToString(Utilities.v(str3), 2) : str2;
+                                            tb5Var.d = false;
+                                            if (!tb5Var.f) {
+                                                tb5Var.f = true;
+                                                tb5Var.b.d(tL_widgetQueryTypeSentTransaction);
+                                            }
+                                            if (!tb5Var.e) {
+                                                tb5Var.a.dismiss();
+                                                break;
+                                            }
+                                        }
+                                        str3 = null;
+                                        tL_widgetQueryTypeSentTransaction.msg_hash = str3 != null ? Base64.encodeToString(Utilities.v(str3), 2) : str2;
+                                        tb5Var.d = false;
+                                        if (!tb5Var.f) {
+                                        }
+                                        if (!tb5Var.e) {
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    str2 = str5;
+                    str3 = null;
+                    tL_widgetQueryTypeSentTransaction.msg_hash = str3 != null ? Base64.encodeToString(Utilities.v(str3), 2) : str2;
+                    tb5Var.d = false;
+                    if (!tb5Var.f) {
+                    }
+                    if (!tb5Var.e) {
+                    }
+                }
+                break;
+        }
+    }
+
+    public /* synthetic */ bn4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, Runnable[] runnableArr, b53 b53Var, Context context, a86 a86Var, int i) {
+        this.c = cancellationToken;
+        this.d = taskCompletionSource;
         this.e = runnableArr;
-    }
-
-    @Override // a53
-    public final void M(Object obj) {
-        oz4 oz4Var = (oz4) obj;
-        if (this.a.isCancellationRequested()) {
-            return;
-        }
-        boolean z = oz4Var instanceof vu7;
-        TaskCompletionSource taskCompletionSource = this.b;
-        if (z) {
-            taskCompletionSource.trySetException(new Exception("EMPTY"));
-        } else if ((oz4Var instanceof lz4) || (oz4Var instanceof pz4)) {
-            taskCompletionSource.trySetException(new CancellationException());
-        } else {
-            taskCompletionSource.trySetException(oz4Var);
-        }
-    }
-
-    @Override // a53
-    public final void onResult(Object obj) {
-        rz4 rz4Var = (rz4) obj;
-        TaskCompletionSource taskCompletionSource = this.b;
-        CancellationToken cancellationToken = this.a;
-        if (cancellationToken.isCancellationRequested()) {
-            return;
-        }
-        try {
-            String string = new JSONObject(((Bundle) rz4Var.a.a).getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON")).getJSONObject("data").getJSONObject("vp_token").getJSONArray("firebase").getString(0);
-            this.c.run();
-            TLRPC.TL_auth_finishFirebasePnvLogin tL_auth_finishFirebasePnvLogin = new TLRPC.TL_auth_finishFirebasePnvLogin();
-            tL_auth_finishFirebasePnvLogin.google_token = string;
-            int i = this.d;
-            qv2 qv2Var = new qv2(i, ConnectionsManager.getInstance(i).sendRequestTyped(tL_auth_finishFirebasePnvLogin, new tc((byte) 0), new xg2(cancellationToken, taskCompletionSource, (byte) 12), 8), (byte) 3);
-            Runnable[] runnableArr = this.e;
-            runnableArr[0] = qv2Var;
-            if (cancellationToken.isCancellationRequested()) {
-                runnableArr[0].run();
-            }
-        } catch (Exception e) {
-            taskCompletionSource.trySetException(e);
-        }
+        this.f = b53Var;
+        this.g = context;
+        this.h = a86Var;
+        this.b = i;
     }
 }

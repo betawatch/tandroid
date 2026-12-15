@@ -7,9 +7,9 @@ import java.util.EnumMap;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class hm2 implements led {
+public final class hm2 implements ned {
     static {
         Pattern.compile("[0-9]+");
     }
@@ -31,9 +31,9 @@ public final class hm2 implements led {
     }
 
     public static boolean[] b(int i, ArrayList arrayList) {
-        int i2 = i % rv7.n1;
+        int i2 = i % sv7.n1;
         if (i2 < 0) {
-            gi6.j("Unable to compute a valid input checksum");
+            hi6.j("Unable to compute a valid input checksum");
             return null;
         }
         int[][] iArr = m93.a;
@@ -95,7 +95,7 @@ public final class hm2 implements led {
     
         if (r6 == 3) goto L170;
      */
-    @Override // led
+    @Override // ned
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -113,7 +113,7 @@ public final class hm2 implements led {
         boolean z;
         Object obj = null;
         if (str.isEmpty()) {
-            gi6.j("Found empty contents");
+            hi6.j("Found empty contents");
             return null;
         }
         Set singleton = Collections.singleton(kg0.b);
@@ -121,14 +121,14 @@ public final class hm2 implements led {
             p32.g("Can only encode ", singleton, ", but got ", kg0Var);
             return null;
         }
-        i64 i64Var = i64.c;
-        int parseInt = enumMap.containsKey(i64Var) ? Integer.parseInt(enumMap.get(i64Var).toString()) : 10;
-        i64 i64Var2 = i64.y;
+        j64 j64Var = j64.c;
+        int parseInt = enumMap.containsKey(j64Var) ? Integer.parseInt(enumMap.get(j64Var).toString()) : 10;
+        j64 j64Var2 = j64.y;
         int i9 = -1;
         int i10 = 0;
         int i11 = 2;
-        if (enumMap.containsKey(i64Var2)) {
-            String obj2 = enumMap.get(i64Var2).toString();
+        if (enumMap.containsKey(j64Var2)) {
+            String obj2 = enumMap.get(j64Var2).toString();
             obj2.getClass();
             switch (obj2.hashCode()) {
                 case 65:
@@ -138,14 +138,14 @@ public final class hm2 implements led {
                     }
                     z = -1;
                     break;
-                case rv7.C0 /* 66 */:
+                case sv7.C0 /* 66 */:
                     if (obj2.equals("B")) {
                         z = true;
                         break;
                     }
                     z = -1;
                     break;
-                case rv7.D0 /* 67 */:
+                case sv7.D0 /* 67 */:
                     if (obj2.equals("C")) {
                         z = 2;
                         break;
@@ -167,7 +167,7 @@ public final class hm2 implements led {
                     i = 99;
                     break;
                 default:
-                    gi6.j("Unsupported code set hint: ".concat(obj2));
+                    hi6.j("Unsupported code set hint: ".concat(obj2));
                     return null;
             }
         } else {
@@ -177,44 +177,44 @@ public final class hm2 implements led {
         for (int i12 = 0; i12 < length; i12++) {
             char charAt = str.charAt(i12);
             switch (charAt) {
-                case rv7.P3 /* 241 */:
-                case rv7.Q3 /* 242 */:
-                case rv7.R3 /* 243 */:
-                case rv7.S3 /* 244 */:
+                case sv7.P3 /* 241 */:
+                case sv7.Q3 /* 242 */:
+                case sv7.R3 /* 243 */:
+                case sv7.S3 /* 244 */:
                     break;
                 default:
                     if (charAt > 127) {
-                        gi6.j(ps9.j(charAt, "Bad character in input: ASCII value="));
+                        hi6.j(qs9.j(charAt, "Bad character in input: ASCII value="));
                         return null;
                     }
                     break;
             }
             switch (i) {
-                case rv7.j1 /* 99 */:
+                case sv7.j1 /* 99 */:
                     if (charAt < '0' || ((charAt > '9' && charAt <= 127) || charAt == 242 || charAt == 243 || charAt == 244)) {
-                        gi6.j(ps9.j(charAt, "Bad character in input for forced code set C: ASCII value="));
+                        hi6.j(qs9.j(charAt, "Bad character in input for forced code set C: ASCII value="));
                         return null;
                     }
                     break;
                     break;
-                case rv7.k1 /* 100 */:
+                case sv7.k1 /* 100 */:
                     if (charAt < ' ') {
-                        gi6.j(ps9.j(charAt, "Bad character in input for forced code set B: ASCII value="));
+                        hi6.j(qs9.j(charAt, "Bad character in input for forced code set B: ASCII value="));
                         return null;
                     }
                     break;
                 case 101:
                     if (charAt > '_' && charAt <= 127) {
-                        gi6.j(ps9.j(charAt, "Bad character in input for forced code set A: ASCII value="));
+                        hi6.j(qs9.j(charAt, "Bad character in input for forced code set A: ASCII value="));
                         return null;
                     }
                     break;
             }
         }
-        i64 i64Var3 = i64.E;
+        j64 j64Var3 = j64.E;
         char c = 241;
         char c2 = ' ';
-        if (enumMap.containsKey(i64Var3) && Boolean.parseBoolean(enumMap.get(i64Var3).toString())) {
+        if (enumMap.containsKey(j64Var3) && Boolean.parseBoolean(enumMap.get(j64Var3).toString())) {
             vj2 vj2Var = new vj2((byte) 15, false);
             int[] iArr = {4, str.length()};
             Class cls = Integer.TYPE;
@@ -228,8 +228,8 @@ public final class hm2 implements led {
             i2 = 0;
             int i13 = 4;
             while (i10 < length2) {
-                int i14 = ((int[][]) vj2Var.c)[ct8.F(i13)][i10];
-                int F = ct8.F(i14);
+                int i14 = ((int[][]) vj2Var.c)[dt8.F(i13)][i10];
+                int F = dt8.F(i14);
                 if (F == 0) {
                     vj2.b(arrayList, i10 == 0 ? 103 : 101, iArr2, iArr3, i10);
                     i7 = 1;
@@ -247,16 +247,16 @@ public final class hm2 implements led {
                 }
                 if (i7 != 3) {
                     switch (str.charAt(i10)) {
-                        case rv7.P3 /* 241 */:
+                        case sv7.P3 /* 241 */:
                             i8 = 102;
                             break;
-                        case rv7.Q3 /* 242 */:
+                        case sv7.Q3 /* 242 */:
                             i8 = 97;
                             break;
-                        case rv7.R3 /* 243 */:
+                        case sv7.R3 /* 243 */:
                             i8 = 96;
                             break;
-                        case rv7.S3 /* 244 */:
+                        case sv7.S3 /* 244 */:
                             if ((i7 != 1 || i14 == 4) && (i7 != 2 || i14 != 4)) {
                                 i8 = 100;
                                 break;
@@ -273,7 +273,7 @@ public final class hm2 implements led {
                     }
                     vj2.b(arrayList, i8, iArr2, iArr3, i10);
                 } else if (str.charAt(i10) == 241) {
-                    vj2.b(arrayList, rv7.m1, iArr2, iArr3, i10);
+                    vj2.b(arrayList, sv7.m1, iArr2, iArr3, i10);
                 } else {
                     vj2.b(arrayList, Integer.parseInt(str.substring(i10, i10 + 2)), iArr2, iArr3, i10);
                     int i15 = i10 + 1;
@@ -351,19 +351,19 @@ public final class hm2 implements led {
                 }
                 if (i4 == i19) {
                     switch (str.charAt(i17)) {
-                        case rv7.P3 /* 241 */:
+                        case sv7.P3 /* 241 */:
                             c2 = ' ';
-                            i6 = rv7.m1;
+                            i6 = sv7.m1;
                             break;
-                        case rv7.Q3 /* 242 */:
+                        case sv7.Q3 /* 242 */:
                             c2 = ' ';
                             i6 = 97;
                             break;
-                        case rv7.R3 /* 243 */:
+                        case sv7.R3 /* 243 */:
                             c2 = ' ';
                             i6 = i3;
                             break;
-                        case rv7.S3 /* 244 */:
+                        case sv7.S3 /* 244 */:
                             c2 = ' ';
                             if (i19 == 101) {
                                 i6 = 101;
@@ -377,7 +377,7 @@ public final class hm2 implements led {
                                 if (i19 != 101) {
                                     int i22 = i17 + 1;
                                     if (i22 == length3) {
-                                        gi6.j("Bad number of characters for digit only encoding.");
+                                        hi6.j("Bad number of characters for digit only encoding.");
                                         return null;
                                     }
                                     i6 = Integer.parseInt(str.substring(i17, i17 + 2));

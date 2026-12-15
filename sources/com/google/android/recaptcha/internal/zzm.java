@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzm extends zpb implements gw4 {
+final class zzm extends dqb implements hw4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzgr zzc;
@@ -24,9 +24,9 @@ final class zzm extends zpb implements gw4 {
         return new zzm(this.zzc, this.zzd, this.zze, this.zzf, qz2Var);
     }
 
-    @Override // gw4
+    @Override // hw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzm) create((l03) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((zzm) create((l03) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:14:0x0046, code lost:
@@ -38,16 +38,16 @@ final class zzm extends zpb implements gw4 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
-        Object an9Var;
+        Object bn9Var;
         zzgr zzgrVar;
         int i = this.zzb;
         m03 m03Var = m03.a;
         try {
         } catch (zzcg e) {
-            an9Var = new an9(e);
+            bn9Var = new bn9(e);
         }
         if (i == 0) {
-            a9f.b(obj);
+            c9f.b(obj);
             zzgrVar = this.zzc;
             zzg zzgVar = this.zzd;
             long j = this.zze;
@@ -61,12 +61,12 @@ final class zzm extends zpb implements gw4 {
             return m03Var;
         }
         if (i != 1) {
-            a9f.b(obj);
-            an9Var = mjc.a;
-            return new cn9(an9Var);
+            c9f.b(obj);
+            bn9Var = ojc.a;
+            return new dn9(bn9Var);
         }
         zzgrVar = (zzgr) this.zza;
-        a9f.b(obj);
+        c9f.b(obj);
         this.zza = null;
         this.zzb = 2;
     }

@@ -1,35 +1,343 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.regex.Pattern;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i14 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ j14 b;
+public final class i14 extends FrameLayout {
+    public final gd6 a;
+    public final TextView b;
+    public final TextView c;
+    public final TextView d;
+    public final jt8 e;
+    public final t7 f;
+    public final boolean h;
+    public final zv0 n;
+    public TLRPC.TL_messages_stickerSet r;
+    public boolean s;
+    public float w;
+    public ValueAnimator x;
+    public final /* synthetic */ m14 y;
 
-    public /* synthetic */ i14(j14 j14Var, byte b) {
-        this.a = b;
-        this.b = j14Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i14(m14 m14Var, Context context, boolean z) {
+        super(context);
+        float f;
+        float f2;
+        float f3;
+        this.y = m14Var;
+        this.n = new zv0(this, (byte) 4);
+        final byte b = 0;
+        this.s = false;
+        this.w = 0.0f;
+        this.h = z;
+        final byte b2 = 1;
+        if (z) {
+            f = 32.0f;
+        } else {
+            Pattern pattern = m14.L1;
+            float f4 = 8.0f;
+            if (glc.h(m14Var.a).p()) {
+                f2 = 28.0f;
+                f3 = 16.0f;
+            } else {
+                f3 = 16.0f;
+                f2 = 28.0f;
+                jt8 jt8Var = new jt8(bm.M(4.0f), m14Var.H0, context, false);
+                this.e = jt8Var;
+                jt8Var.b(ii6.M0(2131743434, null), new View.OnClickListener(this) { // from class: g14
+                    public final /* synthetic */ i14 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        byte b3 = b;
+                        i14 i14Var = this.b;
+                        switch (b3) {
+                            case 0:
+                                m14 m14Var2 = i14Var.y;
+                                m14Var2.G1 = SystemClock.elapsedRealtime();
+                                m14Var2.C0();
+                                break;
+                            case 1:
+                                m14.z0(i14Var.n, i14Var.r, true, null, null);
+                                i14Var.a(true, true);
+                                break;
+                            case 2:
+                                zv0 zv0Var = i14Var.n;
+                                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = i14Var.r;
+                                wy3 wy3Var = new wy3(i14Var, (byte) 5);
+                                Pattern pattern2 = m14.L1;
+                                if (zv0Var != null && tL_messages_stickerSet != null && zv0Var.getFragmentView() != null) {
+                                    qy6.d0(zv0Var.getCurrentAccount()).j2(zv0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, zv0Var, null, true, true, wy3Var, true);
+                                }
+                                i14Var.a(false, true);
+                                break;
+                            default:
+                                i14Var.f.U(null, null);
+                                break;
+                        }
+                    }
+                }, false);
+                jt8Var.setIcon(R.raw.unlock_icon);
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) jt8Var.getIconView().getLayoutParams();
+                marginLayoutParams.leftMargin = bm.M(1.0f);
+                marginLayoutParams.topMargin = bm.M(1.0f);
+                int M = bm.M(20.0f);
+                marginLayoutParams.height = M;
+                marginLayoutParams.width = M;
+                ((ViewGroup.MarginLayoutParams) jt8Var.getTextView().getLayoutParams()).leftMargin = bm.M(3.0f);
+                jt8Var.getChildAt(0).setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
+                addView(jt8Var, j3f.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
+                jt8Var.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(bm.M(28.0f), TLObject.FLAG_30));
+                f4 = (bm.M(16.0f) + jt8Var.getMeasuredWidth()) / bm.p;
+            }
+            float f5 = f4;
+            TextView textView = new TextView(context);
+            this.c = textView;
+            textView.setTypeface(bm.o());
+            gzb.X(textView, eyb.Bi, m14Var.H0);
+            int i = eyb.xi;
+            xv9 e = wxb.e(eyb.u0(i, m14Var.H0), 14.0f);
+            czb M2 = gzb.M(i);
+            czb e2 = gzb.e(i);
+            ayb aybVar = m14Var.H0;
+            textView.setBackground(e);
+            gzb.j(textView, e, M2, e2, aybVar);
+            textView.setText(ii6.M0(2131754479, null));
+            textView.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
+            textView.setGravity(17);
+            textView.setOnClickListener(new View.OnClickListener(this) { // from class: g14
+                public final /* synthetic */ i14 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    byte b3 = b2;
+                    i14 i14Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            m14 m14Var2 = i14Var.y;
+                            m14Var2.G1 = SystemClock.elapsedRealtime();
+                            m14Var2.C0();
+                            break;
+                        case 1:
+                            m14.z0(i14Var.n, i14Var.r, true, null, null);
+                            i14Var.a(true, true);
+                            break;
+                        case 2:
+                            zv0 zv0Var = i14Var.n;
+                            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = i14Var.r;
+                            wy3 wy3Var = new wy3(i14Var, (byte) 5);
+                            Pattern pattern2 = m14.L1;
+                            if (zv0Var != null && tL_messages_stickerSet != null && zv0Var.getFragmentView() != null) {
+                                qy6.d0(zv0Var.getCurrentAccount()).j2(zv0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, zv0Var, null, true, true, wy3Var, true);
+                            }
+                            i14Var.a(false, true);
+                            break;
+                        default:
+                            i14Var.f.U(null, null);
+                            break;
+                    }
+                }
+            });
+            addView(textView, j3f.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
+            textView.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(bm.M(f2), TLObject.FLAG_30));
+            float max = Math.max(f5, (bm.M(f3) + textView.getMeasuredWidth()) / bm.p);
+            TextView textView2 = new TextView(context);
+            this.d = textView2;
+            textView2.setTypeface(bm.o());
+            gzb.X(textView2, i, m14Var.H0);
+            xv9 V = eyb.V(eyb.u0(i, m14Var.H0) & 268435455, 4, 4);
+            czb g = gzb.g(i, 15);
+            ayb aybVar2 = m14Var.H0;
+            textView2.setBackground(V);
+            gzb.j(textView2, V, null, g, aybVar2);
+            textView2.setText(ii6.M0(2131744415, null));
+            textView2.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
+            textView2.setGravity(17);
+            final byte b3 = 2;
+            textView2.setOnClickListener(new View.OnClickListener(this) { // from class: g14
+                public final /* synthetic */ i14 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    byte b32 = b3;
+                    i14 i14Var = this.b;
+                    switch (b32) {
+                        case 0:
+                            m14 m14Var2 = i14Var.y;
+                            m14Var2.G1 = SystemClock.elapsedRealtime();
+                            m14Var2.C0();
+                            break;
+                        case 1:
+                            m14.z0(i14Var.n, i14Var.r, true, null, null);
+                            i14Var.a(true, true);
+                            break;
+                        case 2:
+                            zv0 zv0Var = i14Var.n;
+                            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = i14Var.r;
+                            wy3 wy3Var = new wy3(i14Var, (byte) 5);
+                            Pattern pattern2 = m14.L1;
+                            if (zv0Var != null && tL_messages_stickerSet != null && zv0Var.getFragmentView() != null) {
+                                qy6.d0(zv0Var.getCurrentAccount()).j2(zv0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, zv0Var, null, true, true, wy3Var, true);
+                            }
+                            i14Var.a(false, true);
+                            break;
+                        default:
+                            i14Var.f.U(null, null);
+                            break;
+                    }
+                }
+            });
+            textView2.setClickable(false);
+            addView(textView2, j3f.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
+            textView2.setScaleX(0.0f);
+            textView2.setScaleY(0.0f);
+            textView2.setAlpha(0.0f);
+            textView2.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(bm.M(f2), TLObject.FLAG_30));
+            f = Math.max(max, (bm.M(f3) + textView2.getMeasuredWidth()) / bm.p);
+        }
+        float f6 = f;
+        Pattern pattern2 = m14.L1;
+        gd6 gd6Var = new gd6(context, m14Var.H0);
+        this.a = gd6Var;
+        gd6Var.setPadding(bm.M(2.0f), 0, bm.M(2.0f), 0);
+        gd6Var.setTypeface(bm.o());
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        gd6Var.setEllipsize(truncateAt);
+        gd6Var.setSingleLine(true);
+        gd6Var.setLines(1);
+        gzb.G(gd6Var, eyb.D6, m14Var.H0);
+        gzb.X(gd6Var, eyb.d5, m14Var.H0);
+        if (!z) {
+            gd6Var.setTextSize(1, 17.0f);
+            addView(gd6Var, j3f.i(-1.0f, -2.0f, 8388659, 6.0f, 10.0f, f6, 0.0f));
+            TextView textView3 = new TextView(context);
+            this.b = textView3;
+            textView3.setTextSize(1, 13.0f);
+            gzb.X(textView3, eyb.k5, m14Var.H0);
+            textView3.setEllipsize(truncateAt);
+            textView3.setSingleLine(true);
+            textView3.setLines(1);
+            addView(textView3, j3f.i(-1.0f, -2.0f, 8388659, 8.0f, 31.66f, f6, 0.0f));
+            return;
+        }
+        gd6Var.setTextSize(1, 20.0f);
+        addView(gd6Var, j3f.i(-1.0f, -2.0f, 8388659, 12.0f, 11.0f, f6, 0.0f));
+        t7 t7Var = new t7(context, null, 0, eyb.u0(eyb.sj, m14Var.H0), false, m14Var.H0);
+        this.f = t7Var;
+        t7Var.setLongClickEnabled(false);
+        t7Var.setSubMenuOpenSide(2);
+        t7Var.setIcon(R.drawable.ic_ab_other);
+        int i2 = eyb.wj;
+        xv9 c0 = eyb.c0(eyb.u0(i2, m14Var.H0), 1, -1);
+        czb M3 = gzb.M(i2);
+        ayb aybVar3 = m14Var.H0;
+        t7Var.setBackground(c0);
+        gzb.j(t7Var, c0, null, M3, aybVar3);
+        addView(t7Var, j3f.d(40, 40.0f, 53, 0.0f, 5.0f, 5.0f - (m14Var.s0 / bm.p), 0.0f));
+        t7Var.e(1, R.drawable.msg_share, ii6.M0(2131744406, null));
+        t7Var.e(2, R.drawable.msg_link, ii6.M0(2131751721, null));
+        final byte b4 = 3;
+        t7Var.setOnClickListener(new View.OnClickListener(this) { // from class: g14
+            public final /* synthetic */ i14 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b4;
+                i14 i14Var = this.b;
+                switch (b32) {
+                    case 0:
+                        m14 m14Var2 = i14Var.y;
+                        m14Var2.G1 = SystemClock.elapsedRealtime();
+                        m14Var2.C0();
+                        break;
+                    case 1:
+                        m14.z0(i14Var.n, i14Var.r, true, null, null);
+                        i14Var.a(true, true);
+                        break;
+                    case 2:
+                        zv0 zv0Var = i14Var.n;
+                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = i14Var.r;
+                        wy3 wy3Var = new wy3(i14Var, (byte) 5);
+                        Pattern pattern22 = m14.L1;
+                        if (zv0Var != null && tL_messages_stickerSet != null && zv0Var.getFragmentView() != null) {
+                            qy6.d0(zv0Var.getCurrentAccount()).j2(zv0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, zv0Var, null, true, true, wy3Var, true);
+                        }
+                        i14Var.a(false, true);
+                        break;
+                    default:
+                        i14Var.f.U(null, null);
+                        break;
+                }
+            }
+        });
+        t7Var.setDelegate(new hx3(m14Var, (byte) 3));
+        t7Var.setContentDescription(ii6.M0(2131754834, null));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        j14 j14Var = this.b;
-        switch (b) {
-            case 0:
-                j14Var.f.dismiss();
-                break;
-            default:
-                l14 l14Var = j14Var.f;
-                l14Var.dismiss();
-                e eVar = l14Var.i1;
-                if (eVar != null && eVar.getParentActivity() != null) {
-                    j4c.x(null, 2131754428, m41.b0(eVar), null);
-                    break;
-                }
-                break;
+    public final void a(boolean z, boolean z2) {
+        TextView textView;
+        if (this.s != z) {
+            this.s = z;
+            ValueAnimator valueAnimator = this.x;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.x = null;
+            }
+            TextView textView2 = this.c;
+            if (textView2 == null || (textView = this.d) == null) {
+                return;
+            }
+            textView2.setClickable(!z);
+            textView.setClickable(z);
+            if (z2) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.w, z ? 1.0f : 0.0f);
+                this.x = ofFloat;
+                ofFloat.addUpdateListener(new h02(this, (byte) 23));
+                this.x.setInterpolator(f73.h);
+                this.x.setDuration(250L);
+                this.x.start();
+                return;
+            }
+            this.w = z ? 1.0f : 0.0f;
+            textView2.setScaleX(z ? 0.0f : 1.0f);
+            textView2.setScaleY(z ? 0.0f : 1.0f);
+            textView2.setAlpha(z ? 0.0f : 1.0f);
+            textView.setScaleX(z ? 1.0f : 0.0f);
+            textView.setScaleY(z ? 1.0f : 0.0f);
+            textView.setAlpha(z ? 1.0f : 0.0f);
         }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(this.h ? 42.0f : 56.0f), TLObject.FLAG_30));
     }
 }

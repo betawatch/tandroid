@@ -10,20 +10,20 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class gw extends View implements ewb, ax {
-    public final gp5 a;
+public final class gw extends View implements gwb, ax {
+    public final hp5 a;
     public final ay b;
     public yw c;
     public final int d;
     public int e;
     public TL_iv.pageBlockRelatedArticles f;
 
-    public gw(Activity activity, gp5 gp5Var, ay ayVar) {
+    public gw(Activity activity, hp5 hp5Var, ay ayVar) {
         super(activity);
         this.d = bm.M(18.0f);
-        this.a = gp5Var;
+        this.a = hp5Var;
         this.b = ayVar;
     }
 
@@ -33,7 +33,7 @@ public final class gw extends View implements ewb, ax {
         if (ywVar == null) {
             return -1;
         }
-        return ct8.h(this.a, 18.0f, ywVar.m() + ywVar.s);
+        return dt8.h(this.a, 18.0f, ywVar.m() + ywVar.s);
     }
 
     @Override // ax
@@ -42,7 +42,7 @@ public final class gw extends View implements ewb, ax {
         if (ywVar == null) {
             return -1;
         }
-        return ct8.D(this.a, 18.0f, ywVar.n() + ywVar.s);
+        return dt8.D(this.a, 18.0f, ywVar.n() + ywVar.s);
     }
 
     @Override // ax
@@ -51,14 +51,14 @@ public final class gw extends View implements ewb, ax {
         if (ywVar == null) {
             return -1;
         }
-        return ct8.D(this.a, 18.0f, ywVar.o() + ywVar.s);
+        return dt8.D(this.a, 18.0f, ywVar.o() + ywVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return ct8.a(this);
+        return dt8.a(this);
     }
 
-    @Override // ewb
+    @Override // gwb
     public final void j(ArrayList arrayList) {
         yw ywVar = this.c;
         if (ywVar != null) {

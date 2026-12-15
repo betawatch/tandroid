@@ -1,39 +1,51 @@
 // default package
 
-import android.util.SparseArray;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class xh9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yh9 b;
+public final class xh9 extends c4 {
+    public static final Parcelable.Creator<xh9> CREATOR = new pvf((byte) 10);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public int f;
+    public final String h;
 
-    public /* synthetic */ xh9(yh9 yh9Var, byte b) {
-        this.a = b;
-        this.b = yh9Var;
+    public xh9(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.h = "fcm-25.1.3";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        yh9 yh9Var = this.b;
-        switch (b) {
-            case 0:
-                SparseArray sparseArray = yh9Var.n;
-                int size = sparseArray.size();
-                for (int i = 0; i < size; i++) {
-                    ((bi9) sparseArray.valueAt(i)).getClass();
-                    bi9.a(null, null);
-                }
-                sparseArray.clear();
-                break;
-            default:
-                ei9 ei9Var = yh9Var.r;
-                if (ei9Var.E == yh9Var) {
-                    ei9Var.p();
-                    break;
-                }
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.l(parcel, 1, this.a);
+        o9f.l(parcel, 2, this.b);
+        o9f.l(parcel, 3, this.c);
+        o9f.l(parcel, 4, this.d);
+        o9f.l(parcel, 5, this.e);
+        int i2 = this.f;
+        o9f.q(parcel, 6, 4);
+        parcel.writeInt(i2);
+        o9f.l(parcel, 7, this.h);
+        o9f.s(parcel, r);
+    }
+
+    public xh9(String str, String str2, String str3, String str4, String str5, int i, String str6) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.f = i;
+        this.h = str6;
     }
 }

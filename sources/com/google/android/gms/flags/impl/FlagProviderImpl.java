@@ -5,9 +5,9 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.util.Log;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public class FlagProviderImpl extends h3e {
+public class FlagProviderImpl extends j3e {
     public boolean a;
     public SharedPreferences b;
 
@@ -16,7 +16,7 @@ public class FlagProviderImpl extends h3e {
         this.a = false;
     }
 
-    @Override // s8e
+    @Override // u8e
     public boolean getBooleanFlagValue(String str, boolean z, int i) {
         if (!this.a) {
             return z;
@@ -24,7 +24,7 @@ public class FlagProviderImpl extends h3e {
         SharedPreferences sharedPreferences = this.b;
         Boolean valueOf = Boolean.valueOf(z);
         try {
-            valueOf = (Boolean) dhf.a(new hkd(sharedPreferences, str, valueOf, (byte) 0));
+            valueOf = (Boolean) fhf.a(new jkd(sharedPreferences, str, valueOf, (byte) 0));
         } catch (Exception e) {
             String valueOf2 = String.valueOf(e.getMessage());
             Log.w("FlagDataUtils", valueOf2.length() != 0 ? "Flag value not available, returning default: ".concat(valueOf2) : new String("Flag value not available, returning default: "));
@@ -32,7 +32,7 @@ public class FlagProviderImpl extends h3e {
         return valueOf.booleanValue();
     }
 
-    @Override // s8e
+    @Override // u8e
     public int getIntFlagValue(String str, int i, int i2) {
         if (!this.a) {
             return i;
@@ -40,7 +40,7 @@ public class FlagProviderImpl extends h3e {
         SharedPreferences sharedPreferences = this.b;
         Integer valueOf = Integer.valueOf(i);
         try {
-            valueOf = (Integer) dhf.a(new hkd(sharedPreferences, str, valueOf, (byte) 4));
+            valueOf = (Integer) fhf.a(new jkd(sharedPreferences, str, valueOf, (byte) 4));
         } catch (Exception e) {
             String valueOf2 = String.valueOf(e.getMessage());
             Log.w("FlagDataUtils", valueOf2.length() != 0 ? "Flag value not available, returning default: ".concat(valueOf2) : new String("Flag value not available, returning default: "));
@@ -48,7 +48,7 @@ public class FlagProviderImpl extends h3e {
         return valueOf.intValue();
     }
 
-    @Override // s8e
+    @Override // u8e
     public long getLongFlagValue(String str, long j, int i) {
         if (!this.a) {
             return j;
@@ -56,7 +56,7 @@ public class FlagProviderImpl extends h3e {
         SharedPreferences sharedPreferences = this.b;
         Long valueOf = Long.valueOf(j);
         try {
-            valueOf = (Long) dhf.a(new hkd(sharedPreferences, str, valueOf, (byte) 5));
+            valueOf = (Long) fhf.a(new jkd(sharedPreferences, str, valueOf, (byte) 5));
         } catch (Exception e) {
             String valueOf2 = String.valueOf(e.getMessage());
             Log.w("FlagDataUtils", valueOf2.length() != 0 ? "Flag value not available, returning default: ".concat(valueOf2) : new String("Flag value not available, returning default: "));
@@ -64,13 +64,13 @@ public class FlagProviderImpl extends h3e {
         return valueOf.longValue();
     }
 
-    @Override // s8e
+    @Override // u8e
     public String getStringFlagValue(String str, String str2, int i) {
         if (!this.a) {
             return str2;
         }
         try {
-            return (String) dhf.a(new hkd(this.b, str, str2, (byte) 6));
+            return (String) fhf.a(new jkd(this.b, str, str2, (byte) 6));
         } catch (Exception e) {
             String valueOf = String.valueOf(e.getMessage());
             Log.w("FlagDataUtils", valueOf.length() != 0 ? "Flag value not available, returning default: ".concat(valueOf) : new String("Flag value not available, returning default: "));
@@ -78,14 +78,14 @@ public class FlagProviderImpl extends h3e {
         }
     }
 
-    @Override // s8e
-    public void init(jr5 jr5Var) {
-        Context context = (Context) hz7.U(jr5Var);
+    @Override // u8e
+    public void init(kr5 kr5Var) {
+        Context context = (Context) iz7.U(kr5Var);
         if (this.a) {
             return;
         }
         try {
-            this.b = qhf.a(context.createPackageContext("com.google.android.gms", 0));
+            this.b = shf.a(context.createPackageContext("com.google.android.gms", 0));
             this.a = true;
         } catch (PackageManager.NameNotFoundException unused) {
         } catch (Exception e) {

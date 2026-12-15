@@ -19,7 +19,7 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Dictation.DictationLid;
 import org.webrtc.EglRenderer;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vj3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -34,7 +34,7 @@ public final /* synthetic */ class vj3 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = 3;
+        long j;
         switch (this.a) {
             case 0:
                 om3 om3Var = (om3) this.b;
@@ -55,9 +55,9 @@ public final /* synthetic */ class vj3 implements Runnable {
                 CharSequence charSequence = (CharSequence) this.c;
                 om3 om3Var3 = xk3Var.a;
                 om3Var3.J2 = null;
-                boa boaVar = om3Var3.I2;
-                if (boaVar != null && boaVar.h) {
-                    boaVar.e(charSequence, false);
+                coa coaVar = om3Var3.I2;
+                if (coaVar != null && coaVar.h) {
+                    coaVar.e(charSequence, false);
                     break;
                 }
                 break;
@@ -98,25 +98,23 @@ public final /* synthetic */ class vj3 implements Runnable {
                     }
                 }
                 for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    long j = ((TLRPC.Dialog) arrayList.get(i2)).id;
+                    long j2 = ((TLRPC.Dialog) arrayList.get(i2)).id;
                     TLRPC.Dialog dialog2 = (TLRPC.Dialog) arrayList.get(i2);
-                    if (om3Var4.getMessagesController().v2(j) || om3Var4.getMessagesController().C2(j)) {
-                        lj7 messagesController = om3Var4.getMessagesController();
-                        zl7 messagesStorage = messagesController.getMessagesStorage();
-                        ng7 ng7Var = new ng7(messagesController, j);
-                        sr3 sr3Var = messagesStorage.a;
-                        bh2 bh2Var = new bh2((Object) messagesStorage, j, (Object) ng7Var, (byte) 5);
-                        j = j;
-                        sr3Var.b(bh2Var);
+                    if (om3Var4.getMessagesController().v2(j2) || om3Var4.getMessagesController().C2(j2)) {
+                        mj7 messagesController = om3Var4.getMessagesController();
+                        am7 messagesStorage = messagesController.getMessagesStorage();
+                        j = j2;
+                        messagesStorage.a.b(new bh2((Object) messagesStorage, j, (Object) new og7(messagesController, j2), (byte) 5));
+                    } else {
+                        j = j2;
                     }
                     om3Var4.getMessagesController().w3(j, 0L);
-                    lj7 messagesController2 = om3Var4.getMessagesController();
                     int i3 = dialog2.top_message;
-                    messagesController2.r3(j, i3, i3, dialog2.last_message_date, false, 0L, 0, true, 0);
+                    om3Var4.getMessagesController().r3(j, i3, i3, dialog2.last_message_date, false, 0L, 0, true, 0);
                 }
                 break;
             case 5:
-                ((fm3) this.b).c((qi7) this.c);
+                ((fm3) this.b).c((ri7) this.c);
                 break;
             case 6:
                 en3 en3Var = (en3) this.b;
@@ -126,8 +124,8 @@ public final /* synthetic */ class vj3 implements Runnable {
                 int i4 = en3Var.a;
                 if (tLObject instanceof TL_bots.popularAppBots) {
                     TL_bots.popularAppBots popularappbots = (TL_bots.popularAppBots) tLObject;
-                    lj7.s1(i4).k4(popularappbots.users, false);
-                    zl7.a0(i4).q1(popularappbots.users, null, false, true);
+                    mj7.s1(i4).k4(popularappbots.users, false);
+                    am7.a0(i4).q1(popularappbots.users, null, false, true);
                     arrayList2.addAll(popularappbots.users);
                     String str = popularappbots.next_offset;
                     en3Var.g = str;
@@ -142,10 +140,10 @@ public final /* synthetic */ class vj3 implements Runnable {
                         }
                         String str3 = str2;
                         ArrayList arrayList3 = new ArrayList();
-                        for (int i5 = 0; i5 < arrayList2.size(); i5 = caf.c(i5, 1, ((TLRPC.User) arrayList2.get(i5)).id, arrayList3)) {
+                        for (int i5 = 0; i5 < arrayList2.size(); i5 = eaf.c(i5, 1, ((TLRPC.User) arrayList2.get(i5)).id, arrayList3)) {
                         }
-                        zl7 a0 = zl7.a0(i4);
-                        a0.a.b(new tg7((Object) en3Var, (Object) a0, (Object) arrayList3, currentTimeMillis, (Object) str3, (byte) 5));
+                        am7 a0 = am7.a0(i4);
+                        a0.a.b(new ug7((Object) en3Var, (Object) a0, (Object) arrayList3, currentTimeMillis, (Object) str3, (byte) 5));
                     }
                     en3Var.c = false;
                     an3Var.run();
@@ -168,36 +166,36 @@ public final /* synthetic */ class vj3 implements Runnable {
                 }
                 break;
             case 8:
-                c6a c6aVar = (c6a) this.b;
+                d6a d6aVar = (d6a) this.b;
                 TLObject tLObject2 = (TLObject) this.c;
-                int i6 = c6aVar.t0;
-                ArrayList arrayList4 = c6aVar.L;
-                c6aVar.T = 0;
+                int i6 = d6aVar.t0;
+                ArrayList arrayList4 = d6aVar.L;
+                d6aVar.T = 0;
                 if (tLObject2 instanceof TLRPC.TL_contacts_sponsoredPeersEmpty) {
                     if (!arrayList4.isEmpty()) {
                         arrayList4.clear();
-                        c6aVar.f();
+                        d6aVar.f();
                         break;
                     }
                 } else if (tLObject2 instanceof TLRPC.TL_contacts_sponsoredPeers) {
                     TLRPC.TL_contacts_sponsoredPeers tL_contacts_sponsoredPeers = (TLRPC.TL_contacts_sponsoredPeers) tLObject2;
-                    lj7.s1(i6).k4(tL_contacts_sponsoredPeers.users, true);
-                    lj7.s1(i6).d4(tL_contacts_sponsoredPeers.chats, true);
+                    mj7.s1(i6).k4(tL_contacts_sponsoredPeers.users, true);
+                    mj7.s1(i6).d4(tL_contacts_sponsoredPeers.chats, true);
                     arrayList4.addAll(tL_contacts_sponsoredPeers.peers);
-                    c6aVar.f();
+                    d6aVar.f();
                     break;
                 }
                 break;
             case 9:
-                c6a c6aVar2 = (c6a) this.b;
+                d6a d6aVar2 = (d6a) this.b;
                 StringBuilder sb = (StringBuilder) this.c;
-                c6aVar2.getClass();
+                d6aVar2.getClass();
                 try {
                     sb.insert(0, "DELETE FROM search_recent WHERE ");
-                    zl7.a0(c6aVar2.t0).b.executeFast(sb.toString()).stepThis().dispose();
+                    am7.a0(d6aVar2.t0).b.executeFast(sb.toString()).stepThis().dispose();
                     break;
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                     return;
                 }
             case 10:
@@ -217,22 +215,22 @@ public final /* synthetic */ class vj3 implements Runnable {
                 break;
             case 13:
                 boolean[] zArr2 = (boolean[]) this.b;
-                ghb ghbVar = (ghb) this.c;
+                hhb hhbVar = (hhb) this.c;
                 jp3[] jp3VarArr2 = DictationAsr.a;
                 if (!zArr2[0]) {
-                    ghbVar.a(null, null, true);
+                    hhbVar.a(null, null, true);
                     break;
                 }
                 break;
             case 14:
                 qp3 qp3Var = (qp3) this.b;
-                wq3 wq3Var = (wq3) this.c;
+                xq3 xq3Var = (xq3) this.c;
                 byte[] bArr = new byte[3200];
                 while (!qp3Var.d) {
                     int read = qp3Var.e.read(bArr, 0, 3200);
                     if (read <= 0) {
                         if (read < 0) {
-                            bg4.b("Dictation: audio read " + read);
+                            cg4.b("Dictation: audio read " + read);
                             break;
                         }
                     } else {
@@ -244,7 +242,7 @@ public final /* synthetic */ class vj3 implements Runnable {
                             double d2 = (short) ((bArr[i9] & 255) | (bArr[i9 + 1] << 8));
                             d += d2 * d2;
                         }
-                        wq3Var.a((float) Math.max(0.0d, Math.min(1.0d, ((Math.log10(Math.max(1.0d, Math.sqrt(d / Math.max(1, i7)))) * 20.0d) - 42.0d) / 30.0d)));
+                        xq3Var.a((float) Math.max(0.0d, Math.min(1.0d, ((Math.log10(Math.max(1.0d, Math.sqrt(d / Math.max(1, i7)))) * 20.0d) - 42.0d) / 30.0d)));
                     }
                 }
                 break;
@@ -253,9 +251,9 @@ public final /* synthetic */ class vj3 implements Runnable {
                 break;
             case 16:
                 zp3 zp3Var = (zp3) this.b;
-                br3 br3Var = (br3) this.c;
-                if (zp3Var.G == br3Var && zp3Var.r == 1) {
-                    br3Var.o();
+                cr3 cr3Var = (cr3) this.c;
+                if (zp3Var.G == cr3Var && zp3Var.r == 1) {
+                    cr3Var.o();
                     break;
                 }
                 break;
@@ -263,34 +261,34 @@ public final /* synthetic */ class vj3 implements Runnable {
                 ((ah2) this.b).a((uo3) this.c);
                 break;
             case 18:
-                bm.f3(new f33((xmc) this.c, Math.min(DictationLid.j((byte[]) this.b).length, 960000) / 32, b));
+                bm.f3(new f33(this.c, Math.min(DictationLid.k(DictationLid.c, (byte[]) this.b, false).length, 960000) / 32, (byte) 4));
                 break;
             case 19:
-                br3 br3Var2 = (br3) this.b;
+                cr3 cr3Var2 = (cr3) this.b;
                 Runnable runnable = (Runnable) this.c;
-                if (!br3Var2.i) {
+                if (!cr3Var2.i) {
                     runnable.run();
                     break;
                 }
                 break;
             case 20:
-                ur3 ur3Var = (ur3) this.b;
-                tr3 tr3Var = (tr3) this.c;
-                ur3Var.g--;
-                SparseIntArray sparseIntArray = ur3Var.b;
-                int i10 = sparseIntArray.get(tr3Var.index) - 1;
-                int i11 = tr3Var.index;
+                vr3 vr3Var = (vr3) this.b;
+                ur3 ur3Var = (ur3) this.c;
+                vr3Var.g--;
+                SparseIntArray sparseIntArray = vr3Var.b;
+                int i10 = sparseIntArray.get(ur3Var.index) - 1;
+                int i11 = ur3Var.index;
                 if (i10 == 0) {
                     sparseIntArray.delete(i11);
-                    ur3Var.c.remove(tr3Var);
-                    ur3Var.a.add(tr3Var);
+                    vr3Var.c.remove(ur3Var);
+                    vr3Var.a.add(ur3Var);
                     break;
                 } else {
                     sparseIntArray.put(i11, i10);
                     break;
                 }
             case 21:
-                kw3 kw3Var = (kw3) this.b;
+                lw3 lw3Var = (lw3) this.b;
                 Bitmap decodeFile = BitmapFactory.decodeFile((String) this.c);
                 Canvas canvas = new Canvas(Bitmap.createBitmap(bm.M(26.0f), bm.M(26.0f), Bitmap.Config.ARGB_8888));
                 Paint paint = new Paint(3);
@@ -298,10 +296,10 @@ public final /* synthetic */ class vj3 implements Runnable {
                 float max = Math.max(r2.getWidth() / decodeFile.getWidth(), r2.getHeight() / decodeFile.getHeight());
                 canvas.scale(max, max);
                 canvas.drawBitmap(decodeFile, (-decodeFile.getWidth()) / 2.0f, (-decodeFile.getHeight()) / 2.0f, paint);
-                bm.f3(new vj3(kw3Var, decodeFile, (byte) 22));
+                bm.f3(new vj3(lw3Var, decodeFile, (byte) 22));
                 break;
             case 22:
-                ((kw3) this.b).setImage((Bitmap) this.c);
+                ((lw3) this.b).setImage((Bitmap) this.c);
                 break;
             case 23:
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) this.b;
@@ -316,35 +314,35 @@ public final /* synthetic */ class vj3 implements Runnable {
                 ((EglRenderer) this.b).lambda$release$0((CountDownLatch) this.c);
                 break;
             case 26:
-                uy3 uy3Var = (uy3) this.b;
-                ab7 ab7Var = (ab7) this.c;
-                gw1 gw1Var = uy3Var.a;
-                peb pebVar = new peb(gw1Var.getParentActivity(), uy3Var.a, ab7.k1(ab7Var.k), null, gw1Var.a0, gw1Var.getResourceProvider());
+                vy3 vy3Var = (vy3) this.b;
+                bb7 bb7Var = (bb7) this.c;
+                gw1 gw1Var = vy3Var.a;
+                qeb qebVar = new qeb(gw1Var.getParentActivity(), vy3Var.a, bb7.k1(bb7Var.k), null, gw1Var.a0, gw1Var.getResourceProvider());
                 boolean U7 = gw1Var.U7();
-                pebVar.g0 = U7;
-                pebVar.h = U7;
-                gw1Var.showDialog(pebVar);
+                qebVar.g0 = U7;
+                qebVar.h = U7;
+                gw1Var.showDialog(qebVar);
                 break;
             case 27:
-                hz3 hz3Var = (hz3) this.b;
+                iz3 iz3Var = (iz3) this.b;
                 TLObject tLObject3 = (TLObject) this.c;
-                jz3 jz3Var = hz3Var.s;
+                kz3 kz3Var = iz3Var.s;
                 if (tLObject3 instanceof TLRPC.TL_contacts_resolvedPeer) {
                     TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) tLObject3;
-                    a04 a04Var = jz3Var.r;
-                    int i12 = a04.y1;
-                    lj7.s1(a04Var.a).k4(tL_contacts_resolvedPeer.users, false);
-                    lj7.s1(a04Var.a).d4(tL_contacts_resolvedPeer.chats, false);
-                    zl7.a0(a04Var.a).q1(tL_contacts_resolvedPeer.users, tL_contacts_resolvedPeer.chats, true, true);
+                    b04 b04Var = kz3Var.r;
+                    int i12 = b04.y1;
+                    mj7.s1(b04Var.a).k4(tL_contacts_resolvedPeer.users, false);
+                    mj7.s1(b04Var.a).d4(tL_contacts_resolvedPeer.chats, false);
+                    am7.a0(b04Var.a).q1(tL_contacts_resolvedPeer.users, tL_contacts_resolvedPeer.chats, true, true);
                 }
-                hz3Var.n = true;
-                hz3Var.F();
+                iz3Var.n = true;
+                iz3Var.F();
                 break;
             case 28:
-                lj7.s1(((w04) this.b).a.a).w5((TLRPC.EmojiStatus) this.c, null);
+                mj7.s1(((x04) this.b).a.a).w5((TLRPC.EmojiStatus) this.c, null);
                 break;
             default:
-                lj7.s1(((k34) this.b).a.d1).w5((TLRPC.EmojiStatus) this.c, null);
+                mj7.s1(((l34) this.b).a.d1).w5((TLRPC.EmojiStatus) this.c, null);
                 break;
         }
     }

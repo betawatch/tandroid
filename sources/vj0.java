@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class vj0 {
     public final long a;
@@ -27,6 +27,6 @@ public final class vj0 {
             return j4;
         }
         long j7 = (long) ((j - j2) * ((j5 - j4) / (j3 - j2)));
-        return nmc.j(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
+        return pmc.j(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
     }
 }

@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzeb extends zpb implements gw4 {
+final class zzeb extends dqb implements hw4 {
     int zza;
     final /* synthetic */ zzeh zzb;
     final /* synthetic */ String zzc;
@@ -30,9 +30,9 @@ final class zzeb extends zpb implements gw4 {
         return zzebVar;
     }
 
-    @Override // gw4
+    @Override // hw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzeb) create((zzgr) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((zzeb) create((zzgr) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:12:0x00ae, code lost:
@@ -61,7 +61,7 @@ final class zzeb extends zpb implements gw4 {
         int i = this.zza;
         m03 m03Var = m03.a;
         if (i == 0) {
-            a9f.b(obj);
+            c9f.b(obj);
             zzgrVar = (zzgr) this.zzh;
             zzeh zzehVar = this.zzb;
             zzeqVar = zzehVar.zzc;
@@ -76,7 +76,7 @@ final class zzeb extends zpb implements gw4 {
                     String str2 = this.zzc;
                     zzdq zzdqVar = this.zze;
                     zzfp zzfpVar = new zzfp(str2);
-                    zzdwVar = dy5.a(zzdqVar, zzdq.zza) ? new zzge(zzfpVar) : new zzgb(zzfpVar, new zzct());
+                    zzdwVar = ey5.a(zzdqVar, zzdq.zza) ? new zzge(zzfpVar) : new zzgb(zzfpVar, new zzct());
                 }
                 zzdw zzdwVar2 = zzdwVar;
                 String str3 = this.zzc;
@@ -90,21 +90,21 @@ final class zzeb extends zpb implements gw4 {
         }
         if (i == 1) {
             zzgrVar = (zzgr) this.zzh;
-            a9f.b(obj);
+            c9f.b(obj);
             this.zzh = null;
             this.zza = 2;
             obj = ((zzhf) obj).zza(zzgrVar.zza(), this);
         } else {
             if (i == 2) {
-                a9f.b(obj);
+                c9f.b(obj);
                 return (zzeq) obj;
             }
             if (i != 3) {
-                a9f.b(obj);
+                c9f.b(obj);
                 return (zzeq) obj;
             }
             zzgrVar = (zzgr) this.zzh;
-            a9f.b(obj);
+            c9f.b(obj);
             this.zzh = null;
             this.zza = 4;
             obj = ((zzhg) obj).zza(zzgrVar.zza(), this);

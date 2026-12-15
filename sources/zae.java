@@ -1,19 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class zae implements fz7 {
-    public static final zae a = new zae();
-    public static final re4 b = new re4("logEventKey", o40.o(j4c.q(c0e.class, new uyd(1))));
-    public static final re4 c = new re4("eventCount", o40.o(j4c.q(c0e.class, new uyd(2))));
-    public static final re4 d = new re4("inferenceDurationStats", o40.o(j4c.q(c0e.class, new uyd(3))));
+import java.util.Arrays;
 
-    @Override // l64
-    public final void a(Object obj, Object obj2) {
-        f5e f5eVar = (f5e) obj;
-        gz7 gz7Var = (gz7) obj2;
-        gz7Var.a(b, f5eVar.a);
-        gz7Var.a(c, f5eVar.b);
-        gz7Var.a(d, f5eVar.c);
+/* loaded from: classes.dex */
+public abstract class zae {
+    public static final Class a;
+    public static final cee b;
+    public static final cee c;
+    public static final cee d;
+
+    static {
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.GeneratedMessage");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        a = cls;
+        b = b(false);
+        c = b(true);
+        d = new cee();
+    }
+
+    public static void a(cee ceeVar, pyd pydVar, pyd pydVar2) {
+        ceeVar.getClass();
+        wde wdeVar = pydVar.zzjp;
+        wde wdeVar2 = pydVar2.zzjp;
+        if (!wdeVar2.equals(wde.e)) {
+            int i = wdeVar.a + wdeVar2.a;
+            int[] copyOf = Arrays.copyOf(wdeVar.b, i);
+            System.arraycopy(wdeVar2.b, 0, copyOf, wdeVar.a, wdeVar2.a);
+            Object[] copyOf2 = Arrays.copyOf(wdeVar.c, i);
+            System.arraycopy(wdeVar2.c, 0, copyOf2, wdeVar.a, wdeVar2.a);
+            wdeVar = new wde(i, copyOf, copyOf2, true);
+        }
+        pydVar.zzjp = wdeVar;
+    }
+
+    public static cee b(boolean z) {
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.UnknownFieldSetSchema");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        if (cls != null) {
+            try {
+                return (cee) cls.getConstructor(Boolean.TYPE).newInstance(Boolean.valueOf(z));
+            } catch (Throwable unused2) {
+            }
+        }
+        return null;
+    }
+
+    public static boolean c(Object obj, Object obj2) {
+        if (obj != obj2) {
+            return obj != null && obj.equals(obj2);
+        }
+        return true;
     }
 }

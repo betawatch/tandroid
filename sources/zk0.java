@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class zk0 {
     public static volatile zk0[] f = new zk0[4];
@@ -33,7 +33,7 @@ public final class zk0 {
         Exception exc;
         yk0 yk0Var;
         this.a = i;
-        SharedPreferences sharedPreferences = lj7.s1(i).a4;
+        SharedPreferences sharedPreferences = mj7.s1(i).a4;
         this.b = sharedPreferences.getLong("bday_check", 0L);
         yk0 yk0Var2 = null;
         String string = sharedPreferences.getString("bday_contacts", null);
@@ -47,7 +47,7 @@ public final class zk0 {
                     } catch (Exception e) {
                         exc = e;
                         zk0Var = this;
-                        bg4.g(exc, true);
+                        cg4.g(exc, true);
                         zk0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
                     }
                 } else {
@@ -56,7 +56,7 @@ public final class zk0 {
                     } catch (Exception e2) {
                         zk0Var = this;
                         exc = e2;
-                        bg4.g(exc, true);
+                        cg4.g(exc, true);
                         zk0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
                     }
                 }
@@ -72,11 +72,11 @@ public final class zk0 {
                 }
                 zk0Var = this;
                 try {
-                    zl7.a0(i).a.b(new mv6((Object) zk0Var, i, (Object) arrayList, (Object) yk0Var, (byte) 6));
+                    am7.a0(i).a.b(new nv6((Object) zk0Var, i, (Object) arrayList, (Object) yk0Var, (byte) 6));
                 } catch (Exception e4) {
                     e = e4;
                     exc = e;
-                    bg4.g(exc, true);
+                    cg4.g(exc, true);
                     zk0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
                 }
                 zk0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
@@ -105,7 +105,7 @@ public final class zk0 {
     }
 
     public static boolean d(TLRPC.UserFull userFull) {
-        return (userFull == null || !e(userFull.birthday) || rlc.c(userFull)) ? false : true;
+        return (userFull == null || !e(userFull.birthday) || tlc.c(userFull)) ? false : true;
     }
 
     public static boolean e(TL_account.TL_birthday tL_birthday) {
@@ -129,7 +129,7 @@ public final class zk0 {
         if (xk0Var != null && xk0Var.a(j)) {
             return true;
         }
-        TLRPC.UserFull Y1 = lj7.s1(this.a).Y1(j);
-        return (Y1 == null || !e(Y1.birthday) || rlc.c(Y1)) ? false : true;
+        TLRPC.UserFull Y1 = mj7.s1(this.a).Y1(j);
+        return (Y1 == null || !e(Y1.birthday) || tlc.c(Y1)) ? false : true;
     }
 }

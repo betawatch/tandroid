@@ -1,67 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class r0e {
-    public boolean a(u2 u2Var, l2 l2Var, l2 l2Var2) {
-        synchronized (u2Var) {
-            if (u2Var.b != l2Var) {
-                return false;
-            }
-            u2Var.b = l2Var2;
-            return true;
+public final class r0e implements gz7 {
+    public static final r0e a = new r0e();
+
+    static {
+        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    public boolean b(u2 u2Var, Object obj, Object obj2) {
-        synchronized (u2Var) {
-            if (u2Var.a != obj) {
-                return false;
-            }
-            u2Var.a = obj2;
-            return true;
-        }
-    }
-
-    public boolean c(u2 u2Var, t2 t2Var, t2 t2Var2) {
-        synchronized (u2Var) {
-            if (u2Var.c != t2Var) {
-                return false;
-            }
-            u2Var.c = t2Var2;
-            return true;
-        }
-    }
-
-    public l2 d(u2 u2Var) {
-        l2 l2Var;
-        l2 l2Var2 = l2.d;
-        synchronized (u2Var) {
-            l2Var = u2Var.b;
-            if (l2Var != l2Var2) {
-                u2Var.b = l2Var2;
-            }
-        }
-        return l2Var;
-    }
-
-    public t2 e(u2 u2Var) {
-        t2 t2Var;
-        t2 t2Var2 = t2.c;
-        synchronized (u2Var) {
-            t2Var = u2Var.c;
-            if (t2Var != t2Var2) {
-                u2Var.c = t2Var2;
-            }
-        }
-        return t2Var;
-    }
-
-    public void f(t2 t2Var, t2 t2Var2) {
-        t2Var.b = t2Var2;
-    }
-
-    public void g(t2 t2Var, Thread thread) {
-        t2Var.a = thread;
+        throw null;
     }
 }

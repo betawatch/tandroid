@@ -1,30 +1,25 @@
 // default package
 
-import android.content.SharedPreferences;
+import com.google.android.recaptcha.internal.zzqv;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class eaf {
-    public static SharedPreferences a;
-
-    public static void a(int i) {
-        SharedPreferences sharedPreferences = a;
-        if (sharedPreferences != null) {
-            SharedPreferences.Editor edit = sharedPreferences.edit();
-            for (String str : a.getAll().keySet()) {
-                if (str.startsWith("confirm_shown_" + i + "_")) {
-                    edit.remove(str);
-                }
-            }
-            edit.apply();
-        }
+public abstract /* synthetic */ class eaf {
+    public static int a(int i, int i2, int i3) {
+        return zzqv.zzA(i) + i2 + i3;
     }
 
-    public static boolean b(int i, long j) {
-        return a.getBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), false);
+    public static int b(int i, int i2, int i3, int i4) {
+        return dze.t(i) + i2 + i3 + i4;
     }
 
-    public static void c(int i, long j) {
-        a.edit().putBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), true).apply();
+    public static int c(int i, int i2, long j, ArrayList arrayList) {
+        arrayList.add(Long.valueOf(j));
+        return i + i2;
+    }
+
+    public static int d(int i, int i2, int i3) {
+        return ztf.o(i) + i2 + i3;
     }
 }

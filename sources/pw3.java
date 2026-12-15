@@ -1,29 +1,159 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class pw3 extends io {
-    public final /* synthetic */ byte e0;
-    public final /* synthetic */ xw3 f0;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pw3(xw3 xw3Var, byte b) {
-        super(false, false, false);
-        this.e0 = b;
-        this.f0 = xw3Var;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public abstract class pw3 extends FrameLayout implements xxb {
+    public boolean E;
+    public boolean a;
+    public final mw3 b;
+    public final ayb c;
+    public final int d;
+    public boolean e;
+    public int f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public final fm w;
+    public int x;
+    public final io y;
+
+    public pw3(Context context, nwa nwaVar, String str, boolean z, int i, ayb aybVar) {
+        super(context);
+        this.f = -1;
+        this.r = true;
+        byte b = 0;
+        io ioVar = new io(false, true, true);
+        this.y = ioVar;
+        ioVar.n(0.2f, 160L, f73.h);
+        ioVar.w(bm.M(15.33f));
+        ioVar.b = 5;
+        this.d = i;
+        mw3 mw3Var = new mw3(this, context, nwaVar, aybVar, z);
+        this.b = mw3Var;
+        yw3 editText = mw3Var.getEditText();
+        editText.setDelegate(new v37(this, editText, (byte) 22));
+        mw3Var.setWillNotDraw(false);
+        this.w = new fm(mw3Var);
+        ioVar.setCallback(mw3Var);
+        editText.setTextSize(1, 17.0f);
+        gzb.D(editText, eyb.B6, aybVar);
+        int i2 = eyb.A6;
+        gzb.X(editText, i2, aybVar);
+        editText.setBackground(null);
+        if (z) {
+            editText.setMaxLines(5);
+            editText.setSingleLine(false);
+        } else {
+            editText.setMaxLines(1);
+            editText.setSingleLine(true);
+        }
+        editText.setPadding(editText.getPaddingLeft(), editText.getPaddingTop(), bm.M(0.0f), editText.getPaddingBottom());
+        editText.setGravity((ii6.a0 ? 5 : 3) | 48);
+        editText.setInputType((z ? 131072 : 0) | 573441);
+        editText.setRawInputType(573441);
+        editText.setHint(str);
+        gzb.l(editText, 30, i2, aybVar);
+        this.c = aybVar;
+        editText.setCursorSize(bm.M(19.0f));
+        editText.setCursorWidth(1.5f);
+        editText.addTextChangedListener(new nw3(this, i, editText, z));
+        editText.setOnFocusChangeListener(new ow3(this, b));
+        addView(mw3Var, j3f.e(-1, -1, 48));
+        c();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        byte b = this.e0;
-        xw3 xw3Var = this.f0;
-        switch (b) {
-            case 0:
-                xw3Var.invalidate();
-                break;
-            default:
-                xw3Var.invalidate();
-                break;
+    public int a() {
+        return qm.f();
+    }
+
+    public final void c() {
+        int i;
+        mw3 mw3Var = this.b;
+        if (mw3Var == null || mw3Var.getEditText() == null) {
+            return;
         }
+        this.x = this.d - getText().length();
+        this.y.t(((!TextUtils.isEmpty(getText()) || this.e) && (!this.h || this.n) && ((i = this.f) == -1 || this.x <= i)) ? String.valueOf(this.x) : "", true, true);
+    }
+
+    public CharSequence getText() {
+        return this.b.getText();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.E) {
+            canvas.drawLine(ii6.a0 ? 0.0f : bm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ii6.a0 ? bm.M(22.0f) : 0), getMeasuredHeight() - 1, eyb.h0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    public void setDivider(boolean z) {
+        this.E = z;
+        setWillNotDraw(!z);
+    }
+
+    public void setEmojiViewCacheType(int i) {
+        this.b.setEmojiViewCacheType(i);
+    }
+
+    public void setShowLimitOnFocus(boolean z) {
+        this.h = z;
+    }
+
+    public void setShowLimitWhenEmpty(boolean z) {
+        this.e = z;
+        if (z) {
+            c();
+        }
+    }
+
+    public void setShowLimitWhenNear(int i) {
+        this.f = i;
+        c();
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.a = true;
+        mw3 mw3Var = this.b;
+        mw3Var.setText(charSequence);
+        mw3Var.setSelection(mw3Var.getText().length());
+        this.a = false;
+    }
+
+    @Override // xxb
+    public final void updateColors() {
+        mw3 mw3Var = this.b;
+        if (mw3Var != null) {
+            try {
+                if (mw3Var.getEditText() != null) {
+                    mw3Var.getEditText().setCursorColor(eyb.u0(eyb.A6, this.c));
+                }
+            } catch (Exception e) {
+                cg4.g(e, true);
+            }
+        }
+    }
+
+    @Override // xxb
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public void b(Editable editable) {
     }
 }

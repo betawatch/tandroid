@@ -1,19 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class d5e implements fz7 {
-    public static final d5e a = new d5e();
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Log;
+import com.google.android.gms.wearable.internal.DataItemAssetParcelable;
+import java.util.HashMap;
+import java.util.Map;
 
-    static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)));
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class d5e extends c4 {
+    public static final Parcelable.Creator<d5e> CREATOR = new k5e(0);
+    public final Uri a;
+    public final HashMap b;
+    public final byte[] c;
+
+    public d5e(Uri uri, Bundle bundle, byte[] bArr) {
+        this.a = uri;
+        HashMap hashMap = new HashMap();
+        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
+        l7f.h(classLoader);
+        bundle.setClassLoader(classLoader);
+        for (String str : bundle.keySet()) {
+            Parcelable parcelable = bundle.getParcelable(str);
+            l7f.h(parcelable);
+            hashMap.put(str, (DataItemAssetParcelable) parcelable);
+        }
+        this.b = hashMap;
+        this.c = bArr;
     }
 
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final String toString() {
+        boolean isLoggable = Log.isLoggable("DataItem", 3);
+        StringBuilder sb = new StringBuilder("DataItemParcelable[@");
+        sb.append(Integer.toHexString(hashCode()));
+        byte[] bArr = this.c;
+        sb.append(",dataSz=".concat((bArr == null ? "null" : Integer.valueOf(bArr.length)).toString()));
+        HashMap hashMap = this.b;
+        sb.append(", numAssets=" + hashMap.size());
+        sb.append(", uri=".concat(String.valueOf(this.a)));
+        if (!isLoggable) {
+            sb.append("]");
+            return sb.toString();
         }
-        throw null;
+        sb.append("]\n  assets: ");
+        for (String str : hashMap.keySet()) {
+            sb.append("\n    " + str + ": " + String.valueOf(hashMap.get(str)));
+        }
+        sb.append("\n  ]");
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.k(parcel, 2, this.a, i);
+        Bundle bundle = new Bundle();
+        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
+        l7f.h(classLoader);
+        bundle.setClassLoader(classLoader);
+        for (Map.Entry entry : this.b.entrySet()) {
+            bundle.putParcelable((String) entry.getKey(), new DataItemAssetParcelable((DataItemAssetParcelable) entry.getValue()));
+        }
+        o9f.b(parcel, 4, bundle);
+        o9f.c(parcel, 5, this.c);
+        o9f.s(parcel, r);
     }
 }

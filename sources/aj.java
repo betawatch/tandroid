@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class aj implements TextWatcher {
     public final /* synthetic */ byte a = 2;
@@ -20,8 +20,8 @@ public final class aj implements TextWatcher {
     public boolean c;
     public Object d;
 
-    public aj(zw3 zw3Var, int i, boolean z) {
-        this.d = zw3Var;
+    public aj(ax3 ax3Var, int i, boolean z) {
+        this.d = ax3Var;
         this.b = i;
         this.c = z;
     }
@@ -49,16 +49,16 @@ public final class aj implements TextWatcher {
                 break;
             case 1:
                 int i2 = this.b;
-                zw3 zw3Var = (zw3) this.d;
-                yw3 yw3Var = zw3Var.d;
-                if (!zw3Var.c) {
+                ax3 ax3Var = (ax3) this.d;
+                zw3 zw3Var = ax3Var.d;
+                if (!ax3Var.c) {
                     if (i2 > 0 && editable != null && editable.length() > i2) {
-                        zw3Var.c = true;
-                        yw3Var.setText(editable.subSequence(0, i2));
-                        yw3Var.setSelection(yw3Var.length());
-                        zw3Var.c = false;
+                        ax3Var.c = true;
+                        zw3Var.setText(editable.subSequence(0, i2));
+                        zw3Var.setSelection(zw3Var.length());
+                        ax3Var.c = false;
                     }
-                    zw3Var.b(editable);
+                    ax3Var.b(editable);
                 }
                 if (!this.c) {
                     while (true) {
@@ -74,21 +74,21 @@ public final class aj implements TextWatcher {
             case 2:
                 break;
             default:
-                mm6 mm6Var = (mm6) this.d;
-                n7 n7Var = mm6Var.c;
+                nm6 nm6Var = (nm6) this.d;
+                n7 n7Var = nm6Var.c;
                 if (!this.c) {
-                    mm6Var.p(true);
-                    bm.r(mm6Var.W);
-                    mm6Var.n(false);
+                    nm6Var.p(true);
+                    bm.r(nm6Var.W);
+                    nm6Var.n(false);
                     if (TextUtils.isEmpty(editable)) {
-                        mm6Var.E = false;
+                        nm6Var.E = false;
                     }
-                    if (!mm6Var.o(editable.toString())) {
-                        mm6Var.r(true);
+                    if (!nm6Var.o(editable.toString())) {
+                        nm6Var.r(true);
                         this.c = true;
                         boolean z = n7Var.getSelectionEnd() >= n7Var.getText().length();
-                        if (!mm6Var.E) {
-                            String str = mm6Var.L;
+                        if (!nm6Var.E) {
+                            String str = nm6Var.L;
                             n7Var.setText(str.substring(0, Utilities.j(this.b, str.length(), 0)));
                             if (z) {
                                 n7Var.setSelection(n7Var.getText().length());
@@ -108,9 +108,9 @@ public final class aj implements TextWatcher {
             case 0:
                 break;
             case 1:
-                zw3 zw3Var = (zw3) this.d;
-                if (!zw3Var.c) {
-                    zw3Var.r = false;
+                ax3 ax3Var = (ax3) this.d;
+                if (!ax3Var.c) {
+                    ax3Var.r = false;
                     break;
                 }
                 break;
@@ -143,8 +143,8 @@ public final class aj implements TextWatcher {
                 }
                 break;
             default:
-                if (!this.c && charSequence != null && ((mm6) this.d).L != null) {
-                    this.b = mm6.s(charSequence.toString()).length();
+                if (!this.c && charSequence != null && ((nm6) this.d).L != null) {
+                    this.b = nm6.s(charSequence.toString()).length();
                     break;
                 }
                 break;
@@ -187,8 +187,8 @@ public final class aj implements TextWatcher {
         this.d = ckVar;
     }
 
-    public aj(mm6 mm6Var) {
-        this.d = mm6Var;
+    public aj(nm6 nm6Var) {
+        this.d = nm6Var;
     }
 
     private final void a(Editable editable) {

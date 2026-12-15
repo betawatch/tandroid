@@ -1,14 +1,33 @@
 // default package
 
-import android.os.Build;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public abstract class wr5 {
-    public static final kv5 a;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public interface wr5 extends IInterface {
+    void B(int i, byte[] bArr);
 
-    static {
-        Integer valueOf = Integer.valueOf(rv7.a4);
-        a = Build.VERSION.SDK_INT < 32 ? kv5.p(4, 12, valueOf, 6396, 4) : kv5.s(12, valueOf, 6396, 4, 3145980, 82172, 737532, 9126140, 33904892, 202070268, 744444, 67108860, 743676, 3152124, 88316, 81980, 205215996, 3890172);
-    }
+    void E(int i, int i2, byte[] bArr);
+
+    void I(byte[] bArr);
+
+    void J(int i, float f);
+
+    void O(int i);
+
+    void m(int i, int i2, int i3, byte[] bArr);
+
+    byte[] n(int i, int i2, int i3, int i4, int i5);
+
+    void o(int i);
+
+    void p(byte[] bArr, byte[] bArr2, double d, int i, int i2, float f, float f2, int i3, int i4);
+
+    float[] q(int i, byte[] bArr, float f, int i2, boolean z, byte[] bArr2);
+
+    void w(byte[] bArr);
+
+    float y(int i, byte[] bArr);
+
+    void z(int i, int i2, int i3, int[] iArr);
 }

@@ -20,15 +20,15 @@ import java.util.regex.Pattern;
 import java.util.zip.GZIPInputStream;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class le3 extends ah0 {
     public final boolean a;
     public final int b;
     public final int c;
     public final String d;
-    public final xt4 e;
-    public final xt4 f;
+    public final yt4 e;
+    public final yt4 f;
     public ia3 h;
     public HttpURLConnection n;
     public InputStream r;
@@ -37,14 +37,14 @@ public final class le3 extends ah0 {
     public long x;
     public long y;
 
-    public le3(String str, int i, int i2, boolean z, xt4 xt4Var) {
+    public le3(String str, int i, int i2, boolean z, yt4 yt4Var) {
         super(true);
         this.d = str;
         this.b = i;
         this.c = i2;
         this.a = z;
-        this.e = xt4Var;
-        this.f = new xt4((byte) 3);
+        this.e = yt4Var;
+        this.f = new yt4((byte) 3);
     }
 
     public final void a() {
@@ -53,27 +53,27 @@ public final class le3 extends ah0 {
             try {
                 httpURLConnection.disconnect();
             } catch (Exception e) {
-                jqd.d("DefaultHttpDataSource", "Unexpected error while disconnecting", e);
+                lqd.d("DefaultHttpDataSource", "Unexpected error while disconnecting", e);
             }
         }
     }
 
     public final URL c(URL url, String str) {
         if (str == null) {
-            throw new uo5("Null location redirect", 2001);
+            throw new vo5("Null location redirect", 2001);
         }
         try {
             URL url2 = new URL(url, str);
             String protocol = url2.getProtocol();
             if (!"https".equals(protocol) && !"http".equals(protocol)) {
-                throw new uo5(o40.j("Unsupported protocol redirect: ", protocol), 2001);
+                throw new vo5(o40.j("Unsupported protocol redirect: ", protocol), 2001);
             }
             if (this.a || protocol.equals(url.getProtocol())) {
                 return url2;
             }
-            throw new uo5("Disallowed cross-protocol redirect (" + url.getProtocol() + " to " + protocol + ")", 2001);
+            throw new vo5("Disallowed cross-protocol redirect (" + url.getProtocol() + " to " + protocol + ")", 2001);
         } catch (MalformedURLException e) {
-            throw new uo5(e, 2001, 1);
+            throw new vo5(e, 2001, 1);
         }
     }
 
@@ -86,8 +86,8 @@ public final class le3 extends ah0 {
                 try {
                     inputStream.close();
                 } catch (IOException e) {
-                    String str = nmc.a;
-                    throw new uo5(e, 2000, 3);
+                    String str = pmc.a;
+                    throw new vo5(e, 2000, 3);
                 }
             }
         } finally {
@@ -119,7 +119,7 @@ public final class le3 extends ah0 {
         while (true) {
             int i2 = i + 1;
             if (i > 20) {
-                throw new uo5(new NoRouteToHostException(ps9.j(i2, "Too many redirects: ")), 2001, 1);
+                throw new vo5(new NoRouteToHostException(qs9.j(i2, "Too many redirects: ")), 2001, 1);
             }
             j = j(url, b, bArr, j2, j3, z, false, ia3Var.d);
             int responseCode = j.getResponseCode();
@@ -145,7 +145,7 @@ public final class le3 extends ah0 {
     @Override // ah0, ca3
     public final Map getResponseHeaders() {
         HttpURLConnection httpURLConnection = this.n;
-        return httpURLConnection == null ? ni9.h : new ke3(httpURLConnection.getHeaderFields());
+        return httpURLConnection == null ? oi9.h : new ke3(httpURLConnection.getHeaderFields());
     }
 
     @Override // ca3
@@ -174,11 +174,11 @@ public final class le3 extends ah0 {
         for (Map.Entry entry : hashMap.entrySet()) {
             httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
         }
-        Pattern pattern = zo5.a;
+        Pattern pattern = ap5.a;
         if (j == 0 && j2 == -1) {
             sb = null;
         } else {
-            StringBuilder o = ct8.o(j, "bytes=", "-");
+            StringBuilder o = dt8.o(j, "bytes=", "-");
             if (j2 != -1) {
                 o.append((j + j2) - 1);
             }
@@ -201,7 +201,7 @@ public final class le3 extends ah0 {
             str = "POST";
         } else {
             if (i != 3) {
-                prb.a();
+                trb.a();
                 return null;
             }
             str = "HEAD";
@@ -225,13 +225,13 @@ public final class le3 extends ah0 {
             while (j > 0) {
                 int min = (int) Math.min(j, 4096L);
                 InputStream inputStream = this.r;
-                String str = nmc.a;
+                String str = pmc.a;
                 int read = inputStream.read(bArr, 0, min);
                 if (Thread.currentThread().isInterrupted()) {
-                    throw new uo5(new InterruptedIOException(), 2000, 1);
+                    throw new vo5(new InterruptedIOException(), 2000, 1);
                 }
                 if (read == -1) {
-                    throw new uo5();
+                    throw new vo5();
                 }
                 j -= read;
                 bytesTransferred(read);
@@ -271,12 +271,12 @@ public final class le3 extends ah0 {
                 Map<String, List<String>> headerFields = e.getHeaderFields();
                 if (this.w == 416) {
                     String headerField = e.getHeaderField("Content-Range");
-                    Pattern pattern = zo5.a;
+                    Pattern pattern = ap5.a;
                     if (TextUtils.isEmpty(headerField)) {
                         j = -1;
                         z = true;
                     } else {
-                        Matcher matcher = zo5.b.matcher(headerField);
+                        Matcher matcher = ap5.b.matcher(headerField);
                         z = true;
                         if (matcher.matches()) {
                             String group = matcher.group(1);
@@ -300,13 +300,13 @@ public final class le3 extends ah0 {
                     if (errorStream != null) {
                         v61.b(errorStream);
                     } else {
-                        String str = nmc.a;
+                        String str = pmc.a;
                     }
                 } catch (IOException unused) {
-                    String str2 = nmc.a;
+                    String str2 = pmc.a;
                 }
                 a();
-                throw new wo5(this.w, this.w == 416 ? new fa3(2008) : null, headerFields);
+                throw new xo5(this.w, this.w == 416 ? new fa3(2008) : null, headerFields);
             }
             e.getContentType();
             if (this.w != 200 || j4 == 0) {
@@ -322,16 +322,16 @@ public final class le3 extends ah0 {
             } else {
                 String headerField2 = e.getHeaderField("Content-Length");
                 String headerField3 = e.getHeaderField("Content-Range");
-                Pattern pattern2 = zo5.a;
+                Pattern pattern2 = ap5.a;
                 if (!TextUtils.isEmpty(headerField2)) {
                     try {
                         j2 = -1;
                         j5 = Long.parseLong(headerField2);
                     } catch (NumberFormatException unused2) {
-                        jqd.c("HttpUtil", "Unexpected Content-Length [" + headerField2 + "]");
+                        lqd.c("HttpUtil", "Unexpected Content-Length [" + headerField2 + "]");
                     }
                     if (!TextUtils.isEmpty(headerField3)) {
-                        Matcher matcher2 = zo5.a.matcher(headerField3);
+                        Matcher matcher2 = ap5.a.matcher(headerField3);
                         if (matcher2.matches()) {
                             try {
                                 String group2 = matcher2.group(2);
@@ -345,10 +345,10 @@ public final class le3 extends ah0 {
                                     j5 = parseLong2;
                                 } else if (j5 != parseLong2) {
                                     try {
-                                        jqd.f("HttpUtil", "Inconsistent headers [" + headerField2 + "] [" + headerField3 + "]");
+                                        lqd.f("HttpUtil", "Inconsistent headers [" + headerField2 + "] [" + headerField3 + "]");
                                         j5 = Math.max(j5, parseLong2);
                                     } catch (NumberFormatException unused3) {
-                                        jqd.c("HttpUtil", "Unexpected Content-Range [" + headerField3 + "]");
+                                        lqd.c("HttpUtil", "Unexpected Content-Range [" + headerField3 + "]");
                                         this.x = j5 == j2 ? j5 - j4 : j2;
                                         this.r = httpURLConnection.getInputStream();
                                         if (equalsIgnoreCase) {
@@ -386,18 +386,18 @@ public final class le3 extends ah0 {
                     return this.x;
                 } catch (IOException e2) {
                     a();
-                    if (e2 instanceof uo5) {
-                        throw ((uo5) e2);
+                    if (e2 instanceof vo5) {
+                        throw ((vo5) e2);
                     }
-                    throw new uo5(e2, 2000, 1);
+                    throw new vo5(e2, 2000, 1);
                 }
             } catch (IOException e3) {
                 a();
-                throw new uo5(e3, 2000, 1);
+                throw new vo5(e3, 2000, 1);
             }
         } catch (IOException e4) {
             a();
-            throw uo5.a(e4, 1);
+            throw vo5.a(e4, 1);
         }
     }
 
@@ -416,7 +416,7 @@ public final class le3 extends ah0 {
                 return -1;
             }
             InputStream inputStream = this.r;
-            String str = nmc.a;
+            String str = pmc.a;
             int read = inputStream.read(bArr, i, i2);
             if (read != -1) {
                 this.y += read;
@@ -425,8 +425,8 @@ public final class le3 extends ah0 {
             }
             return -1;
         } catch (IOException e) {
-            String str2 = nmc.a;
-            throw uo5.a(e, 2);
+            String str2 = pmc.a;
+            throw vo5.a(e, 2);
         }
     }
 }

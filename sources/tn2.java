@@ -4,7 +4,7 @@ import android.view.KeyEvent;
 import android.view.TextureView;
 import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class tn2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -31,14 +31,14 @@ public final /* synthetic */ class tn2 implements Runnable {
         switch (b) {
             case 0:
                 vn2 vn2Var = (vn2) ((un2) obj).b;
-                dib dibVar = vn2Var.n;
-                if (dibVar != null) {
-                    if (dibVar.k0 == i3 && dibVar.l0 == i2 && dibVar.Q == i) {
+                gib gibVar = vn2Var.n;
+                if (gibVar != null) {
+                    if (gibVar.k0 == i3 && gibVar.l0 == i2 && gibVar.Q == i) {
                         return;
                     }
-                    dibVar.k0 = i3;
-                    dibVar.l0 = i2;
-                    dibVar.Q = i;
+                    gibVar.k0 = i3;
+                    gibVar.l0 = i2;
+                    gibVar.Q = i;
                     TextureView textureView = vn2Var.e;
                     if (textureView != null) {
                         textureView.requestLayout();
@@ -48,18 +48,18 @@ public final /* synthetic */ class tn2 implements Runnable {
                 }
                 return;
             case 1:
-                zl7 zl7Var = (zl7) obj;
+                am7 am7Var = (am7) obj;
                 SQLitePreparedStatement sQLitePreparedStatement = null;
                 try {
                     try {
-                        sQLitePreparedStatement = zl7Var.b.executeFast("REPLACE INTO messages_seq VALUES(?, ?, ?)");
+                        sQLitePreparedStatement = am7Var.b.executeFast("REPLACE INTO messages_seq VALUES(?, ?, ?)");
                         sQLitePreparedStatement.requery();
                         sQLitePreparedStatement.bindInteger(1, i3);
                         sQLitePreparedStatement.bindInteger(2, i2);
                         sQLitePreparedStatement.bindInteger(3, i);
                         sQLitePreparedStatement.step();
                     } catch (Exception e) {
-                        zl7Var.p(e, true);
+                        am7Var.p(e, true);
                         if (sQLitePreparedStatement == null) {
                             return;
                         }
@@ -73,15 +73,15 @@ public final /* synthetic */ class tn2 implements Runnable {
                     throw th;
                 }
             case 2:
-                jr9 jr9Var = (jr9) obj;
-                KeyEvent.Callback J4 = jr9Var.J4(i3);
-                if (J4 instanceof ewb) {
-                    jr9Var.w3.a0(i2, i, (ewb) J4);
+                kr9 kr9Var = (kr9) obj;
+                KeyEvent.Callback J4 = kr9Var.J4(i3);
+                if (J4 instanceof gwb) {
+                    kr9Var.w3.a0(i2, i, (gwb) J4);
                     return;
                 }
                 return;
             default:
-                ((zq9) obj).b.F4(i3, i2, i);
+                ((ar9) obj).b.F4(i3, i2, i);
                 return;
         }
     }

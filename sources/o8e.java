@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class o8e implements fz7 {
-    public static final o8e a = new o8e();
+public abstract class o8e {
+    public static final h8e a;
+    public static final h8e b;
 
     static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)));
-    }
-
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+        h8e h8eVar = null;
+        try {
+            h8eVar = (h8e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw null;
+        a = h8eVar;
+        b = new h8e();
     }
 }

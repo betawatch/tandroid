@@ -1,18 +1,31 @@
 // default package
 
-import java.lang.ref.Reference;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class t8f {
-    public static void a(ArrayList arrayList, Object obj) {
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            Object obj2 = ((Reference) arrayList.get(size)).get();
-            if (obj2 == null || obj2 == obj) {
-                arrayList.remove(size);
-                return;
-            }
-        }
+public final class t8f {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final kxf e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
+
+    public /* synthetic */ t8f(h8f h8fVar) {
+        this.a = h8fVar.a;
+        this.b = h8fVar.b;
+        this.c = h8fVar.c;
+        this.d = h8fVar.d;
+        this.e = (kxf) h8fVar.k;
+        this.f = h8fVar.e;
+        this.g = h8fVar.f;
+        this.h = h8fVar.g;
+        this.i = h8fVar.h;
+        this.j = h8fVar.i;
+        this.k = h8fVar.j;
     }
 }

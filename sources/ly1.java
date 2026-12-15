@@ -5,7 +5,7 @@ import android.os.SystemClock;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class ly1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -38,15 +38,15 @@ public final class ly1 implements Runnable {
                 bm.g3(ly1Var, 100L);
                 return;
             case 1:
-                pq3 pq3Var = chatActivityEnterView.y6;
-                if (pq3Var == null || !pq3Var.d) {
+                qq3 qq3Var = chatActivityEnterView.y6;
+                if (qq3Var == null || !qq3Var.d) {
                     j = 0;
                 } else {
-                    long j3 = pq3Var.e;
+                    long j3 = qq3Var.e;
                     if (j3 == 0) {
                         j2 = 0;
                     } else {
-                        j2 = j3 + pq3Var.a + (pq3Var.C ? 180L : 0L);
+                        j2 = j3 + qq3Var.a + (qq3Var.C ? 180L : 0L);
                     }
                     j = j2 - SystemClock.uptimeMillis();
                 }
@@ -58,9 +58,9 @@ public final class ly1 implements Runnable {
                 chatActivityEnterView.A6 = false;
                 chatActivityEnterView.B6 = true;
                 chatActivityEnterView.D6 = SystemClock.uptimeMillis();
-                pq3 pq3Var2 = chatActivityEnterView.y6;
-                if (pq3Var2 != null) {
-                    pq3Var2.c();
+                qq3 qq3Var2 = chatActivityEnterView.y6;
+                if (qq3Var2 != null) {
+                    qq3Var2.c();
                 }
                 try {
                     chatActivityEnterView.D1();

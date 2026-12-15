@@ -1,35 +1,30 @@
 // default package
 
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public abstract class xhb {
-    public static void a(TL_stories.StoryItem storyItem, NativeByteBuffer nativeByteBuffer) {
-        if (nativeByteBuffer == null) {
-            return;
-        }
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 1) {
-            new whb(storyItem).readParams(nativeByteBuffer, true);
-        } else {
-            km4.j(ps9.j(readInt32, "(story) can't read params version = "));
-        }
+public final /* synthetic */ class xhb implements zmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yhb b;
+
+    public /* synthetic */ xhb(yhb yhbVar, byte b) {
+        this.a = b;
+        this.b = yhbVar;
     }
 
-    public static NativeByteBuffer b(TL_stories.StoryItem storyItem) {
-        if (storyItem.detectedLng == null && storyItem.translatedLng == null && !storyItem.translated && storyItem.translatedText == null) {
-            return null;
-        }
-        whb whbVar = new whb(storyItem);
-        try {
-            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(whbVar.getObjectSize());
-            whbVar.serializeToStream(nativeByteBuffer);
-            return nativeByteBuffer;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
+    @Override // zmc
+    public final void a(Object obj) {
+        byte b = this.a;
+        yhb yhbVar = this.b;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
+        switch (b) {
+            case 0:
+                yhbVar.d(tL_messages_stickerSet);
+                break;
+            default:
+                yhbVar.b(tL_messages_stickerSet);
+                break;
         }
     }
 }

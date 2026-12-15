@@ -1,56 +1,43 @@
 // default package
 
-import android.net.Uri;
-import org.telegram.messenger.beta.R;
+import java.io.File;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class at3 implements xmc {
+public final /* synthetic */ class at3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ et3 b;
+    public final /* synthetic */ ft3 b;
+    public final /* synthetic */ File c;
 
-    public /* synthetic */ at3(et3 et3Var, byte b) {
+    public /* synthetic */ at3(ft3 ft3Var, File file, byte b) {
         this.a = b;
-        this.b = et3Var;
+        this.b = ft3Var;
+        this.c = file;
     }
 
-    @Override // xmc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        et3 et3Var = this.b;
+        byte b2 = 2;
+        File file = this.c;
+        ft3 ft3Var = this.b;
         switch (b) {
             case 0:
-                Float f = (Float) obj;
-                dt3 dt3Var = et3Var.n;
-                if (dt3Var != null) {
-                    dt3Var.setProgress(f.floatValue());
+                if (ft3Var.c && ft3Var.r != null) {
+                    MediaController.b0(file.getAbsolutePath(), ft3Var.getContext(), 1, null, null, new bt3(ft3Var, (byte) 1));
                     break;
                 }
                 break;
             case 1:
-                Uri uri = (Uri) obj;
-                if (et3Var.c && et3Var.r != null) {
-                    et3Var.n.b(R.raw.ic_save_to_gallery, 3500, hi6.N0("VideoSavedHint"));
-                    et3Var.c = false;
-                    et3Var.d();
-                    et3Var.w = uri;
+                ft3Var.r.c(file);
+                if (ft3Var.c && ft3Var.r != null) {
+                    bm.f3(new at3(ft3Var, file, b2));
                     break;
                 }
                 break;
             default:
-                Uri uri2 = (Uri) obj;
-                et3Var.c = false;
-                et3Var.d();
-                dt3 dt3Var2 = et3Var.n;
-                if (dt3Var2 != null) {
-                    dt3Var2.a();
-                    et3Var.n = null;
-                }
-                dt3 dt3Var3 = new dt3(et3Var.getContext());
-                et3Var.n = dt3Var3;
-                dt3Var3.b(R.raw.ic_save_to_gallery, 2500, hi6.N0("PhotoSavedHint"));
-                et3Var.b.addView(et3Var.n);
-                et3Var.w = uri2;
+                MediaController.b0(file.getAbsolutePath(), ft3Var.getContext(), 0, null, null, new bt3(ft3Var, (byte) 2));
                 break;
         }
     }

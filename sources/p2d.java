@@ -1,42 +1,21 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class p2d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ qmc c;
-    public final /* synthetic */ TL_wallet.sendTransfer d;
-    public final /* synthetic */ String e;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class p2d extends ro3 {
+    public final /* synthetic */ q2d M;
 
-    public /* synthetic */ p2d(WalletEngine2 walletEngine2, qmc qmcVar, TL_wallet.sendTransfer sendtransfer, String str, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = qmcVar;
-        this.d = sendtransfer;
-        this.e = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p2d(q2d q2dVar, Context context) {
+        super(context);
+        this.M = q2dVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.e;
-        TL_wallet.sendTransfer sendtransfer = this.d;
-        qmc qmcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$prepareTonConnectTransfer$4(qmcVar, sendtransfer, str);
-                break;
-            case 1:
-                walletEngine2.lambda$prepareTonConnectTransferPair$7(qmcVar, sendtransfer, str);
-                break;
-            default:
-                walletEngine2.lambda$prepareSendNFT$28(qmcVar, sendtransfer, str);
-                break;
-        }
+    @Override // ro3, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.M.y && super.onTouchEvent(motionEvent);
     }
 }

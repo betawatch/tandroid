@@ -15,14 +15,14 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class rw extends FrameLayout implements btb, ewb {
-    public final gp5 a;
+public final class rw extends FrameLayout implements etb, gwb {
+    public final hp5 a;
     public final ay b;
     public final qw c;
     public yw d;
-    public final ctb e;
+    public final ftb e;
     public int f;
     public int h;
     public int n;
@@ -30,33 +30,33 @@ public final class rw extends FrameLayout implements btb, ewb {
     public TL_iv.pageBlockTable s;
     public final pw w;
 
-    public rw(Activity activity, gp5 gp5Var, ay ayVar) {
+    public rw(Activity activity, hp5 hp5Var, ay ayVar) {
         super(activity);
         this.w = new pw(this, (byte) 0);
-        this.a = gp5Var;
+        this.a = hp5Var;
         this.b = ayVar;
-        qw qwVar = new qw(this, activity, gp5Var);
+        qw qwVar = new qw(this, activity, hp5Var);
         this.c = qwVar;
         qwVar.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
         qwVar.setClipToPadding(false);
-        addView(qwVar, h3f.c(-2.0f, -1));
-        ctb ctbVar = new ctb(activity, this, ((o) gp5Var).Q0);
-        this.e = ctbVar;
-        ctbVar.setOrientation(0);
-        ctbVar.setRowOrderPreserved(true);
-        qwVar.addView(ctbVar, new FrameLayout.LayoutParams(-2, -2));
+        addView(qwVar, j3f.c(-2.0f, -1));
+        ftb ftbVar = new ftb(activity, this, ((o) hp5Var).Q0);
+        this.e = ftbVar;
+        ftbVar.setOrientation(0);
+        ftbVar.setRowOrderPreserved(true);
+        qwVar.addView(ftbVar, new FrameLayout.LayoutParams(-2, -2));
         setWillNotDraw(false);
     }
 
     public final void a() {
         int i = this.d == null ? 0 : 1;
-        ctb ctbVar = this.e;
-        int childCount = ctbVar.getChildCount();
+        ftb ftbVar = this.e;
+        int childCount = ftbVar.getChildCount();
         for (int i2 = 0; i2 < childCount; i2++) {
-            vsb e = ctbVar.e(i2);
-            usb usbVar = e.b;
-            if (usbVar != null) {
-                usbVar.l((bm.M(18.0f) + (e.b() + this.f)) - this.c.getScrollX());
+            ysb e = ftbVar.e(i2);
+            xsb xsbVar = e.b;
+            if (xsbVar != null) {
+                xsbVar.l((bm.M(18.0f) + (e.b() + this.f)) - this.c.getScrollX());
                 e.b.j(e.c() + this.h);
                 e.b.i(e.j + 10);
                 e.r = i;
@@ -65,8 +65,8 @@ public final class rw extends FrameLayout implements btb, ewb {
         }
     }
 
-    @Override // btb
-    public final usb c(TL_iv.pageTableCell pagetablecell, int i) {
+    @Override // etb
+    public final xsb c(TL_iv.pageTableCell pagetablecell, int i) {
         if (pagetablecell == null) {
             return null;
         }
@@ -88,64 +88,64 @@ public final class rw extends FrameLayout implements btb, ewb {
         return o.v1;
     }
 
-    @Override // btb
+    @Override // etb
     public Paint getHeaderPaint() {
         return o.w1;
     }
 
-    @Override // btb
+    @Override // etb
     public Paint getLinePaint() {
         return o.u1;
     }
 
-    @Override // btb
+    @Override // etb
     public Paint getStripPaint() {
         return o.x1;
     }
 
-    @Override // android.view.View, mwb
+    @Override // android.view.View, owb
     public final void invalidate() {
         super.invalidate();
         this.e.invalidate();
     }
 
-    @Override // ewb
+    @Override // gwb
     public final void j(ArrayList arrayList) {
         yw ywVar = this.d;
         if (ywVar != null) {
             arrayList.add(ywVar);
         }
-        ctb ctbVar = this.e;
-        int childCount = ctbVar.getChildCount();
+        ftb ftbVar = this.e;
+        int childCount = ftbVar.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            usb usbVar = ctbVar.e(i).b;
-            if (usbVar != null) {
-                arrayList.add(usbVar);
+            xsb xsbVar = ftbVar.e(i).b;
+            if (xsbVar != null) {
+                arrayList.add(xsbVar);
             }
         }
     }
 
-    @Override // btb
-    public final void k(usb usbVar, int i) {
-        if (!(usbVar instanceof yw)) {
+    @Override // etb
+    public final void k(xsb xsbVar, int i) {
+        if (!(xsbVar instanceof yw)) {
             return;
         }
-        gp5 gp5Var = this.a;
-        if (gp5Var.F.isEmpty() || gp5Var.G == null) {
+        hp5 hp5Var = this.a;
+        if (hp5Var.F.isEmpty() || hp5Var.G == null) {
             return;
         }
-        yw ywVar = (yw) usbVar;
+        yw ywVar = (yw) xsbVar;
         String lowerCase = ywVar.d.getText().toString().toLowerCase();
         int i2 = 0;
         while (true) {
-            int indexOf = lowerCase.indexOf(gp5Var.G, i2);
+            int indexOf = lowerCase.indexOf(hp5Var.G, i2);
             if (indexOf < 0) {
                 return;
             }
-            int length = gp5Var.G.length() + indexOf;
+            int length = hp5Var.G.length() + indexOf;
             if (indexOf == 0 || bm.L1(lowerCase.charAt(indexOf - 1))) {
                 HashMap hashMap = this.b.E;
-                String str = gp5Var.G + this.s + ywVar.r + indexOf;
+                String str = hp5Var.G + this.s + ywVar.r + indexOf;
                 StaticLayout staticLayout = ywVar.d;
                 hashMap.put(str, Integer.valueOf(staticLayout.getLineTop(staticLayout.getLineForOffset(indexOf)) + i));
             }
@@ -160,12 +160,12 @@ public final class rw extends FrameLayout implements btb, ewb {
         if (ywVar != null) {
             ywVar.k(this);
         }
-        ctb ctbVar = this.e;
-        int childCount = ctbVar.getChildCount();
+        ftb ftbVar = this.e;
+        int childCount = ftbVar.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            usb usbVar = ctbVar.e(i).b;
-            if (usbVar != null) {
-                usbVar.k(this);
+            xsb xsbVar = ftbVar.e(i).b;
+            if (xsbVar != null) {
+                xsbVar.k(this);
             }
         }
     }
@@ -177,12 +177,12 @@ public final class rw extends FrameLayout implements btb, ewb {
         if (ywVar != null) {
             ywVar.h(this);
         }
-        ctb ctbVar = this.e;
-        int childCount = ctbVar.getChildCount();
+        ftb ftbVar = this.e;
+        int childCount = ftbVar.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            usb usbVar = ctbVar.e(i).b;
-            if (usbVar != null) {
-                usbVar.h(this);
+            xsb xsbVar = ftbVar.e(i).b;
+            if (xsbVar != null) {
+                xsbVar.h(this);
             }
         }
     }
@@ -193,22 +193,22 @@ public final class rw extends FrameLayout implements btb, ewb {
             return;
         }
         yw ywVar = this.d;
-        gp5 gp5Var = this.a;
+        hp5 hp5Var = this.a;
         if (ywVar != null) {
             canvas.save();
             canvas.translate(this.n, 0.0f);
-            o.s(gp5Var, canvas, this, 0);
+            o.s(hp5Var, canvas, this, 0);
             this.d.d(canvas, this);
             canvas.restore();
         }
-        o.r(canvas, gp5Var, this.s, getMeasuredHeight());
+        o.r(canvas, hp5Var, this.s, getMeasuredHeight());
     }
 
     @Override // android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(hi6.M0(2131754850, null));
+        StringBuilder sb = new StringBuilder(ii6.M0(2131754850, null));
         if (this.d != null) {
             sb.append(", ");
             sb.append(this.d.d.getText());
@@ -243,15 +243,15 @@ public final class rw extends FrameLayout implements btb, ewb {
         TL_iv.pageBlockTable pageblocktable = this.s;
         if (pageblocktable != null) {
             int i5 = pageblocktable.level;
-            gp5 gp5Var = this.a;
+            hp5 hp5Var = this.a;
             if (i5 > 0) {
                 int M2 = bm.M(i5 * 14);
                 this.f = M2;
-                M = ct8.D(gp5Var, 18.0f, M2);
+                M = dt8.D(hp5Var, 18.0f, M2);
                 this.n = M;
             } else {
                 this.f = 0;
-                gp5Var.getClass();
+                hp5Var.getClass();
                 this.n = bm.M(18.0f);
                 M = bm.M(36.0f);
             }
@@ -273,7 +273,7 @@ public final class rw extends FrameLayout implements btb, ewb {
             int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size - rwVar.f, TLObject.FLAG_30);
             qw qwVar = rwVar.c;
             qwVar.measure(makeMeasureSpec, 0);
-            i3 = ps9.v(8.0f, qwVar.getMeasuredHeight(), i4);
+            i3 = qs9.v(8.0f, qwVar.getMeasuredHeight(), i4);
             TL_iv.pageBlockTable pageblocktable3 = rwVar.s;
             if (pageblocktable3.level > 0 && !pageblocktable3.bottom) {
                 i3 += bm.M(8.0f);
@@ -290,14 +290,14 @@ public final class rw extends FrameLayout implements btb, ewb {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         rw rwVar;
         MotionEvent motionEvent2;
-        ctb ctbVar = this.e;
-        int childCount = ctbVar.getChildCount();
+        ftb ftbVar = this.e;
+        int childCount = ftbVar.getChildCount();
         int i = 0;
         while (i < childCount) {
-            vsb e = ctbVar.e(i);
-            usb usbVar = e.b;
-            if (usbVar instanceof yw) {
-                yw ywVar = (yw) usbVar;
+            ysb e = ftbVar.e(i);
+            xsb xsbVar = e.b;
+            if (xsbVar instanceof yw) {
+                yw ywVar = (yw) xsbVar;
                 qw qwVar = this.c;
                 rw rwVar2 = this;
                 MotionEvent motionEvent3 = motionEvent;
@@ -322,17 +322,17 @@ public final class rw extends FrameLayout implements btb, ewb {
     public void setBlock(TL_iv.pageBlockTable pageblocktable) {
         int i;
         this.s = pageblocktable;
-        int i2 = cyb.X5;
+        int i2 = eyb.X5;
         ((o) this.a).getClass();
-        bm.w3(this.c, cyb.v0(null, i2, false));
-        ctb ctbVar = this.e;
-        ctbVar.R.clear();
-        ctbVar.L.clear();
-        ctbVar.i();
-        ctbVar.setDrawLines(this.s.bordered);
-        ctbVar.setStriped(this.s.striped);
+        bm.w3(this.c, eyb.v0(null, i2, false));
+        ftb ftbVar = this.e;
+        ftbVar.R.clear();
+        ftbVar.L.clear();
+        ftbVar.i();
+        ftbVar.setDrawLines(this.s.bordered);
+        ftbVar.setStriped(this.s.striped);
         ay ayVar = this.b;
-        ctbVar.setRtl(ayVar != null && ayVar.H);
+        ftbVar.setRtl(ayVar != null && ayVar.H);
         if (this.s.rows.isEmpty()) {
             i = 0;
         } else {
@@ -363,14 +363,14 @@ public final class rw extends FrameLayout implements btb, ewb {
                     i9 = 1;
                 }
                 if (pagetablecell.text != null) {
-                    ctbVar.c(pagetablecell, i6, i5, i8);
+                    ftbVar.c(pagetablecell, i6, i5, i8);
                 } else {
-                    ctbVar.b(i6, i5, i8, i9);
+                    ftbVar.b(i6, i5, i8, i9);
                 }
                 i6 += i8;
             }
         }
-        ctbVar.setColumnCount(i);
+        ftbVar.setColumnCount(i);
         this.r = true;
         requestLayout();
     }

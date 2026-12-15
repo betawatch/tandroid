@@ -8,7 +8,7 @@ import android.net.Uri;
 import android.view.TextureView;
 import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public final class vn2 {
     public int a;
@@ -19,7 +19,7 @@ public final class vn2 {
     public boolean f;
     public ln2 h;
     public boolean m;
-    public dib n;
+    public gib n;
     public ValueAnimator o;
     public final /* synthetic */ wn2 p;
     public volatile long g = -1;
@@ -34,7 +34,7 @@ public final class vn2 {
         this.c = new ImageReceiver(wn2Var);
     }
 
-    public final void a(dib dibVar) {
+    public final void a(gib gibVar) {
         float f;
         un2 un2Var = this.d;
         if (un2Var != null) {
@@ -49,28 +49,28 @@ public final class vn2 {
         }
         byte b = 0;
         this.f = false;
-        this.n = dibVar;
+        this.n = gibVar;
         StringBuilder sb = new StringBuilder();
         Point point = bm.q;
         sb.append((int) Math.ceil(point.x / bm.p));
         sb.append("_");
         sb.append((int) Math.ceil(point.y / bm.p));
-        String l = o40.l(sb, (dibVar == null || !dibVar.K) ? "" : "_g", "_exif");
-        dib dibVar2 = this.n;
+        String l = o40.l(sb, (gibVar == null || !gibVar.K) ? "" : "_g", "_exif");
+        gib gibVar2 = this.n;
         wn2 wn2Var = this.p;
         ImageReceiver imageReceiver = this.c;
-        if (dibVar2 == null) {
+        if (gibVar2 == null) {
             imageReceiver.f();
-        } else if (dibVar2.K) {
-            Bitmap bitmap = dibVar2.M0;
+        } else if (gibVar2.K) {
+            Bitmap bitmap = gibVar2.M0;
             if (bitmap != null) {
                 imageReceiver.f0(bitmap);
             } else {
-                Bitmap bitmap2 = dibVar2.b1;
+                Bitmap bitmap2 = gibVar2.b1;
                 if (bitmap2 != null) {
                     imageReceiver.f0(bitmap2);
                 } else {
-                    String str = dibVar2.N;
+                    String str = gibVar2.N;
                     if (str != null) {
                         imageReceiver.e0(str, l, null, null, 0L);
                     } else {
@@ -88,9 +88,9 @@ public final class vn2 {
             this.d.preparePlayer(Uri.fromFile(this.n.L), false, 1.0f);
             un2 un2Var3 = this.d;
             if (!wn2Var.w0) {
-                dib dibVar3 = this.n;
-                if (!dibVar3.Y && wn2Var.o0) {
-                    f = dibVar3.P;
+                gib gibVar3 = this.n;
+                if (!gibVar3.Y && wn2Var.o0) {
+                    f = gibVar3.P;
                     un2Var3.setVolume(f);
                     if (wn2Var.o0 || wn2Var.r0) {
                         this.d.play();
@@ -105,7 +105,7 @@ public final class vn2 {
             }
             this.d.play();
         } else {
-            imageReceiver.e0(dibVar2.L.getAbsolutePath(), l, null, null, 0L);
+            imageReceiver.e0(gibVar2.L.getAbsolutePath(), l, null, null, 0L);
         }
         wn2Var.invalidate();
     }

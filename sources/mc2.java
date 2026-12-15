@@ -9,9 +9,9 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class mc2 extends cg9 {
+public final class mc2 extends dg9 {
     public final Context c;
     public final /* synthetic */ pc2 d;
 
@@ -20,21 +20,21 @@ public final class mc2 extends cg9 {
         this.c = context;
     }
 
-    @Override // ig9
-    public final void A(eh9 eh9Var) {
-        View view = eh9Var.a;
-        if (view instanceof eq6) {
-            ((eq6) view).a();
+    @Override // jg9
+    public final void A(fh9 fh9Var) {
+        View view = fh9Var.a;
+        if (view instanceof fq6) {
+            ((fq6) view).a();
         }
     }
 
-    @Override // cg9
-    public final boolean D(eh9 eh9Var) {
-        int i = eh9Var.f;
+    @Override // dg9
+    public final boolean D(fh9 fh9Var) {
+        int i = fh9Var.f;
         return i == 0 || i == 2;
     }
 
-    @Override // ig9
+    @Override // jg9
     public final int b() {
         pc2 pc2Var = this.d;
         if (!pc2Var.x || pc2Var.y) {
@@ -43,7 +43,7 @@ public final class mc2 extends cg9 {
         return 0;
     }
 
-    @Override // ig9
+    @Override // jg9
     public final int d(int i) {
         if (i == 0) {
             return 3;
@@ -58,32 +58,32 @@ public final class mc2 extends cg9 {
         return 0;
     }
 
-    @Override // ig9
-    public final void t(eh9 eh9Var, int i) {
+    @Override // jg9
+    public final void t(fh9 fh9Var, int i) {
         pc2 pc2Var = this.d;
         boolean z = pc2Var.s;
-        int i2 = eh9Var.f;
-        View view = eh9Var.a;
+        int i2 = fh9Var.f;
+        View view = fh9Var.a;
         if (i2 == 0) {
-            eq6 eq6Var = (eq6) view;
-            eq6Var.setTag(Integer.valueOf(i));
+            fq6 fq6Var = (fq6) view;
+            fq6Var.setTag(Integer.valueOf(i));
             TLRPC.Chat chat = (TLRPC.Chat) pc2Var.w.get(i - pc2Var.H);
             String K = bf2.K(chat, false);
-            eq6Var.c(chat, null, TextUtils.isEmpty(K) ? null : o40.j("@", K), (i == pc2Var.I - 1 && pc2Var.h.linked_chat_id == 0) ? false : true);
+            fq6Var.c(chat, null, TextUtils.isEmpty(K) ? null : o40.j("@", K), (i == pc2Var.I - 1 && pc2Var.h.linked_chat_id == 0) ? false : true);
             return;
         }
         if (i2 == 1) {
-            mvb mvbVar = (mvb) view;
+            ovb ovbVar = (ovb) view;
             if (i == pc2Var.M) {
-                mvbVar.setText(hi6.M0(2131752263, null));
+                ovbVar.setText(ii6.M0(2131752263, null));
                 return;
             } else {
                 if (i == pc2Var.K) {
                     if (z) {
-                        mvbVar.setText(hi6.M0(2131751346, null));
+                        ovbVar.setText(ii6.M0(2131751346, null));
                         return;
                     } else {
-                        mvbVar.setText(hi6.M0(2131751342, null));
+                        ovbVar.setText(ii6.M0(2131751342, null));
                         return;
                     }
                 }
@@ -91,79 +91,79 @@ public final class mc2 extends cg9 {
             }
         }
         if (i2 == 2) {
-            bq6 bq6Var = (bq6) view;
+            cq6 cq6Var = (cq6) view;
             if (!z) {
-                int i3 = cyb.j7;
-                bq6Var.a(i3, i3);
-                bq6Var.b(R.drawable.msg_remove, 5, hi6.M0(2131751332, null), false);
+                int i3 = eyb.j7;
+                cq6Var.a(i3, i3);
+                cq6Var.b(R.drawable.msg_remove, 5, ii6.M0(2131751332, null), false);
             } else if (pc2Var.h.linked_chat_id == 0) {
-                bq6Var.a(cyb.p6, cyb.o6);
-                bq6Var.b(R.drawable.msg_groups, 5, hi6.M0(2131751344, null), true);
+                cq6Var.a(eyb.p6, eyb.o6);
+                cq6Var.b(R.drawable.msg_groups, 5, ii6.M0(2131751344, null), true);
             } else {
-                int i4 = cyb.j7;
-                bq6Var.a(i4, i4);
-                bq6Var.b(R.drawable.msg_remove, 5, hi6.M0(2131751330, null), false);
+                int i4 = eyb.j7;
+                cq6Var.a(i4, i4);
+                cq6Var.b(R.drawable.msg_remove, 5, ii6.M0(2131751330, null), false);
             }
         }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // ig9
-    public final eh9 x(ViewGroup viewGroup, int i) {
-        FrameLayout eq6Var;
+    @Override // jg9
+    public final fh9 x(ViewGroup viewGroup, int i) {
+        FrameLayout fq6Var;
         pc2 pc2Var = this.d;
         boolean z = pc2Var.s;
         if (i != 0) {
             Context context = this.c;
             if (i == 1) {
-                eq6Var = new mvb(context);
+                fq6Var = new ovb(context);
             } else if (i == 2) {
-                eq6Var = new bq6(context, null);
+                fq6Var = new cq6(context, null);
             } else if (i != 4) {
                 ic2 ic2Var = new ic2(context);
                 hc2 hc2Var = new hc2(context);
-                hc2Var.c = dlc.t0;
+                hc2Var.c = glc.t0;
                 hc2Var.setPadding(0, bm.M(12.0f), 0, bm.M(12.0f));
                 hc2Var.setOrientation(1);
                 mf0 mf0Var = new mf0(context);
                 hc2Var.a = mf0Var;
-                rh6 rh6Var = new rh6(mf0Var, "M476.1,397.4c25.8-47.2,0.3-105.9-50.9-120c-2.5-6.9-7.8-12.7-15-16.4l0.4-229.4c0-12.3-10-22.4-22.4-22.4H128.5c-12.3,0-22.4,10-22.4,22.4l-0.4,229.8v0c0,6.7,2.9,12.6,7.6,16.7c-51.6,15.9-79.2,77.2-48.1,116.4c-8.7,11.7-13.4,27.5-14,47.2c-1.7,34.5,21.6,45.8,55.9,45.8c52.3,0,99.1,4.6,105.1-36.2c16.5,0.9,7.1-37.3-6.5-53.3c18.4-22.4,18.3-52.9,4.9-78.2c-0.7-5.3-3.8-9.8-8.1-12.6c-1.5-2-1.6-2-2.1-2.7c0.2-1,1.2-11.8-3.4-20.9h138.5c-4.8,8.8-4.7,17-2.9,22.1c-5.3,4.8-6.8,12.3-5.2,17c-11.4,24.9-10,53.8,4.3,77.5c-6.8,9.7-11.2,21.7-12.6,31.6c-0.2-0.2-0.4-0.3-0.6-0.5c0.8-3.3,0.4-6.4-1.3-7.8c9.3-12.1-4.5-29.2-17-21.7c-3.8-2.8-10.6-3.2-18.1-0.5c-2.4-10.6-21.1-10.6-28.6-1c-1.3,0.3-2.9,0.8-4.5,1.9c-5.2-0.9-10.9,0.1-14.1,4.4c-6.9,3-9.5,10.4-7.8,17c-0.9,1.8-1.1,4-0.8,6.3c-1.6,1.2-2.3,3.1-2,4.9c0.1,0.6,10.4,56.6,11.2,62c0.3,1.8,1.5,3.2,3.1,3.9c8.7,3.4,12,3.8,30.1,9.4c2.7,0.8,2.4,0.8,6.7-0.1c16.4-3.5,30.2-8.9,30.8-9.2c1.6-0.6,2.7-2,3.1-3.7c0.1-0.4,6.8-36.5,10-53.2c0.9,4.2,3.3,7.3,7.4,7.5c1.2,7.8,4.4,14.5,9.5,19.9c16.4,17.3,44.9,15.7,64.9,16.1c38.3,0.8,74.5,1.5,84.4-24.4C488.9,453.5,491.3,421.3,476.1,397.4z", bm.M(104.0f), bm.M(104.0f));
-                hc2Var.b = rh6Var;
-                mf0Var.setImageDrawable(rh6Var);
-                hc2Var.addView(mf0Var, h3f.t(rv7.o1, rv7.o1, 49, 0, 2, 0, 0));
-                ic2Var.addView(hc2Var, h3f.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
+                sh6 sh6Var = new sh6(mf0Var, "M476.1,397.4c25.8-47.2,0.3-105.9-50.9-120c-2.5-6.9-7.8-12.7-15-16.4l0.4-229.4c0-12.3-10-22.4-22.4-22.4H128.5c-12.3,0-22.4,10-22.4,22.4l-0.4,229.8v0c0,6.7,2.9,12.6,7.6,16.7c-51.6,15.9-79.2,77.2-48.1,116.4c-8.7,11.7-13.4,27.5-14,47.2c-1.7,34.5,21.6,45.8,55.9,45.8c52.3,0,99.1,4.6,105.1-36.2c16.5,0.9,7.1-37.3-6.5-53.3c18.4-22.4,18.3-52.9,4.9-78.2c-0.7-5.3-3.8-9.8-8.1-12.6c-1.5-2-1.6-2-2.1-2.7c0.2-1,1.2-11.8-3.4-20.9h138.5c-4.8,8.8-4.7,17-2.9,22.1c-5.3,4.8-6.8,12.3-5.2,17c-11.4,24.9-10,53.8,4.3,77.5c-6.8,9.7-11.2,21.7-12.6,31.6c-0.2-0.2-0.4-0.3-0.6-0.5c0.8-3.3,0.4-6.4-1.3-7.8c9.3-12.1-4.5-29.2-17-21.7c-3.8-2.8-10.6-3.2-18.1-0.5c-2.4-10.6-21.1-10.6-28.6-1c-1.3,0.3-2.9,0.8-4.5,1.9c-5.2-0.9-10.9,0.1-14.1,4.4c-6.9,3-9.5,10.4-7.8,17c-0.9,1.8-1.1,4-0.8,6.3c-1.6,1.2-2.3,3.1-2,4.9c0.1,0.6,10.4,56.6,11.2,62c0.3,1.8,1.5,3.2,3.1,3.9c8.7,3.4,12,3.8,30.1,9.4c2.7,0.8,2.4,0.8,6.7-0.1c16.4-3.5,30.2-8.9,30.8-9.2c1.6-0.6,2.7-2,3.1-3.7c0.1-0.4,6.8-36.5,10-53.2c0.9,4.2,3.3,7.3,7.4,7.5c1.2,7.8,4.4,14.5,9.5,19.9c16.4,17.3,44.9,15.7,64.9,16.1c38.3,0.8,74.5,1.5,84.4-24.4C488.9,453.5,491.3,421.3,476.1,397.4z", bm.M(104.0f), bm.M(104.0f));
+                hc2Var.b = sh6Var;
+                mf0Var.setImageDrawable(sh6Var);
+                hc2Var.addView(mf0Var, j3f.t(sv7.o1, sv7.o1, 49, 0, 2, 0, 0));
+                ic2Var.addView(hc2Var, j3f.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
                 TextView textView = new TextView(context);
-                ezb.X(textView, cyb.a9, null);
+                gzb.X(textView, eyb.a9, null);
                 textView.setTextSize(1, 14.0f);
                 textView.setGravity(17);
                 if (z) {
                     TLRPC.ChatFull chatFull = pc2Var.h;
                     if (chatFull == null || chatFull.linked_chat_id == 0) {
-                        textView.setText(hi6.M0(2131751345, null));
+                        textView.setText(ii6.M0(2131751345, null));
                     } else {
                         TLRPC.Chat M0 = pc2Var.getMessagesController().M0(Long.valueOf(pc2Var.h.linked_chat_id));
                         if (M0 != null) {
-                            ps9.q("DiscussionChannelGroupSetHelp2", null, 2131751347, new Object[]{M0.title}, textView);
+                            qs9.q("DiscussionChannelGroupSetHelp2", null, 2131751347, new Object[]{M0.title}, textView);
                         }
                     }
                 } else {
                     TLRPC.Chat M02 = pc2Var.getMessagesController().M0(Long.valueOf(pc2Var.h.linked_chat_id));
                     if (M02 != null) {
-                        ps9.q("DiscussionGroupHelp", null, 2131751343, new Object[]{M02.title}, textView);
+                        qs9.q("DiscussionGroupHelp", null, 2131751343, new Object[]{M02.title}, textView);
                     }
                 }
-                ic2Var.addView(textView, h3f.d(-1, -2.0f, 51, 52.0f, 143.0f, 52.0f, 18.0f));
+                ic2Var.addView(textView, j3f.d(-1, -2.0f, 51, 52.0f, 143.0f, 52.0f, 18.0f));
                 ic2Var.setTag(-33024);
-                eq6Var = ic2Var;
+                fq6Var = ic2Var;
             } else {
                 TLRPC.Chat chat = z ? (TLRPC.Chat) pc2Var.w.get(0) : pc2Var.f;
                 lc2 lc2Var = new lc2(this, context, chat, chat);
                 pc2Var.E = lc2Var;
-                eq6Var = lc2Var;
+                fq6Var = lc2Var;
             }
         } else {
-            eq6Var = new eq6(this.c, 6, 2, false, null);
+            fq6Var = new fq6(this.c, 6, 2, false, null);
         }
-        return new nf9(eq6Var);
+        return new of9(fq6Var);
     }
 }

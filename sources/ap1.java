@@ -10,7 +10,7 @@ import java.util.function.ToIntFunction;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ap1 implements ToIntFunction {
     public final /* synthetic */ byte a;
@@ -32,7 +32,7 @@ public final /* synthetic */ class ap1 implements ToIntFunction {
                 RectF rectF = ProfileActivity.s7;
                 return ((Integer) ((ArrayList) obj2).get(((Integer) obj).intValue())).intValue();
             case 2:
-                return ((SpannableStringBuilder) obj2).getSpanStart((zt9) obj);
+                return ((SpannableStringBuilder) obj2).getSpanStart((au9) obj);
             default:
                 return ((int[]) ((IdentityHashMap) obj2).get((TL_iv.pageTableCell) obj))[1];
         }

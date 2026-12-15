@@ -23,7 +23,7 @@ import android.view.View;
 import android.view.animation.LinearInterpolator;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public class io extends Drawable {
     public static final LinearInterpolator d0 = new LinearInterpolator();
@@ -96,7 +96,7 @@ public class io extends Drawable {
         this.y = -1.0f;
         this.z = 0.3f;
         this.B = 0.0f;
-        this.C = rv7.d4;
+        this.C = sv7.d4;
         this.D = new Rect();
         this.T = true;
         this.U = true;
@@ -275,7 +275,7 @@ public class io extends Drawable {
             RectF rectF = bm.P;
             rectF.set(rect);
             rectF.right -= this.O;
-            canvas.saveLayerAlpha(rectF, rv7.d4, 31);
+            canvas.saveLayerAlpha(rectF, sv7.d4, 31);
         }
         canvas.save();
         canvas.translate(rect.left, rect.top);

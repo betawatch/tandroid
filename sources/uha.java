@@ -1,25 +1,7 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class uha {
-    public float[] a;
-    public Bitmap g;
-    public g55 h;
-    public Bitmap i;
-    public boolean j;
-    public int m;
-    public Bitmap n;
-    public Canvas o;
-    public final h55 b = new h55();
-    public final i55 c = new i55();
-    public final i55 d = new i55();
-    public final Paint e = new Paint(2);
-    public final Paint f = new Paint(5);
-    public float k = 1.0f;
-    public int l = -1;
+public final /* synthetic */ class uha {
+    public final /* synthetic */ wha a;
 }

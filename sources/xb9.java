@@ -1,44 +1,79 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class xb9 {
-    public final zy4 a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
+import android.media.Rating;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public xb9(zy4 zy4Var, String str, Object[] objArr) {
-        this.a = zy4Var;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 < 55296) {
-                this.d = i | (charAt2 << i2);
-                return;
-            } else {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
-            }
-        }
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class xb9 implements Parcelable {
+    public static final Parcelable.Creator<xb9> CREATOR = new r37((byte) 12);
+    public final int a;
+    public final float b;
+    public Rating c;
+
+    public xb9(int i, float f) {
+        this.a = i;
+        this.b = f;
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
+    public static xb9 c(float f) {
+        if (f >= 0.0f && f <= 100.0f) {
+            return new xb9(6, f);
         }
-        return (i & 4) == 4 ? 3 : 2;
+        lqd.c("Rating", "Invalid percentage-based rating value");
+        return null;
+    }
+
+    public static xb9 d(float f, int i) {
+        float f2;
+        if (i == 3) {
+            f2 = 3.0f;
+        } else if (i == 4) {
+            f2 = 4.0f;
+        } else {
+            if (i != 5) {
+                lqd.c("Rating", "Invalid rating style (" + i + ") for a star rating");
+                return null;
+            }
+            f2 = 5.0f;
+        }
+        if (f >= 0.0f && f <= f2) {
+            return new xb9(i, f);
+        }
+        lqd.c("Rating", "Trying to set out of range star-based rating");
+        return null;
+    }
+
+    public final float a() {
+        int i = this.a;
+        if ((i == 3 || i == 4 || i == 5) && b()) {
+            return this.b;
+        }
+        return -1.0f;
+    }
+
+    public final boolean b() {
+        return this.b >= 0.0f;
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return this.a;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Rating:style=");
+        sb.append(this.a);
+        sb.append(" rating=");
+        float f = this.b;
+        sb.append(f < 0.0f ? "unrated" : String.valueOf(f));
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeFloat(this.b);
     }
 }

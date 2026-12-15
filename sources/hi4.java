@@ -1,120 +1,74 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class hi4 extends bi4 {
-    public final /* synthetic */ ii4 F;
+public final class hi4 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ EditTextBoldCursor c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hi4(ii4 ii4Var, Activity activity, e eVar) {
-        super(activity);
-        this.F = ii4Var;
-        this.E = new float[2];
-        this.r = eVar;
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.a = frameLayout;
-        int M = bm.M(8.0f);
-        int i = cyb.Y6;
-        int v0 = cyb.v0(null, i, false);
-        int v02 = cyb.v0(null, i, false);
-        int i2 = cyb.c6;
-        int s = cyb.s(v02, cyb.v0(null, i2, false));
-        Drawable g0 = cyb.g0(M, M, M, M, v0, s, s);
-        azb M2 = ezb.M(i);
-        azb p = ezb.p(i, i2);
-        frameLayout.setBackground(g0);
-        ezb.j(frameLayout, g0, M2, p, null);
-        frameLayout.setOnClickListener(new yh4(this, (byte) 0));
-        addView(frameLayout, h3f.d(-1, 48.0f, 55, 22.0f, 9.0f, 22.0f, 0.0f));
-        vva vvaVar = new vva(activity);
-        this.b = vvaVar;
-        vvaVar.setTextSize(16);
-        int i3 = cyb.A6;
-        ezb.W(vvaVar, i3, null);
-        SpannableString spannableString = new SpannableString("t.me/folder/N3k/dImA/bIo");
-        vwb vwbVar = new vwb();
-        vwbVar.a |= 256;
-        spannableString.setSpan(new wwb(vwbVar, 0), 0, spannableString.length(), 33);
-        vvaVar.l(spannableString, false);
-        vvaVar.setAlpha(1.0f);
-        frameLayout.addView(vvaVar, h3f.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
-        vva vvaVar2 = new vva(activity);
-        this.c = vvaVar2;
-        vvaVar2.setTextSize(16);
-        ezb.W(vvaVar2, i3, null);
-        vvaVar2.l(spannableString, false);
-        vvaVar2.setAlpha(0.0f);
-        frameLayout.addView(vvaVar2, h3f.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
-        ImageView imageView = new ImageView(activity);
-        this.d = imageView;
-        imageView.setImageDrawable(getContext().getResources().getDrawable(R.drawable.ic_ab_other));
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        ezb.s(imageView, cyb.l5, null, PorterDuff.Mode.SRC_IN);
-        imageView.setAlpha(0.0f);
-        imageView.setVisibility(8);
-        imageView.setContentDescription(hi6.M0(2131754834, null));
-        imageView.setOnClickListener(new yh4(this, (byte) 1));
-        frameLayout.addView(imageView, h3f.d(40, 40.0f, 21, 4.0f, 4.0f, 4.0f, 4.0f));
-        ai4 ai4Var = new ai4(activity);
-        this.e = ai4Var;
-        addView(ai4Var, h3f.d(-1, 42.0f, 55, 22.0f, 69.0f, 22.0f, 0.0f));
-        ac acVar = new ac(activity, (byte) 19);
-        this.f = acVar;
-        acVar.setGravity(17);
-        int i4 = cyb.Bi;
-        ezb.X(acVar, i4, null);
-        acVar.setBackground(cyb.V(822083583, 8, 8));
-        acVar.setTypeface(bm.o());
-        acVar.setTextSize(14.0f);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "..").setSpan(new ip2(0, activity.getDrawable(R.drawable.msg_copy_filled)), 0, 1, 0);
-        spannableStringBuilder.setSpan(new ii3(bm.M(8.0f)), 1, 2, 0);
-        spannableStringBuilder.append((CharSequence) hi6.M0(2131748644, null));
-        spannableStringBuilder.append((CharSequence) ".").setSpan(new ii3(bm.M(5.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-        acVar.setText(spannableStringBuilder);
-        acVar.setOnClickListener(new yh4(this, (byte) 2));
-        acVar.setAlpha(0.0f);
-        acVar.setVisibility(8);
-        ai4Var.addView(acVar, h3f.e(-1, -1, 3));
-        ac acVar2 = new ac(activity, (byte) 20);
-        this.h = acVar2;
-        acVar2.setGravity(17);
-        ezb.X(acVar2, i4, null);
-        acVar2.setBackground(cyb.V(822083583, 8, 8));
-        acVar2.setTypeface(bm.o());
-        acVar2.setTextSize(14.0f);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-        spannableStringBuilder2.append((CharSequence) "..").setSpan(new ip2(0, activity.getDrawable(R.drawable.msg_share_filled)), 0, 1, 0);
-        spannableStringBuilder2.setSpan(new ii3(bm.M(8.0f)), 1, 2, 0);
-        spannableStringBuilder2.append((CharSequence) hi6.M0(2131748643, null));
-        spannableStringBuilder2.append((CharSequence) ".").setSpan(new ii3(bm.M(5.0f)), spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), 0);
-        acVar2.setText(spannableStringBuilder2);
-        acVar2.setOnClickListener(new yh4(this, (byte) 3));
-        acVar2.setAlpha(0.0f);
-        acVar2.setVisibility(8);
-        ai4Var.addView(acVar2, h3f.e(-1, -1, 5));
-        TextView textView = new TextView(activity);
-        this.n = textView;
-        textView.setGravity(17);
-        ezb.X(textView, i4, null);
-        textView.setBackground(cyb.V(822083583, 8, 8));
-        textView.setTypeface(bm.o());
-        textView.setTextSize(14.0f);
-        textView.setText("Generate Invite Link");
-        textView.setOnClickListener(new f20(this, (byte) 6));
-        textView.setAlpha(1.0f);
-        textView.setVisibility(0);
-        ai4Var.addView(textView, h3f.c(-1.0f, -1));
+    public /* synthetic */ hi4(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.c = editTextBoldCursor;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        switch (b) {
+            case 0:
+                if (!this.b && editable.length() > 32) {
+                    this.b = true;
+                    editable.delete(32, editable.length());
+                    bm.C3(editTextBoldCursor);
+                    try {
+                        editTextBoldCursor.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    this.b = false;
+                    break;
+                }
+                break;
+            default:
+                if (!this.b && editable.length() > 40) {
+                    this.b = true;
+                    editable.delete(40, editable.length());
+                    bm.C3(editTextBoldCursor);
+                    try {
+                        editTextBoldCursor.performHapticFeedback(3, 2);
+                    } catch (Exception unused2) {
+                    }
+                    this.b = false;
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

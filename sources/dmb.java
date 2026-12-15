@@ -1,15 +1,58 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class dmb extends cp5 {
-    public final /* synthetic */ nmb S0;
+public final class dmb implements a31 {
+    public final float[] a = new float[2];
+    public final /* synthetic */ emb b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dmb(nmb nmbVar, int i, Context context, nmb nmbVar2, s83 s83Var) {
-        super(i, context, nmbVar2, s83Var);
-        this.S0 = nmbVar;
+    public dmb(emb embVar) {
+        this.b = embVar;
+    }
+
+    @Override // a31
+    public final boolean a() {
+        return true;
+    }
+
+    @Override // a31
+    public final boolean d() {
+        return true;
+    }
+
+    @Override // a31
+    public final int e(int i) {
+        qmb qmbVar = this.b.j0;
+        ff8 w = qmbVar.w();
+        if (w == null) {
+            return 0;
+        }
+        le8 le8Var = w.D0;
+        emb embVar = qmbVar.s;
+        float[] fArr = this.a;
+        bm.s1(le8Var, embVar, fArr);
+        return (int) (r3.getMeasuredHeight() - (fArr[1] + le8Var.getMeasuredHeight()));
+    }
+
+    @Override // a31
+    public final boolean f(int i) {
+        return false;
+    }
+
+    @Override // a31
+    public final int h(int i) {
+        return 0;
+    }
+
+    @Override // a31
+    public final void b(float f) {
+    }
+
+    @Override // a31
+    public final void c(e41 e41Var) {
+    }
+
+    @Override // a31
+    public final void g(e41 e41Var) {
     }
 }

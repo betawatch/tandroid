@@ -1,61 +1,104 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class kx4 {
-    public static final v23 k = new v23((byte) 21);
-    public final int a;
-    public final int b;
-    public final boolean c;
+import android.content.Context;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class kx4 extends LinearLayout {
+    public final o61 a;
+    public final o61 b;
+    public final o61 c;
     public final long d;
-    public final String e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final long j;
 
-    public kx4(int i, int i2, int i3, int i4, int i5, int i6, long j, long j2, String str, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = z;
-        this.d = j;
-        this.e = str;
-        this.f = i3;
-        this.g = i4;
-        this.h = i5;
-        this.i = i6;
-        this.j = j2;
-    }
-
-    public static int a(kx4 kx4Var, kx4 kx4Var2) {
-        long j = kx4Var.d;
-        long j2 = kx4Var2.d;
-        if (j != j2) {
-            return j > j2 ? -1 : 1;
+    public kx4(Context context, int i) {
+        super(context);
+        TLRPC.TL_emojiList a = zc0.a(i);
+        setOrientation(1);
+        mf0 mf0Var = new mf0(context);
+        mf0Var.setImageDrawable(new eb9(R.raw.utyan_gallery, bm.M(110.0f), bm.M(110.0f)));
+        if (!bm.R1()) {
+            addView(mf0Var, j3f.r(sv7.u1, sv7.u1, 49));
         }
-        boolean z = kx4Var.c;
-        return z != kx4Var2.c ? z ? 1 : -1 : Integer.compare(kx4Var2.a, kx4Var.a);
-    }
-
-    public final long b() {
-        return (this.c ? 4294967296L : 0L) | (this.a & 4294967295L);
-    }
-
-    public final boolean c(kx4 kx4Var) {
-        if (this.a != kx4Var.a || this.c != kx4Var.c || this.b != kx4Var.b || this.d != kx4Var.d || this.f != kx4Var.f || this.g != kx4Var.g || this.h != kx4Var.h || this.i != kx4Var.i || this.j != kx4Var.j) {
-            return false;
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 20.0f);
+        gzb.X(textView, eyb.A6, null);
+        textView.setGravity(1);
+        textView.setText(ii6.M0(2131750434, null));
+        textView.setTypeface(bm.o());
+        addView(textView, j3f.t(-2, -2, 49, 0, 15, 0, 7));
+        TextView textView2 = new TextView(context);
+        textView2.setTextSize(1, 14.0f);
+        gzb.X(textView2, eyb.W6, null);
+        textView2.setGravity(1);
+        textView2.setText(ii6.M0(glc.h(i).p() ? 2131750429 : 2131750430, null));
+        textView2.setMaxWidth(bm.M(260.0f));
+        textView2.setLineSpacing(bm.M(2.0f), 1.0f);
+        addView(textView2, j3f.t(-2, -2, 49, 0, 0, 0, 14));
+        o61 o61Var = new o61(null, context, true);
+        this.a = o61Var;
+        o61Var.f();
+        o61Var.i(ii6.M0(2131750433, null), false, true);
+        addView(o61Var, j3f.r(-2, 44, 49));
+        o61 o61Var2 = new o61(null, context, false);
+        this.b = o61Var2;
+        o61Var2.f();
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
+        spannableStringBuilder.setSpan(new ip2(R.drawable.outline_attach_camera_24, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) ii6.M0(2131750431, null));
+        o61Var2.i(spannableStringBuilder, false, true);
+        addView(o61Var2, j3f.t(-2, 44, 49, 0, 8, 0, 0));
+        o61 o61Var3 = new o61(null, context, false);
+        this.c = o61Var3;
+        o61Var3.f();
+        o61Var3.setVisibility(8);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("c");
+        ArrayList<Long> arrayList = a.document_id;
+        if (arrayList == null || arrayList.isEmpty()) {
+            this.d = 0L;
+        } else {
+            long longValue = a.document_id.get(0).longValue();
+            this.d = longValue;
+            spannableStringBuilder2.setSpan(new bn(longValue, (Paint.FontMetricsInt) null), 0, 1, 33);
+            spannableStringBuilder2.append((CharSequence) "  ");
         }
-        String str = kx4Var.e;
-        String str2 = this.e;
-        return str2 == null ? str == null : str2.equals(str);
+        spannableStringBuilder2.append((CharSequence) ii6.M0(2131743355, null));
+        o61Var3.i(spannableStringBuilder2, false, true);
+        addView(o61Var3, j3f.t(-2, 44, 49, 0, 1, 0, 0));
     }
 
-    public final boolean d(kx4 kx4Var) {
-        return this.a == kx4Var.a && this.c == kx4Var.c;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_31);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(bm.M(44.0f), TLObject.FLAG_30);
+        o61 o61Var = this.a;
+        o61Var.setUseWrapContent(true);
+        o61 o61Var2 = this.b;
+        o61Var2.setUseWrapContent(true);
+        o61 o61Var3 = this.c;
+        o61Var3.setUseWrapContent(true);
+        o61Var.measure(makeMeasureSpec, makeMeasureSpec2);
+        o61Var2.measure(makeMeasureSpec, makeMeasureSpec2);
+        o61Var3.measure(makeMeasureSpec, makeMeasureSpec2);
+        o61Var.setUseWrapContent(false);
+        o61Var2.setUseWrapContent(false);
+        o61Var3.setUseWrapContent(false);
+        int max = Math.max(Math.max(o61Var.getMeasuredWidth(), o61Var2.getMeasuredWidth()), o61Var3.getMeasuredWidth());
+        o61Var.getLayoutParams().width = bm.M(80.0f) + max;
+        o61Var2.getLayoutParams().width = bm.M(80.0f) + max;
+        o61Var3.getLayoutParams().width = bm.M(80.0f) + max;
+        super.onMeasure(i, i2);
     }
 
-    public final String toString() {
-        return (this.c ? "v" : "p") + this.a + "@" + this.d;
+    public void setUseAnEmojiVisible(boolean z) {
+        this.c.setVisibility(z ? 0 : 8);
     }
 }

@@ -1,121 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.MenuItem;
-import android.view.SubMenu;
-import android.view.View;
+import android.os.SystemClock;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class bob extends k87 implements SubMenu {
-    public final o87 A;
-    public final k87 z;
+public final class bob {
+    public final int a;
+    public Object b;
+    public int c;
+    public int d;
+    public boolean e;
+    public long f;
+    public final /* synthetic */ za0 g;
 
-    public bob(Context context, k87 k87Var, o87 o87Var) {
-        super(context);
-        this.z = k87Var;
-        this.A = o87Var;
+    public bob(za0 za0Var, int i) {
+        this.g = za0Var;
+        this.a = i;
     }
 
-    @Override // k87
-    public final boolean d(o87 o87Var) {
-        return this.z.d(o87Var);
-    }
-
-    @Override // k87
-    public final boolean e(k87 k87Var, MenuItem menuItem) {
-        return super.e(k87Var, menuItem) || this.z.e(k87Var, menuItem);
-    }
-
-    @Override // k87
-    public final boolean f(o87 o87Var) {
-        return this.z.f(o87Var);
-    }
-
-    @Override // android.view.SubMenu
-    public final MenuItem getItem() {
-        return this.A;
-    }
-
-    @Override // k87
-    public final String j() {
-        int i = this.A.a;
-        if (i == 0) {
-            return null;
+    public final void a() {
+        long duration;
+        za0 za0Var = this.g;
+        g2c g2cVar = (g2c) za0Var.e;
+        crb crbVar = (crb) za0Var.f;
+        r94 r94Var = (r94) za0Var.a;
+        j2c y0 = r94Var.y0();
+        Object l = y0.p() ? null : y0.l(r94Var.A());
+        int k0 = r94Var.k0();
+        int L = r94Var.L();
+        long n = r94Var.n();
+        if (l == null || k0 != -1) {
+            duration = k0 != -1 ? r94Var.getDuration() : -9223372036854775807L;
+        } else {
+            y0.g(l, g2cVar);
+            n -= pmc.i0(g2cVar.e);
+            duration = pmc.i0(g2cVar.d);
         }
-        return ps9.j(i, "android:menu:actionviewstates:");
-    }
-
-    @Override // k87
-    public final k87 k() {
-        return this.z.k();
-    }
-
-    @Override // k87
-    public final boolean m() {
-        return this.z.m();
-    }
-
-    @Override // k87
-    public final boolean n() {
-        return this.z.n();
-    }
-
-    @Override // k87
-    public final boolean o() {
-        return this.z.o();
-    }
-
-    @Override // k87, android.view.Menu
-    public final void setGroupDividerEnabled(boolean z) {
-        this.z.setGroupDividerEnabled(z);
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderIcon(Drawable drawable) {
-        u(0, null, 0, drawable, null);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderTitle(CharSequence charSequence) {
-        u(0, charSequence, 0, null, null);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderView(View view) {
-        u(0, null, 0, null, view);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setIcon(Drawable drawable) {
-        this.A.setIcon(drawable);
-        return this;
-    }
-
-    @Override // k87, android.view.Menu
-    public final void setQwertyMode(boolean z) {
-        this.z.setQwertyMode(z);
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setIcon(int i) {
-        this.A.setIcon(i);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderIcon(int i) {
-        u(0, null, i, null, null);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderTitle(int i) {
-        u(i, null, 0, null, null);
-        return this;
+        boolean k = r94Var.k();
+        if (!k || duration == -9223372036854775807L || n < duration) {
+            crbVar.g(3);
+            if (k && duration != -9223372036854775807L) {
+                crbVar.a.sendEmptyMessageDelayed(3, (int) Math.ceil((duration - n) / r94Var.e().a));
+            }
+            this.e = false;
+            return;
+        }
+        ((arb) za0Var.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = this.e;
+        int i = this.a;
+        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
+            if (elapsedRealtime - this.f >= i) {
+                ((m94) za0Var.c).a.t1(new d94(2, new dob(3, i), 1003));
+                return;
+            }
+            return;
+        }
+        this.e = true;
+        this.f = elapsedRealtime;
+        this.b = l;
+        this.c = k0;
+        this.d = L;
+        crbVar.g(3);
+        crbVar.a.sendEmptyMessageDelayed(3, i);
     }
 }

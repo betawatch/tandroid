@@ -1,38 +1,22 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class dhd extends c4 {
-    public static final Parcelable.Creator<dhd> CREATOR = new rgd((byte) 4);
-    public final int a;
-    public final String b;
-    public final long c;
-    public final int d;
-    public final boolean e;
+public final class dhd extends cff {
+    public final WeakReference a;
 
-    public dhd(int i, int i2, long j, String str, boolean z) {
-        this.a = i;
-        this.b = str;
-        this.c = j;
-        this.d = i2;
-        this.e = z;
+    public dhd(ehd ehdVar) {
+        this.a = new WeakReference(ehdVar);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        m9f.l(parcel, 2, this.b);
-        m9f.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        m9f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        m9f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        m9f.s(parcel, r);
+    @Override // cff
+    public final void a() {
+        ehd ehdVar = (ehd) this.a.get();
+        if (ehdVar == null) {
+            return;
+        }
+        ehdVar.j();
     }
 }

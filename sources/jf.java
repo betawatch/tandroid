@@ -5,7 +5,7 @@ import android.content.Intent;
 import android.net.Uri;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jf implements vd {
     public final /* synthetic */ byte a;
@@ -28,7 +28,7 @@ public final /* synthetic */ class jf implements vd {
                     activity.startActivity(intent);
                     break;
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                     return;
                 }
             case 1:
@@ -38,7 +38,7 @@ public final /* synthetic */ class jf implements vd {
                     activity.startActivity(intent2);
                     break;
                 } catch (Exception e2) {
-                    bg4.g(e2, true);
+                    cg4.g(e2, true);
                     return;
                 }
             case 2:
@@ -48,7 +48,7 @@ public final /* synthetic */ class jf implements vd {
                     activity.startActivity(intent3);
                     break;
                 } catch (Exception e3) {
-                    bg4.g(e3, true);
+                    cg4.g(e3, true);
                     return;
                 }
             case 3:
@@ -58,7 +58,7 @@ public final /* synthetic */ class jf implements vd {
                     activity.startActivity(intent4);
                     break;
                 } catch (Exception e4) {
-                    bg4.g(e4, true);
+                    cg4.g(e4, true);
                     return;
                 }
             default:

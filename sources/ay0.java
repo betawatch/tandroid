@@ -17,18 +17,18 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class ay0 implements cw0 {
     public boolean a;
     public final /* synthetic */ Context b;
-    public final /* synthetic */ yxb c;
+    public final /* synthetic */ ayb c;
     public final /* synthetic */ fy0 d;
 
-    public ay0(fy0 fy0Var, Context context, yxb yxbVar) {
+    public ay0(fy0 fy0Var, Context context, ayb aybVar) {
         this.d = fy0Var;
         this.b = context;
-        this.c = yxbVar;
+        this.c = aybVar;
     }
 
     @Override // cw0
@@ -45,10 +45,10 @@ public final class ay0 implements cw0 {
     @Override // cw0
     public final void a() {
         fy0 fy0Var = this.d;
-        TLRPC.User X1 = lj7.s1(fy0Var.I).X1(Long.valueOf(fy0Var.J));
-        u37 u37Var = new u37((byte) 9, false);
-        u37Var.b = new yx0(this, (byte) 0);
-        e41 V = new m41(fy0Var.r0, fy0Var.G).V(Arrays.asList(X1), bm.V2(hi6.a0(null, null, 2131753074, rlc.r(X1))), null, u37Var);
+        TLRPC.User X1 = mj7.s1(fy0Var.I).X1(Long.valueOf(fy0Var.J));
+        v37 v37Var = new v37((byte) 9, false);
+        v37Var.b = new yx0(this, (byte) 0);
+        e41 V = new m41(fy0Var.r0, fy0Var.G).V(Arrays.asList(X1), bm.V2(ii6.a0(null, null, 2131753074, tlc.r(X1))), null, v37Var);
         V.j = 5000;
         V.k(true);
     }
@@ -73,7 +73,7 @@ public final class ay0 implements cw0 {
     @Override // cw0
     public final void d(TLRPC.Document document) {
         fy0 fy0Var = this.d;
-        new m41(fy0Var.r0, fy0Var.G).q(document, hi6.M0(2131753062, null)).k(true);
+        new m41(fy0Var.r0, fy0Var.G).q(document, ii6.M0(2131753062, null)).k(true);
     }
 
     @Override // cw0
@@ -84,7 +84,7 @@ public final class ay0 implements cw0 {
         }
         this.a = true;
         TLRPC.TL_messages_sendWebViewData tL_messages_sendWebViewData = new TLRPC.TL_messages_sendWebViewData();
-        tL_messages_sendWebViewData.bot = lj7.s1(fy0Var.I).o1(fy0Var.J);
+        tL_messages_sendWebViewData.bot = mj7.s1(fy0Var.I).o1(fy0Var.J);
         tL_messages_sendWebViewData.random_id = Utilities.b.nextLong();
         tL_messages_sendWebViewData.button_text = fy0Var.O;
         tL_messages_sendWebViewData.data = str;
@@ -95,7 +95,7 @@ public final class ay0 implements cw0 {
     public final void f(ArrayList arrayList) {
         int size = arrayList.size();
         fy0 fy0Var = this.d;
-        new m41(fy0Var.r0, fy0Var.G).Q(R.raw.forward, 36, bm.V2(size == 1 ? hi6.a0(null, null, 2131752948, lj7.s1(fy0Var.I).A1(((Long) arrayList.get(0)).longValue(), false)) : hi6.G(arrayList.size(), "BotSharedToMany", new Object[0]))).k(true);
+        new m41(fy0Var.r0, fy0Var.G).Q(R.raw.forward, 36, bm.V2(size == 1 ? ii6.a0(null, null, 2131752948, mj7.s1(fy0Var.I).A1(((Long) arrayList.get(0)).longValue(), false)) : ii6.G(arrayList.size(), "BotSharedToMany", new Object[0]))).k(true);
     }
 
     @Override // cw0
@@ -118,7 +118,7 @@ public final class ay0 implements cw0 {
         if (fy0Var.o()) {
             return false;
         }
-        return py6.d0(fy0Var.I).l(fy0Var.J) || lj7.s1(fy0Var.I).V3.contains(Long.valueOf(fy0Var.J));
+        return qy6.d0(fy0Var.I).l(fy0Var.J) || mj7.s1(fy0Var.I).V3.contains(Long.valueOf(fy0Var.J));
     }
 
     @Override // cw0
@@ -193,12 +193,12 @@ public final class ay0 implements cw0 {
             bm.w1(ey0Var);
             de deVar = new de(3, null, fy0Var.getContext());
             deVar.r(150L);
-            d7b.v(fy0Var.I, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new fd(deVar, (byte) 4), new y0(this, str, (byte) 8));
+            e7b.v(fy0Var.I, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new fd(deVar, (byte) 4), new y0(this, str, (byte) 8));
             return;
         }
         if (tLObject instanceof TLRPC.PaymentForm) {
             TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject;
-            lj7.s1(fy0Var.I).k4(paymentForm.users, false);
+            mj7.s1(fy0Var.I).k4(paymentForm.users, false);
             pVar = new p(paymentForm, null, str, lastFragment);
         } else if (tLObject instanceof TLRPC.PaymentReceipt) {
             pVar = new p((TLRPC.PaymentReceipt) tLObject);
@@ -206,11 +206,11 @@ public final class ay0 implements cw0 {
         if (pVar != null) {
             wx0Var.d(wx0Var.getTopActionBarOffsetY() + (-wx0Var.getOffsetY()));
             bm.w1(ey0Var);
-            y28 y28Var = new y28(this.b);
-            y28Var.show();
-            pVar.a1 = new cf((Object) this, (Object) y28Var, (Object) str, (byte) 7);
+            z28 z28Var = new z28(this.b);
+            z28Var.show();
+            pVar.a1 = new cf((Object) this, (Object) z28Var, (Object) str, (byte) 7);
             pVar.Z0 = this.c;
-            y28Var.c(pVar);
+            z28Var.c(pVar);
         }
     }
 
@@ -297,7 +297,7 @@ public final class ay0 implements cw0 {
             if (activity instanceof LaunchActivity) {
                 e lastFragment = ((LaunchActivity) activity).N().getLastFragment();
                 if (lastFragment instanceof gw1) {
-                    ((gw1) lastFragment).a0.setFieldText("@" + rlc.p(user) + " " + str);
+                    ((gw1) lastFragment).a0.setFieldText("@" + tlc.p(user) + " " + str);
                     fy0Var.m(false);
                     return;
                 }
@@ -316,33 +316,33 @@ public final class ay0 implements cw0 {
         bundle.putBoolean("allowBots", arrayList.contains("bots"));
         om3 om3Var = new om3(bundle);
         bm.w1(fy0Var.f);
-        y28 y28Var = new y28(this.b);
-        om3Var.E2 = new mu((Object) this, (Object) user, (Object) y28Var, str, (byte) 2);
-        y28Var.show();
-        y28Var.c(om3Var);
+        z28 z28Var = new z28(this.b);
+        om3Var.E2 = new mu((Object) this, (Object) user, (Object) z28Var, str, (byte) 2);
+        z28Var.show();
+        z28Var.c(om3Var);
     }
 
     @Override // cw0
     public final void w(boolean z) {
         fy0 fy0Var = this.d;
-        yxb yxbVar = fy0Var.G;
+        ayb aybVar = fy0Var.G;
         FrameLayout frameLayout = fy0Var.r0;
-        TLRPC.User X1 = lj7.s1(fy0Var.I).X1(Long.valueOf(fy0Var.J));
+        TLRPC.User X1 = mj7.s1(fy0Var.I).X1(Long.valueOf(fy0Var.J));
         byte b = 1;
         if (z) {
-            u37 u37Var = new u37((byte) 9, false);
-            hi6.M0(2131743443, null);
-            u37Var.b = new yx0(this, b);
-            e41 V = new m41(frameLayout, yxbVar).V(Arrays.asList(X1), bm.V2(hi6.a0(null, null, 2131753032, rlc.r(X1))), null, u37Var);
+            v37 v37Var = new v37((byte) 9, false);
+            ii6.M0(2131743443, null);
+            v37Var.b = new yx0(this, b);
+            e41 V = new m41(frameLayout, aybVar).V(Arrays.asList(X1), bm.V2(ii6.a0(null, null, 2131753032, tlc.r(X1))), null, v37Var);
             V.j = 5000;
             V.k(true);
             return;
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        d37.s(null, null, 2131753034, new Object[]{rlc.r(X1)}, spannableStringBuilder);
+        e37.s(null, null, 2131753034, new Object[]{tlc.r(X1)}, spannableStringBuilder);
         spannableStringBuilder.append((CharSequence) " ");
-        spannableStringBuilder.append((CharSequence) bm.G2(bm.l2(hi6.M0(2131753033, null), new yx0(this, (byte) 2)), true));
-        e41 P = new m41(frameLayout, yxbVar).P(R.raw.error, spannableStringBuilder);
+        spannableStringBuilder.append((CharSequence) bm.G2(bm.l2(ii6.M0(2131753033, null), new yx0(this, (byte) 2)), true));
+        e41 P = new m41(frameLayout, aybVar).P(R.raw.error, spannableStringBuilder);
         P.j = 5000;
         P.k(true);
     }

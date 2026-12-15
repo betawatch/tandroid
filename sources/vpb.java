@@ -1,52 +1,40 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.view.MenuItem;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public interface vpb extends MenuItem {
-    vpb a(p87 p87Var);
+public class vpb extends pi3 {
+    public AlertDialog B0;
+    public DialogInterface.OnCancelListener C0;
+    public AlertDialog D0;
 
-    p87 b();
+    @Override // pi3
+    public final Dialog P() {
+        AlertDialog alertDialog = this.B0;
+        if (alertDialog != null) {
+            return alertDialog;
+        }
+        this.s0 = false;
+        AlertDialog alertDialog2 = this.D0;
+        if (alertDialog2 != null) {
+            return alertDialog2;
+        }
+        Context n = n();
+        l7f.h(n);
+        AlertDialog create = new AlertDialog.Builder(n).create();
+        this.D0 = create;
+        return create;
+    }
 
-    @Override // android.view.MenuItem
-    int getAlphabeticModifiers();
-
-    @Override // android.view.MenuItem
-    CharSequence getContentDescription();
-
-    @Override // android.view.MenuItem
-    ColorStateList getIconTintList();
-
-    @Override // android.view.MenuItem
-    PorterDuff.Mode getIconTintMode();
-
-    @Override // android.view.MenuItem
-    int getNumericModifiers();
-
-    @Override // android.view.MenuItem
-    CharSequence getTooltipText();
-
-    @Override // android.view.MenuItem
-    MenuItem setAlphabeticShortcut(char c, int i);
-
-    @Override // android.view.MenuItem
-    vpb setContentDescription(CharSequence charSequence);
-
-    @Override // android.view.MenuItem
-    MenuItem setIconTintList(ColorStateList colorStateList);
-
-    @Override // android.view.MenuItem
-    MenuItem setIconTintMode(PorterDuff.Mode mode);
-
-    @Override // android.view.MenuItem
-    MenuItem setNumericShortcut(char c, int i);
-
-    @Override // android.view.MenuItem
-    MenuItem setShortcut(char c, char c2, int i, int i2);
-
-    @Override // android.view.MenuItem
-    vpb setTooltipText(CharSequence charSequence);
+    @Override // pi3, android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.C0;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
+        }
+    }
 }

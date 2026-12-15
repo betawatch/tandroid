@@ -1,92 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Scope;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Set;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class rjd extends y55 {
-    public final GoogleSignInOptions F;
+public final class rjd implements xo {
+    public static final rjd c;
+    public final boolean a;
+    public final String b;
 
-    public rjd(Context context, Looper looper, gh4 gh4Var, GoogleSignInOptions googleSignInOptions, f65 f65Var, g65 g65Var) {
-        super(91, gh4Var, f65Var, g65Var, context, looper);
-        y65 y65Var;
-        Set<Scope> set = (Set) gh4Var.c;
-        if (googleSignInOptions != null) {
-            y65Var = new y65();
-            y65Var.a = new HashSet();
-            y65Var.h = new HashMap();
-            y65Var.a = new HashSet(googleSignInOptions.b);
-            y65Var.b = googleSignInOptions.e;
-            y65Var.c = googleSignInOptions.f;
-            y65Var.d = googleSignInOptions.d;
-            y65Var.e = googleSignInOptions.h;
-            y65Var.f = googleSignInOptions.c;
-            y65Var.g = googleSignInOptions.n;
-            y65Var.h = GoogleSignInOptions.c(googleSignInOptions.r);
-            y65Var.i = googleSignInOptions.s;
-        } else {
-            y65Var = new y65();
-            y65Var.a = new HashSet();
-            y65Var.h = new HashMap();
-        }
-        y65Var.i = kjd.a();
-        if (!set.isEmpty()) {
-            for (Scope scope : set) {
-                HashSet hashSet = y65Var.a;
-                hashSet.add(scope);
-                hashSet.addAll(Arrays.asList(new Scope[0]));
-            }
-        }
-        HashSet hashSet2 = y65Var.a;
-        if (hashSet2.contains(GoogleSignInOptions.F)) {
-            Scope scope2 = GoogleSignInOptions.E;
-            if (hashSet2.contains(scope2)) {
-                hashSet2.remove(scope2);
-            }
-        }
-        if (y65Var.d && (y65Var.f == null || !hashSet2.isEmpty())) {
-            hashSet2.add(GoogleSignInOptions.y);
-        }
-        this.F = new GoogleSignInOptions(3, new ArrayList(hashSet2), y65Var.f, y65Var.d, y65Var.b, y65Var.c, y65Var.e, y65Var.g, y65Var.h, y65Var.i);
+    static {
+        sgc sgcVar = new sgc((byte) 10, false);
+        sgcVar.b = Boolean.FALSE;
+        c = new rjd(sgcVar);
     }
 
-    @Override // rh0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public rjd(sgc sgcVar) {
+        this.a = ((Boolean) sgcVar.b).booleanValue();
+        this.b = (String) sgcVar.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.signin.internal.ISignInService");
-        return queryLocalInterface instanceof bkd ? (bkd) queryLocalInterface : new bkd(iBinder, "com.google.android.gms.auth.api.signin.internal.ISignInService", (byte) 2);
+        if (!(obj instanceof rjd)) {
+            return false;
+        }
+        rjd rjdVar = (rjd) obj;
+        return j6f.a(null, null) && this.a == rjdVar.a && j6f.a(this.b, rjdVar.b);
     }
 
-    @Override // rh0
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override // rh0
-    public final String l() {
-        return "com.google.android.gms.auth.api.signin.internal.ISignInService";
-    }
-
-    @Override // rh0
-    public final Intent m() {
-        return zjd.a(this.h, this.F);
-    }
-
-    @Override // rh0
-    public final String n() {
-        return "com.google.android.gms.auth.api.signin.service.START";
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
     }
 }

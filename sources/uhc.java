@@ -1,186 +1,123 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.TypefaceSpan;
-import android.text.style.UnderlineSpan;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.text.method.TransformationMethod;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class uhc implements tob {
-    public final s68 a = new s68();
-    public final boolean b;
-    public final int c;
-    public final int d;
-    public final String e;
-    public final float f;
-    public final int h;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class uhc implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vhc b;
 
-    public uhc(List list) {
-        if (list.size() != 1 || (((byte[]) list.get(0)).length != 48 && ((byte[]) list.get(0)).length != 53)) {
-            this.c = 0;
-            this.d = -1;
-            this.e = "sans-serif";
-            this.b = false;
-            this.f = 0.85f;
-            this.h = -1;
-            return;
-        }
-        byte[] bArr = (byte[]) list.get(0);
-        this.c = bArr[24];
-        this.d = ((bArr[26] & 255) << 24) | ((bArr[27] & 255) << 16) | ((bArr[28] & 255) << 8) | (bArr[29] & 255);
-        this.e = "Serif".equals(new String(bArr, 43, bArr.length - 43, StandardCharsets.UTF_8)) ? "serif" : "sans-serif";
-        int i = bArr[25] * 20;
-        this.h = i;
-        boolean z = (bArr[0] & 32) != 0;
-        this.b = z;
-        if (z) {
-            this.f = nmc.h((((bArr[10] & 255) << 8) | (bArr[11] & 255)) / i, 0.0f, 0.95f);
-        } else {
-            this.f = 0.85f;
-        }
+    public /* synthetic */ uhc(vhc vhcVar, byte b) {
+        this.a = b;
+        this.b = vhcVar;
     }
 
-    public static void a(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
-        if (i != i2) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(((i & rv7.d4) << 24) | (i >>> 8)), i3, i4, i5 | 33);
-        }
-    }
-
-    public static void b(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
-        if (i != i2) {
-            int i6 = i5 | 33;
-            boolean z = (i & 1) != 0;
-            boolean z2 = (i & 2) != 0;
-            if (z) {
-                if (z2) {
-                    spannableStringBuilder.setSpan(new StyleSpan(3), i3, i4, i6);
-                } else {
-                    spannableStringBuilder.setSpan(new StyleSpan(1), i3, i4, i6);
-                }
-            } else if (z2) {
-                spannableStringBuilder.setSpan(new StyleSpan(2), i3, i4, i6);
-            }
-            if ((i & 4) != 0) {
-                spannableStringBuilder.setSpan(new UnderlineSpan(), i3, i4, i6);
-            } else {
-                if (z || z2) {
-                    return;
-                }
-                spannableStringBuilder.setSpan(new StyleSpan(0), i3, i4, i6);
-            }
-        }
-    }
-
-    @Override // tob
-    public final /* synthetic */ job j(int i, int i2, byte[] bArr) {
-        return ps9.c(this, bArr, i2);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // tob
-    public final void m(byte[] bArr, int i, int i2, sob sobVar, ew2 ew2Var) {
-        String y;
-        int i3;
-        int i4;
-        s68 s68Var = this.a;
-        s68Var.L(i + i2, bArr);
-        s68Var.N(i);
-        int i5 = 1;
-        int i6 = 0;
-        int i7 = 2;
-        k7f.f(s68Var.a() >= 2);
-        int H = s68Var.H();
-        if (H == 0) {
-            y = "";
-        } else {
-            int i8 = s68Var.b;
-            Charset J = s68Var.J();
-            int i9 = H - (s68Var.b - i8);
-            if (J == null) {
-                J = StandardCharsets.UTF_8;
-            }
-            y = s68Var.y(i9, J);
-        }
-        if (y.isEmpty()) {
-            wu5 wu5Var = yu5.b;
-            ew2Var.accept(new k73(-9223372036854775807L, -9223372036854775807L, ii9.e));
-            return;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(y);
-        b(spannableStringBuilder, this.c, 0, 0, spannableStringBuilder.length(), 16711680);
-        a(spannableStringBuilder, this.d, -1, 0, spannableStringBuilder.length(), 16711680);
-        int length = spannableStringBuilder.length();
-        String str = this.e;
-        if (str != "sans-serif") {
-            spannableStringBuilder.setSpan(new TypefaceSpan(str), 0, length, 16711713);
-        }
-        float f = this.f;
-        while (s68Var.a() >= 8) {
-            int i10 = s68Var.b;
-            int m = s68Var.m();
-            int m2 = s68Var.m();
-            if (m2 == 1937013100) {
-                k7f.f(s68Var.a() >= i7 ? i5 : i6);
-                int H2 = s68Var.H();
-                int i11 = i6;
-                while (i11 < H2) {
-                    k7f.f(s68Var.a() >= 12 ? i5 : i6);
-                    int H3 = s68Var.H();
-                    int H4 = s68Var.H();
-                    s68Var.O(i7);
-                    int i12 = i11;
-                    int A = s68Var.A();
-                    s68Var.O(i5);
-                    int m3 = s68Var.m();
-                    if (H4 > spannableStringBuilder.length()) {
-                        StringBuilder l = ps9.l(H4, "Truncating styl end (", ") to cueText.length() (");
-                        l.append(spannableStringBuilder.length());
-                        l.append(").");
-                        jqd.f("Tx3gParser", l.toString());
-                        H4 = spannableStringBuilder.length();
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        eb9 eb9Var;
+        byte b = this.a;
+        vhc vhcVar = this.b;
+        switch (b) {
+            case 0:
+                if (vhcVar.I) {
+                    if (vhcVar.H.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
+                        bm.W3(vhcVar.H, true, 0.1f, true, true);
+                    } else if (vhcVar.H.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
+                        bm.W3(vhcVar.H, false, 0.1f, true, true);
                     }
-                    if (H3 >= H4) {
-                        jqd.f("Tx3gParser", "Ignoring styl with start (" + H3 + ") >= end (" + H4 + ").");
-                        i4 = i12;
-                    } else {
-                        i4 = i12;
-                        int i13 = H4;
-                        b(spannableStringBuilder, A, this.c, H3, i13, 0);
-                        a(spannableStringBuilder, m3, this.d, H3, i13, 0);
-                    }
-                    i11 = i4 + 1;
-                    i5 = 1;
-                    i6 = 0;
-                    i7 = 2;
                 }
-                i3 = i7;
-            } else if (m2 == 1952608120 && this.b) {
-                i3 = 2;
-                k7f.f(s68Var.a() >= 2);
-                f = nmc.h(s68Var.H() / this.h, 0.0f, 0.95f);
-            } else {
-                i3 = 2;
-            }
-            s68Var.N(i10 + m);
-            i7 = i3;
-            i5 = 1;
-            i6 = 0;
+                fva fvaVar = vhcVar.E;
+                if (fvaVar != null && vhcVar.O != 2) {
+                    fvaVar.a(!TextUtils.isEmpty(editable), true);
+                    break;
+                }
+                break;
+            default:
+                if (!vhcVar.M) {
+                    byte b2 = vhcVar.O;
+                    if (b2 == 0) {
+                        eb9 animatedDrawable = vhcVar.a.getAnimatedDrawable();
+                        if (vhcVar.n.length() <= 0) {
+                            if (animatedDrawable != vhcVar.c0[3] || vhcVar.n.getTransformationMethod() != null) {
+                                eb9[] eb9VarArr = vhcVar.c0;
+                                if (animatedDrawable != eb9VarArr[5]) {
+                                    eb9VarArr[2].L(-1);
+                                    eb9 eb9Var2 = vhcVar.c0[2];
+                                    if (animatedDrawable != eb9Var2) {
+                                        vhcVar.a.setAnimation(eb9Var2);
+                                        vhcVar.c0[2].J(49, false, false);
+                                    }
+                                    vhcVar.a.d();
+                                    break;
+                                }
+                            }
+                            vhcVar.a.setAnimation(vhcVar.c0[4]);
+                            vhcVar.c0[4].P(false, 0.0f);
+                            vhcVar.a.d();
+                            break;
+                        } else {
+                            TransformationMethod transformationMethod = vhcVar.n.getTransformationMethod();
+                            eb9[] eb9VarArr2 = vhcVar.c0;
+                            if (transformationMethod != null) {
+                                if (animatedDrawable != eb9VarArr2[3]) {
+                                    eb9 eb9Var3 = eb9VarArr2[2];
+                                    if (animatedDrawable == eb9Var3) {
+                                        if (eb9Var3.b0 < 49) {
+                                            eb9Var3.L(49);
+                                            break;
+                                        }
+                                    } else {
+                                        vhcVar.a.setAnimation(eb9Var3);
+                                        vhcVar.c0[2].L(49);
+                                        vhcVar.c0[2].P(false, 0.0f);
+                                        vhcVar.a.d();
+                                        break;
+                                    }
+                                }
+                            } else if (animatedDrawable != eb9VarArr2[3] && animatedDrawable != (eb9Var = eb9VarArr2[5])) {
+                                vhcVar.a.setAnimation(eb9Var);
+                                vhcVar.c0[5].P(false, 0.0f);
+                                vhcVar.a.d();
+                                break;
+                            }
+                        }
+                    } else if (b2 == 1) {
+                        try {
+                            vhcVar.c0[6].L((int) ((Math.min(1.0f, vhcVar.n.getLayout().getLineWidth(0) / vhcVar.n.getWidth()) * 142.0f) + 18.0f));
+                            vhcVar.a.d();
+                            break;
+                        } catch (Exception e) {
+                            cg4.g(e, true);
+                        }
+                    }
+                }
+                break;
         }
-        ew2Var.accept(new k73(-9223372036854775807L, -9223372036854775807L, yu5.u(new h73(spannableStringBuilder, null, null, null, f, 0, 0, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0))));
     }
 
-    @Override // tob
-    public final int p() {
-        return 2;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override // tob
-    public final void reset() {
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

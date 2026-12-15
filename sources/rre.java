@@ -1,44 +1,25 @@
 // default package
 
-import android.os.Parcel;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class rre extends th0 {
-    public final d9e q;
+public final class rre implements gz7 {
+    public static final rre a = new rre();
+    public static final se4 b = new se4("maxMs", o40.o(l4c.p(zxd.class, new uvd(1))));
+    public static final se4 c = new se4("minMs", o40.o(l4c.p(zxd.class, new uvd(2))));
+    public static final se4 d = new se4("avgMs", o40.o(l4c.p(zxd.class, new uvd(3))));
+    public static final se4 e = new se4("firstQuartileMs", o40.o(l4c.p(zxd.class, new uvd(4))));
+    public static final se4 f = new se4("medianMs", o40.o(l4c.p(zxd.class, new uvd(5))));
+    public static final se4 g = new se4("thirdQuartileMs", o40.o(l4c.p(zxd.class, new uvd(6))));
 
-    public rre(d9e d9eVar, nhd nhdVar) {
-        super(ll2.j, nhdVar);
-        this.q = d9eVar;
-    }
-
-    @Override // th0
-    public final void n(y55 y55Var) {
-        d9e d9eVar = this.q;
-        p2f p2fVar = (p2f) y55Var;
-        kxe kxeVar = new kxe(this);
-        try {
-            jse jseVar = d9eVar.r;
-            int c = jseVar.c();
-            byte[] bArr = new byte[c];
-            cke.b(jseVar, bArr, c);
-            d9eVar.b = bArr;
-            zkf zkfVar = (zkf) p2fVar.k();
-            Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-            int i = bwd.a;
-            obtain.writeStrongBinder(kxeVar);
-            obtain.writeInt(1);
-            d9eVar.writeToParcel(obtain, 0);
-            try {
-                zkfVar.a.transact(1, obtain, null, 1);
-            } finally {
-                obtain.recycle();
-            }
-        } catch (RuntimeException e) {
-            Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
-            o(new Status(10, "MessageProducer", null, null));
-        }
+    @Override // m64
+    public final void a(Object obj, Object obj2) {
+        vif vifVar = (vif) obj;
+        hz7 hz7Var = (hz7) obj2;
+        hz7Var.a(b, vifVar.a);
+        hz7Var.a(c, vifVar.b);
+        hz7Var.a(d, vifVar.c);
+        hz7Var.a(e, vifVar.d);
+        hz7Var.a(f, vifVar.e);
+        hz7Var.a(g, vifVar.f);
     }
 }

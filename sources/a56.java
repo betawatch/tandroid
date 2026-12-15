@@ -1,32 +1,30 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.PointF;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class a56 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ j56 b;
+public final class a56 extends udb {
+    public final /* synthetic */ k56 A0;
 
-    public /* synthetic */ a56(j56 j56Var, byte b) {
-        this.a = b;
-        this.b = j56Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a56(k56 k56Var, Context context, PointF pointF, float f, float f2, iwa iwaVar, TLRPC.Document document, Object obj) {
+        super(context, pointF, f, f2, iwaVar, document, obj);
+        this.A0 = k56Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        j56 j56Var = this.b;
-        switch (b) {
-            case 0:
-                j56Var.K1.setTranslationY(0.0f);
-                break;
-            default:
-                j56Var.N1 = false;
-                j56Var.K1.setTranslationY(0.0f);
-                j56Var.d0();
-                break;
+    @Override // udb
+    public final void q(eb9 eb9Var) {
+        PhotoViewer photoViewer = ((zk8) this.A0).U1;
+        vpc vpcVar = photoViewer.G2;
+        if (vpcVar == null) {
+            return;
         }
+        long S = vpcVar.S();
+        long j = photoViewer.t8;
+        eb9Var.Q(S - (j > 0 ? j / 1000 : 0L));
     }
 }

@@ -1,22 +1,14 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
+import androidx.car.app.model.DurationSpan;
+import j$.time.Duration;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public enum fv3 {
-    b(TimeUnit.NANOSECONDS),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(TimeUnit.MICROSECONDS),
-    c(TimeUnit.MILLISECONDS),
-    d(TimeUnit.SECONDS),
-    e(TimeUnit.MINUTES),
-    f(TimeUnit.HOURS),
-    h(TimeUnit.DAYS);
-
-    public final TimeUnit a;
-
-    fv3(TimeUnit timeUnit) {
-        this.a = timeUnit;
+public abstract class fv3 {
+    public static DurationSpan a(Duration duration) {
+        Objects.requireNonNull(duration);
+        return new DurationSpan(duration.getSeconds());
     }
 }

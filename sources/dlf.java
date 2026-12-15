@@ -1,37 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class dlf extends luf {
-    private static final dlf zzb;
-    private int zzd;
-    private String zze = "";
-    private long zzf;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-    static {
-        dlf dlfVar = new dlf();
-        zzb = dlfVar;
-        luf.e(dlf.class, dlfVar);
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public abstract class dlf {
+    public static pef a;
+
+    public static synchronized sjf a(zif zifVar) {
+        sjf sjfVar;
+        synchronized (dlf.class) {
+            pef pefVar = a;
+            if (pefVar == null) {
+                pefVar = new pef((byte) 2);
+                a = pefVar;
+            }
+            sjfVar = (sjf) pefVar.c(zifVar);
+        }
+        return sjfVar;
     }
 
-    @Override // luf
-    public final Object h(int i, luf lufVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static /* synthetic */ boolean b(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, nrf nrfVar, Object obj, Object obj2) {
+        while (!atomicReferenceFieldUpdater.compareAndSet(nrfVar, obj, obj2)) {
+            if (atomicReferenceFieldUpdater.get(nrfVar) != obj && atomicReferenceFieldUpdater.get(nrfVar) != obj) {
+                return false;
+            }
         }
-        if (i2 == 2) {
-            return new iwf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
+        return true;
+    }
+
+    public static synchronized sjf c() {
+        sjf a2;
+        synchronized (dlf.class) {
+            a2 = a(new zif());
         }
-        if (i2 == 3) {
-            return new dlf();
-        }
-        if (i2 == 4) {
-            return new loe(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return a2;
     }
 }

@@ -1,27 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fcb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gcb b;
+import android.net.Uri;
+import j$.util.Objects;
 
-    public /* synthetic */ fcb(gcb gcbVar, byte b) {
-        this.a = b;
-        this.b = gcbVar;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class fcb {
+    public final int a;
+    public final long b;
+    public final Uri c;
+    public final zu5 d;
+    public final zu5 e;
+
+    public fcb(int i, long j, Uri uri, ji9 ji9Var, ji9 ji9Var2) {
+        this.a = i;
+        this.b = j;
+        this.c = uri;
+        this.d = zu5.q(ji9Var);
+        this.e = zu5.q(ji9Var2);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        gcb gcbVar = this.b;
-        switch (b) {
-            case 0:
-                gcbVar.b();
-                break;
-            default:
-                gcbVar.b();
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof fcb)) {
+            return false;
+        }
+        fcb fcbVar = (fcb) obj;
+        return this.a == fcbVar.a && this.b == fcbVar.b && Objects.equals(this.c, fcbVar.c) && Objects.equals(this.d, fcbVar.d) && Objects.equals(this.e, fcbVar.e);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, this.e);
     }
 }

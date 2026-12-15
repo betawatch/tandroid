@@ -1,92 +1,229 @@
 // default package
 
-import java.nio.ByteBuffer;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class qz7 {
-    public static final byte[] d = {79, 103, 103, 83, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, -43, -59, -9, 1, 19, 79, 112, 117, 115, 72, 101, 97, 100, 1, 2, 56, 1, Byte.MIN_VALUE, -69, 0, 0, 0, 0, 0};
-    public static final byte[] e = {79, 103, 103, 83, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 11, -103, 87, 83, 1, 16, 79, 112, 117, 115, 84, 97, 103, 115, 0, 0, 0, 0, 0, 0, 0, 0};
-    public ByteBuffer a;
-    public int b;
-    public int c;
+public final class qz7 implements cb4 {
+    public eb4 a;
+    public zmb b;
+    public boolean c;
 
-    public qz7(ByteBuffer byteBuffer, byte b) {
-        switch (b) {
-            case 2:
-                this.c = 0;
-                this.a = byteBuffer;
-                this.b = byteBuffer.position();
-                break;
-            default:
-                this.a = byteBuffer;
-                this.b = byteBuffer.position();
-                break;
-        }
-    }
-
-    public static void d(ByteBuffer byteBuffer, long j, int i, int i2, boolean z) {
-        byteBuffer.put((byte) 79);
-        byteBuffer.put((byte) 103);
-        byteBuffer.put((byte) 103);
-        byteBuffer.put((byte) 83);
-        byteBuffer.put((byte) 0);
-        byteBuffer.put(z ? (byte) 2 : (byte) 0);
-        byteBuffer.putLong(j);
-        byteBuffer.putInt(0);
-        byteBuffer.putInt(i);
-        byteBuffer.putInt(0);
-        byteBuffer.put(ndf.a(i2));
-    }
-
-    public final int a(int i) {
-        int a;
-        ByteBuffer byteBuffer = this.a;
-        int i2 = this.b;
-        int i3 = byteBuffer.get((this.c / 8) + i2);
-        if (i3 < 0) {
-            i3 += 256;
-        }
-        int i4 = this.c;
-        int i5 = 8 - (i4 % 8);
-        if (i <= i5) {
-            a = ((i3 << (i4 % 8)) & rv7.d4) >> ((i5 - i) + (i4 % 8));
-            this.c = i4 + i;
-        } else {
-            int i6 = i - i5;
-            a = (a(i5) << i6) + a(i6);
-        }
-        byteBuffer.position(i2 + ((int) Math.ceil(this.c / 8.0d)));
-        return a;
-    }
-
-    public final boolean b() {
-        return a(1) == 1;
-    }
-
-    public final void c(int i, int i2) {
-        int i3 = this.b;
-        ByteBuffer byteBuffer = this.a;
-        int i4 = this.c;
-        int i5 = 8 - (i4 % 8);
-        if (i2 <= i5) {
-            int i6 = byteBuffer.get((i4 / 8) + i3);
-            if (i6 < 0) {
-                i6 += 256;
+    /* JADX WARN: Removed duplicated region for block: B:60:0x017d A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x017e  */
+    @Override // cb4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int b(db4 db4Var, e31 e31Var) {
+        byte b;
+        byte[] bArr;
+        this.a.getClass();
+        if (this.b == null) {
+            yd3 yd3Var = (yd3) db4Var;
+            if (!g(yd3Var)) {
+                throw w68.a("Failed to determine bitstream type", null);
             }
-            int i7 = i6 + (i << (i5 - i2));
-            int i8 = (this.c / 8) + i3;
-            if (i7 > 127) {
-                i7 -= 256;
-            }
-            byteBuffer.put(i8, (byte) i7);
-            this.c += i2;
-        } else {
-            int i9 = i2 - i5;
-            c(i >> i9, i5);
-            c(i & ((1 << i9) - 1), i9);
+            yd3Var.f = 0;
         }
-        int i10 = this.c;
-        byteBuffer.position((i10 / 8) + i3 + (i10 % 8 <= 0 ? 0 : 1));
+        if (!this.c) {
+            fcc m0 = this.a.m0(0, 1);
+            this.a.C();
+            zmb zmbVar = this.b;
+            zmbVar.c = this.a;
+            zmbVar.b = m0;
+            zmbVar.d(true);
+            this.c = true;
+        }
+        zmb zmbVar2 = this.b;
+        sz7 sz7Var = zmbVar2.a;
+        t68 t68Var = sz7Var.b;
+        zmbVar2.b.getClass();
+        String str = pmc.a;
+        byte b2 = zmbVar2.h;
+        if (b2 != 0) {
+            if (b2 == 1) {
+                ((yd3) db4Var).l((int) zmbVar2.f, false);
+                zmbVar2.h = (byte) 2;
+                return 0;
+            }
+            if (b2 != 2) {
+                if (b2 == 3) {
+                    return -1;
+                }
+                trb.a();
+                return 0;
+            }
+            yd3 yd3Var2 = (yd3) db4Var;
+            long g = zmbVar2.d.g(yd3Var2);
+            if (g >= 0) {
+                e31Var.a = g;
+                return 1;
+            }
+            if (g < -1) {
+                zmbVar2.a(-(g + 2));
+            }
+            if (!zmbVar2.l) {
+                y7a j = zmbVar2.d.j();
+                j.getClass();
+                zmbVar2.c.w0(j);
+                zmbVar2.b.d(j.h());
+                zmbVar2.l = true;
+            }
+            if (zmbVar2.k <= 0 && !sz7Var.b(yd3Var2)) {
+                zmbVar2.h = (byte) 3;
+                return -1;
+            }
+            zmbVar2.k = 0L;
+            long b3 = zmbVar2.b(t68Var);
+            if (b3 >= 0) {
+                long j2 = zmbVar2.g;
+                if (j2 + b3 >= zmbVar2.e) {
+                    zmbVar2.b.e(t68Var.c, t68Var);
+                    zmbVar2.b.a((j2 * 1000000) / zmbVar2.i, 1, t68Var.c, 0, null);
+                    zmbVar2.e = -1L;
+                }
+            }
+            zmbVar2.g += b3;
+            return 0;
+        }
+        while (true) {
+            yd3 yd3Var3 = (yd3) db4Var;
+            if (!sz7Var.b(yd3Var3)) {
+                zmbVar2.h = (byte) 3;
+                return -1;
+            }
+            long j3 = yd3Var3.d;
+            long j4 = zmbVar2.f;
+            zmbVar2.k = j3 - j4;
+            if (zmbVar2.c(t68Var, j4, zmbVar2.j)) {
+                zmbVar2.f = ((yd3) db4Var).d;
+            } else {
+                is4 is4Var = (is4) zmbVar2.j.b;
+                zmbVar2.i = is4Var.P;
+                if (!zmbVar2.m) {
+                    zmbVar2.b.g(is4Var);
+                    zmbVar2.m = true;
+                }
+                c01 c01Var = (c01) zmbVar2.j.c;
+                if (c01Var != null) {
+                    zmbVar2.d = c01Var;
+                } else {
+                    long j5 = ((yd3) db4Var).c;
+                    if (j5 != -1) {
+                        tz7 tz7Var = sz7Var.a;
+                        boolean z = (tz7Var.a & 4) != 0;
+                        long j6 = zmbVar2.f;
+                        long j7 = tz7Var.d + tz7Var.e;
+                        long j8 = tz7Var.b;
+                        b = 2;
+                        zmbVar2.d = new hf3(zmbVar2, j6, j5, j7, j8, z);
+                        zmbVar2.h = b;
+                        bArr = t68Var.a;
+                        if (bArr.length != 65025) {
+                            return 0;
+                        }
+                        t68Var.L(t68Var.c, Arrays.copyOf(bArr, Math.max(65025, t68Var.c)));
+                        return 0;
+                    }
+                    zmbVar2.d = new glf((byte) 26);
+                }
+                b = 2;
+                zmbVar2.h = b;
+                bArr = t68Var.a;
+                if (bArr.length != 65025) {
+                }
+            }
+        }
+    }
+
+    @Override // cb4
+    public final boolean c(db4 db4Var) {
+        try {
+            return g((yd3) db4Var);
+        } catch (w68 unused) {
+            return false;
+        }
+    }
+
+    @Override // cb4
+    public final void d(long j, long j2) {
+        zmb zmbVar = this.b;
+        if (zmbVar != null) {
+            sz7 sz7Var = zmbVar.a;
+            tz7 tz7Var = sz7Var.a;
+            tz7Var.a = (short) 0;
+            tz7Var.b = 0L;
+            tz7Var.c = (short) 0;
+            tz7Var.d = 0;
+            tz7Var.e = 0;
+            sz7Var.b.K(0);
+            sz7Var.c = -1;
+            sz7Var.e = false;
+            if (j == 0) {
+                zmbVar.d(!zmbVar.l);
+                return;
+            }
+            if (zmbVar.h != 0) {
+                long j3 = (zmbVar.i * j2) / 1000000;
+                zmbVar.e = j3;
+                uz7 uz7Var = zmbVar.d;
+                String str = pmc.a;
+                uz7Var.T(j3);
+                zmbVar.h = (byte) 2;
+            }
+        }
+    }
+
+    @Override // cb4
+    public final List e() {
+        xu5 xu5Var = zu5.b;
+        return ji9.e;
+    }
+
+    @Override // cb4
+    public final void f(eb4 eb4Var) {
+        this.a = eb4Var;
+    }
+
+    public final boolean g(yd3 yd3Var) {
+        boolean z;
+        tz7 tz7Var = new tz7();
+        if (tz7Var.a(yd3Var, true) && (tz7Var.a & 2) == 2) {
+            int min = Math.min(tz7Var.e, 8);
+            t68 t68Var = new t68(min);
+            yd3Var.f(t68Var.a, 0, min, false);
+            t68Var.N(0);
+            if (t68Var.a() >= 5 && t68Var.A() == 127 && t68Var.C() == 1179402563) {
+                this.b = new do4();
+                return true;
+            }
+            t68Var.N(0);
+            try {
+                z = fef.c(1, t68Var, true);
+            } catch (w68 unused) {
+                z = false;
+            }
+            if (z) {
+                this.b = new zyc();
+            } else {
+                t68Var.N(0);
+                if (q28.e(t68Var, q28.o)) {
+                    this.b = new q28();
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    @Override // cb4
+    public final cb4 a() {
+        return this;
+    }
+
+    @Override // cb4
+    public final void release() {
     }
 }

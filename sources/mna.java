@@ -1,350 +1,150 @@
 // default package
 
-import android.text.TextUtils;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mna implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qna b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ String d;
+public final class mna extends dg9 {
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public final uo6 e = new uo6();
+    public final /* synthetic */ una f;
 
-    public /* synthetic */ mna(qna qnaVar, int i, String str) {
-        this.a = (byte) 1;
-        this.b = qnaVar;
-        this.c = i;
-        this.d = str;
+    public mna(una unaVar, Context context) {
+        this.f = unaVar;
+        this.c = context;
+        E();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:201:0x03b4, code lost:
-    
-        if (r6.contains(" " + r9) == false) goto L164;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:69:0x0173, code lost:
-    
-        if (r5.contains(" " + r12) == false) goto L63;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:207:0x0429 A[Catch: Exception -> 0x0450, LOOP:7: B:192:0x037a->B:207:0x0429, LOOP_END, TryCatch #0 {Exception -> 0x0450, blocks: (B:5:0x0010, B:12:0x0037, B:19:0x0053, B:22:0x005b, B:23:0x007a, B:47:0x00c6, B:50:0x00d9, B:51:0x0103, B:53:0x0109, B:56:0x0123, B:58:0x012a, B:61:0x0137, B:63:0x0141, B:66:0x015a, B:68:0x0160, B:71:0x0177, B:77:0x0187, B:79:0x018e, B:85:0x01bb, B:86:0x01ef, B:89:0x01c6, B:75:0x01ff, B:105:0x0216, B:106:0x022e, B:108:0x0234, B:109:0x025d, B:111:0x0263, B:116:0x027b, B:118:0x0283, B:121:0x029a, B:123:0x02a0, B:157:0x02b5, B:126:0x02b8, B:129:0x02bf, B:132:0x02cc, B:135:0x02d2, B:137:0x02d8, B:139:0x02dc, B:141:0x02e0, B:147:0x02e4, B:144:0x02e8, B:164:0x0307, B:165:0x030a, B:166:0x0312, B:168:0x0318, B:170:0x0322, B:172:0x0326, B:174:0x0329, B:178:0x032c, B:179:0x033d, B:181:0x0343, B:184:0x034e, B:188:0x0369, B:190:0x0370, B:193:0x037c, B:195:0x0384, B:198:0x039b, B:200:0x03a1, B:203:0x03b8, B:209:0x03c3, B:211:0x03ca, B:213:0x03de, B:214:0x03e5, B:216:0x03f1, B:217:0x0425, B:221:0x03fc, B:207:0x0429, B:229:0x0433), top: B:4:0x0010 }] */
-    /* JADX WARN: Removed duplicated region for block: B:208:0x03c3 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x01ff A[Catch: Exception -> 0x0450, LOOP:2: B:60:0x0135->B:75:0x01ff, LOOP_END, TryCatch #0 {Exception -> 0x0450, blocks: (B:5:0x0010, B:12:0x0037, B:19:0x0053, B:22:0x005b, B:23:0x007a, B:47:0x00c6, B:50:0x00d9, B:51:0x0103, B:53:0x0109, B:56:0x0123, B:58:0x012a, B:61:0x0137, B:63:0x0141, B:66:0x015a, B:68:0x0160, B:71:0x0177, B:77:0x0187, B:79:0x018e, B:85:0x01bb, B:86:0x01ef, B:89:0x01c6, B:75:0x01ff, B:105:0x0216, B:106:0x022e, B:108:0x0234, B:109:0x025d, B:111:0x0263, B:116:0x027b, B:118:0x0283, B:121:0x029a, B:123:0x02a0, B:157:0x02b5, B:126:0x02b8, B:129:0x02bf, B:132:0x02cc, B:135:0x02d2, B:137:0x02d8, B:139:0x02dc, B:141:0x02e0, B:147:0x02e4, B:144:0x02e8, B:164:0x0307, B:165:0x030a, B:166:0x0312, B:168:0x0318, B:170:0x0322, B:172:0x0326, B:174:0x0329, B:178:0x032c, B:179:0x033d, B:181:0x0343, B:184:0x034e, B:188:0x0369, B:190:0x0370, B:193:0x037c, B:195:0x0384, B:198:0x039b, B:200:0x03a1, B:203:0x03b8, B:209:0x03c3, B:211:0x03ca, B:213:0x03de, B:214:0x03e5, B:216:0x03f1, B:217:0x0425, B:221:0x03fc, B:207:0x0429, B:229:0x0433), top: B:4:0x0010 }] */
-    /* JADX WARN: Removed duplicated region for block: B:76:0x0187 A[SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r3v23 */
-    /* JADX WARN: Type inference failed for: r3v24 */
-    /* JADX WARN: Type inference failed for: r3v35 */
-    /* JADX WARN: Type inference failed for: r3v37 */
-    @Override // java.lang.Runnable
+    @Override // dg9
+    public final boolean D(fh9 fh9Var) {
+        return fh9Var.f != 1;
+    }
+
+    public final void E() {
+        TLRPC.TL_chatAdminRights tL_chatAdminRights;
+        ArrayList arrayList = this.d;
+        arrayList.clear();
+        uo6 uo6Var = this.e;
+        uo6Var.b();
+        una unaVar = this.f;
+        long j = glc.h(unaVar.a).n;
+        if (unaVar.Q1) {
+            lna lnaVar = new lna();
+            lnaVar.id = Long.MAX_VALUE;
+            arrayList.add(lnaVar);
+            uo6Var.k(lnaVar.id, lnaVar);
+        }
+        if (!mj7.s1(unaVar.a).E.isEmpty()) {
+            TLRPC.Dialog dialog = (TLRPC.Dialog) mj7.s1(unaVar.a).E.get(0);
+            arrayList.add(dialog);
+            uo6Var.k(dialog.id, dialog);
+        }
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = mj7.s1(unaVar.a).y;
+        for (int i = 0; i < arrayList3.size(); i++) {
+            TLRPC.Dialog dialog2 = (TLRPC.Dialog) arrayList3.get(i);
+            if (dialog2 instanceof TLRPC.TL_dialog) {
+                long j2 = dialog2.id;
+                if (j2 != j && !si3.B(j2)) {
+                    if (si3.D(dialog2.id)) {
+                        if (dialog2.folder_id == 1) {
+                            arrayList2.add(dialog2);
+                        } else {
+                            arrayList.add(dialog2);
+                        }
+                        uo6Var.k(dialog2.id, dialog2);
+                    } else {
+                        TLRPC.Chat M0 = mj7.s1(unaVar.a).M0(Long.valueOf(-dialog2.id));
+                        if (M0 != null && !bf2.r0(M0) && ((!M0.gigagroup || bf2.N(M0)) && (!bf2.T(M0) || M0.creator || (((tL_chatAdminRights = M0.admin_rights) != null && tL_chatAdminRights.post_messages) || M0.megagroup)))) {
+                            if (dialog2.folder_id == 1) {
+                                arrayList2.add(dialog2);
+                            } else {
+                                arrayList.add(dialog2);
+                            }
+                            uo6Var.k(dialog2.id, dialog2);
+                        }
+                    }
+                }
+            }
+        }
+        arrayList.addAll(arrayList2);
+        gw1 gw1Var = unaVar.W1;
+        if (gw1Var != null) {
+            int i2 = gw1Var.a;
+            if (i2 == 1) {
+                ArrayList arrayList4 = new ArrayList(arrayList.subList(0, Math.min(4, arrayList.size())));
+                arrayList.clear();
+                arrayList.addAll(arrayList4);
+            } else if (i2 == 2) {
+                while (!arrayList.isEmpty() && arrayList.size() < 80) {
+                    arrayList.add((TLRPC.Dialog) o40.h(1, arrayList));
+                }
+            }
+        }
+        f();
+    }
+
+    @Override // jg9
+    public final int b() {
+        int size = this.d.size();
+        return size != 0 ? size + 1 : size;
+    }
+
+    @Override // jg9
+    public final int d(int i) {
+        return i == 0 ? 1 : 0;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:15:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x001f  */
+    @Override // jg9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void run() {
-        boolean z;
-        int i;
-        qna qnaVar;
-        String str;
-        String[] strArr;
-        int i2;
-        to6 to6Var;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights;
-        int i3;
-        qna qnaVar2;
-        String str2;
-        ?? r3;
-        byte b = this.a;
-        int i4 = this.c;
-        String str3 = this.d;
-        qna qnaVar3 = this.b;
-        switch (b) {
-            case 0:
-                qnaVar3.f = null;
-                zl7.a0(qnaVar3.L.a).a.b(new mna(qnaVar3, str3, i4, (byte) 2));
-                mna mnaVar = new mna(qnaVar3, i4, str3);
-                qnaVar3.h = mnaVar;
-                bm.f3(mnaVar);
-                break;
-            case 1:
-                qnaVar3.h = null;
-                int i5 = qnaVar3.r;
-                int i6 = this.c;
-                if (i6 == i5) {
-                    qnaVar3.e.g(this.d, true, true, true, true, 0L, false, 0, i6);
-                    break;
+    public final void t(fh9 fh9Var, int i) {
+        TLRPC.Dialog dialog;
+        if (fh9Var.f != 0) {
+            return;
+        }
+        xna xnaVar = (xna) fh9Var.a;
+        int i2 = i - 1;
+        if (i2 >= 0) {
+            ArrayList arrayList = this.d;
+            if (i2 < arrayList.size()) {
+                dialog = (TLRPC.Dialog) arrayList.get(i2);
+                if (dialog == null) {
+                    una unaVar = this.f;
+                    xnaVar.d((TLRPC.TL_forumTopic) unaVar.M1.get(dialog), mj7.s1(unaVar.a).B2(dialog.id), false);
+                    long j = dialog.id;
+                    xnaVar.c(j, unaVar.L1.h(j) >= 0, null);
+                    return;
                 }
-                break;
-            default:
-                tna tnaVar = qnaVar3.L;
-                try {
-                    String lowerCase = str3.trim().toLowerCase();
-                    byte b2 = 9;
-                    try {
-                        if (lowerCase.length() == 0) {
-                            qnaVar3.r = -1;
-                            bm.f3(new iy8(qnaVar3, qnaVar3.r, new ArrayList(), b2));
-                            break;
-                        } else {
-                            String S0 = hi6.D0().S0(lowerCase, true, false);
-                            if (lowerCase.equals(S0) || S0.length() == 0) {
-                                S0 = null;
-                            }
-                            int i7 = (S0 != null ? 1 : 0) + 1;
-                            String[] strArr2 = new String[i7];
-                            strArr2[0] = lowerCase;
-                            if (S0 != null) {
-                                strArr2[1] = S0;
-                            }
-                            ArrayList arrayList = new ArrayList();
-                            ArrayList arrayList2 = new ArrayList();
-                            to6 to6Var2 = new to6();
-                            SQLiteCursor queryFinalized = zl7.a0(tnaVar.a).b.queryFinalized("SELECT did, date FROM dialogs ORDER BY date DESC LIMIT 400", new Object[0]);
-                            while (queryFinalized.next()) {
-                                long longValue = queryFinalized.longValue(0);
-                                hna hnaVar = new hna();
-                                hnaVar.c = queryFinalized.intValue(1);
-                                to6Var2.k(longValue, hnaVar);
-                                if (si3.D(longValue)) {
-                                    if (!arrayList.contains(Long.valueOf(longValue))) {
-                                        arrayList.add(Long.valueOf(longValue));
-                                    }
-                                } else if (si3.y(longValue)) {
-                                    long j = -longValue;
-                                    if (!arrayList2.contains(Long.valueOf(j))) {
-                                        arrayList2.add(Long.valueOf(j));
-                                    }
-                                }
-                            }
-                            queryFinalized.dispose();
-                            String str4 = ";;;";
-                            if (arrayList.isEmpty()) {
-                                i = i4;
-                                qnaVar = qnaVar3;
-                                str = ";;;";
-                                strArr = strArr2;
-                                i2 = 0;
-                            } else {
-                                SQLiteDatabase sQLiteDatabase = zl7.a0(tnaVar.a).b;
-                                Locale locale = Locale.US;
-                                SQLiteCursor queryFinalized2 = sQLiteDatabase.queryFinalized("SELECT data, status, name FROM users WHERE uid IN(" + TextUtils.join(",", arrayList) + ")", new Object[0]);
-                                int i8 = 0;
-                                while (queryFinalized2.next()) {
-                                    String stringValue = queryFinalized2.stringValue(2);
-                                    int i9 = i8;
-                                    String[] strArr3 = strArr2;
-                                    String S02 = hi6.D0().S0(stringValue, true, false);
-                                    if (stringValue.equals(S02)) {
-                                        S02 = null;
-                                    }
-                                    int lastIndexOf = stringValue.lastIndexOf(str4);
-                                    String substring = lastIndexOf != -1 ? stringValue.substring(lastIndexOf + 3) : null;
-                                    int i10 = 0;
-                                    boolean z2 = false;
-                                    while (true) {
-                                        if (i10 < i7) {
-                                            int i11 = i10;
-                                            String str5 = strArr3[i11];
-                                            if (stringValue.startsWith(str5)) {
-                                                i3 = i4;
-                                            } else {
-                                                i3 = i4;
-                                                if (!stringValue.contains(" " + str5)) {
-                                                    if (S02 != null) {
-                                                        if (!S02.startsWith(str5)) {
-                                                            break;
-                                                        }
-                                                    }
-                                                    r3 = (substring == null || !substring.startsWith(str5)) ? z2 : 2;
-                                                    if (r3 == 0) {
-                                                        NativeByteBuffer byteBufferValue = queryFinalized2.byteBufferValue(0);
-                                                        if (byteBufferValue != null) {
-                                                            TLRPC.User TLdeserialize = TLRPC.User.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                                                            byteBufferValue.reuse();
-                                                            hna hnaVar2 = (hna) to6Var2.f(TLdeserialize.id);
-                                                            TLRPC.UserStatus userStatus = TLdeserialize.status;
-                                                            if (userStatus != null) {
-                                                                qnaVar2 = qnaVar3;
-                                                                str2 = str4;
-                                                                z = true;
-                                                                try {
-                                                                    userStatus.expires = queryFinalized2.intValue(1);
-                                                                } catch (Exception e) {
-                                                                    e = e;
-                                                                    bg4.g(e, z);
-                                                                }
-                                                            } else {
-                                                                qnaVar2 = qnaVar3;
-                                                                str2 = str4;
-                                                                z = true;
-                                                            }
-                                                            if (r3 == z) {
-                                                                hnaVar2.d = bm.s0(TLdeserialize.first_name, TLdeserialize.last_name, str5);
-                                                            } else {
-                                                                hnaVar2.d = bm.s0("@" + rlc.p(TLdeserialize), null, "@" + str5);
-                                                            }
-                                                            hnaVar2.b = TLdeserialize;
-                                                            hnaVar2.a.id = TLdeserialize.id;
-                                                            i8 = i9 + 1;
-                                                        }
-                                                    } else {
-                                                        i10 = i11 + 1;
-                                                        z2 = r3;
-                                                        i4 = i3;
-                                                    }
-                                                }
-                                            }
-                                            r3 = 1;
-                                            if (r3 == 0) {
-                                            }
-                                        } else {
-                                            i3 = i4;
-                                        }
-                                    }
-                                    qnaVar2 = qnaVar3;
-                                    str2 = str4;
-                                    i8 = i9;
-                                    strArr2 = strArr3;
-                                    i4 = i3;
-                                    qnaVar3 = qnaVar2;
-                                    str4 = str2;
-                                }
-                                i = i4;
-                                i2 = i8;
-                                qnaVar = qnaVar3;
-                                str = str4;
-                                strArr = strArr2;
-                                queryFinalized2.dispose();
-                            }
-                            if (!arrayList2.isEmpty()) {
-                                SQLiteDatabase sQLiteDatabase2 = zl7.a0(tnaVar.a).b;
-                                Locale locale2 = Locale.US;
-                                SQLiteCursor queryFinalized3 = sQLiteDatabase2.queryFinalized("SELECT data, name FROM chats WHERE uid IN(" + TextUtils.join(",", arrayList2) + ")", new Object[0]);
-                                while (queryFinalized3.next()) {
-                                    String stringValue2 = queryFinalized3.stringValue(1);
-                                    String S03 = hi6.D0().S0(stringValue2, true, false);
-                                    if (stringValue2.equals(S03)) {
-                                        S03 = null;
-                                    }
-                                    for (int i12 = 0; i12 < i7; i12++) {
-                                        String str6 = strArr[i12];
-                                        if (!stringValue2.startsWith(str6)) {
-                                            if (!stringValue2.contains(" " + str6)) {
-                                                if (S03 != null) {
-                                                    if (!S03.startsWith(str6)) {
-                                                        if (!S03.contains(" " + str6)) {
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                        NativeByteBuffer byteBufferValue2 = queryFinalized3.byteBufferValue(0);
-                                        if (byteBufferValue2 != null) {
-                                            TLRPC.Chat TLdeserialize2 = TLRPC.Chat.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), false);
-                                            byteBufferValue2.reuse();
-                                            if (TLdeserialize2 != null && !bf2.r0(TLdeserialize2) && (!bf2.T(TLdeserialize2) || TLdeserialize2.creator || (((tL_chatAdminRights = TLdeserialize2.admin_rights) != null && tL_chatAdminRights.post_messages) || TLdeserialize2.megagroup))) {
-                                                hna hnaVar3 = (hna) to6Var2.f(-TLdeserialize2.id);
-                                                hnaVar3.d = bm.s0(TLdeserialize2.title, null, str6);
-                                                hnaVar3.b = TLdeserialize2;
-                                                hnaVar3.a.id = -TLdeserialize2.id;
-                                                i2++;
-                                            }
-                                        }
-                                    }
-                                }
-                                queryFinalized3.dispose();
-                            }
-                            ArrayList arrayList3 = new ArrayList(i2);
-                            for (int i13 = 0; i13 < to6Var2.m(); i13++) {
-                                hna hnaVar4 = (hna) to6Var2.n(i13);
-                                if (hnaVar4.b != null && hnaVar4.d != null) {
-                                    arrayList3.add(hnaVar4);
-                                }
-                            }
-                            SQLiteCursor queryFinalized4 = zl7.a0(tnaVar.a).b.queryFinalized("SELECT u.data, u.status, u.name, u.uid FROM contacts as c CROSS JOIN users as u ON u.uid = c.uid", new Object[0]);
-                            while (queryFinalized4.next()) {
-                                if (to6Var2.h(queryFinalized4.longValue(3)) < 0) {
-                                    String stringValue3 = queryFinalized4.stringValue(2);
-                                    String S04 = hi6.D0().S0(stringValue3, true, false);
-                                    String str7 = stringValue3.equals(S04) ? null : S04;
-                                    String str8 = str;
-                                    int lastIndexOf2 = stringValue3.lastIndexOf(str8);
-                                    String substring2 = lastIndexOf2 != -1 ? stringValue3.substring(lastIndexOf2 + 3) : null;
-                                    int i14 = 0;
-                                    char c = 0;
-                                    while (true) {
-                                        if (i14 < i7) {
-                                            String str9 = strArr[i14];
-                                            if (!stringValue3.startsWith(str9)) {
-                                                if (!stringValue3.contains(" " + str9)) {
-                                                    if (str7 != null) {
-                                                        if (!str7.startsWith(str9)) {
-                                                            break;
-                                                        }
-                                                    }
-                                                    if (substring2 != null && substring2.startsWith(str9)) {
-                                                        c = 2;
-                                                    }
-                                                    if (c == 0) {
-                                                        NativeByteBuffer byteBufferValue3 = queryFinalized4.byteBufferValue(0);
-                                                        if (byteBufferValue3 != null) {
-                                                            TLRPC.User TLdeserialize3 = TLRPC.User.TLdeserialize(byteBufferValue3, byteBufferValue3.readInt32(false), false);
-                                                            byteBufferValue3.reuse();
-                                                            hna hnaVar5 = new hna();
-                                                            TLRPC.UserStatus userStatus2 = TLdeserialize3.status;
-                                                            if (userStatus2 != null) {
-                                                                userStatus2.expires = queryFinalized4.intValue(1);
-                                                            }
-                                                            to6Var = to6Var2;
-                                                            hnaVar5.a.id = TLdeserialize3.id;
-                                                            hnaVar5.b = TLdeserialize3;
-                                                            if (c == 1) {
-                                                                hnaVar5.d = bm.s0(TLdeserialize3.first_name, TLdeserialize3.last_name, str9);
-                                                            } else {
-                                                                hnaVar5.d = bm.s0("@" + rlc.p(TLdeserialize3), null, "@" + str9);
-                                                            }
-                                                            arrayList3.add(hnaVar5);
-                                                        }
-                                                    } else {
-                                                        i14++;
-                                                    }
-                                                }
-                                            }
-                                            c = 1;
-                                            if (c == 0) {
-                                            }
-                                        }
-                                    }
-                                    to6Var = to6Var2;
-                                    str = str8;
-                                    to6Var2 = to6Var;
-                                }
-                            }
-                            queryFinalized4.dispose();
-                            Collections.sort(arrayList3, new nna((byte) 0));
-                            bm.f3(new iy8((Object) qnaVar, i, (Object) arrayList3, (byte) 9));
-                            break;
-                        }
-                    } catch (Exception e2) {
-                        e = e2;
-                        z = true;
-                    }
-                } catch (Exception e3) {
-                    e = e3;
-                    z = true;
-                }
-                break;
+                return;
+            }
+        }
+        dialog = null;
+        if (dialog == null) {
         }
     }
 
-    public /* synthetic */ mna(qna qnaVar, String str, int i, byte b) {
-        this.a = b;
-        this.b = qnaVar;
-        this.d = str;
-        this.c = i;
+    @Override // jg9
+    public final fh9 x(ViewGroup viewGroup, int i) {
+        View view;
+        una unaVar = this.f;
+        Context context = this.c;
+        if (i != 0) {
+            view = new View(context);
+            view.setLayoutParams(new rg9(-1, bm.M((!unaVar.Y1 || unaVar.f2[1] == null) ? 56.0f : 109.0f)));
+        } else {
+            kna knaVar = new kna(this, context, unaVar.H0);
+            knaVar.setLayoutParams(new rg9(-1, bm.M(100.0f)));
+            view = knaVar;
+        }
+        return new of9(view);
     }
 }

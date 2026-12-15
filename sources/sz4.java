@@ -1,30 +1,11 @@
 // default package
 
-import android.os.Bundle;
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class sz4 extends d53 {
-    public final String e;
+public final class sz4 {
+    public final x43 a;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public sz4(String str) {
-        super("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", r2, new Bundle(), false, a64.a);
-        Bundle bundle = new Bundle();
-        bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-        this.e = str;
-        if (str.length() != 0) {
-            try {
-                new JSONObject(str);
-                return;
-            } catch (Exception unused) {
-            }
-        }
-        gi6.j("credentialJson must not be empty, and must be a valid JSON");
-        throw null;
+    public sz4(x43 x43Var) {
+        this.a = x43Var;
     }
 }

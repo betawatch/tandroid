@@ -1,13 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public interface c8a extends x7a {
-    long a();
+public final class c8a extends zd0 implements d8a {
+    @Override // d8a
+    public final long a() {
+        return -1L;
+    }
 
-    long b();
+    @Override // d8a
+    public final long b() {
+        return 0L;
+    }
 
-    long c(long j);
+    @Override // d8a
+    public final long c(long j) {
+        return 0L;
+    }
 
-    int g();
+    @Override // d8a
+    public final int g() {
+        return -2147483647;
+    }
 }

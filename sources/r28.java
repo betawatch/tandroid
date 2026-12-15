@@ -1,11 +1,13 @@
 // default package
 
-import java.util.Comparator;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class r28 implements Comparator {
-    public r28 a() {
-        return new nn9(this);
+public final class r28 extends td6 {
+    public int g;
+    public char h;
+
+    @Override // td6, sp6
+    public final void a(l1e l1eVar) {
+        l1eVar.m(this);
     }
 }

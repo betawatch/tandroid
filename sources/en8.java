@@ -1,55 +1,89 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.graphics.SurfaceTexture;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.webrtc.EglBase;
-import org.webrtc.EglRenderer;
-import org.webrtc.GlRectDrawer;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final class en8 implements VideoSink {
-    public final EglRenderer a;
-    public SurfaceTexture b;
-    public boolean c;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public interface en8 {
+    void A0(View view);
 
-    public en8(hn8 hn8Var) {
-        EglRenderer eglRenderer = new EglRenderer("pip-egl");
-        this.a = eglRenderer;
-        eglRenderer.init(VideoCapturerDevice.getEglBase().getEglBaseContext(), EglBase.CONFIG_PLAIN, new GlRectDrawer());
-        hn8Var.setSurfaceTextureListener(new gy5(this, (byte) 1));
-        SurfaceTexture surfaceTexture = hn8Var.getSurfaceTexture();
-        if (surfaceTexture == null || hn8Var.a == null) {
-            return;
-        }
-        int width = hn8Var.getWidth();
-        int height = hn8Var.getHeight();
-        if (this.c || this.b == surfaceTexture) {
-            return;
-        }
-        this.b = surfaceTexture;
-        if (width > 0 && height > 0) {
-            eglRenderer.setLayoutAspectRatio(width / height);
-        }
-        eglRenderer.createEglSurface(surfaceTexture);
-    }
+    boolean C2();
 
-    public final void a() {
-        if (this.c) {
-            return;
-        }
-        this.c = true;
-        this.a.release();
-        this.b = null;
-    }
+    void D2(int i);
 
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        if (this.c) {
-            return;
-        }
-        this.a.onFrame(videoFrame);
-    }
+    View E0();
+
+    boolean F();
+
+    boolean J0();
+
+    void K0(in8 in8Var);
+
+    void K1(View view);
+
+    int L0();
+
+    void O1();
+
+    void P0();
+
+    int R1();
+
+    boolean S();
+
+    boolean T(boolean z, float f, b8a b8aVar);
+
+    boolean U();
+
+    int U0();
+
+    void W0(float f);
+
+    float Z1();
+
+    boolean d1();
+
+    void f();
+
+    void g(long j);
+
+    boolean g1();
+
+    long getDuration();
+
+    boolean k();
+
+    void l();
+
+    yo8 m1();
+
+    void m2(int i, ArrayList arrayList);
+
+    long n();
+
+    void o(View view);
+
+    void p0(Rect rect);
+
+    void p2(Canvas canvas, int i, int i2);
+
+    View r0(LaunchActivity launchActivity);
+
+    boolean r1();
+
+    void s0(View view);
+
+    int v();
+
+    void v1();
+
+    boolean v2();
+
+    void y(SurfaceTexture surfaceTexture, Bitmap bitmap);
 }

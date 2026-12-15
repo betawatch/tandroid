@@ -1,195 +1,107 @@
 // default package
 
-import android.graphics.Rect;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
 import android.graphics.RectF;
 import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class nva implements t87 {
-    public final kva a;
-    public final oh0 b;
-    public final yxb c;
-    public final xm0 d;
-    public View e;
-    public boolean f;
-    public boolean n;
-    public RectF r;
-    public int s;
-    public int w;
-    public int h = 0;
-    public final int[] x = new int[2];
-    public final Rect y = new Rect();
+public final class nva extends View {
+    public final ImageReceiver a;
+    public final ad0 b;
+    public final Paint c;
+    public float d;
+    public boolean e;
+    public ValueAnimator f;
 
-    public nva(kva kvaVar, oh0 oh0Var, yxb yxbVar) {
-        this.a = kvaVar;
-        this.b = oh0Var;
-        this.c = yxbVar;
-        this.d = q4e.l(yxbVar);
+    public nva(Context context) {
+        super(context);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.a = imageReceiver;
+        this.b = new ad0((ayb) null);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        imageReceiver.q0(bm.M(28.0f));
+        paint.setStrokeWidth(bm.M(2.0f));
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    @Override // t87
-    public final boolean a() {
-        return false;
-    }
-
-    @Override // t87
-    public final void b(kva kvaVar, t7 t7Var) {
-        boolean z = kvaVar != null;
-        if (this.f != z) {
-            this.f = z;
-            View view = this.e;
-            if (z) {
-                this.h = view.getVisibility();
-                this.e.setVisibility(4);
-            } else if (view.getVisibility() == 4) {
-                this.e.setVisibility(this.h);
-            }
+    public final void a(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-    }
-
-    @Override // t87
-    public final boolean c(t7 t7Var, RectF rectF) {
-        RectF rectF2 = this.r;
-        if (rectF2 != null) {
-            rectF.set(rectF2);
-            return true;
+        if (!z2) {
+            this.d = z ? 1.0f : 0.0f;
+            invalidate();
+            return;
         }
-        rectF.set(0.0f, 0.0f, this.e.getWidth(), this.e.getHeight());
-        return true;
+        ValueAnimator duration = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f).setDuration(200L);
+        duration.setInterpolator(f73.f);
+        duration.addUpdateListener(new eaa(this, (byte) 11));
+        duration.addListener(new a19((Object) this, (byte) 25));
+        duration.start();
+        this.f = duration;
     }
 
-    @Override // t87
-    public final boolean e() {
-        return false;
+    @Override // android.view.View
+    public final boolean isSelected() {
+        return this.d == 1.0f;
     }
 
-    @Override // t87
-    public final boolean f(t7 t7Var) {
-        return false;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.I();
     }
 
-    @Override // t87
-    public final boolean g() {
-        return true;
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.K();
     }
 
-    @Override // t87
-    public final int getButtonsGlassBackgroundColor() {
-        xm0 xm0Var = this.d;
-        return xm0Var.a(xm0Var.e);
-    }
-
-    @Override // t87
-    public final jm0 getButtonsGlassColorProvider() {
-        return this.d;
-    }
-
-    @Override // t87
-    public final int getMenuAnchorTint() {
-        return 0;
-    }
-
-    @Override // t87
-    public final int getMenuDimAlpha() {
-        return -1;
-    }
-
-    @Override // t87
-    public final int getMenuExtraBelow() {
-        return 0;
-    }
-
-    @Override // t87
-    public final jm0 getMenuGlassColorProvider() {
-        return this.d;
-    }
-
-    @Override // t87
-    public final View getMenuHostView() {
-        return this.e;
-    }
-
-    @Override // t87
-    public final int getMenuMaxHeight() {
-        return 0;
-    }
-
-    @Override // t87
-    public final yxb getMenuResourcesProvider() {
-        return this.c;
-    }
-
-    @Override // t87
-    public final int getMenuRise() {
-        return 0;
-    }
-
-    @Override // t87
-    public final int getMenuShiftX() {
-        return this.s;
-    }
-
-    @Override // t87
-    public final int getMenuShiftY() {
-        return this.w;
-    }
-
-    @Override // t87
-    public final View getMenuView() {
-        return this.e;
-    }
-
-    @Override // t87
-    public final kva getOpenMenuOverlay() {
-        if (this.f) {
-            return this.a;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        float f = (this.d * 0.1f) + 0.9f;
+        canvas.scale(f, f);
+        int v0 = eyb.v0(null, eyb.g5, false);
+        Paint paint = this.c;
+        paint.setColor(v0);
+        paint.setAlpha((int) (Color.alpha(paint.getColor()) * this.d));
+        float strokeWidth = paint.getStrokeWidth();
+        RectF rectF = bm.P;
+        rectF.set(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth);
+        canvas.drawArc(rectF, -90.0f, this.d * 360.0f, false, paint);
+        canvas.restore();
+        if (this.e) {
+            return;
         }
-        return null;
+        float strokeWidth2 = paint.getStrokeWidth() * 2.5f * this.d;
+        float f2 = 2.0f * strokeWidth2;
+        float width = getWidth() - f2;
+        float height = getHeight() - f2;
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(strokeWidth2, strokeWidth2, width, height);
+        imageReceiver.h(canvas, null);
     }
 
-    @Override // t87
-    public final boolean h() {
-        return false;
+    public void setAvatar(TLObject tLObject) {
+        ad0 ad0Var = this.b;
+        ad0Var.k(tLObject);
+        this.a.U(tLObject, ad0Var, null);
     }
 
-    @Override // t87
-    public final boolean i() {
-        View view = this.e;
-        if (view == null || this.n) {
-            return false;
-        }
-        int[] iArr = this.x;
-        view.getLocationOnScreen(iArr);
-        View view2 = this.e;
-        Rect rect = this.y;
-        view2.getWindowVisibleDisplayFrame(rect);
-        return (this.e.getHeight() / 2) + iArr[1] > (rect.height() > 0 ? rect.centerY() : bm.q.y / 2);
-    }
-
-    @Override // t87
-    public final boolean j(t7 t7Var) {
-        return true;
-    }
-
-    @Override // t87
-    public final rm0 k(kva kvaVar) {
-        rm0 c = this.b.e.c(kvaVar, null, false);
-        c.q(this.d);
-        ct8.s(c, bm.M(21.0f), 6.0f);
-        return c;
-    }
-
-    @Override // t87
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // t87
-    public final void setMenuGlassFrostedProgress(float f) {
-        j55 j55Var = this.b.f;
-        if (j55Var != null) {
-            j55Var.j(f);
-        }
+    public void setHideAvatar(boolean z) {
+        this.e = z;
+        invalidate();
     }
 }

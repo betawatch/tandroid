@@ -1,47 +1,50 @@
 // default package
 
-/* JADX WARN: Enum visitor error
-jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r4v1 q74, still in use, count: 1, list:
-  (r4v1 q74) from 0x0033: FILLED_NEW_ARRAY (r1v1 q74), (r0v0 q74), (r5v1 q74), (r4v1 q74) A[WRAPPED] (LINE:52) elemType: q74
-	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
-	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
-	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
-	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
-	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
-	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
- */
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class q74 {
-    b(1),
-    c(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(3),
-    d(2);
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Locale;
 
-    public static final q74[] e;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public enum q74 implements Parcelable {
+    b(9),
+    c(11),
+    d(18),
+    e(19),
+    f(20),
+    h(23),
+    n(27),
+    r(28),
+    s(29),
+    w(30),
+    x(35),
+    y(36);
+
+    public static final Parcelable.Creator<q74> CREATOR = new pvf(7);
     public final byte a;
 
-    static {
-        q74 q74Var = b;
-        q74 q74Var2 = c;
-        q74 q74Var3 = d;
-        e = new q74[]{q74Var2, q74Var, q74Var3, r4};
-    }
-
     /* JADX WARN: Multi-variable type inference failed */
-    public q74(int i) {
+    q74(int i) {
         this.a = i;
     }
 
-    public static q74 valueOf(String str) {
-        return (q74) Enum.valueOf(q74.class, str);
+    public static q74 a(int i) {
+        for (q74 q74Var : values()) {
+            if (i == q74Var.a) {
+                return q74Var;
+            }
+        }
+        Locale locale = Locale.US;
+        throw new p74(jo4.n(i, "Error code ", " is not supported"));
     }
 
-    public static q74[] values() {
-        return (q74[]) f.clone();
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
     }
 }

@@ -1,268 +1,109 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BlendMode;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.GradientDrawable;
-import android.os.Build;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.io.File;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.CheckBox;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class a6d extends FrameLayout implements vxb {
-    public final vc0 a;
-    public final ImageView b;
-    public final CheckBox c;
-    public final View d;
-    public boolean e;
-    public AnimatorSet f;
-    public Object h;
-    public int n;
-    public int r;
-    public final /* synthetic */ b6d s;
+public final class a6d {
+    public static final Rect h = new Rect();
+    public yn7 c;
+    public lx8 d;
+    public final j55 a = new j55();
+    public final i55 b = new i55();
+    public final w37 e = new w37(new pfc((byte) 15));
+    public final w37 f = new w37(new pfc((byte) 16));
+    public final w37 g = new w37(new pfc((byte) 17));
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a6d(b6d b6dVar, Context context) {
-        super(context);
-        this.s = b6dVar;
-        setWillNotDraw(false);
-        vc0 vc0Var = new vc0((byte) 11, context, this);
-        this.a = vc0Var;
-        addView(vc0Var, h3f.e(-1, -1, 51));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setImageResource(R.drawable.ic_gallery_background);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, h3f.e(-1, -1, 51));
-        View view = new View(context);
-        this.d = view;
-        view.setBackgroundDrawable(cyb.K0(false));
-        addView(view, h3f.c(-1.0f, -1));
-        CheckBox checkBox = new CheckBox(context, R.drawable.round_check2);
-        this.c = checkBox;
-        checkBox.setVisibility(4);
-        checkBox.c(cyb.v0(null, cyb.c7, false), cyb.v0(null, cyb.e7, false));
-        addView(checkBox, h3f.d(22, 22.0f, 53, 0.0f, 2.0f, 2.0f, 0.0f));
+    public final int a(e55 e55Var) {
+        if (e55Var instanceof j55) {
+            return ((j55) e55Var).b;
+        }
+        if (e55Var instanceof i55) {
+            return ((Integer) this.f.H(((i55) e55Var).f)).intValue();
+        }
+        if (e55Var instanceof o55) {
+            return a(((o55) e55Var).a);
+        }
+        return 0;
     }
 
-    public final void a(Object obj, Object obj2) {
-        TLRPC.PhotoSize photoSize;
-        int W0;
-        int W02;
-        vc0 vc0Var;
-        this.h = obj;
-        vc0 vc0Var2 = this.a;
-        vc0Var2.setVisibility(0);
-        this.b.setVisibility(4);
-        vc0Var2.setBackgroundDrawable(null);
-        vc0Var2.getImageReceiver().p1 = null;
-        vc0Var2.getImageReceiver().setAlpha(1.0f);
-        vc0Var2.getImageReceiver().P(null);
-        vc0Var2.getImageReceiver().W(null);
-        this.e = obj == obj2;
-        if (obj instanceof TLRPC.TL_wallPaper) {
-            TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) obj;
-            TLRPC.PhotoSize x = wf4.x(tL_wallPaper.document.thumbs, bm.M(100.0f), false, null, false);
-            TLRPC.PhotoSize x2 = wf4.x(tL_wallPaper.document.thumbs, bm.M(180.0f), false, null, false);
-            photoSize = x2 != x ? x2 : null;
-            long j = photoSize != null ? photoSize.size : tL_wallPaper.document.size;
-            if (!tL_wallPaper.pattern) {
-                TLRPC.Document document = tL_wallPaper.document;
-                if (photoSize != null) {
-                    vc0Var2.h(1, j, st5.c(photoSize, document), st5.c(x, tL_wallPaper.document), tL_wallPaper, "180_180", "100_100_b", "jpg");
-                    return;
-                } else {
-                    vc0Var2.h(1, j, st5.b(document), st5.c(x, tL_wallPaper.document), tL_wallPaper, "180_180", "100_100_b", "jpg");
-                    return;
-                }
+    public final int b(e55 e55Var) {
+        if (e55Var instanceof j55) {
+            return ((j55) e55Var).b;
+        }
+        if (e55Var instanceof i55) {
+            return ((Integer) this.g.H(((i55) e55Var).f)).intValue();
+        }
+        if (e55Var instanceof o55) {
+            return b(((o55) e55Var).a);
+        }
+        return 0;
+    }
+
+    public final e55 c(Drawable drawable) {
+        boolean z = drawable instanceof ColorDrawable;
+        j55 j55Var = this.a;
+        if (z) {
+            j55Var.a(((ColorDrawable) drawable).getColor());
+            return j55Var;
+        }
+        boolean z2 = drawable instanceof yn7;
+        h55 h55Var = i55.x;
+        i55 i55Var = this.b;
+        if (z2) {
+            yn7 yn7Var = (yn7) drawable;
+            if (yn7Var.s < 0) {
+                j55Var.a(-16777216);
+                return j55Var;
             }
-            TLRPC.WallPaperSettings wallPaperSettings = tL_wallPaper.settings;
-            if (wallPaperSettings.third_background_color != 0) {
-                TLRPC.WallPaperSettings wallPaperSettings2 = tL_wallPaper.settings;
-                xn7 xn7Var = new xn7(false, wallPaperSettings2.background_color, wallPaperSettings2.second_background_color, wallPaperSettings2.third_background_color, wallPaperSettings2.fourth_background_color);
-                if (tL_wallPaper.settings.intensity >= 0 || !cyb.I.o()) {
-                    vc0Var2.setBackground(xn7Var);
-                    if (Build.VERSION.SDK_INT >= 29) {
-                        vc0Var2.getImageReceiver().P(BlendMode.SOFT_LIGHT);
-                    }
-                } else {
-                    vc0Var2.getImageReceiver().W(xn7Var.h);
-                }
-                TLRPC.WallPaperSettings wallPaperSettings3 = tL_wallPaper.settings;
-                W02 = xn7.g(wallPaperSettings3.background_color, wallPaperSettings3.second_background_color, wallPaperSettings3.third_background_color, wallPaperSettings3.fourth_background_color);
+            i55Var.c(yn7Var.h);
+            if (this.c != yn7Var) {
+                this.c = yn7Var;
+                int i = nwa.T;
+                this.d = new lx8((Object) yn7Var, (byte) 17);
+            }
+            h55 h55Var2 = this.d;
+            if (h55Var2 != null) {
+                h55Var = h55Var2;
+            }
+            i55Var.d = h55Var;
+            return i55Var;
+        }
+        boolean z3 = drawable instanceof BitmapDrawable;
+        w37 w37Var = this.e;
+        if (z3) {
+            i55Var.c((Bitmap) w37Var.H(((BitmapDrawable) drawable).getBitmap()));
+            i55Var.d = h55Var;
+            return i55Var;
+        }
+        if (drawable instanceof ba2) {
+            return c(((ba2) drawable).c(false));
+        }
+        if (drawable != null) {
+            Bitmap bitmap = i55Var.w;
+            if (bitmap == null || bitmap.isRecycled() || i55Var.w.getWidth() != 120 || i55Var.w.getHeight() != 120) {
+                i55Var.w = Bitmap.createBitmap(sv7.E1, sv7.E1, Bitmap.Config.ARGB_8888);
             } else {
-                vc0Var2.setBackgroundColor(cyb.Y0(wallPaperSettings.background_color));
-                W02 = bm.W0(tL_wallPaper.settings.background_color, false);
+                i55Var.w.eraseColor(0);
             }
-            if (Build.VERSION.SDK_INT < 29 || tL_wallPaper.settings.third_background_color == 0) {
-                vc0Var2.getImageReceiver().p1 = new PorterDuffColorFilter(bm.W0(W02, false), PorterDuff.Mode.SRC_IN);
-            }
-            TLRPC.Document document2 = tL_wallPaper.document;
-            long j2 = j;
-            if (photoSize != null) {
-                st5 c = st5.c(photoSize, document2);
-                st5 c2 = st5.c(x, tL_wallPaper.document);
-                vc0Var = vc0Var2;
-                vc0Var.h(1, j2, c, c2, tL_wallPaper, "180_180", null, "jpg");
-            } else {
-                st5 c3 = st5.c(x, document2);
-                vc0Var = vc0Var2;
-                vc0Var.h(1, j2, c3, null, tL_wallPaper, "180_180", null, "jpg");
-            }
-            vc0Var.getImageReceiver().setAlpha(Math.abs(tL_wallPaper.settings.intensity) / 100.0f);
-            return;
+            Canvas canvas = new Canvas(i55Var.w);
+            canvas.scale(1.0f, 1.3333334f);
+            Rect bounds = drawable.getBounds();
+            Rect rect = h;
+            rect.set(bounds);
+            drawable.setBounds(0, 0, sv7.E1, sv7.p2);
+            drawable.draw(canvas);
+            drawable.setBounds(rect);
+            i55Var.c(i55Var.w);
+            i55Var.w = null;
+            i55Var.c((Bitmap) w37Var.H(i55Var.f));
+            i55Var.d = h55Var;
         }
-        if (!(obj instanceof z6d)) {
-            if (!(obj instanceof a7d)) {
-                if (!(obj instanceof xu6)) {
-                    this.e = false;
-                    return;
-                }
-                xu6 xu6Var = (xu6) obj;
-                TLRPC.Photo photo = xu6Var.K;
-                if (photo == null) {
-                    vc0Var2.p(xu6Var.D, "180_180", null);
-                    return;
-                }
-                TLRPC.PhotoSize x3 = wf4.x(photo.sizes, bm.M(100.0f), false, null, false);
-                TLRPC.PhotoSize x4 = wf4.x(xu6Var.K.sizes, bm.M(180.0f), false, null, false);
-                photoSize = x4 != x3 ? x4 : null;
-                vc0Var2.h(1, photoSize != null ? photoSize.size : 0, st5.i(photoSize, xu6Var.K), st5.i(x3, xu6Var.K), xu6Var, "180_180", "100_100_b", "jpg");
-                return;
-            }
-            a7d a7dVar = (a7d) obj;
-            File file = a7dVar.e;
-            if (file != null) {
-                vc0Var2.p(file.getAbsolutePath(), "180_180", null);
-                return;
-            }
-            File file2 = a7dVar.d;
-            if (file2 != null) {
-                vc0Var2.p(file2.getAbsolutePath(), "180_180", null);
-                return;
-            } else if ("t".equals(a7dVar.a)) {
-                vc0Var2.setImageDrawable(cyb.X0(true));
-                return;
-            } else {
-                vc0Var2.setImageResource(a7dVar.c);
-                return;
-            }
-        }
-        z6d z6dVar = (z6d) obj;
-        int i = z6dVar.d;
-        int i2 = z6dVar.c;
-        int i3 = z6dVar.b;
-        if (z6dVar.g == null && !"d".equals(z6dVar.a)) {
-            vc0Var2.setImageBitmap(null);
-            if (z6dVar.j) {
-                vc0Var2.setBackground(new xn7(false, z6dVar.b, z6dVar.c, z6dVar.d, z6dVar.e));
-                return;
-            } else if (i2 != 0) {
-                vc0Var2.setBackground(new GradientDrawable(GradientDrawable.Orientation.BL_TR, new int[]{i3 | (-16777216), i2 | (-16777216)}));
-                return;
-            } else {
-                vc0Var2.setBackgroundColor(i3 | (-16777216));
-                return;
-            }
-        }
-        if (i != 0) {
-            xn7 xn7Var2 = new xn7(false, z6dVar.b, z6dVar.c, z6dVar.d, z6dVar.e);
-            if (z6dVar.h >= 0.0f) {
-                vc0Var2.setBackground(new xn7(false, z6dVar.b, z6dVar.c, z6dVar.d, z6dVar.e));
-                if (Build.VERSION.SDK_INT >= 29) {
-                    vc0Var2.getImageReceiver().P(BlendMode.SOFT_LIGHT);
-                }
-            } else {
-                vc0Var2.getImageReceiver().W(xn7Var2.h);
-            }
-            W0 = xn7.g(i3, i2, i, z6dVar.e);
-        } else {
-            vc0Var2.setBackground(new xn7(false, z6dVar.b, z6dVar.c, 0, 0));
-            W0 = bm.W0(i3, false);
-        }
-        int i4 = W0;
-        if ("d".equals(z6dVar.a)) {
-            Bitmap bitmap = z6dVar.l;
-            if (bitmap == null) {
-                bitmap = iqb.d(R.raw.default_pattern, 100, rv7.J2, -16777216);
-                z6dVar.l = bitmap;
-            }
-            vc0Var2.setImageBitmap(bitmap);
-            vc0Var2.getImageReceiver().setAlpha(Math.abs(z6dVar.h));
-            return;
-        }
-        TLRPC.PhotoSize x5 = wf4.x(z6dVar.g.document.thumbs, 100, false, null, false);
-        vc0Var2.h(1, x5 != null ? x5.size : z6dVar.g.document.size, st5.c(x5, z6dVar.g.document), null, z6dVar.g, "180_180", null, "jpg");
-        vc0Var2.getImageReceiver().setAlpha(Math.abs(z6dVar.h));
-        if (Build.VERSION.SDK_INT < 29 || i == 0) {
-            vc0Var2.getImageReceiver().p1 = new PorterDuffColorFilter(bm.W0(i4, false), PorterDuff.Mode.SRC_IN);
-        }
-    }
-
-    @Override // android.view.View
-    public final void clearAnimation() {
-        super.clearAnimation();
-        AnimatorSet animatorSet = this.f;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.f = null;
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        b6d b6dVar = this.s;
-        if (!b6dVar.b || !this.c.y) {
-            vc0 vc0Var = this.a;
-            if (vc0Var.getImageReceiver().B() && vc0Var.getImageReceiver().i1 == 1.0f) {
-                return;
-            }
-        }
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), b6dVar.s);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.d.drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // vxb
-    public final void updateColors() {
-        try {
-            int v0 = cyb.v0(null, cyb.c7, false);
-            int v02 = cyb.v0(null, cyb.e7, false);
-            CheckBox checkBox = this.c;
-            if (checkBox != null && (v0 != this.n || v02 != this.r)) {
-                this.n = v0;
-                this.r = v02;
-                checkBox.c(v0, v02);
-            }
-            invalidate();
-        } catch (Exception e) {
-            bg4.g(e, true);
-        }
-    }
-
-    @Override // vxb
-    public final void addColorKeys(HashSet hashSet) {
+        return i55Var;
     }
 }

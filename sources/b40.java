@@ -7,7 +7,7 @@ import java.io.File;
 import java.util.HashMap;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public final class b40 {
     public final q40 b;
@@ -21,20 +21,20 @@ public final class b40 {
     public final HashSet e = new HashSet();
     public int f = 1;
 
-    public b40(Context context, File file, cu6 cu6Var) {
+    public b40(Context context, File file, du6 du6Var) {
         boolean z = false;
         k40 k40Var = new k40(context, (byte) 0);
         k40Var.c = file;
-        m40 m40Var = (m40) ssd.a.a();
+        m40 m40Var = (m40) usd.a.a();
         if (m40Var == null) {
-            gi6.j("Noise suppression mode is required");
+            hi6.j("Noise suppression mode is required");
             throw null;
         }
         k40Var.d = m40Var;
         k40Var.a = false;
-        k40Var.e = new u37(this, cu6Var, (byte) 5);
-        k40Var.f = new vj2(this, cu6Var, z, (byte) 6);
-        k40Var.g = new suf((byte) 13);
+        k40Var.e = new v37(this, du6Var, (byte) 5);
+        k40Var.f = new vj2(this, du6Var, z, (byte) 6);
+        k40Var.g = new uuf((byte) 13);
         this.b = new q40(k40Var);
     }
 

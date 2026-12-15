@@ -4,38 +4,22 @@ import android.media.session.MediaSession;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class t37 implements Parcelable {
-    public static final Parcelable.Creator<t37> CREATOR = new q37(2);
-    public final MediaSession.Token b;
-    public wq5 c;
-    public final Object a = new Object();
-    public ioc d = null;
+    public static final Parcelable.Creator<t37> CREATOR = new r37((byte) 0);
+    public final ty6 a;
+    public final long b;
+    public MediaSession.QueueItem c;
 
-    public t37(MediaSession.Token token, j37 j37Var) {
-        this.b = token;
-        this.c = j37Var;
-    }
-
-    public final wq5 a() {
-        wq5 wq5Var;
-        synchronized (this.a) {
-            wq5Var = this.c;
+    public t37(ty6 ty6Var, long j) {
+        if (j == -1) {
+            hi6.j("Id cannot be QueueItem.UNKNOWN_ID");
+            throw null;
         }
-        return wq5Var;
-    }
-
-    public final void b(wq5 wq5Var) {
-        synchronized (this.a) {
-            this.c = wq5Var;
-        }
-    }
-
-    public final void c(ioc iocVar) {
-        synchronized (this.a) {
-            this.d = iocVar;
-        }
+        this.a = ty6Var;
+        this.b = j;
+        this.c = null;
     }
 
     @Override // android.os.Parcelable
@@ -43,22 +27,21 @@ public final class t37 implements Parcelable {
         return 0;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof t37) {
-            return this.b.equals(((t37) obj).b);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode();
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MediaSession.QueueItem { Description=");
+        sb.append(this.a);
+        sb.append(", Id=");
+        return e37.p(sb, this.b, " }");
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeParcelable(this.b, i);
+        this.a.writeToParcel(parcel, i);
+        parcel.writeLong(this.b);
+    }
+
+    public t37(Parcel parcel) {
+        this.a = ty6.CREATOR.createFromParcel(parcel);
+        this.b = parcel.readLong();
     }
 }

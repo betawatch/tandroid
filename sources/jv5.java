@@ -1,37 +1,80 @@
 // default package
 
-import j$.util.Objects;
+import j$.util.Collection;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class jv5 extends qu5 {
-    @Override // ru5
-    public final /* bridge */ /* synthetic */ ru5 a(Object obj) {
-        f(obj);
-        return this;
+public abstract class jv5 extends tu5 implements Collection, java.util.Collection {
+    public static final /* synthetic */ int d = 0;
+    public transient ji9 b;
+    public transient lv5 c;
+
+    @Override // java.util.Collection
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof jv5)) {
+            return false;
+        }
+        jv5 jv5Var = (jv5) obj;
+        pi9 pi9Var = (pi9) this;
+        if (pi9Var.size() != jv5Var.size() || o().size() != jv5Var.o().size()) {
+            return false;
+        }
+        for (cz7 cz7Var : jv5Var.o()) {
+            if (pi9Var.e.b(cz7Var.a) != cz7Var.a()) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    public final void f(Object obj) {
-        obj.getClass();
-        c(obj);
+    @Override // tu5
+    public final zu5 h() {
+        ji9 ji9Var = this.b;
+        if (ji9Var != null) {
+            return ji9Var;
+        }
+        zu5 h = super.h();
+        this.b = (ji9) h;
+        return h;
     }
 
-    public final kv5 g() {
-        int i = this.b;
-        if (i == 0) {
-            int i2 = kv5.c;
-            return pi9.s;
+    @Override // java.util.Collection
+    public final int hashCode() {
+        return baf.c(o());
+    }
+
+    @Override // tu5
+    public final int i(int i, Object[] objArr) {
+        dkc it = o().iterator();
+        while (it.hasNext()) {
+            cz7 cz7Var = (cz7) it.next();
+            Arrays.fill(objArr, i, cz7Var.a() + i, cz7Var.a);
+            i += cz7Var.a();
         }
-        Object[] objArr = this.a;
-        if (i != 1) {
-            kv5 p = kv5.p(i, objArr);
-            this.b = p.size();
-            this.c = true;
-            return p;
+        return i;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+    /* renamed from: n */
+    public final dkc iterator() {
+        return new gv5(o().iterator());
+    }
+
+    public final lv5 o() {
+        lv5 lv5Var = this.c;
+        if (lv5Var == null) {
+            lv5Var = isEmpty() ? qi9.s : new iv5(this, (byte) 0);
+            this.c = lv5Var;
         }
-        Object obj = objArr[0];
-        Objects.requireNonNull(obj);
-        int i3 = kv5.c;
-        return new fwa(obj);
+        return lv5Var;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        return o().toString();
     }
 }

@@ -3,9 +3,9 @@
 import android.os.Bundle;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class x9 implements u96 {
+public final class x9 implements v96 {
     public final /* synthetic */ String a;
     public final /* synthetic */ u9 b;
     public final /* synthetic */ w9 c;
@@ -18,17 +18,17 @@ public final class x9 implements u96 {
         this.c = w9Var;
     }
 
-    @Override // u96
-    public final void b(x96 x96Var, n96 n96Var) {
-        boolean equals = n96.ON_START.equals(n96Var);
+    @Override // v96
+    public final void b(y96 y96Var, o96 o96Var) {
+        boolean equals = o96.ON_START.equals(o96Var);
         String str = this.a;
         us2 us2Var = this.d;
         if (!equals) {
-            if (n96.ON_STOP.equals(n96Var)) {
+            if (o96.ON_STOP.equals(o96Var)) {
                 us2Var.e.remove(str);
                 return;
             } else {
-                if (n96.ON_DESTROY.equals(n96Var)) {
+                if (o96.ON_DESTROY.equals(o96Var)) {
                     us2Var.e(str);
                     return;
                 }

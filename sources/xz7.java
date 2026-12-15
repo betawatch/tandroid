@@ -1,60 +1,110 @@
 // default package
 
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
 import java.util.ListIterator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class xz7 extends n56 implements qv4 {
+public final class xz7 extends o56 implements tv4 {
     public final /* synthetic */ byte b;
-    public final /* synthetic */ d08 c;
+    public final /* synthetic */ e08 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ xz7(d08 d08Var, byte b) {
-        super(0);
+    public /* synthetic */ xz7(e08 e08Var, byte b) {
+        super(1);
         this.b = b;
-        this.c = d08Var;
+        this.c = e08Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r3v2 */
-    /* JADX WARN: Type inference failed for: r3v3 */
-    /* JADX WARN: Type inference failed for: r3v4, types: [java.lang.Object] */
-    @Override // qv4
-    public final Object invoke() {
-        zt4 zt4Var;
+    @Override // tv4
+    public final Object invoke(Object obj) {
+        Object obj2;
         byte b = this.b;
-        mjc mjcVar = mjc.a;
-        d08 d08Var = this.c;
+        ojc ojcVar = ojc.a;
+        e08 e08Var = this.c;
+        Object obj3 = null;
         switch (b) {
             case 0:
-                d08Var.a();
-                break;
-            case 1:
-                zt4 zt4Var2 = d08Var.c;
-                if (zt4Var2 == null) {
-                    kt ktVar = d08Var.b;
-                    ListIterator listIterator = ktVar.listIterator(ktVar.c);
-                    while (true) {
-                        if (listIterator.hasPrevious()) {
-                            zt4Var = listIterator.previous();
-                            if (((zt4) zt4Var).a) {
-                            }
-                        } else {
-                            zt4Var = 0;
+                ((qe0) obj).getClass();
+                kt ktVar = e08Var.b;
+                ListIterator listIterator = ktVar.listIterator(ktVar.c);
+                while (true) {
+                    if (listIterator.hasPrevious()) {
+                        Object previous = listIterator.previous();
+                        if (((au4) previous).a) {
+                            obj3 = previous;
                         }
                     }
-                    zt4Var2 = zt4Var;
                 }
-                d08Var.c = null;
-                if (zt4Var2 != null) {
-                    zt4Var2.a();
-                    break;
+                au4 au4Var = (au4) obj3;
+                e08Var.c = au4Var;
+                if (au4Var != null) {
+                    iu4 iu4Var = au4Var.d;
+                    if (iu4.K(3)) {
+                        Log.d("FragmentManager", "handleOnBackStarted. PREDICTIVE_BACK = true fragment manager " + iu4Var);
+                    }
+                    iu4Var.x();
+                    iu4Var.y(new hu4(iu4Var), false);
                 }
-                break;
+                return ojcVar;
             default:
-                d08Var.a();
-                break;
+                qe0 qe0Var = (qe0) obj;
+                qe0Var.getClass();
+                au4 au4Var2 = e08Var.c;
+                if (au4Var2 == null) {
+                    kt ktVar2 = e08Var.b;
+                    ListIterator listIterator2 = ktVar2.listIterator(ktVar2.c);
+                    while (true) {
+                        if (listIterator2.hasPrevious()) {
+                            obj2 = listIterator2.previous();
+                            if (((au4) obj2).a) {
+                            }
+                        } else {
+                            obj2 = null;
+                        }
+                    }
+                    au4Var2 = (au4) obj2;
+                }
+                if (au4Var2 != null) {
+                    iu4 iu4Var2 = au4Var2.d;
+                    if (iu4.K(2)) {
+                        Log.v("FragmentManager", "handleOnBackProgressed. PREDICTIVE_BACK = true fragment manager " + iu4Var2);
+                    }
+                    if (iu4Var2.h != null) {
+                        Iterator it = iu4Var2.f(0, 1, new ArrayList(Collections.singletonList(iu4Var2.h))).iterator();
+                        while (it.hasNext()) {
+                            of3 of3Var = (of3) it.next();
+                            of3Var.getClass();
+                            if (iu4.K(2)) {
+                                Log.v("FragmentManager", "SpecialEffectsController: Processing Progress " + qe0Var.c);
+                            }
+                            ArrayList arrayList = of3Var.c;
+                            ArrayList arrayList2 = new ArrayList();
+                            int size = arrayList.size();
+                            int i = 0;
+                            while (i < size) {
+                                Object obj4 = arrayList.get(i);
+                                i++;
+                                ((gya) obj4).getClass();
+                                ko2.d(null, arrayList2);
+                            }
+                            List k = eo2.k(eo2.m(arrayList2));
+                            int size2 = k.size();
+                            for (int i2 = 0; i2 < size2; i2++) {
+                                ((fya) k.get(i2)).b(qe0Var, of3Var.a);
+                            }
+                        }
+                        Iterator it2 = iu4Var2.n.iterator();
+                        if (it2.hasNext()) {
+                            throw e37.l(it2);
+                        }
+                    }
+                }
+                return ojcVar;
         }
-        return mjcVar;
     }
 }

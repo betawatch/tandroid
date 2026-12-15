@@ -1,25 +1,31 @@
 // default package
 
-import android.os.Bundle;
-import android.util.Log;
+import android.os.Handler;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class bi9 {
-    public final /* synthetic */ ci9 a;
-
-    public bi9(ci9 ci9Var) {
-        this.a = ci9Var;
+public class bi9 extends Handler {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bi9(Looper looper, byte b) {
+        super(looper);
+        switch (b) {
+            case 3:
+                super(looper);
+                Looper.getMainLooper();
+                break;
+            case 4:
+                super(looper);
+                Looper.getMainLooper();
+                break;
+            default:
+                Looper.getMainLooper();
+                break;
+        }
     }
 
-    public static void a(String str, Bundle bundle) {
-        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
-    }
-
-    public final void b(Bundle bundle) {
-        String string = bundle.getString("groupableTitle");
-        ci9 ci9Var = this.a;
-        ci9Var.g = string;
-        ci9Var.h = bundle.getString("transferableTitle");
+    public bi9(Looper looper, Handler.Callback callback) {
+        super(looper, callback);
+        Looper.getMainLooper();
     }
 }

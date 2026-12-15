@@ -1,36 +1,40 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class x2d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicBoolean b;
-    public final /* synthetic */ qmc c;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ WalletEngine2 b;
+    public final /* synthetic */ zmc c;
+    public final /* synthetic */ String d;
 
-    public /* synthetic */ x2d(AtomicBoolean atomicBoolean, qmc qmcVar, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
-        this.c = qmcVar;
+    public /* synthetic */ x2d(WalletEngine2 walletEngine2, zmc zmcVar, String str) {
+        this.b = walletEngine2;
+        this.c = zmcVar;
+        this.d = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        qmc qmcVar = this.c;
-        AtomicBoolean atomicBoolean = this.b;
+        String str = this.d;
+        zmc zmcVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                WalletEngine2.lambda$emulateSend$20(atomicBoolean, qmcVar);
-                break;
-            case 1:
-                WalletEngine2.lambda$emulateSendNFT$24(atomicBoolean, qmcVar);
+                walletEngine2.lambda$getTransactionByHash$42(str, zmcVar);
                 break;
             default:
-                WalletEngine2.lambda$emulateSendNFT$25(atomicBoolean, qmcVar);
+                walletEngine2.lambda$previewSignMessage$10(zmcVar, str);
                 break;
         }
+    }
+
+    public /* synthetic */ x2d(WalletEngine2 walletEngine2, String str, zmc zmcVar) {
+        this.b = walletEngine2;
+        this.d = str;
+        this.c = zmcVar;
     }
 }

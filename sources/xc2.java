@@ -4,17 +4,17 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class xc2 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a = 1;
     public final /* synthetic */ View b;
-    public final /* synthetic */ eh9 c;
+    public final /* synthetic */ fh9 c;
     public final /* synthetic */ cd2 d;
 
-    public xc2(cd2 cd2Var, eh9 eh9Var, View view) {
+    public xc2(cd2 cd2Var, fh9 fh9Var, View view) {
         this.d = cd2Var;
-        this.c = eh9Var;
+        this.c = fh9Var;
         this.b = view;
     }
 
@@ -33,7 +33,7 @@ public final class xc2 extends AnimatorListenerAdapter {
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        eh9 eh9Var = this.c;
+        fh9 fh9Var = this.c;
         cd2 cd2Var = this.d;
         View view = this.b;
         switch (b) {
@@ -44,8 +44,8 @@ public final class xc2 extends AnimatorListenerAdapter {
                 view.setScaleY(1.0f);
                 view.setTranslationY(0.0f);
                 view.setTranslationY(0.0f);
-                if (cd2Var.y.remove(eh9Var)) {
-                    cd2Var.u(eh9Var);
+                if (cd2Var.y.remove(fh9Var)) {
+                    cd2Var.u(fh9Var);
                     cd2Var.G();
                     break;
                 }
@@ -57,8 +57,8 @@ public final class xc2 extends AnimatorListenerAdapter {
                 view.setScaleY(1.0f);
                 view.setTranslationX(0.0f);
                 view.setTranslationY(0.0f);
-                if (cd2Var.A.remove(eh9Var)) {
-                    cd2Var.d(eh9Var);
+                if (cd2Var.A.remove(fh9Var)) {
+                    cd2Var.d(fh9Var);
                     cd2Var.G();
                     break;
                 }
@@ -77,10 +77,10 @@ public final class xc2 extends AnimatorListenerAdapter {
         }
     }
 
-    public xc2(cd2 cd2Var, View view, eh9 eh9Var) {
+    public xc2(cd2 cd2Var, View view, fh9 fh9Var) {
         this.d = cd2Var;
         this.b = view;
-        this.c = eh9Var;
+        this.c = fh9Var;
     }
 
     private final void a(Animator animator) {

@@ -1,27 +1,29 @@
 // default package
 
-import java.security.SecureRandom;
-import java.util.List;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class w0a {
-    public static final /* synthetic */ int a = 0;
+public final class w0a extends bh0 {
+    public int d;
 
-    static {
-        try {
-            Class<?>[] clsArr = {String.class};
-            SecureRandom secureRandom = xm7.a;
-            try {
-                Class.forName("javax.net.ssl.SNIHostName").getConstructor(clsArr);
-            } catch (Exception unused) {
-            }
-            try {
-                Class.forName("javax.net.ssl.SSLParameters").getMethod("setServerNames", List.class);
-            } catch (Exception unused2) {
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
+    @Override // bh0
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = i1f.a(byteBuffer.get());
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        return obj != null && w0a.class == obj.getClass() && this.d == ((w0a) obj).d;
+    }
+
+    public final int hashCode() {
+        return this.d;
+    }
+
+    public final String toString() {
+        return "SLConfigDescriptor{predefined=" + this.d + '}';
     }
 }

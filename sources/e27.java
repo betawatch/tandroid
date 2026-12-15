@@ -1,22 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Executor;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class e27 {
-    public abstract void f(int i);
+public abstract class e27 extends f27 {
+    public final Object a = new Object();
+    public Executor b;
+    public w64 c;
+    public j17 d;
+    public ArrayList e;
 
-    public void h(int i) {
-        g();
+    public String j() {
+        return null;
     }
 
-    public abstract void i(int i);
-
-    public void d() {
+    public String k() {
+        return null;
     }
 
-    public void e() {
+    public final void l(j17 j17Var, ArrayList arrayList) {
+        if (j17Var == null) {
+            zad.f("groupRoute must not be null");
+            return;
+        }
+        synchronized (this.a) {
+            Executor executor = this.b;
+            if (executor != null) {
+                executor.execute(new c27(this, this.c, j17Var, arrayList, (byte) 1));
+            } else {
+                this.d = j17Var;
+                this.e = new ArrayList(arrayList);
+            }
+        }
     }
 
-    public void g() {
-    }
+    public abstract void m(String str);
+
+    public abstract void n(String str);
+
+    public abstract void o(List list);
 }

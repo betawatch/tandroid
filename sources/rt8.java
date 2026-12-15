@@ -1,429 +1,110 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.os.Bundle;
+import android.graphics.Canvas;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class rt8 extends vy0 implements nv7 {
-    public static final /* synthetic */ int E1 = 0;
-    public int A1;
-    public int B1;
-    public int C1;
-    public e30 D1;
-    public final e h1;
-    public final it8 i1;
-    public final ArrayList j1;
-    public float k1;
-    public float l1;
-    public boolean m1;
-    public final nt8 n1;
-    public final m7a o1;
-    public int p1;
-    public final FrameLayout q1;
-    public boolean r1;
-    public final hqb s1;
-    public final byte t1;
-    public final boolean u1;
-    public boolean v1;
-    public int w1;
-    public int x1;
-    public float y1;
-    public final ou8 z1;
+public final class rt8 extends LinearLayout {
+    public int a;
+    public final TextView b;
+    public final gd6 c;
+    public LinearLayout d;
+    public final i38 e;
+    public final ViewGroup f;
+    public boolean h;
+    public final /* synthetic */ st8 n;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     /* JADX WARN: Multi-variable type inference failed */
-    public rt8(e eVar, Context context, int i, boolean z, int i2, boolean z2, ou8 ou8Var, yxb yxbVar) {
-        super(1, yxbVar, context, false);
-        final byte b = 0;
-        ArrayList arrayList = new ArrayList();
-        this.j1 = arrayList;
-        this.A1 = rv7.d4;
-        this.h1 = eVar;
-        this.z1 = ou8Var;
-        I(cyb.b5);
-        this.t1 = i2;
-        this.u1 = z2;
-        this.s1 = iqb.h(bm.y2(null, R.raw.star_loader));
-        s86 s86Var = new s86((byte) 13, getContext(), this);
-        if (z || i2 == 35) {
-            PremiumPreviewFragment.r0(i, arrayList, false);
-            PremiumPreviewFragment.r0(i, arrayList, true);
+    /* JADX WARN: Type inference failed for: r12v0, types: [android.view.View, android.view.ViewGroup, android.widget.LinearLayout, rt8] */
+    /* JADX WARN: Type inference failed for: r15v10, types: [av8] */
+    /* JADX WARN: Type inference failed for: r15v9, types: [gt8] */
+    /* JADX WARN: Type inference failed for: r3v5, types: [kqc] */
+    public rt8(st8 st8Var, Context context, int i) {
+        super(context);
+        vh0 vh0Var;
+        this.n = st8Var;
+        byte b = 1;
+        setOrientation(1);
+        ou8 ou8Var = (ou8) st8Var.j1.get(i);
+        byte b2 = ou8Var.a;
+        byte b3 = 0;
+        if (b2 == 0) {
+            vh0 rs3Var = new rs3(context, st8Var.H0);
+            rs3Var.b.setOnScrollListener(new lt8(st8Var, b));
+            vh0Var = rs3Var;
+        } else if (b2 == 14 || b2 == 28) {
+            vh0 kc4Var = new kc4(b2 == 28 ? 1 : 0, st8Var.H0, context);
+            kc4Var.b.setOnScrollListener(new lt8(st8Var, b3));
+            vh0Var = kc4Var;
         } else {
-            PremiumPreviewFragment.s0(i, arrayList);
+            vh0Var = b2 == 5 ? new mt8(context, st8Var.a) : b2 == 10 ? new gt8(context, st8Var.H0) : new kqc(context, st8Var.s1, st8Var.a, ou8Var.a, st8Var.H0);
         }
-        if (i2 == 40) {
-            arrayList.clear();
-            arrayList.add(new nu8(40, R.drawable.gift, hi6.M0(2131750796, null), hi6.M0(2131750795, null)));
+        this.f = vh0Var;
+        addView(vh0Var);
+        this.e = vh0Var;
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setGravity(1);
+        int i2 = eyb.d5;
+        zu2.s(textView, i2, st8Var.H0, 1, 20.0f);
+        addView(textView, j3f.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
+        gd6 gd6Var = new gd6(context, null);
+        this.c = gd6Var;
+        gd6Var.setGravity(1);
+        gd6Var.setTextSize(1, 15.0f);
+        gzb.X(gd6Var, i2, st8Var.H0);
+        if (!st8Var.u1) {
+            gd6Var.setLines(2);
         }
-        int i3 = 0;
-        while (true) {
-            if (i3 >= this.j1.size()) {
-                i3 = 0;
-                break;
-            } else if (((nu8) this.j1.get(i3)).a == i2) {
-                break;
-            } else {
-                i3++;
-            }
-        }
-        if (z2) {
-            nu8 nu8Var = (nu8) this.j1.get(i3);
-            this.j1.clear();
-            this.j1.add(nu8Var);
-            i3 = 0;
-        }
-        nu8 nu8Var2 = (nu8) this.j1.get(i3);
-        this.t0 = false;
-        this.u0 = false;
-        this.R0 = false;
-        ut8 ut8Var = new ut8(cyb.Jk, cyb.Kk, cyb.Lk, -1, null);
-        ut8Var.o = 1.1f;
-        ut8Var.p = 1.5f;
-        ut8Var.q = -0.2f;
-        ut8Var.m = true;
-        m7a m7aVar = new m7a(this, getContext(), ut8Var, (byte) 23);
-        this.o1 = m7aVar;
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        this.q1 = frameLayout;
-        frameLayout.setContentDescription(hi6.M0(2131752000, null));
-        ImageView imageView = new ImageView(getContext());
-        imageView.setImageResource(R.drawable.msg_close);
-        int M = bm.M(12.0f);
-        int o = hp2.o(-1, 40);
-        int o2 = hp2.o(-1, 100);
-        imageView.setBackground(cyb.g0(M, M, M, M, o, o2, o2));
-        frameLayout.addView(imageView, h3f.e(24, 24, 17));
-        frameLayout.setOnClickListener(new View.OnClickListener(this) { // from class: jt8
-            public final /* synthetic */ rt8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b2 = b;
-                rt8 rt8Var = this.b;
-                switch (b2) {
-                    case 0:
-                        rt8Var.dismiss();
-                        break;
-                    default:
-                        rt8Var.dismiss();
-                        break;
-                }
-            }
-        });
-        s86Var.addView(m7aVar, h3f.t(-1, -2, 1, 0, 16, 0, 0));
-        nt8 nt8Var = new nt8(this, getContext());
-        this.n1 = nt8Var;
-        nt8Var.setOverScrollMode(2);
-        nt8Var.setOffscreenPageLimit(0);
-        nt8Var.setAdapter(new qh5(this, (byte) 2));
-        this.w1 = i3;
-        nt8Var.setCurrentItem(i3);
-        s86Var.addView(nt8Var, h3f.d(-1, 100.0f, 0, 0.0f, 18.0f, 0.0f, 0.0f));
-        s86Var.addView(frameLayout, h3f.d(52, 52.0f, 53, 0.0f, 24.0f, 0.0f, 0.0f));
-        hy0 hy0Var = new hy0(getContext(), nt8Var, this.j1.size());
-        nt8Var.b(new ot8(this, hy0Var, b));
-        LinearLayout linearLayout = new LinearLayout(getContext());
-        linearLayout.addView(s86Var);
-        linearLayout.setOrientation(1);
-        int i4 = cyb.P8;
-        int i5 = cyb.J9;
-        hy0Var.n = i4;
-        hy0Var.r = i5;
-        if (!z2) {
-            linearLayout.addView(hy0Var, h3f.t(this.j1.size() * 11, 5, 1, 0, 0, 0, 10));
-        }
-        final byte b2 = 1;
-        it8 it8Var = new it8(yxbVar, getContext(), true);
-        this.i1 = it8Var;
-        it8Var.w.setOnClickListener(new z93(this, eVar, z2, nu8Var2, (byte) 6));
-        it8Var.h.setOnClickListener(new View.OnClickListener(this) { // from class: jt8
-            public final /* synthetic */ rt8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b22 = b2;
-                rt8 rt8Var = this.b;
-                switch (b22) {
-                    case 0:
-                        rt8Var.dismiss();
-                        break;
-                    default:
-                        rt8Var.dismiss();
-                        break;
-                }
-            }
-        });
-        FrameLayout frameLayout2 = new FrameLayout(getContext());
-        frameLayout2.addView(it8Var, h3f.d(-1, 48.0f, 16, 16.0f, 0.0f, 16.0f, 0.0f));
-        ezb.h(cyb.b5, yxbVar, frameLayout2);
-        linearLayout.addView(frameLayout2, h3f.r(-1, 68, 80));
-        if (i2 == 40) {
-            it8Var.c(s4b.g2(hi6.M0(2131743446, null)), true, false);
-        } else if (dlc.h(i).p()) {
-            it8Var.c(hi6.M0(2131747473, null), false, false);
-        }
-        ScrollView scrollView = new ScrollView(getContext());
-        scrollView.addView(linearLayout);
-        this.N = scrollView;
-        py6.d0(i).q1();
-        z0();
-        this.S0 = (byte) 83;
-        pt8 pt8Var = new pt8(this, getContext(), scrollView, getContext().getDrawable(R.drawable.header_shadow).mutate());
-        this.b = pt8Var;
-        int i6 = this.s0;
-        pt8Var.setPadding(i6, this.r0 - 1, i6, 0);
+        addView(gd6Var, j3f.t(-1, -2, 1, 21, 10, 21, 16));
+        setImportantForAccessibility(2);
+        setClipChildren(false);
     }
 
-    @Override // vy0
-    public final boolean A() {
-        int i = 0;
-        while (true) {
-            nt8 nt8Var = this.n1;
-            if (i >= nt8Var.getChildCount()) {
-                return true;
-            }
-            qt8 qt8Var = (qt8) nt8Var.getChildAt(i);
-            if (qt8Var.a == this.w1) {
-                if (qt8Var.f instanceof vh0) {
-                    return !((vh0) r1).b.canScrollVertically(-1);
-                }
-            }
-            i++;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view != this.f) {
+            return super.drawChild(canvas, view, j);
         }
+        if (view instanceof vh0) {
+            setTranslationY(0.0f);
+            return super.drawChild(canvas, view, j);
+        }
+        setTranslationY(this.n.B1);
+        canvas.save();
+        canvas.clipRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 
-    public final void A0() {
-        this.v1 = true;
-        it8 it8Var = this.i1;
-        it8Var.r = false;
-        it8Var.d(true);
-        z0();
-    }
-
-    @Override // nv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == rv7.o5 || i == rv7.l5) {
-            z0();
-            return;
-        }
-        if (i == rv7.k5) {
-            boolean p = dlc.h(this.a).p();
-            it8 it8Var = this.i1;
-            if (p) {
-                it8Var.c(hi6.M0(2131747473, null), false, true);
-            } else {
-                it8Var.r = false;
-                it8Var.d(true);
-            }
-        }
-    }
-
-    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
-    public final void dismiss() {
-        super.dismiss();
-        rv7.e().n(this, rv7.o5);
-        rv7.f(this.a).n(this, rv7.l5);
-        rv7.f(this.a).n(this, rv7.k5);
-        rv7.e().k(rv7.m1, 16);
-    }
-
-    @Override // vy0
-    public final boolean f0() {
-        nt8 nt8Var = this.n1;
-        if (nt8Var.getChildCount() > 0) {
-            ViewGroup viewGroup = ((qt8) nt8Var.getChildAt(0)).f;
-            if (viewGroup instanceof ft8) {
-                ft8 ft8Var = (ft8) viewGroup;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(r0.getMeasuredWidth(), 0.0f);
-                ft8Var.setOffset(r0.getMeasuredWidth());
-                this.r1 = true;
-                ofFloat.addUpdateListener(new lf0(ft8Var, (byte) 11));
-                ofFloat.addListener(new z88((Object) this, (Object) ft8Var, (byte) 3));
-                ofFloat.setDuration(500L);
-                ofFloat.setStartDelay(100L);
-                ofFloat.setInterpolator(f73.h);
-                ofFloat.start();
-            }
-        }
-        return false;
-    }
-
-    @Override // vy0, android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        rv7.e().b(this, rv7.o5);
-        rv7.f(this.a).b(this, rv7.l5);
-        rv7.f(this.a).b(this, rv7.k5);
-        e30 e30Var = new e30((byte) 4, getContext(), this);
-        this.D1 = e30Var;
-        ezb.h(cyb.b5, this.H0, e30Var);
-        ezb.l(this.D1, 5, cyb.A6, this.H0);
-        ezb.l(this.D1, 3, cyb.t8, this.H0);
-        e30 e30Var2 = this.D1;
-        int i = cyb.s8;
-        ezb.l(e30Var2, 1, i, this.H0);
-        ezb.b(this.D1, i, this.H0, true);
-        this.D1.setCastShadows(true);
-        this.D1.setExtraHeight(bm.M(2.0f));
-        this.D1.setBackButtonImage(R.drawable.ic_ab_back);
-        this.D1.setActionBarMenuOnItemClick(new ny5(this, (byte) 26));
-        this.b.addView(this.D1, h3f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
-        ((FrameLayout.LayoutParams) this.D1.getLayoutParams()).topMargin = (-this.r0) - bm.M(2.0f);
-        bm.W3(this.D1, false, 1.0f, true, false);
-        int i2 = this.w1;
-        ArrayList arrayList = this.j1;
-        if (((nu8) arrayList.get(i2)).a == 14) {
-            this.D1.setTitle(hi6.M0(2131743363, null));
-            this.D1.requestLayout();
-            return;
-        }
-        if (((nu8) arrayList.get(this.w1)).a == 28) {
-            this.D1.setTitle(hi6.M0(2131743808, null));
-            this.D1.requestLayout();
-            return;
-        }
-        byte b = ((nu8) arrayList.get(this.w1)).a;
-        e30 e30Var3 = this.D1;
-        if (b == 40) {
-            e30Var3.setTitle(hi6.M0(2131750796, null));
-            this.D1.requestLayout();
-        } else {
-            e30Var3.setTitle(hi6.M0(2131751308, null));
-            this.D1.requestLayout();
-        }
-    }
-
-    @Override // vy0, android.app.Dialog
-    public final void show() {
-        super.show();
-        rv7.e().k(rv7.l1, 16);
-    }
-
-    public final void y0() {
-        nt8 nt8Var;
-        View m;
-        View m2;
-        int i = -1;
-        int i2 = -1;
-        int i3 = 0;
-        while (true) {
-            nt8Var = this.n1;
-            if (i3 >= nt8Var.getChildCount()) {
-                break;
-            }
-            qt8 qt8Var = (qt8) nt8Var.getChildAt(i3);
-            int i4 = qt8Var.a;
-            ViewGroup viewGroup = qt8Var.f;
-            if (i4 == this.w1 && (viewGroup instanceof vh0) && ((m2 = ((vh0) viewGroup).c.m(0)) == null || (i = m2.getTop()) < 0)) {
-                i = 0;
-            }
-            if (qt8Var.a == this.x1 && (viewGroup instanceof vh0) && ((m = ((vh0) viewGroup).c.m(0)) == null || (i2 = m.getTop()) < 0)) {
-                i2 = 0;
-            }
-            i3++;
-        }
-        int i5 = this.B1;
-        if (i >= 0) {
-            float f = 1.0f - this.y1;
-            i5 = Math.min(i5, (int) io4.z(1.0f, f, i5, i * f));
-        }
-        if (i2 >= 0) {
-            float f2 = this.y1;
-            i5 = Math.min(i5, (int) io4.z(1.0f, f2, this.B1, i2 * f2));
-        }
-        float f3 = 1.0f - this.l1;
-        FrameLayout frameLayout = this.q1;
-        frameLayout.setAlpha(f3);
-        if (this.k1 == 1.0f) {
-            frameLayout.setVisibility(4);
-        } else {
-            frameLayout.setVisibility(0);
-        }
-        boolean z = this.m1;
-        m7a m7aVar = this.o1;
-        m7aVar.setTranslationX((z ? m7aVar.getMeasuredWidth() : -m7aVar.getMeasuredWidth()) * this.l1);
-        if (i5 != this.C1) {
-            this.C1 = i5;
-            for (int i6 = 0; i6 < nt8Var.getChildCount(); i6++) {
-                if (!((qt8) nt8Var.getChildAt(i6)).h) {
-                    nt8Var.getChildAt(i6).setTranslationY(this.C1);
-                }
-            }
-            m7aVar.setTranslationY(this.C1);
-            frameLayout.setTranslationY(this.C1);
-            this.b.invalidate();
-            bm.W3(this.D1, this.C1 < bm.M(this.t1 == 40 ? 5.0f : 30.0f), 1.0f, true, true);
-        }
-    }
-
-    public final void z0() {
-        boolean z = this.v1;
-        it8 it8Var = this.i1;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        TextView textView = this.b;
+        textView.setVisibility(0);
+        ViewGroup viewGroup = this.f;
+        boolean z = viewGroup instanceof vh0;
+        st8 st8Var = this.n;
         if (z) {
-            it8Var.f.setText(hi6.M0(2131754938, null));
-            return;
+            ((vh0) viewGroup).setTopOffset(st8Var.B1);
         }
-        if (!this.u1) {
-            it8Var.f.setText(PremiumPreviewFragment.t0(this.a, this.z1));
-            return;
+        viewGroup.getLayoutParams().height = st8Var.p1;
+        gd6 gd6Var = this.c;
+        gd6Var.setVisibility(0);
+        ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = 0;
+        super.onMeasure(i, i2);
+        if (this.h) {
+            viewGroup.getLayoutParams().height = getMeasuredHeight() - bm.M(16.0f);
+            ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = bm.M(16.0f);
+            textView.setVisibility(8);
+            gd6Var.setVisibility(8);
+            super.onMeasure(i, i2);
         }
-        byte b = this.t1;
-        if (b == 4) {
-            it8Var.f.setText(hi6.M0(2131743417, null));
-            it8Var.setIcon(R.raw.unlock_icon);
-        } else if (b != 10) {
-            it8Var.f.setText(hi6.M0(2131754938, null));
-        } else {
-            it8Var.f.setText(hi6.M0(2131743418, null));
-            it8Var.setIcon(R.raw.unlock_icon);
-        }
-    }
-
-    public rt8(e eVar, int i, boolean z) {
-        this(eVar, eVar.getContext(), eVar.getCurrentAccount(), false, i, z, null);
-    }
-
-    public rt8(e eVar, Context context, int i, int i2, boolean z) {
-        this(eVar, context, i, false, i2, z, null);
-    }
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public rt8(e eVar, Context context, int i, boolean z, int i2, boolean z2, ou8 ou8Var) {
-        this(eVar, context, i, z, i2, z2, ou8Var, r0);
-        yxb yxbVar;
-        if (eVar == null) {
-            yxbVar = null;
-        } else if (eVar.getLastStoryViewer() != null && !eVar.getLastStoryViewer().H0) {
-            yxbVar = eVar.getLastStoryViewer().E;
-        } else {
-            yxbVar = eVar.getResourceProvider();
-        }
-    }
-
-    public rt8(int i, yxb yxbVar, Context context) {
-        this(null, context, dlc.t0, false, i, true, null, yxbVar);
     }
 }

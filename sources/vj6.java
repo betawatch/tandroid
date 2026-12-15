@@ -1,33 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class vj6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bk6 b;
-    public final /* synthetic */ Integer c;
+import android.location.Location;
+import org.telegram.messenger.Utilities;
 
-    public /* synthetic */ vj6(bk6 bk6Var, Integer num, byte b) {
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class vj6 implements fw2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ck6 b;
+
+    public /* synthetic */ vj6(ck6 ck6Var, byte b) {
         this.a = b;
-        this.b = bk6Var;
-        this.c = num;
+        this.b = ck6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // fw2
+    public final void accept(Object obj) {
         byte b = this.a;
-        byte b2 = 1;
-        Integer num = this.c;
-        bk6 bk6Var = this.b;
+        ck6 ck6Var = this.b;
         switch (b) {
             case 0:
-                if (!bk6Var.b.isEmpty()) {
-                    bm.f3(new vj6(bk6Var, num, b2));
-                    break;
-                }
+                ck6Var.m((Location) obj);
                 break;
             default:
-                bk6Var.getNotificationCenter().k(79, num);
+                Integer num = (Integer) obj;
+                ck6Var.getClass();
+                int intValue = num.intValue();
+                boolean z = true;
+                if (intValue == 0) {
+                    Utilities.d.b(new elc((byte) 25, ck6Var, z));
+                    break;
+                } else if (intValue == 1) {
+                    Utilities.d.b(new wj6(ck6Var, num, (byte) 0));
+                    break;
+                } else if (intValue == 2) {
+                    Utilities.d.b(new tj6(ck6Var, (byte) 3));
+                    break;
+                }
                 break;
         }
     }

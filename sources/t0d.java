@@ -1,32 +1,18 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class t0d extends rm3 {
-    public final ShapeDrawable H;
-    public final /* synthetic */ i1d I;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class t0d {
+    public final /* synthetic */ TL_stars.TL_starGiftUnique a;
+    public final /* synthetic */ TL_wallet.nftItem b;
+    public final /* synthetic */ k1d c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t0d(i1d i1dVar, Context context) {
-        super(context);
-        this.I = i1dVar;
-        this.H = cyb.Y(bm.M(22.0f), i1dVar.getThemedColor(cyb.X5));
-    }
-
-    @Override // rm3, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int ceil = (int) Math.ceil(getMetadata().g.a);
-        if (ceil > 0) {
-            ShapeDrawable shapeDrawable = this.H;
-            shapeDrawable.getPaint().setColor(this.I.getThemedColor(cyb.X5));
-            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
-            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
-            shapeDrawable.draw(canvas);
-        }
-        super.dispatchDraw(canvas);
+    public t0d(k1d k1dVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem) {
+        this.c = k1dVar;
+        this.a = tL_starGiftUnique;
+        this.b = nftitem;
     }
 }

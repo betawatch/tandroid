@@ -8,18 +8,18 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.util.Log;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public class WearAuthListenerService extends Service implements ai1 {
     public static final /* synthetic */ int r = 0;
     public ComponentName a;
-    public kif b;
-    public xkd c;
+    public mif b;
+    public zkd c;
     public Intent d;
     public Looper e;
     public boolean h;
     public final Object f = new Object();
-    public final trd n = new trd(new kod());
+    public final vrd n = new vrd(new mod());
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     /* JADX WARN: Code restructure failed: missing block: B:10:0x0048, code lost:
@@ -95,11 +95,11 @@ public class WearAuthListenerService extends Service implements ai1 {
             looper = handlerThread.getLooper();
             this.e = looper;
         }
-        this.b = new kif(this, looper);
+        this.b = new mif(this, looper);
         Intent intent = new Intent("com.google.android.gms.wearable.BIND_LISTENER");
         this.d = intent;
         intent.setComponent(this.a);
-        this.c = new xkd(this);
+        this.c = new zkd(this);
     }
 
     @Override // android.app.Service
@@ -109,29 +109,29 @@ public class WearAuthListenerService extends Service implements ai1 {
         }
         synchronized (this.f) {
             this.h = true;
-            kif kifVar = this.b;
-            if (kifVar == null) {
+            mif mifVar = this.b;
+            if (mifVar == null) {
                 throw new IllegalStateException("onDestroy: mServiceHandler not set, did you override onCreate() but forget to call super.onCreate()? component=".concat(String.valueOf(this.a)));
             }
-            kifVar.getLooper().quit();
-            kifVar.a("quit");
+            mifVar.getLooper().quit();
+            mifVar.a("quit");
         }
         super.onDestroy();
     }
 
     @Override // ai1
-    public final void a(gud gudVar) {
+    public final void a(iud iudVar) {
     }
 
     @Override // ai1
-    public final void b(gud gudVar) {
+    public final void b(iud iudVar) {
     }
 
     @Override // ai1
-    public final void c(gud gudVar) {
+    public final void c(iud iudVar) {
     }
 
     @Override // ai1
-    public final void d(gud gudVar) {
+    public final void d(iud iudVar) {
     }
 }

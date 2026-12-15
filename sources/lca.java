@@ -1,29 +1,42 @@
 // default package
 
+import android.content.Context;
 import android.text.TextUtils;
-import j$.util.Objects;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final class lca {
-    public boolean a = true;
-    public boolean b;
-    public String c;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class lca extends a5a {
+    public uy9 f;
+    public final /* synthetic */ yca h;
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && lca.class == obj.getClass()) {
-                lca lcaVar = (lca) obj;
-                boolean z = (TextUtils.isEmpty(this.c) && TextUtils.isEmpty(lcaVar.c)) || Objects.equals(this.c, lcaVar.c);
-                if (this.a != lcaVar.a || this.b != lcaVar.b || !z) {
-                }
-            }
-            return false;
-        }
-        return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lca(yca ycaVar, Context context, s83 s83Var) {
+        super(context, 13.0f, s83Var);
+        this.h = ycaVar;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b), this.c);
+    @Override // a5a
+    public final void a(String str) {
+        uy9 uy9Var = this.f;
+        if (uy9Var != null) {
+            bm.r(uy9Var);
+        }
+        this.f = new uy9(this, str, (byte) 17);
+        boolean isEmpty = TextUtils.isEmpty(str);
+        uy9 uy9Var2 = this.f;
+        if (isEmpty) {
+            uy9Var2.run();
+        } else {
+            bm.g3(uy9Var2, 300L);
+        }
+        if (this.f != null) {
+            yca ycaVar = this.h;
+            if (ycaVar.R) {
+                return;
+            }
+            ycaVar.R = true;
+            ycaVar.x.E();
+            ycaVar.y.g1(0, -ycaVar.r.getPaddingTop());
+        }
     }
 }

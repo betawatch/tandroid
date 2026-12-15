@@ -1,145 +1,68 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class zic {
-    public final int a;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean g;
-    public final ArrayList b = new ArrayList();
-    public final vic f = new vic(this, 0);
+public final /* synthetic */ class zic implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ajc b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ u71 d;
+    public final /* synthetic */ TLRPC.TL_error e;
 
-    public zic(int i) {
-        this.a = i;
-        if (this.c || this.d) {
-            return;
-        }
-        this.d = true;
-        zl7.a0(i).a.b(new vic(this, (byte) 2));
+    public /* synthetic */ zic(ajc ajcVar, TLObject tLObject, u71 u71Var, TLRPC.TL_error tL_error) {
+        this.a = (byte) 1;
+        this.b = ajcVar;
+        this.c = tLObject;
+        this.d = u71Var;
+        this.e = tL_error;
     }
 
-    public final void a() {
-        this.b.clear();
-        d();
-        rv7.f(this.a).k(rv7.g3, new Object[0]);
-        e();
-    }
-
-    public final void b(TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
-        ArrayList arrayList;
-        int i = 0;
-        while (true) {
-            arrayList = this.b;
-            if (i >= arrayList.size()) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.e;
+        TLObject tLObject = this.c;
+        u71 u71Var = this.d;
+        ajc ajcVar = this.b;
+        switch (b) {
+            case 0:
+                bjc bjcVar = ajcVar.i;
+                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
+                    bjcVar.getClass();
+                    r1 = false;
+                }
+                u71Var.a(Boolean.valueOf(r1));
+                bjcVar.getClass();
                 break;
-            }
-            yic yicVar = (yic) arrayList.get(i);
-            if (yicVar != null && !yicVar.a && yicVar.b == tL_updateNewAuthorization.hash) {
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
-        }
-        if (tL_updateNewAuthorization.unconfirmed) {
-            arrayList.add(new yic(this, tL_updateNewAuthorization));
-        }
-        rv7.f(this.a).k(rv7.g3, new Object[0]);
-        e();
-        d();
-    }
-
-    public final void c(TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                arrayList.add(new yic(this, tL_updateNewBotConnection));
-                rv7.f(this.a).k(rv7.g3, new Object[0]);
-                e();
-                d();
-                return;
-            }
-            yic yicVar = (yic) arrayList.get(i);
-            if (yicVar != null && yicVar.a && yicVar.c == tL_updateNewBotConnection.bot_id) {
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
-        }
-    }
-
-    public final void d() {
-        if (this.g) {
-            return;
-        }
-        byte b = 1;
-        if (this.d) {
-            this.e = true;
-        } else {
-            this.g = true;
-            zl7.a0(this.a).a.b(new vic(this, b));
-        }
-    }
-
-    public final void e() {
-        vic vicVar = this.f;
-        bm.r(vicVar);
-        ArrayList arrayList = this.b;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        int size = arrayList.size();
-        int i = 0;
-        long j = Long.MAX_VALUE;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            j = Math.min(j, ((yic) obj).a());
-        }
-        if (j == Long.MAX_VALUE) {
-            return;
-        }
-        bm.g3(vicVar, Math.max(0L, j * 1000));
-    }
-
-    public final void f(boolean z, ArrayList arrayList, xmc xmcVar) {
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        boolean[] zArr = new boolean[arrayList2.size()];
-        xmc[] xmcVarArr = new xmc[arrayList2.size()];
-        for (int i = 0; i < arrayList2.size(); i++) {
-            xmcVarArr[i] = new t42(zArr, i, z, (yic) arrayList2.get(i));
-        }
-        Utilities.B(new ih7((Object) this, (Object) zArr, (Object) arrayList2, z, (Object) xmcVar, (byte) 24), xmcVarArr);
-        if (z) {
-            HashSet hashSet = new HashSet();
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                hashSet.add(Long.valueOf(((yic) arrayList2.get(i2)).b));
-            }
-            int i3 = 0;
-            while (true) {
-                ArrayList arrayList3 = this.b;
-                if (i3 >= arrayList3.size()) {
-                    break;
+            case 1:
+                bjc bjcVar2 = ajcVar.i;
+                boolean z = tLObject instanceof TLRPC.Updates;
+                if (z) {
+                    mj7.s1(bjcVar2.a).Z3((TLRPC.Updates) tLObject, false);
                 }
-                if (hashSet.contains(Long.valueOf(((yic) arrayList3.get(i3)).b))) {
-                    arrayList3.remove(i3);
-                    i3--;
+                h51.a(bjcVar2.a).b();
+                u71Var.a(Boolean.valueOf(z && tL_error == null));
+                break;
+            default:
+                bjc bjcVar3 = ajcVar.i;
+                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
+                    bjcVar3.getClass();
+                    r1 = false;
                 }
-                i3++;
-            }
-            if (hashSet.isEmpty()) {
-                return;
-            }
-            d();
-            rv7.f(this.a).k(rv7.g3, new Object[0]);
-            e();
+                u71Var.a(Boolean.valueOf(r1));
+                bjcVar3.getClass();
+                break;
         }
+    }
+
+    public /* synthetic */ zic(ajc ajcVar, u71 u71Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = ajcVar;
+        this.d = u71Var;
+        this.c = tLObject;
+        this.e = tL_error;
     }
 }

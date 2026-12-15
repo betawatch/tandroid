@@ -1,21 +1,18 @@
 // default package
 
 import j$.util.Objects;
-import java.util.HashMap;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class dcb {
     public final String a;
-    public final cv5 b;
-    public final cv5 c;
-    public final cv5 d;
+    public final String b;
+    public final ecb c;
 
-    public dcb(String str, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
+    public dcb(String str, String str2, ecb ecbVar) {
         this.a = str;
-        this.b = cv5.b(hashMap);
-        this.c = cv5.b(hashMap2);
-        this.d = cv5.b(hashMap3);
+        this.b = str2;
+        this.c = ecbVar;
     }
 
     public final boolean equals(Object obj) {
@@ -26,10 +23,10 @@ public final class dcb {
             return false;
         }
         dcb dcbVar = (dcb) obj;
-        return Objects.equals(this.a, dcbVar.a) && this.b.equals(dcbVar.b) && this.c.equals(dcbVar.c) && this.d.equals(dcbVar.d);
+        return this.a.equals(dcbVar.a) && this.b.equals(dcbVar.b) && this.c.equals(dcbVar.c);
     }
 
     public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c, this.d);
+        return Objects.hash(this.a, this.b, this.c);
     }
 }

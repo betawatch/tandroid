@@ -5,11 +5,11 @@ import java.util.Comparator;
 import java.util.ListIterator;
 import java.util.function.UnaryOperator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes4.dex */
 public interface List<E> extends Collection<E> {
 
-    /* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+    /* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
     public final /* synthetic */ class -CC {
         public static void $default$replaceAll(java.util.List list, UnaryOperator unaryOperator) {
             Objects.requireNonNull(unaryOperator);
@@ -30,7 +30,7 @@ public interface List<E> extends Collection<E> {
         }
     }
 
-    /* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+    /* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
     public final /* synthetic */ class -EL {
         public static /* synthetic */ void sort(java.util.List list, Comparator comparator) {
             if (list instanceof List) {

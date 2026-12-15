@@ -1,78 +1,132 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public class eb6 {
-    public final zl1 a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public final Path e;
-    public final Path f;
-    public final Path g;
-    public ValueAnimator h;
-    public ValueAnimator i;
-    public int j;
-    public final float[] k;
-    public final float[] l;
-    public int m;
-    public boolean n;
-    public float o;
-    public final yxb p;
+public final class eb6 extends View {
+    public static DecelerateInterpolator w;
+    public static Paint x;
+    public long a;
+    public float b;
+    public float c;
+    public long d;
+    public float e;
+    public float f;
+    public int h;
+    public int n;
+    public final RectF r;
+    public tf1 s;
 
-    public eb6(zl1 zl1Var, boolean z, yxb yxbVar) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        Paint paint3 = new Paint(1);
-        this.d = paint3;
-        this.e = new Path();
-        this.f = new Path();
-        this.g = new Path();
-        this.n = true;
-        this.o = 1.0f;
-        this.p = yxbVar;
-        this.a = zl1Var;
-        paint2.setStrokeWidth(bm.O(2.0f));
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        if (!xg0.B1) {
-            paint2.setStrokeJoin(Paint.Join.ROUND);
+    public eb6(Context context) {
+        super(context);
+        this.f = 1.0f;
+        this.r = new RectF();
+        if (w == null) {
+            w = new DecelerateInterpolator();
+            Paint paint = new Paint(1);
+            x = paint;
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            x.setStrokeWidth(bm.M(2.0f));
         }
-        paint2.setColor(zl1Var.h);
-        paint.setStrokeWidth(bm.O(1.0f));
-        paint.setStyle(style);
-        paint.setColor(zl1Var.h);
-        paint3.setStrokeWidth(bm.O(10.0f));
-        paint3.setStyle(style);
-        paint3.setStrokeCap(Paint.Cap.ROUND);
-        paint3.setColor(zl1Var.h);
-        long[] jArr = zl1Var.a;
-        int length = jArr.length;
-        this.k = new float[z ? length << 3 : length << 2];
-        int length2 = jArr.length;
-        this.l = new float[z ? length2 << 3 : length2 << 2];
     }
 
-    public void a() {
-        int i;
-        zl1 zl1Var = this.a;
-        int i2 = zl1Var.g;
-        yxb yxbVar = this.p;
-        if (i2 < 0 || !cyb.d1(i2)) {
-            i = hp2.h(cyb.u0(cyb.X5, yxbVar)) < 0.5d ? zl1Var.i : zl1Var.h;
-            this.m = i;
+    public final void a(boolean z, float f) {
+        if (z) {
+            this.c = this.e;
         } else {
-            i = cyb.u0(zl1Var.g, yxbVar);
-            this.m = i;
+            this.e = f;
+            this.c = f;
         }
-        this.c.setColor(i);
-        this.b.setColor(this.m);
-        this.d.setColor(this.m);
+        if (f != 1.0f) {
+            this.f = 1.0f;
+        }
+        this.b = f;
+        this.d = 0L;
+        this.a = System.currentTimeMillis();
+        invalidate();
+    }
+
+    public float getCurrentProgress() {
+        return this.b;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i = this.h;
+        RectF rectF = this.r;
+        if (i != 0 && this.e != 1.0f) {
+            x.setColor(i);
+            x.setAlpha((int) (this.f * 255.0f));
+            getWidth();
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
+        }
+        x.setColor(this.n);
+        x.setAlpha((int) (this.f * 255.0f));
+        rectF.set(0.0f, 0.0f, getWidth() * this.e, getHeight());
+        canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
+        if (this.f > 0.0f) {
+            tf1 tf1Var = this.s;
+            if (tf1Var == null) {
+                tf1Var = new tf1(sv7.p2, 0);
+                this.s = tf1Var;
+                tf1Var.k = false;
+                tf1Var.n = 0.8f;
+                tf1Var.m = 1.2f;
+            }
+            tf1Var.f = getMeasuredWidth();
+            this.s.a(getHeight() / 2.0f, canvas, rectF, null);
+            invalidate();
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.a;
+        this.a = currentTimeMillis;
+        float f = this.e;
+        if (f != 1.0f) {
+            float f2 = this.b;
+            if (f != f2) {
+                float f3 = this.c;
+                float f4 = f2 - f3;
+                if (f4 > 0.0f) {
+                    long j2 = this.d + j;
+                    this.d = j2;
+                    if (j2 >= 300) {
+                        this.e = f2;
+                        this.c = f2;
+                        this.d = 0L;
+                    } else {
+                        this.e = (w.getInterpolation(j2 / 300.0f) * f4) + f3;
+                    }
+                }
+                invalidate();
+            }
+        }
+        float f5 = this.e;
+        if (f5 < 1.0f || f5 != 1.0f) {
+            return;
+        }
+        float f6 = this.f;
+        if (f6 != 0.0f) {
+            float f7 = f6 - (j / 200.0f);
+            this.f = f7;
+            if (f7 <= 0.0f) {
+                this.f = 0.0f;
+            }
+            invalidate();
+        }
+    }
+
+    public void setBackColor(int i) {
+        this.h = i;
+    }
+
+    public void setProgressColor(int i) {
+        this.n = i;
     }
 }

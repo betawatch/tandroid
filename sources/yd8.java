@@ -1,386 +1,231 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.camera.CameraView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.RectF;
+import android.text.Spannable;
+import android.text.TextPaint;
+import android.view.Menu;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Components.r;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class yd8 implements e02 {
-    public final /* synthetic */ ef8 a;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class yd8 extends ChatActivityEnterView {
+    public ValueAnimator V7;
+    public int W7;
+    public int X7;
+    public int Y7;
+    public final /* synthetic */ ff8 Z7;
 
-    public yd8(ef8 ef8Var) {
-        this.a = ef8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yd8(ff8 ff8Var, Activity activity, ff8 ff8Var2, yv0 yv0Var) {
+        super(activity, ff8Var2, null, true, yv0Var);
+        this.Z7 = ff8Var;
     }
 
-    @Override // e02
-    public final vv1 A() {
-        return null;
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void B2(int i, boolean z) {
+        super.B2(i, z);
+        V2();
     }
 
-    @Override // e02
-    public final void B0() {
-        r rVar = this.a.k2;
-        if (rVar != null) {
-            rVar.y();
-        }
-    }
-
-    @Override // e02
-    public final void C1() {
-        this.a.D0();
-    }
-
-    @Override // e02
-    public final boolean E0() {
-        TLRPC.User X1;
-        ef8 ef8Var = this.a;
-        return (ef8Var.c1 < 0 || (X1 = lj7.s1(ef8Var.d2).X1(Long.valueOf(ef8Var.c1))) == null || rlc.D(X1) || X1.bot) ? false : true;
-    }
-
-    @Override // e02
-    public final boolean I() {
-        return true;
-    }
-
-    @Override // e02
-    public final void L0() {
-        this.a.B0();
-    }
-
-    @Override // e02
-    public final void P0() {
-        this.a.requestLayout();
-    }
-
-    @Override // e02
-    public final boolean U0() {
-        return false;
-    }
-
-    @Override // e02
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // e02
-    public final int f() {
-        return 0;
-    }
-
-    @Override // e02
-    public final TLRPC.Peer g() {
-        pg6 pg6Var;
-        nmb nmbVar = this.a.k0;
-        if (nmbVar == null || (pg6Var = nmbVar.B0) == null) {
-            return null;
-        }
-        if (pg6Var.s == null ? false : !r0.messages_enabled) {
-            return null;
-        }
-        return pg6Var.l();
-    }
-
-    @Override // e02
-    public final void m1() {
-        String str;
-        ef8 ef8Var = this.a;
-        if (ef8Var.f1) {
-            ef8Var.S0();
-            return;
-        }
-        if (ef8Var.x2 == null) {
-            vm5 vm5Var = new vm5(9, ef8Var.c0, ef8Var.getContext(), false);
-            ef8Var.x2 = vm5Var;
-            vm5Var.setVisibility(8);
-            ef8Var.addView(ef8Var.x2, h3f.d(-2, -2.0f, 51, 10.0f, 0.0f, 10.0f, 0.0f));
-        }
-        long j = ef8Var.c1;
-        int i = ef8Var.d2;
-        if (j >= 0) {
-            str = rlc.k(lj7.s1(i).X1(Long.valueOf(ef8Var.c1)), true);
-        } else {
-            TLRPC.Chat M0 = lj7.s1(i).M0(Long.valueOf(-ef8Var.c1));
-            str = M0 != null ? M0.title : "";
-        }
-        ef8Var.x2.setText(bm.V2(hi6.a0(null, null, ef8Var.C1.d1 ? 2131743152 : 2131743075, str)));
-        ef8Var.x2.c(ef8Var.C1.getAudioVideoButtonContainer());
-    }
-
-    @Override // e02
-    public final void p(CharSequence charSequence, boolean z, int i, int i2, long j) {
-        ef8 ef8Var = this.a;
-        if (ef8Var.h2) {
-            bm.g3(new hu(this, j, (byte) 23), 200L);
-        } else {
-            ef8Var.U(j <= 0);
-        }
-    }
-
-    @Override // e02
-    public final int p0() {
-        return this.a.getHeight();
-    }
-
-    @Override // e02
-    public final TL_stories.StoryItem q0() {
-        return this.a.p1.a;
-    }
-
-    @Override // e02
-    public final void r1(int i, int i2, int i3, long j, long j2, boolean z) {
-        ef8 ef8Var = this.a;
-        boolean z2 = false;
-        if (ef8Var.k2 == null && CameraView.isCameraAllowed()) {
-            ef8Var.k2 = new r(ef8Var.getContext(), new ge8(ef8Var), ef8Var.c0, false);
-            ef8Var.addView(ef8Var.k2, Math.min(ef8Var.indexOfChild(ef8Var.C1.getRecordCircle()), ef8Var.indexOfChild(ef8Var.C1.D2)), h3f.e(-1, -1, 51));
-        }
-        r rVar = ef8Var.k2;
-        if (rVar != null) {
-            if (i == 0) {
-                rVar.v();
-                return;
-            }
-            if (i == 1 || i == 3 || i == 4) {
-                rVar.u(i, i2, i3, j, j2, z);
-                return;
-            }
-            if (i == 2) {
-                z2 = true;
-            } else if (i != 5) {
-                return;
-            }
-            rVar.f(z2);
-        }
-    }
-
-    @Override // e02
-    public final TLRPC.TL_channels_sendAsPeers s() {
-        pg6 pg6Var;
-        ef8 ef8Var = this.a;
-        if (!ef8Var.p1.f) {
-            return null;
-        }
-        nmb nmbVar = ef8Var.k0;
-        if (nmbVar != null && (pg6Var = nmbVar.B0) != null) {
-            if (pg6Var.s == null ? false : !r0.messages_enabled) {
-                return null;
-            }
-        }
-        return ef8Var.o3;
-    }
-
-    @Override // e02
-    public final boolean s0(long j) {
-        ef8 ef8Var = this.a;
-        df8 df8Var = ef8Var.p1;
-        TL_stories.StoryItem storyItem = df8Var.a;
-        if (storyItem != null && (storyItem.media instanceof TLRPC.TL_messageMediaVideoStream)) {
-            TL_phone.saveDefaultSendAs savedefaultsendas = new TL_phone.saveDefaultSendAs();
-            savedefaultsendas.call = ((TLRPC.TL_messageMediaVideoStream) df8Var.a.media).call;
-            savedefaultsendas.send_as = lj7.s1(ef8Var.d2).j1(j);
-            ConnectionsManager.getInstance(ef8Var.d2).sendRequest(savedefaultsendas, null);
-            pg6 pg6Var = ef8Var.k0.B0;
-            if (pg6Var != null) {
-                TLRPC.Peer y1 = lj7.s1(ef8Var.d2).y1(j);
-                TLRPC.GroupCall groupCall = pg6Var.s;
-                if (groupCall != null) {
-                    groupCall.flags = TLObject.setFlag(groupCall.flags, TLObject.FLAG_21, true);
-                    pg6Var.s.default_send_as = y1;
-                }
-            }
-            ef8Var.b0(true);
-            ef8Var.C1.F2(true);
-            ef8Var.C1.Q(true);
-            ef8Var.W0(false);
-        }
-        return true;
-    }
-
-    @Override // e02
-    public final void v(float f, int i) {
-        r rVar = this.a.k2;
-        if (rVar != null) {
-            rVar.h(f, i);
-        }
-    }
-
-    @Override // e02
-    public final boolean v0() {
-        ey9 ey9Var;
-        r rVar = this.a.k2;
-        if (rVar == null || (ey9Var = rVar.S) == null) {
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final boolean D1() {
+        long messageMinPrice;
+        int i;
+        if (this.p2.getAlpha() < 0.5f) {
+            n1();
             return false;
         }
-        int i = ey9Var.a;
-        return i == 4 || i == 5 || i == 6;
-    }
-
-    @Override // e02
-    public final void w0(CharSequence charSequence, boolean z, boolean z2) {
-        ef8 ef8Var = this.a;
-        if (ef8Var.E2 == null) {
-            zd8 zd8Var = new zd8(ef8Var, ef8Var.getContext(), ef8Var.c1, ef8Var.k0.f, ef8Var.c0);
-            ef8Var.E2 = zd8Var;
-            zd8Var.p(new ae8(ef8Var));
-            ef8Var.addView(ef8Var.E2, h3f.e(-1, -1, 83));
+        ff8 ff8Var = this.Z7;
+        if (!ff8Var.p1.f) {
+            return super.D1();
         }
-        if (ef8Var.E2.getAdapter() != null) {
-            ef8Var.E2.setDialogId(ef8Var.c1);
-            boolean z3 = ef8Var.p1.f;
-            zd8 zd8Var2 = ef8Var.E2;
-            if (z3) {
-                w77 adapter = zd8Var2.getAdapter();
-                if (adapter.k0 == 0 && adapter.v0 == 0 && adapter.u0 == 0 && adapter.F0 == 0) {
-                    adapter.x0 = null;
-                    adapter.G = null;
-                    ArrayList arrayList = adapter.B0;
-                    if (arrayList != null) {
-                        arrayList.clear();
-                    }
-                    ArrayList arrayList2 = adapter.S;
-                    if (arrayList2 != null) {
-                        arrayList2.clear();
-                    }
-                    adapter.U = null;
-                    adapter.V = null;
-                    ArrayList arrayList3 = adapter.y;
-                    if (arrayList3 != null) {
-                        arrayList3.clear();
-                    }
-                    ArrayList arrayList4 = adapter.J;
-                    if (arrayList4 != null) {
-                        arrayList4.clear();
-                    }
-                    ArrayList arrayList5 = adapter.K;
-                    if (arrayList5 != null) {
-                        arrayList5.clear();
-                    }
-                    ArrayList arrayList6 = adapter.N;
-                    if (arrayList6 != null) {
-                        arrayList6.clear();
-                    }
-                    ArrayList arrayList7 = adapter.O;
-                    if (arrayList7 != null) {
-                        arrayList7.clear();
-                    }
-                    adapter.f();
+        long j = ff8Var.l3;
+        messageMinPrice = ff8Var.getMessageMinPrice();
+        long max = Math.max(j, messageMinPrice);
+        TLRPC.TL_textWithEntities textWithEntities = getTextWithEntities();
+        CharSequence j0 = bb7.j0(textWithEntities, false, false, new TextPaint());
+        int length = j0.length();
+        int[] iArr = mj7.s1(ff8Var.d2).W3;
+        if (length > ((iArr == null || iArr.length <= 2) ? 400 : iArr[2])) {
+            NumberTextView numberTextView = this.c0;
+            if (numberTextView != null) {
+                bm.D3(3.5f, numberTextView, null);
+                try {
+                    this.c0.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
                 }
+            }
+            return false;
+        }
+        if (!ff8Var.p0(true)) {
+            if (j0 instanceof Spannable) {
+                Spannable spannable = (Spannable) j0;
+                i = ((bn[]) spannable.getSpans(0, j0.length(), bn.class)).length + ((oy3[]) spannable.getSpans(0, j0.length(), oy3.class)).length;
             } else {
-                w77 adapter2 = zd8Var2.getAdapter();
-                lj7.s1(ef8Var.d2).X1(Long.valueOf(ef8Var.c1));
-                TLRPC.Chat M0 = lj7.s1(ef8Var.d2).M0(Long.valueOf(-ef8Var.c1));
-                adapter2.getClass();
-                adapter2.m0 = M0;
-                ef8Var.E2.getAdapter().U(charSequence, ef8Var.C1.getCursorPosition(), null, false, false);
+                i = 0;
+            }
+            int i2 = (int) max;
+            if (i > om5.b(ff8Var.d2, i2, 2) || j0.length() > om5.b(ff8Var.d2, i2, 1)) {
+                ff8Var.B0();
+                return false;
             }
         }
-        ef8Var.invalidate();
+        ff8Var.m0.n(textWithEntities, max);
+        this.F0.setText("");
+        bm.w1(this);
+        ff8Var.l3 = 0L;
+        ff8Var.b0(true);
+        Q(true);
+        return true;
     }
 
-    @Override // e02
-    public final void F() {
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void E0(Menu menu) {
+        gw1.D6(menu, null, false, !this.Z7.p1.f, true, true);
     }
 
-    @Override // e02
-    public final void L() {
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final boolean E1(boolean z, int i, int i2, long j, boolean z2) {
+        ff8 ff8Var = this.Z7;
+        if (!mj7.s1(ff8Var.d2).x2()) {
+            return super.E1(z, i, i2, j, z2);
+        }
+        i5.b(ff8Var.d2);
+        return false;
     }
 
-    @Override // e02
-    public final void O0() {
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void F2(boolean z) {
+        ff8 ff8Var = this.Z7;
+        G2(ff8Var.g1 || ff8Var.h1, z);
     }
 
-    @Override // e02
-    public final void S() {
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void R1(float f, float f2, float f3, boolean z) {
+        LinearLayout linearLayout = this.Z7.H1;
+        if (linearLayout != null) {
+            linearLayout.setTranslationX((1.0f - f3) * f);
+        }
+        super.R1(f, f2, f3, z);
     }
 
-    @Override // e02
-    public final void T0(CharSequence charSequence) {
+    /* JADX WARN: Removed duplicated region for block: B:14:0x002a  */
+    /* JADX WARN: Removed duplicated region for block: B:20:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void V2() {
+        boolean z;
+        zx1 zx1Var;
+        ff8 ff8Var = this.Z7;
+        boolean z2 = ff8Var.h2;
+        if (!ff8Var.C1.W0()) {
+            yd8 yd8Var = ff8Var.C1;
+            if ((yd8Var.Z2 || yd8Var.d5 <= 0.0f) && ((zx1Var = this.f1) == null || zx1Var.getVisibility() != 0)) {
+                z = false;
+                ff8Var.h2 = z;
+                if (z2 == z) {
+                    if (ff8Var.l1) {
+                        qmb qmbVar = ((hmb) ff8Var.r1).d;
+                        qmbVar.I0 = z;
+                        qmbVar.U();
+                    }
+                    invalidate();
+                    ff8Var.D0.invalidate();
+                    return;
+                }
+                return;
+            }
+        }
+        z = true;
+        ff8Var.h2 = z;
+        if (z2 == z) {
+        }
     }
 
-    @Override // e02
-    public final void V() {
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void X0() {
+        V2();
     }
 
-    @Override // e02
-    public final void V0() {
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        TextView textView;
+        TextView textView2;
+        if (isEnabled()) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        RectF rectF = bm.P;
+        float width = getWidth();
+        ff8 ff8Var = this.Z7;
+        rectF.set(0.0f, 0.0f, width + (ff8Var.J1 != null ? this.E * 1.5f : 0.0f), getHeight());
+        boolean contains = rectF.contains(motionEvent.getX(), motionEvent.getY());
+        if (motionEvent.getAction() == 0) {
+            if (contains && (textView2 = ff8Var.J1) != null) {
+                textView2.setPressed(true);
+            }
+        } else if (motionEvent.getAction() == 1) {
+            TextView textView3 = ff8Var.J1;
+            if (textView3 != null) {
+                if (contains && textView3.isPressed()) {
+                    ff8Var.S0();
+                }
+                ff8Var.J1.setPressed(false);
+            }
+        } else if (motionEvent.getAction() == 3 && (textView = ff8Var.J1) != null) {
+            textView.setPressed(false);
+        }
+        TextView textView4 = ff8Var.J1;
+        return textView4 != null && textView4.isPressed();
     }
 
-    @Override // e02
-    public final void Y0() {
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final boolean f2(Runnable runnable) {
+        this.Z7.X(runnable);
+        return true;
     }
 
-    @Override // e02
-    public final void c() {
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void g1(int i, int i2) {
+        ff8 ff8Var = this.Z7;
+        if (ff8Var.C1 != null) {
+            this.c4 = true;
+            this.X7 = this.F0.getMeasuredHeight();
+            this.Y7 = this.F0.getScrollY();
+            invalidate();
+            ff8Var.invalidate();
+            this.W7 = ff8Var.C1.getBackgroundTop();
+        }
     }
 
-    @Override // e02
-    public final void d() {
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final int getMessagesCount() {
+        if (this.Z7.p1.f) {
+            return 1;
+        }
+        return super.getMessagesCount();
     }
 
-    @Override // e02
-    public final void h() {
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final long getStarsPrice() {
+        long messageMinPrice;
+        ff8 ff8Var = this.Z7;
+        if (!ff8Var.p1.f) {
+            return super.getStarsPrice();
+        }
+        messageMinPrice = ff8Var.getMessageMinPrice();
+        return Math.max(messageMinPrice, ff8Var.l3);
     }
 
-    @Override // e02
-    public final void i1() {
-    }
-
-    @Override // e02
-    public final void j(float f) {
-    }
-
-    @Override // e02
-    public final void k(boolean z) {
-    }
-
-    @Override // e02
-    public final void l() {
-    }
-
-    @Override // e02
-    public final void l1(int i) {
-    }
-
-    @Override // e02
-    public final void m0(int i) {
-    }
-
-    @Override // e02
-    public final void o() {
-    }
-
-    @Override // e02
-    public final void q1(boolean z) {
-    }
-
-    @Override // e02
-    public final void u1() {
-    }
-
-    @Override // e02
-    public final void w() {
-    }
-
-    @Override // e02
-    public final void x1() {
-    }
-
-    @Override // e02
-    public final void y(boolean z) {
-    }
-
-    @Override // e02
-    public final void z() {
-    }
-
-    @Override // e02
-    public final void S0(View view, CharSequence charSequence, boolean z) {
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final boolean w() {
+        return this.Z7.p0(true);
     }
 }

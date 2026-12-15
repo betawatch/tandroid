@@ -9,13 +9,13 @@ import android.os.Looper;
 import android.os.Parcel;
 import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class k83 extends Binder implements IInterface {
-    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ byte a = 0;
     public final Object b;
 
-    public k83(yef yefVar) {
+    public k83(aff affVar) {
         attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
         this.b = new Handler(Looper.getMainLooper());
     }
@@ -70,7 +70,7 @@ public final class k83 extends Binder implements IInterface {
                 } else if (super.onTransact(i, parcel, parcel2, i2)) {
                 }
                 if (i == 1) {
-                    ((xof) this.b).a((Status) gwd.a(parcel, Status.CREATOR));
+                    ((zof) this.b).a((Status) iwd.a(parcel, Status.CREATOR));
                     break;
                 } else if (i == 2) {
                     break;
@@ -82,8 +82,8 @@ public final class k83 extends Binder implements IInterface {
         return true;
     }
 
-    public k83(xof xofVar) {
+    public k83(zof zofVar) {
         attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
-        this.b = xofVar;
+        this.b = zofVar;
     }
 }

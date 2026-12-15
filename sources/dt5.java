@@ -1,27 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.graphics.Bitmap;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class dt5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ et5 b;
+public abstract /* synthetic */ class dt5 {
+    public static final /* synthetic */ int[] a;
 
-    public /* synthetic */ dt5(et5 et5Var, byte b) {
-        this.a = b;
-        this.b = et5Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        et5 et5Var = this.b;
-        switch (b) {
-            case 0:
-                et5Var.e.Q(true);
-                break;
-            default:
-                et5Var.e.Q(true);
-                break;
+    static {
+        Bitmap.CompressFormat compressFormat;
+        int[] iArr = new int[Bitmap.CompressFormat.values().length];
+        a = iArr;
+        try {
+            iArr[Bitmap.CompressFormat.WEBP.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            int[] iArr2 = a;
+            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
+            iArr2[compressFormat.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[Bitmap.CompressFormat.WEBP_LOSSLESS.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
         }
     }
 }

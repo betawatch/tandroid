@@ -1,107 +1,75 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.StaticLayout;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class vn9 implements pwb {
-    public final /* synthetic */ byte a = 0;
-    public final Object b;
-    public final /* synthetic */ Object c;
+public abstract class vn9 extends FrameLayout {
+    public wl0 a;
+    public final gf1 b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
 
-    public vn9(StaticLayout staticLayout, Rect rect) {
-        this.b = staticLayout;
-        this.c = rect;
+    public vn9(Context context) {
+        super(context);
+        gf1 gf1Var = new gf1();
+        gf1Var.b = Long.MIN_VALUE;
+        gf1Var.a = -1;
+        this.b = gf1Var;
     }
 
-    @Override // pwb
-    public final Layout a() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return (StaticLayout) obj;
-            default:
-                hcd hcdVar = (hcd) obj;
-                icd icdVar = hcdVar.h;
-                if (icdVar != null) {
-                    return icdVar;
-                }
-                icd icdVar2 = new icd(hcdVar);
-                hcdVar.h = icdVar2;
-                return icdVar2;
+    public final void c(wl0 wl0Var) {
+        this.b.a(wl0Var, new un9(this, (byte) 0));
+    }
+
+    public int d() {
+        return 0;
+    }
+
+    public void e(int i) {
+        int i2;
+        int d = e9f.d(this.a);
+        int i3 = 0;
+        int d2 = (i > 0 || d > 0) ? d() : 0;
+        wl0 wl0Var = this.a;
+        if (wl0Var == null || !wl0Var.n) {
+            i2 = this.e;
+        } else {
+            i2 = wl0Var.l <= 0 ? 0 : bm.M(((r3 - 1) << 4) + 10);
+        }
+        wl0 wl0Var2 = this.a;
+        if (wl0Var2 == null || !wl0Var2.o) {
+            i3 = this.h;
+        } else {
+            if (wl0Var2.m > 0) {
+                i3 = bm.M(((r4 - 1) << 4) + 10);
+            }
+        }
+        int i4 = i + d2;
+        int i5 = d + d2;
+        int i6 = this.d;
+        int i7 = this.f;
+        if (ii6.a0) {
+            setPadding(i6 + i5, i2, i7 + i4, i3);
+        } else {
+            setPadding(i6 + i4, i2, i7 + i5, i3);
         }
     }
 
-    @Override // pwb
-    public final Rect c() {
-        switch (this.a) {
-            case 0:
-                return (Rect) this.c;
-            default:
-                return null;
+    public final void f(int i, int i2, int i3, int i4) {
+        this.d = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = i4;
+        int i5 = this.c;
+        if (ii6.a0) {
+            setPadding(i, i2, i3 + i5, i4);
+        } else {
+            setPadding(i + i5, i2, i3, i4);
         }
-    }
-
-    @Override // pwb
-    public final CharSequence getPrefix() {
-        byte b = this.a;
-        return null;
-    }
-
-    @Override // pwb
-    public final int getRow() {
-        switch (this.a) {
-            case 0:
-                return 0;
-            default:
-                return ((jv9) this.c).X;
-        }
-    }
-
-    @Override // pwb
-    public final CharSequence getText() {
-        switch (this.a) {
-            case 0:
-                StaticLayout staticLayout = (StaticLayout) this.b;
-                if (staticLayout != null) {
-                    return staticLayout.getText();
-                }
-                return null;
-            default:
-                Layout a = a();
-                if (a != null) {
-                    return a.getText();
-                }
-                return null;
-        }
-    }
-
-    @Override // pwb
-    public final int getX() {
-        switch (this.a) {
-            case 0:
-                return 0;
-            default:
-                jv9 jv9Var = (jv9) this.c;
-                return (jv9Var.V - jv9Var.m0) + ((hcd) this.b).b;
-        }
-    }
-
-    @Override // pwb
-    public final int getY() {
-        switch (this.a) {
-            case 0:
-                return 0;
-            default:
-                return ((jv9) this.c).W + ((hcd) this.b).c;
-        }
-    }
-
-    public vn9(jv9 jv9Var, hcd hcdVar) {
-        this.c = jv9Var;
-        this.b = hcdVar;
     }
 }

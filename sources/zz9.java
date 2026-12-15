@@ -1,66 +1,31 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
+import android.graphics.Rect;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class zz9 implements d55, sm0 {
-    public final RenderNode a;
-    public final tn9 b;
-    public boolean c;
+public final class zz9 extends rm0 {
+    public final RectF l0;
 
-    public zz9(tn9 tn9Var) {
-        RenderNode renderNode = new RenderNode("rtmpStreamGlass");
-        this.a = renderNode;
-        this.b = tn9Var;
-        float max = Math.max(0.0f, ((((bm.O(9.0f) * 0.57735f) + 0.5f) / 5.0f) - 0.5f) / 0.57735f);
-        renderNode.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
-        renderNode.setPivotX(0.0f);
-        renderNode.setPivotY(0.0f);
-        renderNode.setScaleX(5.0f);
-        renderNode.setScaleY(5.0f);
+    public zz9(a0a a0aVar) {
+        super(a0aVar, a0aVar, a0aVar);
+        this.l0 = new RectF();
     }
 
-    @Override // d55
-    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        if (l45.f().a && canvas.isHardwareAccelerated()) {
-            canvas.drawRenderNode(this.a);
-        } else {
-            canvas.drawColor(-14933463);
-        }
-        canvas.restore();
-    }
-
-    public final void a(int i, int i2) {
-        if (this.c || i <= 0 || i2 <= 0 || !l45.f().a) {
+    @Override // rm0, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        Rect rect = this.T.m;
+        if (rect.isEmpty() || this.c == 0) {
             return;
         }
-        int i3 = (i + 4) / 5;
-        int i4 = (i2 + 4) / 5;
-        this.a.setPosition(0, 0, i3, i4);
-        this.c = true;
-        RecordingCanvas beginRecording = this.a.beginRecording(i3, i4);
-        try {
-            beginRecording.scale(0.2f, 0.2f);
-            this.b.k(beginRecording);
-        } finally {
-            this.a.endRecording();
-            this.c = false;
-        }
-    }
-
-    @Override // sm0
-    public final rm0 b() {
-        return new yz9(this);
-    }
-
-    @Override // sm0
-    public final void c(rm0 rm0Var) {
+        RectF rectF = this.l0;
+        rectF.set(rect);
+        canvas.save();
+        canvas.clipPath(m());
+        j89.c(canvas, rectF, 0.0f, this.c / 255.0f);
+        canvas.restore();
     }
 }

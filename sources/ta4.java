@@ -1,42 +1,17 @@
 // default package
 
-import java.util.Collections;
-import java.util.Map;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class ta4 {
-    public static volatile ta4 a;
-    public static final ta4 b;
+public abstract class ta4 {
+    public static final Class a;
 
     static {
-        ta4 ta4Var = new ta4();
-        Map map = Collections.EMPTY_MAP;
-        b = ta4Var;
-    }
-
-    public static ta4 a() {
-        ta4 ta4Var;
-        t59 t59Var = t59.c;
-        ta4 ta4Var2 = a;
-        if (ta4Var2 != null) {
-            return ta4Var2;
+        Class<?> cls;
+        try {
+            cls = Class.forName("androidx.datastore.preferences.protobuf.ExtensionRegistry");
+        } catch (ClassNotFoundException unused) {
+            cls = null;
         }
-        synchronized (ta4.class) {
-            ta4Var = a;
-            if (ta4Var == null) {
-                Class cls = sa4.a;
-                ta4 ta4Var3 = null;
-                if (cls != null) {
-                    try {
-                        ta4Var3 = (ta4) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
-                    } catch (Exception unused) {
-                    }
-                }
-                ta4Var = ta4Var3 != null ? ta4Var3 : b;
-                a = ta4Var;
-            }
-        }
-        return ta4Var;
+        a = cls;
     }
 }

@@ -3,16 +3,16 @@
 import android.os.Build;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class sk {
     public final String a;
     public final String b;
     public final String c;
-    public final gx8 d;
+    public final hx8 d;
     public final ArrayList e;
 
-    public sk(String str, String str2, String str3, gx8 gx8Var, ArrayList arrayList) {
+    public sk(String str, String str2, String str3, hx8 hx8Var, ArrayList arrayList) {
         String str4 = Build.MANUFACTURER;
         str2.getClass();
         str3.getClass();
@@ -20,7 +20,7 @@ public final class sk {
         this.a = str;
         this.b = str2;
         this.c = str3;
-        this.d = gx8Var;
+        this.d = hx8Var;
         this.e = arrayList;
     }
 
@@ -32,11 +32,11 @@ public final class sk {
             return false;
         }
         sk skVar = (sk) obj;
-        if (!this.a.equals(skVar.a) || !dy5.a(this.b, skVar.b) || !dy5.a(this.c, skVar.c)) {
+        if (!this.a.equals(skVar.a) || !ey5.a(this.b, skVar.b) || !ey5.a(this.c, skVar.c)) {
             return false;
         }
         String str = Build.MANUFACTURER;
-        return dy5.a(str, str) && this.d.equals(skVar.d) && this.e.equals(skVar.e);
+        return ey5.a(str, str) && this.d.equals(skVar.d) && this.e.equals(skVar.e);
     }
 
     public final int hashCode() {

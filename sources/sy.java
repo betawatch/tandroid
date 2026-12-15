@@ -6,7 +6,7 @@ import android.os.Handler;
 import android.os.HandlerThread;
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class sy extends MediaCodec.Callback {
     public final HandlerThread b;
@@ -18,7 +18,7 @@ public final class sy extends MediaCodec.Callback {
     public long l;
     public boolean m;
     public IllegalStateException n;
-    public v64 o;
+    public w64 o;
     public final Object a = new Object();
     public final qo d = new qo((byte) 1);
     public final qo e = new qo((byte) 1);
@@ -83,19 +83,19 @@ public final class sy extends MediaCodec.Callback {
 
     @Override // android.media.MediaCodec.Callback
     public final void onInputBufferAvailable(MediaCodec mediaCodec, int i) {
-        u94 u94Var;
+        v94 v94Var;
         synchronized (this.a) {
             this.d.a(i);
-            v64 v64Var = this.o;
-            if (v64Var != null && (u94Var = ((jt6) v64Var.a).Y) != null) {
-                u94Var.a();
+            w64 w64Var = this.o;
+            if (w64Var != null && (v94Var = ((kt6) w64Var.a).Y) != null) {
+                v94Var.a();
             }
         }
     }
 
     @Override // android.media.MediaCodec.Callback
     public final void onOutputBufferAvailable(MediaCodec mediaCodec, int i, MediaCodec.BufferInfo bufferInfo) {
-        u94 u94Var;
+        v94 v94Var;
         synchronized (this.a) {
             MediaFormat mediaFormat = this.i;
             if (mediaFormat != null) {
@@ -105,9 +105,9 @@ public final class sy extends MediaCodec.Callback {
             }
             this.e.a(i);
             this.f.add(bufferInfo);
-            v64 v64Var = this.o;
-            if (v64Var != null && (u94Var = ((jt6) v64Var.a).Y) != null) {
-                u94Var.a();
+            w64 w64Var = this.o;
+            if (w64Var != null && (v94Var = ((kt6) w64Var.a).Y) != null) {
+                v94Var.a();
             }
         }
     }

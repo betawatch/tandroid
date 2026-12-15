@@ -1,197 +1,107 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class e3c extends e implements nv7 {
-    public wjc a;
-    public LinearLayout b;
-    public l85 c;
-    public boolean d;
-    public String e;
-    public String f;
-    public boolean h;
-    public String n;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class e3c {
+    public long a;
+    public long b;
+    public long c;
+    public final ThreadLocal d = new ThreadLocal();
 
-    public final void a0(ArrayList arrayList, rjc rjcVar) {
-        boolean z = this.d && !TextUtils.isEmpty(this.e);
-        f3c b = f3c.b(this.currentAccount);
-        ArrayList arrayList2 = b.d;
-        if (!z) {
-            rjcVar.V();
-            String M0 = hi6.M0(2131743676, null);
-            gic gicVar = new gic(9);
-            gicVar.d = -1;
-            gicVar.m = M0;
-            gicVar.N(this.h);
-            arrayList.add(gicVar);
-            rjcVar.U();
-            arrayList.add(gic.E(hi6.a0(null, null, 2131743675, b.d(this.n, true))));
+    public e3c(long j) {
+        g(j);
+    }
+
+    public final synchronized long a(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
         }
-        rjcVar.V();
-        if (!z) {
-            arrayList.add(gic.v(hi6.M0(2131743674, null)));
-        }
-        boolean z2 = true;
-        int i = 0;
-        while (true) {
-            b.g();
-            if (i >= arrayList2.size()) {
-                break;
+        if (!f()) {
+            long j2 = this.a;
+            if (j2 == 9223372036854775806L) {
+                Long l = (Long) this.d.get();
+                l.getClass();
+                j2 = l.longValue();
             }
-            b.g();
-            TLRPC.TL_timezone tL_timezone = (TLRPC.TL_timezone) arrayList2.get(i);
-            CharSequence e = f3c.e(tL_timezone, false);
-            if (z) {
-                String replace = bm.L3(tL_timezone.name).toLowerCase().replace("/", " ");
-                String lowerCase = bm.L3(this.e).toLowerCase();
-                if (ps9.s(" ", lowerCase, replace) || replace.startsWith(lowerCase)) {
-                    e = bm.x1(e, this.e, this.resourceProvider);
-                } else {
-                    i++;
-                }
-            }
-            String f = f3c.f(tL_timezone);
-            gic gicVar2 = new gic(10);
-            gicVar2.d = i;
-            gicVar2.m = e;
-            gicVar2.o = f;
-            gicVar2.N(TextUtils.equals(tL_timezone.id, this.n));
-            gicVar2.g = !this.h || z;
-            arrayList.add(gicVar2);
-            z2 = false;
-            i++;
+            this.b = j2 - j;
+            notifyAll();
         }
-        rjcVar.U();
-        if (z2) {
-            arrayList.add(gic.m(this.b));
+        this.c = j;
+        return j + this.b;
+    }
+
+    public final synchronized long b(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = pmc.a;
+            long b0 = pmc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = (4294967296L + b0) / 8589934592L;
+            long j4 = ((j3 - 1) * 8589934592L) + j;
+            long j5 = (j3 * 8589934592L) + j;
+            j = Math.abs(j4 - b0) < Math.abs(j5 - b0) ? j4 : j5;
+        }
+        long j6 = j;
+        String str2 = pmc.a;
+        return a(pmc.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
+    }
+
+    public final synchronized long c(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = pmc.a;
+            long b0 = pmc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = b0 / 8589934592L;
+            Long.signum(j3);
+            long j4 = (j3 * 8589934592L) + j;
+            j = j4 >= b0 ? j4 : ((j3 + 1) * 8589934592L) + j;
+        }
+        long j5 = j;
+        String str2 = pmc.a;
+        return a(pmc.b0(j5, 1000000L, 90000L, RoundingMode.DOWN));
+    }
+
+    public final synchronized long d() {
+        long j;
+        j = this.a;
+        if (j == Long.MAX_VALUE || j == 9223372036854775806L) {
+            j = -9223372036854775807L;
+        }
+        return j;
+    }
+
+    public final synchronized long e() {
+        return this.b;
+    }
+
+    public final synchronized boolean f() {
+        return this.b != -9223372036854775807L;
+    }
+
+    public final synchronized void g(long j) {
+        this.a = j;
+        this.b = j == Long.MAX_VALUE ? 0L : -9223372036854775807L;
+        this.c = -9223372036854775807L;
+    }
+
+    public final synchronized void h(long j, boolean z) {
+        m7f.p(this.a == 9223372036854775806L);
+        if (f()) {
+            return;
+        }
+        if (z) {
+            this.d.set(Long.valueOf(j));
         } else {
-            arrayList.add(gic.E(null));
-        }
-    }
-
-    public final void b0(gic gicVar, View view) {
-        if (gicVar.d == -1) {
-            boolean z = this.h;
-            this.h = !z;
-            if (!z) {
-                String str = this.f;
-                this.n = str;
-                l85 l85Var = this.c;
-                if (l85Var != null) {
-                    l85Var.a(str);
-                }
-            }
-            ((avb) view).setChecked(this.h);
-            this.a.h3.O(true);
-            return;
-        }
-        if (view.isEnabled()) {
-            f3c b = f3c.b(this.currentAccount);
-            ArrayList arrayList = b.d;
-            int i = gicVar.d;
-            if (i >= 0) {
-                b.g();
-                if (i < arrayList.size()) {
-                    b.g();
-                    TLRPC.TL_timezone tL_timezone = (TLRPC.TL_timezone) arrayList.get(gicVar.d);
-                    this.h = false;
-                    String str2 = tL_timezone.id;
-                    this.n = str2;
-                    l85 l85Var2 = this.c;
-                    if (l85Var2 != null) {
-                        l85Var2.a(str2);
-                    }
-                    if (this.d) {
-                        this.simpleActionBar.x(true);
-                    }
-                    this.a.h3.O(true);
-                }
+            while (!f()) {
+                wait();
             }
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(hi6.M0(2131743672, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new ow8(this, (byte) 20));
-        iva a = this.simpleActionBar.D().a(1, R.drawable.outline_header_search);
-        a.N();
-        a.E0 = new y20(this, (byte) 23);
-        a.setSearchFieldHint(hi6.M0(2131745476, null));
-        FrameLayout frameLayout = new FrameLayout(context);
-        wjc wjcVar = new wjc(this, new f9b(this, (byte) 8), new d3c(this, (byte) 0), null);
-        this.a = wjcVar;
-        wjcVar.y1();
-        this.a.setSectionsDrawBackground(true);
-        frameLayout.addView(this.a, h3f.c(-1.0f, -1));
-        this.a.setOnScrollListener(new n8b(this, (byte) 6));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.b = linearLayout;
-        linearLayout.setOrientation(1);
-        this.b.setMinimumHeight(bm.M(500.0f));
-        mf0 mf0Var = new mf0(context);
-        mf0Var.getImageReceiver().A1 = false;
-        py6.d0(this.currentAccount).f2(mf0Var, "RestrictedEmoji", "🌖", "130_130");
-        this.b.addView(mf0Var, h3f.t(rv7.N1, rv7.N1, 49, 0, 42, 0, 12));
-        TextView textView = new TextView(context);
-        textView.setText(hi6.M0(2131743673, null));
-        ezb.X(textView, cyb.s6, this.resourceProvider);
-        textView.setTextSize(1, 15.0f);
-        this.b.addView(textView, h3f.t(-2, -2, 49, 0, 0, 0, 0));
-        this.fragmentView = frameLayout;
-        return frameLayout;
-    }
-
-    @Override // nv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        wjc wjcVar;
-        rjc rjcVar;
-        if (i != rv7.u3 || (wjcVar = this.a) == null || (rjcVar = wjcVar.h3) == null) {
-            return;
-        }
-        rjcVar.O(true);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final dg9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        String c = f3c.b(this.currentAccount).c();
-        this.f = c;
-        this.h = TextUtils.equals(c, this.n);
-        getNotificationCenter().b(this, rv7.u3);
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, rv7.u3);
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

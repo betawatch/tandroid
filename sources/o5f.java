@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.math.RoundingMode;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class o5f implements fz7 {
-    public static final o5f a = new o5f();
-
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)));
-    }
-
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class o5f {
+    public static int a(long j, long j2) {
+        if (j > 0 && j2 > 0) {
+            long b0 = pmc.b0(j, 8000000L, j2, RoundingMode.HALF_UP);
+            if (b0 > 0 && b0 <= 2147483647L) {
+                return (int) b0;
+            }
         }
-        throw null;
+        return -2147483647;
     }
 }

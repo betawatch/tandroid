@@ -1,23 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class oaf implements fz7 {
-    public static final oaf a = new oaf();
-    public static final re4 b = new re4("inferenceCommonLogEvent", o40.o(j4c.p(xxd.class, new svd(1))));
-    public static final re4 c = new re4("imageInfo", o40.o(j4c.p(xxd.class, new svd(2))));
-    public static final re4 d = new re4("subjectSegmenterOptions", o40.o(j4c.p(xxd.class, new svd(3))));
-    public static final re4 e = new re4("subjectInfos", o40.o(j4c.p(xxd.class, new svd(4))));
-    public static final re4 f = new re4("qualityScores", o40.o(j4c.p(xxd.class, new svd(5))));
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-    @Override // l64
-    public final void a(Object obj, Object obj2) {
-        zqf zqfVar = (zqf) obj;
-        gz7 gz7Var = (gz7) obj2;
-        gz7Var.a(b, zqfVar.a);
-        gz7Var.a(c, zqfVar.b);
-        gz7Var.a(d, zqfVar.c);
-        gz7Var.a(e, zqfVar.d);
-        gz7Var.a(f, zqfVar.e);
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public abstract class oaf {
+    public static FrameLayout a(Activity activity, ayb aybVar, int i, int i2, String str, String str2) {
+        FrameLayout frameLayout = new FrameLayout(activity);
+        ImageView imageView = new ImageView(activity);
+        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
+        imageView.setImageResource(i);
+        frameLayout.addView(imageView, j3f.d(24, 24.0f, 51, 0.0f, 8.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(1);
+        TextView textView = new TextView(activity);
+        textView.setTextColor(eyb.u0(eyb.d5, aybVar));
+        textView.setTypeface(bm.o());
+        textView.setTextSize(0, bm.M(14.0f));
+        textView.setText(str);
+        linearLayout.addView(textView, j3f.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
+        TextView textView2 = new TextView(activity);
+        textView2.setTextColor(eyb.u0(eyb.t6, aybVar));
+        textView2.setTextSize(0, bm.M(14.0f));
+        textView2.setText(str2);
+        linearLayout.addView(textView2, j3f.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
+        frameLayout.addView(linearLayout, j3f.d(-1, -2.0f, 55, 41.0f, 0.0f, 0.0f, 0.0f));
+        return frameLayout;
     }
 }

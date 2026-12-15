@@ -1,140 +1,84 @@
 // default package
 
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tgnet.tl.TL_toncenter;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.TimestampAligner;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class prb implements Vector.TLDeserializer, xt5, NativeLifecycleLock.NativeDisposer, vd, bzb, czb, q56 {
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class prb implements Vector.TLDeserializer {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ prb(byte b) {
         this.a = b;
     }
 
-    public static /* synthetic */ void a() {
-        throw new IllegalStateException();
-    }
-
-    public static /* synthetic */ void b(String str) {
-        throw new IllegalStateException(str);
-    }
-
-    public static /* synthetic */ void c(Throwable th) {
-        throw new RuntimeException(th);
-    }
-
     @Override // org.telegram.tgnet.Vector.TLDeserializer
     public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
         switch (this.a) {
             case 0:
-                return TL_stories.PeerStories.TLdeserialize(inputSerializedData, i, z);
+                return TLRPC.TL_paymentFormMethod.TLdeserialize(inputSerializedData, i, z);
             case 1:
-                return TLRPC.TL_recentStory.TLdeserialize(inputSerializedData, i, z);
+                return TLRPC.TL_paymentSavedCredentialsCard.TLdeserialize(inputSerializedData, i, z);
             case 2:
-                return TL_stories.StoryViews.TLdeserialize(inputSerializedData, i, z);
+                return TLRPC.TL_shippingOption.TLdeserialize(inputSerializedData, i, z);
             case 3:
-                return TL_stories.MediaArea.TLdeserialize(inputSerializedData, i, z);
+                return TLRPC.Photo.TLdeserialize(inputSerializedData, i, z);
             case 4:
-                return TL_stories.StoryReaction.TLdeserialize(inputSerializedData, i, z);
+                return TLRPC.PollAnswerVoters.TLdeserialize(inputSerializedData, i, z);
             case 5:
-                return TL_stories.StoryView.TLdeserialize(inputSerializedData, i, z);
+                return TL_keyboard.KeyboardInlineButtonRow.TLdeserialize(inputSerializedData, i, z);
             case 6:
-                return TL_toncenter.onrampProviderInfo.TLdeserialize(inputSerializedData, i, z);
+                return TL_keyboard.KeyboardButtonRow.TLdeserialize(inputSerializedData, i, z);
             case 7:
-                return TL_toncenter.onrampMethodAvailability.TLdeserialize(inputSerializedData, i, z);
+                return TLRPC.TL_messageReportOption.TLdeserialize(inputSerializedData, i, z);
             case 8:
-                return TLRPC.TL_folderPeer.TLdeserialize(inputSerializedData, i, z);
+                return TLRPC.SecureRequiredType.TLdeserialize(inputSerializedData, i, z);
             case 9:
-                return TLRPC.PeerLocated.TLdeserialize(inputSerializedData, i, z);
+                return TLRPC.SecureFile.TLdeserialize(inputSerializedData, i, z);
             case 10:
-                return TL_wallet.cardSticker.TLdeserialize(inputSerializedData, i, z);
+                return TLRPC.TL_shareThemeBackdropOption.TLdeserialize(inputSerializedData, i, z);
             case 11:
-                return TL_wallet.currencyRate.TLdeserialize(inputSerializedData, i, z);
+                return TLRPC.TL_themeSettings.TLdeserialize(inputSerializedData, i, z);
             case 12:
-                return TL_wallet.holderDc.TLdeserialize(inputSerializedData, i, z);
+                return TLRPC.TL_topPeer.TLdeserialize(inputSerializedData, i, z);
             case 13:
-                return TL_wallet.nftAttribute.TLdeserialize(inputSerializedData, i, z);
+                return TLRPC.Update.TLdeserialize(inputSerializedData, i, z);
             case 14:
-                return TL_wallet.nftItem.TLdeserialize(inputSerializedData, i, z);
+                return TLRPC.EncryptedMessage.TLdeserialize(inputSerializedData, i, z);
             case 15:
-                return TL_wallet.tonConnectRequest.TLdeserialize(inputSerializedData, i, z);
+                return TLRPC.TL_fileHash.TLdeserialize(inputSerializedData, i, z);
             case 16:
-                return TL_wallet.tonConnectSession.TLdeserialize(inputSerializedData, i, z);
+                return TLRPC.TL_premiumGiftOption.TLdeserialize(inputSerializedData, i, z);
             case 17:
-                return TL_wallet.walletUserAddress.TLdeserialize(inputSerializedData, i, z);
+                return TLRPC.WebPageAttribute.TLdeserialize(inputSerializedData, i, z);
             case 18:
-                return TL_wallet.walletTransaction.TLdeserialize(inputSerializedData, i, z);
-            default:
-                return TLRPC.PollAnswer.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
-    public final void dispose(long j) {
-        TimestampAligner.lambda$dispose$1(j);
-    }
-
-    @Override // czb
-    public final void e(int i, View view) {
-        rcc rccVar = (rcc) view;
-        ShapeDrawable shapeDrawable = rccVar.j0;
-        if (shapeDrawable != null) {
-            shapeDrawable.getPaint().setColor(i);
-            rccVar.j0.invalidateSelf();
-        }
-    }
-
-    @Override // bzb
-    public final int g(View view) {
-        ShapeDrawable shapeDrawable = ((rcc) view).j0;
-        if (shapeDrawable != null) {
-            return shapeDrawable.getPaint().getColor();
-        }
-        return 0;
-    }
-
-    @Override // q56
-    public final void k(Exception exc) {
-        bg4.g(exc, true);
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
-        switch (this.a) {
+                return TL_account.Passkey.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TL_account.TL_businessWeeklyOpen.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TLRPC.EmojiStatus.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TLRPC.Theme.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TLRPC.WallPaper.TLdeserialize(inputSerializedData, i, z);
             case 23:
-                deVar.dismiss();
-                break;
+                return TL_account.WebDomainException.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TLRPC.ChatTheme.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TLRPC.TL_secureValue.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TLRPC.SecureValueError.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TLRPC.TL_authorization.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TL_account.TL_businessChatLink.TLdeserialize(inputSerializedData, i, z);
             default:
-                deVar.dismiss();
-                break;
+                return TL_account.TL_connectedBot.TLdeserialize(inputSerializedData, i, z);
         }
-    }
-
-    @Override // xt5
-    public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        if ((imageReceiver.k0 instanceof na4) || (imageReceiver.T instanceof na4) || (imageReceiver.b0 instanceof na4) || (imageReceiver.n0 instanceof na4)) {
-            imageReceiver.p1 = new ColorMatrixColorFilter(new float[]{-1.0f, 0.0f, 0.0f, 0.0f, 255.0f, 0.0f, -1.0f, 0.0f, 0.0f, 255.0f, 0.0f, 0.0f, -1.0f, 0.0f, 255.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f});
-        }
-    }
-
-    @Override // xt5
-    public final void q(ImageReceiver imageReceiver) {
-    }
-
-    @Override // xt5
-    public final void x(int i, Drawable drawable) {
     }
 }

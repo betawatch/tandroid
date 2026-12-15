@@ -1,11 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import androidx.recyclerview.widget.RecyclerView;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class lt8 extends zu8 {
-    @Override // zu8, h38
-    public final void setOffset(float f) {
-        setAutoPlayEnabled(f == 0.0f);
-        super.setOffset(f);
+public final class lt8 extends vg9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ st8 b;
+
+    public /* synthetic */ lt8(st8 st8Var, byte b) {
+        this.a = b;
+        this.b = st8Var;
+    }
+
+    @Override // vg9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        st8 st8Var = this.b;
+        switch (b) {
+            case 0:
+                st8Var.b.invalidate();
+                st8Var.y0();
+                break;
+            default:
+                st8Var.b.invalidate();
+                st8Var.y0();
+                break;
+        }
     }
 }

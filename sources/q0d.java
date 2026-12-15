@@ -1,41 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class q0d extends TextView {
-    public final roc a;
-    public final /* synthetic */ l95 b;
+public final class q0d implements ov7 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ TL_wallet.walletTransaction[] b;
+    public final /* synthetic */ mm5 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q0d(Context context, l95 l95Var) {
-        super(context);
-        this.b = l95Var;
-        this.a = new roc(this, (byte) 25);
+    public q0d(int i, TL_wallet.walletTransaction[] wallettransactionArr, mm5 mm5Var) {
+        this.a = i;
+        this.b = wallettransactionArr;
+        this.c = mm5Var;
     }
 
-    public final void a() {
-        roc rocVar = this.a;
-        removeCallbacks(rocVar);
-        int k = this.b.k();
-        setText(k > 0 ? hi6.a0(null, null, 2131742490, l95.a(k)) : hi6.M0(2131742489, null));
-        if (k <= 0 || !isAttachedToWindow()) {
-            return;
+    @Override // ov7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TL_wallet.walletTransaction[] wallettransactionArr;
+        TL_wallet.walletTransaction wallettransaction;
+        if (i == sv7.e4 || i == sv7.f4) {
+            ArrayList arrayList = c.D(this.a).H().c;
+            int size = arrayList.size();
+            int i3 = 0;
+            while (true) {
+                wallettransactionArr = this.b;
+                if (i3 >= size) {
+                    wallettransaction = null;
+                    break;
+                }
+                Object obj = arrayList.get(i3);
+                i3++;
+                wallettransaction = (TL_wallet.walletTransaction) obj;
+                TL_wallet.walletTransaction wallettransaction2 = wallettransactionArr[0];
+                if (wallettransaction == wallettransaction2 || c.A0(wallettransaction2, wallettransaction)) {
+                    break;
+                }
+            }
+            if (wallettransaction != null) {
+                wallettransactionArr[0] = wallettransaction;
+                this.c.a(wallettransaction);
+            }
         }
-        postDelayed(rocVar, 1000L);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.a);
-        super.onDetachedFromWindow();
     }
 }

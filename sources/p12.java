@@ -5,7 +5,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class p12 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a = 0;
@@ -43,7 +43,7 @@ public final /* synthetic */ class p12 implements ValueAnimator.AnimatorUpdateLi
                 b32 b32Var = ((a22) obj3).e;
                 p22 p22Var = b32Var.H1;
                 a aVar = b32Var.g2;
-                bva bvaVar = b32Var.h2;
+                cva cvaVar = b32Var.h2;
                 if (p22Var != w32Var && b32Var.I1 != w32Var) {
                     w32Var.setCustomActionBarBackground(i);
                     w32Var.setCustomActionBarColorsOverride(z);
@@ -67,12 +67,12 @@ public final /* synthetic */ class p12 implements ValueAnimator.AnimatorUpdateLi
                     b32Var.H1.invalidate();
                     b32Var.y2.invalidate();
                     ax0Var.b(aVar, floatValue);
-                    if (bvaVar != null) {
-                        int a = ax0Var.a(cyb.A6);
-                        bvaVar.setTitleColor(a);
-                        bvaVar.c0(a, false);
-                        bvaVar.b0(ax0Var.a(cyb.o8), false);
-                        bvaVar.g0();
+                    if (cvaVar != null) {
+                        int a = ax0Var.a(eyb.A6);
+                        cvaVar.setTitleColor(a);
+                        cvaVar.c0(a, false);
+                        cvaVar.b0(ax0Var.a(eyb.o8), false);
+                        cvaVar.g0();
                         break;
                     }
                 }
@@ -80,14 +80,14 @@ public final /* synthetic */ class p12 implements ValueAnimator.AnimatorUpdateLi
             default:
                 ArrayList arrayList = (ArrayList) obj2;
                 ArrayList arrayList2 = (ArrayList) obj;
-                k27 k27Var = ((ef9) obj3).e;
-                dg9 dg9Var = (dg9) k27Var.e;
+                l27 l27Var = ((ff9) obj3).e;
+                eg9 eg9Var = (eg9) l27Var.e;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 int size = arrayList.size();
                 for (int i3 = 0; i3 < size; i3++) {
                     View view = (View) arrayList.get(i3);
                     float y = view.getY();
-                    if (view.getY() + view.getMeasuredHeight() >= 0.0f && y <= dg9Var.getMeasuredHeight()) {
+                    if (view.getY() + view.getMeasuredHeight() >= 0.0f && y <= eg9Var.getMeasuredHeight()) {
                         if (z) {
                             view.setTranslationY((-i2) * floatValue2);
                         } else {
@@ -95,7 +95,7 @@ public final /* synthetic */ class p12 implements ValueAnimator.AnimatorUpdateLi
                         }
                     }
                 }
-                int paddingBottom = i - dg9Var.getPaddingBottom();
+                int paddingBottom = i - eg9Var.getPaddingBottom();
                 int size2 = arrayList2.size();
                 for (int i4 = 0; i4 < size2; i4++) {
                     View view2 = (View) arrayList2.get(i4);
@@ -105,18 +105,18 @@ public final /* synthetic */ class p12 implements ValueAnimator.AnimatorUpdateLi
                         view2.setTranslationY((1.0f - floatValue2) * (-i2));
                     }
                 }
-                dg9Var.invalidate();
-                gf9 gf9Var = (gf9) k27Var.h;
-                if (gf9Var != null) {
-                    gf9Var.e();
+                eg9Var.invalidate();
+                hf9 hf9Var = (hf9) l27Var.h;
+                if (hf9Var != null) {
+                    hf9Var.e();
                     break;
                 }
                 break;
         }
     }
 
-    public /* synthetic */ p12(ef9 ef9Var, ArrayList arrayList, boolean z, int i, int i2, ArrayList arrayList2) {
-        this.e = ef9Var;
+    public /* synthetic */ p12(ff9 ff9Var, ArrayList arrayList, boolean z, int i, int i2, ArrayList arrayList2) {
+        this.e = ff9Var;
         this.f = arrayList;
         this.b = z;
         this.c = i;

@@ -1,54 +1,84 @@
 // default package
 
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_account;
+import android.app.Dialog;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class rhc extends d6 {
-    public final /* synthetic */ thc a;
+public final /* synthetic */ class rhc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vhc b;
+    public final /* synthetic */ TLRPC.TL_error c;
 
-    public rhc(thc thcVar) {
-        this.a = thcVar;
+    public /* synthetic */ rhc(vhc vhcVar, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = vhcVar;
+        this.c = tL_error;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        fr5 fr5Var;
-        thc thcVar = this.a;
-        if (i == -1) {
-            if (thcVar.J >= 0) {
-                fr5Var = ((e) thcVar).parentLayout;
-                if (fr5Var.getFragmentStack().size() == 1) {
-                    thcVar.I0();
-                    return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.c;
+        vhc vhcVar = this.b;
+        switch (b) {
+            case 0:
+                vhcVar.x0();
+                if (tL_error != null) {
+                    if (!tL_error.text.startsWith("CODE_INVALID")) {
+                        if (!tL_error.text.startsWith("FLOOD_WAIT")) {
+                            vhcVar.H0(ii6.M0(R.string.AppName, null), tL_error.text);
+                            break;
+                        } else {
+                            int intValue = Utilities.z(tL_error.text).intValue();
+                            vhcVar.H0(ii6.M0(R.string.AppName, null), ii6.a0("FloodWaitTime", null, 2131750640, intValue < 60 ? ii6.G(intValue, "Seconds", new Object[0]) : ii6.G(intValue / 60, "Minutes", new Object[0])));
+                            break;
+                        }
+                    } else {
+                        vhcVar.z0();
+                        break;
+                    }
+                } else if (vhcVar.getParentActivity() != null) {
+                    vhcVar.e0(new nhc(vhcVar, (byte) 4));
+                    break;
                 }
-            }
-            thcVar.finishFragment();
-            return;
-        }
-        if (i == 2) {
-            thcVar.D0();
-            return;
-        }
-        if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(thcVar.getParentActivity());
-            TL_account.Password password = thcVar.U;
-            String M0 = (password == null || !password.has_password) ? hi6.M0(2131752553, null) : hi6.M0(2131752561, null);
-            String M02 = hi6.M0(2131752560, null);
-            String M03 = hi6.M0(2131754946, null);
-            de deVar = alertDialog$Builder.a;
-            deVar.U = M0;
-            deVar.S = M02;
-            alertDialog$Builder.j(M03, new d3c(this, (byte) 4));
-            alertDialog$Builder.g(hi6.M0(2131752564, null), null);
-            thcVar.showDialog(deVar);
-            TextView textView = (TextView) deVar.d(-1);
-            if (textView != null) {
-                ezb.X(textView, cyb.k7, null);
-            }
+                break;
+            case 1:
+                vhcVar.x0();
+                if (tL_error != null) {
+                    if (!tL_error.text.startsWith("FLOOD_WAIT")) {
+                        vhcVar.H0(ii6.M0(2131743489, null), tL_error.text);
+                        break;
+                    } else {
+                        int intValue2 = Utilities.z(tL_error.text).intValue();
+                        vhcVar.H0(ii6.M0(2131743489, null), ii6.a0("FloodWaitTime", null, 2131750640, intValue2 < 60 ? ii6.G(intValue2, "Seconds", new Object[0]) : ii6.G(intValue2 / 60, "Minutes", new Object[0])));
+                        break;
+                    }
+                } else {
+                    vhcVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(vhcVar.getParentActivity());
+                    alertDialog$Builder.j(ii6.M0(2131747473, null), new ohc(vhcVar, (byte) 3));
+                    String M0 = ii6.M0(2131747078, null);
+                    de deVar = alertDialog$Builder.a;
+                    deVar.U = M0;
+                    deVar.S = ii6.M0(2131743489, null);
+                    Dialog showDialog = vhcVar.showDialog(deVar);
+                    if (showDialog != null) {
+                        showDialog.setCanceledOnTouchOutside(false);
+                        showDialog.setCancelable(false);
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                vhcVar.m0(tL_error);
+                break;
+            default:
+                vhcVar.r0(tL_error);
+                break;
         }
     }
 }

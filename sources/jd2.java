@@ -3,7 +3,7 @@
 import android.view.View;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jd2 implements ym {
     public final /* synthetic */ byte a;
@@ -23,15 +23,15 @@ public final /* synthetic */ class jd2 implements ym {
                 ((yd2) obj).s2();
                 break;
             case 1:
-                Iterator it = ((jf5) obj).i.iterator();
+                Iterator it = ((kf5) obj).i.iterator();
                 while (it.hasNext()) {
                     ((View) it.next()).invalidate();
                 }
                 break;
             default:
-                u9a u9aVar = (u9a) obj;
-                if (!ap5.b && u9aVar.getParent() != null) {
-                    ((View) u9aVar.getParent()).invalidate();
+                v9a v9aVar = (v9a) obj;
+                if (!bp5.b && v9aVar.getParent() != null) {
+                    ((View) v9aVar.getParent()).invalidate();
                     break;
                 }
                 break;

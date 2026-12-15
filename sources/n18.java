@@ -1,41 +1,43 @@
 // default package
 
-import org.telegram.messenger.voip.OpusDred;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n18 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ rv7 b;
-    public final /* synthetic */ nv7[] c;
+public final /* synthetic */ class n18 implements zmc {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ TLRPC.TL_textWithEntities d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ ayb f;
+    public final /* synthetic */ zmc g;
+    public final /* synthetic */ m41 h;
+    public final /* synthetic */ Runnable i;
+    public final /* synthetic */ Runnable j;
+    public final /* synthetic */ j49 k;
+    public final /* synthetic */ m1b l;
 
-    public /* synthetic */ n18(rv7 rv7Var, nv7[] nv7VarArr) {
-        this.b = rv7Var;
-        this.c = nv7VarArr;
+    public /* synthetic */ n18(Context context, int i, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, ayb aybVar, zmc zmcVar, m41 m41Var, Runnable runnable, Runnable runnable2, j49 j49Var, m1b m1bVar) {
+        this.a = context;
+        this.b = i;
+        this.c = j;
+        this.d = tL_textWithEntities;
+        this.e = z;
+        this.f = aybVar;
+        this.g = zmcVar;
+        this.h = m41Var;
+        this.i = runnable;
+        this.j = runnable2;
+        this.k = j49Var;
+        this.l = m1bVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nv7[] nv7VarArr = this.c;
-        rv7 rv7Var = this.b;
-        switch (b) {
-            case 0:
-                nv7 nv7Var = nv7VarArr[0];
-                if (nv7Var != null) {
-                    rv7Var.n(nv7Var, 1);
-                    nv7VarArr[0] = null;
-                    break;
-                }
-                break;
-            default:
-                OpusDred.lambda$loadDocument$12(rv7Var, nv7VarArr);
-                break;
-        }
-    }
-
-    public /* synthetic */ n18(nv7[] nv7VarArr, rv7 rv7Var) {
-        this.c = nv7VarArr;
-        this.b = rv7Var;
+    @Override // zmc
+    public final void a(Object obj) {
+        m1b m1bVar = this.l;
+        w18.d(this.a, this.b, (TL_stars.TL_starGiftUnique) obj, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, m1bVar);
     }
 }

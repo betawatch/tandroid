@@ -1,41 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class iac implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sac b;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.widget.FrameLayout;
 
-    public /* synthetic */ iac(sac sacVar, byte b) {
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class iac implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uac b;
+
+    public /* synthetic */ iac(uac uacVar, byte b) {
         this.a = b;
-        this.b = sacVar;
+        this.b = uacVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        nb6 nb6Var;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        sac sacVar = this.b;
+        uac uacVar = this.b;
         switch (b) {
             case 0:
-                sacVar.P = null;
-                sacVar.j();
+                uacVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                uacVar.a0 = floatValue;
+                uyb uybVar = uacVar.S;
+                uybVar.setVisibility(floatValue > 0.0f ? 0 : 8);
+                uybVar.setAlpha(floatValue);
+                uybVar.setTranslationY((1.0f - floatValue) * (-bm.M(8.0f)));
+                uacVar.b(floatValue);
+                int M = bm.M(100.0f) + bm.m + ((int) (bm.M(36.0f) * floatValue));
+                ((FrameLayout.LayoutParams) uacVar.r.getLayoutParams()).topMargin = M;
+                View view = uacVar.F;
+                if (view != null) {
+                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
+                }
+                uacVar.h.requestLayout();
                 break;
             default:
-                long j = sacVar.b;
-                if (!sacVar.d && sacVar.y > 0.0f && (nb6Var = (nb6) sacVar.r.getLayoutManager()) != null && nb6Var.M0() >= sacVar.s.c.size() - 3) {
-                    if (!sacVar.i()) {
-                        z8c z8cVar = lj7.s1(sacVar.a).j4;
-                        long j2 = -j;
-                        if (!z8cVar.e(j2)) {
-                            z8cVar.o(j2);
-                            break;
-                        }
-                    } else {
-                        sacVar.j();
-                        break;
-                    }
-                }
+                uacVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
         }
     }

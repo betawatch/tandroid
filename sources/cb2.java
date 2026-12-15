@@ -5,16 +5,16 @@ import android.graphics.Canvas;
 import android.graphics.RectF;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class cb2 extends wub {
+public final class cb2 extends yub {
     public final /* synthetic */ byte b0 = 0;
 
-    public cb2(y09 y09Var, Context context, k09 k09Var) {
-        super(18, k09Var, context, false, false);
+    public cb2(z09 z09Var, Context context, l09 l09Var) {
+        super(18, l09Var, context, false, false);
     }
 
-    @Override // wub
+    @Override // yub
     public final int e(int i) {
         switch (this.b0) {
             case 1:
@@ -24,11 +24,11 @@ public final class cb2 extends wub {
         return i;
     }
 
-    @Override // wub, android.view.View
+    @Override // yub, android.view.View
     public final void onDraw(Canvas canvas) {
         switch (this.b0) {
             case 0:
-                canvas.drawLine(hi6.a0 ? 0.0f : bm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (hi6.a0 ? bm.M(20.0f) : 0), getMeasuredHeight() - 1, cyb.h0);
+                canvas.drawLine(ii6.a0 ? 0.0f : bm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ii6.a0 ? bm.M(20.0f) : 0), getMeasuredHeight() - 1, eyb.h0);
                 break;
             default:
                 super.onDraw(canvas);

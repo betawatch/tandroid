@@ -15,11 +15,11 @@ import android.widget.FrameLayout;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class v91 extends FrameLayout {
     public static final /* synthetic */ int E = 0;
-    public final vva a;
+    public final wva a;
     public int b;
     public int c;
     public int d;
@@ -28,7 +28,7 @@ public final class v91 extends FrameLayout {
     public int h;
     public SparseArray n;
     public SparseArray r;
-    public final wl4 s;
+    public final xl4 s;
     public final SparseArray w;
     public final SparseArray x;
     public final /* synthetic */ y91 y;
@@ -42,27 +42,27 @@ public final class v91 extends FrameLayout {
         this.w = new SparseArray();
         this.x = new SparseArray();
         setWillNotDraw(false);
-        vva vvaVar = new vva(context);
-        this.a = vvaVar;
+        wva wvaVar = new wva(context);
+        this.a = wvaVar;
         byte b = 2;
         byte b2 = 1;
         if (y91Var.f0 == 0 && y91Var.e0) {
-            vvaVar.setOnLongClickListener(new yt(this, b2));
-            vvaVar.setOnClickListener(new h6(this, b));
+            wvaVar.setOnLongClickListener(new yt(this, b2));
+            wvaVar.setOnClickListener(new h6(this, b));
         }
-        int i = cyb.c6;
-        wv9 c0 = cyb.c0(cyb.v0(null, i, false), 2, -1);
-        azb M = ezb.M(i);
-        vvaVar.setBackground(c0);
-        ezb.j(vvaVar, c0, null, M, null);
-        vvaVar.setTextSize(15);
-        vvaVar.setTypeface(bm.o());
-        vvaVar.setGravity(17);
-        ezb.W(vvaVar, cyb.A6, null);
-        addView(vvaVar, h3f.d(-1, 28.0f, 0, 0.0f, 12.0f, 0.0f, 4.0f));
-        wl4 wl4Var = new wl4(context, new t91(this, context));
-        this.s = wl4Var;
-        ((GestureDetector) wl4Var.b).setIsLongpressEnabled(y91Var.f0 == 0);
+        int i = eyb.c6;
+        xv9 c0 = eyb.c0(eyb.v0(null, i, false), 2, -1);
+        czb M = gzb.M(i);
+        wvaVar.setBackground(c0);
+        gzb.j(wvaVar, c0, null, M, null);
+        wvaVar.setTextSize(15);
+        wvaVar.setTypeface(bm.o());
+        wvaVar.setGravity(17);
+        gzb.W(wvaVar, eyb.A6, null);
+        addView(wvaVar, j3f.d(-1, 28.0f, 0, 0.0f, 12.0f, 0.0f, 4.0f));
+        xl4 xl4Var = new xl4(context, new t91(this, context));
+        this.s = xl4Var;
+        ((GestureDetector) xl4Var.b).setIsLongpressEnabled(y91Var.f0 == 0);
     }
 
     public final void a(int i, int i2, int i3, boolean z, boolean z2) {
@@ -112,7 +112,7 @@ public final class v91 extends FrameLayout {
             return;
         }
         ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(300L);
-        duration.setInterpolator(dw3.e);
+        duration.setInterpolator(ew3.e);
         final float f10 = f4;
         final float f11 = f;
         final float f12 = f2;
@@ -123,15 +123,15 @@ public final class v91 extends FrameLayout {
                 float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
                 float f14 = f10;
                 float f15 = f11;
-                float z3 = io4.z(f14, f15, floatValue, f15);
+                float z3 = jo4.z(f14, f15, floatValue, f15);
                 x91 x91Var3 = x91Var2;
                 x91Var3.a = z3;
                 float f16 = f5;
                 float f17 = f12;
-                x91Var3.b = io4.z(f16, f17, floatValue, f17);
+                x91Var3.b = jo4.z(f16, f17, floatValue, f17);
                 float f18 = f13;
                 float f19 = f3;
-                x91Var3.c = io4.z(f18, f19, floatValue, f19);
+                x91Var3.c = jo4.z(f18, f19, floatValue, f19);
                 v91.this.invalidate();
             }
         });
@@ -146,9 +146,9 @@ public final class v91 extends FrameLayout {
                 w91 w91Var = (w91) this.n.get(i, null);
                 if (w91Var != null) {
                     float f2 = w91Var.m;
-                    w91Var.l = io4.z(w91Var.n, f2, f, f2);
+                    w91Var.l = jo4.z(w91Var.n, f2, f, f2);
                     float f3 = w91Var.j;
-                    w91Var.i = io4.z(w91Var.k, f3, f, f3);
+                    w91Var.i = jo4.z(w91Var.k, f3, f, f3);
                 }
             }
         }
@@ -229,7 +229,7 @@ public final class v91 extends FrameLayout {
         Canvas canvas2 = canvas;
         y91 y91Var2 = v91Var.y;
         Paint paint3 = y91Var2.x;
-        cza czaVar = y91Var2.n0;
+        dza dzaVar = y91Var2.n0;
         Paint paint4 = y91Var2.r;
         TextPaint textPaint = y91Var2.e;
         Paint paint5 = y91Var2.s;
@@ -248,7 +248,7 @@ public final class v91 extends FrameLayout {
             float M3 = (M / 2.0f) + (i9 * M) + bm.M(44.0f);
             x91 x91Var = (x91) v91Var.x.get(i9);
             if (x91Var != null) {
-                paint5.setColor(cyb.v0(null, cyb.Of, false));
+                paint5.setColor(eyb.v0(null, eyb.Of, false));
                 paint5.setAlpha((int) (x91Var.c * 40.8f));
                 RectF rectF = bm.P;
                 float f10 = M2 / 2.0f;
@@ -332,10 +332,10 @@ public final class v91 extends FrameLayout {
                                 int M6 = (int) (bm.M(7.0f) * w91Var.l);
                                 if (w91Var.i < 0.01f) {
                                     y91Var = y91Var2;
-                                    paint5.setColor(cyb.v0(null, cyb.X5, false));
+                                    paint5.setColor(eyb.v0(null, eyb.X5, false));
                                     paint5.setAlpha((int) (w91Var.i * 255.0f));
                                     canvas2.drawCircle(f11, M5, bm.M(44.0f) / 2.0f, paint5);
-                                    paint4.setColor(cyb.v0(null, cyb.Of, false));
+                                    paint4.setColor(eyb.v0(null, eyb.Of, false));
                                     RectF rectF2 = bm.P;
                                     rectF2.set(f11 - (bm.M(44.0f) / 2.0f), M5 - (bm.M(44.0f) / 2.0f), (bm.M(44.0f) / 2.0f) + f11, (bm.M(44.0f) / 2.0f) + M5);
                                     i6 = i17;
@@ -369,9 +369,9 @@ public final class v91 extends FrameLayout {
                                     canvas2.save();
                                     path3 = y91Var.m0;
                                     canvas2.clipPath(path3);
-                                    czaVar.h(hp2.o(-1, (int) (82.875f * w91Var.d)));
-                                    czaVar.setBounds((int) (f4 - M7), (int) (f5 - M7), (int) (f4 + M7), (int) (M7 + f5));
-                                    czaVar.draw(canvas2);
+                                    dzaVar.h(hp2.o(-1, (int) (82.875f * w91Var.d)));
+                                    dzaVar.setBounds((int) (f4 - M7), (int) (f5 - M7), (int) (f4 + M7), (int) (M7 + f5));
+                                    dzaVar.draw(canvas2);
                                     v91Var.invalidate();
                                     canvas2.restore();
                                 }
@@ -404,9 +404,9 @@ public final class v91 extends FrameLayout {
                             canvas2.save();
                             path3 = y91Var.m0;
                             canvas2.clipPath(path3);
-                            czaVar.h(hp2.o(-1, (int) (82.875f * w91Var.d)));
-                            czaVar.setBounds((int) (f4 - M72), (int) (f5 - M72), (int) (f4 + M72), (int) (M72 + f5));
-                            czaVar.draw(canvas2);
+                            dzaVar.h(hp2.o(-1, (int) (82.875f * w91Var.d)));
+                            dzaVar.setBounds((int) (f4 - M72), (int) (f5 - M72), (int) (f4 + M72), (int) (M72 + f5));
+                            dzaVar.draw(canvas2);
                             v91Var.invalidate();
                             canvas2.restore();
                         }
@@ -446,17 +446,17 @@ public final class v91 extends FrameLayout {
                     f3 = M5;
                     if (w91Var.i >= 0.01f) {
                         paint = paint6;
-                        paint.setColor(cyb.v0(null, cyb.X5, false));
+                        paint.setColor(eyb.v0(null, eyb.X5, false));
                         paint.setAlpha((int) (w91Var.i * 255.0f));
                         canvas2.drawCircle(f2, f3, bm.M(44.0f) / 2.0f, paint);
-                        int i18 = cyb.Of;
-                        paint4.setColor(cyb.v0(null, i18, false));
+                        int i18 = eyb.Of;
+                        paint4.setColor(eyb.v0(null, i18, false));
                         RectF rectF3 = bm.P;
                         rectF3.set(f2 - (bm.M(44.0f) / 2.0f), f3 - (bm.M(44.0f) / 2.0f), (bm.M(44.0f) / 2.0f) + f2, (bm.M(44.0f) / 2.0f) + f3);
                         canvas2.drawArc(rectF3, -90.0f, w91Var.i * 360.0f, false, paint4);
                         int M8 = (int) (bm.M(7.0f) * w91Var.i);
                         i2 = 0;
-                        paint.setColor(cyb.v0(null, i18, false));
+                        paint.setColor(eyb.v0(null, i18, false));
                         paint.setAlpha((int) (w91Var.i * 255.0f));
                         canvas2.drawCircle(f2, f3, (bm.M(44.0f) - M8) / 2.0f, paint);
                         float f18 = w91Var.i;

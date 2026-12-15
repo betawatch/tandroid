@@ -1,104 +1,121 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.os.Vibrator;
+import android.text.TextUtils;
 import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_forum;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class d8c extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public float b;
-    public boolean c;
-    public Object d;
+public final class d8c extends d6 {
+    public final /* synthetic */ h8c a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ d8c(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public d8c(h8c h8cVar) {
+        this.a = h8cVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f = 1.0f;
-        switch (this.a) {
-            case 0:
-                float f2 = ((1.0f - this.b) * 0.2f) + 0.8f;
-                canvas.save();
-                canvas.scale(f2, f2, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f);
-                super.dispatchDraw(canvas);
-                canvas.restore();
-                if (isPressed()) {
-                    float f3 = this.b;
-                    if (f3 != 1.0f) {
-                        this.b = Utilities.i(f3 + 0.16f, 1.0f, 0.0f);
-                        invalidate();
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                boolean z = this.c;
-                float f4 = this.b;
-                if (z) {
-                    float f5 = f4 + 0.013333334f;
-                    this.b = f5;
-                    if (f5 > 1.0f) {
-                        this.c = false;
-                        this.b = 1.0f;
-                    } else {
-                        f = f5;
-                    }
-                } else {
-                    f = f4 - 0.013333334f;
-                    this.b = f;
-                    if (f < 0.0f) {
-                        this.c = true;
-                        this.b = 0.0f;
-                        f = 0.0f;
-                    }
-                }
-                ((TextView) this.d).setTranslationX(f73.f.getInterpolation(f) * bm.M(8.0f) * (hi6.a0 ? -1 : 1));
-                invalidate();
-                break;
+    @Override // d6
+    public final void b(int i) {
+        int i2;
+        int i3;
+        int i4;
+        h8c h8cVar = this.a;
+        if (i == -1) {
+            h8cVar.finishFragment();
+            return;
         }
-    }
-
-    @Override // android.view.View
-    public final void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        switch (this.a) {
-            case 0:
-                super.setPressed(z);
-                if (this.c != z) {
-                    this.c = z;
-                    invalidate();
-                    if (z && (valueAnimator = (ValueAnimator) this.d) != null) {
-                        valueAnimator.removeAllListeners();
-                        ((ValueAnimator) this.d).cancel();
-                    }
-                    if (!z) {
-                        float f = this.b;
-                        if (f != 0.0f) {
-                            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                            this.d = ofFloat;
-                            ofFloat.addUpdateListener(new tjb(this, (byte) 9));
-                            ((ValueAnimator) this.d).addListener(new hcb(this, (byte) 14));
-                            o40.p(5.0f, (ValueAnimator) this.d);
-                            ((ValueAnimator) this.d).setDuration(350L);
-                            ((ValueAnimator) this.d).start();
-                            break;
-                        }
-                    }
+        if (i == 1) {
+            String obj = h8cVar.e.getText() == null ? null : h8cVar.e.getText().toString();
+            if (TextUtils.isEmpty(obj)) {
+                Vibrator vibrator = (Vibrator) h8cVar.getParentActivity().getSystemService("vibrator");
+                if (vibrator != null) {
+                    vibrator.vibrate(200L);
                 }
-                break;
-            default:
-                super.setPressed(z);
-                break;
+                bm.C3(h8cVar.e);
+                return;
+            }
+            if (h8cVar.r) {
+                return;
+            }
+            de deVar = new de(3, null, h8cVar.getParentActivity());
+            deVar.r(500L);
+            h8cVar.r = true;
+            TL_forum.TL_messages_createForumTopic tL_messages_createForumTopic = new TL_forum.TL_messages_createForumTopic();
+            tL_messages_createForumTopic.peer = h8cVar.getMessagesController().j1(h8cVar.a);
+            tL_messages_createForumTopic.title = obj;
+            long j = h8cVar.b;
+            if (j != 0) {
+                tL_messages_createForumTopic.icon_emoji_id = j;
+                tL_messages_createForumTopic.flags |= 8;
+            }
+            tL_messages_createForumTopic.random_id = Utilities.b.nextLong();
+            tL_messages_createForumTopic.icon_color = h8cVar.F;
+            tL_messages_createForumTopic.flags |= 1;
+            i4 = ((e) h8cVar).currentAccount;
+            ConnectionsManager.getInstance(i4).sendRequest(tL_messages_createForumTopic, new iw8(this, obj, deVar, (byte) 28));
+            return;
+        }
+        if (i == 2) {
+            String obj2 = h8cVar.e.getText() != null ? h8cVar.e.getText().toString() : null;
+            if (TextUtils.isEmpty(obj2)) {
+                Vibrator vibrator2 = (Vibrator) h8cVar.getParentActivity().getSystemService("vibrator");
+                if (vibrator2 != null) {
+                    vibrator2.vibrate(200L);
+                }
+                bm.C3(h8cVar.e);
+                return;
+            }
+            if (!h8cVar.x.title.equals(obj2) || h8cVar.x.icon_emoji_id != h8cVar.b) {
+                TL_forum.TL_messages_editForumTopic tL_messages_editForumTopic = new TL_forum.TL_messages_editForumTopic();
+                tL_messages_editForumTopic.peer = h8cVar.getMessagesController().j1(h8cVar.a);
+                TLRPC.TL_forumTopic tL_forumTopic = h8cVar.x;
+                tL_messages_editForumTopic.topic_id = tL_forumTopic.id;
+                if (!tL_forumTopic.title.equals(obj2)) {
+                    tL_messages_editForumTopic.title = obj2;
+                    tL_messages_editForumTopic.flags |= 1;
+                }
+                long j2 = h8cVar.x.icon_emoji_id;
+                long j3 = h8cVar.b;
+                if (j2 != j3) {
+                    tL_messages_editForumTopic.icon_emoji_id = j3;
+                    tL_messages_editForumTopic.flags |= 2;
+                }
+                i2 = ((e) h8cVar).currentAccount;
+                ConnectionsManager.getInstance(i2).sendRequest(tL_messages_editForumTopic, new eh2((byte) 0));
+            }
+            if (h8cVar.d != null) {
+                TLRPC.TL_forumTopic tL_forumTopic2 = h8cVar.x;
+                if (tL_forumTopic2.id == 1 && (!r10.d.h) != tL_forumTopic2.hidden) {
+                    TL_forum.TL_messages_editForumTopic tL_messages_editForumTopic2 = new TL_forum.TL_messages_editForumTopic();
+                    tL_messages_editForumTopic2.peer = h8cVar.getMessagesController().j1(h8cVar.a);
+                    tL_messages_editForumTopic2.topic_id = h8cVar.x.id;
+                    tL_messages_editForumTopic2.hidden = !h8cVar.d.d.h;
+                    tL_messages_editForumTopic2.flags |= 8;
+                    i3 = ((e) h8cVar).currentAccount;
+                    ConnectionsManager.getInstance(i3).sendRequest(tL_messages_editForumTopic2, new eh2((byte) 0));
+                }
+            }
+            TLRPC.TL_forumTopic tL_forumTopic3 = h8cVar.x;
+            long j4 = h8cVar.b;
+            tL_forumTopic3.icon_emoji_id = j4;
+            int i5 = tL_forumTopic3.flags;
+            if (j4 != 0) {
+                tL_forumTopic3.flags = i5 | 1;
+            } else {
+                tL_forumTopic3.flags = i5 & (-2);
+            }
+            tL_forumTopic3.title = obj2;
+            if (h8cVar.d != null) {
+                tL_forumTopic3.hidden = !r11.d.h;
+            }
+            b9c b9cVar = h8cVar.getMessagesController().j4;
+            long j5 = h8cVar.a;
+            b9cVar.getMessagesStorage().l2(j5, h8cVar.x, 35);
+            b9cVar.y(-j5, true);
+            h8cVar.finishFragment();
         }
     }
 }

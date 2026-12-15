@@ -1,53 +1,16 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public interface ca4 {
-    boolean a(int i, long j);
+public final class ca4 {
+    public final bcc a;
+    public final int[] b;
 
-    void b(long j, long j2, long j3, List list, ys6[] ys6VarArr);
-
-    zbc c();
-
-    int d();
-
-    int e(hs4 hs4Var);
-
-    void enable();
-
-    void f();
-
-    boolean g(long j, bk2 bk2Var, List list);
-
-    void h(boolean z);
-
-    hs4 i(int i);
-
-    int j(int i);
-
-    int k(long j, List list);
-
-    void l();
-
-    int length();
-
-    int m();
-
-    hs4 n();
-
-    int o();
-
-    boolean p(int i, long j);
-
-    void q(float f);
-
-    Object r();
-
-    void s();
-
-    void t();
-
-    int u(int i);
+    public ca4(bcc bccVar, int... iArr) {
+        if (iArr.length == 0) {
+            lqd.d("ETSDefinition", "Empty tracks are not allowed", new IllegalArgumentException());
+        }
+        this.a = bccVar;
+        this.b = iArr;
+    }
 }

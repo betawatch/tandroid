@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class bzd implements Runnable {
-    public final k4e a;
-    public final q2e b;
+public final class bzd implements gz7 {
+    public static final bzd a = new bzd();
 
-    public bzd(k4e k4eVar, q2e q2eVar) {
-        this.a = k4eVar;
-        this.b = q2eVar;
+    static {
+        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        if (this.a.a == this) {
-            q2e q2eVar = this.b;
-            if (szd.h.f(this.a, this, k4e.h(q2eVar))) {
-                k4e.j(this.a);
-            }
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

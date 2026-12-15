@@ -23,9 +23,9 @@ import org.telegram.ui.PasscodeActivity;
 import org.telegram.ui.SessionsActivity;
 import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wf implements vd, ew2, vmc, fp7, tmc, my6, tqb, NativeInstance.PayloadCallback {
+public final /* synthetic */ class wf implements vd, ew2, xmc, gp7, vmc, ny6, xqb, NativeInstance.PayloadCallback {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
     public final /* synthetic */ Object c;
@@ -45,91 +45,91 @@ public final /* synthetic */ class wf implements vd, ew2, vmc, fp7, tmc, my6, tq
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void accept(Object obj) {
-        mja mjaVar;
-        d47 d47Var = (d47) this.c;
-        a37 a37Var = (a37) this.d;
+        nja njaVar;
+        e47 e47Var = (e47) this.c;
+        b37 b37Var = (b37) this.d;
         try {
-            mjaVar = (mja) ((ne6) obj).get();
-            k7f.l(mjaVar, "SessionResult must not be null");
+            njaVar = (nja) ((oe6) obj).get();
+            m7f.l(njaVar, "SessionResult must not be null");
         } catch (InterruptedException e) {
             e = e;
-            jqd.g("MediaSessionStub", "Session operation failed", e);
-            mjaVar = new mja(!(e.getCause() instanceof UnsupportedOperationException) ? -6 : -1);
+            lqd.g("MediaSessionStub", "Session operation failed", e);
+            njaVar = new nja(!(e.getCause() instanceof UnsupportedOperationException) ? -6 : -1);
         } catch (CancellationException e2) {
-            jqd.g("MediaSessionStub", "Session operation cancelled", e2);
-            mjaVar = new mja(1);
+            lqd.g("MediaSessionStub", "Session operation cancelled", e2);
+            njaVar = new nja(1);
         } catch (ExecutionException e3) {
             e = e3;
-            jqd.g("MediaSessionStub", "Session operation failed", e);
-            mjaVar = new mja(!(e.getCause() instanceof UnsupportedOperationException) ? -6 : -1);
+            lqd.g("MediaSessionStub", "Session operation failed", e);
+            njaVar = new nja(!(e.getCause() instanceof UnsupportedOperationException) ? -6 : -1);
         }
-        w57.W(d47Var, a37Var, this.b, mjaVar);
+        x57.W(e47Var, b37Var, this.b, njaVar);
     }
 
-    @Override // fp7
+    @Override // gp7
     public final void b(Canvas canvas) {
-        bu9 bu9Var = (bu9) this.c;
+        cu9 cu9Var = (cu9) this.c;
         View view = (View) this.d;
-        AtomicReference atomicReference = bu9Var.E;
-        StaticLayout staticLayout = bu9Var.b;
-        ArrayList arrayList = bu9Var.x;
-        cza.g(view, false, this.b, 0, atomicReference, 0, staticLayout, arrayList, canvas, false);
-        oza.a(canvas, bu9Var.b);
-        bn.drawAnimatedEmojis(canvas, bu9Var.b, bu9Var.F, 0.0f, arrayList, 0.0f, 0.0f, 0.0f, 1.0f);
+        AtomicReference atomicReference = cu9Var.E;
+        StaticLayout staticLayout = cu9Var.b;
+        ArrayList arrayList = cu9Var.x;
+        dza.g(view, false, this.b, 0, atomicReference, 0, staticLayout, arrayList, canvas, false);
+        pza.a(canvas, cu9Var.b);
+        bn.drawAnimatedEmojis(canvas, cu9Var.b, cu9Var.F, 0.0f, arrayList, 0.0f, 0.0f, 0.0f, 1.0f);
     }
 
-    @Override // tmc
+    @Override // vmc
     public final void h(Object obj, TLRPC.Document document, Boolean bool) {
         Context context = (Context) this.c;
         TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) this.d;
         int i = this.b;
-        String V = ab7.V(document, "😀", Integer.valueOf(i));
+        String V = bb7.V(document, "😀", Integer.valueOf(i));
         String str = TextUtils.isEmpty(V) ? "😀" : V;
         de deVar = new de(3, null, context);
         TLRPC.TL_stickers_addStickerToSet tL_stickers_addStickerToSet = new TLRPC.TL_stickers_addStickerToSet();
-        tL_stickers_addStickerToSet.stickerset = py6.b0(tL_messages_stickerSet.set);
-        tL_stickers_addStickerToSet.sticker = py6.c0(document, str);
-        ConnectionsManager.getInstance(dlc.t0).sendRequest(tL_stickers_addStickerToSet, new nv0((Object) deVar, i, (Object) document, obj, (Object) tL_stickers_addStickerToSet, (byte) 13));
+        tL_stickers_addStickerToSet.stickerset = qy6.b0(tL_messages_stickerSet.set);
+        tL_stickers_addStickerToSet.sticker = qy6.c0(document, str);
+        ConnectionsManager.getInstance(glc.t0).sendRequest(tL_stickers_addStickerToSet, new nv0((Object) deVar, i, (Object) document, obj, (Object) tL_stickers_addStickerToSet, (byte) 13));
         try {
             deVar.r(350L);
         } catch (Exception unused) {
         }
     }
 
-    @Override // my6
+    @Override // ny6
     public final void i(String str, ArrayList arrayList) {
-        web webVar = (web) this.c;
+        xeb xebVar = (xeb) this.c;
         HashMap hashMap = (HashMap) this.d;
-        xeb xebVar = webVar.a;
-        int i = xebVar.Q;
-        HashMap hashMap2 = xebVar.J;
+        yeb yebVar = xebVar.a;
+        int i = yebVar.Q;
+        HashMap hashMap2 = yebVar.J;
         if (this.b == i) {
             int size = arrayList.size();
             boolean z = false;
             for (int i2 = 0; i2 < size; i2++) {
-                String str2 = ((ly6) arrayList.get(i2)).a;
+                String str2 = ((my6) arrayList.get(i2)).a;
                 ArrayList arrayList2 = (ArrayList) hashMap.get(str2);
                 if (arrayList2 != null && !arrayList2.isEmpty()) {
-                    webVar.a();
+                    xebVar.a();
                     if (!hashMap2.containsKey(arrayList2)) {
                         hashMap2.put(arrayList2, str2);
-                        xebVar.K.add(arrayList2);
+                        yebVar.K.add(arrayList2);
                         z = true;
                     }
                 }
             }
             if (z) {
-                xebVar.f();
+                yebVar.f();
             }
         }
     }
 
-    @Override // vmc
+    @Override // xmc
     public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        ((mt7) this.c).e1(this.b, (it7) this.d, (gic) obj, (View) obj2, (Float) serializable, (Float) serializable2);
+        ((nt7) this.c).e1(this.b, (jt7) this.d, (iic) obj, (View) obj2, (Float) serializable, (Float) serializable2);
     }
 
-    @Override // tqb
+    @Override // xqb
     public final Object m() {
         kb0 kb0Var = (kb0) this.c;
         ((lp3) kb0Var.d).C((cc0) this.d, this.b + 1, false);
@@ -145,10 +145,10 @@ public final /* synthetic */ class wf implements vd, ew2, vmc, fp7, tmc, my6, tq
         switch (b) {
             case 0:
                 ck ckVar = (ck) obj2;
-                xl7 xl7Var = (xl7) obj;
+                yl7 yl7Var = (yl7) obj;
                 String trim = ckVar.getText().toString().trim();
                 if (trim.length() <= i2 && !trim.isEmpty()) {
-                    xl7Var.a(trim);
+                    yl7Var.a(trim);
                     deVar.dismiss();
                     break;
                 } else {
@@ -185,7 +185,7 @@ public final /* synthetic */ class wf implements vd, ew2, vmc, fp7, tmc, my6, tq
                 i31Var.postDelayed(new s21(i31Var, (byte) 2), 550L);
                 break;
             case 3:
-                ((gw1) obj2).z9(i2, (ab7) obj);
+                ((gw1) obj2).z9(i2, (bb7) obj);
                 break;
             case 4:
             case 5:
@@ -198,10 +198,10 @@ public final /* synthetic */ class wf implements vd, ew2, vmc, fp7, tmc, my6, tq
                 break;
             case 6:
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
-                uf5 uf5Var = ((re5) obj2).n1.b;
-                uf5Var.P2.C(i2, editTextBoldCursor.getText().toString());
+                vf5 vf5Var = ((se5) obj2).n1.b;
+                vf5Var.P2.C(i2, editTextBoldCursor.getText().toString());
                 bm.w1(editTextBoldCursor);
-                uf5Var.X0().j(i2 == 0 ? 39 : 100, 0L, null);
+                vf5Var.X0().j(i2 == 0 ? 39 : 100, 0L, null);
                 if (VoIPService.getSharedInstance() != null) {
                     VoIPService.getSharedInstance().playStartRecordSound();
                     break;
@@ -213,31 +213,31 @@ public final /* synthetic */ class wf implements vd, ew2, vmc, fp7, tmc, my6, tq
                 String str = LaunchActivity.D1;
                 ArrayList arrayList = launchActivity.e0;
                 if (!arrayList.isEmpty() && bm.K1((e) o40.h(1, arrayList))) {
-                    nj6 nj6Var = new nj6(0);
-                    nj6Var.M0 = new qh((Object) hashMap, i2, (byte) 9);
-                    launchActivity.t0(nj6Var);
+                    oj6 oj6Var = new oj6(0);
+                    oj6Var.M0 = new qh((Object) hashMap, i2, (byte) 9);
+                    launchActivity.t0(oj6Var);
                     break;
                 }
                 break;
             case 8:
-                ((nj6) obj2).J0(900, i2, (TLRPC.User) obj);
+                ((oj6) obj2).J0(900, i2, (TLRPC.User) obj);
                 break;
             case 11:
-                i1d.P0(i2, (yxb) obj, (Context) obj2);
+                k1d.P0(i2, (ayb) obj, (Context) obj2);
                 break;
             case 12:
-                ((PasscodeActivity) obj2).s0((oy7) obj, i2);
+                ((PasscodeActivity) obj2).s0((py7) obj, i2);
                 break;
             case 15:
-                f5a f5aVar = (f5a) obj2;
+                g5a g5aVar = (g5a) obj2;
                 TLRPC.Reaction reaction = (TLRPC.Reaction) obj;
-                String obj4 = f5aVar.getText().toString();
+                String obj4 = g5aVar.getText().toString();
                 if (obj4.length() <= 12) {
-                    lj7.s1(i2).x4(xd9.d(reaction), obj4);
+                    mj7.s1(i2).x4(yd9.d(reaction), obj4);
                     deVar.dismiss();
                     break;
                 } else {
-                    bm.C3(f5aVar);
+                    bm.C3(g5aVar);
                     break;
                 }
             case 16:

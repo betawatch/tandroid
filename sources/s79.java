@@ -1,38 +1,118 @@
 // default package
 
-import android.util.SparseArray;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PointF;
+import android.graphics.RectF;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
 public final class s79 {
-    public static final s79 a;
-    public static final /* synthetic */ s79[] b;
+    public final sn2 a;
+    public boolean b;
+    public r79 c;
+    public final gn d;
+    public final gn e;
+    public final gn f;
+    public final gn[] g;
+    public final gn[] h;
+    public final Paint i;
+    private final Path j;
 
-    static {
-        s79 s79Var = new s79("DEFAULT", 0);
-        a = s79Var;
-        s79 s79Var2 = new s79("UNMETERED_ONLY", 1);
-        s79 s79Var3 = new s79("UNMETERED_OR_DAILY", 2);
-        s79 s79Var4 = new s79("FAST_IF_RADIO_AWAKE", 3);
-        s79 s79Var5 = new s79("NEVER", 4);
-        s79 s79Var6 = new s79("UNRECOGNIZED", 5);
-        b = new s79[]{s79Var, s79Var2, s79Var3, s79Var4, s79Var5, s79Var6};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, s79Var);
-        sparseArray.put(1, s79Var2);
-        sparseArray.put(2, s79Var3);
-        sparseArray.put(3, s79Var4);
-        sparseArray.put(4, s79Var5);
-        sparseArray.put(-1, s79Var6);
+    public s79(sn2 sn2Var) {
+        Paint paint = new Paint(1);
+        this.i = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-8697);
+        paint.setStrokeWidth(bm.M(6.0f));
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setShadowLayer(1.0804527E9f, 0.0f, bm.M(3.0f), bm.M(6.0f));
+        this.j = new Path();
+        this.a = sn2Var;
+        f73 f73Var = f73.g;
+        this.d = new gn(0.0f, sn2Var, 0L, 320L, f73Var);
+        this.e = new gn(0.0f, sn2Var, 0L, 160L, f73Var);
+        this.f = new gn(0.0f, sn2Var, 0L, 160L, f73Var);
+        this.g = new gn[]{new gn(0.0f, sn2Var, 0L, 160L, f73Var), new gn(0.0f, sn2Var, 0L, 160L, f73Var), new gn(0.0f, sn2Var, 0L, 160L, f73Var), new gn(0.0f, sn2Var, 0L, 160L, f73Var)};
+        this.h = new gn[]{new gn(0.0f, sn2Var, 0L, 160L, f73Var), new gn(0.0f, sn2Var, 0L, 160L, f73Var), new gn(0.0f, sn2Var, 0L, 160L, f73Var), new gn(0.0f, sn2Var, 0L, 160L, f73Var)};
     }
 
-    public static s79 valueOf(String str) {
-        return (s79) Enum.valueOf(s79.class, str);
+    public final void a(Canvas canvas, RectF rectF) {
+        r79 r79Var = this.c;
+        if (r79Var == null || r79Var.b.length <= 0) {
+            return;
+        }
+        float d = this.d.d(this.b);
+        int i = 0;
+        float e = this.e.e(false, this.c.c);
+        float width = (rectF.width() * e) + rectF.left;
+        float e2 = this.f.e(false, this.c.d);
+        float height = (rectF.height() * e2) + rectF.top;
+        float U1 = bm.U1(0.5f, 1.1f, d);
+        canvas.save();
+        canvas.scale(U1, U1, width, height);
+        if (d > 0.0f) {
+            this.j.rewind();
+            int min = Math.min(4, this.c.b.length);
+            int i2 = 0;
+            while (i2 < min) {
+                int i3 = i2 - 1;
+                if (i3 < 0) {
+                    i3 = min - 1;
+                }
+                int i4 = i2 + 1;
+                int i5 = i4 >= min ? i : i4;
+                r79 r79Var2 = this.c;
+                PointF[] pointFArr = r79Var2.b;
+                PointF pointF = pointFArr[i3];
+                PointF pointF2 = pointFArr[i2];
+                PointF pointF3 = pointFArr[i5];
+                float f = rectF.left;
+                float f2 = d;
+                gn[] gnVarArr = this.g;
+                float f3 = e;
+                float width2 = (rectF.width() * (gnVarArr[i3].e(false, pointF.x - r79Var2.c) + f3)) + f;
+                float f4 = rectF.top;
+                gn[] gnVarArr2 = this.h;
+                float height2 = (rectF.height() * (gnVarArr2[i3].e(false, pointF.y - this.c.d) + e2)) + f4;
+                float width3 = (rectF.width() * (gnVarArr[i2].e(false, pointF2.x - this.c.c) + f3)) + rectF.left;
+                float height3 = (rectF.height() * (gnVarArr2[i2].e(false, pointF2.y - this.c.d) + e2)) + rectF.top;
+                float width4 = (rectF.width() * (gnVarArr[i5].e(false, pointF3.x - this.c.c) + f3)) + rectF.left;
+                float height4 = (rectF.height() * (gnVarArr2[i5].e(false, pointF3.y - this.c.d) + e2)) + rectF.top;
+                this.j.moveTo(((width2 - width3) * 0.18f) + width3, ((height2 - height3) * 0.18f) + height3);
+                this.j.lineTo(width3, height3);
+                this.j.lineTo(((width4 - width3) * 0.18f) + width3, ((height4 - height3) * 0.18f) + height3);
+                i = 0;
+                i2 = i4;
+                d = f2;
+                e = f3;
+            }
+            int i6 = (int) (d * 255.0f);
+            Paint paint = this.i;
+            paint.setAlpha(i6);
+            canvas.drawPath(this.j, paint);
+        }
+        canvas.restore();
     }
 
-    public static s79[] values() {
-        return (s79[]) b.clone();
+    public final void b(r79 r79Var) {
+        if (r79Var != null) {
+            this.c = r79Var;
+            float f = r79Var.d;
+            float f2 = r79Var.c;
+            PointF[] pointFArr = r79Var.b;
+            if (!this.b) {
+                this.e.e(true, f2);
+                this.f.e(true, f);
+                for (int i = 0; i < Math.min(4, pointFArr.length); i++) {
+                    this.g[i].e(true, pointFArr[i].x - f2);
+                    this.h[i].e(true, pointFArr[i].y - f);
+                }
+            }
+        }
+        this.b = r79Var != null;
+        this.a.run();
     }
 }

@@ -1,165 +1,149 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.support.LongSparseIntArray;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class df5 extends dg9 {
-    public final LongSparseIntArray g3;
-    public final /* synthetic */ uf5 h3;
+public final class df5 extends wva {
+    public LinearGradient O0;
+    public int P0;
+    public final Matrix Q0;
+    public float R0;
+    public float S0;
+    public float T0;
+    public float U0;
+    public float V0;
+    public long W0;
+    public final /* synthetic */ vf5 X0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public df5(uf5 uf5Var, LaunchActivity launchActivity) {
-        super(launchActivity, null);
-        this.h3 = uf5Var;
-        this.g3 = new LongSparseIntArray();
+    public df5(vf5 vf5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.X0 = vf5Var;
+        this.Q0 = new Matrix();
+        this.R0 = -1.0f;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:31:0x008c  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00ac  */
-    @Override // dg9, android.view.ViewGroup, android.view.View
+    @Override // wva
+    public final void d(int i) {
+        super.d(i);
+        int textWidth = getTextWidth();
+        if (textWidth != this.P0) {
+            float f = textWidth;
+            this.V0 = 1.3f * f;
+            float textHeight = getTextHeight();
+            float f2 = f * 2.0f;
+            int v0 = eyb.v0(null, eyb.Rh, false);
+            int v02 = eyb.v0(null, eyb.Th, false);
+            int i2 = eyb.Sh;
+            this.O0 = new LinearGradient(0.0f, textHeight, f2, 0.0f, new int[]{v0, v02, eyb.v0(null, i2, false), eyb.v0(null, i2, false)}, new float[]{0.0f, 0.38f, 0.76f, 1.0f}, Shader.TileMode.CLAMP);
+            getPaint().setShader(this.O0);
+            this.P0 = textWidth;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0060  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x00bc  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x008e  */
+    @Override // wva, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void dispatchDraw(Canvas canvas) {
+    public final void onDraw(Canvas canvas) {
         float f;
-        int i;
-        int i2;
-        View view;
-        df5 df5Var = this;
-        uf5 uf5Var = df5Var.h3;
-        RectF rectF = uf5Var.l2;
-        LongSparseIntArray longSparseIntArray = uf5Var.n4;
-        kf5 kf5Var = uf5Var.M1;
-        boolean z = kf5Var.K != Float.MAX_VALUE;
-        LongSparseIntArray longSparseIntArray2 = df5Var.g3;
-        longSparseIntArray2.clear();
-        for (int i3 = 0; i3 < longSparseIntArray.size(); i3++) {
-            longSparseIntArray2.put(longSparseIntArray.keyAt(i3), 1);
-        }
-        longSparseIntArray.clear();
-        int childCount = df5Var.getChildCount();
-        float f2 = Float.MAX_VALUE;
-        float f3 = 0.0f;
-        int i4 = 0;
-        boolean z2 = false;
-        while (i4 < childCount) {
-            View childAt = df5Var.getChildAt(i4);
-            eh9 I = df5Var.I(childAt);
-            if (I == null || (i2 = I.f) == 3 || i2 == 4 || i2 == 5 || i2 == 6 || i2 == 7) {
-                i = childCount;
-            } else {
-                if (i2 == 1) {
-                    View view2 = I.a;
-                    if (view2 instanceof ji5) {
-                        ji5 ji5Var = (ji5) view2;
-                        view = childAt;
-                        i = childCount;
-                        longSparseIntArray.append(ji5Var.getPeerId(), 1);
-                        if (longSparseIntArray2.get(ji5Var.getPeerId(), 0) == 0) {
-                            z2 = true;
-                        } else {
-                            longSparseIntArray2.delete(ji5Var.getPeerId());
-                        }
-                        if (z) {
-                            f3 = Math.max(f3, view.getY() + view.getMeasuredHeight());
-                            f2 = Math.min(f2, Math.max(0.0f, view.getY()));
-                        } else if (!kf5Var.I.contains(I)) {
-                            f2 = Math.min(f2, Math.max(0, view.getTop()));
-                            f3 = Math.max(f3, view.getBottom());
-                        }
+        long j;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        if (this.O0 != null) {
+            vf5 vf5Var = this.X0;
+            ze2 ze2Var = vf5Var.P2;
+            if (ze2Var != null && ze2Var.k()) {
+                long currentTimeMillis = (vf5Var.P2.b.schedule_date * 1000) - ConnectionsManager.getInstance(vf5Var.j1.a).getCurrentTimeMillis();
+                if (currentTimeMillis < 0) {
+                    f = 1.0f;
+                } else if (currentTimeMillis < 5000) {
+                    f = 1.0f - (currentTimeMillis / 5000.0f);
+                }
+                Matrix matrix = this.Q0;
+                matrix.reset();
+                matrix.postTranslate((-this.P0) * 0.7f * f, 0.0f);
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                j = elapsedRealtime - this.W0;
+                if (j > 20) {
+                    j = 17;
+                }
+                this.W0 = elapsedRealtime;
+                f2 = this.T0;
+                if (f2 != 0.0f || this.U0 >= f2) {
+                    SecureRandom secureRandom = Utilities.b;
+                    this.T0 = secureRandom.nextInt(sv7.d3) + 1500;
+                    this.U0 = 0.0f;
+                    f3 = this.R0;
+                    if (f3 == -1.0f) {
+                        f3 = ((secureRandom.nextInt(100) - 50) * 0.2f) / 50.0f;
+                        this.R0 = f3;
                     }
+                    this.S0 = f3;
+                    this.R0 = ((secureRandom.nextInt(100) - 50) * 0.2f) / 50.0f;
                 }
-                i = childCount;
-                view = childAt;
-                if (z) {
+                float f6 = j;
+                f4 = zu2.f(f6 * 0.02f, vf5Var.E2, 1.0f * f6, this.U0);
+                this.U0 = f4;
+                f5 = this.T0;
+                if (f4 > f5) {
+                    this.U0 = f5;
+                    f4 = f5;
                 }
+                float interpolation = f73.g.getInterpolation(f4 / f5);
+                float f7 = this.V0;
+                float f8 = this.S0;
+                matrix.postTranslate(((((this.R0 - f8) * interpolation) + f8) * f7) - (f7 / 2.0f), 0.0f);
+                this.O0.setLocalMatrix(matrix);
+                invalidate();
             }
-            i4++;
-            df5Var = this;
-            childCount = i;
-        }
-        if (longSparseIntArray2.size() > 0) {
-            z2 = true;
-        }
-        if (z2) {
-            uf5Var.H1();
-        }
-        if (z) {
-            float f4 = kf5Var.K;
-            float f5 = kf5Var.F;
-            float f6 = 1.0f - f5;
-            f = (f2 * f5) + (f4 * f6);
-            f3 = (f3 * f5) + (f6 * kf5Var.J);
-        } else {
-            f = f2;
-        }
-        if (f2 != Float.MAX_VALUE) {
-            rectF.set((getMeasuredWidth() - (bm.R1() ? Math.min(bm.M(420.0f), getMeasuredWidth()) : getMeasuredWidth())) >> 1, f, getMeasuredWidth() - r4, Math.min(getMeasuredHeight() - getTranslationY(), f3));
-            canvas.drawRoundRect(rectF, bm.M(13.0f), bm.M(13.0f), uf5Var.s2);
-        }
-        canvas.save();
-        canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.h3.I4) {
-            return false;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        kf5 kf5Var = this.h3.M1;
-        HashSet hashSet = kf5Var.I;
-        uf5 uf5Var = kf5Var.L;
-        HashSet hashSet2 = kf5Var.H;
-        if (kf5Var.G == null) {
-            hashSet2.clear();
-            hashSet2.addAll(kf5Var.q);
-            hashSet.clear();
-            hashSet.addAll(kf5Var.p);
-            kf5Var.J = 0.0f;
-            kf5Var.K = Float.MAX_VALUE;
-            if (hashSet2.isEmpty() && hashSet.isEmpty()) {
-                return;
+            f = 0.0f;
+            Matrix matrix2 = this.Q0;
+            matrix2.reset();
+            matrix2.postTranslate((-this.P0) * 0.7f * f, 0.0f);
+            long elapsedRealtime2 = SystemClock.elapsedRealtime();
+            j = elapsedRealtime2 - this.W0;
+            if (j > 20) {
             }
-            df5 df5Var = uf5Var.F1;
-            int childCount = df5Var.getChildCount();
-            for (int i6 = 0; i6 < childCount; i6++) {
-                View childAt = df5Var.getChildAt(i6);
-                eh9 I = df5Var.I(childAt);
-                if (I != null && (i5 = I.f) != 3 && i5 != 4 && i5 != 5 && i5 != 7 && !hashSet2.contains(I)) {
-                    kf5Var.J = Math.max(kf5Var.J, childAt.getY() + childAt.getMeasuredHeight());
-                    kf5Var.K = Math.min(kf5Var.K, Math.max(0.0f, childAt.getY()));
-                }
+            this.W0 = elapsedRealtime2;
+            f2 = this.T0;
+            if (f2 != 0.0f) {
             }
-            kf5Var.F = 0.0f;
-            df5Var.invalidate();
-        }
-    }
-
-    @Override // dg9, android.view.View
-    public final void setVisibility(int i) {
-        if (getVisibility() != i) {
-            for (int i2 = 0; i2 < getChildCount(); i2++) {
-                View childAt = getChildAt(i2);
-                if (childAt instanceof bg5) {
-                    this.h3.z0((bg5) childAt, childAt.isAttachedToWindow() && i == 0);
-                }
+            SecureRandom secureRandom2 = Utilities.b;
+            this.T0 = secureRandom2.nextInt(sv7.d3) + 1500;
+            this.U0 = 0.0f;
+            f3 = this.R0;
+            if (f3 == -1.0f) {
             }
+            this.S0 = f3;
+            this.R0 = ((secureRandom2.nextInt(100) - 50) * 0.2f) / 50.0f;
+            float f62 = j;
+            f4 = zu2.f(f62 * 0.02f, vf5Var.E2, 1.0f * f62, this.U0);
+            this.U0 = f4;
+            f5 = this.T0;
+            if (f4 > f5) {
+            }
+            float interpolation2 = f73.g.getInterpolation(f4 / f5);
+            float f72 = this.V0;
+            float f82 = this.S0;
+            matrix2.postTranslate(((((this.R0 - f82) * interpolation2) + f82) * f72) - (f72 / 2.0f), 0.0f);
+            this.O0.setLocalMatrix(matrix2);
+            invalidate();
         }
-        super.setVisibility(i);
+        super.onDraw(canvas);
     }
 }

@@ -1,35 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ohc implements Runnable {
+public final /* synthetic */ class ohc implements vd {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ thc b;
-    public final /* synthetic */ byte[] c;
+    public final /* synthetic */ vhc b;
 
-    public /* synthetic */ ohc(thc thcVar, byte[] bArr, byte b) {
+    public /* synthetic */ ohc(vhc vhcVar, byte b) {
         this.a = b;
-        this.b = thcVar;
-        this.c = bArr;
+        this.b = vhcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // vd
+    public final void o(de deVar, int i) {
         byte b = this.a;
-        byte[] bArr = this.c;
-        thc thcVar = this.b;
+        vhc vhcVar = this.b;
         switch (b) {
             case 0:
-                thcVar.n0(bArr);
+                vhcVar.finishFragment();
+                break;
+            case 1:
+                vhcVar.C0();
+                vhcVar.finishFragment();
+                break;
+            case 2:
+                vhcVar.R = "";
+                vhcVar.F0(false);
+                break;
+            case 3:
+                vhcVar.j0();
                 break;
             default:
-                thcVar.x0();
-                thcVar.V = bArr;
-                thcVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
-                thc thcVar2 = new thc(9, thcVar.U);
-                thcVar2.K = thcVar.K;
-                thcVar2.J = thcVar.J;
-                thcVar.presentFragment(thcVar2, true);
+                vhcVar.p0();
                 break;
         }
     }

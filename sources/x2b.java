@@ -4,14 +4,14 @@ import android.text.TextPaint;
 import android.text.style.ClickableSpan;
 import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class x2b extends ClickableSpan {
     public final /* synthetic */ long a;
-    public final /* synthetic */ s4b b;
+    public final /* synthetic */ t4b b;
 
-    public x2b(s4b s4bVar, long j) {
-        this.b = s4bVar;
+    public x2b(t4b t4bVar, long j) {
+        this.b = t4bVar;
         this.a = j;
     }
 

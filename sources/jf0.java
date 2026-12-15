@@ -2,21 +2,21 @@
 
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class jf0 extends fw5 {
-    public static final Pattern e = yr6.m;
+public final class jf0 extends gw5 {
+    public static final Pattern e = zr6.m;
 
-    @Override // fw5
-    public final rp6 b() {
+    @Override // gw5
+    public final sp6 b() {
         int i = this.d + 1;
         this.d = i;
-        yr6 yr6Var = this.a;
-        yr6Var.g = i;
-        if (yr6Var.d() == '\n') {
-            p54 p54Var = new p54((byte) 1);
+        zr6 zr6Var = this.a;
+        zr6Var.g = i;
+        if (zr6Var.d() == '\n') {
+            q54 q54Var = new q54((byte) 1);
             this.d++;
-            return p54Var;
+            return q54Var;
         }
         if (this.d < this.c.length()) {
             String str = this.c;
@@ -25,15 +25,15 @@ public final class jf0 extends fw5 {
                 String str2 = this.c;
                 int i3 = this.d;
                 this.a.getClass();
-                uub uubVar = new uub(str2.substring(i3, i3 + 1));
+                wub wubVar = new wub(str2.substring(i3, i3 + 1));
                 this.d++;
-                return uubVar;
+                return wubVar;
             }
         }
         return e("\\");
     }
 
-    @Override // fw5
+    @Override // gw5
     public final char c() {
         return '\\';
     }

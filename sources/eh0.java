@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class eh0 extends fh0 {
     /* JADX WARN: Illegal instructions before constructor call */
@@ -10,13 +10,13 @@ public final class eh0 extends fh0 {
     public eh0(String str, String str2) {
         super(new ch0(str, r3), (Character) '=');
         char[] charArray = str2.toCharArray();
-        k7f.f(charArray.length == 64);
+        m7f.f(charArray.length == 64);
     }
 
     @Override // fh0
     public final void b(StringBuilder sb, byte[] bArr, int i) {
         int i2 = 0;
-        k7f.n(0, i, bArr.length);
+        m7f.n(0, i, bArr.length);
         for (int i3 = i; i3 >= 3; i3 -= 3) {
             int i4 = i2 + 2;
             int i5 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8);

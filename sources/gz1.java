@@ -16,7 +16,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.c;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gz1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -30,14 +30,14 @@ public final /* synthetic */ class gz1 implements Runnable {
     public final /* synthetic */ Object r;
     public final /* synthetic */ Object s;
 
-    public /* synthetic */ gz1(un6 un6Var, TLObject tLObject, TLRPC.TL_error tL_error, ox8 ox8Var, int i, rx8 rx8Var, TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, String str, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore) {
+    public /* synthetic */ gz1(vn6 vn6Var, TLObject tLObject, TLRPC.TL_error tL_error, px8 px8Var, int i, sx8 sx8Var, TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, String str, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore) {
         this.a = (byte) 4;
-        this.b = un6Var;
+        this.b = vn6Var;
         this.e = tLObject;
         this.d = tL_error;
-        this.c = ox8Var;
+        this.c = px8Var;
         this.n = i;
-        this.s = rx8Var;
+        this.s = sx8Var;
         this.f = tL_inputStorePaymentAuthCode;
         this.h = str;
         this.r = tL_payments_canPurchaseStore;
@@ -46,12 +46,12 @@ public final /* synthetic */ class gz1 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         char c;
-        zxc zxcVar;
+        byc bycVar;
         ArrayList arrayList;
         c cVar;
         ChatActivityEnterView chatActivityEnterView;
-        byc bycVar;
-        o15 o15Var;
+        dyc dycVar;
+        p15 p15Var;
         rm0 rm0Var;
         jm0 jm0Var;
         byte b = this.a;
@@ -70,28 +70,28 @@ public final /* synthetic */ class gz1 implements Runnable {
                 c cVar2 = (c) obj8;
                 lz1 lz1Var = (lz1) obj7;
                 FrameLayout frameLayout = (FrameLayout) obj6;
-                vxc vxcVar = (vxc) obj5;
+                yxc yxcVar = (yxc) obj5;
                 FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) obj4;
                 ArrayList arrayList2 = (ArrayList) obj3;
                 ArrayList arrayList3 = (ArrayList) obj2;
-                zxc zxcVar2 = (zxc) obj;
+                byc bycVar2 = (byc) obj;
                 cVar2.getClass();
                 ChatActivityEnterView chatActivityEnterView2 = cVar2.a;
                 Context context = chatActivityEnterView2.getContext();
                 gw1 gw1Var = chatActivityEnterView2.E3;
-                o15 o15Var2 = new o15(context, lz1Var, chatActivityEnterView2.K4, new hz1(cVar2, frameLayout, b2));
-                o15Var2.c0 = true;
-                o15Var2.a0 = true;
-                o15Var2.M = bm.M(220.0f);
-                o15Var2.L = 0;
+                p15 p15Var2 = new p15(context, lz1Var, chatActivityEnterView2.K4, new hz1(cVar2, frameLayout, b2));
+                p15Var2.c0 = true;
+                p15Var2.a0 = true;
+                p15Var2.M = bm.M(220.0f);
+                p15Var2.L = 0;
                 int i2 = ChatActivityEnterView.U7;
                 ac2 F0 = chatActivityEnterView2.F0();
                 tm0 tm0Var = chatActivityEnterView2.K1;
-                o15Var2.S = (tm0Var == null || F0 == null || (rm0Var = F0.r) == null || (jm0Var = rm0Var.w) == null) ? null : tm0Var.c(o15Var2, jm0Var, false);
-                o15Var2.W = new q11(o15Var2, vxcVar, (byte) 22);
-                o15Var2.V = new ip1(vxcVar, frameLayout, lz1Var, (byte) 8);
-                vxcVar.setLanguageMenuUp(true);
-                int I0 = chatActivityEnterView2.I0(cyb.A6);
+                p15Var2.S = (tm0Var == null || F0 == null || (rm0Var = F0.r) == null || (jm0Var = rm0Var.w) == null) ? null : tm0Var.c(p15Var2, jm0Var, false);
+                p15Var2.W = new q11(p15Var2, yxcVar, (byte) 22);
+                p15Var2.V = new ip1(yxcVar, frameLayout, lz1Var, (byte) 8);
+                yxcVar.setLanguageMenuUp(true);
+                int I0 = chatActivityEnterView2.I0(eyb.A6);
                 int M = layoutParams.topMargin - bm.M(28.0f);
                 int i3 = 0;
                 int i4 = 0;
@@ -117,8 +117,8 @@ public final /* synthetic */ class gz1 implements Runnable {
                 int M4 = (M3 - i5) - bm.M(12.0f);
                 boolean z = M < bm.M(198.0f) && M4 > M;
                 if (z) {
-                    o15Var2.T = i5;
-                    o15Var2.U = M3;
+                    p15Var2.T = i5;
+                    p15Var2.U = M3;
                 }
                 int min = Math.min(i4, bm.M(286.0f));
                 int M5 = bm.M(44.0f) * 3;
@@ -136,56 +136,56 @@ public final /* synthetic */ class gz1 implements Runnable {
                 linearLayout.setOrientation(1);
                 int i6 = 0;
                 while (i6 < arrayList2.size()) {
-                    byc bycVar2 = i6 < arrayList3.size() ? (byc) arrayList3.get(i6) : null;
+                    dyc dycVar2 = i6 < arrayList3.size() ? (dyc) arrayList3.get(i6) : null;
                     Context context2 = chatActivityEnterView2.getContext();
                     CharSequence charSequence = (CharSequence) arrayList2.get(i6);
-                    String str = bycVar2 != null ? bycVar2.a : null;
+                    String str = dycVar2 != null ? dycVar2.a : null;
                     boolean z2 = i6 == i;
                     f73 f73Var = zp3.J0;
                     m7 m7Var = new m7(context2, charSequence, str, I0, z2);
                     int i7 = I0;
                     FrameLayout frameLayout2 = frameLayout;
-                    vxc vxcVar2 = vxcVar;
-                    m7Var.setBackground(cyb.c0(cyb.p1(0.08f, i7), 2, -1));
-                    if (bycVar2 == null) {
-                        m7Var.setOnClickListener(new ue((Object) o15Var2, (Object) zxcVar2, i6, (byte) 4));
+                    yxc yxcVar2 = yxcVar;
+                    m7Var.setBackground(eyb.c0(eyb.p1(0.08f, i7), 2, -1));
+                    if (dycVar2 == null) {
+                        m7Var.setOnClickListener(new ue((Object) p15Var2, (Object) bycVar2, i6, (byte) 4));
                         arrayList = arrayList3;
                         chatActivityEnterView = chatActivityEnterView2;
-                        bycVar = bycVar2;
+                        dycVar = dycVar2;
                         I0 = i7;
                         cVar = cVar2;
-                        zxcVar = zxcVar2;
-                        o15Var = o15Var2;
+                        bycVar = bycVar2;
+                        p15Var = p15Var2;
                     } else {
                         I0 = i7;
                         c cVar3 = cVar2;
-                        zxcVar = zxcVar2;
+                        bycVar = bycVar2;
                         arrayList = arrayList3;
                         cVar = cVar3;
                         chatActivityEnterView = chatActivityEnterView2;
-                        bycVar = bycVar2;
-                        o15Var = o15Var2;
-                        m7Var.setOnClickListener(new dg((Object) cVar, (Object) bycVar, I0, (Object) o15Var2, (byte) 3));
+                        dycVar = dycVar2;
+                        p15Var = p15Var2;
+                        m7Var.setOnClickListener(new dg((Object) cVar, (Object) dycVar, I0, (Object) p15Var2, (byte) 3));
                     }
-                    linearLayout.addView(m7Var, new LinearLayout.LayoutParams(-1, bm.M(bycVar != null ? 54.0f : 44.0f)));
+                    linearLayout.addView(m7Var, new LinearLayout.LayoutParams(-1, bm.M(dycVar != null ? 54.0f : 44.0f)));
                     i6++;
-                    o15Var2 = o15Var;
-                    zxcVar2 = zxcVar;
+                    p15Var2 = p15Var;
+                    bycVar2 = bycVar;
                     chatActivityEnterView2 = chatActivityEnterView;
-                    vxcVar = vxcVar2;
+                    yxcVar = yxcVar2;
                     cVar2 = cVar;
                     arrayList3 = arrayList;
                     frameLayout = frameLayout2;
                 }
                 ViewGroup viewGroup = frameLayout;
-                vxc vxcVar3 = vxcVar;
-                o15 o15Var3 = o15Var2;
+                yxc yxcVar3 = yxcVar;
+                p15 p15Var3 = p15Var2;
                 c cVar4 = cVar2;
                 ChatActivityEnterView chatActivityEnterView3 = chatActivityEnterView2;
                 scrollView.addView(linearLayout);
                 FrameLayout frameLayout3 = new FrameLayout(chatActivityEnterView3.getContext());
                 frameLayout3.addView(scrollView, new FrameLayout.LayoutParams(-1, -1));
-                o15Var3.a(frameLayout3, Math.round(min2 / bm.p) + 12, null);
+                p15Var3.a(frameLayout3, Math.round(min2 / bm.p) + 12, null);
                 frameLayout3.setBackground(null);
                 if (frameLayout3.getParent() instanceof View) {
                     ((View) frameLayout3.getParent()).setPadding(0, 0, 0, 0);
@@ -193,33 +193,33 @@ public final /* synthetic */ class gz1 implements Runnable {
                 if (i > 0) {
                     scrollView.post(new au(scrollView, i, min2, (byte) 2));
                 }
-                chatActivityEnterView3.w6 = o15Var3;
-                o15Var3.R = new kp1(cVar4, o15Var3, vxcVar3, viewGroup, (byte) 5);
-                viewGroup.addView(o15Var3, new FrameLayout.LayoutParams(-1, -1));
-                o15Var3.setFocusableInTouchMode(true);
-                o15Var3.setOnKeyListener(new iz1(o15Var3, (byte) 0));
-                o15Var3.requestFocus();
-                o15Var3.g();
+                chatActivityEnterView3.w6 = p15Var3;
+                p15Var3.R = new kp1(cVar4, p15Var3, yxcVar3, viewGroup, (byte) 5);
+                viewGroup.addView(p15Var3, new FrameLayout.LayoutParams(-1, -1));
+                p15Var3.setFocusableInTouchMode(true);
+                p15Var3.setOnKeyListener(new iz1(p15Var3, (byte) 0));
+                p15Var3.requestFocus();
+                p15Var3.g();
                 break;
             case 1:
                 c cVar5 = (c) obj8;
-                vxc vxcVar4 = (vxc) obj5;
+                yxc yxcVar4 = (yxc) obj5;
                 FrameLayout frameLayout4 = (FrameLayout) obj6;
                 lz1 lz1Var2 = (lz1) obj7;
                 RectF rectF = (RectF) obj4;
-                zxc zxcVar3 = (zxc) obj;
+                byc bycVar3 = (byc) obj;
                 cVar5.getClass();
-                vxcVar4.getLocationInWindow(new int[2]);
+                yxcVar4.getLocationInWindow(new int[2]);
                 frameLayout4.getLocationInWindow(new int[2]);
                 FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) lz1Var2.getLayoutParams();
                 layoutParams2.leftMargin = Math.round((rectF.left + r5[0]) - r2[0]);
                 layoutParams2.topMargin = Math.round((rectF.top + r5[1]) - r2[1]);
                 lz1Var2.setLayoutParams(layoutParams2);
-                lz1Var2.post(new gz1(cVar5, lz1Var2, frameLayout4, vxcVar4, layoutParams2, (ArrayList) obj3, (ArrayList) obj2, this.n, zxcVar3));
+                lz1Var2.post(new gz1(cVar5, lz1Var2, frameLayout4, yxcVar4, layoutParams2, (ArrayList) obj3, (ArrayList) obj2, this.n, bycVar3));
                 break;
             case 2:
                 LaunchActivity launchActivity = (LaunchActivity) obj8;
-                z76 z76Var = (z76) obj7;
+                a86 a86Var = (a86) obj7;
                 TLObject tLObject = (TLObject) obj6;
                 TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) obj5;
                 TL_account.getAuthorizationForm getauthorizationform = (TL_account.getAuthorizationForm) obj4;
@@ -228,13 +228,13 @@ public final /* synthetic */ class gz1 implements Runnable {
                 String str4 = (String) obj;
                 String str5 = LaunchActivity.D1;
                 try {
-                    z76Var.run();
+                    a86Var.run();
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                 }
                 if (tLObject != null) {
-                    lj7.s1(i).k4(authorizationform.users, false);
-                    launchActivity.t0(new r98(5, getauthorizationform.bot_id, getauthorizationform.scope, getauthorizationform.public_key, str2, str3, str4, authorizationform, (TL_account.Password) tLObject));
+                    mj7.s1(i).k4(authorizationform.users, false);
+                    launchActivity.t0(new s98(5, getauthorizationform.bot_id, getauthorizationform.scope, getauthorizationform.public_key, str2, str3, str4, authorizationform, (TL_account.Password) tLObject));
                     break;
                 }
                 break;
@@ -242,7 +242,7 @@ public final /* synthetic */ class gz1 implements Runnable {
                 LaunchActivity launchActivity2 = (LaunchActivity) obj8;
                 TLObject tLObject2 = (TLObject) obj7;
                 int[] iArr4 = (int[]) obj6;
-                z76 z76Var2 = (z76) obj5;
+                a86 a86Var2 = (a86) obj5;
                 Integer num = (Integer) obj4;
                 Integer num2 = (Integer) obj3;
                 Long l = (Long) obj2;
@@ -251,95 +251,95 @@ public final /* synthetic */ class gz1 implements Runnable {
                 if (tLObject2 instanceof TLRPC.TL_messages_chats) {
                     TLRPC.TL_messages_chats tL_messages_chats = (TLRPC.TL_messages_chats) tLObject2;
                     if (!tL_messages_chats.chats.isEmpty()) {
-                        lj7.s1(launchActivity2.P).d4(tL_messages_chats.chats, false);
-                        iArr4[0] = launchActivity2.z0(this.n, z76Var2, num, num2, l, num3, null, tL_messages_chats.chats.get(0), null, null, 0, -1);
+                        mj7.s1(launchActivity2.P).d4(tL_messages_chats.chats, false);
+                        iArr4[0] = launchActivity2.z0(this.n, a86Var2, num, num2, l, num3, null, tL_messages_chats.chats.get(0), null, null, 0, -1);
                         break;
                     }
                 }
                 try {
-                    z76Var2.run();
+                    a86Var2.run();
                 } catch (Exception e2) {
-                    bg4.g(e2, true);
+                    cg4.g(e2, true);
                 }
-                launchActivity2.F0(dk.E(launchActivity2, hi6.M0(2131751413, null), hi6.M0(2131748613, null)));
+                launchActivity2.F0(dk.E(launchActivity2, ii6.M0(2131751413, null), ii6.M0(2131748613, null)));
                 break;
             case 4:
-                un6 un6Var = (un6) obj8;
+                vn6 vn6Var = (vn6) obj8;
                 TLObject tLObject3 = (TLObject) obj7;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj6;
-                ox8 ox8Var = (ox8) obj5;
-                rx8 rx8Var = (rx8) obj4;
+                px8 px8Var = (px8) obj5;
+                sx8 sx8Var = (sx8) obj4;
                 TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode = (TLRPC.TL_inputStorePaymentAuthCode) obj3;
                 String str7 = (String) obj2;
                 TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore = (TLRPC.TL_payments_canPurchaseStore) obj;
-                ko6 ko6Var = un6Var.w;
-                o61 o61Var = un6Var.b;
-                bg4.b("LoginBilling canPurchaseStore returned " + tLObject3 + " " + tL_error);
+                lo6 lo6Var = vn6Var.w;
+                o61 o61Var = vn6Var.b;
+                cg4.b("LoginBilling canPurchaseStore returned " + tLObject3 + " " + tL_error);
                 if (!(tLObject3 instanceof TLRPC.TL_boolTrue)) {
                     if (!(tLObject3 instanceof TLRPC.TL_boolFalse)) {
                         if (tL_error != null) {
-                            un6Var.e = tL_error.text;
-                            new m41(ko6Var.a0, null).g0(tL_error, false);
+                            vn6Var.e = tL_error.text;
+                            new m41(lo6Var.a0, null).g0(tL_error, false);
                             break;
                         }
                     } else {
-                        un6Var.e = "RESPONSE_FALSE";
-                        new m41(ko6Var.a0, null).H(R.raw.error, hi6.a0(null, null, 2131743436, "RESPONSE_FALSE"));
+                        vn6Var.e = "RESPONSE_FALSE";
+                        new m41(lo6Var.a0, null).H(R.raw.error, ii6.a0(null, null, 2131743436, "RESPONSE_FALSE"));
                         break;
                     }
                 } else {
-                    o61Var.i(hi6.a0(null, null, 2131745607, ox8Var.a), false, true);
-                    o61Var.g(i == 7 ? hi6.M0(2131745611, null) : hi6.H(',', "SMSFeePurchaseTextDays", i), false);
+                    o61Var.i(ii6.a0(null, null, 2131745607, px8Var.a), false, true);
+                    o61Var.g(i == 7 ? ii6.M0(2131745611, null) : ii6.H(',', "SMSFeePurchaseTextDays", i), false);
                     o61Var.setLoading(false);
-                    o61Var.setOnClickListener(new hi(un6Var, rx8Var, tL_inputStorePaymentAuthCode, str7, tL_payments_canPurchaseStore, (byte) 10));
+                    o61Var.setOnClickListener(new hi(vn6Var, sx8Var, tL_inputStorePaymentAuthCode, str7, tL_payments_canPurchaseStore, (byte) 10));
                     break;
                 }
                 break;
             default:
-                d7b d7bVar = (d7b) obj8;
+                e7b e7bVar = (e7b) obj8;
                 ((boolean[]) obj7)[0] = true;
-                d7bVar.Y((ab7) obj6, (TLRPC.InputInvoice) obj5, (TLRPC.TL_payments_paymentFormStars) obj4, new n5b(d7bVar, (boolean[]) obj3, this.n, (xmc) obj2, (xmc) obj));
+                e7bVar.Y((bb7) obj6, (TLRPC.InputInvoice) obj5, (TLRPC.TL_payments_paymentFormStars) obj4, new o5b(e7bVar, (boolean[]) obj3, this.n, (zmc) obj2, (zmc) obj));
                 break;
         }
     }
 
-    public /* synthetic */ gz1(d7b d7bVar, boolean[] zArr, ab7 ab7Var, TLRPC.InputInvoice inputInvoice, TLRPC.TL_payments_paymentFormStars tL_payments_paymentFormStars, boolean[] zArr2, int i, xmc xmcVar, xmc xmcVar2) {
+    public /* synthetic */ gz1(e7b e7bVar, boolean[] zArr, bb7 bb7Var, TLRPC.InputInvoice inputInvoice, TLRPC.TL_payments_paymentFormStars tL_payments_paymentFormStars, boolean[] zArr2, int i, zmc zmcVar, zmc zmcVar2) {
         this.a = (byte) 5;
-        this.b = d7bVar;
+        this.b = e7bVar;
         this.e = zArr;
-        this.d = ab7Var;
+        this.d = bb7Var;
         this.c = inputInvoice;
         this.s = tL_payments_paymentFormStars;
         this.f = zArr2;
         this.n = i;
-        this.h = xmcVar;
-        this.r = xmcVar2;
+        this.h = zmcVar;
+        this.r = zmcVar2;
     }
 
-    public /* synthetic */ gz1(c cVar, lz1 lz1Var, FrameLayout frameLayout, vxc vxcVar, FrameLayout.LayoutParams layoutParams, ArrayList arrayList, ArrayList arrayList2, int i, zxc zxcVar) {
+    public /* synthetic */ gz1(c cVar, lz1 lz1Var, FrameLayout frameLayout, yxc yxcVar, FrameLayout.LayoutParams layoutParams, ArrayList arrayList, ArrayList arrayList2, int i, byc bycVar) {
         this.a = (byte) 0;
         this.b = cVar;
         this.e = lz1Var;
         this.d = frameLayout;
-        this.c = vxcVar;
+        this.c = yxcVar;
         this.s = layoutParams;
         this.f = arrayList;
         this.h = arrayList2;
         this.n = i;
-        this.r = zxcVar;
+        this.r = bycVar;
     }
 
-    public /* synthetic */ gz1(c cVar, vxc vxcVar, FrameLayout frameLayout, lz1 lz1Var, RectF rectF, ArrayList arrayList, ArrayList arrayList2, int i, zxc zxcVar) {
+    public /* synthetic */ gz1(c cVar, yxc yxcVar, FrameLayout frameLayout, lz1 lz1Var, RectF rectF, ArrayList arrayList, ArrayList arrayList2, int i, byc bycVar) {
         this.a = (byte) 1;
         this.b = cVar;
-        this.c = vxcVar;
+        this.c = yxcVar;
         this.d = frameLayout;
         this.e = lz1Var;
         this.s = rectF;
         this.f = arrayList;
         this.h = arrayList2;
         this.n = i;
-        this.r = zxcVar;
+        this.r = bycVar;
     }
 
     public /* synthetic */ gz1(LaunchActivity launchActivity, Object obj, Object obj2, int i, Object obj3, Object obj4, Object obj5, Object obj6, Object obj7, byte b) {

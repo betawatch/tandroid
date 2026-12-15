@@ -1,38 +1,37 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
+import android.util.Log;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class knd extends afd implements Set, j$.util.Set {
-    public transient kmd n;
+public final class knd extends bmd {
+    public final /* synthetic */ byte i;
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ knd(cn9 cn9Var, String str, Object obj, byte b) {
+        super(cn9Var, str, obj);
+        this.i = b;
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
+    @Override // bmd
+    public final /* synthetic */ Object d(String str) {
+        switch (this.i) {
+            case 0:
+                if (ixf.c.matcher(str).matches()) {
+                    return Boolean.TRUE;
+                }
+                if (ixf.d.matcher(str).matches()) {
+                    return Boolean.FALSE;
+                }
+                String str2 = this.b;
+                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
+                sb.append("Invalid boolean value for ");
+                sb.append(str2);
+                sb.append(": ");
+                sb.append(str);
+                Log.e("PhenotypeFlag", sb.toString());
+                return null;
+            default:
+                return str;
         }
-        return i;
     }
 }

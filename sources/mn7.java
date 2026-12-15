@@ -1,27 +1,23 @@
 // default package
 
+import android.app.PendingIntent;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class mn7 extends c4 {
-    public static final Parcelable.Creator<mn7> CREATOR = new rgd((byte) 5);
-    public final int a;
-    public final boolean b;
+    public static final Parcelable.Creator<mn7> CREATOR = new tgd((byte) 1);
+    public final PendingIntent a;
 
-    public mn7(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+    public mn7(PendingIntent pendingIntent) {
+        this.a = pendingIntent;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        m9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        m9f.s(parcel, r);
+        int r = o9f.r(parcel, 20293);
+        o9f.k(parcel, 1, this.a, i);
+        o9f.s(parcel, r);
     }
 }

@@ -1,28 +1,47 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.LanguageSelectActivity;
+import android.telephony.PhoneNumberUtils;
+import j$.util.function.Predicate$-CC;
+import java.util.function.Predicate;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class z56 extends ve3 {
-    public final /* synthetic */ LanguageSelectActivity F;
+public final /* synthetic */ class z56 implements Predicate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
 
-    public z56(LanguageSelectActivity languageSelectActivity) {
-        this.F = languageSelectActivity;
+    public /* synthetic */ z56(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 
-    @Override // ve3
-    public final void P(eh9 eh9Var) {
-        View view;
-        LanguageSelectActivity languageSelectActivity = this.F;
-        languageSelectActivity.b.invalidate();
-        dg9 dg9Var = languageSelectActivity.b;
-        int i = dg9Var.D1;
-        if (i == -1 || (view = dg9Var.E1) == null) {
-            return;
+    public final /* synthetic */ Predicate and(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$and(this, predicate);
+    }
+
+    public final /* synthetic */ Predicate negate() {
+        byte b = this.a;
+        return Predicate$-CC.$default$negate(this);
+    }
+
+    public final /* synthetic */ Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$or(this, predicate);
+    }
+
+    @Override // java.util.function.Predicate
+    public final boolean test(Object obj) {
+        byte b = this.a;
+        String str = this.b;
+        String str2 = (String) obj;
+        switch (b) {
+            case 0:
+                return str2 != null && str2.equals(str);
+            case 1:
+                return PhoneNumberUtils.compare(str, str2);
+            default:
+                return str2 != null && str2.equals(str);
         }
-        dg9Var.s1(i, view);
-        dg9Var.invalidate();
     }
 }

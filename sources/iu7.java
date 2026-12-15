@@ -1,43 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class iu7 implements xmc {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ int[] b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ xl4 d;
-    public final /* synthetic */ boolean e;
+import java.util.HashSet;
 
-    public /* synthetic */ iu7(boolean[] zArr, int[] iArr, boolean z, xl4 xl4Var, boolean z2) {
-        this.a = zArr;
-        this.b = iArr;
-        this.c = z;
-        this.d = xl4Var;
-        this.e = z2;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class iu7 implements zmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mu7 b;
+
+    public /* synthetic */ iu7(mu7 mu7Var, byte b) {
+        this.a = b;
+        this.b = mu7Var;
     }
 
-    @Override // xmc
+    @Override // zmc
     public final void a(Object obj) {
-        xl4 xl4Var;
-        boolean booleanValue = ((Boolean) obj).booleanValue();
-        boolean[] zArr = this.a;
-        if (!booleanValue) {
-            zArr[0] = true;
+        byte b = this.a;
+        mu7 mu7Var = this.b;
+        switch (b) {
+            case 0:
+                mu7Var.g0((HashSet) obj);
+                break;
+            case 1:
+                mu7Var.m0((String) obj);
+                break;
+            case 2:
+                int parseInt = Integer.parseInt((String) obj);
+                HashSet hashSet = mu7Var.s;
+                if (!hashSet.remove(Integer.valueOf(parseInt))) {
+                    hashSet.add(Integer.valueOf(parseInt));
+                }
+                mu7Var.e0();
+                break;
+            case 3:
+                mu7Var.h0((String) obj);
+                break;
+            case 4:
+                mu7Var.i0((String) obj);
+                break;
+            default:
+                mu7Var.f = true;
+                mu7Var.I = ((Integer) obj).intValue();
+                break;
         }
-        int[] iArr = this.b;
-        int i = iArr[0] - 1;
-        iArr[0] = i;
-        if (i != 0 || zArr[0] || !this.c || (xl4Var = this.d) == null) {
-            return;
-        }
-        mt7 mt7Var = (mt7) xl4Var.b;
-        if (mt7Var.h) {
-            return;
-        }
-        if (this.e) {
-            mt7Var.t1(1, true);
-        }
-        bm.g3(new ls7(mt7Var, (byte) 3), 150L);
     }
 }

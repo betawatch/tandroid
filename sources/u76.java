@@ -1,45 +1,33 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u76 implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ Object e;
+public final /* synthetic */ class u76 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
 
-    public /* synthetic */ u76(int i, long j, xmc xmcVar, boolean z) {
-        this.b = z;
-        this.c = i;
-        this.d = j;
-        this.e = xmcVar;
+    public /* synthetic */ u76(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object obj = this.e;
+        LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
                 String str = LaunchActivity.D1;
-                bm.f3(new hq3((LaunchActivity) obj, tLObject, this.c, this.d, this.b));
+                launchActivity.v0.invalidate();
                 break;
             default:
-                bm.f3(new hq3(tL_error, this.b, this.c, this.d, (xmc) obj));
+                String str2 = LaunchActivity.D1;
+                launchActivity.getClass();
+                launchActivity.D0(((Integer) valueAnimator.getAnimatedValue()).intValue());
                 break;
         }
-    }
-
-    public /* synthetic */ u76(LaunchActivity launchActivity, int i, long j, boolean z) {
-        this.e = launchActivity;
-        this.c = i;
-        this.d = j;
-        this.b = z;
     }
 }

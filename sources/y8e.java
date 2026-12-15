@@ -1,25 +1,13 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class y8e {
-    public static final y8e b;
-    public static final y8e c;
-    public final CancellationException a;
+public abstract class y8e {
+    public static final /* synthetic */ int a = 0;
 
     static {
-        if (okf.d) {
-            c = null;
-            b = null;
-        } else {
-            c = new y8e(null);
-            b = new y8e(null);
-        }
-    }
-
-    public y8e(CancellationException cancellationException) {
-        this.a = cancellationException;
+        Logger.getLogger(y8e.class.getName());
     }
 }

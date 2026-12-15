@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class za3 extends zpb implements gw4 {
+public final class za3 extends dqb implements hw4 {
     public final /* synthetic */ byte a;
     public byte b;
     public final /* synthetic */ jb3 c;
@@ -26,15 +26,15 @@ public final class za3 extends zpb implements gw4 {
         }
     }
 
-    @Override // gw4
+    @Override // hw4
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        mjc mjcVar = mjc.a;
+        ojc ojcVar = ojc.a;
         l03 l03Var = (l03) obj;
         qz2 qz2Var = (qz2) obj2;
         switch (b) {
         }
-        return ((za3) create(l03Var, qz2Var)).invokeSuspend(mjcVar);
+        return ((za3) create(l03Var, qz2Var)).invokeSuspend(ojcVar);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:16:0x0043, code lost:
@@ -72,31 +72,31 @@ public final class za3 extends zpb implements gw4 {
         switch (b) {
             case 0:
                 byte b2 = this.b;
-                mjc mjcVar = mjc.a;
+                ojc ojcVar = ojc.a;
                 if (b2 == 0) {
-                    a9f.b(obj);
-                    zha zhaVar = jb3Var.i;
+                    c9f.b(obj);
+                    aia aiaVar = jb3Var.i;
                     this.b = (byte) 1;
-                    Object h = ((gs2) zhaVar.c).h(this);
+                    Object h = ((gs2) aiaVar.c).h(this);
                     if (h != m03Var) {
-                        h = mjcVar;
+                        h = ojcVar;
                         break;
                     }
                 } else {
                     if (b2 != 1) {
                         if (b2 == 2) {
-                            a9f.b(obj);
-                            return mjcVar;
+                            c9f.b(obj);
+                            return ojcVar;
                         }
-                        prb.b("call to 'resume' before 'invoke' with coroutine");
+                        trb.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    a9f.b(obj);
+                    c9f.b(obj);
                 }
-                jq4 d = jb3Var.c().d();
-                boolean z = d instanceof tw4;
+                kq4 d = jb3Var.c().d();
+                boolean z = d instanceof uw4;
                 g21 g21Var = g21.b;
-                jq4 m = z ? ((tw4) d).m(0, g21Var) : new vj1(d, u54.a, 0, g21Var, (byte) 1);
+                kq4 m = z ? ((uw4) d).m(0, g21Var) : new vj1(d, v54.a, 0, g21Var, (byte) 1);
                 ua3 ua3Var = new ua3(jb3Var, (byte) 1);
                 this.b = (byte) 2;
                 break;
@@ -105,8 +105,8 @@ public final class za3 extends zpb implements gw4 {
                 byte b3 = this.b;
                 try {
                     if (b3 == 0) {
-                        a9f.b(obj);
-                        if (!(pv2Var.Q() instanceof sl4)) {
+                        c9f.b(obj);
+                        if (!(pv2Var.Q() instanceof tl4)) {
                             this.b = (byte) 1;
                             break;
                         } else {
@@ -115,19 +115,19 @@ public final class za3 extends zpb implements gw4 {
                     } else {
                         if (b3 != 1) {
                             if (b3 == 2) {
-                                a9f.b(obj);
-                                return (eab) obj;
+                                c9f.b(obj);
+                                return (fab) obj;
                             }
-                            prb.b("call to 'resume' before 'invoke' with coroutine");
+                            trb.b("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        a9f.b(obj);
+                        c9f.b(obj);
                     }
                     this.b = (byte) 2;
                     obj = jb3Var.g(false, this);
                     break;
                 } catch (Throwable th) {
-                    return new be9(-1, th);
+                    return new ce9(-1, th);
                 }
         }
     }

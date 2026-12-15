@@ -1,19 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.util.Comparator;
+
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class eoe implements fz7 {
-    public static final eoe a = new eoe();
+public final class eoe implements Comparator {
+    public static final eoe a;
+    public static final /* synthetic */ eoe[] b;
 
     static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(3)), 4)), 5)));
+        eoe eoeVar = new eoe("INSTANCE", 0);
+        a = eoeVar;
+        b = new eoe[]{eoeVar};
     }
 
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static eoe[] values() {
+        return (eoe[]) b.clone();
+    }
+
+    @Override // java.util.Comparator
+    public final /* bridge */ /* synthetic */ int compare(Object obj, Object obj2) {
+        byte[] bArr = (byte[]) obj;
+        byte[] bArr2 = (byte[]) obj2;
+        int min = Math.min(bArr.length, bArr2.length);
+        for (int i = 0; i < min; i++) {
+            int i2 = (bArr[i] & 255) - (bArr2[i] & 255);
+            if (i2 != 0) {
+                return i2;
+            }
         }
-        throw null;
+        return bArr.length - bArr2.length;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "UnsignedBytes.lexicographicalComparator() (pure Java version)";
     }
 }

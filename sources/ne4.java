@@ -1,16 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class ne4 extends rl0 {
-    public char g;
-    public int h;
-    public int i;
-    public String j;
-    public String k;
+import android.os.SystemClock;
+import org.telegram.ui.ActionBar.e;
 
-    @Override // rp6
-    public final void a(j1e j1eVar) {
-        j1eVar.f(this);
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class ne4 {
+    public final yd4 a;
+    public he4 b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public e g;
+
+    public ne4(wu3 wu3Var, yd4 yd4Var) {
+        this.a = yd4Var;
+    }
+
+    public final void a(he4 he4Var, boolean z, boolean z2) {
+        b();
+        this.b = he4Var;
+        this.c = SystemClock.uptimeMillis();
+        this.d = z;
+        this.e = z && z2;
+        this.g = null;
+        this.f = true;
+    }
+
+    public final void b() {
+        he4 he4Var = this.b;
+        if (he4Var != null) {
+            this.b = null;
+            Integer valueOf = this.e ? Integer.valueOf((int) (SystemClock.uptimeMillis() - this.c)) : null;
+            String str = this.a.b;
+            if (he4Var == ee4.h) {
+                ee4.h = null;
+            }
+            he4Var.i = valueOf;
+            if (str != null) {
+                ee4.e.postRunnable(new xd4(str, he4Var, (byte) 0));
+            }
+        }
+    }
+
+    public final void c(boolean z, boolean z2, boolean z3, e eVar) {
+        boolean z4 = false;
+        boolean z5 = this.b != null && SystemClock.uptimeMillis() - this.c >= 3600000;
+        he4 he4Var = this.b;
+        if (he4Var != null && (!z || z5)) {
+            this.e = true;
+        }
+        if (he4Var != null && !z && this.g == null) {
+            this.g = eVar;
+        }
+        e eVar2 = this.g;
+        if (eVar2 != null && eVar != eVar2) {
+            z4 = true;
+        }
+        if (he4Var != null && this.e && (z5 || (!this.d ? !((!z2 || this.f) && !z4) : !z3))) {
+            b();
+        }
+        this.f = z2;
+    }
+
+    public final void d(long j) {
+        if (this.b != null) {
+            if (!(this.d && this.e) && j >= this.c + 1000) {
+                b();
+            }
+        }
     }
 }

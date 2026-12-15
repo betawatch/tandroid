@@ -1,21 +1,34 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class lqa extends ScrollSlidingTextTabStrip {
-    public final /* synthetic */ qsa r0;
+public final class lqa implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lra b;
+    public final /* synthetic */ rsa c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lqa(qsa qsaVar, Context context, yxb yxbVar) {
-        super(context, yxbVar);
-        this.r0 = qsaVar;
+    public /* synthetic */ lqa(rsa rsaVar, lra lraVar, byte b) {
+        this.a = b;
+        this.c = rsaVar;
+        this.b = lraVar;
     }
 
-    @Override // org.telegram.ui.Components.ScrollSlidingTextTabStrip
-    public final int f(int i) {
-        return this.r0.g1(i);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        lra lraVar = this.b;
+        rsa rsaVar = this.c;
+        switch (b) {
+            case 0:
+                rsaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lraVar.h.invalidate();
+                break;
+            default:
+                rsaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lraVar.h.invalidate();
+                break;
+        }
     }
 }

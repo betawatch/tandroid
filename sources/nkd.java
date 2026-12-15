@@ -1,27 +1,22 @@
 // default package
 
-import android.graphics.PointF;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class nkd extends c4 {
-    public static final Parcelable.Creator<nkd> CREATOR = new zvd((byte) 4);
-    public final PointF[] a;
-    public final int b;
+    public static final Parcelable.Creator<nkd> CREATOR = new fpd(13);
+    public final String a;
 
-    public nkd(PointF[] pointFArr, int i) {
-        this.a = pointFArr;
-        this.b = i;
+    public nkd(String str) {
+        this.a = str;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.o(parcel, 2, this.a, i);
-        m9f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        m9f.s(parcel, r);
+        int r = o9f.r(parcel, 20293);
+        o9f.l(parcel, 2, this.a);
+        o9f.s(parcel, r);
     }
 }

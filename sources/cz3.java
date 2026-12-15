@@ -1,59 +1,46 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class cz3 extends pb6 {
-    public final /* synthetic */ byte q;
-    public final /* synthetic */ Object r;
+public final class cz3 extends u8f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ cz3(byte b, Context context, Object obj) {
-        super(context, 2);
-        this.q = b;
-        this.r = obj;
+    public /* synthetic */ cz3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // pb6, ah9
-    public final void e() {
-        byte b = this.q;
-        Object obj = this.r;
+    @Override // u8f
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ((fz3) obj).k3 = true;
+                ((gz3) obj).k3 = false;
                 break;
             case 1:
-                ((o54) obj).g0 = true;
+                ((nt7) obj).f2();
                 break;
-            case 4:
-                ((maa) obj).y1 = true;
+            case 2:
+                ((u89) obj).w = false;
+                break;
+            default:
+                ((naa) obj).y1 = false;
                 break;
         }
     }
 
-    @Override // pb6
-    public final void i() {
-        byte b = this.q;
-        Object obj = this.r;
+    @Override // u8f
+    public final void b() {
+        byte b = this.a;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ((fz3) obj).k3 = false;
-                break;
-            case 1:
-                ((o54) obj).g0 = false;
-                break;
-            case 2:
-                ((p34) obj).Q.g0 = false;
+                ((gz3) obj).k3 = true;
                 break;
             case 3:
-                ((z8a) obj).R.y1 = false;
-                break;
-            case 4:
-                ((maa) obj).y1 = false;
-                break;
-            default:
-                ((z8a) obj).R.y1 = false;
+                ((naa) obj).y1 = true;
                 break;
         }
     }

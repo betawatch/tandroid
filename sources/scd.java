@@ -1,51 +1,149 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.os.Build;
+import android.content.Context;
+import android.view.MenuItem;
 import android.view.View;
-import android.view.animation.PathInterpolator;
-import java.util.Collections;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class scd implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ ycd a;
-    public final /* synthetic */ ndd b;
-    public final /* synthetic */ ndd c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ View e;
+public final class scd extends i9 implements j87 {
+    public final Context c;
+    public final l87 d;
+    public vj2 e;
+    public WeakReference f;
+    public final /* synthetic */ tcd h;
 
-    public scd(ycd ycdVar, ndd nddVar, ndd nddVar2, int i, View view) {
-        this.a = ycdVar;
-        this.b = nddVar;
-        this.c = nddVar2;
-        this.d = i;
-        this.e = view;
+    public scd(tcd tcdVar, Context context, vj2 vj2Var) {
+        this.h = tcdVar;
+        this.c = context;
+        this.e = vj2Var;
+        l87 l87Var = new l87(context);
+        l87Var.l = true;
+        this.d = l87Var;
+        l87Var.e = this;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float animatedFraction = valueAnimator.getAnimatedFraction();
-        ycd ycdVar = this.a;
-        xcd xcdVar = ycdVar.a;
-        xcdVar.d(animatedFraction);
-        float b = xcdVar.b();
-        PathInterpolator pathInterpolator = ucd.e;
-        int i = Build.VERSION.SDK_INT;
-        ndd nddVar = this.b;
-        ddd cddVar = i >= 34 ? new cdd(nddVar) : i >= 30 ? new bdd(nddVar) : i >= 29 ? new add(nddVar) : new zcd(nddVar);
-        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
-            int i3 = this.d & i2;
-            kdd kddVar = nddVar.a;
-            if (i3 == 0) {
-                cddVar.c(i2, kddVar.f(i2));
-            } else {
-                uw5 f = kddVar.f(i2);
-                uw5 f2 = this.c.a.f(i2);
-                float f3 = 1.0f - b;
-                cddVar.c(i2, ndd.e(f, (int) (((f.a - f2.a) * f3) + 0.5d), (int) (((f.b - f2.b) * f3) + 0.5d), (int) (((f.c - f2.c) * f3) + 0.5d), (int) (((f.d - f2.d) * f3) + 0.5d)));
+    @Override // j87
+    public final boolean C(l87 l87Var, MenuItem menuItem) {
+        vj2 vj2Var = this.e;
+        if (vj2Var != null) {
+            return ((q9d) vj2Var.b).n(this, menuItem);
+        }
+        return false;
+    }
+
+    @Override // j87
+    public final void R1(l87 l87Var) {
+        if (this.e != null) {
+            h();
+            e9 e9Var = this.h.f.d;
+            if (e9Var != null) {
+                e9Var.l();
             }
         }
-        ucd.g(this.e, cddVar.b(), Collections.singletonList(ycdVar));
+    }
+
+    @Override // i9
+    public final void b() {
+        tcd tcdVar = this.h;
+        if (tcdVar.i != this) {
+            return;
+        }
+        if (tcdVar.p) {
+            tcdVar.j = this;
+            tcdVar.k = this.e;
+        } else {
+            this.e.A(this);
+        }
+        this.e = null;
+        tcdVar.a(false);
+        ActionBarContextView actionBarContextView = tcdVar.f;
+        if (actionBarContextView.w == null) {
+            actionBarContextView.e();
+        }
+        tcdVar.c.setHideOnContentScrollEnabled(tcdVar.t);
+        tcdVar.i = null;
+    }
+
+    @Override // i9
+    public final View c() {
+        WeakReference weakReference = this.f;
+        if (weakReference != null) {
+            return (View) weakReference.get();
+        }
+        return null;
+    }
+
+    @Override // i9
+    public final l87 d() {
+        return this.d;
+    }
+
+    @Override // i9
+    public final ypb e() {
+        return new ypb(this.c);
+    }
+
+    @Override // i9
+    public final CharSequence f() {
+        return this.h.f.getSubtitle();
+    }
+
+    @Override // i9
+    public final CharSequence g() {
+        return this.h.f.getTitle();
+    }
+
+    @Override // i9
+    public final void h() {
+        if (this.h.i != this) {
+            return;
+        }
+        l87 l87Var = this.d;
+        l87Var.w();
+        try {
+            this.e.I(this, l87Var);
+        } finally {
+            l87Var.v();
+        }
+    }
+
+    @Override // i9
+    public final boolean i() {
+        return this.h.f.J;
+    }
+
+    @Override // i9
+    public final void l(View view) {
+        this.h.f.setCustomView(view);
+        this.f = new WeakReference(view);
+    }
+
+    @Override // i9
+    public final void m(int i) {
+        n(this.h.a.getResources().getString(i));
+    }
+
+    @Override // i9
+    public final void n(CharSequence charSequence) {
+        this.h.f.setSubtitle(charSequence);
+    }
+
+    @Override // i9
+    public final void o(int i) {
+        p(this.h.a.getResources().getString(i));
+    }
+
+    @Override // i9
+    public final void p(CharSequence charSequence) {
+        this.h.f.setTitle(charSequence);
+    }
+
+    @Override // i9
+    public final void q(boolean z) {
+        this.a = z;
+        this.h.f.setTitleOptional(z);
     }
 }

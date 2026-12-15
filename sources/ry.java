@@ -8,9 +8,9 @@ import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class ry implements dt6 {
+public final class ry implements et6 {
     public static final ArrayDeque h = new ArrayDeque();
     public static final Object n = new Object();
     public final MediaCodec a;
@@ -45,7 +45,7 @@ public final class ry implements dt6 {
         }
     }
 
-    @Override // dt6
+    @Override // et6
     public final void W0() {
         RuntimeException runtimeException = (RuntimeException) this.d.getAndSet(null);
         if (runtimeException != null) {
@@ -53,7 +53,7 @@ public final class ry implements dt6 {
         }
     }
 
-    @Override // dt6
+    @Override // et6
     public final void e(int i, b73 b73Var, long j, int i2) {
         W0();
         qy a = a();
@@ -110,11 +110,11 @@ public final class ry implements dt6 {
             cryptoInfo.setPattern(new MediaCodec.CryptoInfo.Pattern(b73Var.g, b73Var.h));
         }
         d1 d1Var = this.c;
-        String str = nmc.a;
+        String str = pmc.a;
         d1Var.obtainMessage(2, a).sendToTarget();
     }
 
-    @Override // dt6
+    @Override // et6
     public final void flush() {
         if (this.f) {
             try {
@@ -131,12 +131,12 @@ public final class ry implements dt6 {
                 eu2Var.a();
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                jja.l(e);
+                kja.l(e);
             }
         }
     }
 
-    @Override // dt6
+    @Override // et6
     public final void j(int i, int i2, int i3, long j) {
         W0();
         qy a = a();
@@ -145,19 +145,19 @@ public final class ry implements dt6 {
         a.d = j;
         a.e = i3;
         d1 d1Var = this.c;
-        String str = nmc.a;
+        String str = pmc.a;
         d1Var.obtainMessage(1, a).sendToTarget();
     }
 
-    @Override // dt6
+    @Override // et6
     public final void setParameters(Bundle bundle) {
         W0();
         d1 d1Var = this.c;
-        String str = nmc.a;
+        String str = pmc.a;
         d1Var.obtainMessage(4, bundle).sendToTarget();
     }
 
-    @Override // dt6
+    @Override // et6
     public final void shutdown() {
         if (this.f) {
             flush();
@@ -166,7 +166,7 @@ public final class ry implements dt6 {
         this.f = false;
     }
 
-    @Override // dt6
+    @Override // et6
     public final void start() {
         if (this.f) {
             return;

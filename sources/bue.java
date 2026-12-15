@@ -1,15 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public abstract class bue {
-    public boolean a(int i, int i2) {
-        return true;
+    public static final Class a;
+    public static final boolean b;
+
+    static {
+        Class<?> cls;
+        Class<?> cls2 = null;
+        try {
+            cls = Class.forName("libcore.io.Memory");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        a = cls;
+        try {
+            cls2 = Class.forName("org.robolectric.Robolectric");
+        } catch (Throwable unused2) {
+        }
+        b = cls2 != null;
     }
 
-    public abstract boolean b(int i, int i2);
-
-    public abstract int c();
-
-    public abstract int d();
+    public static boolean a() {
+        return (a == null || b) ? false : true;
+    }
 }

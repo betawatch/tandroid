@@ -1,138 +1,101 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.KeyEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class h77 extends ViewGroup {
-    public final GestureDetector a;
-    private final Path b;
-    public final RectF c;
-    public boolean d;
-    public final /* synthetic */ i77 e;
+public final class h77 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ KeyEvent.Callback d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h77(i77 i77Var, Context context) {
-        super(context);
-        this.e = i77Var;
-        this.a = new GestureDetector(getContext(), new qo3(this, (byte) 1));
-        this.b = new Path();
-        this.c = new RectF();
-        this.d = true;
+    public /* synthetic */ h77(KeyEvent.Callback callback, boolean z, float f, byte b) {
+        this.a = b;
+        this.d = callback;
+        this.b = z;
+        this.c = f;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.b);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        this.e.c.draw(canvas);
-        super.onDraw(canvas);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int height = getHeight();
-        i77 i77Var = this.e;
-        int i5 = i77Var.a;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = i77Var.f;
-        int i6 = i77Var.b;
-        int c = (height - i77Var.c()) / 2;
-        int width = getWidth();
-        k29 k29Var = i77Var.h;
-        int measuredWidth = (width - k29Var.getMeasuredWidth()) / 2;
-        k29Var.layout(measuredWidth, c, k29Var.getMeasuredWidth() + measuredWidth, k29Var.getMeasuredHeight() + c);
-        f77 f77Var = i77Var.n;
-        f77Var.layout(k29Var.getLeft(), k29Var.getTop(), k29Var.getRight(), f77Var.getMeasuredHeight() + k29Var.getTop());
-        int v = ps9.v(12.0f, k29Var.getMeasuredHeight(), c);
-        TextView textView = i77Var.d;
-        textView.layout(bm.M(16.0f) + k29Var.getLeft(), v, k29Var.getRight() - bm.M(16.0f), textView.getMeasuredHeight() + v);
-        int measuredHeight = textView.getMeasuredHeight() + v;
-        TextView textView2 = i77Var.e;
-        if (textView2.getVisibility() != 8) {
-            int M = bm.M(4.0f) + measuredHeight;
-            textView2.layout(textView.getLeft(), M, textView.getRight(), textView2.getMeasuredHeight() + M);
-            measuredHeight = textView2.getMeasuredHeight() + M;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                if (!z) {
+                    super/*android.app.Dialog*/.dismiss();
+                    break;
+                }
+                break;
+            default:
+                v3a v3aVar = (v3a) callback;
+                syb sybVar = v3aVar.e;
+                v3aVar.i0 = null;
+                v3aVar.j0 = z ? 1.0f : 0.0f;
+                for (int i = 0; i < sybVar.getChildCount(); i++) {
+                    sybVar.getChildAt(i).invalidate();
+                }
+                sybVar.invalidate();
+                v3aVar.p();
+                if (!z) {
+                    float childCount = v3aVar.l0 * sybVar.getChildCount();
+                    float scrollX = v3aVar.getScrollX();
+                    float f = this.c;
+                    float childCount2 = (scrollX + f) / (v3aVar.k0 * sybVar.getChildCount());
+                    float measuredWidth = (childCount - v3aVar.getMeasuredWidth()) / childCount;
+                    if (childCount2 > measuredWidth) {
+                        f = 0.0f;
+                        childCount2 = measuredWidth;
+                    }
+                    float f2 = childCount * childCount2;
+                    if (f2 - f < 0.0f) {
+                        f2 = f;
+                    }
+                    v3aVar.m0 = (v3aVar.getScrollX() + f) - f2;
+                    int i2 = (int) (f2 - f);
+                    v3aVar.n0 = i2;
+                    if (i2 < 0) {
+                        v3aVar.n0 = 0;
+                    }
+                    for (int i3 = 0; i3 < sybVar.getChildCount(); i3++) {
+                        View childAt = sybVar.getChildAt(i3);
+                        if (childAt instanceof tdb) {
+                            ((tdb) childAt).setExpanded(false);
+                        }
+                        childAt.getLayoutParams().width = bm.M(33.0f);
+                    }
+                    v3aVar.h0 = false;
+                    v3aVar.getLayoutParams().height = bm.M(36.0f);
+                    sybVar.requestLayout();
+                    break;
+                }
+                break;
         }
-        int M2 = bm.M(12.0f) + measuredHeight;
-        i77Var.c.setBounds(k29Var.getLeft() - i6, k29Var.getTop() - i5, k29Var.getRight() + i6, i5 + M2);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.layout((k29Var.getRight() - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) + i6, M2, k29Var.getRight() + i6, actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight() + M2);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setVisibility(actionBarPopupWindow$ActionBarPopupWindowLayout.getBottom() < i4 ? 0 : 8);
-        int M3 = bm.M(6.0f);
-        float left = k29Var.getLeft();
-        float top = k29Var.getTop();
-        float right = k29Var.getRight();
-        float top2 = k29Var.getTop() + (M3 << 1);
-        RectF rectF = this.c;
-        rectF.set(left, top, right, top2);
-        this.b.reset();
-        Path path = this.b;
-        float f = M3;
-        Path.Direction direction = Path.Direction.CW;
-        path.addRoundRect(rectF, f, f, direction);
-        rectF.set(i, k29Var.getTop() + M3, i3, i4);
-        this.b.addRect(rectF, direction);
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setWillNotDraw(false);
-        super.onMeasure(i, i2);
-        int min = Math.min(Math.min(getMeasuredWidth(), getMeasuredHeight()), (int) (getMeasuredHeight() * 0.66d)) - (bm.M(12.0f) << 1);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_31);
-        i77 i77Var = this.e;
-        k29 k29Var = i77Var.h;
-        k29Var.measure(makeMeasureSpec, makeMeasureSpec);
-        i77Var.n.measure(makeMeasureSpec, makeMeasureSpec);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(min - (bm.M(16.0f) << 1), TLObject.FLAG_30);
-        i77Var.d.measure(makeMeasureSpec2, 0);
-        i77Var.e.measure(makeMeasureSpec2, 0);
-        i77Var.f.measure(View.MeasureSpec.makeMeasureSpec(k29Var.getMeasuredWidth() + (i77Var.b << 1), TLObject.FLAG_31), 0);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        Point point = bm.q;
-        int i5 = point.x;
-        int i6 = point.y;
-        i77 i77Var = this.e;
-        if (i5 > i6) {
-            super/*android.app.Dialog*/.dismiss();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                super.onAnimationStart(animator);
+                i77 i77Var = ((j77) this.d).E;
+                i77Var.setVisibility(0);
+                if (this.b) {
+                    float f = this.c;
+                    i77Var.setScaleX(f);
+                    i77Var.setScaleY(f);
+                    break;
+                }
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
         }
-        if (i == i3 || i2 == i4) {
-            return;
-        }
-        if (!this.d) {
-            i77Var.f();
-        }
-        this.d = false;
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.a.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.e.c || super.verifyDrawable(drawable);
     }
 }

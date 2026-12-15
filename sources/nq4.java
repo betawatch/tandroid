@@ -2,24 +2,17 @@
 
 import org.telegram.tgnet.TLObject;
 
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class nq4 extends rz2 {
-    public /* synthetic */ Object a;
-    public int b;
-    public final /* synthetic */ oq4 c;
-    public Object d;
-    public kq4 e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nq4(oq4 oq4Var, qz2 qz2Var) {
-        super(qz2Var);
-        this.c = oq4Var;
-    }
+    public Throwable a;
+    public /* synthetic */ Object b;
+    public int c;
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= TLObject.FLAG_31;
-        return this.c.g(null, this);
+        this.b = obj;
+        this.c |= TLObject.FLAG_31;
+        return aye.a(null, null, null, this);
     }
 }

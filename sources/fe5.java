@@ -1,10 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.graphics.Paint;
+import android.view.ViewGroup;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class fe5 extends oy7 {
-    @Override // oy7
-    public final CharSequence d(int i) {
-        return hi6.G(i, "Hours", new Object[0]);
+public final class fe5 extends Paint {
+    public final /* synthetic */ vf5 a;
+
+    public fe5(vf5 vf5Var) {
+        this.a = vf5Var;
+    }
+
+    @Override // android.graphics.Paint
+    public final void setAlpha(int i) {
+        super.setAlpha(i);
+        ViewGroup viewGroup = this.a.b;
+        if (viewGroup != null) {
+            viewGroup.invalidate();
+        }
     }
 }

@@ -31,7 +31,7 @@ import org.telegram.ui.ExternalActionActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class kl0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -44,7 +44,7 @@ public final /* synthetic */ class kl0 implements Runnable {
     public final /* synthetic */ Object n;
     public final /* synthetic */ Object r;
 
-    public /* synthetic */ kl0(int i, File file, String str, de deVar, boolean[] zArr, String str2, xmc xmcVar, boolean[] zArr2) {
+    public /* synthetic */ kl0(int i, File file, String str, de deVar, boolean[] zArr, String str2, zmc zmcVar, boolean[] zArr2) {
         this.a = (byte) 3;
         this.b = i;
         this.c = file;
@@ -52,7 +52,7 @@ public final /* synthetic */ class kl0 implements Runnable {
         this.e = deVar;
         this.f = zArr;
         this.h = str2;
-        this.n = xmcVar;
+        this.n = zmcVar;
         this.r = zArr2;
     }
 
@@ -101,14 +101,14 @@ public final /* synthetic */ class kl0 implements Runnable {
         Throwable th;
         Throwable th2;
         long j;
-        kl4 l;
+        ll4 l;
         ?? r5 = 0;
         switch (this.a) {
             case 0:
                 ol0 ol0Var = (ol0) this.c;
                 AtomicBoolean atomicBoolean = (AtomicBoolean) this.d;
                 Bitmap bitmap = (Bitmap) this.e;
-                pu5 pu5Var = (pu5) this.f;
+                qu5 qu5Var = (qu5) this.f;
                 int i = this.b;
                 RandomAccessFile randomAccessFile = (RandomAccessFile) this.h;
                 ArrayList arrayList = (ArrayList) this.n;
@@ -122,27 +122,27 @@ public final /* synthetic */ class kl0 implements Runnable {
                             if (Build.VERSION.SDK_INT <= 28) {
                                 compressFormat = Bitmap.CompressFormat.PNG;
                             }
-                            bitmap.compress(compressFormat, ol0Var.l, pu5Var);
-                            int i2 = pu5Var.b;
+                            bitmap.compress(compressFormat, ol0Var.l, qu5Var);
+                            int i2 = qu5Var.b;
                             synchronized (ol0Var.h) {
                                 nl0 nl0Var = new nl0(i);
                                 nl0Var.c = (int) randomAccessFile.length();
                                 arrayList.add(nl0Var);
-                                randomAccessFile.write(pu5Var.a, 0, i2);
+                                randomAccessFile.write(qu5Var.a, 0, i2);
                                 nl0Var.b = i2;
                             }
                         }
                     }
                 } catch (Throwable th3) {
                     try {
-                        bg4.g(th3, true);
+                        cg4.g(th3, true);
                         atomicBoolean.set(true);
                         try {
                             randomAccessFile.close();
                         } catch (Exception unused) {
                         }
                     } finally {
-                        pu5Var.b();
+                        qu5Var.b();
                         countDownLatch.countDown();
                     }
                 }
@@ -160,16 +160,16 @@ public final /* synthetic */ class kl0 implements Runnable {
                 try {
                     deVar.dismiss();
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                 }
                 if (tLObject != null) {
-                    lj7.s1(i3).k4(authorizationform.users, false);
-                    r98 r98Var = new r98(5, getauthorizationform.bot_id, getauthorizationform.scope, getauthorizationform.public_key, str2, str3, (String) null, authorizationform, (TL_account.Password) tLObject);
-                    r98Var.D1 = true;
+                    mj7.s1(i3).k4(authorizationform.users, false);
+                    s98 s98Var = new s98(5, getauthorizationform.bot_id, getauthorizationform.scope, getauthorizationform.public_key, str2, str3, (String) null, authorizationform, (TL_account.Password) tLObject);
+                    s98Var.D1 = true;
                     if (bm.R1()) {
-                        externalActionActivity.d.b(-1, r98Var);
+                        externalActionActivity.d.b(-1, s98Var);
                     } else {
-                        externalActionActivity.c.b(-1, r98Var);
+                        externalActionActivity.c.b(-1, s98Var);
                     }
                     if (!bm.R1()) {
                         externalActionActivity.e.setVisibility(8);
@@ -183,43 +183,43 @@ public final /* synthetic */ class kl0 implements Runnable {
                 }
                 return;
             case 2:
-                y85 y85Var = (y85) this.c;
+                z85 z85Var = (z85) this.c;
                 String str4 = (String) this.d;
                 byte[] bArr3 = (byte[]) this.e;
                 JSONObject jSONObject2 = (JSONObject) this.f;
                 String str5 = (String) this.h;
                 int i4 = this.b;
-                sb5 sb5Var = (sb5) this.n;
+                tb5 tb5Var = (tb5) this.n;
                 c cVar2 = (c) this.r;
                 try {
                     try {
-                        jSONObject = WalletEngine2.signData(y85Var, tb5.e(), str4, bArr3, jSONObject2, str5, i4);
+                        jSONObject = WalletEngine2.signData(z85Var, ub5.e(), str4, bArr3, jSONObject2, str5, i4);
                     } catch (Exception e2) {
                         e = e2;
                         jSONObject = null;
                     }
                     try {
-                        byte[] f = tb5.f(y85Var, str4, bArr3);
-                        y85Var.close();
+                        byte[] f = ub5.f(z85Var, str4, bArr3);
+                        z85Var.close();
                         bArr = f;
                         cVar = cVar2;
                         bArr2 = bArr3;
                         str = null;
                     } catch (Exception e3) {
                         e = e3;
-                        String h = eb5.h("widget sign data", e);
-                        y85Var.close();
+                        String h = fb5.h("widget sign data", e);
+                        z85Var.close();
                         cVar = cVar2;
                         bArr = null;
                         bArr2 = bArr3;
                         str = h;
-                        bm.f3(new eh7((Object) jSONObject, (Object) str, (Object) sb5Var, (Object) cVar, (Object) str4, (Object) bArr2, (Object) bArr, (byte) 11));
+                        bm.f3(new fh7((Object) jSONObject, (Object) str, (Object) tb5Var, (Object) cVar, (Object) str4, (Object) bArr2, (Object) bArr, (byte) 11));
                         return;
                     }
-                    bm.f3(new eh7((Object) jSONObject, (Object) str, (Object) sb5Var, (Object) cVar, (Object) str4, (Object) bArr2, (Object) bArr, (byte) 11));
+                    bm.f3(new fh7((Object) jSONObject, (Object) str, (Object) tb5Var, (Object) cVar, (Object) str4, (Object) bArr2, (Object) bArr, (byte) 11));
                     return;
                 } catch (Throwable th4) {
-                    y85Var.close();
+                    z85Var.close();
                     throw th4;
                 }
             case 3:
@@ -229,7 +229,7 @@ public final /* synthetic */ class kl0 implements Runnable {
                 de deVar2 = (de) this.e;
                 boolean[] zArr2 = (boolean[]) this.f;
                 String str7 = (String) this.h;
-                xmc xmcVar = (xmc) this.n;
+                zmc zmcVar = (zmc) this.n;
                 boolean[] zArr3 = (boolean[]) this.r;
                 ConcurrentHashMap concurrentHashMap = MediaController.K1;
                 try {
@@ -247,11 +247,11 @@ public final /* synthetic */ class kl0 implements Runnable {
                             if (r1 == 0) {
                                 File file3 = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Telegram");
                                 file3.mkdirs();
-                                file = new File(file3, bm.q0(0, wf4.E(file2)));
+                                file = new File(file3, bm.q0(0, xf4.E(file2)));
                             } else if (r1 == 1) {
                                 File file4 = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "Telegram");
                                 file4.mkdirs();
-                                file = new File(file4, bm.q0(1, wf4.E(file2)));
+                                file = new File(file4, bm.q0(1, xf4.E(file2)));
                             } else {
                                 File file5 = new File(r1 == 2 ? Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS) : Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC), "Telegram");
                                 file5.mkdirs();
@@ -321,7 +321,7 @@ public final /* synthetic */ class kl0 implements Runnable {
                                                                 }
                                                             }
                                                         } catch (Throwable th9) {
-                                                            bg4.g(th9, true);
+                                                            cg4.g(th9, true);
                                                         }
                                                         long j2 = 0;
                                                         while (j2 < size && !zArr2[r5]) {
@@ -393,7 +393,7 @@ public final /* synthetic */ class kl0 implements Runnable {
                                 } catch (Exception e5) {
                                     e = e5;
                                     c = 0;
-                                    bg4.g(e, true);
+                                    cg4.g(e, true);
                                     c2 = c;
                                     if (zArr2[c]) {
                                     }
@@ -402,14 +402,14 @@ public final /* synthetic */ class kl0 implements Runnable {
                                     fromFile = Uri.fromFile(file);
                                     r1 = zArr;
                                     if (c3 != 0) {
-                                        bm.f3(new xt6(xmcVar, fromFile, (byte) 1));
+                                        bm.f3(new yt6(zmcVar, fromFile, (byte) 1));
                                     }
                                     if (deVar2 != null) {
                                     }
                                 }
                             } catch (Exception e6) {
                                 e = e6;
-                                bg4.g(e, true);
+                                cg4.g(e, true);
                                 c2 = c;
                                 if (zArr2[c]) {
                                 }
@@ -440,14 +440,14 @@ public final /* synthetic */ class kl0 implements Runnable {
                             fromFile = Uri.fromFile(file);
                             r1 = zArr;
                         }
-                        if (c3 != 0 && xmcVar != null) {
-                            bm.f3(new xt6(xmcVar, fromFile, (byte) 1));
+                        if (c3 != 0 && zmcVar != null) {
+                            bm.f3(new yt6(zmcVar, fromFile, (byte) 1));
                         }
                     } catch (Exception e7) {
                         e = e7;
                         z = true;
                         r1 = r1;
-                        bg4.g(e, z);
+                        cg4.g(e, z);
                         if (deVar2 != null) {
                         }
                     }
@@ -455,12 +455,12 @@ public final /* synthetic */ class kl0 implements Runnable {
                     e = e8;
                     z = true;
                     r1 = zArr3;
-                    bg4.g(e, z);
+                    cg4.g(e, z);
                     if (deVar2 != null) {
                     }
                 }
                 if (deVar2 != null) {
-                    bm.f3(new wt6(deVar2, (boolean[]) r1, (byte) 3));
+                    bm.f3(new xt6(deVar2, (boolean[]) r1, (byte) 3));
                     return;
                 }
                 return;
@@ -468,7 +468,7 @@ public final /* synthetic */ class kl0 implements Runnable {
                 TLObject tLObject2 = (TLObject) this.c;
                 e eVar = (e) this.d;
                 TLRPC.TL_inputStorePaymentPremiumSubscription tL_inputStorePaymentPremiumSubscription = (TLRPC.TL_inputStorePaymentPremiumSubscription) this.e;
-                ou8 ou8Var = (ou8) this.f;
+                pu8 pu8Var = (pu8) this.f;
                 oj0 oj0Var = (oj0) this.h;
                 int i6 = this.b;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) this.n;
@@ -480,23 +480,23 @@ public final /* synthetic */ class kl0 implements Runnable {
                 Activity parentActivity = eVar != null ? eVar.getParentActivity() : bm.v0();
                 mj0 h2 = mj0.h();
                 k5 accountInstance = eVar.getAccountInstance();
-                u37 u37Var = new u37((byte) 7, (boolean) r5);
-                u37Var.T(mj0.l);
-                ou8Var.a();
-                String str8 = ou8Var.g.a;
+                v37 v37Var = new v37((byte) 7, (boolean) r5);
+                v37Var.T(mj0.l);
+                pu8Var.a();
+                String str8 = pu8Var.g.a;
                 if (TextUtils.isEmpty(str8)) {
-                    gi6.j("offerToken can not be empty");
+                    hi6.j("offerToken can not be empty");
                     return;
                 } else {
-                    u37Var.c = str8;
-                    h2.l(parentActivity, accountInstance, tL_inputStorePaymentPremiumSubscription, Collections.singletonList(u37Var.h()), oj0Var, false);
+                    v37Var.c = str8;
+                    h2.l(parentActivity, accountInstance, tL_inputStorePaymentPremiumSubscription, Collections.singletonList(v37Var.h()), oj0Var, false);
                     return;
                 }
             default:
                 Runnable[] runnableArr = (Runnable[]) this.c;
                 TextView[] textViewArr = (TextView[]) this.d;
                 int i7 = this.b;
-                yxb yxbVar = (yxb) this.e;
+                ayb aybVar = (ayb) this.e;
                 TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) this.f;
                 String[] strArr = (String[]) this.h;
                 boolean[] zArr4 = (boolean[]) this.n;
@@ -505,14 +505,14 @@ public final /* synthetic */ class kl0 implements Runnable {
                 if (runnable != null) {
                     runnable.run();
                 }
-                f fVar = new f((Object) runnableArr, (Object) textViewArr, i7, (Object) yxbVar, (byte) 11);
+                f fVar = new f((Object) runnableArr, (Object) textViewArr, i7, (Object) aybVar, (byte) 11);
                 c D = c.D(i7);
                 TL_wallet.nftItem nftitem = wallettransaction.nft;
                 TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
                 if (nftitem != null) {
-                    q85 q85Var = new q85(D, walletTransactionPeer.address, nftitem, strArr[0], fVar);
-                    D.E0(q85Var);
-                    l = new kl4(q85Var, (byte) 27);
+                    r85 r85Var = new r85(D, walletTransactionPeer.address, nftitem, strArr[0], fVar);
+                    D.E0(r85Var);
+                    l = new ll4(r85Var, (byte) 27);
                 } else {
                     l = D.l(walletTransactionPeer.address, wallettransaction.amount, strArr[0], zArr4[0] ? bArr4 : null, fVar);
                 }
@@ -521,12 +521,12 @@ public final /* synthetic */ class kl0 implements Runnable {
         }
     }
 
-    public /* synthetic */ kl0(ol0 ol0Var, AtomicBoolean atomicBoolean, Bitmap bitmap, pu5 pu5Var, int i, RandomAccessFile randomAccessFile, ArrayList arrayList, CountDownLatch countDownLatch) {
+    public /* synthetic */ kl0(ol0 ol0Var, AtomicBoolean atomicBoolean, Bitmap bitmap, qu5 qu5Var, int i, RandomAccessFile randomAccessFile, ArrayList arrayList, CountDownLatch countDownLatch) {
         this.a = (byte) 0;
         this.c = ol0Var;
         this.d = atomicBoolean;
         this.e = bitmap;
-        this.f = pu5Var;
+        this.f = qu5Var;
         this.b = i;
         this.h = randomAccessFile;
         this.n = arrayList;
@@ -557,12 +557,12 @@ public final /* synthetic */ class kl0 implements Runnable {
         this.r = str2;
     }
 
-    public /* synthetic */ kl0(Runnable[] runnableArr, TextView[] textViewArr, int i, yxb yxbVar, TL_wallet.walletTransaction wallettransaction, String[] strArr, boolean[] zArr, byte[] bArr) {
+    public /* synthetic */ kl0(Runnable[] runnableArr, TextView[] textViewArr, int i, ayb aybVar, TL_wallet.walletTransaction wallettransaction, String[] strArr, boolean[] zArr, byte[] bArr) {
         this.a = (byte) 5;
         this.c = runnableArr;
         this.d = textViewArr;
         this.b = i;
-        this.e = yxbVar;
+        this.e = aybVar;
         this.f = wallettransaction;
         this.h = strArr;
         this.n = zArr;

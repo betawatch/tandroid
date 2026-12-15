@@ -1,173 +1,143 @@
 // default package
 
-import android.text.TextUtils;
-import java.math.RoundingMode;
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.text.Layout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class uad implements bb4 {
-    public static final Pattern i = Pattern.compile("LOCAL:([^,]+)");
-    public static final Pattern j = Pattern.compile("MPEGTS:(-?\\d+)");
-    public final String a;
-    public final c3c b;
-    public final utf d;
-    public final boolean e;
-    public db4 f;
-    public int h;
-    public final s68 c = new s68();
-    public byte[] g = new byte[1024];
+public final class uad {
+    public CharSequence c;
+    public long a = 0;
+    public long b = 0;
+    public byte d = 2;
+    public float e = -3.4028235E38f;
+    public boolean f = true;
+    public int g = 0;
+    public float h = -3.4028235E38f;
+    public int i = TLObject.FLAG_31;
+    public float j = 1.0f;
+    public int k = TLObject.FLAG_31;
 
-    public uad(String str, c3c c3cVar, utf utfVar, boolean z) {
-        this.a = str;
-        this.b = c3cVar;
-        this.d = utfVar;
-        this.e = z;
-    }
-
-    @Override // bb4
-    public final int b(cb4 cb4Var, e31 e31Var) {
-        String n;
-        this.f.getClass();
-        int i2 = (int) ((yd3) cb4Var).c;
-        int i3 = this.h;
-        byte[] bArr = this.g;
-        if (i3 == bArr.length) {
-            bArr = Arrays.copyOf(bArr, ((i2 != -1 ? i2 : bArr.length) * 3) / 2);
-            this.g = bArr;
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x006e, code lost:
+    
+        if (r7 == false) goto L40;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x0081  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x00a9  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x0099  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x006c  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x006e  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final g73 a() {
+        Layout.Alignment alignment;
+        float f;
+        CharSequence charSequence;
+        float f2 = this.h;
+        float f3 = -3.4028235E38f;
+        if (f2 == -3.4028235E38f) {
+            byte b = this.d;
+            f2 = b != 4 ? b != 5 ? 0.5f : 1.0f : 0.0f;
         }
-        int i4 = this.h;
-        int read = ((yd3) cb4Var).read(bArr, i4, bArr.length - i4);
-        if (read != -1) {
-            int i5 = this.h + read;
-            this.h = i5;
-            if (i2 == -1 || i5 != i2) {
-                return 0;
-            }
-        }
-        s68 s68Var = new s68(this.g);
-        vad.d(s68Var);
-        String n2 = s68Var.n(StandardCharsets.UTF_8);
-        long j2 = 0;
-        long j3 = 0;
-        while (true) {
-            Matcher matcher = null;
-            if (TextUtils.isEmpty(n2)) {
-                while (true) {
-                    String n3 = s68Var.n(StandardCharsets.UTF_8);
-                    if (n3 == null) {
-                        break;
-                    }
-                    if (vad.a.matcher(n3).matches()) {
-                        do {
-                            n = s68Var.n(StandardCharsets.UTF_8);
-                            if (n != null) {
-                            }
-                        } while (!n.isEmpty());
-                    } else {
-                        Matcher matcher2 = tad.a.matcher(n3);
-                        if (matcher2.matches()) {
-                            matcher = matcher2;
-                            break;
+        int i = this.i;
+        if (i == Integer.MIN_VALUE) {
+            byte b2 = this.d;
+            if (b2 != 1) {
+                if (b2 != 3) {
+                    if (b2 != 4) {
+                        if (b2 != 5) {
+                            i = 1;
                         }
                     }
                 }
-                if (matcher == null) {
-                    g(0L);
-                    return -1;
-                }
-                String group = matcher.group(1);
-                group.getClass();
-                long c = vad.c(group);
-                String str = nmc.a;
-                long b = this.b.b(nmc.b0((j2 + c) - j3, 90000L, 1000000L, RoundingMode.DOWN) % 8589934592L);
-                dcc g = g(b - c);
-                byte[] bArr2 = this.g;
-                int i6 = this.h;
-                s68 s68Var2 = this.c;
-                s68Var2.L(i6, bArr2);
-                g.e(this.h, s68Var2);
-                g.a(b, 1, this.h, 0, null);
-                return -1;
+                i = 2;
             }
-            if (n2.startsWith("X-TIMESTAMP-MAP")) {
-                Matcher matcher3 = i.matcher(n2);
-                if (!matcher3.find()) {
-                    throw v68.a("X-TIMESTAMP-MAP doesn't contain local timestamp: ".concat(n2), null);
+            i = 0;
+        }
+        g73 g73Var = new g73();
+        byte b3 = this.d;
+        if (b3 != 1) {
+            if (b3 != 2) {
+                if (b3 != 3) {
+                    if (b3 != 4) {
+                        if (b3 != 5) {
+                            dt8.q(b3, "Unknown textAlignment: ", "WebvttCueParser");
+                            alignment = null;
+                        }
+                    }
                 }
-                Matcher matcher4 = j.matcher(n2);
-                if (!matcher4.find()) {
-                    throw v68.a("X-TIMESTAMP-MAP doesn't contain media timestamp: ".concat(n2), null);
-                }
-                String group2 = matcher3.group(1);
-                group2.getClass();
-                j3 = vad.c(group2);
-                String group3 = matcher4.group(1);
-                group3.getClass();
-                long parseLong = Long.parseLong(group3);
-                String str2 = nmc.a;
-                j2 = nmc.b0(parseLong, 1000000L, 90000L, RoundingMode.DOWN);
+                alignment = Layout.Alignment.ALIGN_OPPOSITE;
+            } else {
+                alignment = Layout.Alignment.ALIGN_CENTER;
             }
-            n2 = s68Var.n(StandardCharsets.UTF_8);
+            g73Var.c = alignment;
+            f = this.e;
+            boolean z = this.f;
+            if (f != -3.4028235E38f || z || (f >= 0.0f && f <= 1.0f)) {
+                if (f == -3.4028235E38f) {
+                    f3 = f;
+                }
+                g73Var.e = f3;
+                g73Var.f = z ? 1 : 0;
+                g73Var.g = this.g;
+                g73Var.h = f2;
+                g73Var.i = i;
+                float f4 = this.j;
+                if (i == 0) {
+                    f2 = 1.0f - f2;
+                } else if (i == 1) {
+                    f2 = f2 <= 0.5f ? f2 * 2.0f : (1.0f - f2) * 2.0f;
+                } else if (i != 2) {
+                    trb.b(String.valueOf(i));
+                    return null;
+                }
+                g73Var.l = Math.min(f4, f2);
+                g73Var.p = this.k;
+                charSequence = this.c;
+                if (charSequence != null) {
+                    g73Var.a = charSequence;
+                    g73Var.b = null;
+                }
+                return g73Var;
+            }
+            f3 = 1.0f;
+            g73Var.e = f3;
+            g73Var.f = z ? 1 : 0;
+            g73Var.g = this.g;
+            g73Var.h = f2;
+            g73Var.i = i;
+            float f42 = this.j;
+            if (i == 0) {
+            }
+            g73Var.l = Math.min(f42, f2);
+            g73Var.p = this.k;
+            charSequence = this.c;
+            if (charSequence != null) {
+            }
+            return g73Var;
         }
-    }
-
-    @Override // bb4
-    public final boolean c(cb4 cb4Var) {
-        yd3 yd3Var = (yd3) cb4Var;
-        yd3Var.f(this.g, 0, 6, false);
-        byte[] bArr = this.g;
-        s68 s68Var = this.c;
-        s68Var.L(6, bArr);
-        if (vad.a(s68Var)) {
-            return true;
+        alignment = Layout.Alignment.ALIGN_NORMAL;
+        g73Var.c = alignment;
+        f = this.e;
+        boolean z2 = this.f;
+        if (f != -3.4028235E38f) {
         }
-        yd3Var.f(this.g, 6, 3, false);
-        s68Var.L(9, this.g);
-        return vad.a(s68Var);
-    }
-
-    @Override // bb4
-    public final void d(long j2, long j3) {
-        throw new IllegalStateException();
-    }
-
-    @Override // bb4
-    public final List e() {
-        wu5 wu5Var = yu5.b;
-        return ii9.e;
-    }
-
-    @Override // bb4
-    public final void f(db4 db4Var) {
-        if (this.e) {
-            db4Var = new vl4(db4Var, this.d);
+        if (f == -3.4028235E38f) {
         }
-        this.f = db4Var;
-        db4Var.w0(new zd0(-9223372036854775807L));
-    }
-
-    public final dcc g(long j2) {
-        dcc m0 = this.f.m0(0, 3);
-        gs4 gs4Var = new gs4();
-        gs4Var.s = tm7.n("text/vtt");
-        gs4Var.d = this.a;
-        gs4Var.x = j2;
-        j4c.v(gs4Var, m0);
-        this.f.C();
-        return m0;
-    }
-
-    @Override // bb4
-    public final bb4 a() {
-        return this;
-    }
-
-    @Override // bb4
-    public final void release() {
+        g73Var.e = f3;
+        g73Var.f = z2 ? 1 : 0;
+        g73Var.g = this.g;
+        g73Var.h = f2;
+        g73Var.i = i;
+        float f422 = this.j;
+        if (i == 0) {
+        }
+        g73Var.l = Math.min(f422, f2);
+        g73Var.p = this.k;
+        charSequence = this.c;
+        if (charSequence != null) {
+        }
+        return g73Var;
     }
 }

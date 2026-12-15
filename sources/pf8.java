@@ -1,31 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final class pf8 implements nv7 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ xmc b;
-    public final /* synthetic */ nv7[] c;
+import android.app.Activity;
 
-    public pf8(int i, xmc xmcVar, nv7[] nv7VarArr) {
-        this.a = i;
-        this.b = xmcVar;
-        this.c = nv7VarArr;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class pf8 implements zmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String[] b;
+    public final /* synthetic */ Activity c;
+    public final /* synthetic */ zmc d;
+
+    public /* synthetic */ pf8(String[] strArr, Activity activity, zmc zmcVar, byte b) {
+        this.a = b;
+        this.b = strArr;
+        this.c = activity;
+        this.d = zmcVar;
     }
 
-    @Override // nv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = rv7.u5;
-        if (i == i3) {
-            int intValue = ((Integer) objArr[0]).intValue();
-            int[] iArr = (int[]) objArr[2];
-            if (intValue == this.a) {
-                xmc xmcVar = this.b;
-                if (xmcVar != null) {
-                    xmcVar.a(iArr);
+    @Override // zmc
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = false;
+        zmc zmcVar = this.d;
+        Activity activity = this.c;
+        String[] strArr = this.b;
+        switch (b) {
+            case 0:
+                int length = strArr.length;
+                int i = 0;
+                while (true) {
+                    if (i < length) {
+                        if (activity.checkSelfPermission(strArr[i]) == 0) {
+                            z = true;
+                        } else {
+                            i++;
+                        }
+                    }
                 }
-                rv7.e().n(this.c[0], i3);
-            }
+                zmcVar.a(Boolean.valueOf(z));
+                break;
+            default:
+                int length2 = strArr.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= length2) {
+                        z = true;
+                    } else if (activity.checkSelfPermission(strArr[i2]) == 0) {
+                        i2++;
+                    }
+                }
+                zmcVar.a(Boolean.valueOf(z));
+                break;
         }
     }
 }

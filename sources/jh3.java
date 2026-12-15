@@ -1,9 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class jh3 {
-    public final uub a;
+    public final wub a;
     public final char b;
     public final boolean c;
     public final boolean d;
@@ -12,8 +12,8 @@ public final class jh3 {
     public int g = 1;
     public int h = 1;
 
-    public jh3(uub uubVar, char c, boolean z, boolean z2, jh3 jh3Var) {
-        this.a = uubVar;
+    public jh3(wub wubVar, char c, boolean z, boolean z2, jh3 jh3Var) {
+        this.a = wubVar;
         this.b = c;
         this.c = z;
         this.d = z2;

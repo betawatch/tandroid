@@ -1,38 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ceb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ peb b;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-    public /* synthetic */ ceb(peb pebVar, byte b) {
-        this.a = b;
-        this.b = pebVar;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ceb implements o7, yl7 {
+    public final /* synthetic */ qeb a;
+
+    public /* synthetic */ ceb(qeb qebVar) {
+        this.a = qebVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        peb pebVar = this.b;
-        switch (b) {
-            case 0:
-                pebVar.j1.f();
-                break;
-            case 1:
-                pebVar.j1.f();
-                break;
-            case 2:
-                pebVar.dismiss();
-                py6.d0(pebVar.a).i2(pebVar.getContext(), pebVar.I1, 1, pebVar.B1, false, false);
-                break;
-            case 3:
-                lj7.s1(pebVar.a).I3("stickers", pebVar.B1, 1, null);
-                break;
-            default:
-                pebVar.dismiss();
-                py6.d0(pebVar.a).i2(pebVar.getContext(), pebVar.I1, 1, pebVar.B1, false, false);
-                break;
+    @Override // yl7
+    public final void a(String str) {
+        qeb qebVar = this.a;
+        new ov5(qebVar.getContext(), qebVar.e2, null, qebVar.H0).show();
+    }
+
+    @Override // o7
+    public final void l(int i) {
+        String str;
+        qeb qebVar = this.a;
+        e eVar = qebVar.B1;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = qebVar.I1;
+        if (tL_messages_stickerSet != null) {
+            TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+            if (stickerSet == null || !stickerSet.emojis) {
+                str = "https://" + mj7.s1(qebVar.a).P2 + "/addstickers/" + qebVar.I1.set.short_name;
+            } else {
+                str = "https://" + mj7.s1(qebVar.a).P2 + "/addemoji/" + qebVar.I1.set.short_name;
+            }
+            String str2 = str;
+            byte b = 1;
+            if (i == 1) {
+                Context context = qebVar.D1;
+                if (context == null && eVar != null) {
+                    context = eVar.getParentActivity();
+                }
+                if (context == null) {
+                    context = qebVar.getContext();
+                }
+                eeb eebVar = new eeb(qebVar, context, str2, str2, qebVar.H0);
+                if (eVar == null) {
+                    eebVar.show();
+                    return;
+                }
+                eVar.showDialog(eebVar);
+                if (eVar instanceof gw1) {
+                    boolean U7 = ((gw1) eVar).U7();
+                    eebVar.g0 = U7;
+                    eebVar.h = U7;
+                    return;
+                }
+                return;
+            }
+            byte b2 = 2;
+            if (i == 2) {
+                try {
+                    bm.g(str2);
+                    new m41((FrameLayout) qebVar.b, qebVar.H0).k(false).j();
+                    return;
+                } catch (Exception e) {
+                    cg4.g(e, true);
+                    return;
+                }
+            }
+            if (i == 3) {
+                if (qebVar.H1) {
+                    qebVar.A0();
+                    return;
+                } else {
+                    qebVar.C0();
+                    return;
+                }
+            }
+            if (i == 4) {
+                web.c(qebVar.I1.set, qebVar.H0, qebVar.getContext(), new g9b(qebVar, b));
+            } else if (i == 5) {
+                web.b(qebVar.I1.set, qebVar.H0, qebVar.getContext(), new deb(qebVar, b2));
+            }
         }
     }
 }

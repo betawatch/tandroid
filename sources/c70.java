@@ -1,38 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class c70 implements fz7 {
+public final class c70 implements gz7 {
     public static final c70 a = new c70();
-    public static final re4 b = re4.c("sdkVersion");
-    public static final re4 c = re4.c("gmpAppId");
-    public static final re4 d = re4.c("platform");
-    public static final re4 e = re4.c("installationUuid");
-    public static final re4 f = re4.c("firebaseInstallationId");
-    public static final re4 g = re4.c("firebaseAuthenticationToken");
-    public static final re4 h = re4.c("appQualitySessionId");
-    public static final re4 i = re4.c("buildVersion");
-    public static final re4 j = re4.c("displayVersion");
-    public static final re4 k = re4.c("session");
-    public static final re4 l = re4.c("ndkPayload");
-    public static final re4 m = re4.c("appExitInfo");
+    public static final se4 b = se4.c("sdkVersion");
+    public static final se4 c = se4.c("gmpAppId");
+    public static final se4 d = se4.c("platform");
+    public static final se4 e = se4.c("installationUuid");
+    public static final se4 f = se4.c("firebaseInstallationId");
+    public static final se4 g = se4.c("firebaseAuthenticationToken");
+    public static final se4 h = se4.c("appQualitySessionId");
+    public static final se4 i = se4.c("buildVersion");
+    public static final se4 j = se4.c("displayVersion");
+    public static final se4 k = se4.c("session");
+    public static final se4 l = se4.c("ndkPayload");
+    public static final se4 m = se4.c("appExitInfo");
 
-    @Override // l64
+    @Override // m64
     public final void a(Object obj, Object obj2) {
         s23 s23Var = (s23) obj;
-        gz7 gz7Var = (gz7) obj2;
-        gz7Var.a(b, ((l90) s23Var).b);
+        hz7 hz7Var = (hz7) obj2;
+        hz7Var.a(b, ((l90) s23Var).b);
         l90 l90Var = (l90) s23Var;
-        gz7Var.a(c, l90Var.c);
-        gz7Var.e(d, l90Var.d);
-        gz7Var.a(e, l90Var.e);
-        gz7Var.a(f, l90Var.f);
-        gz7Var.a(g, l90Var.g);
-        gz7Var.a(h, l90Var.h);
-        gz7Var.a(i, l90Var.i);
-        gz7Var.a(j, l90Var.j);
-        gz7Var.a(k, l90Var.k);
-        gz7Var.a(l, l90Var.l);
-        gz7Var.a(m, l90Var.m);
+        hz7Var.a(c, l90Var.c);
+        hz7Var.e(d, l90Var.d);
+        hz7Var.a(e, l90Var.e);
+        hz7Var.a(f, l90Var.f);
+        hz7Var.a(g, l90Var.g);
+        hz7Var.a(h, l90Var.h);
+        hz7Var.a(i, l90Var.i);
+        hz7Var.a(j, l90Var.j);
+        hz7Var.a(k, l90Var.k);
+        hz7Var.a(l, l90Var.l);
+        hz7Var.a(m, l90Var.m);
     }
 }

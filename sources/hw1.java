@@ -8,36 +8,36 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class hw1 extends LinearLayout {
-    public final yxb a;
+    public final ayb a;
     public final mo2 b;
     public final mo2 c;
     public float d;
 
-    public hw1(tm0 tm0Var, sr1 sr1Var, yxb yxbVar, Context context) {
+    public hw1(tm0 tm0Var, sr1 sr1Var, ayb aybVar, Context context) {
         super(context);
         mo2 mo2Var = new mo2(this);
         this.b = mo2Var;
         mo2 mo2Var2 = new mo2(this);
         this.c = mo2Var2;
-        this.a = yxbVar;
-        jw1 c = jw1.c(tm0Var, sr1Var, yxbVar, context);
+        this.a = aybVar;
+        jw1 c = jw1.c(tm0Var, sr1Var, aybVar, context);
         mo2Var.b = c;
         byte b = 1;
         c.setOnClickListener(new f20(b));
-        r9f.b((jw1) mo2Var.b, 0.065f, 2.0f);
-        jw1 c2 = jw1.c(tm0Var, sr1Var, yxbVar, context);
+        t9f.b((jw1) mo2Var.b, 0.065f, 2.0f);
+        jw1 c2 = jw1.c(tm0Var, sr1Var, aybVar, context);
         mo2Var2.b = c2;
         c2.setOnClickListener(new f20(b));
-        r9f.b((jw1) mo2Var2.b, 0.065f, 2.0f);
-        a(mo2Var, hi6.M0(2131745903, null), R.drawable.input_reply, false);
-        a(mo2Var2, hi6.M0(2131750541, null), R.drawable.input_forward, true);
+        t9f.b((jw1) mo2Var2.b, 0.065f, 2.0f);
+        a(mo2Var, ii6.M0(2131745903, null), R.drawable.input_reply, false);
+        a(mo2Var2, ii6.M0(2131750541, null), R.drawable.input_forward, true);
         setOrientation(0);
         setClipChildren(false);
-        addView((jw1) mo2Var.b, h3f.m(1.0f, 0, 56, 1, -1, 0));
-        addView((jw1) mo2Var2.b, h3f.m(1.0f, 0, 56, -1, 1, 0));
+        addView((jw1) mo2Var.b, j3f.m(1.0f, 0, 56, 1, -1, 0));
+        addView((jw1) mo2Var2.b, j3f.m(1.0f, 0, 56, -1, 1, 0));
     }
 
     public final void a(mo2 mo2Var, String str, int i, boolean z) {
@@ -48,12 +48,12 @@ public final class hw1 extends LinearLayout {
         textView.setTextSize(1, 15.0f);
         textView.setPadding(bm.M(21.0f), 0, bm.M(21.0f), 0);
         textView.setCompoundDrawablePadding(bm.M(6.0f));
-        int i2 = cyb.Gl;
-        yxb yxbVar = this.a;
-        ezb.X(textView, i2, yxbVar);
+        int i2 = eyb.Gl;
+        ayb aybVar = this.a;
+        gzb.X(textView, i2, aybVar);
         textView.setTypeface(bm.o());
         Drawable mutate = getContext().getResources().getDrawable(i).mutate();
-        ezb.x(this, mutate, cyb.Fl, yxbVar, PorterDuff.Mode.MULTIPLY);
+        gzb.x(this, mutate, eyb.Fl, aybVar, PorterDuff.Mode.MULTIPLY);
         if (z) {
             drawable = mutate;
             mutate = null;
@@ -62,7 +62,7 @@ public final class hw1 extends LinearLayout {
         }
         textView.setCompoundDrawablesWithIntrinsicBounds(drawable, (Drawable) null, mutate, (Drawable) null);
         mo2Var.c = textView;
-        ((jw1) mo2Var.b).addView(textView, h3f.e(-2, -2, 17));
+        ((jw1) mo2Var.b).addView(textView, j3f.e(-2, -2, 17));
     }
 
     public final void b(mo2 mo2Var) {

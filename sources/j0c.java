@@ -1,29 +1,31 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class j0c extends tna {
-    public final /* synthetic */ l0c Q2;
+public final class j0c implements q0c {
+    public boolean a;
+    public final /* synthetic */ gw1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j0c(l0c l0cVar, Activity activity, String str, String str2) {
-        super(activity, null, str, false, str2, false, null);
-        this.Q2 = l0cVar;
+    public j0c(gw1 gw1Var, boolean z) {
+        this.b = gw1Var;
+        this.a = z;
     }
 
-    @Override // tna
-    public final void G0(to6 to6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            int m = to6Var.m();
-            w0c w0cVar = this.Q2.a;
-            if (m == 1) {
-                w0cVar.n0.m(((TLRPC.Dialog) to6Var.n(0)).id, Integer.valueOf(i), 61);
-            } else {
-                w0cVar.n0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(to6Var.m()), null, null);
-            }
-        }
+    @Override // q0c
+    public final void N(boolean z) {
+        boolean z2 = !this.a;
+        this.a = z2;
+        ew1 ew1Var = this.b.Ga;
+        ew1Var.r(ew1Var.f, ew1Var.g, z, Boolean.valueOf(z2), false);
+    }
+
+    @Override // q0c
+    public final boolean a() {
+        return this.a;
+    }
+
+    @Override // q0c
+    public final boolean p() {
+        return true;
     }
 }

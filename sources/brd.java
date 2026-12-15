@@ -1,6 +1,92 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class brd extends ued {
+public enum brd {
+    b(-999),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF18(-3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27(-2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF36(-1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF44(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF52(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF60(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF70(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF83(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF96(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF109(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF122(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF133(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF148(11),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF163(12);
+
+    public static final kyd c;
+    public final int a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v4, types: [int] */
+    /* JADX WARN: Type inference failed for: r2v8 */
+    /* JADX WARN: Type inference failed for: r2v9 */
+    static {
+        boolean z = false;
+        kq kqVar = new kq((byte) 20, z);
+        kqVar.c = new Object[8];
+        kqVar.b = 0;
+        brd[] values = values();
+        int length = values.length;
+        for (?? r2 = z; r2 < length; r2++) {
+            brd brdVar = values[r2];
+            Integer valueOf = Integer.valueOf(brdVar.a);
+            int i = kqVar.b + 1;
+            Object[] objArr = (Object[]) kqVar.c;
+            int length2 = objArr.length;
+            int i2 = i << 1;
+            if (i2 > length2) {
+                if (i2 > length2) {
+                    length2 = length2 + (length2 >> 1) + 1;
+                    length2 = length2 < i2 ? Integer.highestOneBit(i2 - 1) << 1 : length2;
+                    if (length2 < 0) {
+                        length2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                    }
+                }
+                objArr = Arrays.copyOf(objArr, length2);
+                kqVar.c = objArr;
+            }
+            int i3 = kqVar.b;
+            int i4 = i3 << 1;
+            objArr[i4] = valueOf;
+            objArr[i4 + 1] = brdVar;
+            kqVar.b = i3 + 1;
+        }
+        cvd cvdVar = (cvd) kqVar.d;
+        if (cvdVar != null) {
+            throw cvdVar.a();
+        }
+        kyd c2 = kyd.c(kqVar.b, (Object[]) kqVar.c, kqVar);
+        cvd cvdVar2 = (cvd) kqVar.d;
+        if (cvdVar2 != null) {
+            throw cvdVar2.a();
+        }
+        c = c2;
+    }
+
+    brd(int i) {
+        this.a = i;
+    }
 }

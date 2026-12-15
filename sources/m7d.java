@@ -1,81 +1,53 @@
 // default package
 
-import java.math.BigInteger;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.SecureRandom;
-import java.util.Arrays;
-import javax.crypto.Cipher;
-import javax.crypto.spec.GCMParameterSpec;
-import javax.crypto.spec.SecretKeySpec;
+import android.app.Activity;
+import android.net.Uri;
+import com.google.android.gms.tasks.OnSuccessListener;
+import org.telegram.utils.twidget.w;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public abstract class m7d {
-    public static final BigInteger a = new BigInteger("FFFFFFFFFFFFFFFFC90FDAA22168C234C4C6628B80DC1CD129024E088A67CC74020BBEA63B139B22514A08798E3404DDEF9519B3CD3A431B302B0A6DF25F14374FE1356D6D51C245E485B576625E7EC6F44C42E9A637ED6B0BFF5CB6F406B7EDEE386BFB5A899FA5AE9F24117C4B1FE649286651ECE45B3DC2007CB8A163BF0598DA48361C55D39A69163FA8FD24CF5F83655D23DCA3AD961C62F356208552BB9ED529077096966D670C354E4ABC9804F1746C08CA18217C32905E462E36CE3BE39E772C180E86039B2783A2EC07A28FB5C55DF06F4C52C9DE2BCBF6955817183995497CEA956AE515D2261898FA051015728E5A8AACAA68FFFFFFFFFFFFFFFF", 16);
-    public static final BigInteger b = BigInteger.valueOf(2);
-    public static vy0 c;
-    public static mo2 d;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class m7d implements OnSuccessListener, vd, rbd {
+    public final /* synthetic */ Object a;
+    public final /* synthetic */ Object b;
 
-    public static byte[] a(mo2 mo2Var, String str, int i, boolean z) {
-        byte[] bytes = str.getBytes(StandardCharsets.UTF_8);
-        ByteBuffer allocate = ByteBuffer.allocate(bytes.length + 9);
-        allocate.order(ByteOrder.BIG_ENDIAN);
-        allocate.putInt(bytes.length);
-        allocate.put(bytes);
-        allocate.putInt(i);
-        allocate.put(z ? (byte) 1 : (byte) 0);
-        byte[] array = allocate.array();
-        byte[] bArr = new byte[12];
-        new SecureRandom().nextBytes(bArr);
-        byte[] bArr2 = (byte[]) mo2Var.f;
-        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
-        cipher.init(1, new SecretKeySpec(bArr2, "AES"), new GCMParameterSpec(128, bArr));
-        byte[] doFinal = cipher.doFinal(array);
-        byte[] bArr3 = new byte[doFinal.length + 28];
-        System.arraycopy((byte[]) mo2Var.b, 0, bArr3, 0, 16);
-        System.arraycopy(bArr, 0, bArr3, 16, 12);
-        System.arraycopy(doFinal, 0, bArr3, 28, doFinal.length);
-        return bArr3;
+    public /* synthetic */ m7d(Object obj, Object obj2) {
+        this.a = obj;
+        this.b = obj2;
     }
 
-    public static byte[] b(BigInteger bigInteger) {
-        byte[] byteArray = bigInteger.toByteArray();
-        if (byteArray.length == 256) {
-            return byteArray;
-        }
-        if (byteArray.length == 257 && byteArray[0] == 0) {
-            return Arrays.copyOfRange(byteArray, 1, byteArray.length);
-        }
-        if (byteArray.length >= 256) {
-            xad.d(byteArray.length, "unexpected DH value size ");
-            return null;
-        }
-        byte[] bArr = new byte[256];
-        System.arraycopy(byteArray, 0, bArr, 256 - byteArray.length, byteArray.length);
-        return bArr;
+    @Override // vd
+    public final void o(de deVar, int i) {
+        v11.r((Activity) this.a, Uri.parse((String) this.b), true, false);
     }
 
-    public static String c(byte[] bArr) {
-        StringBuilder sb = new StringBuilder(bArr.length << 1);
-        for (byte b2 : bArr) {
-            sb.append(String.format("%02x", Byte.valueOf(b2)));
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        mo2 mo2Var = (mo2) this.a;
+        o61 o61Var = (o61) this.b;
+        cg4.b("wear-auth: /token delivered to " + ((String) mo2Var.e));
+        o61Var.setLoading(false);
+        o7d.d = null;
+        vy0 vy0Var = o7d.c;
+        if (vy0Var != null) {
+            vy0Var.dismiss();
+            o7d.c = null;
         }
-        return sb.toString();
     }
 
-    public static byte[] d(byte[]... bArr) {
-        try {
-            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-            for (byte[] bArr2 : bArr) {
-                messageDigest.update(bArr2);
+    @Override // rbd
+    public final Object run() {
+        w wVar = (w) this.a;
+        byte[] bArr = (byte[]) this.b;
+        synchronized (wVar) {
+            if (bArr != null) {
+                if (wVar.d.size() + bArr.length <= 16777216) {
+                    wVar.d.write(bArr, 0, bArr.length);
+                }
             }
-            return messageDigest.digest();
-        } catch (Exception e) {
-            prb.c(e);
-            return null;
+            wVar.d.reset();
+            throw new IllegalStateException("Widget engine: argument too large");
         }
+        return null;
     }
 }

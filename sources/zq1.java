@@ -1,23 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class zq1 implements zr8 {
+public final class zq1 implements as8 {
     public boolean a = true;
-    public final /* synthetic */ jd9 b;
+    public final /* synthetic */ kd9 b;
 
-    public zq1(jd9 jd9Var) {
-        this.b = jd9Var;
+    public zq1(kd9 kd9Var) {
+        this.b = kd9Var;
     }
 
-    @Override // zr8
+    @Override // as8
     public final void a(float f, float f2) {
-        jd9 jd9Var = this.b;
+        kd9 kd9Var = this.b;
         if (f == 0.0f && !this.a) {
-            jd9Var.p(false);
+            kd9Var.p(false);
             this.a = true;
         } else if (f == 1.0f && this.a) {
-            jd9Var.setAlpha(1.0f - f2);
+            kd9Var.setAlpha(1.0f - f2);
             if (f2 == 1.0f) {
                 this.a = false;
             }

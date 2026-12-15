@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import android.content.Context;
 import android.webkit.WebView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzma extends zpb implements gw4 {
+final class zzma extends dqb implements hw4 {
     final /* synthetic */ zzmb zza;
     final /* synthetic */ Context zzb;
 
@@ -21,15 +21,15 @@ final class zzma extends zpb implements gw4 {
         return new zzma(this.zza, this.zzb, qz2Var);
     }
 
-    @Override // gw4
+    @Override // hw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzma) create((l03) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((zzma) create((l03) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
         WebView webView;
-        a9f.b(obj);
+        c9f.b(obj);
         zzmb zzmbVar = this.zza;
         webView = zzmbVar.zza;
         if (webView == null) {

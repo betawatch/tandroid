@@ -2,54 +2,46 @@
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class nsf extends c4 {
-    public static final Parcelable.Creator<nsf> CREATOR = new sff((byte) 24);
-    public final boolean a;
-    public final ArrayList b;
+    public static final Parcelable.Creator<nsf> CREATOR = new pvf((byte) 1);
+    public int a;
+    public int b;
+    public int c;
+    public long d;
+    public int e;
 
-    public nsf(ArrayList arrayList, boolean z) {
-        this.a = z;
-        this.b = arrayList;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || nsf.class != obj.getClass()) {
-            return false;
-        }
-        nsf nsfVar = (nsf) obj;
-        if (this.a != nsfVar.a) {
-            return false;
-        }
-        Object obj2 = nsfVar.b;
-        ArrayList arrayList = this.b;
-        if (arrayList != obj2) {
-            return arrayList != null && arrayList.equals(obj2);
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
-    }
-
-    public final String toString() {
-        return "AppWearDetailsParcelable{isWatchface=" + this.a + ", watchfaceCategories=" + String.valueOf(this.b) + "}";
+    public static nsf b(lp3 lp3Var) {
+        nsf nsfVar = new nsf();
+        ae0 ae0Var = (ae0) lp3Var.b;
+        nsfVar.a = ae0Var.a;
+        nsfVar.b = ae0Var.b;
+        nsfVar.e = ae0Var.c;
+        nsfVar.c = 0;
+        nsfVar.d = 0L;
+        return nsfVar;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        m9f.n(parcel, 2, this.b);
-        m9f.s(parcel, r);
+        int r = o9f.r(parcel, 20293);
+        int i2 = this.a;
+        o9f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        int i3 = this.b;
+        o9f.q(parcel, 3, 4);
+        parcel.writeInt(i3);
+        int i4 = this.c;
+        o9f.q(parcel, 4, 4);
+        parcel.writeInt(i4);
+        long j = this.d;
+        o9f.q(parcel, 5, 8);
+        parcel.writeLong(j);
+        int i5 = this.e;
+        o9f.q(parcel, 6, 4);
+        parcel.writeInt(i5);
+        o9f.s(parcel, r);
     }
 }

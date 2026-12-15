@@ -1,46 +1,19 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class w3f {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+public final class w3f implements gz7 {
+    public static final w3f a = new w3f();
 
     static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length < 0) {
-                throw v4f.b();
-            }
-            if (length > Integer.MAX_VALUE) {
-                throw v4f.a();
-            }
-        } catch (v4f e) {
-            throw new IllegalArgumentException(e);
-        }
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)));
     }
 
-    public static int a(long j) {
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public static d3f b(Object obj, Object obj2) {
-        d3f d3fVar = (d3f) ((gte) obj);
-        z2f z2fVar = (z2f) d3fVar.d(5);
-        z2fVar.a(d3fVar);
-        gte gteVar = (gte) obj2;
-        if (z2fVar.a.getClass().isInstance(gteVar)) {
-            z2fVar.a((d3f) gteVar);
-            return z2fVar.e();
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        gi6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+        throw null;
     }
 }

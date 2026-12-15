@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class fie implements fz7 {
-    public static final fie a = new fie();
+import com.google.android.gms.common.api.Status;
 
-    static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)));
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class fie implements en9 {
+    public final Status a;
+    public final int b;
+
+    public fie(Status status, int i) {
+        this.a = status;
+        this.b = i;
     }
 
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // en9
+    public final Status a() {
+        return this.a;
     }
 }

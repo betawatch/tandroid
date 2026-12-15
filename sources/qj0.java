@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class qj0 {
     public int a;
@@ -16,9 +16,9 @@ public final class qj0 {
 
     public final String toString() {
         int i = this.a;
-        int i2 = owd.a;
-        iyd iydVar = zqd.c;
+        int i2 = qwd.a;
+        kyd kydVar = brd.c;
         Integer valueOf = Integer.valueOf(i);
-        return io4.q("Response Code: ", (!iydVar.containsKey(valueOf) ? zqd.b : (zqd) iydVar.get(valueOf)).toString(), ", Debug Message: ", this.c);
+        return jo4.q("Response Code: ", (!kydVar.containsKey(valueOf) ? brd.b : (brd) kydVar.get(valueOf)).toString(), ", Debug Message: ", this.c);
     }
 }

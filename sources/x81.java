@@ -13,22 +13,22 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class x81 implements View.OnClickListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
-    public /* synthetic */ x81(r43 r43Var, to9 to9Var, o61 o61Var) {
+    public /* synthetic */ x81(r43 r43Var, uo9 uo9Var, o61 o61Var) {
         this.a = (byte) 24;
-        this.b = to9Var;
+        this.b = uo9Var;
     }
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
         CameraSessionWrapper cameraSession;
-        fr5 fr5Var;
-        fr5 fr5Var2;
+        gr5 gr5Var;
+        gr5 gr5Var2;
         byte b = this.a;
         byte b2 = 2;
         byte b3 = 0;
@@ -46,13 +46,13 @@ public final /* synthetic */ class x81 implements View.OnClickListener {
                         break;
                 }
             case 1:
-                ((pl7) obj).run();
+                ((ql7) obj).run();
                 break;
             case 2:
-                gb9 gb9Var = (gb9) ((sp0) obj).e;
-                if (!gb9Var.b()) {
-                    gb9Var.setProgress(0.0f);
-                    gb9Var.d();
+                hb9 hb9Var = (hb9) ((sp0) obj).e;
+                if (!hb9Var.b()) {
+                    hb9Var.setProgress(0.0f);
+                    hb9Var.d();
                     break;
                 }
                 break;
@@ -98,7 +98,7 @@ public final /* synthetic */ class x81 implements View.OnClickListener {
                 break;
             case 5:
                 hd1 hd1Var = (hd1) obj;
-                lj7.e1().edit().putInt("aihintshown", 3).apply();
+                mj7.e1().edit().putInt("aihintshown", 3).apply();
                 b1 b1Var = new b1(hd1Var.getContext(), new s83());
                 b1Var.k1(hd1Var.f.getText());
                 b1Var.a2 = new ah2(hd1Var, (byte) 12);
@@ -106,10 +106,10 @@ public final /* synthetic */ class x81 implements View.OnClickListener {
                 b1Var.show();
                 break;
             case 6:
-                ((klb) obj).B();
+                ((nlb) obj).B();
                 break;
             case 7:
-                ((bg7) obj).run();
+                ((cg7) obj).run();
                 break;
             case 8:
                 ((ij1) obj).B0();
@@ -125,10 +125,10 @@ public final /* synthetic */ class x81 implements View.OnClickListener {
                 break;
             case 10:
                 gw1 gw1Var2 = ((qv1) obj).a;
-                fr5Var = ((e) gw1Var2).parentLayout;
-                if (fr5Var != null) {
-                    fr5Var2 = ((e) gw1Var2).parentLayout;
-                    ((ActionBarLayout) fr5Var2).o();
+                gr5Var = ((e) gw1Var2).parentLayout;
+                if (gr5Var != null) {
+                    gr5Var2 = ((e) gw1Var2).parentLayout;
+                    ((ActionBarLayout) gr5Var2).o();
                     break;
                 }
                 break;
@@ -142,9 +142,9 @@ public final /* synthetic */ class x81 implements View.OnClickListener {
             case 13:
                 q92 q92Var = (q92) obj;
                 q92Var.X(true, 0, 0, 0L, false);
-                bd7 bd7Var = q92Var.l0;
-                if (bd7Var != null) {
-                    bd7Var.f(true);
+                cd7 cd7Var = q92Var.l0;
+                if (cd7Var != null) {
+                    cd7Var.f(true);
                     q92Var.l0 = null;
                     break;
                 }
@@ -175,7 +175,7 @@ public final /* synthetic */ class x81 implements View.OnClickListener {
                         }
                         int i4 = i3;
                         ih1 ih1Var = jl2Var.r1.a;
-                        lj7 messagesController = ih1Var.getMessagesController();
+                        mj7 messagesController = ih1Var.getMessagesController();
                         TLRPC.Chat chat = ih1Var.f;
                         messagesController.W4(b3, -chat.id);
                         TLRPC.ChatFull N0 = ih1Var.getMessagesController().N0(chat.id);
@@ -227,7 +227,7 @@ public final /* synthetic */ class x81 implements View.OnClickListener {
                     o61 o61Var = ir2Var.n1;
                     if (!o61Var.R) {
                         o61Var.setLoading(true);
-                        lj7 s1 = lj7.s1(ir2Var.a);
+                        mj7 s1 = mj7.s1(ir2Var.a);
                         wq2 wq2Var = new wq2(ir2Var, b2);
                         TLRPC.TL_channels_getAdminedPublicChannels tL_channels_getAdminedPublicChannels = new TLRPC.TL_channels_getAdminedPublicChannels();
                         tL_channels_getAdminedPublicChannels.for_community_peer = true;
@@ -243,12 +243,12 @@ public final /* synthetic */ class x81 implements View.OnClickListener {
                 ((i33) obj).run();
                 break;
             case 24:
-                to9 to9Var = (to9) obj;
-                sjb sjbVar = (sjb) to9Var.b;
-                r43[] r43VarArr = (r43[]) to9Var.c;
-                sjbVar.a0.w1 = true;
+                uo9 uo9Var = (uo9) obj;
+                vjb vjbVar = (vjb) uo9Var.b;
+                r43[] r43VarArr = (r43[]) uo9Var.c;
+                vjbVar.a0.w1 = true;
                 r43VarArr[0].dismiss();
-                sjbVar.h(true);
+                vjbVar.h(true);
                 break;
             case 25:
                 z73 z73Var = (z73) obj;
@@ -258,13 +258,13 @@ public final /* synthetic */ class x81 implements View.OnClickListener {
                 }
                 break;
             case 26:
-                ((avb[]) obj)[0].setChecked(!r0.e.h);
+                ((cvb[]) obj)[0].setChecked(!r0.e.h);
                 break;
             case 27:
-                ((vy0) ((akd) obj).a).w0.run();
+                ((vy0) ((ckd) obj).a).w0.run();
                 break;
             case 28:
-                ps9.n(3, (e) obj);
+                qs9.n(3, (e) obj);
                 break;
             default:
                 ((hh3) obj).Y0(true);

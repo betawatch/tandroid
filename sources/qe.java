@@ -3,7 +3,7 @@
 import android.app.Activity;
 import android.content.Context;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qe implements Runnable {
     public final /* synthetic */ byte a;
@@ -26,13 +26,13 @@ public final /* synthetic */ class qe implements Runnable {
                 if (deVar != null) {
                     deVar.dismiss();
                 }
-                v11.u(context, hi6.M0(2131752870, null));
+                v11.u(context, ii6.M0(2131752870, null));
                 break;
             case 1:
                 if (deVar != null) {
                     deVar.dismiss();
                 }
-                v11.u(context, hi6.M0(2131752870, null));
+                v11.u(context, ii6.M0(2131752870, null));
                 break;
             default:
                 if (!((Activity) context).isFinishing()) {
@@ -40,7 +40,7 @@ public final /* synthetic */ class qe implements Runnable {
                         deVar.dismiss();
                         break;
                     } catch (Exception e) {
-                        bg4.g(e, true);
+                        cg4.g(e, true);
                     }
                 }
                 break;

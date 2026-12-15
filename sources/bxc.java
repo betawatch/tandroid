@@ -1,54 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
+import android.graphics.Point;
 import android.view.View;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class bxc extends View {
-    public final TextPaint a;
-    public final Paint b;
-    public final float c;
-    public final String d;
-    public volatile Bitmap e;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class bxc {
+    public float a;
+    public float b;
 
-    public bxc(Context context, String str) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = new Paint(1);
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTextSize(bm.M(13.0f));
-        textPaint.setColor(-1);
-        textPaint.setTypeface(bm.o());
-        this.c = textPaint.measureText(str);
-        this.d = str;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.e != null) {
-            canvas.drawBitmap(this.e, 0.0f, 0.0f, this.b);
+    public static float a(RendererCommon.ScalingType scalingType) {
+        int i = axc.a[scalingType.ordinal()];
+        if (i == 1) {
+            return 1.0f;
         }
-    }
-
-    @Override // android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (z) {
-            Utilities.e.b(new roc(this, (byte) 23));
+        if (i == 2) {
+            return 0.0f;
         }
+        if (i == 3) {
+            return 0.5625f;
+        }
+        jd8.h();
+        return 0.0f;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.c), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x0050, code lost:
+    
+        if ((r11 > 1.0f) == (r12 > 1.0f)) goto L31;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Point b(boolean z, int i, int i2, int i3, int i4) {
+        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
+        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
+        if (i3 == 0 || i4 == 0 || defaultSize == 0 || defaultSize2 == 0) {
+            return new Point(defaultSize, defaultSize2);
+        }
+        float f = i3 / i4;
+        float f2 = defaultSize / defaultSize2;
+        Point displaySize = RendererCommon.getDisplaySize(((f > 1.0f ? 1 : (f == 1.0f ? 0 : -1)) > 0) == ((f2 > 1.0f ? 1 : (f2 == 1.0f ? 0 : -1)) > 0) ? this.a : this.b, f, defaultSize, defaultSize2);
+        if (!z) {
+            if (View.MeasureSpec.getMode(i) == 1073741824) {
+                displaySize.x = defaultSize;
+            }
+            if (View.MeasureSpec.getMode(i2) != 1073741824) {
+            }
+            displaySize.y = defaultSize2;
+        }
+        return displaySize;
     }
 }

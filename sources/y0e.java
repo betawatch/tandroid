@@ -1,23 +1,19 @@
 // default package
 
-import java.io.Serializable;
-
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public enum y0e {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(wsd.class, wsd.c),
-    s(Integer.class, null),
-    w(Object.class, null);
+public final class y0e implements gz7 {
+    public static final y0e a = new y0e();
 
-    public final Class a;
+    static {
+        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)));
+    }
 
-    y0e(Class cls, Serializable serializable) {
-        this.a = cls;
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

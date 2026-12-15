@@ -6,7 +6,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class vo3 {
     public static final uo3 c = new uo3(null, 0, null, true);
@@ -16,7 +16,7 @@ public final class vo3 {
     public vo3(int i) {
         this.a = i;
         try {
-            lj7.s1(i).Q1().b();
+            mj7.s1(i).Q1().b();
         } catch (Exception unused) {
         }
     }
@@ -56,7 +56,7 @@ public final class vo3 {
 
     public final ArrayList c() {
         ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = lj7.s1(this.a).Q1().b;
+        ArrayList arrayList2 = mj7.s1(this.a).Q1().b;
         int size = arrayList2.size();
         int i = 0;
         while (i < size) {

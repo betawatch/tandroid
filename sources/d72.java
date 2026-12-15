@@ -3,9 +3,9 @@
 import android.view.View;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class d72 implements rg9 {
+public final class d72 implements sg9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -14,32 +14,32 @@ public final class d72 implements rg9 {
         this.b = obj;
     }
 
-    @Override // rg9
+    @Override // sg9
     public final void b(View view) {
         switch (this.a) {
             case 0:
                 break;
             default:
-                ((l45) this.b).i++;
+                ((m45) this.b).i++;
                 break;
         }
     }
 
-    @Override // rg9
+    @Override // sg9
     public final void c(View view) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
-                if ((view instanceof tg8) && (view.getTag() instanceof Integer)) {
-                    chatAttachAlertPhotoLayout.S.L((tg8) view, ((Integer) view.getTag()).intValue());
+                if ((view instanceof ug8) && (view.getTag() instanceof Integer)) {
+                    chatAttachAlertPhotoLayout.S.L((ug8) view, ((Integer) view.getTag()).intValue());
                 }
                 boolean z = ChatAttachAlertPhotoLayout.W1;
                 chatAttachAlertPhotoLayout.W0(view, chatAttachAlertPhotoLayout.s0());
                 break;
             default:
-                ((l45) obj).i++;
+                ((m45) obj).i++;
                 break;
         }
     }

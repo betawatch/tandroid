@@ -11,7 +11,7 @@ import java.nio.ByteOrder;
 import java.util.HashSet;
 import java.util.concurrent.ScheduledExecutorService;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class t50 {
     public static final Object s = new Object();
@@ -19,13 +19,13 @@ public final class t50 {
     public static int u;
     public final AudioTrack a;
     public final z10 b;
-    public final xi9 c;
+    public final yi9 c;
     public o50 d;
     public final w50 e;
     public final boolean f;
     public final int g;
     public final s50 h;
-    public final ue6 i = new ue6(Thread.currentThread());
+    public final ve6 i = new ve6(Thread.currentThread());
     public boolean j;
     public long k;
     public long l;
@@ -36,24 +36,24 @@ public final class t50 {
     public int q;
     public boolean r;
 
-    public t50(AudioTrack audioTrack, z10 z10Var, xi9 xi9Var, wqb wqbVar) {
+    public t50(AudioTrack audioTrack, z10 z10Var, yi9 yi9Var, arb arbVar) {
         int i;
         this.a = audioTrack;
         this.b = z10Var;
-        this.c = xi9Var;
+        this.c = yi9Var;
         int i2 = z10Var.a;
-        boolean N = nmc.N(i2);
+        boolean N = pmc.N(i2);
         this.f = N;
         if (N) {
-            i = nmc.u(i2) * Integer.bitCount(z10Var.c);
+            i = pmc.u(i2) * Integer.bitCount(z10Var.c);
             this.g = i;
         } else {
             i = -1;
             this.g = -1;
         }
-        this.e = new w50(new pv2(this), wqbVar, audioTrack, z10Var.a, i, z10Var.f);
-        if (Build.VERSION.SDK_INT >= 24 && xi9Var != null) {
-            this.d = new o50(audioTrack, xi9Var);
+        this.e = new w50(new pv2(this), arbVar, audioTrack, z10Var.a, i, z10Var.f);
+        if (Build.VERSION.SDK_INT >= 24 && yi9Var != null) {
+            this.d = new o50(audioTrack, yi9Var);
         }
         this.h = c() ? new s50(this) : null;
     }
@@ -78,7 +78,7 @@ public final class t50 {
     public final long a() {
         long j;
         w50 w50Var;
-        wqb wqbVar;
+        arb arbVar;
         int i;
         AudioTrack audioTrack;
         long j2;
@@ -104,19 +104,19 @@ public final class t50 {
         long intValue;
         long b5 = b();
         w50 w50Var2 = this.e;
-        wqb wqbVar2 = w50Var2.b;
+        arb arbVar2 = w50Var2.b;
         int i2 = w50Var2.e;
         k50 k50Var = w50Var2.h;
         AudioTrack audioTrack2 = w50Var2.d;
         if (audioTrack2.getPlayState() == 3) {
             long[] jArr = w50Var2.c;
-            wqbVar2.getClass();
+            arbVar2.getClass();
             j2 = 1000;
             long nanoTime = System.nanoTime() / 1000;
             if (nanoTime - w50Var2.l >= 30000) {
-                long Z2 = nmc.Z(i2, w50Var2.a());
+                long Z2 = pmc.Z(i2, w50Var2.a());
                 if (Z2 != 0) {
-                    jArr[w50Var2.s] = nmc.H(Z2, w50Var2.i) - nanoTime;
+                    jArr[w50Var2.s] = pmc.H(Z2, w50Var2.i) - nanoTime;
                     w50Var2.s = (w50Var2.s + 1) % 10;
                     int i3 = w50Var2.t;
                     if (i3 < 10) {
@@ -136,7 +136,7 @@ public final class t50 {
                 } else {
                     j = b5;
                     w50Var = w50Var2;
-                    wqbVar = wqbVar2;
+                    arbVar = arbVar2;
                     i = i2;
                     audioTrack = audioTrack2;
                 }
@@ -150,7 +150,7 @@ public final class t50 {
                 if (nanoTime - w50Var2.o >= 500000) {
                     try {
                         Integer num = (Integer) method.invoke(audioTrack2, null);
-                        String str2 = nmc.a;
+                        String str2 = pmc.a;
                         try {
                             intValue = (num.intValue() * 1000) - w50Var2.f;
                             w50Var2.n = intValue;
@@ -166,7 +166,7 @@ public final class t50 {
                         long max = Math.max(intValue, 0L);
                         w50Var2.n = max;
                         if (max > 10000000) {
-                            jqd.f(str, "Ignoring impossibly large audio latency: " + max);
+                            lqd.f(str, "Ignoring impossibly large audio latency: " + max);
                             w50Var2.n = 0L;
                         }
                     } catch (Exception unused3) {
@@ -179,7 +179,7 @@ public final class t50 {
                         long b6 = w50Var2.b(nanoTime);
                         j50Var = k50Var.a;
                         j50Var2 = k50Var.a;
-                        wqbVar = wqbVar2;
+                        arbVar = arbVar2;
                         int i6 = k50Var.b;
                         audioTrack = audioTrack2;
                         if (z2) {
@@ -198,7 +198,7 @@ public final class t50 {
                         b4 = k50Var.d;
                         if (b4 == 0) {
                         }
-                        wqbVar.getClass();
+                        arbVar.getClass();
                         long nanoTime2 = System.nanoTime() / j2;
                         if (k50Var.d != 2) {
                         }
@@ -206,7 +206,7 @@ public final class t50 {
                         if (z) {
                         }
                         j3 = b;
-                        Z = nmc.Z(i, j);
+                        Z = pmc.Z(i, j);
                         if (j3 < Z) {
                         }
                     }
@@ -220,7 +220,7 @@ public final class t50 {
             long b62 = w50Var2.b(nanoTime);
             j50Var = k50Var.a;
             j50Var2 = k50Var.a;
-            wqbVar = wqbVar2;
+            arbVar = arbVar2;
             int i62 = k50Var.b;
             audioTrack = audioTrack2;
             if (!z2 || nanoTime - k50Var.g >= k50Var.f) {
@@ -258,14 +258,14 @@ public final class t50 {
                     pv2 pv2Var = k50Var.c;
                     long j9 = audioTimestamp22.nanoTime / 1000;
                     audioTimestamp = audioTimestamp22;
-                    long Z3 = nmc.Z(i62, j50Var2.e) + nmc.D(nanoTime - (j50Var2.b.nanoTime / 1000), f2);
+                    long Z3 = pmc.Z(i62, j50Var2.e) + pmc.D(nanoTime - (j50Var2.b.nanoTime / 1000), f2);
                     if (Math.abs(j9 - nanoTime) > 5000000) {
                         long j10 = j50Var.e;
                         pv2Var.getClass();
                         i = i2;
                         String str3 = "Spurious audio timestamp (system clock mismatch): " + j10 + ", " + j9 + ", " + nanoTime + ", " + j5 + ", " + ((t50) pv2Var.a).b();
-                        HashSet hashSet = lz6.a;
-                        jqd.f(str, str3);
+                        HashSet hashSet = mz6.a;
+                        lqd.f(str, str3);
                         k50Var.a(4);
                         w50Var = w50Var2;
                     } else {
@@ -277,8 +277,8 @@ public final class t50 {
                             w50Var = w50Var2;
                             j50Var3 = j50Var2;
                             String str4 = "Spurious audio timestamp (frame position mismatch): " + j12 + ", " + j9 + ", " + nanoTime + ", " + j11 + ", " + ((t50) pv2Var.a).b();
-                            HashSet hashSet2 = lz6.a;
-                            jqd.f(str, str4);
+                            HashSet hashSet2 = mz6.a;
+                            lqd.f(str, str4);
                             b3 = 4;
                             k50Var.a(4);
                         } else {
@@ -306,7 +306,7 @@ public final class t50 {
                             if (b4 != 2) {
                                 if (b4 != 3) {
                                     if (b4 != b3) {
-                                        prb.a();
+                                        trb.a();
                                         return 0L;
                                     }
                                 } else if (z3) {
@@ -320,7 +320,7 @@ public final class t50 {
                             long j15 = k50Var.h;
                             if (j14 > j15) {
                                 j50 j50Var4 = j50Var3;
-                                if (Math.abs((nmc.D(nanoTime - (j50Var4.b.nanoTime / 1000), f2) + nmc.Z(i62, j50Var4.e)) - (nmc.D(nanoTime - k50Var.i, f2) + nmc.Z(i62, j15))) < 1000) {
+                                if (Math.abs((pmc.D(nanoTime - (j50Var4.b.nanoTime / 1000), f2) + pmc.Z(i62, j50Var4.e)) - (pmc.D(nanoTime - k50Var.i, f2) + pmc.Z(i62, j15))) < 1000) {
                                     k50Var.a(2);
                                 }
                             }
@@ -348,12 +348,12 @@ public final class t50 {
         } else {
             j = b5;
             w50Var = w50Var2;
-            wqbVar = wqbVar2;
+            arbVar = arbVar2;
             i = i2;
             audioTrack = audioTrack2;
             j2 = 1000;
         }
-        wqbVar.getClass();
+        arbVar.getClass();
         long nanoTime22 = System.nanoTime() / j2;
         z = k50Var.d != 2;
         w50 w50Var32 = w50Var;
@@ -362,10 +362,10 @@ public final class t50 {
         } else {
             float f3 = w50Var32.i;
             j50 j50Var5 = k50Var.a;
-            b = nmc.D(nanoTime22 - (j50Var5.b.nanoTime / j2), f3) + nmc.Z(k50Var.b, j50Var5.e);
+            b = pmc.D(nanoTime22 - (j50Var5.b.nanoTime / j2), f3) + pmc.Z(k50Var.b, j50Var5.e);
         }
         j3 = b;
-        Z = nmc.Z(i, j);
+        Z = pmc.Z(i, j);
         if (j3 < Z) {
             w50Var32.e();
             k50Var.a(0);
@@ -379,12 +379,12 @@ public final class t50 {
             long j16 = w50Var32.z;
             if (j16 != -9223372036854775807L) {
                 long j17 = j3 - w50Var32.y;
-                long D = nmc.D(nanoTime22 - j16, w50Var32.i);
+                long D = pmc.D(nanoTime22 - j16, w50Var32.i);
                 long j18 = w50Var32.y + D;
                 long abs = Math.abs(j18 - j3);
                 if (j17 != 0 && abs < 1000000) {
                     long j19 = (D * 10) / 100;
-                    j3 = nmc.j(j3, j18 - j19, j18 + j19);
+                    j3 = pmc.j(j3, j18 - j19, j18 + j19);
                 }
             }
             w50Var32.z = nanoTime22;
@@ -401,7 +401,7 @@ public final class t50 {
         }
         long j = this.k;
         long j2 = this.g;
-        String str = nmc.a;
+        String str = pmc.a;
         return ((j + j2) - 1) / j2;
     }
 
@@ -429,10 +429,10 @@ public final class t50 {
         }
     }
 
-    public final void f(cp8 cp8Var) {
+    public final void f(dp8 dp8Var) {
         LogSessionId logSessionId;
         if (Build.VERSION.SDK_INT >= 31) {
-            LogSessionId a = cp8Var.a();
+            LogSessionId a = dp8Var.a();
             logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
             if (a.equals(logSessionId)) {
                 return;
@@ -445,7 +445,7 @@ public final class t50 {
         AudioTrack audioTrack;
         int write;
         boolean z;
-        xi9 xi9Var;
+        yi9 yi9Var;
         v50 v50Var;
         e10 e10Var;
         int i2;
@@ -455,10 +455,10 @@ public final class t50 {
         if (!z2 && this.p == 0) {
             this.p = ed3.k(z10Var.a, byteBuffer);
         }
-        ue6 ue6Var = this.i;
-        ue6Var.getClass();
+        ve6 ve6Var = this.i;
+        ve6Var.getClass();
         Thread currentThread = Thread.currentThread();
-        Thread thread = ue6Var.a;
+        Thread thread = ve6Var.a;
         AudioTrack audioTrack2 = this.a;
         if (currentThread == thread) {
             long b = b();
@@ -468,14 +468,14 @@ public final class t50 {
             } else {
                 boolean z3 = this.r;
                 audioTrack = audioTrack2;
-                boolean z4 = b > nmc.b0(a(), (long) audioTrack2.getSampleRate(), 1000000L, RoundingMode.UP);
+                boolean z4 = b > pmc.b0(a(), (long) audioTrack2.getSampleRate(), 1000000L, RoundingMode.UP);
                 this.r = z4;
                 i2 = (!z3 || z4 || audioTrack.getPlayState() == 1) ? this.q : this.q + 1;
             }
             boolean z5 = i2 > this.q;
             this.q = i2;
             if (z5) {
-                ue6Var.e(-1, new g10((byte) 2));
+                ve6Var.e(-1, new g10((byte) 2));
             }
         } else {
             audioTrack = audioTrack2;
@@ -536,7 +536,7 @@ public final class t50 {
             return z;
         }
         z = (Build.VERSION.SDK_INT >= 24 && write == -6) || write == -32;
-        if (z && (xi9Var = this.c) != null && (e10Var = (v50Var = (v50) xi9Var.a).h) != null) {
+        if (z && (yi9Var = this.c) != null && (e10Var = (v50Var = (v50) yi9Var.a).h) != null) {
             b10 b10Var = b10.f;
             v50Var.g = b10Var;
             e10Var.n(b10Var);

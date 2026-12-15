@@ -1,487 +1,70 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.LinearGradient;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.graphics.Shader;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class zf5 extends FrameLayout implements vxb, ai5 {
-    public int E;
-    public final TextPaint F;
-    public final oj1 G;
-    public float H;
-    public boolean I;
-    public bi5 J;
-    public final ii5 K;
-    public boolean L;
-    public int M;
-    public int N;
-    public ValueAnimator O;
-    public boolean P;
-    public final /* synthetic */ ag5 Q;
-    public final ad0 a;
-    public TLRPC.User b;
-    public TLRPC.Chat c;
-    public final mf0 d;
-    public long e;
-    public af2 f;
-    public TLRPC.GroupCallParticipant h;
-    public final Paint n;
-    public final Paint r;
-    public float s;
-    public vg5 w;
-    public String x;
-    public String y;
+public final /* synthetic */ class zf5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ View f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zf5(ag5 ag5Var, Context context) {
-        super(context);
-        this.Q = ag5Var;
-        ad0 ad0Var = new ad0((yxb) null);
-        this.a = ad0Var;
-        Paint paint = new Paint(1);
-        this.n = paint;
-        Paint paint2 = new Paint(1);
-        this.r = paint2;
-        this.s = 1.0f;
-        TextPaint textPaint = new TextPaint(1);
-        this.F = textPaint;
-        this.K = new ii5(bm.M(26.0f), bm.M(29.0f));
-        ad0Var.s((int) (bm.M(18.0f) / 1.15f));
-        mf0 mf0Var = new mf0(context);
-        this.d = mf0Var;
-        mf0Var.setRoundRadius(bm.M(20.0f));
-        addView(mf0Var, h3f.d(40, 40.0f, 1, 0.0f, 9.0f, 0.0f, 9.0f));
-        setWillNotDraw(false);
-        paint.setColor(cyb.v0(null, cyb.ch, false));
-        paint2.setColor(cyb.v0(null, cyb.Zg, false));
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeWidth(bm.M(2.0f));
-        textPaint.setColor(-1);
-        oj1 oj1Var = new oj1((byte) 2, context, this);
-        this.G = oj1Var;
-        oj1Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(oj1Var, h3f.c(24.0f, 24));
+    public /* synthetic */ zf5(View view, int i, int i2, int i3, int i4, byte b) {
+        this.a = b;
+        this.f = view;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 
-    private void setSelectedProgress(float f) {
-        if (this.H != f) {
-            this.H = f;
-            this.r.setAlpha((int) (f * 255.0f));
-        }
-    }
-
-    @Override // ai5
-    public final void a() {
-        this.K.e(this, this.J.e);
-        f(true);
-    }
-
-    public final void b(boolean z) {
-        ag5 ag5Var = this.Q;
-        uf5 uf5Var = ag5Var.r;
-        if (uf5Var.I) {
-            return;
-        }
-        vg5 vg5Var = this.w;
-        if (z) {
-            if (vg5Var == null) {
-                this.w = vg5.c(ag5Var.h, ag5Var.n, null, this, null, this.f, ag5Var.c, uf5Var);
-            }
-        } else {
-            if (vg5Var != null) {
-                vg5Var.setSecondaryView(null);
-            }
-            this.w = null;
-        }
-    }
-
-    public final void c(Canvas canvas) {
-        if (this.x != null) {
-            canvas.save();
-            int E = ct8.E(24.0f, getMeasuredWidth() - this.E, 2);
-            int alpha = (int) (getAlpha() * this.s * 255.0f);
-            TextPaint textPaint = this.F;
-            textPaint.setAlpha(alpha);
-            canvas.drawText(this.x, bm.M(22.0f) + E, bm.M(69.0f), textPaint);
-            canvas.restore();
-            canvas.save();
-            canvas.translate(E, bm.M(53.0f));
-            oj1 oj1Var = this.G;
-            if (oj1Var.getDrawable() != null) {
-                oj1Var.getDrawable().setAlpha((int) (getAlpha() * this.s * 255.0f));
-                oj1Var.draw(canvas);
-                oj1Var.getDrawable().setAlpha(rv7.d4);
-            }
-            canvas.restore();
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0039  */
-    /* JADX WARN: Removed duplicated region for block: B:14:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d(Canvas canvas) {
-        boolean z = this.I;
-        if (z) {
-            float f = this.H;
-            if (f != 1.0f) {
-                float f2 = f + 0.10666667f;
-                if (f2 > 1.0f) {
-                    f2 = 1.0f;
-                } else {
-                    invalidate();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        View view = this.f;
+        switch (b) {
+            case 0:
+                ag5 ag5Var = (ag5) view;
+                ag5Var.M = hp2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i4, i3);
+                ag5Var.N = hp2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                ag5Var.G.setColorFilter(new PorterDuffColorFilter(ag5Var.M, PorterDuff.Mode.MULTIPLY));
+                ag5Var.F.setColor(ag5Var.M);
+                ag5Var.r.setColor(ag5Var.N);
+                ag5Var.K.d(hp2.o(ag5Var.N, 38));
+                ag5Var.invalidate();
+                break;
+            case 1:
+                wg5 wg5Var = (wg5) view;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wg5Var.B0 = hp2.f(floatValue, i4, i3);
+                int f = hp2.f(floatValue, i2, i);
+                wg5Var.D0 = f;
+                wg5Var.T.setColor(f);
+                if (wg5Var.S > 0.0f) {
+                    wg5Var.invalidate();
+                    break;
                 }
-                setSelectedProgress(f2);
-                if (this.H <= 0.0f) {
-                    float measuredWidth = (1.0f - this.s) * (getMeasuredWidth() / 2.0f);
-                    RectF rectF = bm.P;
-                    rectF.set(measuredWidth, measuredWidth, getMeasuredWidth() - measuredWidth, getMeasuredHeight() - measuredWidth);
-                    Paint paint = this.r;
-                    rectF.inset(paint.getStrokeWidth() / 2.0f, paint.getStrokeWidth() / 2.0f);
-                    canvas.drawRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), paint);
-                    return;
-                }
-                return;
-            }
+                break;
+            default:
+                y9b y9bVar = (y9b) view;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                y9bVar.r = hp2.f(floatValue2, i4, i3);
+                y9bVar.s = hp2.f(floatValue2, i2, i);
+                y9bVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{y9bVar.r, y9bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                y9bVar.invalidate();
+                break;
         }
-        if (!z) {
-            float f3 = this.H;
-            if (f3 != 0.0f) {
-                float f4 = f3 - 0.10666667f;
-                if (f4 < 0.0f) {
-                    f4 = 0.0f;
-                } else {
-                    invalidate();
-                }
-                setSelectedProgress(f4);
-            }
-        }
-        if (this.H <= 0.0f) {
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        vg5 vg5Var = this.w;
-        if (vg5Var != null && !vg5Var.b && !vg5Var.r && vg5Var.w && vg5Var.a.d.c.P && vg5Var.getAlpha() == 1.0f && !this.Q.r.r4) {
-            d(canvas);
-            return;
-        }
-        if (this.s > 0.0f) {
-            float measuredWidth = (1.0f - this.s) * (getMeasuredWidth() / 2.0f);
-            RectF rectF = bm.P;
-            rectF.set(measuredWidth, measuredWidth, getMeasuredWidth() - measuredWidth, getMeasuredHeight() - measuredWidth);
-            canvas.drawRoundRect(rectF, bm.M(13.0f), bm.M(13.0f), this.n);
-            d(canvas);
-        }
-        mf0 mf0Var = this.d;
-        float x = mf0Var.getX() + (mf0Var.getMeasuredWidth() / 2);
-        float y = mf0Var.getY() + (mf0Var.getMeasuredHeight() / 2);
-        ii5 ii5Var = this.K;
-        ii5Var.f();
-        ii5Var.a(canvas, x, y, this);
-        float f = this.s;
-        float M = (f * 1.0f) + ((1.0f - f) * (bm.M(46.0f) / bm.M(40.0f)));
-        mf0Var.setScaleX(ii5Var.b() * M);
-        mf0Var.setScaleY(ii5Var.b() * M);
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.G) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    public final void e(af2 af2Var, TLRPC.GroupCallParticipant groupCallParticipant) {
-        this.f = af2Var;
-        this.h = groupCallParticipant;
-        long j = this.e;
-        long C1 = ab7.C1(groupCallParticipant.peer);
-        this.e = C1;
-        ag5 ag5Var = this.Q;
-        int i = ag5Var.d;
-        mf0 mf0Var = this.d;
-        ad0 ad0Var = this.a;
-        if (C1 > 0) {
-            TLRPC.User X1 = lj7.s1(k5.a(i).a).X1(Long.valueOf(this.e));
-            this.b = X1;
-            this.c = null;
-            ad0Var.q(X1);
-            this.y = rlc.k(this.b, true);
-            mf0Var.getImageReceiver().d = i;
-            mf0Var.n(st5.l(dlc.t0, 1, this.b), "50_50", ad0Var, this.b);
-        } else {
-            TLRPC.Chat M0 = lj7.s1(k5.a(i).a).M0(Long.valueOf(-this.e));
-            this.c = M0;
-            this.b = null;
-            ad0Var.p(M0);
-            TLRPC.Chat chat = this.c;
-            if (chat != null) {
-                this.y = chat.title;
-                mf0Var.getImageReceiver().d = i;
-                mf0Var.n(st5.a(1, this.c), "50_50", ad0Var, this.c);
-            }
-        }
-        boolean z = false;
-        boolean z2 = j == this.e;
-        qd5 qd5Var = ag5Var.n;
-        if (af2Var == null) {
-            boolean z3 = qd5Var.d == ab7.C1(groupCallParticipant.peer);
-            this.I = z3;
-            z = z3;
-        } else {
-            af2 af2Var2 = qd5Var.e;
-            if (af2Var2 != null) {
-                z = af2Var2.equals(af2Var);
-                this.I = z;
-            } else {
-                this.I = false;
-            }
-        }
-        if (!z2) {
-            setSelectedProgress(z ? 1.0f : 0.0f);
-        }
-        bi5 bi5Var = this.J;
-        if (bi5Var != null) {
-            bi5Var.h = groupCallParticipant;
-            bi5Var.c(z2);
-            f(z2);
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0034  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x006b  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void f(boolean z) {
-        int v0;
-        int v02;
-        int v03;
-        bi5 bi5Var = this.J;
-        if (bi5Var == null) {
-            return;
-        }
-        bi5Var.c(z);
-        bi5 bi5Var2 = this.J;
-        if (bi5Var2.k) {
-            v03 = cyb.v0(null, cyb.bh, false);
-        } else {
-            if (!bi5Var2.e) {
-                v0 = cyb.v0(null, cyb.Wg, false);
-                v02 = cyb.v0(null, cyb.Yg, false);
-                if (!z) {
-                    int i = this.M;
-                    int i2 = this.N;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    this.O = ofFloat;
-                    ofFloat.addUpdateListener(new yf5(this, i, v0, i2, v02, (byte) 0));
-                    this.O.addListener(new ux0(this, v0, v02, (byte) 1));
-                    this.O.start();
-                    return;
-                }
-                ValueAnimator valueAnimator = this.O;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllListeners();
-                    this.O.cancel();
-                }
-                this.M = v0;
-                this.N = v02;
-                this.G.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
-                this.F.setColor(this.M);
-                this.r.setColor(v02);
-                this.K.d(hp2.o(v02, 38));
-                invalidate();
-                return;
-            }
-            v03 = cyb.v0(null, cyb.Zg, false);
-        }
-        v0 = v03;
-        v02 = v0;
-        if (!z) {
-        }
-    }
-
-    public mf0 getAvatarImageView() {
-        return this.d;
-    }
-
-    public TLRPC.GroupCallParticipant getParticipant() {
-        return this.h;
-    }
-
-    public long getPeerId() {
-        return this.e;
-    }
-
-    public float getProgressToFullscreen() {
-        return this.s;
-    }
-
-    public vg5 getRenderer() {
-        return this.w;
-    }
-
-    public af2 getVideoParticipant() {
-        return this.f;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        if (this.P) {
-            return;
-        }
-        this.P = true;
-        super.invalidate();
-        vg5 vg5Var = this.w;
-        if (vg5Var != null) {
-            vg5Var.invalidate();
-        } else {
-            this.Q.n.invalidate();
-        }
-        this.P = false;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        bi5 bi5Var;
-        super.onAttachedToWindow();
-        ag5 ag5Var = this.Q;
-        uf5 uf5Var = ag5Var.r;
-        if (ag5Var.s && this.f != null) {
-            b(true);
-        }
-        this.L = true;
-        if (uf5Var.h4.size() > 0) {
-            bi5Var = (bi5) io4.l(1, uf5Var.h4);
-            this.J = bi5Var;
-        } else {
-            bi5Var = new bi5();
-            this.J = bi5Var;
-        }
-        bi5Var.g = this;
-        bi5Var.c = this.G;
-        bi5Var.c(false);
-        bi5 bi5Var2 = this.J;
-        bi5Var2.h = this.h;
-        bi5Var2.c(false);
-        f(false);
-        boolean z = this.J.e;
-        ii5 ii5Var = this.K;
-        ii5Var.e(this, z);
-        if (this.J.e) {
-            return;
-        }
-        ii5Var.c(0.0d);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        b(false);
-        this.L = false;
-        bi5 bi5Var = this.J;
-        if (bi5Var != null) {
-            this.Q.r.h4.add(bi5Var);
-            bi5 bi5Var2 = this.J;
-            bi5Var2.c = null;
-            bi5Var2.c(false);
-            this.J.b();
-        }
-        this.J = null;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        float M = bm.M(12.0f);
-        TextPaint textPaint = this.F;
-        textPaint.setTextSize(M);
-        if (this.y != null) {
-            int min = (int) Math.min(bm.M(46.0f), textPaint.measureText(this.y));
-            this.E = min;
-            this.x = TextUtils.ellipsize(this.y, textPaint, min, TextUtils.TruncateAt.END).toString();
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(80.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(80.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public void setAlpha(float f) {
-        super.setAlpha(f);
-    }
-
-    public void setAmplitude(double d) {
-        bi5 bi5Var = this.J;
-        if (bi5Var != null) {
-            bi5Var.a(d);
-        }
-        this.K.c(d);
-    }
-
-    public void setProgressToFullscreen(float f) {
-        if (this.s != f) {
-            this.s = f;
-            Paint paint = this.n;
-            mf0 mf0Var = this.d;
-            if (f == 1.0f) {
-                mf0Var.setTranslationY(0.0f);
-                mf0Var.setScaleX(1.0f);
-                mf0Var.setScaleY(1.0f);
-                paint.setAlpha(rv7.d4);
-                invalidate();
-                vg5 vg5Var = this.w;
-                if (vg5Var != null) {
-                    vg5Var.invalidate();
-                    return;
-                }
-                return;
-            }
-            float f2 = 1.0f - f;
-            float M = (1.0f * f) + ((bm.M(46.0f) / bm.M(40.0f)) * f2);
-            mf0Var.setTranslationY((-(((mf0Var.getMeasuredHeight() / 2.0f) + mf0Var.getTop()) - (getMeasuredHeight() / 2.0f))) * f2);
-            mf0Var.setScaleX(M);
-            mf0Var.setScaleY(M);
-            paint.setAlpha((int) (f * 255.0f));
-            invalidate();
-            vg5 vg5Var2 = this.w;
-            if (vg5Var2 != null) {
-                vg5Var2.invalidate();
-            }
-        }
-    }
-
-    public void setRenderer(vg5 vg5Var) {
-        this.w = vg5Var;
-    }
-
-    @Override // vxb
-    public final void updateColors() {
-        try {
-            this.n.setColor(cyb.v0(null, cyb.ch, false));
-            invalidate();
-        } catch (Exception e) {
-            bg4.g(e, true);
-        }
-    }
-
-    @Override // vxb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

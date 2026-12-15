@@ -1,56 +1,71 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class qtc extends d4 {
-    public int f;
-    public int h;
-    public String n;
-    public final long[] r;
+public final class qtc {
+    public static final qtc k;
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final float f;
+    public final float[] g;
+    public final float h;
+    public final float i;
+    public final float j;
 
-    public qtc(String str) {
-        super(str);
-        this.n = "";
-        this.r = new long[3];
-    }
-
-    @Override // b2, zz0
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(d());
-        ByteBuffer allocate = ByteBuffer.allocate(78);
-        allocate.position(6);
-        h1f.d(1, allocate);
-        h1f.d(0, allocate);
-        h1f.d(0, allocate);
-        long[] jArr = this.r;
-        allocate.putInt((int) jArr[0]);
-        allocate.putInt((int) jArr[1]);
-        allocate.putInt((int) jArr[2]);
-        h1f.d(this.f, allocate);
-        h1f.d(this.h, allocate);
-        h1f.b(allocate, 72.0d);
-        h1f.b(allocate, 72.0d);
-        allocate.putInt(0);
-        h1f.d(1, allocate);
-        allocate.put((byte) (tdf.b(this.n) & rv7.d4));
-        allocate.put(tdf.a(this.n));
-        int b = tdf.b(this.n);
-        while (b < 31) {
-            b++;
-            allocate.put((byte) 0);
+    static {
+        float c = (float) ((y13.c() * 63.66197723675813d) / 100.0d);
+        float[] fArr = y13.c;
+        float f = fArr[0];
+        float[][] fArr2 = y13.a;
+        float[] fArr3 = fArr2[0];
+        float f2 = fArr3[0] * f;
+        float f3 = fArr[1];
+        float f4 = (fArr3[1] * f3) + f2;
+        float f5 = fArr[2];
+        float f6 = (fArr3[2] * f5) + f4;
+        float[] fArr4 = fArr2[1];
+        float f7 = (fArr4[2] * f5) + (fArr4[1] * f3) + (fArr4[0] * f);
+        float[] fArr5 = fArr2[2];
+        float f8 = (f5 * fArr5[2]) + (f3 * fArr5[1]) + (f * fArr5[0]);
+        float z = l4c.z((float) Math.exp(((-c) - 42.0f) / 92.0f), 0.2777778f, 1.0f, 1.0f);
+        double d = z;
+        if (d > 1.0d) {
+            z = 1.0f;
+        } else if (d < 0.0d) {
+            z = 0.0f;
         }
-        h1f.d(24, allocate);
-        h1f.d(65535, allocate);
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        c(writableByteChannel);
+        float[] fArr6 = {(((100.0f / f6) * z) + 1.0f) - z, (((100.0f / f7) * z) + 1.0f) - z, (((100.0f / f8) * z) + 1.0f) - z};
+        float f9 = 1.0f / ((5.0f * c) + 1.0f);
+        float B = l4c.B(f9, f9, f9, f9);
+        float f10 = 1.0f - B;
+        float cbrt = (0.1f * f10 * f10 * ((float) Math.cbrt(c * 5.0d))) + (B * c);
+        float c2 = y13.c() / fArr[1];
+        double d2 = c2;
+        float sqrt = ((float) Math.sqrt(d2)) + 1.48f;
+        float pow = 0.725f / ((float) Math.pow(d2, 0.2d));
+        float[] fArr7 = {(float) Math.pow(((fArr6[0] * cbrt) * f6) / 100.0d, 0.42d), (float) Math.pow(((fArr6[1] * cbrt) * f7) / 100.0d, 0.42d), (float) Math.pow(((fArr6[2] * cbrt) * f8) / 100.0d, 0.42d)};
+        float f11 = fArr7[0];
+        float f12 = (f11 * 400.0f) / (f11 + 27.13f);
+        float f13 = fArr7[1];
+        float f14 = (f13 * 400.0f) / (f13 + 27.13f);
+        float f15 = fArr7[2];
+        float[] fArr8 = {f12, f14, (400.0f * f15) / (f15 + 27.13f)};
+        k = new qtc(c2, l4c.f(fArr8[2], 0.05f, (fArr8[0] * 2.0f) + fArr8[1], pow), pow, pow, 0.69f, 1.0f, fArr6, cbrt, (float) Math.pow(cbrt, 0.25d), sqrt);
     }
 
-    @Override // b2, zz0
-    public final long getSize() {
-        long b = b();
-        return 78 + b + (b + 86 >= 4294967296L ? 16 : 8);
+    public qtc(float f, float f2, float f3, float f4, float f5, float f6, float[] fArr, float f7, float f8, float f9) {
+        this.f = f;
+        this.a = f2;
+        this.b = f3;
+        this.c = f4;
+        this.d = f5;
+        this.e = f6;
+        this.g = fArr;
+        this.h = f7;
+        this.i = f8;
+        this.j = f9;
     }
 }

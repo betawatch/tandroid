@@ -1,14 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class w17 {
-    public final Object a;
-    public final byte b;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public w17(Object obj, int i) {
-        this.a = obj;
-        this.b = i;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class w17 extends fh9 {
+    public final TextView v;
+
+    public w17(View view) {
+        super(view);
+        this.v = (TextView) view.findViewById(R.id.mr_cast_header_name);
     }
 }

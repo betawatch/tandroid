@@ -1,42 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class v25 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p35 b;
-    public final /* synthetic */ xmc c;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
-    public /* synthetic */ v25(p35 p35Var, xmc xmcVar, byte b) {
-        this.a = b;
-        this.b = p35Var;
-        this.c = xmcVar;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class v25 implements qb4, j45, lj0 {
+    public final /* synthetic */ q35 a;
+
+    public /* synthetic */ v25(q35 q35Var) {
+        this.a = q35Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xmc xmcVar = this.c;
-        p35 p35Var = this.b;
-        switch (b) {
-            case 0:
-                if (xmcVar != null) {
-                    xmcVar.a(Boolean.FALSE);
-                }
-                p35Var.dismiss();
+    @Override // lj0
+    public final void b(qj0 qj0Var, List list) {
+        int i;
+        q35 q35Var = this.a;
+        ArrayList arrayList = q35Var.c2;
+        Iterator it = list.iterator();
+        long j = 0;
+        while (true) {
+            i = 0;
+            if (!it.hasNext()) {
                 break;
-            case 1:
-                if (xmcVar != null) {
-                    xmcVar.a(Boolean.FALSE);
+            }
+            sx8 sx8Var = (sx8) it.next();
+            int size = arrayList.size();
+            while (true) {
+                if (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    i25 i25Var = (i25) obj;
+                    if (i25Var.h() != null && i25Var.h().equals(sx8Var.c)) {
+                        i25Var.h = sx8Var;
+                        if (i25Var.f() > j) {
+                            j = i25Var.f();
+                        }
+                    }
                 }
-                p35Var.dismiss();
-                break;
-            default:
-                if (xmcVar != null) {
-                    xmcVar.a(Boolean.FALSE);
-                }
-                p35Var.dismiss();
-                break;
+            }
         }
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
+            i++;
+            ((i25) obj2).g = j;
+        }
+        bm.f3(new ll4(q35Var, (byte) 20));
+    }
+
+    @Override // j45
+    public final int h() {
+        return eyb.u0(eyb.V5, this.a.H0);
+    }
+
+    @Override // qb4
+    public final void u(int i, float f, float f2, rb4 rb4Var) {
+        cva cvaVar = this.a.r2;
+        if (cvaVar != null) {
+            cvaVar.setTitlesAlpha(f);
+        }
+    }
+
+    @Override // qb4
+    public final void E(float f, int i) {
     }
 }

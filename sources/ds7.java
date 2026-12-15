@@ -1,78 +1,228 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.KeyEvent;
-import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
+import android.graphics.RectF;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_feed;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.PrivacySettingsActivity;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ds7 extends AnimatedPhoneNumberEditText {
-    public final /* synthetic */ byte d2;
-    public final /* synthetic */ es7 e2;
+public final /* synthetic */ class ds7 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ds7(es7 es7Var, Context context, byte b) {
-        super(context);
-        this.d2 = b;
-        this.e2 = es7Var;
+    public /* synthetic */ ds7(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // pm5, org.telegram.ui.Components.EditTextBoldCursor, bx3, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.d2) {
-            case 1:
-                this.N1.setColor(cyb.v0(null, cyb.B6, false));
-                super.onDraw(canvas);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        byte b = this.d2;
-        float f = 1.0f;
-        es7 es7Var = this.e2;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        byte b2 = 1;
+        byte b3 = 16;
+        byte b4 = 19;
+        Object obj = this.c;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                super.onFocusChanged(z, i, rect);
-                x28 x28Var = es7Var.o1;
-                if (!z && !es7Var.F1.isFocused()) {
-                    f = 0.0f;
-                }
-                x28Var.b(f, f, true);
+                bm.f3(new gj7((fs7) obj2, tLObject, (m85) obj, (byte) 11));
                 break;
-            default:
-                super.onFocusChanged(z, i, rect);
-                x28 x28Var2 = es7Var.o1;
-                if (!z && !es7Var.D1.isFocused()) {
-                    f = 0.0f;
-                }
-                x28Var2.b(f, f, true);
-                break;
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View, android.view.KeyEvent.Callback
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        switch (this.d2) {
             case 1:
-                if (i == 67) {
-                    es7 es7Var = this.e2;
-                    if (es7Var.F1.length() == 0) {
-                        es7Var.D1.requestFocus();
-                        ds7 ds7Var = es7Var.D1;
-                        ds7Var.setSelection(ds7Var.length());
-                        es7Var.D1.dispatchKeyEvent(keyEvent);
+                nt7 nt7Var = (nt7) obj2;
+                nt7Var.getClass();
+                bm.f3(new gj7(nt7Var, tLObject, (TL_feed.TL_feed_setInterestCategories) obj, (byte) 12));
+                break;
+            case 2:
+                ((x88) obj2).a(tL_error, (TLRPC.TL_secureValue) tLObject, (TLRPC.TL_secureValue) obj);
+                break;
+            case 3:
+                bm.f3(new gj7((o98) obj2, tL_error, (TL_account.verifyPhone) obj, (byte) 29));
+                break;
+            case 4:
+                p pVar = (p) obj2;
+                TLObject tLObject2 = (TLObject) obj;
+                pVar.getClass();
+                if (!(tLObject instanceof TLRPC.TL_payments_validatedRequestedInfo)) {
+                    bm.f3(new ta8(pVar, tL_error, tLObject2, b2));
+                    break;
+                } else {
+                    bm.f3(new h28(pVar, (TLRPC.TL_payments_validatedRequestedInfo) tLObject, (byte) 14));
+                    break;
+                }
+            case 5:
+                p pVar2 = (p) obj2;
+                TLRPC.TL_payments_sendPaymentForm tL_payments_sendPaymentForm = (TLRPC.TL_payments_sendPaymentForm) obj;
+                if (tLObject == null) {
+                    d32 d32Var = pVar2.f1;
+                    if (d32Var == null || !((Boolean) d32Var.a(tL_error)).booleanValue()) {
+                        bm.f3(new va8((Object) pVar2, (Object) tL_error, (Object) tL_payments_sendPaymentForm, (byte) 2));
+                        break;
+                    }
+                } else if (!(tLObject instanceof TLRPC.TL_payments_paymentResult)) {
+                    if (tLObject instanceof TLRPC.TL_payments_paymentVerificationNeeded) {
+                        bm.f3(new h28(pVar2, (TLRPC.TL_payments_paymentVerificationNeeded) tLObject, b3));
+                        break;
+                    }
+                } else {
+                    zmc zmcVar = pVar2.d1;
+                    if (zmcVar == null) {
+                        TLRPC.Updates updates = ((TLRPC.TL_payments_paymentResult) tLObject).updates;
+                        TLRPC.Message[] messageArr = new TLRPC.Message[1];
+                        int size = updates.updates.size();
+                        int i = 0;
+                        while (true) {
+                            if (i < size) {
+                                TLRPC.Update update = updates.updates.get(i);
+                                if (update instanceof TL_update.TL_updateNewMessage) {
+                                    messageArr[0] = ((TL_update.TL_updateNewMessage) update).message;
+                                } else if (update instanceof TL_update.TL_updateNewChannelMessage) {
+                                    messageArr[0] = ((TL_update.TL_updateNewChannelMessage) update).message;
+                                } else {
+                                    i++;
+                                }
+                            }
+                        }
+                        pVar2.getMessagesController().Z3(updates, false);
+                        bm.f3(new h28(pVar2, messageArr, (byte) 15));
+                        break;
+                    } else {
+                        zmcVar.a((TLRPC.TL_payments_paymentResult) tLObject);
+                        break;
                     }
                 }
-                return super.onKeyDown(i, keyEvent);
+                break;
+            case 6:
+                bm.f3(new y37((p) obj2, tLObject, tL_error, (TL_account.getTmpPassword) obj, (byte) 18));
+                break;
+            case 7:
+                af8 af8Var = (af8) obj2;
+                bkb bkbVar = (bkb) obj;
+                if (tLObject instanceof TLRPC.Updates) {
+                    mj7.s1(af8Var.x.d2).Z3((TLRPC.Updates) tLObject, false);
+                }
+                bm.f3(new te8(bkbVar, (byte) 0));
+                break;
+            case 8:
+                bm.f3(new va8(obj2, obj, (Object) tLObject, (byte) 13));
+                break;
+            case 9:
+                ds8 ds8Var = (ds8) obj2;
+                ds8Var.getClass();
+                bm.f3(new y37(ds8Var, tL_error, tLObject, (TL_stars.updatePaidMessagesPrice) obj, (byte) 25));
+                break;
+            case 10:
+                bm.f3(new y37((PrivacyControlActivity) obj2, tL_error, tLObject, (boolean[]) obj, (byte) 27));
+                break;
+            case 11:
+                PrivacySettingsActivity privacySettingsActivity = (PrivacySettingsActivity) obj2;
+                privacySettingsActivity.getClass();
+                bm.f3(new fl8(privacySettingsActivity, (cvb) obj, (byte) 16));
+                break;
+            case 12:
+                RectF rectF = ProfileActivity.s7;
+                bm.f3(new gy8(obj2, (Object) tLObject, obj, (Object) tL_error, (byte) 0));
+                break;
+            case 13:
+                ProfileActivity profileActivity = (ProfileActivity) obj2;
+                RectF rectF2 = ProfileActivity.s7;
+                profileActivity.getClass();
+                bm.f3(new gy8((Object) profileActivity, (Object) tLObject, tL_error, obj, (byte) 2));
+                break;
+            case 14:
+                ProfileActivity profileActivity2 = (ProfileActivity) obj2;
+                RectF rectF3 = ProfileActivity.s7;
+                profileActivity2.getClass();
+                bm.f3(new y37(profileActivity2, tL_error, tLObject, (String) obj, (byte) 29));
+                break;
+            case 15:
+                bm.f3(new gy8(obj2, (Object) tLObject, obj, (Object) tL_error, (byte) 5));
+                break;
+            case 16:
+                bm.f3(new va8((mpa) obj2, tL_error, (e) obj, b4));
+                break;
+            case 17:
+                bm.f3(new fq9(obj2, (Object) tLObject, obj, (byte) 8));
+                break;
+            case 18:
+                bm.f3(new fq9(obj2, (Object) tLObject, obj, (byte) 9));
+                break;
+            case 19:
+                bm.f3(new gy8(obj2, (Object) tLObject, obj, (Object) tL_error, (byte) 14));
+                break;
+            case 20:
+                rga rgaVar = (rga) obj2;
+                gr1 gr1Var = (gr1) obj;
+                if (tLObject == null) {
+                    rgaVar.getClass();
+                    break;
+                } else {
+                    rgaVar.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    if (gr1Var != null) {
+                        bm.f3(gr1Var);
+                        break;
+                    }
+                }
+                break;
+            case 21:
+                bm.f3(new fq9(obj2, (Object) tL_error, obj, (byte) 20));
+                break;
+            case 22:
+                bm.f3(new fq9(obj2, (Object) tL_error, obj, (byte) 21));
+                break;
+            case 23:
+                bm.f3(new gy8(obj2, (Object) tLObject, tL_error, obj, (byte) 23));
+                break;
+            case 24:
+                ala alaVar = (ala) obj2;
+                alaVar.getClass();
+                bm.f3(new gy8(alaVar, tL_error, tLObject, (String) obj));
+                break;
+            case 25:
+                bm.f3(new uy9(obj2, obj, (byte) 25));
+                break;
+            case 26:
+                bm.f3(new uy9((una) obj2, tLObject, (Context) obj));
+                break;
+            case 27:
+                t4b t4bVar = (t4b) obj2;
+                de deVar = (de) obj;
+                if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
+                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
+                    mj7.s1(t4bVar.a).k4(tL_payments_uniqueStarGift.users, false);
+                    mj7.s1(t4bVar.a).d4(tL_payments_uniqueStarGift.chats, false);
+                    if (tL_payments_uniqueStarGift.gift instanceof TL_stars.TL_starGiftUnique) {
+                        bm.f3(new bra((Object) t4bVar, (Object) tL_payments_uniqueStarGift, (byte) 18));
+                        break;
+                    }
+                }
+                bm.f3(new bra(deVar, tL_error, b4));
+                break;
+            case 28:
+                bm.f3(new gy8(obj2, (Object) tLObject, obj, (Object) tL_error, (byte) 29));
+                break;
             default:
-                return super.onKeyDown(i, keyEvent);
+                t4b t4bVar2 = (t4b) obj2;
+                TL_stars.InputSavedStarGift inputSavedStarGift = (TL_stars.InputSavedStarGift) obj;
+                if (tLObject instanceof TLRPC.Updates) {
+                    TLRPC.Updates updates2 = (TLRPC.Updates) tLObject;
+                    mj7.s1(t4bVar2.a).k4(updates2.users, false);
+                    mj7.s1(t4bVar2.a).d4(updates2.chats, false);
+                }
+                bm.f3(new b2b((Object) t4bVar2, (Object) tL_error, (Object) tLObject, (Object) inputSavedStarGift, (byte) 1));
+                break;
         }
     }
 }

@@ -1,21 +1,53 @@
 // default package
 
-import android.app.Activity;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ku7 extends cec {
-    public final /* synthetic */ lu7 x;
+public final class ku7 extends ve3 {
+    public final /* synthetic */ mu7 F;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ku7(lu7 lu7Var, Activity activity, yxb yxbVar) {
-        super(activity, yxbVar);
-        this.x = lu7Var;
+    public ku7(mu7 mu7Var) {
+        this.F = mu7Var;
     }
 
-    @Override // cec, vxb
-    public final void updateColors() {
-        super.updateColors();
-        this.c.setTextColor(cyb.u0(cyb.F6, this.x.getResourceProvider()));
+    @Override // ve3
+    public final long K(long j, long j2, long j3) {
+        return (j > 0 ? 150L : 0L) + ((j2 > 0 || j3 > 0) ? 150L : 0L);
+    }
+
+    @Override // ve3
+    public final long L() {
+        return 150L;
+    }
+
+    @Override // ve3
+    public final void M() {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
+        }
+    }
+
+    @Override // ve3
+    public final void O() {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
+        }
+    }
+
+    @Override // ve3
+    public final void P(fh9 fh9Var) {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
+        }
+    }
+
+    @Override // ve3
+    public final void Q() {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
+        }
     }
 }

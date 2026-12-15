@@ -6,25 +6,25 @@ import android.graphics.Paint;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class p8 extends FrameLayout {
     public final o61 a;
     public final View b;
-    public final yxb c;
+    public final ayb c;
     public final Paint d;
     public boolean e;
 
-    public p8(Context context, yxb yxbVar) {
+    public p8(Context context, ayb aybVar) {
         super(context);
         this.d = new Paint(1);
-        this.c = yxbVar;
+        this.c = aybVar;
         View view = new View(context);
         this.b = view;
-        addView(view, h3f.o(-1, -1));
-        o61 o61Var = new o61(yxbVar, context, true);
+        addView(view, j3f.o(-1, -1));
+        o61 o61Var = new o61(aybVar, context, true);
         this.a = o61Var;
-        addView(o61Var, h3f.d(-1, 48.0f, 17, 14.0f, 0.0f, 14.0f, 0.0f));
+        addView(o61Var, j3f.d(-1, 48.0f, 17, 14.0f, 0.0f, 14.0f, 0.0f));
     }
 
     public final void a(int i, boolean z) {
@@ -34,8 +34,8 @@ public final class p8 extends FrameLayout {
         o61Var.setShowZero(true);
         o61Var.setEnabled(true);
         o61Var.c(i, z);
-        o61Var.i(hi6.M0(2131753180, null), z, true);
-        ezb.h(cyb.b5, this.c, this.b);
+        o61Var.i(ii6.M0(2131753180, null), z, true);
+        gzb.h(eyb.b5, this.c, this.b);
     }
 
     public final void b(boolean z) {
@@ -46,10 +46,10 @@ public final class p8 extends FrameLayout {
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
         if (this.e) {
-            int u0 = cyb.u0(cyb.U6, this.c);
+            int u0 = eyb.u0(eyb.U6, this.c);
             Paint paint = this.d;
             paint.setColor(u0);
-            paint.setAlpha(rv7.d4);
+            paint.setAlpha(sv7.d4);
             canvas.drawRect(0.0f, 0.0f, getWidth(), 1.0f, paint);
         }
     }
@@ -59,7 +59,7 @@ public final class p8 extends FrameLayout {
         o61 o61Var = this.a;
         o61Var.setShowZero(false);
         o61Var.setEnabled(true);
-        o61Var.i(hi6.a0("Close", null, 2131752000, new Object[0]), false, true);
+        o61Var.i(ii6.a0("Close", null, 2131752000, new Object[0]), false, true);
         this.e = z;
     }
 
@@ -68,7 +68,7 @@ public final class p8 extends FrameLayout {
         o61 o61Var = this.a;
         o61Var.setShowZero(false);
         o61Var.setEnabled(true);
-        o61Var.i(z ? hi6.a0("BoostingUseLink", null, 2131753161, new Object[0]) : hi6.a0("OK", null, 2131747473, new Object[0]), false, true);
+        o61Var.i(z ? ii6.a0("BoostingUseLink", null, 2131753161, new Object[0]) : ii6.a0("OK", null, 2131747473, new Object[0]), false, true);
     }
 
     @Override // android.view.View

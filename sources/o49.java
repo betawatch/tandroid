@@ -1,13 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
+import android.graphics.RectF;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public abstract class o49 {
-    public static PackageInfo a(PackageManager packageManager, Context context) {
-        return packageManager.getPackageInfo(context.getPackageName(), PackageManager.PackageInfoFlags.of(0L));
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class o49 {
+    public final int a;
+    public final ImageReceiver b;
+    public int c;
+    public boolean d;
+    public float e;
+    public final gn f;
+    public final gn g;
+    public final gn h;
+    public float i;
+    public float j;
+    public float k;
+    public final boolean l;
+    public final RectF m;
+    public final RectF n;
+
+    public o49(ProfileStoriesView profileStoriesView, TL_stories.StoryItem storyItem) {
+        TLRPC.Photo photo;
+        ArrayList<TLRPC.PhotoSize> arrayList;
+        ad0 ad0Var = new ad0((ayb) null);
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.b = imageReceiver;
+        this.c = 0;
+        this.d = false;
+        this.e = 1.0f;
+        f73 f73Var = f73.h;
+        this.f = new gn(420L, profileStoriesView, f73Var);
+        this.g = new gn(420L, profileStoriesView, f73Var);
+        this.h = new gn(420L, profileStoriesView, f73Var);
+        this.m = new RectF();
+        this.n = new RectF();
+        this.a = storyItem.id;
+        imageReceiver.q0(bm.M(200.0f));
+        imageReceiver.p0(profileStoriesView);
+        this.l = storyItem.media instanceof TLRPC.TL_messageMediaVideoStream;
+        if (profileStoriesView.y) {
+            imageReceiver.I();
+        }
+        k75[] k75VarArr = sgb.a;
+        TLRPC.MessageMedia messageMedia = storyItem.media;
+        if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
+            TLObject b2 = mj7.s1(imageReceiver.d).b2(storyItem.dialogId);
+            ad0Var.k(b2);
+            imageReceiver.U(b2, ad0Var, null);
+            return;
+        }
+        if (messageMedia != null) {
+            TLRPC.Document document = messageMedia.document;
+            if (document != null) {
+                imageReceiver.Z(tt5.c(xf4.x(document.thumbs, bm.M(25.0f), false, null, true), storyItem.media.document), "25_25", null, null, st5.i(storyItem.media.document.thumbs), 0L, null, storyItem, 0);
+                return;
+            }
+            photo = messageMedia.photo;
+        } else {
+            photo = null;
+        }
+        if (photo == null || (arrayList = photo.sizes) == null) {
+            imageReceiver.f();
+        } else {
+            imageReceiver.Y(null, null, tt5.i(xf4.x(arrayList, bm.M(25.0f), false, null, true), photo), "25_25", null, null, st5.i(photo.sizes), 0L, null, storyItem, 0);
+        }
     }
 }

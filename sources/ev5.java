@@ -1,41 +1,42 @@
 // default package
 
-import java.util.Collection;
+import j$.util.Objects;
 import java.util.Map;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class ev5 extends su5 {
-    public final zu5 b;
+public final class ev5 extends dkc {
+    public final dkc b;
+    public Object c;
+    public dkc d;
 
-    public ev5(zu5 zu5Var) {
-        this.b = zu5Var;
-    }
-
-    @Override // su5, java.util.AbstractCollection, java.util.Collection
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            Collection collection = (Collection) this.b.a().get(key);
-            if (collection != null && collection.contains(value)) {
-                return true;
-            }
+    public ev5(av5 av5Var) {
+        super((byte) 0);
+        oi9 oi9Var = av5Var.e;
+        lv5 lv5Var = oi9Var.a;
+        if (lv5Var == null) {
+            lv5Var = oi9Var.c();
+            oi9Var.a = lv5Var;
         }
-        return false;
+        this.b = lv5Var.iterator();
+        this.c = null;
+        this.d = c16.e;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
-    /* renamed from: n */
-    public final bkc iterator() {
-        zu5 zu5Var = this.b;
-        zu5Var.getClass();
-        return new dv5(zu5Var);
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.d.hasNext() || this.b.hasNext();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final int size() {
-        return this.b.f;
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!this.d.hasNext()) {
+            Map.Entry entry = (Map.Entry) this.b.next();
+            this.c = entry.getKey();
+            this.d = ((tu5) entry.getValue()).iterator();
+        }
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return new uu5(obj, this.d.next());
     }
 }

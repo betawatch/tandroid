@@ -1,43 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.util.concurrent.atomic.AtomicInteger;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class vld extends ymd {
-    public final transient Object[] e;
+public final class vld {
+    public final long a;
+    public long b;
+    public long c;
+    public final AtomicInteger d;
+    public final byte e;
 
-    public vld(Object[] objArr) {
-        super((byte) 6);
-        this.e = objArr;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:7:0x001b A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x001c A[RETURN] */
-    @Override // ymd, java.util.Map
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object get(Object obj) {
-        Object obj2;
-        if (obj != null) {
-            Object[] objArr = this.e;
-            Object obj3 = objArr[0];
-            obj3.getClass();
-            if (obj3.equals(obj)) {
-                obj2 = objArr[1];
-                obj2.getClass();
-                if (obj2 != null) {
-                    return null;
-                }
-                return obj2;
-            }
-        }
-        obj2 = null;
-        if (obj2 != null) {
-        }
-    }
-
-    @Override // java.util.Map
-    public final int size() {
-        return 1;
+    public vld(l10 l10Var) {
+        this.e = l10Var.a;
+        long currentTimeMillis = System.currentTimeMillis();
+        this.a = currentTimeMillis;
+        this.b = currentTimeMillis;
+        this.d = new AtomicInteger(1);
     }
 }

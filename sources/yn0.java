@@ -2,9 +2,9 @@
 
 import java.util.Calendar;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yn0 implements ky7 {
+public final /* synthetic */ class yn0 implements ly7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ long b;
     public final /* synthetic */ Calendar c;
@@ -17,7 +17,7 @@ public final /* synthetic */ class yn0 implements ky7 {
         this.d = i;
     }
 
-    @Override // ky7
+    @Override // ly7
     public final String c(int i) {
         byte b = this.a;
         int i2 = this.d;
@@ -26,21 +26,21 @@ public final /* synthetic */ class yn0 implements ky7 {
         switch (b) {
             case 0:
                 if (i == 0) {
-                    return hi6.M0(2131748249, "MessageScheduleToday");
+                    return ii6.M0(2131748249, "MessageScheduleToday");
                 }
                 long j2 = (i * 86400000) + j;
                 calendar.setTimeInMillis(j2);
-                return calendar.get(1) == i2 ? hi6.D0().v0().format(j2) : hi6.D0().x0().format(j2);
+                return calendar.get(1) == i2 ? ii6.D0().v0().format(j2) : ii6.D0().x0().format(j2);
             default:
                 if (i == 0) {
-                    return hi6.M0(2131748249, null);
+                    return ii6.M0(2131748249, null);
                 }
                 long j3 = (i * 86400000) + j;
                 calendar.setTimeInMillis(j3);
                 if (calendar.get(1) != i2) {
-                    return hi6.D0().x0().format(j3);
+                    return ii6.D0().x0().format(j3);
                 }
-                return hi6.D0().z0().format(j3) + " " + hi6.D0().v0().format(j3);
+                return ii6.D0().z0().format(j3) + " " + ii6.D0().v0().format(j3);
         }
     }
 }

@@ -3,7 +3,7 @@
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zj1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -22,16 +22,16 @@ public final /* synthetic */ class zj1 implements Runnable {
         vk1 vk1Var = this.b;
         switch (b) {
             case 0:
-                v11.u(vk1Var.getContext(), hi6.M0(2131748115, null));
+                v11.u(vk1Var.getContext(), ii6.M0(2131748115, null));
                 break;
             case 1:
-                v11.u(vk1Var.getContext(), hi6.M0(2131748081, null));
+                v11.u(vk1Var.getContext(), ii6.M0(2131748081, null));
                 break;
             case 2:
-                wjc wjcVar = vk1Var.X0;
-                if (wjcVar != null) {
+                yjc yjcVar = vk1Var.X0;
+                if (yjcVar != null) {
                     boolean z = vk1Var.f0;
-                    wjcVar.h3.O((vk1Var.R0 != -1) == vk1Var.a1.a());
+                    yjcVar.h3.O((vk1Var.R0 != -1) == vk1Var.a1.a());
                     if (z && vk1Var.R0 != -1) {
                         vk1Var.a();
                         break;
@@ -55,7 +55,7 @@ public final /* synthetic */ class zj1 implements Runnable {
                 bm.r(vk1Var.s1);
                 if (vk1Var.j1 != vk1Var.k1) {
                     TLRPC.TL_channels_restrictSponsoredMessages tL_channels_restrictSponsoredMessages = new TLRPC.TL_channels_restrictSponsoredMessages();
-                    tL_channels_restrictSponsoredMessages.channel = lj7.s1(i).h1(-vk1Var.p0);
+                    tL_channels_restrictSponsoredMessages.channel = mj7.s1(i).h1(-vk1Var.p0);
                     tL_channels_restrictSponsoredMessages.restricted = vk1Var.j1;
                     ConnectionsManager.getInstance(i).sendRequest(tL_channels_restrictSponsoredMessages, new dk1(vk1Var, objArr == true ? 1 : 0));
                     break;

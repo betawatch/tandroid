@@ -1,9 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public class xm0 implements um0 {
-    public final yxb a;
+    public final ayb a;
     public wm0 b;
     public wm0 c;
     public wm0 d;
@@ -13,8 +13,8 @@ public class xm0 implements um0 {
     public float n;
     public float r;
 
-    public xm0(yxb yxbVar) {
-        this.a = yxbVar;
+    public xm0(ayb aybVar) {
+        this.a = aybVar;
         float O = bm.O(1.0f);
         float O2 = bm.O(0.33333334f);
         this.n = O;
@@ -70,11 +70,11 @@ public class xm0 implements um0 {
         if (wm0Var == null) {
             return 0;
         }
-        yxb yxbVar = this.a;
-        if ((yxbVar instanceof s83) || (yxbVar == null ? cyb.I.o() : yxbVar.a())) {
+        ayb aybVar = this.a;
+        if ((aybVar instanceof s83) || (aybVar == null ? eyb.I.o() : aybVar.a())) {
             z = true;
         }
-        return wm0Var.m(yxbVar, z);
+        return wm0Var.m(aybVar, z);
     }
 
     public final void b(int i, int i2) {

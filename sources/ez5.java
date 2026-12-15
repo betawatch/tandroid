@@ -1,45 +1,31 @@
 // default package
 
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ez5 implements lc6 {
-    public final /* synthetic */ fz5 a;
+public final /* synthetic */ class ez5 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gz5 b;
 
-    public ez5(fz5 fz5Var) {
-        this.a = fz5Var;
+    public /* synthetic */ ez5(gz5 gz5Var, byte b) {
+        this.a = b;
+        this.b = gz5Var;
     }
 
-    @Override // lc6
-    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
-        int i;
-        yg1 yg1Var = this.a.a.c.Z1;
-        if (yg1Var != null) {
-            TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = new TLRPC.TL_channelAdminLogEvent();
-            TLRPC.TL_channelAdminLogEventActionExportedInviteEdit tL_channelAdminLogEventActionExportedInviteEdit = new TLRPC.TL_channelAdminLogEventActionExportedInviteEdit();
-            tL_channelAdminLogEventActionExportedInviteEdit.new_invite = tL_chatInviteExported;
-            tL_channelAdminLogEventActionExportedInviteEdit.prev_invite = tL_chatInviteExported;
-            tL_channelAdminLogEvent.action = tL_channelAdminLogEventActionExportedInviteEdit;
-            tL_channelAdminLogEvent.date = (int) (System.currentTimeMillis() / 1000);
-            ih1 ih1Var = yg1Var.a;
-            tL_channelAdminLogEvent.user_id = dlc.h(ih1Var.getAccountInstance().a).n;
-            i = ((e) ih1Var).currentAccount;
-            if (new ab7(i, tL_channelAdminLogEvent, ih1Var.p0, ih1Var.o0, ih1Var.f, ih1Var.U, true).U != bc2.y) {
-                ih1Var.P0();
-                ih1Var.F.f();
-                ih1Var.Z0();
-            }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        gz5 gz5Var = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new pj4(gz5Var, tL_error, tLObject, (byte) 28));
+                break;
+            default:
+                bm.f3(new sj5(gz5Var, tL_error, (byte) 15));
+                break;
         }
-    }
-
-    @Override // lc6
-    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override // lc6
-    public final void c(TLObject tLObject) {
     }
 }

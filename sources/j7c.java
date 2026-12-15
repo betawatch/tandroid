@@ -1,241 +1,101 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class j7c extends e {
-    public ValueAnimator E;
-    public float F;
-    public RadialProgressView G;
-    public int H;
-    public final int I;
-    public final aua J;
-    public final gc9 K;
-    public final d3c L;
-    public PorterDuffColorFilter M;
-    public int N;
-    public int O;
-    public boolean P;
-    public dg9 a;
-    public dg9 b;
-    public TextView c;
-    public g7c d;
-    public i7c e;
-    public final ArrayList f;
-    public final ArrayList h;
-    public j09 n;
-    public b64 r;
-    public FrameLayout s;
-    public int w;
-    public final HashSet x;
-    public k7c y;
+public final /* synthetic */ class j7c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k7c b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ int d;
 
-    public j7c(int i) {
-        super(null);
-        this.f = new ArrayList();
-        this.h = new ArrayList();
-        this.x = new HashSet();
-        this.I = bm.M(64.0f);
-        this.J = new aua((Object) this, (byte) 9);
-        this.K = new gc9(this, (byte) 24);
-        this.L = new d3c(this, (byte) 2);
-        this.arguments = d37.j(i, TeXSymbolParser.TYPE_ATTR);
+    public /* synthetic */ j7c(k7c k7cVar, String str, int i, byte b) {
+        this.a = b;
+        this.b = k7cVar;
+        this.c = str;
+        this.d = i;
     }
 
-    public final void a0() {
-        int v0;
-        if (this.c != null && ((v0 = cyb.v0(null, cyb.xi, false)) != this.O || this.P != cyb.I.o())) {
-            this.P = cyb.I.o();
-            this.O = v0;
-            cyb.F1(this.c.getBackground(), v0, false);
-            cyb.F1(this.c.getBackground(), uxb.b(v0), true);
-        }
-        RadialProgressView radialProgressView = this.G;
-        if (radialProgressView != null) {
-            radialProgressView.setProgressColor(cyb.v0(null, cyb.b6, false));
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(cyb.j7));
-        hashSet.add(Integer.valueOf(cyb.zi));
-        hashSet.add(Integer.valueOf(cyb.O7));
-        hashSet.add(Integer.valueOf(cyb.N7));
-        hashSet.add(Integer.valueOf(cyb.M7));
-        hashSet.add(Integer.valueOf(cyb.L7));
-        hashSet.add(Integer.valueOf(cyb.K7));
-        hashSet.add(Integer.valueOf(cyb.J7));
-        hashSet.add(Integer.valueOf(cyb.I7));
-        hashSet.add(Integer.valueOf(cyb.D7));
-        hashSet.add(Integer.valueOf(cyb.s6));
-        hashSet.add(Integer.valueOf(cyb.A6));
-        hashSet.add(Integer.valueOf(cyb.F6));
-        hashSet.add(Integer.valueOf(cyb.U6));
-        hashSet.add(Integer.valueOf(cyb.V6));
-        hashSet.add(Integer.valueOf(cyb.a9));
-        hashSet.add(Integer.valueOf(cyb.g9));
-        hashSet.add(Integer.valueOf(cyb.u8));
-        hashSet.add(Integer.valueOf(cyb.p8));
-        hashSet.add(Integer.valueOf(cyb.n8));
-        hashSet.add(Integer.valueOf(cyb.m8));
-    }
-
-    public final void b0() {
-        try {
-            if (this.a != null) {
-                int v0 = cyb.v0(null, cyb.V6, false);
-                if (this.M == null || this.N != v0) {
-                    this.N = v0;
-                    this.M = new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY);
-                }
-                for (int i = 0; i < this.a.getChildCount(); i++) {
-                    View childAt = this.a.getChildAt(i);
-                    if ((childAt instanceof zla) && (childAt.getBackground() instanceof lp2)) {
-                        cyb.z1(childAt.getBackground(), cyb.v0(null, cyb.U6, false), false);
-                        Drawable drawable = ((lp2) childAt.getBackground()).b;
-                        if (drawable != null) {
-                            drawable.setColorFilter(this.M);
-                        }
-                        childAt.invalidate();
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x0097 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x00a6 A[SYNTHETIC] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                k7c k7cVar = this.b;
+                String str = this.c;
+                int i = this.d;
+                k7cVar.getClass();
+                Utilities.g.b(new j7c(k7cVar, str, i, (byte) 1));
+                break;
+            default:
+                k7c k7cVar2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                l7c l7cVar = k7cVar2.h;
+                ArrayList arrayList = l7cVar.f;
+                String lowerCase = str2.trim().toLowerCase();
+                String str3 = null;
+                if (lowerCase.length() == 0) {
+                    bm.f3(new qla((Object) k7cVar2, i2, (Object) str3, (Object) str3, (byte) 17));
+                    break;
+                } else {
+                    boolean z = false;
+                    String S0 = ii6.D0().S0(lowerCase, true, false);
+                    if (!lowerCase.equals(S0) && S0.length() != 0) {
+                        str3 = S0;
                     }
+                    int i3 = (str3 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i3];
+                    strArr[0] = lowerCase;
+                    if (str3 != null) {
+                        strArr[1] = str3;
+                    }
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    int i4 = 0;
+                    while (i4 < arrayList.size()) {
+                        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i4);
+                        int i5 = z ? 1 : 0;
+                        int i6 = i5;
+                        boolean z2 = z;
+                        while (true) {
+                            if (i5 >= 2) {
+                                break;
+                            }
+                            String K = i5 == 0 ? chat.title : bf2.K(chat, z2);
+                            if (K != null) {
+                                String lowerCase2 = K.toLowerCase();
+                                for (int i7 = z2; i7 < i3; i7++) {
+                                    String str4 = strArr[i7];
+                                    if (lowerCase2.startsWith(str4) || qs9.s(" ", str4, lowerCase2)) {
+                                        i6 = 1;
+                                        if (i6 == 0) {
+                                            arrayList2.add(chat);
+                                            arrayList3.add((String) l7cVar.h.get(i4));
+                                        }
+                                    }
+                                }
+                                if (i6 == 0) {
+                                }
+                            }
+                            i5++;
+                            z2 = 0;
+                        }
+                        i4++;
+                        z = false;
+                    }
+                    bm.f3(new qla((Object) k7cVar2, i2, (Object) arrayList2, (Object) arrayList3, (byte) 17));
+                    break;
                 }
-            }
-        } catch (Exception e) {
-            bg4.g(e, true);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.H = this.arguments.getInt(TeXSymbolParser.TYPE_ATTR, 0);
-        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setTitle(hi6.M0(2131748696, null));
-        this.actionBar.setActionBarMenuOnItemClick(new ow8(this, (byte) 21));
-        t7 a = this.actionBar.x().a(0, R.drawable.outline_header_search);
-        a.N();
-        a.I = new e7c(this);
-        a.setContentDescription(hi6.M0(2131745476, null));
-        a.setSearchFieldHint(hi6.M0(2131745476, null));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        dg9 dg9Var = new dg9(context, null);
-        this.a = dg9Var;
-        dg9Var.setLayoutManager(new nb6());
-        dg9 dg9Var2 = this.a;
-        g7c g7cVar = new g7c(this);
-        this.d = g7cVar;
-        dg9Var2.setAdapter(g7cVar);
-        this.a.setClipToPadding(false);
-        dg9 dg9Var3 = this.a;
-        gc9 gc9Var = this.K;
-        dg9Var3.setOnItemClickListener(gc9Var);
-        dg9 dg9Var4 = this.a;
-        d3c d3cVar = this.L;
-        dg9Var4.setOnItemLongClickListener(d3cVar);
-        dg9 dg9Var5 = new dg9(context, null);
-        this.b = dg9Var5;
-        dg9Var5.setLayoutManager(new nb6());
-        dg9 dg9Var6 = this.b;
-        i7c i7cVar = new i7c(this);
-        this.e = i7cVar;
-        dg9Var6.setAdapter(i7cVar);
-        this.b.setOnItemClickListener(gc9Var);
-        this.b.setOnItemLongClickListener(d3cVar);
-        this.b.setOnScrollListener(new n8b(this, (byte) 7));
-        b64 b64Var = new b64(context, null);
-        this.r = b64Var;
-        b64Var.setShowAtCenter(true);
-        this.r.setText(hi6.M0(2131747813, null));
-        this.r.c();
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        this.G = radialProgressView;
-        frameLayout.addView(radialProgressView, h3f.c(-2.0f, -2));
-        this.d.E();
-        this.G.setVisibility(8);
-        frameLayout.addView(this.a);
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.s = frameLayout2;
-        frameLayout2.addView(this.b);
-        this.s.addView(this.r);
-        this.s.setVisibility(8);
-        frameLayout.addView(this.s);
-        this.d.f();
-        this.F = 0.0f;
-        bm.g3(this.J, 500L);
-        getConnectionsManager().sendRequest(new TLRPC.TL_channels_getInactiveChannels(), new uv9(this, (byte) 15));
-        View view = this.fragmentView;
-        int i = cyb.X5;
-        ezb.h(i, null, view);
-        j09 j09Var = new j09(context, (byte) 17);
-        this.n = j09Var;
-        j09Var.setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        ezb.X(textView, cyb.Bi, null);
-        this.c.setGravity(17);
-        this.c.setTextSize(1, 14.0f);
-        this.c.setTypeface(bm.o());
-        this.c.setBackground(uxb.f(cyb.xi, 4.0f));
-        frameLayout.addView(this.n, h3f.e(-1, 64, 80));
-        ezb.h(i, null, this.n);
-        this.n.addView(this.c, h3f.d(-1, -1.0f, 0, 16.0f, 12.0f, 16.0f, 12.0f));
-        this.n.setVisibility(8);
-        this.c.setOnClickListener(new mra(this, (byte) 24));
-        return this.fragmentView;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        b20 b20Var = new b20(this, (byte) 23);
-        arrayList.add(new gzb(this.actionBar, TLObject.FLAG_27, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.w8));
-        arrayList.add(new gzb(this.actionBar, 67108864, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.x8));
-        int i = cyb.Ji;
-        arrayList.add(new gzb(this.a, 4, new Class[]{jj5.class}, new String[]{"textView"}, (Drawable[]) null, (fzb) null, i));
-        int i2 = cyb.c7;
-        arrayList.add(new gzb(this.a, 4, new Class[]{jj5.class}, new String[]{"checkBox"}, (Drawable[]) null, (fzb) null, i2));
-        int i3 = cyb.d7;
-        arrayList.add(new gzb(this.a, 4, new Class[]{jj5.class}, new String[]{"checkBox"}, (Drawable[]) null, (fzb) null, i3));
-        int i4 = cyb.e7;
-        arrayList.add(new gzb(this.a, 4, new Class[]{jj5.class}, new String[]{"checkBox"}, (Drawable[]) null, (fzb) null, i4));
-        arrayList.add(new gzb(this.b, 4, new Class[]{jj5.class}, new String[]{"textView"}, (Drawable[]) null, (fzb) null, i));
-        arrayList.add(new gzb(this.b, 4, new Class[]{jj5.class}, new String[]{"checkBox"}, (Drawable[]) null, (fzb) null, i2));
-        arrayList.add(new gzb(this.b, 4, new Class[]{jj5.class}, new String[]{"checkBox"}, (Drawable[]) null, (fzb) null, i3));
-        arrayList.add(new gzb(this.b, 4, new Class[]{jj5.class}, new String[]{"checkBox"}, (Drawable[]) null, (fzb) null, i4));
-        arrayList.add(new gzb(this.r, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.W6));
-        arrayList.add(new gzb(this.c, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, cyb.xi));
-        arrayList.add(new gzb(this.c, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, cyb.zi));
-        return arrayList;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
-        try {
-            super.onThemeColorsChanged();
-            a0();
-            b0();
-        } catch (Exception e) {
-            bg4.g(e, true);
+                break;
         }
     }
 }

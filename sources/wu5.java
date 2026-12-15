@@ -1,17 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class wu5 extends v2 {
-    public final yu5 d;
-
-    public wu5(yu5 yu5Var, int i) {
-        super(yu5Var.size(), i);
-        this.d = yu5Var;
+public final class wu5 extends ru5 {
+    @Override // su5
+    public final su5 a(Object obj) {
+        c(obj);
+        return this;
     }
 
-    @Override // v2
-    public final Object a(int i) {
-        return this.d.get(i);
+    public final ji9 f() {
+        this.c = true;
+        return zu5.o(this.b, this.a);
     }
 }

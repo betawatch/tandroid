@@ -4,7 +4,7 @@ import android.os.Bundle;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ts2 {
     public final /* synthetic */ byte a;
@@ -50,8 +50,8 @@ public final /* synthetic */ class ts2 {
                 }
                 break;
             default:
-                ft4 ft4Var = (ft4) ((gt4) at2Var).K.a;
-                ft4Var.d.b(ft4Var, ft4Var, null);
+                gt4 gt4Var = (gt4) ((ht4) at2Var).K.a;
+                gt4Var.d.b(gt4Var, gt4Var, null);
                 break;
         }
     }

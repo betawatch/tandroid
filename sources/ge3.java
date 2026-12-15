@@ -10,14 +10,14 @@ import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class ge3 implements dh6 {
+public final class ge3 implements eh6 {
     public final Uri a;
     public final HashSet b;
-    public final v37 c;
+    public final w37 c;
     public final ca3 d;
-    public on5 e;
+    public pn5 e;
     public long f;
     public long h;
     public long n;
@@ -33,33 +33,33 @@ public final class ge3 implements dh6 {
         HashSet hashSet = new HashSet();
         this.b = hashSet;
         hashSet.add(str);
-        this.c = new v37("DefaultHlsPlaylistTracker:MediaPlaylist");
+        this.c = new w37("DefaultHlsPlaylistTracker:MediaPlaylist");
         this.d = ((aa3) ie3Var.a.a).createDataSource();
     }
 
     public final Uri a() {
-        on5 on5Var = this.e;
+        pn5 pn5Var = this.e;
         Uri uri = this.a;
-        if (on5Var != null) {
-            nn5 nn5Var = on5Var.v;
-            if (nn5Var.a != -9223372036854775807L || nn5Var.e) {
+        if (pn5Var != null) {
+            on5 on5Var = pn5Var.v;
+            if (on5Var.a != -9223372036854775807L || on5Var.e) {
                 Uri.Builder buildUpon = uri.buildUpon();
-                on5 on5Var2 = this.e;
-                if (on5Var2.v.e) {
-                    buildUpon.appendQueryParameter("_HLS_msn", String.valueOf(on5Var2.k + on5Var2.r.size()));
-                    on5 on5Var3 = this.e;
-                    if (on5Var3.n != -9223372036854775807L) {
-                        yu5 yu5Var = on5Var3.s;
-                        int size = yu5Var.size();
-                        if (!yu5Var.isEmpty() && ((jn5) l1f.b(yu5Var)).y) {
+                pn5 pn5Var2 = this.e;
+                if (pn5Var2.v.e) {
+                    buildUpon.appendQueryParameter("_HLS_msn", String.valueOf(pn5Var2.k + pn5Var2.r.size()));
+                    pn5 pn5Var3 = this.e;
+                    if (pn5Var3.n != -9223372036854775807L) {
+                        zu5 zu5Var = pn5Var3.s;
+                        int size = zu5Var.size();
+                        if (!zu5Var.isEmpty() && ((kn5) n1f.b(zu5Var)).y) {
                             size--;
                         }
                         buildUpon.appendQueryParameter("_HLS_part", String.valueOf(size));
                     }
                 }
-                nn5 nn5Var2 = this.e.v;
-                if (nn5Var2.a != -9223372036854775807L) {
-                    buildUpon.appendQueryParameter("_HLS_skip", nn5Var2.b ? "v2" : "YES");
+                on5 on5Var2 = this.e.v;
+                if (on5Var2.a != -9223372036854775807L) {
+                    buildUpon.appendQueryParameter("_HLS_skip", on5Var2.b ? "v2" : "YES");
                 }
                 return buildUpon.build();
             }
@@ -69,13 +69,13 @@ public final class ge3 implements dh6 {
 
     public final void b(Uri uri) {
         ie3 ie3Var = this.y;
-        w68 a = ie3Var.b.a(ie3Var.w, this.e);
+        x68 a = ie3Var.b.a(ie3Var.w, this.e);
         Map map = Collections.EMPTY_MAP;
-        k7f.l(uri, "The uri must be set.");
-        zha zhaVar = new zha(this.d, new ia3(uri, 1, null, map, 0L, -1L, null, 1), a);
-        dn5 dn5Var = ie3Var.y;
+        m7f.l(uri, "The uri must be set.");
+        aia aiaVar = new aia(this.d, new ia3(uri, 1, null, map, 0L, -1L, null, 1), a);
+        en5 en5Var = ie3Var.y;
         String str = null;
-        if (dn5Var != null && dn5Var.k) {
+        if (en5Var != null && en5Var.k) {
             he3 he3Var = (he3) ie3Var.d.get(this.a);
             HashSet hashSet = this.b;
             if (he3Var != null) {
@@ -84,11 +84,11 @@ public final class ge3 implements dh6 {
                     str = str2;
                 }
             }
-            str = (String) l1f.a(hashSet, null);
+            str = (String) n1f.a(hashSet, null);
         }
-        zhaVar.b = str;
-        x68 x68Var = new x68(zhaVar);
-        this.c.s0(x68Var, this, ie3Var.c.v3(x68Var.c));
+        aiaVar.b = str;
+        y68 y68Var = new y68(aiaVar);
+        this.c.s0(y68Var, this, ie3Var.c.v3(y68Var.c));
     }
 
     public final void c(Uri uri) {
@@ -96,8 +96,8 @@ public final class ge3 implements dh6 {
         if (this.s) {
             return;
         }
-        v37 v37Var = this.c;
-        if (v37Var.Y() || v37Var.T()) {
+        w37 w37Var = this.c;
+        if (w37Var.Y() || w37Var.T()) {
             return;
         }
         long elapsedRealtime = SystemClock.elapsedRealtime();
@@ -128,113 +128,113 @@ public final class ge3 implements dh6 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void d(on5 on5Var, bh6 bh6Var) {
+    public final void d(pn5 pn5Var, ch6 ch6Var) {
         boolean z;
         boolean z2;
         long j;
-        yu5 yu5Var;
+        zu5 zu5Var;
         long j2;
         long j3;
         int i;
-        on5 on5Var2;
+        pn5 pn5Var2;
         ?? r1;
         in2 in2Var;
         boolean z3;
-        nn5 nn5Var;
+        on5 on5Var;
         int size;
         int size2;
         int size3;
-        boolean z4 = on5Var.o;
-        yu5 yu5Var2 = on5Var.r;
-        long j4 = on5Var.k;
-        on5 on5Var3 = this.e;
+        boolean z4 = pn5Var.o;
+        zu5 zu5Var2 = pn5Var.r;
+        long j4 = pn5Var.k;
+        pn5 pn5Var3 = this.e;
         long elapsedRealtime = SystemClock.elapsedRealtime();
         this.f = elapsedRealtime;
         ie3 ie3Var = this.y;
         CopyOnWriteArrayList copyOnWriteArrayList = ie3Var.e;
-        if (on5Var3 != null) {
-            long j5 = on5Var3.k;
-            if (j4 <= j5 && (j4 < j5 || ((size = yu5Var2.size() - on5Var3.r.size()) == 0 ? !((size2 = on5Var.s.size()) > (size3 = on5Var3.s.size()) || (size2 == size3 && z4 && !on5Var3.o)) : size <= 0))) {
+        if (pn5Var3 != null) {
+            long j5 = pn5Var3.k;
+            if (j4 <= j5 && (j4 < j5 || ((size = zu5Var2.size() - pn5Var3.r.size()) == 0 ? !((size2 = pn5Var.s.size()) > (size3 = pn5Var3.s.size()) || (size2 == size3 && z4 && !pn5Var3.o)) : size <= 0))) {
                 z = false;
-                yu5 yu5Var3 = on5Var.r;
+                zu5 zu5Var3 = pn5Var.r;
                 long j6 = 0;
                 if (!z) {
                     z2 = true;
-                    if (on5Var.p) {
-                        j = on5Var.h;
-                        yu5Var = yu5Var2;
+                    if (pn5Var.p) {
+                        j = pn5Var.h;
+                        zu5Var = zu5Var2;
                     } else {
-                        on5 on5Var4 = ie3Var.J;
-                        j = on5Var4 != null ? on5Var4.h : 0L;
-                        yu5Var = yu5Var2;
-                        if (on5Var3 != null) {
-                            long j7 = on5Var3.h;
-                            long j8 = on5Var3.k;
-                            yu5 yu5Var4 = on5Var3.r;
-                            int size4 = yu5Var4.size();
+                        pn5 pn5Var4 = ie3Var.J;
+                        j = pn5Var4 != null ? pn5Var4.h : 0L;
+                        zu5Var = zu5Var2;
+                        if (pn5Var3 != null) {
+                            long j7 = pn5Var3.h;
+                            long j8 = pn5Var3.k;
+                            zu5 zu5Var4 = pn5Var3.r;
+                            int size4 = zu5Var4.size();
                             j2 = j4;
                             int i2 = (int) (j2 - j8);
-                            ln5 ln5Var = i2 < yu5Var4.size() ? (ln5) yu5Var4.get(i2) : null;
-                            if (ln5Var != null) {
-                                j3 = ln5Var.e;
+                            mn5 mn5Var = i2 < zu5Var4.size() ? (mn5) zu5Var4.get(i2) : null;
+                            if (mn5Var != null) {
+                                j3 = mn5Var.e;
                             } else {
                                 if (size4 == j2 - j8) {
-                                    j3 = on5Var3.u;
+                                    j3 = pn5Var3.u;
                                 }
                                 long j9 = j;
-                                if (on5Var.i) {
-                                    i = on5Var.j;
+                                if (pn5Var.i) {
+                                    i = pn5Var.j;
                                 } else {
-                                    on5 on5Var5 = ie3Var.J;
-                                    i = on5Var5 != null ? on5Var5.j : 0;
-                                    if (on5Var3 != null) {
-                                        int i3 = (int) (j2 - on5Var3.k);
-                                        yu5 yu5Var5 = on5Var3.r;
-                                        ln5 ln5Var2 = i3 < yu5Var5.size() ? (ln5) yu5Var5.get(i3) : null;
-                                        if (ln5Var2 != null) {
-                                            i = (on5Var3.j + ln5Var2.d) - ((ln5) yu5Var3.get(0)).d;
+                                    pn5 pn5Var5 = ie3Var.J;
+                                    i = pn5Var5 != null ? pn5Var5.j : 0;
+                                    if (pn5Var3 != null) {
+                                        int i3 = (int) (j2 - pn5Var3.k);
+                                        zu5 zu5Var5 = pn5Var3.r;
+                                        mn5 mn5Var2 = i3 < zu5Var5.size() ? (mn5) zu5Var5.get(i3) : null;
+                                        if (mn5Var2 != null) {
+                                            i = (pn5Var3.j + mn5Var2.d) - ((mn5) zu5Var3.get(0)).d;
                                         }
                                     }
                                 }
                                 r1 = 0;
-                                on5Var2 = new on5(on5Var.d, on5Var.a, on5Var.b, on5Var.e, on5Var.g, j9, true, i, on5Var.k, on5Var.l, on5Var.m, on5Var.n, on5Var.c, on5Var.o, on5Var.p, on5Var.q, yu5Var3, on5Var.s, on5Var.v, on5Var.t, on5Var.w, on5Var.x);
+                                pn5Var2 = new pn5(pn5Var.d, pn5Var.a, pn5Var.b, pn5Var.e, pn5Var.g, j9, true, i, pn5Var.k, pn5Var.l, pn5Var.m, pn5Var.n, pn5Var.c, pn5Var.o, pn5Var.p, pn5Var.q, zu5Var3, pn5Var.s, pn5Var.v, pn5Var.t, pn5Var.w, pn5Var.x);
                             }
                             j = j7 + j3;
                             long j92 = j;
-                            if (on5Var.i) {
+                            if (pn5Var.i) {
                             }
                             r1 = 0;
-                            on5Var2 = new on5(on5Var.d, on5Var.a, on5Var.b, on5Var.e, on5Var.g, j92, true, i, on5Var.k, on5Var.l, on5Var.m, on5Var.n, on5Var.c, on5Var.o, on5Var.p, on5Var.q, yu5Var3, on5Var.s, on5Var.v, on5Var.t, on5Var.w, on5Var.x);
+                            pn5Var2 = new pn5(pn5Var.d, pn5Var.a, pn5Var.b, pn5Var.e, pn5Var.g, j92, true, i, pn5Var.k, pn5Var.l, pn5Var.m, pn5Var.n, pn5Var.c, pn5Var.o, pn5Var.p, pn5Var.q, zu5Var3, pn5Var.s, pn5Var.v, pn5Var.t, pn5Var.w, pn5Var.x);
                         }
                     }
                     j2 = j4;
                     long j922 = j;
-                    if (on5Var.i) {
+                    if (pn5Var.i) {
                     }
                     r1 = 0;
-                    on5Var2 = new on5(on5Var.d, on5Var.a, on5Var.b, on5Var.e, on5Var.g, j922, true, i, on5Var.k, on5Var.l, on5Var.m, on5Var.n, on5Var.c, on5Var.o, on5Var.p, on5Var.q, yu5Var3, on5Var.s, on5Var.v, on5Var.t, on5Var.w, on5Var.x);
+                    pn5Var2 = new pn5(pn5Var.d, pn5Var.a, pn5Var.b, pn5Var.e, pn5Var.g, j922, true, i, pn5Var.k, pn5Var.l, pn5Var.m, pn5Var.n, pn5Var.c, pn5Var.o, pn5Var.p, pn5Var.q, zu5Var3, pn5Var.s, pn5Var.v, pn5Var.t, pn5Var.w, pn5Var.x);
                 } else if (!z4) {
                     z2 = true;
-                    yu5Var = yu5Var2;
+                    zu5Var = zu5Var2;
                     j2 = j4;
-                    on5Var2 = on5Var3;
+                    pn5Var2 = pn5Var3;
                     r1 = 0;
-                } else if (on5Var3.o) {
-                    yu5Var = yu5Var2;
+                } else if (pn5Var3.o) {
+                    zu5Var = zu5Var2;
                     j2 = j4;
-                    on5Var2 = on5Var3;
+                    pn5Var2 = pn5Var3;
                     r1 = 0;
                     z2 = true;
                 } else {
                     z2 = true;
-                    yu5Var = yu5Var2;
-                    on5Var2 = new on5(on5Var3.d, on5Var3.a, on5Var3.b, on5Var3.e, on5Var3.g, on5Var3.h, on5Var3.i, on5Var3.j, on5Var3.k, on5Var3.l, on5Var3.m, on5Var3.n, on5Var3.c, true, on5Var3.p, on5Var3.q, on5Var3.r, on5Var3.s, on5Var3.v, on5Var3.t, on5Var3.w, on5Var3.x);
+                    zu5Var = zu5Var2;
+                    pn5Var2 = new pn5(pn5Var3.d, pn5Var3.a, pn5Var3.b, pn5Var3.e, pn5Var3.g, pn5Var3.h, pn5Var3.i, pn5Var3.j, pn5Var3.k, pn5Var3.l, pn5Var3.m, pn5Var3.n, pn5Var3.c, true, pn5Var3.p, pn5Var3.q, pn5Var3.r, pn5Var3.s, pn5Var3.v, pn5Var3.t, pn5Var3.w, pn5Var3.x);
                     r1 = 0;
                     j2 = j4;
                 }
-                this.e = on5Var2;
+                this.e = pn5Var2;
                 Uri uri = this.a;
-                if (on5Var2 == on5Var3) {
+                if (pn5Var2 == pn5Var3) {
                     this.w = r1;
                     this.h = elapsedRealtime;
                     if (uri.equals(ie3Var.K)) {
@@ -243,24 +243,24 @@ public final class ge3 implements dh6 {
                     }
                     if (uri.equals(ie3Var.I)) {
                         if (ie3Var.J == null) {
-                            ie3Var.L = !on5Var2.o;
-                            ie3Var.M = on5Var2.h;
+                            ie3Var.L = !pn5Var2.o;
+                            ie3Var.M = pn5Var2.h;
                         }
-                        ie3Var.J = on5Var2;
-                        ie3Var.r.v(on5Var2);
+                        ie3Var.J = pn5Var2;
+                        ie3Var.r.v(pn5Var2);
                     }
                     Iterator it = copyOnWriteArrayList.iterator();
                     while (it.hasNext()) {
-                        ((xn5) it.next()).a();
+                        ((yn5) it.next()).a();
                     }
-                } else if (!on5Var2.o) {
-                    long size5 = j2 + yu5Var.size();
-                    on5 on5Var6 = this.e;
-                    if (size5 < on5Var6.k) {
+                } else if (!pn5Var2.o) {
+                    long size5 = j2 + zu5Var.size();
+                    pn5 pn5Var6 = this.e;
+                    if (size5 < pn5Var6.k) {
                         in2Var = new in2();
                         z3 = z2;
                     } else {
-                        in2Var = ((double) (elapsedRealtime - this.h)) > ((double) nmc.i0(on5Var6.m)) * 3.5d ? new in2() : r1;
+                        in2Var = ((double) (elapsedRealtime - this.h)) > ((double) pmc.i0(pn5Var6.m)) * 3.5d ? new in2() : r1;
                         z3 = false;
                     }
                     if (in2Var != null) {
@@ -268,23 +268,23 @@ public final class ge3 implements dh6 {
                         qd qdVar = new qd((Object) in2Var, z2 ? 1 : 0, (byte) 8);
                         Iterator it2 = copyOnWriteArrayList.iterator();
                         while (it2.hasNext()) {
-                            ((xn5) it2.next()).b(uri, qdVar, z3);
+                            ((yn5) it2.next()).b(uri, qdVar, z3);
                         }
                     }
                 }
-                on5 on5Var7 = this.e;
-                nn5Var = on5Var7.v;
-                long j10 = on5Var7.m;
-                if (!nn5Var.e) {
-                    if (on5Var7 == on5Var3) {
-                        long j11 = on5Var7.n;
+                pn5 pn5Var7 = this.e;
+                on5Var = pn5Var7.v;
+                long j10 = pn5Var7.m;
+                if (!on5Var.e) {
+                    if (pn5Var7 == pn5Var3) {
+                        long j11 = pn5Var7.n;
                         if (j11 != -9223372036854775807L) {
                             j6 = j11 / 2;
                         } else {
                             j10 /= 2;
                         }
                     }
-                    this.n = (nmc.i0(j6) + elapsedRealtime) - bh6Var.f;
+                    this.n = (pmc.i0(j6) + elapsedRealtime) - ch6Var.f;
                     if (this.e.o) {
                         return;
                     }
@@ -294,131 +294,131 @@ public final class ge3 implements dh6 {
                     }
                     return;
                 }
-                if (on5Var7 == on5Var3) {
+                if (pn5Var7 == pn5Var3) {
                     j10 /= 2;
                 }
                 j6 = j10;
-                this.n = (nmc.i0(j6) + elapsedRealtime) - bh6Var.f;
+                this.n = (pmc.i0(j6) + elapsedRealtime) - ch6Var.f;
                 if (this.e.o) {
                 }
             }
         }
         z = true;
-        yu5 yu5Var32 = on5Var.r;
+        zu5 zu5Var32 = pn5Var.r;
         long j62 = 0;
         if (!z) {
         }
-        this.e = on5Var2;
+        this.e = pn5Var2;
         Uri uri2 = this.a;
-        if (on5Var2 == on5Var3) {
+        if (pn5Var2 == pn5Var3) {
         }
-        on5 on5Var72 = this.e;
-        nn5Var = on5Var72.v;
-        long j102 = on5Var72.m;
-        if (!nn5Var.e) {
+        pn5 pn5Var72 = this.e;
+        on5Var = pn5Var72.v;
+        long j102 = pn5Var72.m;
+        if (!on5Var.e) {
         }
         j62 = j102;
-        this.n = (nmc.i0(j62) + elapsedRealtime) - bh6Var.f;
+        this.n = (pmc.i0(j62) + elapsedRealtime) - ch6Var.f;
         if (this.e.o) {
         }
     }
 
-    @Override // dh6
-    public final void i(gh6 gh6Var, long j, long j2, boolean z) {
-        x68 x68Var = (x68) gh6Var;
-        ah6 ah6Var = new ah6(x68Var.a, x68Var.b, j);
-        xbb xbbVar = x68Var.d;
-        ah6Var.d = xbbVar.c;
-        ah6Var.e = xbbVar.d;
-        ah6Var.f = j2;
-        ah6Var.g = xbbVar.b;
-        bh6 bh6Var = new bh6(ah6Var);
+    @Override // eh6
+    public final void i(hh6 hh6Var, long j, long j2, boolean z) {
+        y68 y68Var = (y68) hh6Var;
+        bh6 bh6Var = new bh6(y68Var.a, y68Var.b, j);
+        ybb ybbVar = y68Var.d;
+        bh6Var.d = ybbVar.c;
+        bh6Var.e = ybbVar.d;
+        bh6Var.f = j2;
+        bh6Var.g = ybbVar.b;
+        ch6 ch6Var = new ch6(bh6Var);
         ie3 ie3Var = this.y;
         ie3Var.c.getClass();
-        ie3Var.f.o(bh6Var, 4, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
+        ie3Var.f.o(ch6Var, 4, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
     }
 
-    @Override // dh6
-    public final void l(gh6 gh6Var, long j, long j2) {
-        x68 x68Var = (x68) gh6Var;
-        tn5 tn5Var = (tn5) x68Var.f;
-        ah6 ah6Var = new ah6(x68Var.a, x68Var.b, j);
-        xbb xbbVar = x68Var.d;
-        ah6Var.d = xbbVar.c;
-        ah6Var.e = xbbVar.d;
-        ah6Var.f = j2;
-        ah6Var.g = xbbVar.b;
-        bh6 bh6Var = new bh6(ah6Var);
-        if (tn5Var instanceof on5) {
-            d((on5) tn5Var, bh6Var);
-            this.y.f.p(bh6Var, 4);
+    @Override // eh6
+    public final void l(hh6 hh6Var, long j, long j2) {
+        y68 y68Var = (y68) hh6Var;
+        un5 un5Var = (un5) y68Var.f;
+        bh6 bh6Var = new bh6(y68Var.a, y68Var.b, j);
+        ybb ybbVar = y68Var.d;
+        bh6Var.d = ybbVar.c;
+        bh6Var.e = ybbVar.d;
+        bh6Var.f = j2;
+        bh6Var.g = ybbVar.b;
+        ch6 ch6Var = new ch6(bh6Var);
+        if (un5Var instanceof pn5) {
+            d((pn5) un5Var, ch6Var);
+            this.y.f.p(ch6Var, 4);
         } else {
-            v68 b = v68.b("Loaded playlist has unexpected type.", null);
+            w68 b = w68.b("Loaded playlist has unexpected type.", null);
             this.w = b;
-            this.y.f.s(bh6Var, 4, b, true);
+            this.y.f.s(ch6Var, 4, b, true);
         }
         this.y.c.getClass();
     }
 
-    @Override // dh6
-    public final void r(gh6 gh6Var, long j, long j2, int i) {
-        x68 x68Var = (x68) gh6Var;
-        ah6 ah6Var = new ah6(x68Var.a, x68Var.b, j);
+    @Override // eh6
+    public final void r(hh6 hh6Var, long j, long j2, int i) {
+        y68 y68Var = (y68) hh6Var;
+        bh6 bh6Var = new bh6(y68Var.a, y68Var.b, j);
         if (i != 0) {
-            xbb xbbVar = x68Var.d;
-            ah6Var.d = xbbVar.c;
-            ah6Var.e = xbbVar.d;
-            ah6Var.f = j2;
-            ah6Var.g = xbbVar.b;
+            ybb ybbVar = y68Var.d;
+            bh6Var.d = ybbVar.c;
+            bh6Var.e = ybbVar.d;
+            bh6Var.f = j2;
+            bh6Var.g = ybbVar.b;
         }
-        this.y.f.u(new bh6(ah6Var), x68Var.c, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L, i);
+        this.y.f.u(new ch6(bh6Var), y68Var.c, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L, i);
     }
 
-    @Override // dh6
-    public final eh6 z(gh6 gh6Var, long j, long j2, IOException iOException, int i) {
-        x68 x68Var = (x68) gh6Var;
-        eh6 eh6Var = v37.y;
-        long j3 = x68Var.a;
-        byte b = x68Var.c;
-        ah6 ah6Var = new ah6(j3, x68Var.b, j);
-        xbb xbbVar = x68Var.d;
-        ah6Var.d = xbbVar.c;
-        ah6Var.e = xbbVar.d;
-        ah6Var.f = j2;
-        ah6Var.g = xbbVar.b;
-        bh6 bh6Var = new bh6(ah6Var);
-        boolean z = xbbVar.c.getQueryParameter("_HLS_msn") != null;
-        boolean z2 = iOException instanceof un5;
+    @Override // eh6
+    public final fh6 z(hh6 hh6Var, long j, long j2, IOException iOException, int i) {
+        y68 y68Var = (y68) hh6Var;
+        fh6 fh6Var = w37.y;
+        long j3 = y68Var.a;
+        byte b = y68Var.c;
+        bh6 bh6Var = new bh6(j3, y68Var.b, j);
+        ybb ybbVar = y68Var.d;
+        bh6Var.d = ybbVar.c;
+        bh6Var.e = ybbVar.d;
+        bh6Var.f = j2;
+        bh6Var.g = ybbVar.b;
+        ch6 ch6Var = new ch6(bh6Var);
+        boolean z = ybbVar.c.getQueryParameter("_HLS_msn") != null;
+        boolean z2 = iOException instanceof vn5;
         Uri uri = this.a;
         ie3 ie3Var = this.y;
         if (z || z2) {
-            int i2 = iOException instanceof wo5 ? ((wo5) iOException).c : ConnectionsManager.DEFAULT_DATACENTER_ID;
+            int i2 = iOException instanceof xo5 ? ((xo5) iOException).c : ConnectionsManager.DEFAULT_DATACENTER_ID;
             if (z2 || i2 == 400 || i2 == 503) {
                 this.n = SystemClock.elapsedRealtime();
                 c(uri);
                 kq kqVar = ie3Var.f;
-                String str = nmc.a;
-                kqVar.s(bh6Var, b, iOException, true);
-                return eh6Var;
+                String str = pmc.a;
+                kqVar.s(ch6Var, b, iOException, true);
+                return fh6Var;
             }
         }
         qd qdVar = new qd((Object) iOException, i, (byte) 8);
         Iterator it = ie3Var.e.iterator();
         boolean z3 = false;
         while (it.hasNext()) {
-            z3 |= !((xn5) it.next()).b(uri, qdVar, false);
+            z3 |= !((yn5) it.next()).b(uri, qdVar, false);
         }
-        yhf yhfVar = ie3Var.c;
+        aif aifVar = ie3Var.c;
         if (z3) {
-            yhfVar.getClass();
-            long w3 = yhf.w3(qdVar);
-            eh6Var = w3 != -9223372036854775807L ? new eh6(0, w3) : v37.E;
+            aifVar.getClass();
+            long w3 = aif.w3(qdVar);
+            fh6Var = w3 != -9223372036854775807L ? new fh6(0, w3) : w37.E;
         }
-        boolean a = eh6Var.a();
-        ie3Var.f.s(bh6Var, b, iOException, !a);
+        boolean a = fh6Var.a();
+        ie3Var.f.s(ch6Var, b, iOException, !a);
         if (!a) {
-            yhfVar.getClass();
+            aifVar.getClass();
         }
-        return eh6Var;
+        return fh6Var;
     }
 }

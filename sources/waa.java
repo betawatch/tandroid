@@ -1,18 +1,16 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class waa implements View.OnLayoutChangeListener {
-    public final /* synthetic */ aba a;
+public final class waa extends ve3 {
+    public final /* synthetic */ bba F;
 
-    public waa(aba abaVar) {
-        this.a = abaVar;
+    public waa(bba bbaVar) {
+        this.F = bbaVar;
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        this.a.V0();
+    @Override // ve3
+    public final void P(fh9 fh9Var) {
+        this.F.V0();
     }
 }

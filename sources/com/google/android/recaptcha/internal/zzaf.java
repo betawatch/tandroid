@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzaf extends zpb implements gw4 {
+final class zzaf extends dqb implements hw4 {
     int zza;
     final /* synthetic */ zzaj zzb;
     final /* synthetic */ String zzc;
@@ -28,9 +28,9 @@ final class zzaf extends zpb implements gw4 {
         return zzafVar;
     }
 
-    @Override // gw4
+    @Override // hw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzaf) create((l03) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((zzaf) create((l03) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     @Override // yg0
@@ -38,7 +38,7 @@ final class zzaf extends zpb implements gw4 {
         zzxx zzp;
         List list;
         int i = this.zza;
-        a9f.b(obj);
+        c9f.b(obj);
         if (i == 0) {
             l03 l03Var = (l03) this.zze;
             ArrayList arrayList = new ArrayList();
@@ -55,18 +55,18 @@ final class zzaf extends zpb implements gw4 {
             }
             int size = arrayList3.size();
             for (int i2 = 0; i2 < size; i2++) {
-                arrayList2.add(s5e.b(l03Var, new zzae(this.zzd, (zzar) arrayList3.get(i2), str, arrayList, null)));
+                arrayList2.add(u5e.b(l03Var, new zzae(this.zzd, (zzar) arrayList3.get(i2), str, arrayList, null)));
             }
-            r16[] r16VarArr = (r16[]) arrayList2.toArray(new r16[0]);
-            r16[] r16VarArr2 = (r16[]) Arrays.copyOf(r16VarArr, r16VarArr.length);
+            s16[] s16VarArr = (s16[]) arrayList2.toArray(new s16[0]);
+            s16[] s16VarArr2 = (s16[]) Arrays.copyOf(s16VarArr, s16VarArr.length);
             this.zza = 1;
-            Object c = m3e.c(r16VarArr2, this);
+            Object c = o3e.c(s16VarArr2, this);
             m03 m03Var = m03.a;
             if (c == m03Var) {
                 return m03Var;
             }
         }
         zzp = this.zzb.zzp(this.zzc);
-        return new cn9(zzp);
+        return new dn9(zzp);
     }
 }

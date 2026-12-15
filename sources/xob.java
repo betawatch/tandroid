@@ -1,289 +1,162 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.view.ViewGroup;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.io.EOFException;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class xob implements gz2 {
-    public final /* synthetic */ bpb a;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class xob implements fcc {
+    public final fcc a;
+    public final uob b;
+    public wob g;
+    public is4 h;
+    public boolean i;
+    public int d = 0;
+    public int e = 0;
+    public byte[] f = pmc.b;
+    public final t68 c = new t68();
 
-    public xob(bpb bpbVar) {
-        this.a = bpbVar;
+    public xob(fcc fccVar, uob uobVar) {
+        this.a = fccVar;
+        this.b = uobVar;
     }
 
-    @Override // gz2
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // gz2
-    public final boolean B(TLRPC.Document document) {
-        if (this.a.E) {
-            return false;
-        }
-        return dlc.h(dlc.t0).p();
-    }
-
-    @Override // gz2
-    public final String D(boolean z) {
-        return null;
-    }
-
-    @Override // gz2
-    public final void E(TLRPC.Document document) {
-        zob zobVar;
-        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(ab7.U(document));
-        valueOf.setSpan(new bn(document, (Paint.FontMetricsInt) null), 0, valueOf.length(), 33);
-        if (!bm.g(valueOf) || (zobVar = this.a.c) == null) {
+    /* JADX WARN: Removed duplicated region for block: B:17:0x004f  */
+    /* JADX WARN: Removed duplicated region for block: B:19:? A[RETURN, SYNTHETIC] */
+    @Override // fcc
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(long j, int i, int i2, int i3, ecc eccVar) {
+        xob xobVar;
+        int i4;
+        int i5;
+        int i6;
+        wob wobVar;
+        byte[] bArr;
+        vob vobVar;
+        fg fgVar;
+        if (this.g == null) {
+            this.a.a(j, i, i2, i3, eccVar);
             return;
         }
-        m41.b0(zobVar.getParentFragment()).i(hi6.M0(2131751143, null)).j();
-    }
-
-    @Override // gz2
-    public final boolean F() {
-        return false;
-    }
-
-    @Override // gz2
-    public final s06 G(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // gz2
-    public final boolean L() {
-        return false;
-    }
-
-    @Override // gz2
-    public final boolean Q(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // gz2
-    public final Boolean S(TLRPC.Document document) {
-        TLRPC.User f;
-        if (this.a.F || !dlc.h(dlc.t0).p() || (f = dlc.h(dlc.t0).f()) == null) {
-            return null;
+        m7f.e("DRM on subtitles is not supported", eccVar == null);
+        int i7 = (this.e - i3) - i2;
+        try {
+            wobVar = this.g;
+            bArr = this.f;
+            vobVar = vob.c;
+            fgVar = new fg((Object) this, j, i, (byte) 7);
+            xobVar = this;
+            i4 = i2;
+            i5 = i7;
+        } catch (RuntimeException e) {
+            e = e;
+            xobVar = this;
+            i4 = i2;
+            i5 = i7;
         }
-        Long i = rlc.i(f);
-        return Boolean.valueOf(document != null && (i == null || i.longValue() != document.id));
-    }
-
-    @Override // gz2
-    public final boolean T() {
-        return true;
-    }
-
-    @Override // gz2
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // gz2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // gz2
-    public final boolean c() {
-        zob zobVar = this.a.c;
-        if (zobVar == null) {
-            return false;
-        }
-        e parentFragment = zobVar.getParentFragment();
-        if (parentFragment instanceof gw1) {
-            return ((gw1) parentFragment).T7();
-        }
-        return false;
-    }
-
-    @Override // gz2
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override // gz2
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // gz2
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // gz2
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override // gz2
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // gz2
-    public final boolean j() {
-        return false;
-    }
-
-    @Override // gz2
-    public final boolean k(int i) {
-        zob zobVar = this.a.c;
-        if (zobVar == null) {
-            return false;
-        }
-        e parentFragment = zobVar.getParentFragment();
-        if (!(parentFragment instanceof gw1)) {
-            return false;
-        }
-        gw1 gw1Var = (gw1) parentFragment;
-        if (!gw1Var.M4()) {
-            return false;
-        }
-        if (dlc.h(dlc.t0).p()) {
-            return true;
-        }
-        return gw1Var.h() != null && rlc.D(gw1Var.h());
-    }
-
-    @Override // gz2
-    public final boolean o() {
-        return false;
-    }
-
-    @Override // gz2
-    public final void s(TLRPC.Document document) {
-        TLRPC.EmojiStatus emojiStatus;
-        bpb bpbVar = this.a;
-        yxb yxbVar = bpbVar.b;
-        if (document == null) {
-            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
-        } else {
-            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-            tL_emojiStatus.document_id = document.id;
-            emojiStatus = tL_emojiStatus;
-        }
-        TLRPC.User f = dlc.h(dlc.t0).f();
-        Object tL_emojiStatusEmpty = f == null ? new TLRPC.TL_emojiStatusEmpty() : f.emoji_status;
-        lj7.s1(bpbVar.a).w5(emojiStatus, null);
-        seb sebVar = new seb((Object) this, tL_emojiStatusEmpty, (byte) 29);
-        zob zobVar = bpbVar.c;
-        e parentFragment = zobVar == null ? null : zobVar.getParentFragment();
-        if (parentFragment != null) {
-            if (document != null) {
-                m41.b0(parentFragment).r(document, hi6.M0(2131745179, null), hi6.M0(2131743443, null), sebVar).j();
-                return;
+        try {
+            wobVar.m(bArr, i5, i4, vobVar, fgVar);
+        } catch (RuntimeException e2) {
+            e = e2;
+            RuntimeException runtimeException = e;
+            if (!xobVar.i) {
+                throw runtimeException;
             }
-            w31 w31Var = new w31(bpbVar.getContext(), yxbVar);
-            w31Var.b.setText(hi6.M0(2131745929, null));
-            w31Var.a.setImageResource(R.drawable.msg_settings_premium);
-            c41 c41Var = new c41(yxbVar, bpbVar.getContext(), true);
-            c41Var.b = sebVar;
-            w31Var.setButton(c41Var);
-            e41.g(parentFragment, w31Var, 1500).j();
-        }
-    }
-
-    @Override // gz2
-    public final boolean u() {
-        return true;
-    }
-
-    @Override // gz2
-    public final ab7 x() {
-        return null;
-    }
-
-    @Override // gz2
-    public final boolean y() {
-        return false;
-    }
-
-    @Override // gz2
-    public final void z(TLRPC.Document document) {
-        bpb bpbVar = this.a;
-        zob zobVar = bpbVar.c;
-        if (zobVar != null) {
-            e parentFragment = zobVar.getParentFragment();
-            if (parentFragment instanceof gw1) {
-                ((gw1) parentFragment).vb(document);
-                bpbVar.c.setFieldText("");
+            lqd.g("SubtitleTranscodingTO", "Parsing subtitles failed, ignoring sample.", runtimeException);
+            i6 = i5 + i4;
+            xobVar.d = i6;
+            if (i6 != xobVar.e) {
             }
         }
+        i6 = i5 + i4;
+        xobVar.d = i6;
+        if (i6 != xobVar.e) {
+            xobVar.d = 0;
+            xobVar.e = 0;
+        }
     }
 
-    @Override // gz2
-    public final void C(TLRPC.Document document) {
+    @Override // fcc
+    public final void b(t68 t68Var, int i, int i2) {
+        if (this.g == null) {
+            this.a.b(t68Var, i, i2);
+            return;
+        }
+        h(i);
+        t68Var.k(this.e, i, this.f);
+        this.e += i;
     }
 
-    @Override // gz2
-    public final void J(jga jgaVar) {
+    @Override // fcc
+    public final int c(u93 u93Var, int i, boolean z) {
+        if (this.g == null) {
+            return this.a.c(u93Var, i, z);
+        }
+        h(i);
+        int read = u93Var.read(this.f, this.e, i);
+        if (read != -1) {
+            this.e += read;
+            return read;
+        }
+        if (z) {
+            return -1;
+        }
+        throw new EOFException();
     }
 
-    @Override // gz2
-    public final void M() {
+    @Override // fcc
+    public final /* synthetic */ void e(int i, t68 t68Var) {
+        l4c.b(this, t68Var, i);
     }
 
-    @Override // gz2
-    public final void O() {
+    @Override // fcc
+    public final int f(u93 u93Var, int i, boolean z) {
+        return c(u93Var, i, z);
     }
 
-    @Override // gz2
-    public final void R(String str) {
+    @Override // fcc
+    public final void g(is4 is4Var) {
+        is4Var.t.getClass();
+        String str = is4Var.t;
+        m7f.f(um7.h(str) == 3);
+        boolean equals = is4Var.equals(this.h);
+        uob uobVar = this.b;
+        if (!equals) {
+            this.h = is4Var;
+            this.g = uobVar.g(is4Var) ? uobVar.p(is4Var) : null;
+        }
+        wob wobVar = this.g;
+        fcc fccVar = this.a;
+        if (wobVar == null) {
+            fccVar.g(is4Var);
+            return;
+        }
+        hs4 a = is4Var.a();
+        a.s = um7.n("application/x-media3-cues");
+        a.k = str;
+        a.x = Long.MAX_VALUE;
+        a.T = uobVar.y(is4Var);
+        l4c.v(a, fccVar);
     }
 
-    @Override // gz2
-    public final void m(String str) {
+    public final void h(int i) {
+        int length = this.f.length;
+        int i2 = this.e;
+        if (length - i2 >= i) {
+            return;
+        }
+        int i3 = i2 - this.d;
+        int max = Math.max(i3 << 1, i + i3);
+        byte[] bArr = this.f;
+        byte[] bArr2 = max <= bArr.length ? bArr : new byte[max];
+        System.arraycopy(bArr, this.d, bArr2, 0, i3);
+        this.d = 0;
+        this.e = i3;
+        this.f = bArr2;
     }
 
-    @Override // gz2
-    public final void n(TLRPC.Document document) {
-    }
-
-    @Override // gz2
-    public final void p(TLRPC.Document document) {
-    }
-
-    @Override // gz2
-    public final void q() {
-    }
-
-    @Override // gz2
-    public final void r() {
-    }
-
-    @Override // gz2
-    public final void w(String str) {
-    }
-
-    @Override // gz2
-    public final void K(Object obj, Object obj2) {
-    }
-
-    @Override // gz2
-    public final void P(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // gz2
-    public final void t(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override // gz2
-    public final void i(CharSequence charSequence, String str, ux1 ux1Var) {
-    }
-
-    @Override // gz2
-    public final void v(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // gz2
-    public final void l(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    @Override // fcc
+    public final void d(long j) {
     }
 }

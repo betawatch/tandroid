@@ -1,47 +1,33 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class rxf extends c4 {
-    public static final Parcelable.Creator<rxf> CREATOR = new mkd((byte) 6);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
+public final class rxf extends bvf {
+    public final /* synthetic */ xkd h;
 
-    public rxf(int i, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rxf(xkd xkdVar) {
+        super((byte) 3);
+        this.h = xkdVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof rxf)) {
-            return false;
-        }
-        rxf rxfVar = (rxf) obj;
-        return this.a == rxfVar.a && this.b == rxfVar.b && this.c == rxfVar.c;
+    @Override // java.util.List
+    public final /* synthetic */ Object get(int i) {
+        xkd xkdVar = this.h;
+        ljf.a(i, xkdVar.r ? 1 : 0);
+        int i2 = i << 1;
+        Object[] objArr = xkdVar.n;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Boolean.valueOf(this.b), Boolean.valueOf(this.c)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        m9f.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        m9f.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        m9f.s(parcel, r);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

@@ -1,378 +1,250 @@
 // default package
 
 import android.util.Log;
-import java.io.IOException;
+import java.io.ByteArrayInputStream;
+import java.io.DataInput;
+import java.io.DataInputStream;
+import java.io.EOFException;
 import java.io.InputStream;
-import java.io.Serializable;
-import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class s84 {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final byte[] d;
+public class s84 extends InputStream implements DataInput {
+    public static final ByteOrder e = ByteOrder.LITTLE_ENDIAN;
+    public static final ByteOrder f = ByteOrder.BIG_ENDIAN;
+    public final DataInputStream a;
+    public ByteOrder b;
+    public int c;
+    public byte[] d;
 
-    public s84(long j, byte[] bArr, int i, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = bArr;
+    public s84(int i, InputStream inputStream) {
+        ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
+        this.b = byteOrder;
+        DataInputStream dataInputStream = new DataInputStream(inputStream);
+        this.a = dataInputStream;
+        dataInputStream.mark(0);
+        this.c = 0;
+        this.b = byteOrder;
     }
 
-    public static s84 a(long j, ByteOrder byteOrder) {
-        long[] jArr = {j};
-        ByteBuffer wrap = ByteBuffer.wrap(new byte[w84.F[4]]);
-        wrap.order(byteOrder);
-        wrap.putInt((int) jArr[0]);
-        return new s84(4, 1, wrap.array());
-    }
-
-    public static s84 b(u84 u84Var, ByteOrder byteOrder) {
-        u84[] u84VarArr = {u84Var};
-        ByteBuffer wrap = ByteBuffer.wrap(new byte[w84.F[5]]);
-        wrap.order(byteOrder);
-        u84 u84Var2 = u84VarArr[0];
-        wrap.putInt((int) u84Var2.a);
-        wrap.putInt((int) u84Var2.b);
-        return new s84(5, 1, wrap.array());
-    }
-
-    public static s84 c(int i, ByteOrder byteOrder) {
-        ByteBuffer wrap = ByteBuffer.wrap(new byte[w84.F[3]]);
-        wrap.order(byteOrder);
-        wrap.putShort((short) new int[]{i}[0]);
-        return new s84(3, 1, wrap.array());
-    }
-
-    public final double d(ByteOrder byteOrder) {
-        Object g = g(byteOrder);
-        if (g == null) {
-            throw new NumberFormatException("NULL can't be converted to a double value");
-        }
-        if (g instanceof String) {
-            return Double.parseDouble((String) g);
-        }
-        if (g instanceof long[]) {
-            if (((long[]) g).length == 1) {
-                return r3[0];
-            }
-            throw new NumberFormatException("There are more than one component");
-        }
-        if (g instanceof int[]) {
-            if (((int[]) g).length == 1) {
-                return r3[0];
-            }
-            throw new NumberFormatException("There are more than one component");
-        }
-        if (g instanceof double[]) {
-            double[] dArr = (double[]) g;
-            if (dArr.length == 1) {
-                return dArr[0];
-            }
-            throw new NumberFormatException("There are more than one component");
-        }
-        if (!(g instanceof u84[])) {
-            throw new NumberFormatException("Couldn't find a double value");
-        }
-        u84[] u84VarArr = (u84[]) g;
-        if (u84VarArr.length != 1) {
-            throw new NumberFormatException("There are more than one component");
-        }
-        u84 u84Var = u84VarArr[0];
-        return u84Var.a / u84Var.b;
-    }
-
-    public final int e(ByteOrder byteOrder) {
-        Object g = g(byteOrder);
-        if (g == null) {
-            throw new NumberFormatException("NULL can't be converted to a integer value");
-        }
-        if (g instanceof String) {
-            return Integer.parseInt((String) g);
-        }
-        if (g instanceof long[]) {
-            long[] jArr = (long[]) g;
-            if (jArr.length == 1) {
-                return (int) jArr[0];
-            }
-            throw new NumberFormatException("There are more than one component");
-        }
-        if (!(g instanceof int[])) {
-            throw new NumberFormatException("Couldn't find a integer value");
-        }
-        int[] iArr = (int[]) g;
-        if (iArr.length == 1) {
-            return iArr[0];
-        }
-        throw new NumberFormatException("There are more than one component");
-    }
-
-    public final String f(ByteOrder byteOrder) {
-        Object g = g(byteOrder);
-        if (g == null) {
-            return null;
-        }
-        if (g instanceof String) {
-            return (String) g;
-        }
-        StringBuilder sb = new StringBuilder();
-        int i = 0;
-        if (g instanceof long[]) {
-            long[] jArr = (long[]) g;
-            while (i < jArr.length) {
-                sb.append(jArr[i]);
-                i++;
-                if (i != jArr.length) {
-                    sb.append(",");
+    public final void a(int i) {
+        int i2 = 0;
+        while (i2 < i) {
+            int i3 = i - i2;
+            DataInputStream dataInputStream = this.a;
+            int skip = (int) dataInputStream.skip(i3);
+            if (skip <= 0) {
+                if (this.d == null) {
+                    this.d = new byte[TLObject.FLAG_13];
+                }
+                skip = dataInputStream.read(this.d, 0, Math.min(TLObject.FLAG_13, i3));
+                if (skip == -1) {
+                    throw new EOFException(jo4.n(i, "Reached EOF while skipping ", " bytes."));
                 }
             }
-            return sb.toString();
+            i2 += skip;
         }
-        if (g instanceof int[]) {
-            int[] iArr = (int[]) g;
-            while (i < iArr.length) {
-                sb.append(iArr[i]);
-                i++;
-                if (i != iArr.length) {
-                    sb.append(",");
-                }
-            }
-            return sb.toString();
-        }
-        if (g instanceof double[]) {
-            double[] dArr = (double[]) g;
-            while (i < dArr.length) {
-                sb.append(dArr[i]);
-                i++;
-                if (i != dArr.length) {
-                    sb.append(",");
-                }
-            }
-            return sb.toString();
-        }
-        if (!(g instanceof u84[])) {
-            return null;
-        }
-        u84[] u84VarArr = (u84[]) g;
-        while (i < u84VarArr.length) {
-            sb.append(u84VarArr[i].a);
-            sb.append('/');
-            sb.append(u84VarArr[i].b);
-            i++;
-            if (i != u84VarArr.length) {
-                sb.append(",");
-            }
-        }
-        return sb.toString();
+        this.c += i2;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Not initialized variable reg: 4, insn: 0x0105: MOVE (r3 I:??[OBJECT, ARRAY]) = (r4 I:??[OBJECT, ARRAY]) (LINE:262), block:B:105:0x0105 */
-    /* JADX WARN: Removed duplicated region for block: B:108:0x0131 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r13v14, types: [int[]] */
-    /* JADX WARN: Type inference failed for: r13v15, types: [long[]] */
-    /* JADX WARN: Type inference failed for: r13v16, types: [u84[]] */
-    /* JADX WARN: Type inference failed for: r13v17, types: [int[]] */
-    /* JADX WARN: Type inference failed for: r13v18, types: [int[]] */
-    /* JADX WARN: Type inference failed for: r13v19, types: [u84[]] */
-    /* JADX WARN: Type inference failed for: r13v20, types: [double[]] */
-    /* JADX WARN: Type inference failed for: r13v21, types: [java.io.Serializable] */
-    /* JADX WARN: Type inference failed for: r13v22, types: [double[]] */
+    @Override // java.io.InputStream
+    public final int available() {
+        return this.a.available();
+    }
+
+    @Override // java.io.InputStream
+    public final void mark(int i) {
+        throw new UnsupportedOperationException("Mark is currently unsupported");
+    }
+
+    @Override // java.io.InputStream
+    public final int read() {
+        this.c++;
+        return this.a.read();
+    }
+
+    @Override // java.io.DataInput
+    public final boolean readBoolean() {
+        this.c++;
+        return this.a.readBoolean();
+    }
+
+    @Override // java.io.DataInput
+    public final byte readByte() {
+        this.c++;
+        int read = this.a.read();
+        if (read >= 0) {
+            return (byte) read;
+        }
+        throw new EOFException();
+    }
+
+    @Override // java.io.DataInput
+    public final char readChar() {
+        this.c += 2;
+        return this.a.readChar();
+    }
+
+    @Override // java.io.DataInput
+    public final double readDouble() {
+        return Double.longBitsToDouble(readLong());
+    }
+
+    @Override // java.io.DataInput
+    public final float readFloat() {
+        return Float.intBitsToFloat(readInt());
+    }
+
+    @Override // java.io.DataInput
+    public final void readFully(byte[] bArr) {
+        this.c += bArr.length;
+        this.a.readFully(bArr);
+    }
+
+    @Override // java.io.DataInput
+    public final int readInt() {
+        this.c += 4;
+        DataInputStream dataInputStream = this.a;
+        int read = dataInputStream.read();
+        int read2 = dataInputStream.read();
+        int read3 = dataInputStream.read();
+        int read4 = dataInputStream.read();
+        if ((read | read2 | read3 | read4) < 0) {
+            throw new EOFException();
+        }
+        ByteOrder byteOrder = this.b;
+        if (byteOrder == e) {
+            return (read4 << 24) + (read3 << 16) + (read2 << 8) + read;
+        }
+        if (byteOrder == f) {
+            return (read << 24) + (read2 << 16) + (read3 << 8) + read4;
+        }
+        wu3.c(this.b, "Invalid byte order: ");
+        return 0;
+    }
+
+    @Override // java.io.DataInput
+    public final String readLine() {
+        Log.d("ExifInterface", "Currently unsupported");
+        return null;
+    }
+
+    @Override // java.io.DataInput
+    public final long readLong() {
+        this.c += 8;
+        DataInputStream dataInputStream = this.a;
+        int read = dataInputStream.read();
+        int read2 = dataInputStream.read();
+        int read3 = dataInputStream.read();
+        int read4 = dataInputStream.read();
+        int read5 = dataInputStream.read();
+        int read6 = dataInputStream.read();
+        int read7 = dataInputStream.read();
+        int read8 = dataInputStream.read();
+        if ((read | read2 | read3 | read4 | read5 | read6 | read7 | read8) < 0) {
+            throw new EOFException();
+        }
+        ByteOrder byteOrder = this.b;
+        if (byteOrder == e) {
+            return (read8 << 56) + (read7 << 48) + (read6 << 40) + (read5 << 32) + (read4 << 24) + (read3 << 16) + (read2 << 8) + read;
+        }
+        if (byteOrder == f) {
+            return (read << 56) + (read2 << 48) + (read3 << 40) + (read4 << 32) + (read5 << 24) + (read6 << 16) + (read7 << 8) + read8;
+        }
+        wu3.c(this.b, "Invalid byte order: ");
+        return 0L;
+    }
+
+    @Override // java.io.DataInput
+    public final short readShort() {
+        this.c += 2;
+        DataInputStream dataInputStream = this.a;
+        int read = dataInputStream.read();
+        int read2 = dataInputStream.read();
+        if ((read | read2) < 0) {
+            throw new EOFException();
+        }
+        ByteOrder byteOrder = this.b;
+        if (byteOrder == e) {
+            return (short) ((read2 << 8) + read);
+        }
+        if (byteOrder == f) {
+            return (short) ((read << 8) + read2);
+        }
+        wu3.c(this.b, "Invalid byte order: ");
+        return (short) 0;
+    }
+
+    @Override // java.io.DataInput
+    public final String readUTF() {
+        this.c += 2;
+        return this.a.readUTF();
+    }
+
+    @Override // java.io.DataInput
+    public final int readUnsignedByte() {
+        this.c++;
+        return this.a.readUnsignedByte();
+    }
+
+    @Override // java.io.DataInput
+    public final int readUnsignedShort() {
+        this.c += 2;
+        DataInputStream dataInputStream = this.a;
+        int read = dataInputStream.read();
+        int read2 = dataInputStream.read();
+        if ((read | read2) < 0) {
+            throw new EOFException();
+        }
+        ByteOrder byteOrder = this.b;
+        if (byteOrder == e) {
+            return (read2 << 8) + read;
+        }
+        if (byteOrder == f) {
+            return (read << 8) + read2;
+        }
+        wu3.c(this.b, "Invalid byte order: ");
+        return 0;
+    }
+
+    @Override // java.io.InputStream
+    public final void reset() {
+        throw new UnsupportedOperationException("Reset is currently unsupported");
+    }
+
+    @Override // java.io.DataInput
+    public final int skipBytes(int i) {
+        throw new UnsupportedOperationException("skipBytes is currently unsupported");
+    }
+
+    @Override // java.io.DataInput
+    public final void readFully(byte[] bArr, int i, int i2) {
+        this.c += i2;
+        this.a.readFully(bArr, i, i2);
+    }
+
+    @Override // java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        int read = this.a.read(bArr, i, i2);
+        this.c += read;
+        return read;
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public s84(InputStream inputStream) {
+        this(0, inputStream);
+        ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Serializable g(ByteOrder byteOrder) {
-        r84 r84Var;
-        InputStream inputStream;
-        String str;
-        byte b;
-        ?? r13;
-        byte[] bArr = this.d;
-        InputStream inputStream2 = null;
-        try {
-            try {
-                r84Var = new r84(bArr);
-                try {
-                    r84Var.b = byteOrder;
-                    int i = this.a;
-                    int i2 = 0;
-                    int i3 = this.b;
-                    switch (i) {
-                        case 1:
-                        case 6:
-                            if (bArr.length != 1 || (b = bArr[0]) < 0 || b > 1) {
-                                str = new String(bArr, w84.O);
-                                try {
-                                    r84Var.close();
-                                    return str;
-                                } catch (IOException e) {
-                                    Log.e("ExifInterface", "IOException occurred while closing InputStream", e);
-                                    return str;
-                                }
-                            }
-                            String str2 = new String(new char[]{(char) (b + 48)});
-                            try {
-                                r84Var.close();
-                                return str2;
-                            } catch (IOException e2) {
-                                Log.e("ExifInterface", "IOException occurred while closing InputStream", e2);
-                                return str2;
-                            }
-                        case 2:
-                        case 7:
-                            if (i3 >= w84.G.length) {
-                                int i4 = 0;
-                                while (true) {
-                                    byte[] bArr2 = w84.G;
-                                    if (i4 >= bArr2.length) {
-                                        i2 = bArr2.length;
-                                    } else if (bArr[i4] == bArr2[i4]) {
-                                        i4++;
-                                    }
-                                }
-                            }
-                            StringBuilder sb = new StringBuilder();
-                            while (i2 < i3) {
-                                byte b2 = bArr[i2];
-                                if (b2 == 0) {
-                                    str = sb.toString();
-                                    r84Var.close();
-                                    return str;
-                                }
-                                if (b2 >= 32) {
-                                    sb.append((char) b2);
-                                } else {
-                                    sb.append('?');
-                                }
-                                i2++;
-                            }
-                            str = sb.toString();
-                            r84Var.close();
-                            return str;
-                        case 3:
-                            r13 = new int[i3];
-                            while (i2 < i3) {
-                                r13[i2] = r84Var.readUnsignedShort();
-                                i2++;
-                            }
-                            try {
-                                r84Var.close();
-                                return r13;
-                            } catch (IOException e3) {
-                                Log.e("ExifInterface", "IOException occurred while closing InputStream", e3);
-                                return r13;
-                            }
-                        case 4:
-                            r13 = new long[i3];
-                            while (i2 < i3) {
-                                r13[i2] = r84Var.readInt() & 4294967295L;
-                                i2++;
-                            }
-                            r84Var.close();
-                            return r13;
-                        case 5:
-                            r13 = new u84[i3];
-                            while (i2 < i3) {
-                                r13[i2] = new u84(r84Var.readInt() & 4294967295L, r84Var.readInt() & 4294967295L);
-                                i2++;
-                            }
-                            r84Var.close();
-                            return r13;
-                        case 8:
-                            r13 = new int[i3];
-                            while (i2 < i3) {
-                                r13[i2] = r84Var.readShort();
-                                i2++;
-                            }
-                            r84Var.close();
-                            return r13;
-                        case 9:
-                            r13 = new int[i3];
-                            while (i2 < i3) {
-                                r13[i2] = r84Var.readInt();
-                                i2++;
-                            }
-                            r84Var.close();
-                            return r13;
-                        case 10:
-                            r13 = new u84[i3];
-                            while (i2 < i3) {
-                                r13[i2] = new u84(r84Var.readInt(), r84Var.readInt());
-                                i2++;
-                            }
-                            r84Var.close();
-                            return r13;
-                        case 11:
-                            r13 = new double[i3];
-                            while (i2 < i3) {
-                                r13[i2] = r84Var.readFloat();
-                                i2++;
-                            }
-                            r84Var.close();
-                            return r13;
-                        case 12:
-                            r13 = new double[i3];
-                            while (i2 < i3) {
-                                r13[i2] = r84Var.readDouble();
-                                i2++;
-                            }
-                            r84Var.close();
-                            return r13;
-                        default:
-                            try {
-                                r84Var.close();
-                                return null;
-                            } catch (IOException e4) {
-                                Log.e("ExifInterface", "IOException occurred while closing InputStream", e4);
-                                return null;
-                            }
-                    }
-                } catch (IOException e5) {
-                    e = e5;
-                    Log.w("ExifInterface", "IOException occurred during reading a value", e);
-                    if (r84Var != null) {
-                        try {
-                            r84Var.close();
-                        } catch (IOException e6) {
-                            Log.e("ExifInterface", "IOException occurred while closing InputStream", e6);
-                        }
-                    }
-                    return null;
-                }
-            } catch (Throwable th) {
-                th = th;
-                inputStream2 = inputStream;
-                if (inputStream2 != null) {
-                    try {
-                        inputStream2.close();
-                    } catch (IOException e7) {
-                        Log.e("ExifInterface", "IOException occurred while closing InputStream", e7);
-                    }
-                }
-                throw th;
-            }
-        } catch (IOException e8) {
-            e = e8;
-            r84Var = null;
-        } catch (Throwable th2) {
-            th = th2;
-            if (inputStream2 != null) {
-            }
-            throw th;
-        }
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("(");
-        sb.append(w84.E[this.a]);
-        sb.append(", data length:");
-        return ps9.k(sb, this.d.length, ")");
-    }
-
-    public s84(int i, int i2, byte[] bArr) {
-        this(-1L, bArr, i, i2);
+    public s84(byte[] bArr) {
+        this(0, r0);
+        ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr);
+        ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
     }
 }

@@ -1,10 +1,13 @@
 // default package
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class na8 implements Runnable {
+public final /* synthetic */ class na8 implements RequestDelegate {
     public final /* synthetic */ byte a;
     public final /* synthetic */ p b;
 
@@ -13,39 +16,54 @@ public final /* synthetic */ class na8 implements Runnable {
         this.b = pVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        p pVar = this.b;
+        final byte b2 = 0;
+        final p pVar = this.b;
         switch (b) {
             case 0:
-                pVar.f[0].requestFocus();
-                bm.H3(pVar.f[0]);
+                bm.f3(new Runnable() { // from class: ua8
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        p pVar2 = pVar;
+                        switch (b3) {
+                            case 0:
+                                pVar2.r0(tLObject2);
+                                break;
+                            default:
+                                pVar2.t0(tLObject2);
+                                break;
+                        }
+                    }
+                });
                 break;
             case 1:
-                if (pVar.e0 != null) {
-                    pVar.B0();
-                    pVar.e0 = null;
-                    break;
-                }
+                bm.f3(new ta8(pVar, tL_error, tLObject, b2));
                 break;
             case 2:
-                pVar.j0();
+                bm.f3(new h28(pVar, tL_error, (byte) 13));
                 break;
             default:
-                pVar.getMessagesController().e4 = null;
-                if (pVar.g1 == 3 && !pVar.isFinishing()) {
-                    pVar.g1 = 4;
-                    qb8 qb8Var = pVar.a1;
-                    if (qb8Var != null) {
-                        qb8Var.c(4);
+                final byte b3 = 1;
+                bm.f3(new Runnable() { // from class: ua8
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        p pVar2 = pVar;
+                        switch (b32) {
+                            case 0:
+                                pVar2.r0(tLObject2);
+                                break;
+                            default:
+                                pVar2.t0(tLObject2);
+                                break;
+                        }
                     }
-                    pVar.finishFragment();
-                    break;
-                } else if (pVar.g1 == 1 && !pVar.isFinishing()) {
-                    pVar.finishFragment();
-                    break;
-                }
+                });
                 break;
         }
     }

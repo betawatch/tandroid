@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class t70 implements fz7 {
+public final class t70 implements gz7 {
     public static final t70 a = new t70();
-    public static final re4 b = re4.c("batteryLevel");
-    public static final re4 c = re4.c("batteryVelocity");
-    public static final re4 d = re4.c("proximityOn");
-    public static final re4 e = re4.c("orientation");
-    public static final re4 f = re4.c("ramUsed");
-    public static final re4 g = re4.c("diskUsed");
+    public static final se4 b = se4.c("batteryLevel");
+    public static final se4 c = se4.c("batteryVelocity");
+    public static final se4 d = se4.c("proximityOn");
+    public static final se4 e = se4.c("orientation");
+    public static final se4 f = se4.c("ramUsed");
+    public static final se4 g = se4.c("diskUsed");
 
-    @Override // l64
+    @Override // m64
     public final void a(Object obj, Object obj2) {
         j23 j23Var = (j23) obj;
-        gz7 gz7Var = (gz7) obj2;
-        gz7Var.a(b, ((oa0) j23Var).a);
+        hz7 hz7Var = (hz7) obj2;
+        hz7Var.a(b, ((oa0) j23Var).a);
         oa0 oa0Var = (oa0) j23Var;
-        gz7Var.e(c, oa0Var.b);
-        gz7Var.d(d, oa0Var.c);
-        gz7Var.e(e, oa0Var.d);
-        gz7Var.g(f, oa0Var.e);
-        gz7Var.g(g, oa0Var.f);
+        hz7Var.e(c, oa0Var.b);
+        hz7Var.d(d, oa0Var.c);
+        hz7Var.e(e, oa0Var.d);
+        hz7Var.g(f, oa0Var.e);
+        hz7Var.g(g, oa0Var.f);
     }
 }

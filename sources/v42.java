@@ -5,21 +5,21 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class v42 extends dg9 {
+public final class v42 extends eg9 {
     public final /* synthetic */ byte g3;
     public final Paint h3;
     public final /* synthetic */ h52 i3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v42(h52 h52Var, Context context, yxb yxbVar, byte b) {
-        super(context, yxbVar);
+    public v42(h52 h52Var, Context context, ayb aybVar, byte b) {
+        super(context, aybVar);
         this.g3 = b;
         switch (b) {
             case 1:
                 this.i3 = h52Var;
-                super(context, yxbVar);
+                super(context, aybVar);
                 this.h3 = new Paint();
                 break;
             default:
@@ -29,7 +29,7 @@ public final class v42 extends dg9 {
         }
     }
 
-    @Override // dg9, android.view.ViewGroup, android.view.View
+    @Override // eg9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         byte b = this.g3;
         Paint paint = this.h3;
@@ -43,7 +43,7 @@ public final class v42 extends dg9 {
                             f = getChildAt(i).getY();
                         }
                     }
-                    paint.setColor(cyb.v0(null, cyb.b5, false));
+                    paint.setColor(eyb.v0(null, eyb.b5, false));
                 }
                 super.dispatchDraw(canvas);
                 break;
@@ -54,14 +54,14 @@ public final class v42 extends dg9 {
                             f = getChildAt(i2).getY();
                         }
                     }
-                    paint.setColor(cyb.v0(null, cyb.b5, false));
+                    paint.setColor(eyb.v0(null, eyb.b5, false));
                 }
                 super.dispatchDraw(canvas);
                 break;
         }
     }
 
-    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         switch (this.g3) {
             case 0:

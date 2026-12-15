@@ -1,40 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.view.MenuItem;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class aq4 extends ArrayAdapter {
-    public final /* synthetic */ gq4 a;
+public final class aq4 extends Animation {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ hq4 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aq4(gq4 gq4Var, Context context) {
-        super(context, 0);
-        this.a = gq4Var;
+    public /* synthetic */ aq4(hq4 hq4Var, float f, float f2, int i, byte b) {
+        this.a = b;
+        this.e = hq4Var;
+        this.b = f;
+        this.c = f2;
+        this.d = i;
     }
 
-    @Override // android.widget.ArrayAdapter, android.widget.Adapter
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        gq4 gq4Var = this.a;
-        fq4 fq4Var = gq4Var.q;
-        MenuItem menuItem = (MenuItem) getItem(i);
-        int width = gq4Var.I.getWidth();
-        if (view != null) {
-            int i2 = fq4Var.b;
-            iq4.e(view, menuItem, fq4Var.e.Q.j != null);
-        } else {
-            iq4 iq4Var = fq4Var.e.Q;
-            Context context = fq4Var.d;
-            up4 up4Var = iq4.p;
-            view = iq4Var.b(context, menuItem, true, false, false);
-            int i3 = fq4Var.c;
-            view.setPadding(i3, 0, i3, 0);
+    @Override // android.view.animation.Animation
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        int i = this.d;
+        hq4 hq4Var = this.e;
+        float f2 = this.c;
+        float f3 = this.b;
+        switch (b) {
+            case 0:
+                float z = jo4.z(f2, f3, f, f3);
+                hq4Var.getClass();
+                hq4Var.i.setX(z + (hq4Var.f.getWidth() - i));
+                float f4 = 1.0f - f;
+                hq4Var.l.setAlpha(f4);
+                hq4Var.j.setAlpha(f4);
+                break;
+            default:
+                float z2 = jo4.z(f2, f3, f, f3);
+                hq4Var.getClass();
+                hq4Var.i.setX(z2 + (hq4Var.f.getWidth() - i));
+                hq4Var.l.setAlpha(f);
+                hq4Var.j.setAlpha(f);
+                break;
         }
-        view.setMinimumWidth(width);
-        return view;
     }
 }

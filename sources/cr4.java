@@ -1,10 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class cr4 extends u2 implements p2 {
-    @Override // u2, java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return this.a instanceof i2;
+public final class cr4 extends rz2 {
+    public ph9 a;
+    public ar4 b;
+    public /* synthetic */ Object c;
+    public int d;
+
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.d |= TLObject.FLAG_31;
+        return gye.b(null, this);
     }
 }

@@ -1,45 +1,61 @@
 // default package
 
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class xo6 extends ied {
-    public final HashMap l;
-    public final HashMap m;
+public final class xo6 extends vs4 {
+    public final /* synthetic */ byte f;
 
-    public xo6(bi0 bi0Var) {
-        super(new es6(bi0Var, false));
-        this.l = new HashMap();
-        this.m = new HashMap();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xo6(j2c j2cVar, byte b) {
+        super(j2cVar);
+        this.f = b;
     }
 
-    @Override // bi0
-    public final c07 c(z57 z57Var, v37 v37Var, long j) {
-        return this.k.c(z57Var, v37Var, j);
-    }
-
-    @Override // ied, bi0
-    public final h2c h() {
-        return new wo6(((es6) this.k).o, (byte) 0);
-    }
-
-    @Override // ied, bi0
-    public final boolean j() {
-        return false;
-    }
-
-    @Override // bi0
-    public final void o(c07 c07Var) {
-        this.k.o(c07Var);
-        z57 z57Var = (z57) this.m.remove(c07Var);
-        if (z57Var != null) {
-            this.l.remove(z57Var);
+    @Override // vs4, j2c
+    public final int e(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                j2c j2cVar = this.e;
+                int e = j2cVar.e(i, i2, z);
+                return e == -1 ? j2cVar.a(z) : e;
+            default:
+                return super.e(i, i2, z);
         }
     }
 
-    @Override // ied
-    public final z57 z(z57 z57Var) {
-        return z57Var;
+    @Override // vs4, j2c
+    public final g2c f(int i, g2c g2cVar, boolean z) {
+        switch (this.f) {
+            case 1:
+                super.f(i, g2cVar, z);
+                g2cVar.f = true;
+                return g2cVar;
+            default:
+                return super.f(i, g2cVar, z);
+        }
+    }
+
+    @Override // vs4, j2c
+    public final int k(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                j2c j2cVar = this.e;
+                int k = j2cVar.k(i, i2, z);
+                return k == -1 ? j2cVar.c(z) : k;
+            default:
+                return super.k(i, i2, z);
+        }
+    }
+
+    @Override // vs4, j2c
+    public final i2c m(int i, i2c i2cVar, long j) {
+        switch (this.f) {
+            case 1:
+                super.m(i, i2cVar, j);
+                i2cVar.j = true;
+                return i2cVar;
+            default:
+                return super.m(i, i2cVar, j);
+        }
     }
 }

@@ -1,29 +1,20 @@
 // default package
 
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class n17 extends eh9 {
-    public final View v;
-    public final ImageView w;
-    public final ProgressBar x;
-    public final TextView y;
-    public final /* synthetic */ o17 z;
+public final class n17 {
+    public final Object a;
+    public final byte b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n17(o17 o17Var, View view) {
-        super(view);
-        this.z = o17Var;
-        this.v = view;
-        this.w = (ImageView) view.findViewById(R.id.mr_picker_route_icon);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_picker_route_progress_bar);
-        this.x = progressBar;
-        this.y = (TextView) view.findViewById(R.id.mr_picker_route_name);
-        t4f.i(o17Var.r.n, progressBar);
+    public n17(Object obj) {
+        this.a = obj;
+        if (obj instanceof String) {
+            this.b = (byte) 1;
+        } else if (obj instanceof n27) {
+            this.b = (byte) 2;
+        } else {
+            jd8.h();
+            throw null;
+        }
     }
 }

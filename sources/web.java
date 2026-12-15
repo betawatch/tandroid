@@ -1,209 +1,90 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.text.InputFilter;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class web implements Runnable {
-    public final /* synthetic */ xeb a;
-
-    public web(xeb xebVar) {
-        this.a = xebVar;
-    }
-
-    public final void a() {
-        xeb xebVar = this.a;
-        if (xebVar.R) {
-            return;
-        }
-        xebVar.R = true;
-        xebVar.J.clear();
-        xebVar.K.clear();
-        xebVar.G.clear();
-        xebVar.F.clear();
-        xebVar.H.clear();
-        xebVar.I.clear();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x007d, code lost:
-    
-        if (r14.charAt(r7) <= 57343) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x009a, code lost:
-    
-        if (r14.charAt(r7) != 9794) goto L28;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r7v27, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r7v37, types: [java.lang.CharSequence] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        int i2;
-        int B1;
-        HashMap hashMap;
-        int B12;
-        int i3;
-        String str;
-        xeb xebVar = this.a;
-        HashMap hashMap2 = xebVar.H;
-        HashMap hashMap3 = xebVar.I;
-        HashMap hashMap4 = xebVar.J;
-        ArrayList arrayList = xebVar.G;
-        yfc yfcVar = xebVar.e;
-        int i4 = xebVar.c;
-        if (TextUtils.isEmpty(xebVar.S)) {
-            return;
-        }
-        cm2 progressDrawable = yfcVar.b.h.getProgressDrawable();
-        progressDrawable.e = true;
-        progressDrawable.b = System.currentTimeMillis();
-        progressDrawable.invalidateSelf();
-        xebVar.R = false;
-        int i5 = xebVar.Q + 1;
-        xebVar.Q = i5;
-        ArrayList arrayList2 = new ArrayList(0);
-        LongSparseArray longSparseArray = new LongSparseArray(0);
-        HashMap hashMap5 = py6.d0(i4).e0;
-        if (xebVar.S.length() <= 14) {
-            String str2 = xebVar.S;
-            int length = str2.length();
-            i2 = 1;
-            int i6 = 0;
-            while (i6 < length) {
-                int i7 = i4;
-                if (i6 < length - 1) {
-                    if (str2.charAt(i6) == 55356) {
-                        int i8 = i6 + 1;
-                        i3 = length;
-                        if (str2.charAt(i8) >= 57339) {
-                        }
-                    } else {
-                        i3 = length;
-                    }
-                    if (str2.charAt(i6) == 8205) {
-                        int i9 = i6 + 1;
-                        if (str2.charAt(i9) != 9792) {
-                        }
-                        length = i3 - 2;
-                        str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 2, str2.length()));
-                        i6--;
-                        str2 = str;
-                        i6++;
-                        i4 = i7;
-                    }
-                } else {
-                    i3 = length;
-                }
-                if (str2.charAt(i6) == 65039) {
-                    length = i3 - 1;
-                    str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 1, str2.length()));
-                    i6--;
-                    str2 = str;
-                    i6++;
-                    i4 = i7;
-                } else {
-                    length = i3;
-                    i6++;
-                    i4 = i7;
-                }
-            }
-            i = i4;
-            ArrayList arrayList3 = hashMap5 != null ? (ArrayList) hashMap5.get(str2.toString()) : null;
-            if (arrayList3 != null && !arrayList3.isEmpty()) {
-                a();
-                arrayList2.addAll(arrayList3);
-                int i10 = 0;
-                for (int size = arrayList3.size(); i10 < size; size = size) {
-                    TLRPC.Document document = (TLRPC.Document) arrayList3.get(i10);
-                    longSparseArray.put(document.id, document);
-                    i10++;
-                    arrayList3 = arrayList3;
-                }
-                hashMap4.put(arrayList2, xebVar.S);
-                xebVar.K.add(arrayList2);
-            }
+public abstract class web {
+    public static void a(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, e eVar, ayb aybVar) {
+        int i = glc.t0;
+        Context context = eVar.getContext();
+        b04 b04Var = new b04(aybVar, context, true, false);
+        b04Var.u1 = new wf(i, context, tL_messages_stickerSet);
+        if (eVar.visibleDialog != null) {
+            b04Var.show();
         } else {
-            i = i4;
-            i2 = 1;
+            eVar.showDialog(b04Var);
         }
-        if (hashMap5 != null && !hashMap5.isEmpty() && xebVar.S.length() > i2) {
-            String[] G0 = bm.G0();
-            if (!Arrays.equals(yfcVar.a.b(), G0)) {
-                py6.d0(i).O(G0, false);
-            }
-            yfcVar.a.i(G0);
-            py6.d0(i).W(yfcVar.a.b(), xebVar.S, false, new wf(this, i5, hashMap5, (byte) 19), false);
-        }
-        ArrayList t0 = py6.d0(i).t0(0);
-        int size2 = t0.size();
-        int i11 = 0;
-        while (i11 < size2) {
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) t0.get(i11);
-            int B13 = bm.B1(tL_messages_stickerSet.set.title, xebVar.S);
-            if (B13 >= 0) {
-                if (B13 != 0) {
-                    hashMap = hashMap4;
-                    if (tL_messages_stickerSet.set.title.charAt(B13 - 1) != ' ') {
-                    }
-                } else {
-                    hashMap = hashMap4;
-                }
-                a();
-                arrayList.add(tL_messages_stickerSet);
-                hashMap3.put(tL_messages_stickerSet, Integer.valueOf(B13));
-            } else {
-                hashMap = hashMap4;
-                String str3 = tL_messages_stickerSet.set.short_name;
-                if (str3 != null && (B12 = bm.B1(str3, xebVar.S)) >= 0 && (B12 == 0 || tL_messages_stickerSet.set.short_name.charAt(B12 - 1) == ' ')) {
-                    a();
-                    arrayList.add(tL_messages_stickerSet);
-                    hashMap2.put(tL_messages_stickerSet, Boolean.TRUE);
-                }
-            }
-            i11++;
-            hashMap4 = hashMap;
-        }
-        HashMap hashMap6 = hashMap4;
-        ArrayList t02 = py6.d0(i).t0(3);
-        int size3 = t02.size();
-        for (int i12 = 0; i12 < size3; i12++) {
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) t02.get(i12);
-            int B14 = bm.B1(tL_messages_stickerSet2.set.title, xebVar.S);
-            if (B14 < 0) {
-                String str4 = tL_messages_stickerSet2.set.short_name;
-                if (str4 != null && (B1 = bm.B1(str4, xebVar.S)) >= 0 && (B1 == 0 || tL_messages_stickerSet2.set.short_name.charAt(B1 - 1) == ' ')) {
-                    a();
-                    arrayList.add(tL_messages_stickerSet2);
-                    hashMap2.put(tL_messages_stickerSet2, Boolean.TRUE);
-                }
-            } else if (B14 == 0 || tL_messages_stickerSet2.set.title.charAt(B14 - 1) == ' ') {
-                a();
-                arrayList.add(tL_messages_stickerSet2);
-                hashMap3.put(tL_messages_stickerSet2, Integer.valueOf(B14));
+    }
+
+    public static void b(TLRPC.StickerSet stickerSet, ayb aybVar, Context context, Runnable runnable) {
+        if (stickerSet != null) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, aybVar, context);
+            String M0 = ii6.M0(2131744419, null);
+            de deVar = alertDialog$Builder.a;
+            deVar.S = M0;
+            deVar.U = ii6.M0(2131744420, null);
+            alertDialog$Builder.j(ii6.M0(2131751557, null), new y0a(runnable, stickerSet, (byte) 8));
+            alertDialog$Builder.g(ii6.M0(2131752564, null), null);
+            deVar.show();
+            TextView textView = (TextView) deVar.d(-1);
+            if (textView != null) {
+                gzb.X(textView, eyb.k7, aybVar);
             }
         }
-        if (!arrayList.isEmpty() || !hashMap6.isEmpty()) {
-            yfcVar.b(true);
+    }
+
+    public static void c(TLRPC.StickerSet stickerSet, ayb aybVar, Context context, smc smcVar) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, aybVar, context);
+        boolean z = stickerSet != null;
+        String M0 = ii6.M0(z ? 2131751181 : 2131747973, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M0;
+        deVar.U = ii6.M0(2131744424, null);
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.setPadding(bm.M(24.0f), 0, bm.M(20.0f), 0);
+        ueb uebVar = new ueb(context);
+        int i = eyb.d5;
+        gzb.X(uebVar, i, aybVar);
+        uebVar.setInputType(16385);
+        uebVar.setTextSize(1, 16.0f);
+        gzb.X(uebVar, i, aybVar);
+        gzb.l(uebVar, 36, eyb.gg, aybVar);
+        gzb.l(uebVar, 35, eyb.F6, aybVar);
+        uebVar.setSingleLine(true);
+        uebVar.setFocusable(true);
+        uebVar.setFilters(new InputFilter[]{new InputFilter.LengthFilter(50), new l52(uebVar, (byte) 2)});
+        gzb.F(uebVar, eyb.e6, eyb.f6, eyb.j7, aybVar);
+        uebVar.setImeOptions(6);
+        uebVar.setBackground(null);
+        uebVar.requestFocus();
+        uebVar.setPadding(bm.M(ii6.a0 ? 28.0f : 0.0f), 0, bm.M(ii6.a0 ? 0.0f : 28.0f), 0);
+        frameLayout.addView(uebVar);
+        NumberTextView numberTextView = new NumberTextView(context);
+        numberTextView.setCenterAlign(true);
+        numberTextView.setTextSize(15);
+        numberTextView.a(50, false);
+        numberTextView.setTextColor(eyb.v0(null, eyb.v6, false));
+        numberTextView.setImportantForAccessibility(2);
+        frameLayout.addView(numberTextView, j3f.d(26, 20.0f, (ii6.a0 ? 3 : 5) | 16, 0.0f, 2.0f, 4.0f, 0.0f));
+        uebVar.addTextChangedListener(new veb(numberTextView, uebVar));
+        if (z) {
+            uebVar.setText(stickerSet.title);
+            uebVar.setSelection(stickerSet.title.length());
         }
-        TLRPC.TL_messages_searchStickerSets tL_messages_searchStickerSets = new TLRPC.TL_messages_searchStickerSets();
-        tL_messages_searchStickerSets.q = xebVar.S;
-        xebVar.O = ConnectionsManager.getInstance(i).sendRequest(tL_messages_searchStickerSets, new t2b(this, tL_messages_searchStickerSets, (byte) 7));
-        if (qy3.h(xebVar.S)) {
-            TLRPC.TL_messages_getStickers tL_messages_getStickers = new TLRPC.TL_messages_getStickers();
-            tL_messages_getStickers.emoticon = xebVar.S;
-            tL_messages_getStickers.hash = 0L;
-            xebVar.P = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getStickers, new jv0((Object) this, (Object) tL_messages_getStickers, (Object) arrayList2, (Object) longSparseArray, (byte) 27));
-        }
-        xebVar.f();
+        alertDialog$Builder.n(frameLayout);
+        deVar.H = (byte) 4;
+        alertDialog$Builder.j(ii6.M0(z ? 2131751313 : 2131751712, null), new ug(uebVar, smcVar, context, z));
+        alertDialog$Builder.g(ii6.M0(2131752564, null), new npa(uebVar, (byte) 17));
+        de o = alertDialog$Builder.o();
+        o.k0 = false;
+        uebVar.setOnEditorActionListener(new rz9(o, (byte) 1));
     }
 }

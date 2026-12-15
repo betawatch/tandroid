@@ -1,110 +1,13 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class u77 extends LinearLayout implements vxb {
-    public ShapeDrawable a;
-    public final yxb b;
-    public final mf0 c;
-    public final ad0 d;
-    public final TextView e;
-    public final TextView f;
+public final class u77 {
+    public final String a;
+    public final long b;
 
-    public u77(yxb yxbVar, Context context, boolean z) {
-        super(context);
-        this.d = new ad0((yxb) null);
-        this.b = yxbVar;
-        setOrientation(0);
-        mf0 mf0Var = new mf0(context);
-        this.c = mf0Var;
-        mf0Var.setRoundRadius(bm.M(28.0f));
-        addView(mf0Var, h3f.t(28, 28, 19, 12, 0, 12, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, h3f.t(-1, -2, 55, 0, 4, 12, 4));
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 15.0f);
-        int i = cyb.A6;
-        ezb.X(textView, i, yxbVar);
-        linearLayout.addView(textView, h3f.o(-1, -2));
-        TextView textView2 = new TextView(context);
-        this.f = textView2;
-        textView2.setTextSize(1, 13.0f);
-        ezb.Y(textView2, z ? ezb.K(0.5f, i) : ezb.M(cyb.t6), yxbVar);
-        linearLayout.addView(textView2, h3f.o(-1, -2));
-    }
-
-    public final void a(int i, String str, TLRPC.Chat chat) {
-        if (str == null) {
-            return;
-        }
-        TextView textView = this.f;
-        TextView textView2 = this.e;
-        mf0 mf0Var = this.c;
-        if (i == 0) {
-            ShapeDrawable Y = cyb.Y(bm.M(28.0f), cyb.u0(cyb.xi, this.b));
-            this.a = Y;
-            lp2 lp2Var = new lp2(Y, getContext().getResources().getDrawable(R.drawable.menu_hashtag).mutate());
-            lp2Var.s = bm.M(-0.66f);
-            lp2Var.w = 0;
-            int M = bm.M(20.0f);
-            int M2 = bm.M(20.0f);
-            lp2Var.e = M;
-            lp2Var.f = M2;
-            mf0Var.setImageDrawable(lp2Var);
-            textView2.setText(hi6.a0(null, null, 2131749065, str));
-            textView.setText(hi6.M0(2131749066, null));
-            return;
-        }
-        ad0 ad0Var = this.d;
-        ad0Var.p(chat);
-        mf0Var.g(chat, ad0Var);
-        StringBuilder m = o40.m(str, "@");
-        m.append(bf2.K(chat, false));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(hi6.a0(null, null, 2131749063, m.toString()));
-        spannableStringBuilder.append((CharSequence) "  d");
-        kj4 kj4Var = new kj4(8);
-        kj4Var.f = cyb.v0(null, cyb.uk, false);
-        kj4Var.n = false;
-        spannableStringBuilder.setSpan(kj4Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-        textView2.setText(spannableStringBuilder);
-        textView.setText(hi6.M0(2131749064, null));
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // vxb
-    public final void updateColors() {
-        try {
-            ShapeDrawable shapeDrawable = this.a;
-            if (shapeDrawable != null) {
-                cyb.A1(cyb.u0(cyb.xi, this.b), shapeDrawable);
-                mf0 mf0Var = this.c;
-                if (mf0Var != null) {
-                    mf0Var.invalidate();
-                }
-            }
-        } catch (Exception e) {
-            bg4.g(e, true);
-        }
-    }
-
-    @Override // vxb
-    public final void addColorKeys(HashSet hashSet) {
+    public u77(String str, long j) {
+        this.a = str;
+        this.b = j;
     }
 }

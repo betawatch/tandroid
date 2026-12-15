@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class o80 implements fz7 {
+public final class o80 implements gz7 {
     public static final o80 a = new o80();
-    public static final re4 b = new re4("eventsDroppedCount", o40.o(o40.n(s59.class, new ty(1))));
-    public static final re4 c = new re4("reason", o40.o(o40.n(s59.class, new ty(3))));
+    public static final se4 b = new se4("eventsDroppedCount", o40.o(o40.n(t59.class, new ty(1))));
+    public static final se4 c = new se4("reason", o40.o(o40.n(t59.class, new ty(3))));
 
-    @Override // l64
+    @Override // m64
     public final void a(Object obj, Object obj2) {
-        wk6 wk6Var = (wk6) obj;
-        gz7 gz7Var = (gz7) obj2;
-        gz7Var.g(b, wk6Var.a);
-        gz7Var.a(c, wk6Var.b);
+        xk6 xk6Var = (xk6) obj;
+        hz7 hz7Var = (hz7) obj2;
+        hz7Var.g(b, xk6Var.a);
+        hz7Var.a(c, xk6Var.b);
     }
 }

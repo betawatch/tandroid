@@ -1,43 +1,62 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.URL;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class ljd implements Runnable {
-    public static final vi0 c = new vi0("RevokeAccessOperation", new String[0]);
-    public final String a;
-    public final acb b;
+public final class ljd extends z55 {
+    public final Bundle F;
 
-    public ljd(String str) {
-        j7f.f(str);
-        this.a = str;
-        this.b = new acb(null, (byte) 0);
+    public ljd(hh4 hh4Var, g65 g65Var, h65 h65Var, Context context, Looper looper) {
+        super(212, hh4Var, g65Var, h65Var, context, looper);
+        this.F = new Bundle();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        vi0 vi0Var = c;
-        Status status = Status.h;
-        try {
-            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
-            httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
-            int responseCode = httpURLConnection.getResponseCode();
-            if (responseCode == 200) {
-                status = Status.e;
-            } else {
-                Log.e(vi0Var.b, vi0Var.b("Unable to revoke access!", new Object[0]));
-            }
-            vi0Var.a("Response Code: " + responseCode, new Object[0]);
-        } catch (IOException e) {
-            Log.e(vi0Var.b, vi0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
-        } catch (Exception e2) {
-            Log.e(vi0Var.b, vi0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
+    @Override // rh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        this.b.a(status);
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
+        return queryLocalInterface instanceof fkd ? (fkd) queryLocalInterface : new fkd(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
+    }
+
+    @Override // rh0
+    public final yb4[] f() {
+        return ytd.b;
+    }
+
+    @Override // rh0
+    public final Bundle h() {
+        return this.F;
+    }
+
+    @Override // rh0
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
+    }
+
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.gms.auth.api.identity.service.signin.START";
+    }
+
+    @Override // rh0
+    public final boolean p() {
+        return true;
+    }
+
+    @Override // rh0
+    public final boolean x() {
+        return true;
     }
 }

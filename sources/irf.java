@@ -1,92 +1,56 @@
 // default package
 
-import java.security.AccessController;
-import java.security.PrivilegedActionException;
-import sun.misc.Unsafe;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class irf extends jkf {
-    public static final Unsafe a;
-    public static final long b;
-    public static final long c;
-    public static final long d;
-    public static final long e;
-    public static final long f;
+public final class irf extends lkf {
+    public final AtomicReferenceFieldUpdater a;
+    public final AtomicReferenceFieldUpdater b;
+    public final AtomicReferenceFieldUpdater c;
+    public final AtomicReferenceFieldUpdater d;
+    public final AtomicReferenceFieldUpdater e;
 
-    static {
-        Unsafe unsafe;
-        try {
-            try {
-                unsafe = Unsafe.getUnsafe();
-            } catch (SecurityException unused) {
-                unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 6));
-            }
-            try {
-                c = unsafe.objectFieldOffset(lrf.class.getDeclaredField("c"));
-                b = unsafe.objectFieldOffset(lrf.class.getDeclaredField("b"));
-                d = unsafe.objectFieldOffset(lrf.class.getDeclaredField("a"));
-                e = unsafe.objectFieldOffset(jrf.class.getDeclaredField("a"));
-                f = unsafe.objectFieldOffset(jrf.class.getDeclaredField("b"));
-                a = unsafe;
-            } catch (NoSuchFieldException e2) {
-                prb.c(e2);
-            } catch (RuntimeException e3) {
-                throw e3;
-            }
-        } catch (PrivilegedActionException e4) {
-            nfc.h("Could not initialize intrinsics", e4.getCause());
-        }
+    public irf(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
+        this.a = atomicReferenceFieldUpdater;
+        this.b = atomicReferenceFieldUpdater2;
+        this.c = atomicReferenceFieldUpdater3;
+        this.d = atomicReferenceFieldUpdater4;
+        this.e = atomicReferenceFieldUpdater5;
     }
 
-    @Override // jkf
-    public final frf a(lrf lrfVar) {
-        frf frfVar;
-        frf frfVar2 = frf.d;
-        do {
-            frfVar = lrfVar.b;
-            if (frfVar2 == frfVar) {
-                break;
-            }
-        } while (!e(lrfVar, frfVar, frfVar2));
-        return frfVar;
+    @Override // lkf
+    public final hrf a(nrf nrfVar) {
+        return (hrf) this.d.getAndSet(nrfVar, hrf.d);
     }
 
-    @Override // jkf
-    public final jrf b(lrf lrfVar) {
-        jrf jrfVar;
-        jrf jrfVar2 = jrf.c;
-        do {
-            jrfVar = lrfVar.c;
-            if (jrfVar2 == jrfVar) {
-                break;
-            }
-        } while (!g(lrfVar, jrfVar, jrfVar2));
-        return jrfVar;
+    @Override // lkf
+    public final lrf b(nrf nrfVar) {
+        return (lrf) this.c.getAndSet(nrfVar, lrf.c);
     }
 
-    @Override // jkf
-    public final void c(jrf jrfVar, jrf jrfVar2) {
-        a.putObject(jrfVar, f, jrfVar2);
+    @Override // lkf
+    public final void c(lrf lrfVar, lrf lrfVar2) {
+        this.b.lazySet(lrfVar, lrfVar2);
     }
 
-    @Override // jkf
-    public final void d(jrf jrfVar, Thread thread) {
-        a.putObject(jrfVar, e, thread);
+    @Override // lkf
+    public final void d(lrf lrfVar, Thread thread) {
+        this.a.lazySet(lrfVar, thread);
     }
 
-    @Override // jkf
-    public final boolean e(lrf lrfVar, frf frfVar, frf frfVar2) {
-        return klf.a(a, lrfVar, b, frfVar, frfVar2);
+    @Override // lkf
+    public final boolean e(nrf nrfVar, hrf hrfVar, hrf hrfVar2) {
+        return dlf.b(this.d, nrfVar, hrfVar, hrfVar2);
     }
 
-    @Override // jkf
-    public final boolean f(lrf lrfVar, Object obj, Object obj2) {
-        return klf.a(a, lrfVar, d, obj, obj2);
+    @Override // lkf
+    public final boolean f(nrf nrfVar, Object obj, Object obj2) {
+        return dlf.b(this.e, nrfVar, obj, obj2);
     }
 
-    @Override // jkf
-    public final boolean g(lrf lrfVar, jrf jrfVar, jrf jrfVar2) {
-        return klf.a(a, lrfVar, c, jrfVar, jrfVar2);
+    @Override // lkf
+    public final boolean g(nrf nrfVar, lrf lrfVar, lrf lrfVar2) {
+        return dlf.b(this.c, nrfVar, lrfVar, lrfVar2);
     }
 }

@@ -1,36 +1,64 @@
 // default package
 
-import android.graphics.Canvas;
+import android.content.Context;
 import android.view.View;
-import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ama {
-    public final gd a;
-    public final long b;
-    public final float c;
-    public final float d;
-    public final float e;
+public final class ama extends View {
+    public int a;
+    public final int b;
+    public boolean c;
+    public boolean d;
 
-    public ama(View view) {
-        gd gdVar = new gd(view, (byte) 5);
-        this.b = System.currentTimeMillis();
-        this.a = gdVar;
-        oed oedVar = Utilities.c;
-        this.c = bm.U1(5.0f, 9.0f, Utilities.l(oedVar.nextFloat()));
-        this.d = bm.U1(2.5f, 5.0f, Utilities.l(oedVar.nextFloat()));
-        this.e = bm.U1(2.5f, 5.2f, Utilities.l(oedVar.nextFloat()));
+    public ama(Context context, qs9 qs9Var) {
+        super(context);
+        this.c = true;
+        this.d = true;
+        this.a = 12;
+        int i = this.b;
+        if (i == 0) {
+            setBackground(null);
+        } else {
+            setBackgroundColor(i);
+        }
     }
 
-    public final void a(Canvas canvas, float f) {
-        float currentTimeMillis = (System.currentTimeMillis() - this.b) / 1000.0f;
-        canvas.translate(0.0f, 0.0f);
-        canvas.rotate(((float) Math.sin(this.c * currentTimeMillis * 3.141592653589793d)) * 1.0f * f);
-        canvas.translate(((float) Math.cos(this.d * currentTimeMillis * 3.141592653589793d)) * bm.M(0.5f) * f, ((float) Math.sin(currentTimeMillis * this.e * 3.141592653589793d)) * bm.M(0.5f) * f);
-        canvas.translate(-0.0f, -0.0f);
-        if (f > 0.0f) {
-            this.a.run();
+    private int getBackgroundResId() {
+        boolean z = this.c;
+        boolean z2 = this.d;
+        return z ? z2 ? R.drawable.greydivider : R.drawable.greydivider_bottom : z2 ? R.drawable.greydivider_top : R.drawable.transparent;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(this.a), TLObject.FLAG_30));
+    }
+
+    public void setSize(int i) {
+        this.a = i;
+    }
+
+    public ama(Context context, Object obj) {
+        this(context, (qs9) null);
+    }
+
+    public ama(Context context) {
+        this(context, (qs9) null);
+    }
+
+    public ama(Context context, int i, int i2) {
+        super(context);
+        this.c = true;
+        this.d = true;
+        this.b = i;
+        this.a = 12;
+        if (i == 0) {
+            setBackground(null);
+        } else {
+            setBackgroundColor(i);
         }
     }
 }

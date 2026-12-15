@@ -11,7 +11,7 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class r1 extends ClickableSpan {
     public final /* synthetic */ byte a;
@@ -40,7 +40,7 @@ public final class r1 extends ClickableSpan {
                         break;
                     }
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                     return;
                 }
                 break;
@@ -76,9 +76,9 @@ public final class r1 extends ClickableSpan {
                 break;
             case 7:
                 ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", (String) this.b));
-                m41 b0 = m41.b0(((iw8) this.c).d);
-                String M0 = hi6.M0(2131748639, null);
-                yxb resourceProvider = ((iw8) this.c).d.getResourceProvider();
+                m41 b0 = m41.b0(((jw8) this.c).d);
+                String M0 = ii6.M0(2131748639, null);
+                ayb resourceProvider = ((jw8) this.c).d.getResourceProvider();
                 b0.getClass();
                 if (bm.F3()) {
                     l31 l31Var = new l31(b0.X(), resourceProvider);
@@ -93,27 +93,27 @@ public final class r1 extends ClickableSpan {
             case 8:
                 try {
                     ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", (String) this.b));
-                    if (m41.a((f1c) this.c)) {
-                        m41.j((f1c) this.c).j();
+                    if (m41.a((h1c) this.c)) {
+                        m41.j((h1c) this.c).j();
                         break;
                     }
                 } catch (Exception e2) {
-                    bg4.g(e2, true);
+                    cg4.g(e2, true);
                     return;
                 }
                 break;
             case 9:
                 URLSpan uRLSpan = (URLSpan) this.b;
-                xdc xdcVar = (xdc) this.c;
-                ymc ymcVar = xdcVar.J1;
-                if (ymcVar == null) {
-                    e eVar = xdcVar.I1;
+                zdc zdcVar = (zdc) this.c;
+                anc ancVar = zdcVar.J1;
+                if (ancVar == null) {
+                    e eVar = zdcVar.I1;
                     if (eVar != null) {
                         dk.n0(eVar, uRLSpan.getURL(), false, false);
                         break;
                     }
-                } else if (((Boolean) ymcVar.a(uRLSpan)).booleanValue()) {
-                    xdcVar.dismiss();
+                } else if (((Boolean) ancVar.a(uRLSpan)).booleanValue()) {
+                    zdcVar.dismiss();
                     break;
                 }
                 break;
@@ -150,18 +150,18 @@ public final class r1 extends ClickableSpan {
             case 6:
                 super.updateDrawState(textPaint);
                 textPaint.setUnderlineText(false);
-                textPaint.setColor(cyb.u0(cyb.pj, (yxb) obj));
+                textPaint.setColor(eyb.u0(eyb.pj, (ayb) obj));
                 break;
             case 8:
                 super.updateDrawState(textPaint);
                 textPaint.setUnderlineText(false);
                 break;
             case 9:
-                int min = Math.min(textPaint.getAlpha(), (textPaint.getColor() >> 24) & rv7.d4);
-                if (!(((URLSpan) obj) instanceof kic)) {
+                int min = Math.min(textPaint.getAlpha(), (textPaint.getColor() >> 24) & sv7.d4);
+                if (!(((URLSpan) obj) instanceof mic)) {
                     textPaint.setUnderlineText(true);
                 }
-                textPaint.setColor(cyb.v0(null, cyb.e5, false));
+                textPaint.setColor(eyb.v0(null, eyb.e5, false));
                 textPaint.setAlpha(min);
                 break;
             case 10:

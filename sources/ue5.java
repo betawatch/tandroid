@@ -1,33 +1,32 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ue5 implements nv7 {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ k5 c;
+public final class ue5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vf5 b;
 
-    public ue5(long j, LaunchActivity launchActivity, k5 k5Var) {
-        this.a = j;
-        this.b = launchActivity;
-        this.c = k5Var;
+    public /* synthetic */ ue5(vf5 vf5Var, byte b) {
+        this.a = b;
+        this.b = vf5Var;
     }
 
-    @Override // nv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ze2 ze2Var;
-        TLRPC.GroupCall groupCall;
-        if (VoIPService.getSharedInstance() != null) {
-            rv7.e().n(this, rv7.w2);
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            if (sharedInstance == null || (ze2Var = sharedInstance.groupCall) == null || (groupCall = ze2Var.b) == null || groupCall.id != this.a || this.b.isFinishing()) {
-                return;
-            }
-            uf5.N0(this.b, this.c, null, null, false, null);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        vf5 vf5Var = this.b;
+        switch (b) {
+            case 0:
+                vf5Var.K1.setVisibility(4);
+                vf5Var.L1.setVisibility(4);
+                vf5Var.J1.setVisibility(4);
+                break;
+            default:
+                vf5Var.W1 = null;
+                break;
         }
     }
 }

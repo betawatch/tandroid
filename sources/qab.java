@@ -1,82 +1,100 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
+import android.os.Bundle;
 import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class qab extends dtc {
-    public boolean W;
-    public final /* synthetic */ sbb a0;
+public final /* synthetic */ class qab implements uf9, qb4 {
+    public final /* synthetic */ tbb a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qab(sbb sbbVar, Activity activity) {
-        super(activity, null);
-        this.a0 = sbbVar;
+    public /* synthetic */ qab(tbb tbbVar) {
+        this.a = tbbVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            sbb sbbVar = this.a0;
-            if (sbbVar.k0 != null) {
-                View currentView = getCurrentView();
-                vk1 vk1Var = sbbVar.k0;
-                if (currentView == vk1Var) {
-                    boolean H = vk1Var.H(motionEvent.getX() - sbbVar.k0.getX(), motionEvent.getY() - sbbVar.k0.getY());
-                    vk1Var.Q0 = H;
-                    if (H && vk1Var.a1.b.canScrollHorizontally(-1)) {
-                        z = true;
-                        this.W = z;
+    @Override // uf9
+    public final boolean c(int i, View view) {
+        final tbb tbbVar = this.a;
+        de[] deVarArr = tbbVar.h0;
+        yab yabVar = tbbVar.X;
+        int i2 = yabVar.J;
+        final byte b = 0;
+        final byte b2 = 1;
+        if (i < i2 || i > yabVar.K) {
+            int i3 = yabVar.V;
+            if (i >= i3 && i <= yabVar.W) {
+                ((mbb) tbbVar.R.get(i - i3)).c(tbbVar.a, tbbVar, deVarArr, true);
+                return true;
+            }
+            int i4 = yabVar.S;
+            if (i >= i4 && i <= yabVar.T) {
+                ((mbb) tbbVar.P.get(i - i4)).c(tbbVar.a, tbbVar, deVarArr, true);
+                return true;
+            }
+            int i5 = yabVar.Y;
+            if (i >= i5 && i <= yabVar.Z) {
+                ((mbb) tbbVar.Q.get(i - i5)).c(tbbVar.a, tbbVar, deVarArr, true);
+                return true;
+            }
+        } else {
+            final bb7 bb7Var = ((qbb) tbbVar.z0.get(i - i2)).b;
+            if (!bb7Var.y4()) {
+                t06 K = t06.K(tbbVar, view);
+                K.b(R.drawable.msg_stats, ii6.M0(2131743104, null), new Runnable() { // from class: pab
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b;
+                        bb7 bb7Var2 = bb7Var;
+                        tbb tbbVar2 = tbbVar;
+                        switch (b3) {
+                            case 0:
+                                tbbVar2.presentFragment(new md7(bb7Var2));
+                                break;
+                            default:
+                                Bundle bundle = new Bundle();
+                                bundle.putLong("chat_id", tbbVar2.b);
+                                bundle.putInt("message_id", bb7Var2.f1());
+                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
+                                tbbVar2.presentFragment(new gw1(bundle), false);
+                                break;
+                        }
                     }
-                }
+                }, false);
+                K.b(R.drawable.msg_msgbubble3, ii6.M0(2131743105, null), new Runnable() { // from class: pab
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        bb7 bb7Var2 = bb7Var;
+                        tbb tbbVar2 = tbbVar;
+                        switch (b3) {
+                            case 0:
+                                tbbVar2.presentFragment(new md7(bb7Var2));
+                                break;
+                            default:
+                                Bundle bundle = new Bundle();
+                                bundle.putLong("chat_id", tbbVar2.b);
+                                bundle.putInt("message_id", bb7Var2.f1());
+                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
+                                tbbVar2.presentFragment(new gw1(bundle), false);
+                                break;
+                        }
+                    }
+                }, false);
+                K.Z(tbbVar.T.b1(view, false));
+                K.c0();
+                return true;
             }
-            z = false;
-            this.W = z;
         }
-        try {
-            boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
-            if (actionMasked != 1 && actionMasked != 3) {
-                return dispatchTouchEvent;
-            }
-            this.W = false;
-            return dispatchTouchEvent;
-        } catch (Throwable th) {
-            if (actionMasked == 1 || actionMasked == 3) {
-                this.W = false;
-            }
-            throw th;
-        }
+        return false;
     }
 
-    @Override // dtc, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return !this.W && super.onInterceptTouchEvent(motionEvent);
+    @Override // qb4
+    public final void u(int i, float f, float f2, rb4 rb4Var) {
+        this.a.u0();
     }
 
-    @Override // dtc, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.W && B(motionEvent);
-    }
-
-    @Override // dtc
-    public final void t() {
-        sbb sbbVar = this.a0;
-        sbbVar.q0(sbbVar.i0.getCurrentPosition(), true);
-        sbbVar.r0(false, 0.0f);
-    }
-
-    @Override // dtc
-    public final void w(boolean z) {
-        sbb sbbVar = this.a0;
-        float positionAnimated = sbbVar.i0.getPositionAnimated();
-        sbbVar.r0(!z, positionAnimated);
-        if (z) {
-            return;
-        }
-        sbbVar.q0(Math.round(positionAnimated), true);
+    @Override // qb4
+    public final void E(float f, int i) {
     }
 }

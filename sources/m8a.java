@@ -1,95 +1,21 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class m8a {
-    public final /* synthetic */ byte a;
-    public final List b;
-    public final dcc[] c;
-    public final qy4 d;
+public abstract class m8a {
+    public final qb9 a;
+    public final long b;
+    public final long c;
 
-    public m8a(List list, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = list;
-                this.c = new dcc[list.size()];
-                qy4 qy4Var = new qy4(new d3c(this, (byte) 7));
-                this.d = qy4Var;
-                qy4Var.o(3);
-                break;
-            default:
-                this.b = list;
-                this.c = new dcc[list.size()];
-                this.d = new qy4(new tn9(this, (byte) 24));
-                break;
-        }
+    public m8a(qb9 qb9Var, long j, long j2) {
+        this.a = qb9Var;
+        this.b = j;
+        this.c = j2;
     }
 
-    public final void a(long j, s68 s68Var) {
-        if (s68Var.a() >= 9) {
-            int m = s68Var.m();
-            int m2 = s68Var.m();
-            int A = s68Var.A();
-            if (m == 434 && m2 == 1195456820 && A == 3) {
-                this.d.a(j, s68Var);
-            }
-        }
-    }
+    public abstract m8a a();
 
-    public final void b(db4 db4Var, tgc tgcVar) {
-        byte b = this.a;
-        List list = this.b;
-        dcc[] dccVarArr = this.c;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < dccVarArr.length; i++) {
-                    tgcVar.a();
-                    tgcVar.b();
-                    dcc m0 = db4Var.m0(tgcVar.d, 3);
-                    hs4 hs4Var = (hs4) list.get(i);
-                    String str = hs4Var.t;
-                    k7f.h("application/cea-608".equals(str) || "application/cea-708".equals(str), "Invalid closed caption MIME type provided: %s", str);
-                    String str2 = hs4Var.a;
-                    if (str2 == null) {
-                        tgcVar.b();
-                        str2 = tgcVar.e;
-                    }
-                    gs4 gs4Var = new gs4();
-                    gs4Var.a = str2;
-                    gs4Var.r = tm7.n("video/mp2t");
-                    gs4Var.s = tm7.n(str);
-                    gs4Var.e = hs4Var.e;
-                    gs4Var.d = hs4Var.d;
-                    gs4Var.S = hs4Var.T;
-                    gs4Var.v = hs4Var.w;
-                    j4c.v(gs4Var, m0);
-                    dccVarArr[i] = m0;
-                }
-                break;
-            default:
-                for (int i2 = 0; i2 < dccVarArr.length; i2++) {
-                    tgcVar.a();
-                    tgcVar.b();
-                    dcc m02 = db4Var.m0(tgcVar.d, 3);
-                    hs4 hs4Var2 = (hs4) list.get(i2);
-                    String str3 = hs4Var2.t;
-                    k7f.h("application/cea-608".equals(str3) || "application/cea-708".equals(str3), "Invalid closed caption MIME type provided: %s", str3);
-                    gs4 gs4Var2 = new gs4();
-                    tgcVar.b();
-                    gs4Var2.a = tgcVar.e;
-                    gs4Var2.r = tm7.n("video/mp2t");
-                    gs4Var2.s = tm7.n(str3);
-                    gs4Var2.e = hs4Var2.e;
-                    gs4Var2.d = hs4Var2.d;
-                    gs4Var2.S = hs4Var2.T;
-                    gs4Var2.v = hs4Var2.w;
-                    j4c.v(gs4Var2, m02);
-                    dccVarArr[i2] = m02;
-                }
-                break;
-        }
+    public qb9 b(wk9 wk9Var) {
+        return this.a;
     }
 }

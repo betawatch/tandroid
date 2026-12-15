@@ -2,14 +2,14 @@
 
 import android.os.SystemClock;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class eu2 {
-    public final wqb a;
+    public final arb a;
     public boolean b;
 
     public eu2() {
-        this(wqb.a);
+        this(arb.a);
     }
 
     public final synchronized void a() {
@@ -75,7 +75,7 @@ public final class eu2 {
         return true;
     }
 
-    public eu2(wqb wqbVar) {
-        this.a = wqbVar;
+    public eu2(arb arbVar) {
+        this.a = arbVar;
     }
 }

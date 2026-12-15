@@ -1,109 +1,18 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class fjb extends FrameLayout {
-    public final gn a;
-    public float b;
-    private final Path c;
-    public final /* synthetic */ yjb d;
+public final class fjb extends vg9 {
+    public final /* synthetic */ hjb a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fjb(yjb yjbVar, Context context) {
-        super(context);
-        this.d = yjbVar;
-        this.a = new gn(250L, this, f73.h);
-        this.c = new Path();
+    public fjb(hjb hjbVar) {
+        this.a = hjbVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float paddingTop;
-        float y;
-        yjb yjbVar = this.d;
-        View[] viewPages = yjbVar.h1.getViewPages();
-        float f = 0.0f;
-        this.b = 0.0f;
-        int i = 0;
-        while (i < viewPages.length) {
-            View view = viewPages[i];
-            if (view != null) {
-                sjb sjbVar = (sjb) view;
-                float i2 = Utilities.i(1.0f - Math.abs(sjbVar.getTranslationX() / sjbVar.getMeasuredWidth()), 1.0f, f);
-                float f2 = this.b;
-                dg9 dg9Var = sjbVar.f;
-                FrameLayout frameLayout = sjbVar.e;
-                nb6 nb6Var = sjbVar.h;
-                float f3 = (nb6Var.t || sjbVar.a == 0) ? bm.q.y : f;
-                for (int i3 = 0; i3 < dg9Var.getChildCount(); i3++) {
-                    View childAt = dg9Var.getChildAt(i3);
-                    if (!nb6Var.t) {
-                        if (sjbVar.a != 0) {
-                            if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 33) {
-                                paddingTop = childAt.getBottom() + frameLayout.getPaddingTop();
-                                y = childAt.getTranslationY();
-                            } else if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 35) {
-                                paddingTop = frameLayout.getPaddingTop();
-                                y = childAt.getY();
-                            }
-                            f3 = y + paddingTop;
-                            break;
-                        }
-                        if (!(childAt instanceof rjb)) {
-                            f3 = Math.min(childAt.getY() + frameLayout.getPaddingTop(), f3);
-                        }
-                    } else {
-                        float y2 = childAt.getY() + frameLayout.getPaddingTop();
-                        float alpha = childAt.getAlpha();
-                        if (y2 < f3) {
-                            f3 = bm.U1(f3, y2, alpha);
-                        }
-                    }
-                }
-                this.b = (f3 * i2) + f2;
-                if (sjbVar.getVisibility() == 0) {
-                    sjbVar.k();
-                }
-            }
-            i++;
-            f = 0.0f;
-        }
-        float e = this.a.e(false, this.b <= ((float) bm.m) ? 1.0f : 0.0f);
-        float max = Math.max(bm.m, this.b) - (bm.m * e);
-        this.b = max;
-        RectF rectF = bm.P;
-        rectF.set(yjbVar.s0, max, getWidth() - yjbVar.s0, bm.M(8.0f) + getHeight());
-        float X1 = bm.X1(e, bm.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, X1, X1, yjbVar.H1);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, X1, X1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.b) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        this.d.dismiss();
-        return true;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+    @Override // vg9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        this.a.b.invalidate();
     }
 }

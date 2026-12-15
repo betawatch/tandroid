@@ -1,115 +1,28 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import java.util.ArrayDeque;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArraySet;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class ue6 {
-    public final Thread a;
-    public final yqb b;
-    public final se6 c;
-    public final CopyOnWriteArraySet d;
-    public final ArrayDeque e;
-    public final ArrayDeque f;
-    public final Object g;
-    public boolean h;
-    public final boolean i;
+    public final Object a;
+    public w41 b = new w41();
+    public boolean c;
+    public boolean d;
 
-    public ue6(CopyOnWriteArraySet copyOnWriteArraySet, Looper looper, Thread thread, wqb wqbVar, se6 se6Var, boolean z) {
-        this.a = thread;
-        this.d = copyOnWriteArraySet;
-        this.c = se6Var;
-        this.g = new Object();
-        this.e = new ArrayDeque();
-        this.f = new ArrayDeque();
-        if (looper == null || wqbVar == null || se6Var == null) {
-            this.b = null;
-        } else {
-            this.b = wqbVar.a(looper, new pr3(this, (byte) 1));
-        }
-        this.i = z;
+    public ue6(Object obj) {
+        this.a = obj;
     }
 
-    public final void a(Object obj) {
-        obj.getClass();
-        synchronized (this.g) {
-            if (this.h) {
-                return;
-            }
-            this.d.add(new te6(obj));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || ue6.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((ue6) obj).a);
     }
 
-    public final void b() {
-        if (this.i) {
-            k7f.p(Thread.currentThread() == this.a);
-        }
-        ArrayDeque arrayDeque = this.f;
-        if (arrayDeque.isEmpty()) {
-            return;
-        }
-        if (this.c != null) {
-            yqb yqbVar = this.b;
-            yqbVar.getClass();
-            Handler handler = yqbVar.a;
-            if (!handler.hasMessages(1)) {
-                xqb a = yqbVar.a(1);
-                Message message = a.a;
-                message.getClass();
-                handler.sendMessageAtFrontOfQueue(message);
-                a.a();
-            }
-        }
-        ArrayDeque arrayDeque2 = this.e;
-        boolean isEmpty = arrayDeque2.isEmpty();
-        arrayDeque2.addAll(arrayDeque);
-        arrayDeque.clear();
-        if (isEmpty) {
-            while (!arrayDeque2.isEmpty()) {
-                ((Runnable) arrayDeque2.peekFirst()).run();
-                arrayDeque2.removeFirst();
-            }
-        }
-    }
-
-    public final void c(int i, re6 re6Var) {
-        if (this.i) {
-            k7f.p(Thread.currentThread() == this.a);
-        }
-        this.f.add(new vc5((Object) new CopyOnWriteArraySet(this.d), i, (Object) re6Var, (byte) 5));
-    }
-
-    public final void d() {
-        if (this.i) {
-            k7f.p(Thread.currentThread() == this.a);
-        }
-        synchronized (this.g) {
-            this.h = true;
-        }
-        Iterator it = this.d.iterator();
-        while (it.hasNext()) {
-            te6 te6Var = (te6) it.next();
-            se6 se6Var = this.c;
-            te6Var.d = true;
-            if (se6Var != null && te6Var.c) {
-                te6Var.c = false;
-                se6Var.e(te6Var.a, te6Var.b.f());
-            }
-        }
-        this.d.clear();
-    }
-
-    public final void e(int i, re6 re6Var) {
-        c(i, re6Var);
-        b();
-    }
-
-    public ue6(Thread thread) {
-        this(new CopyOnWriteArraySet(), null, thread, null, null, true);
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

@@ -1,216 +1,80 @@
 // default package
 
-import android.graphics.Color;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class xwb extends c4 {
-    public static final Parcelable.Creator<xwb> CREATOR = new i5e((byte) 6);
-    public float a;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class xwb {
+    public int a;
     public int b;
     public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public String r;
-    public int s;
-    public int w;
-    public String x;
-    public JSONObject y;
+    public TLRPC.MessageEntity d;
+    public boolean e;
 
-    public xwb(float f, int i, int i2, int i3, int i4, int i5, int i6, int i7, String str, int i8, int i9, String str2) {
-        this.a = f;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.h = i6;
-        this.n = i7;
-        this.r = str;
-        this.s = i8;
-        this.w = i9;
-        this.x = str2;
-        if (str2 == null) {
-            this.y = null;
+    public xwb(xwb xwbVar) {
+        this.a = xwbVar.a;
+        this.b = xwbVar.b;
+        this.c = xwbVar.c;
+        this.d = xwbVar.d;
+        this.e = xwbVar.e;
+    }
+
+    public final void a(TextPaint textPaint) {
+        Typeface b = b();
+        if (b != null) {
+            textPaint.setTypeface(b);
+        }
+        if ((this.a & 16) != 0) {
+            textPaint.setFlags(textPaint.getFlags() | 8);
+        } else {
+            textPaint.setFlags(textPaint.getFlags() & (-9));
+        }
+        int i = this.a;
+        if ((i & 8) == 0 && (i & TLObject.FLAG_13) == 0) {
+            textPaint.setFlags(textPaint.getFlags() & (-17));
+        } else {
+            textPaint.setFlags(textPaint.getFlags() | 16);
+        }
+        if ((this.a & 512) != 0) {
+            textPaint.bgColor = eyb.v0(null, eyb.L9, false);
+        }
+        int i2 = this.a;
+        if ((i2 & TLObject.FLAG_13) != 0) {
+            textPaint.setColor(eyb.v0(null, eyb.k7, false));
+        } else if ((i2 & TLObject.FLAG_12) != 0) {
+            textPaint.setColor(eyb.v0(null, eyb.xi, false));
+        }
+    }
+
+    public final Typeface b() {
+        boolean z = this.e;
+        int i = this.a;
+        if (z) {
+            return (i & 2) != 0 ? bm.q1("fonts/mw_bolditalic.ttf") : bm.q1("fonts/mw_bold.ttf");
+        }
+        if ((i & 4) != 0 || (i & 2048) != 0) {
+            return Typeface.MONOSPACE;
+        }
+        int i2 = i & 1;
+        int i3 = i & 2;
+        if (i2 != 0) {
+            return i3 != 0 ? bm.q1("fonts/rmediumitalic.ttf") : bm.o();
+        }
+        if (i3 != 0) {
+            return bm.q1("fonts/ritalic.ttf");
+        }
+        return null;
+    }
+
+    public final void c(xwb xwbVar) {
+        TLRPC.MessageEntity messageEntity;
+        this.a |= xwbVar.a;
+        if (this.d != null || (messageEntity = xwbVar.d) == null) {
             return;
         }
-        try {
-            this.y = new JSONObject(this.x);
-        } catch (JSONException unused) {
-            this.y = null;
-            this.x = null;
-        }
-    }
-
-    public static final int c(String str) {
-        if (str != null && str.length() == 9 && str.charAt(0) == '#') {
-            try {
-                return Color.argb(Integer.parseInt(str.substring(7, 9), 16), Integer.parseInt(str.substring(1, 3), 16), Integer.parseInt(str.substring(3, 5), 16), Integer.parseInt(str.substring(5, 7), 16));
-            } catch (NumberFormatException unused) {
-            }
-        }
-        return 0;
-    }
-
-    public static final String d(int i) {
-        return String.format("#%02X%02X%02X%02X", Integer.valueOf(Color.red(i)), Integer.valueOf(Color.green(i)), Integer.valueOf(Color.blue(i)), Integer.valueOf(Color.alpha(i)));
-    }
-
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            jSONObject.put("fontScale", this.a);
-            int i = this.b;
-            if (i != 0) {
-                jSONObject.put("foregroundColor", d(i));
-            }
-            int i2 = this.c;
-            if (i2 != 0) {
-                jSONObject.put("backgroundColor", d(i2));
-            }
-            int i3 = this.d;
-            if (i3 == 0) {
-                jSONObject.put("edgeType", "NONE");
-            } else if (i3 == 1) {
-                jSONObject.put("edgeType", "OUTLINE");
-            } else if (i3 == 2) {
-                jSONObject.put("edgeType", "DROP_SHADOW");
-            } else if (i3 == 3) {
-                jSONObject.put("edgeType", "RAISED");
-            } else if (i3 == 4) {
-                jSONObject.put("edgeType", "DEPRESSED");
-            }
-            int i4 = this.e;
-            if (i4 != 0) {
-                jSONObject.put("edgeColor", d(i4));
-            }
-            int i5 = this.f;
-            if (i5 == 0) {
-                jSONObject.put("windowType", "NONE");
-            } else if (i5 == 1) {
-                jSONObject.put("windowType", "NORMAL");
-            } else if (i5 == 2) {
-                jSONObject.put("windowType", "ROUNDED_CORNERS");
-            }
-            int i6 = this.h;
-            if (i6 != 0) {
-                jSONObject.put("windowColor", d(i6));
-            }
-            if (this.f == 2) {
-                jSONObject.put("windowRoundedCornerRadius", this.n);
-            }
-            String str = this.r;
-            if (str != null) {
-                jSONObject.put("fontFamily", str);
-            }
-            switch (this.s) {
-                case 0:
-                    jSONObject.put("fontGenericFamily", "SANS_SERIF");
-                    break;
-                case 1:
-                    jSONObject.put("fontGenericFamily", "MONOSPACED_SANS_SERIF");
-                    break;
-                case 2:
-                    jSONObject.put("fontGenericFamily", "SERIF");
-                    break;
-                case 3:
-                    jSONObject.put("fontGenericFamily", "MONOSPACED_SERIF");
-                    break;
-                case 4:
-                    jSONObject.put("fontGenericFamily", "CASUAL");
-                    break;
-                case 5:
-                    jSONObject.put("fontGenericFamily", "CURSIVE");
-                    break;
-                case 6:
-                    jSONObject.put("fontGenericFamily", "SMALL_CAPITALS");
-                    break;
-            }
-            int i7 = this.w;
-            if (i7 == 0) {
-                jSONObject.put("fontStyle", "NORMAL");
-            } else if (i7 == 1) {
-                jSONObject.put("fontStyle", "BOLD");
-            } else if (i7 == 2) {
-                jSONObject.put("fontStyle", "ITALIC");
-            } else if (i7 == 3) {
-                jSONObject.put("fontStyle", "BOLD_ITALIC");
-            }
-            JSONObject jSONObject2 = this.y;
-            if (jSONObject2 != null) {
-                jSONObject.put("customData", jSONObject2);
-            }
-        } catch (JSONException unused) {
-        }
-        return jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof xwb)) {
-            return false;
-        }
-        xwb xwbVar = (xwb) obj;
-        JSONObject jSONObject = this.y;
-        boolean z = jSONObject == null;
-        JSONObject jSONObject2 = xwbVar.y;
-        if (z != (jSONObject2 == null)) {
-            return false;
-        }
-        return (jSONObject == null || jSONObject2 == null || m36.a(jSONObject, jSONObject2)) && this.a == xwbVar.a && this.b == xwbVar.b && this.c == xwbVar.c && this.d == xwbVar.d && this.e == xwbVar.e && this.f == xwbVar.f && this.h == xwbVar.h && this.n == xwbVar.n && ef1.d(this.r, xwbVar.r) && this.s == xwbVar.s && this.w == xwbVar.w;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.h), Integer.valueOf(this.n), this.r, Integer.valueOf(this.s), Integer.valueOf(this.w), String.valueOf(this.y)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        JSONObject jSONObject = this.y;
-        this.x = jSONObject == null ? null : jSONObject.toString();
-        int r = m9f.r(parcel, 20293);
-        float f = this.a;
-        m9f.q(parcel, 2, 4);
-        parcel.writeFloat(f);
-        int i2 = this.b;
-        m9f.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        int i3 = this.c;
-        m9f.q(parcel, 4, 4);
-        parcel.writeInt(i3);
-        int i4 = this.d;
-        m9f.q(parcel, 5, 4);
-        parcel.writeInt(i4);
-        int i5 = this.e;
-        m9f.q(parcel, 6, 4);
-        parcel.writeInt(i5);
-        int i6 = this.f;
-        m9f.q(parcel, 7, 4);
-        parcel.writeInt(i6);
-        int i7 = this.h;
-        m9f.q(parcel, 8, 4);
-        parcel.writeInt(i7);
-        int i8 = this.n;
-        m9f.q(parcel, 9, 4);
-        parcel.writeInt(i8);
-        m9f.l(parcel, 10, this.r);
-        int i9 = this.s;
-        m9f.q(parcel, 11, 4);
-        parcel.writeInt(i9);
-        int i10 = this.w;
-        m9f.q(parcel, 12, 4);
-        parcel.writeInt(i10);
-        m9f.l(parcel, 13, this.x);
-        m9f.s(parcel, r);
+        this.d = messageEntity;
     }
 }

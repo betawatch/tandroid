@@ -5,9 +5,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xp2 implements qmc {
+public final /* synthetic */ class xp2 implements smc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ bq2 b;
 
@@ -16,7 +16,7 @@ public final /* synthetic */ class xp2 implements qmc {
         this.b = bq2Var;
     }
 
-    @Override // qmc
+    @Override // smc
     public final void a(Object obj, Object obj2) {
         String M0;
         byte b = this.a;
@@ -24,14 +24,14 @@ public final /* synthetic */ class xp2 implements qmc {
         switch (b) {
             case 0:
                 ArrayList arrayList = (ArrayList) obj;
-                arrayList.add(gic.l(0, bq2Var.h));
-                gic c = gic.c(1, R.drawable.msg_groups_create, hi6.M0(2131751898, null));
+                arrayList.add(iic.l(0, bq2Var.h));
+                iic c = iic.c(1, R.drawable.msg_groups_create, ii6.M0(2131751898, null));
                 c.r = true;
                 arrayList.add(c);
-                arrayList.add(gic.G(2, bm.M(14.0f)));
+                arrayList.add(iic.G(2, bm.M(14.0f)));
                 ArrayList arrayList2 = bq2Var.n;
                 if (arrayList2 != null && !arrayList2.isEmpty()) {
-                    arrayList.add(gic.u(3, hi6.M0(2131751928, null)));
+                    arrayList.add(iic.u(3, ii6.M0(2131751928, null)));
                     ArrayList arrayList3 = bq2Var.n;
                     int size = arrayList3.size();
                     int i = 0;
@@ -40,14 +40,14 @@ public final /* synthetic */ class xp2 implements qmc {
                         i++;
                         TLRPC.Chat chat = (TLRPC.Chat) obj3;
                         TLRPC.ChatFull N0 = bq2Var.getMessagesController().N0(chat.id);
-                        gic x = gic.x(chat);
+                        iic x = iic.x(chat);
                         long j = chat.id;
                         x.d = (int) (j ^ (j >>> 32));
                         if (N0 != null) {
                             ArrayList<TL_communities.CommunityPeer> arrayList4 = N0.linked_peers;
-                            M0 = hi6.G(arrayList4 != null ? arrayList4.size() : 0, "Chats", new Object[0]);
+                            M0 = ii6.G(arrayList4 != null ? arrayList4.size() : 0, "Chats", new Object[0]);
                         } else {
-                            M0 = hi6.M0(2131748497, null);
+                            M0 = ii6.M0(2131748497, null);
                         }
                         x.n = M0;
                         arrayList.add(x);

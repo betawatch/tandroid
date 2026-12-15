@@ -12,10 +12,10 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class gc0 extends FrameLayout {
-    public final vva a;
+    public final wva a;
     public final mf0 b;
     public final Switch c;
     public final yi2 d;
@@ -27,38 +27,38 @@ public final class gc0 extends FrameLayout {
     public gc0(Context context, boolean z, boolean z2) {
         super(context);
         this.h = z2;
-        vva vvaVar = new vva(context);
-        this.a = vvaVar;
-        rv7.i(vvaVar);
-        ezb.W(vvaVar, cyb.A6, null);
-        vvaVar.setTextSize(16);
-        vvaVar.setTypeface(bm.o());
-        vvaVar.setMaxLines(1);
-        vvaVar.setMaxLines(1);
-        vvaVar.setGravity(h3f.y() | 16);
-        addView(vvaVar, h3f.i(-2.0f, -2.0f, 8388627, 81.0f, 0.0f, 61.0f, 0.0f));
+        wva wvaVar = new wva(context);
+        this.a = wvaVar;
+        sv7.i(wvaVar);
+        gzb.W(wvaVar, eyb.A6, null);
+        wvaVar.setTextSize(16);
+        wvaVar.setTypeface(bm.o());
+        wvaVar.setMaxLines(1);
+        wvaVar.setMaxLines(1);
+        wvaVar.setGravity(j3f.y() | 16);
+        addView(wvaVar, j3f.i(-2.0f, -2.0f, 8388627, 81.0f, 0.0f, 61.0f, 0.0f));
         mf0 mf0Var = new mf0(context);
         this.b = mf0Var;
         mf0Var.setAspectFit(true);
         mf0Var.setLayerNum(1);
-        addView(mf0Var, h3f.i(32.0f, 32.0f, 8388627, 23.0f, 0.0f, 0.0f, 0.0f));
+        addView(mf0Var, j3f.i(32.0f, 32.0f, 8388627, 23.0f, 0.0f, 0.0f, 0.0f));
         if (z) {
             yi2 yi2Var = new yi2(26, null, context);
             this.d = yi2Var;
             yi2Var.setDrawUnchecked(false);
-            yi2Var.b(-1, -1, cyb.b7);
+            yi2Var.b(-1, -1, eyb.b7);
             yi2Var.setDrawBackgroundAsArc(-1);
-            addView(yi2Var, h3f.i(26.0f, 26.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
+            addView(yi2Var, j3f.i(26.0f, 26.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
         } else {
             Switch r14 = new Switch(context, null);
             this.c = r14;
-            r14.d(cyb.G6, cyb.H6, cyb.K6, cyb.L6);
-            addView(r14, h3f.i(37.0f, 20.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
+            r14.d(eyb.G6, eyb.H6, eyb.K6, eyb.L6);
+            addView(r14, j3f.i(37.0f, 20.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
         }
         View view = new View(context);
         this.e = view;
-        view.setBackground(cyb.K0(false));
-        addView(view, h3f.c(-1.0f, -1));
+        view.setBackground(eyb.K0(false));
+        addView(view, j3f.c(-1.0f, -1));
         setWillNotDraw(false);
     }
 
@@ -67,17 +67,17 @@ public final class gc0 extends FrameLayout {
         boolean z2 = tL_availableReaction2 != null && tL_availableReaction.reaction.equals(tL_availableReaction2.reaction);
         this.f = tL_availableReaction;
         String str = tL_availableReaction.title;
-        vva vvaVar = this.a;
-        vvaVar.l(o40.f(vvaVar, str, false, null, 0), false);
-        this.b.o(st5.b(tL_availableReaction.activate_animation), "30_30_pcache", "tgs", ks3.f(tL_availableReaction.static_icon, cyb.U6, 1.0f, null), tL_availableReaction);
-        boolean z3 = this.h && tL_availableReaction.premium && !dlc.h(i).p();
+        wva wvaVar = this.a;
+        wvaVar.l(o40.f(wvaVar, str, false, null, 0), false);
+        this.b.o(tt5.b(tL_availableReaction.activate_animation), "30_30_pcache", "tgs", ls3.f(tL_availableReaction.static_icon, eyb.U6, 1.0f, null), tL_availableReaction);
+        boolean z3 = this.h && tL_availableReaction.premium && !glc.h(i).p();
         this.n = z3;
         if (z3) {
             Drawable drawable = getContext().getDrawable(R.drawable.other_lockedfolders2);
-            ezb.x(this, drawable, cyb.Di, null, PorterDuff.Mode.MULTIPLY);
-            vvaVar.i(drawable);
+            gzb.x(this, drawable, eyb.Di, null, PorterDuff.Mode.MULTIPLY);
+            wvaVar.i(drawable);
         } else {
-            vvaVar.i(null);
+            wvaVar.i(null);
         }
         Switch r1 = this.c;
         if (r1 != null) {
@@ -91,14 +91,14 @@ public final class gc0 extends FrameLayout {
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        float strokeWidth = cyb.h0.getStrokeWidth();
+        float strokeWidth = eyb.h0.getStrokeWidth();
         int M = bm.M(81.0f);
         int i = 0;
-        if (hi6.a0) {
+        if (ii6.a0) {
             i = M;
             M = 0;
         }
-        canvas.drawLine(getPaddingLeft() + M, getHeight() - strokeWidth, (getWidth() - getPaddingRight()) - i, getHeight() - strokeWidth, cyb.h0);
+        canvas.drawLine(getPaddingLeft() + M, getHeight() - strokeWidth, (getWidth() - getPaddingRight()) - i, getHeight() - strokeWidth, eyb.h0);
     }
 
     @Override // android.view.View
@@ -133,7 +133,7 @@ public final class gc0 extends FrameLayout {
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (cyb.h0.getStrokeWidth() + bm.M(58.0f)), TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (eyb.h0.getStrokeWidth() + bm.M(58.0f)), TLObject.FLAG_30));
     }
 
     public void setChecked(boolean z) {

@@ -1,56 +1,78 @@
 // default package
 
 import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class k86 implements zi7 {
-    public final /* synthetic */ z76 a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ Bundle c;
-    public final /* synthetic */ TLRPC.ChatInvite d;
-    public final /* synthetic */ LaunchActivity e;
+public final class k86 implements aj7 {
+    public final /* synthetic */ a86 a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ e c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ Integer e;
+    public final /* synthetic */ Bundle f;
+    public final /* synthetic */ LaunchActivity h;
 
-    public k86(LaunchActivity launchActivity, z76 z76Var, boolean[] zArr, Bundle bundle, TLRPC.ChatInvite chatInvite) {
-        this.e = launchActivity;
-        this.a = z76Var;
-        this.b = zArr;
-        this.c = bundle;
-        this.d = chatInvite;
+    public k86(LaunchActivity launchActivity, a86 a86Var, String str, e eVar, long j, Integer num, Bundle bundle) {
+        this.h = launchActivity;
+        this.a = a86Var;
+        this.b = str;
+        this.c = eVar;
+        this.d = j;
+        this.e = num;
+        this.f = bundle;
     }
 
-    @Override // zi7
+    @Override // aj7
     public final void a() {
-        LaunchActivity launchActivity = this.e;
+        LaunchActivity launchActivity = this.h;
         if (!launchActivity.isFinishing()) {
-            dk.r0((e) o40.h(1, launchActivity.e0), null, hi6.M0(2131748796, null), null);
+            dk.r0((e) o40.h(1, launchActivity.e0), null, ii6.M0(2131748796, null), null);
         }
         try {
             this.a.run();
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 
-    @Override // zi7
+    @Override // aj7
     public final void m(boolean z) {
         try {
             this.a.run();
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
-        if (this.b[0]) {
+        LaunchActivity launchActivity = this.h;
+        if (launchActivity.isFinishing()) {
             return;
         }
-        gw1 gw1Var = new gw1(this.c);
-        TLRPC.ChatInvite chatInvite = this.d;
-        if (chatInvite instanceof TLRPC.TL_chatInvitePeek) {
-            gw1Var.c6 = chatInvite;
+        String str = this.b;
+        long j = this.d;
+        e eVar = this.c;
+        if (str == null || !(eVar instanceof gw1) || ((gw1) eVar).a() != j) {
+            if (eVar instanceof gw1) {
+                gw1 gw1Var = (gw1) eVar;
+                if (gw1Var.a() == j && this.e == null) {
+                    bm.D3(5.0f, gw1Var.A0, null);
+                    gy0.E.a();
+                    ws1 ws1Var = gw1Var.a0;
+                    for (int i = 0; i < ws1Var.getChildCount(); i++) {
+                        bm.D3(5.0f, ws1Var.getChildAt(i), null);
+                    }
+                    a actionBar = gw1Var.getActionBar();
+                    for (int i2 = 0; i2 < actionBar.getChildCount(); i2++) {
+                        bm.D3(5.0f, actionBar.getChildAt(i2), null);
+                    }
+                }
+            }
+            eVar = new gw1(this.f);
+            ((ActionBarLayout) launchActivity.N()).R(eVar);
         }
-        ((ActionBarLayout) this.e.N()).R(gw1Var);
+        bm.g3(new sg7(this, this.b, this.d, eVar, (byte) 13), 150L);
     }
 }

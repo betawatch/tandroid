@@ -1,348 +1,134 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.util.LongSparseArray;
-import android.util.SparseArray;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.Rect;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class d14 extends FrameLayout {
-    public final /* synthetic */ l14 E;
-    public final Paint a;
-    private Path b;
-    public Boolean c;
-    public boolean d;
-    public final SparseArray e;
-    public final ArrayList f;
-    public final ArrayList h;
-    public final ArrayList n;
-    public final ArrayList r;
-    public final gn s;
-    public ImageReceiver w;
-    public boolean x;
-    public final gn y;
+public final class d14 extends fu3 {
+    public int N;
+    public ArrayList O;
+    public final ArrayList P = new ArrayList();
+    public final /* synthetic */ e14 Q;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d14(l14 l14Var, Context context) {
-        super(context);
-        this.E = l14Var;
-        this.a = new Paint();
-        this.b = new Path();
-        this.c = null;
-        this.e = new SparseArray();
-        this.f = new ArrayList();
-        this.h = new ArrayList();
-        this.n = new ArrayList();
-        this.r = new ArrayList();
-        f73 f73Var = f73.h;
-        this.s = new gn(this, 0L, 350L, f73Var);
-        this.y = new gn(this, 0L, 320L, f73Var);
+    public d14(e14 e14Var) {
+        this.Q = e14Var;
     }
 
-    public final void a() {
-        bn[] bnVarArr;
-        l14 l14Var = this.E;
-        ex exVar = l14Var.m1;
-        if (exVar == null) {
-            bnVarArr = new bn[0];
-        } else {
-            bn[] bnVarArr2 = new bn[exVar.getChildCount()];
-            for (int i = 0; i < exVar.getChildCount(); i++) {
-                View childAt = exVar.getChildAt(i);
-                if (childAt instanceof e14) {
-                    bnVarArr2[i] = ((e14) childAt).c;
-                }
-            }
-            bnVarArr = bnVarArr2;
+    @Override // fu3
+    public final void a(Canvas canvas, long j, int i, int i2, float f) {
+        ArrayList arrayList = this.O;
+        if (arrayList == null) {
+            return;
         }
-        l14Var.h1 = bn.update(3, this, bnVarArr, (LongSparseArray<qm>) l14Var.h1);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        SparseArray sparseArray;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        c14 c14Var;
-        float f3;
-        float f4;
-        bn bnVar;
-        PorterDuffColorFilter porterDuffColorFilter;
-        Canvas canvas2 = canvas;
-        l14 l14Var = this.E;
-        nk2 nk2Var = l14Var.v1;
-        ex exVar = l14Var.m1;
-        if (this.d) {
-            int u0 = cyb.u0(cyb.b5, l14Var.H0);
-            Paint paint = this.a;
-            paint.setColor(u0);
-            cyb.m(paint);
-            this.b.reset();
-            float y0 = l14Var.y0();
-            float d = this.s.d(y0 <= ((float) l14Var.b.getPaddingTop()));
-            float f5 = 0.0f;
-            float U1 = bm.U1(y0, 0.0f, d);
-            if (this.w != null) {
-                float M = bm.M(140.0f);
-                float M2 = bm.M(20.0f);
-                if (U1 < M + M2) {
-                    this.x = false;
+        boolean z = true;
+        boolean z2 = arrayList.size() <= 3 || hoa.o() == 0;
+        if (!z2) {
+            for (int i3 = 0; i3 < this.O.size(); i3++) {
+                f14 f14Var = (f14) this.O.get(i3);
+                if (f14Var.e != 0.0f || f14Var.d != null || f14Var.getTranslationX() != 0.0f || f14Var.getTranslationY() != 0.0f || f14Var.getAlpha() != 1.0f) {
+                    break;
                 }
-                f = 20.0f;
-                f2 = 2.0f;
-                this.w.setAlpha(this.y.d(this.x));
-                float alpha = this.w.getAlpha();
-                ImageReceiver imageReceiver = this.w;
-                if (alpha > 0.0f) {
-                    float alpha2 = ((imageReceiver.getAlpha() * 0.4f) + 0.6f) * M;
-                    float f6 = (U1 - M2) - (M / 2.0f);
-                    float f7 = alpha2 / 2.0f;
-                    this.w.i0((getWidth() / 2.0f) - f7, f6 - f7, alpha2, alpha2);
-                    this.w.h(canvas2, null);
-                } else {
-                    imageReceiver.K();
-                    this.w = null;
-                }
-            } else {
-                f = 20.0f;
-                f2 = 2.0f;
-            }
-            float f8 = 1.0f;
-            float M3 = bm.M((1.0f - d) * 14.0f);
-            RectF rectF = bm.P;
-            rectF.set(getPaddingLeft(), U1, getWidth() - getPaddingRight(), getBottom() + M3);
-            this.b.addRoundRect(rectF, M3, M3, Path.Direction.CW);
-            canvas2.drawPath(this.b, paint);
-            boolean z = d > 0.5f;
-            Boolean bool = this.c;
-            if (bool == null || z != bool.booleanValue()) {
-                this.c = Boolean.valueOf(z);
-                l14Var.E0(z);
-            }
-            cyb.q0.setColor(cyb.u0(cyb.rj, l14Var.H0));
-            cyb.q0.setAlpha((int) (m4f.a(U1 / bm.M(f), 0.0f, 1.0f) * cyb.q0.getAlpha()));
-            int M4 = bm.M(36.0f);
-            float M5 = U1 + bm.M(10.0f);
-            rectF.set((getMeasuredWidth() - M4) / 2, M5, (getMeasuredWidth() + M4) / 2, bm.M(4.0f) + M5);
-            canvas2.drawRoundRect(rectF, bm.M(f2), bm.M(f2), cyb.q0);
-            l14Var.o1.setVisibility((exVar.canScrollVertically(1) || l14Var.r1.getVisibility() == 0) ? 0 : 4);
-            if (exVar != null) {
-                canvas2.save();
-                canvas2.translate(exVar.getLeft(), exVar.getY() + 0.0f);
-                canvas2.clipRect(0, 0, exVar.getWidth(), exVar.getHeight());
-                float f9 = 255.0f;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, exVar.getWidth(), exVar.getHeight(), (int) (exVar.getAlpha() * 255.0f), 31);
-                int i = 0;
-                while (true) {
-                    sparseArray = this.e;
-                    int size = sparseArray.size();
-                    arrayList = this.n;
-                    if (i >= size) {
-                        break;
-                    }
-                    ArrayList arrayList3 = (ArrayList) sparseArray.valueAt(i);
-                    arrayList3.clear();
-                    arrayList.add(arrayList3);
-                    i++;
-                }
-                sparseArray.clear();
-                int i2 = 0;
-                while (i2 < exVar.getChildCount()) {
-                    View childAt = exVar.getChildAt(i2);
-                    if (childAt instanceof e14) {
-                        e14 e14Var = (e14) childAt;
-                        if (e14Var.isPressed()) {
-                            float f10 = e14Var.e;
-                            if (f10 != f8) {
-                                e14Var.e = Utilities.i(f10 + 0.16f, f8, f5);
-                                e14Var.invalidate();
-                            }
-                        }
-                        if (l14Var.h1 == null || (bnVar = e14Var.c) == null) {
-                            f3 = f8;
-                        } else {
-                            f3 = f8;
-                            qm qmVar = (qm) l14Var.h1.get(bnVar.getDocumentId());
-                            if (qmVar != null) {
-                                int u02 = cyb.u0(cyb.A6, l14Var.H0);
-                                if (u02 != l14Var.K1 || (porterDuffColorFilter = l14Var.J1) == null) {
-                                    l14Var.K1 = u02;
-                                    f4 = f9;
-                                    porterDuffColorFilter = new PorterDuffColorFilter(u02, PorterDuff.Mode.SRC_IN);
-                                    l14Var.J1 = porterDuffColorFilter;
-                                } else {
-                                    f4 = f9;
-                                }
-                                qmVar.setColorFilter(porterDuffColorFilter);
-                                ArrayList arrayList4 = (ArrayList) sparseArray.get(childAt.getTop());
-                                if (arrayList4 == null) {
-                                    arrayList4 = !arrayList.isEmpty() ? (ArrayList) io4.l(1, arrayList) : new ArrayList();
-                                    sparseArray.put(childAt.getTop(), arrayList4);
-                                }
-                                arrayList4.add(e14Var);
-                            }
-                        }
-                        f4 = f9;
-                    } else {
-                        f3 = f8;
-                        f4 = f9;
-                        canvas2.save();
-                        canvas2.translate(childAt.getLeft(), childAt.getTop());
-                        childAt.draw(canvas2);
-                        canvas2.restore();
-                    }
-                    i2++;
-                    f8 = f3;
-                    f9 = f4;
-                    f5 = 0.0f;
-                }
-                float f11 = f8;
-                float f12 = f9;
-                ArrayList arrayList5 = this.h;
-                arrayList5.clear();
-                ArrayList arrayList6 = this.f;
-                arrayList5.addAll(arrayList6);
-                arrayList6.clear();
-                long currentTimeMillis = System.currentTimeMillis();
-                int i3 = 0;
-                while (true) {
-                    int size2 = sparseArray.size();
-                    arrayList2 = this.r;
-                    if (i3 >= size2) {
-                        break;
-                    }
-                    ArrayList arrayList7 = (ArrayList) sparseArray.valueAt(i3);
-                    View view = (View) arrayList7.get(0);
-                    exVar.getClass();
-                    int T = RecyclerView.T(view);
-                    SparseArray sparseArray2 = sparseArray;
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 >= arrayList5.size()) {
-                            c14Var = null;
-                            break;
-                        } else {
-                            if (((c14) arrayList5.get(i4)).N == T) {
-                                c14Var = (c14) arrayList5.get(i4);
-                                arrayList5.remove(i4);
-                                break;
-                            }
-                            i4++;
-                        }
-                    }
-                    if (c14Var == null) {
-                        if (arrayList2.isEmpty()) {
-                            c14Var = new c14(this);
-                            c14Var.l(7);
-                        } else {
-                            c14Var = (c14) io4.l(1, arrayList2);
-                        }
-                        c14Var.N = T;
-                        c14Var.e();
-                    }
-                    arrayList6.add(c14Var);
-                    c14Var.O = arrayList7;
-                    canvas2.save();
-                    canvas2.translate(0.0f, view.getY() + view.getPaddingTop());
-                    c14 c14Var2 = c14Var;
-                    Canvas canvas3 = canvas2;
-                    c14Var2.a(canvas3, currentTimeMillis, getMeasuredWidth(), view.getMeasuredHeight() - view.getPaddingBottom(), 1.0f);
-                    canvas2 = canvas3;
-                    canvas2.restore();
-                    i3++;
-                    sparseArray = sparseArray2;
-                }
-                for (int i5 = 0; i5 < arrayList5.size(); i5++) {
-                    if (arrayList2.size() < 3) {
-                        arrayList2.add((c14) arrayList5.get(i5));
-                        ((c14) arrayList5.get(i5)).O = null;
-                        ((c14) arrayList5.get(i5)).k();
-                    } else {
-                        ((c14) arrayList5.get(i5)).f();
-                    }
-                }
-                arrayList5.clear();
-                canvas2.restore();
-                canvas2.restore();
-                if (exVar.getAlpha() < f11) {
-                    int width = getWidth() / 2;
-                    int height = (getHeight() + ((int) M5)) / 2;
-                    int M6 = bm.M(16.0f);
-                    nk2Var.setAlpha((int) ((f11 - exVar.getAlpha()) * f12));
-                    nk2Var.setBounds(width - M6, height - M6, width + M6, height + M6);
-                    nk2Var.draw(canvas2);
-                    invalidate();
-                }
-            }
-            super.dispatchDraw(canvas);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            l14 l14Var = this.E;
-            if (y < l14Var.y0() - bm.M(6.0f)) {
-                l14Var.dismiss();
             }
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.d = true;
-        ImageReceiver imageReceiver = this.w;
-        if (imageReceiver != null) {
-            imageReceiver.I();
+        z = z2;
+        if (!z) {
+            super.a(canvas, j, i, i2, 1.0f);
+            return;
         }
+        i(System.currentTimeMillis());
+        d(canvas, 1.0f);
+        k();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        ArrayList arrayList;
-        super.onDetachedFromWindow();
+    @Override // fu3
+    public final void c(Canvas canvas) {
         int i = 0;
-        this.d = false;
-        int i2 = 0;
         while (true) {
-            arrayList = this.f;
-            if (i2 >= arrayList.size()) {
-                break;
+            ArrayList arrayList = this.P;
+            if (i >= arrayList.size()) {
+                return;
             }
-            ((c14) arrayList.get(i2)).f();
-            i2++;
-        }
-        while (true) {
-            ArrayList arrayList2 = this.r;
-            if (i >= arrayList2.size()) {
-                break;
-            }
-            ((c14) arrayList2.get(i)).f();
+            f14 f14Var = (f14) arrayList.get(i);
+            f14Var.b.h(canvas, f14Var.a[this.L]);
             i++;
         }
+    }
+
+    @Override // fu3
+    public final void d(Canvas canvas, float f) {
+        qm qmVar;
+        if (this.O != null) {
+            for (int i = 0; i < this.O.size(); i++) {
+                f14 f14Var = (f14) this.O.get(i);
+                bn bnVar = f14Var.c;
+                if (bnVar != null && (qmVar = (qm) this.Q.E.h1.get(bnVar.getDocumentId())) != null && qmVar.k != null && f14Var.b != null) {
+                    qmVar.setAlpha((int) (f14Var.getAlpha() * 255.0f * f));
+                    float width = ((f14Var.getWidth() - f14Var.getPaddingLeft()) - f14Var.getPaddingRight()) / 2.0f;
+                    float height = ((f14Var.getHeight() - f14Var.getPaddingTop()) - f14Var.getPaddingBottom()) / 2.0f;
+                    float right = (f14Var.getRight() + f14Var.getLeft()) / 2.0f;
+                    float paddingTop = f14Var.getPaddingTop() + height;
+                    float f2 = f14Var.e;
+                    float f3 = f2 != 0.0f ? 1.0f * (((1.0f - f2) * 0.2f) + 0.8f) : 1.0f;
+                    qmVar.setBounds((int) (right - ((f14Var.getScaleX() * width) * f3)), (int) (paddingTop - ((f14Var.getScaleY() * height) * f3)), (int) ((f14Var.getScaleX() * width * f3) + right), (int) ((f14Var.getScaleY() * height * f3) + paddingTop));
+                    qmVar.draw(canvas);
+                }
+            }
+        }
+    }
+
+    @Override // fu3
+    public final void g() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.P;
+            if (i >= arrayList.size()) {
+                m14 m14Var = this.Q.E;
+                Pattern pattern = m14.L1;
+                m14Var.b.invalidate();
+                return;
+            }
+            ((f14) arrayList.get(i)).a[this.L].c();
+            i++;
+        }
+    }
+
+    @Override // fu3
+    public final void i(long j) {
+        qm qmVar;
+        PorterDuffColorFilter porterDuffColorFilter;
+        m14 m14Var = this.Q.E;
+        ArrayList arrayList = this.P;
         arrayList.clear();
-        bn.release(this, (LongSparseArray<qm>) this.E.h1);
-        ImageReceiver imageReceiver = this.w;
-        if (imageReceiver != null) {
-            imageReceiver.K();
+        for (int i = 0; i < this.O.size(); i++) {
+            f14 f14Var = (f14) this.O.get(i);
+            bn bnVar = f14Var.c;
+            vt5[] vt5VarArr = f14Var.a;
+            if (bnVar != null && (qmVar = (qm) m14Var.h1.get(bnVar.getDocumentId())) != null && qmVar.k != null) {
+                qmVar.s(j);
+                hm hmVar = qmVar.k;
+                int i2 = this.L;
+                vt5 Q = hmVar.Q(vt5VarArr[i2], i2);
+                vt5VarArr[i2] = Q;
+                Q.c = j;
+                qmVar.setAlpha(sv7.d4);
+                Rect rect = bm.Q;
+                rect.set(f14Var.getPaddingLeft() + f14Var.getLeft(), f14Var.getPaddingTop(), f14Var.getRight() - f14Var.getPaddingRight(), f14Var.getMeasuredHeight() - f14Var.getPaddingBottom());
+                vt5VarArr[i2].d(rect);
+                int u0 = eyb.u0(eyb.A6, m14Var.H0);
+                if (u0 != m14Var.K1 || (porterDuffColorFilter = m14Var.J1) == null) {
+                    m14Var.K1 = u0;
+                    porterDuffColorFilter = new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN);
+                    m14Var.J1 = porterDuffColorFilter;
+                }
+                qmVar.setColorFilter(porterDuffColorFilter);
+                f14Var.b = qmVar.k;
+                arrayList.add(f14Var);
+            }
         }
     }
 }

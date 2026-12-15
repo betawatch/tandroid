@@ -2,34 +2,33 @@
 
 import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class ldd {
-    public static int a(int i) {
-        int statusBars;
-        int i2 = 0;
-        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
-            if ((i & i3) != 0) {
-                if (i3 == 1) {
-                    statusBars = WindowInsets.Type.statusBars();
-                } else if (i3 == 2) {
-                    statusBars = WindowInsets.Type.navigationBars();
-                } else if (i3 == 4) {
-                    statusBars = WindowInsets.Type.captionBar();
-                } else if (i3 == 8) {
-                    statusBars = WindowInsets.Type.ime();
-                } else if (i3 == 16) {
-                    statusBars = WindowInsets.Type.systemGestures();
-                } else if (i3 == 32) {
-                    statusBars = WindowInsets.Type.mandatorySystemGestures();
-                } else if (i3 == 64) {
-                    statusBars = WindowInsets.Type.tappableElement();
-                } else if (i3 == 128) {
-                    statusBars = WindowInsets.Type.displayCutout();
-                }
-                i2 |= statusBars;
-            }
-        }
-        return i2;
+public final class ldd extends kdd {
+    public static final pdd s;
+
+    static {
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        s = pdd.h(null, windowInsets);
+    }
+
+    public ldd(pdd pddVar, WindowInsets windowInsets) {
+        super(pddVar, windowInsets);
+    }
+
+    @Override // kdd, gdd, mdd
+    public vw5 f(int i) {
+        return vw5.c(this.c.getInsets(odd.a(i)));
+    }
+
+    @Override // kdd, gdd, mdd
+    public vw5 g(int i) {
+        return vw5.c(this.c.getInsetsIgnoringVisibility(odd.a(i)));
+    }
+
+    @Override // kdd, gdd, mdd
+    public boolean p(int i) {
+        return this.c.isVisible(odd.a(i));
     }
 }

@@ -1,18 +1,23 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class k26 extends ug9 {
-    public final /* synthetic */ n26 a;
+public final class k26 extends eg9 {
+    public final /* synthetic */ o26 g3;
 
-    public k26(n26 n26Var) {
-        this.a = n26Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k26(o26 o26Var, Context context) {
+        super(context, null);
+        this.g3 = o26Var;
     }
 
-    @Override // ug9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        this.a.C0();
+    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.g3.p1) {
+            return;
+        }
+        super.requestLayout();
     }
 }

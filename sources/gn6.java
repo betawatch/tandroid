@@ -1,32 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gn6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ on6 b;
-    public final /* synthetic */ int c;
+import android.os.Bundle;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ gn6(on6 on6Var, int i, byte b) {
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gn6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pn6 b;
+    public final /* synthetic */ Bundle c;
+
+    public /* synthetic */ gn6(pn6 pn6Var, Bundle bundle, byte b) {
         this.a = b;
-        this.b = on6Var;
-        this.c = i;
+        this.b = pn6Var;
+        this.c = bundle;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        on6 on6Var = this.b;
-        switch (b) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                bm.f3(new gn6(on6Var, i, (byte) 1));
-                break;
-            case 1:
-                on6Var.z(i);
+                pn6 pn6Var = this.b;
+                if (tLObject == null) {
+                    if (tL_error != null && tL_error.text != null) {
+                        bm.f3(new a86(pn6Var, tL_error, (byte) 24));
+                        break;
+                    }
+                } else {
+                    bm.f3(new sz5(pn6Var, this.c, tLObject, (byte) 29));
+                    break;
+                }
                 break;
             default:
-                on6Var.f.f[i].E(1.0f);
+                bm.f3(new hb5(this.b, tL_error, this.c, tLObject, (byte) 19));
                 break;
         }
     }

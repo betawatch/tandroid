@@ -1,21 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class mdf implements fz7 {
-    public static final mdf a = new mdf();
-    public static final re4 b = new re4("width", o40.o(j4c.p(xxd.class, new svd(1))));
-    public static final re4 c = new re4("height", o40.o(j4c.p(xxd.class, new svd(2))));
-    public static final re4 d = new re4("startX", o40.o(j4c.p(xxd.class, new svd(3))));
-    public static final re4 e = new re4("startY", o40.o(j4c.p(xxd.class, new svd(4))));
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.util.Log;
 
-    @Override // l64
-    public final void a(Object obj, Object obj2) {
-        bsf bsfVar = (bsf) obj;
-        gz7 gz7Var = (gz7) obj2;
-        gz7Var.a(b, bsfVar.a);
-        gz7Var.a(c, bsfVar.b);
-        gz7Var.a(d, bsfVar.c);
-        gz7Var.a(e, bsfVar.d);
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public abstract class mdf {
+    public static boolean a(Context context, int i) {
+        if (b(i, context, "com.google.android.gms")) {
+            try {
+                PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.google.android.gms", 64);
+                c75 a = c75.a(context);
+                if (packageInfo != null) {
+                    if (!c75.b(packageInfo, false)) {
+                        if (c75.b(packageInfo, true)) {
+                            if (!y65.b(a.a)) {
+                                Log.w("GoogleSignatureVerifier", "Test-keys aren't accepted on this build.");
+                                return false;
+                            }
+                        }
+                    }
+                    return true;
+                }
+            } catch (PackageManager.NameNotFoundException unused) {
+                if (Log.isLoggable("UidVerifier", 3)) {
+                    Log.d("UidVerifier", "Package manager can't find google play services package, defaulting to false");
+                }
+            }
+        }
+        return false;
+    }
+
+    public static boolean b(int i, Context context, String str) {
+        try {
+            AppOpsManager appOpsManager = (AppOpsManager) jed.a(context).a.getSystemService("appops");
+            if (appOpsManager == null) {
+                throw new NullPointerException("context.getSystemService(Context.APP_OPS_SERVICE) is null");
+            }
+            appOpsManager.checkPackage(i, str);
+            return true;
+        } catch (SecurityException unused) {
+            return false;
+        }
     }
 }

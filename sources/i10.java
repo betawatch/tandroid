@@ -4,7 +4,7 @@ import android.media.AudioManager;
 import j$.util.concurrent.ConcurrentHashMap;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class i10 implements AudioManager.OnAudioFocusChangeListener {
     public final /* synthetic */ byte a;
@@ -26,31 +26,31 @@ public final /* synthetic */ class i10 implements AudioManager.OnAudioFocusChang
                 k10Var.getClass();
                 if (i != -3 && i != -2) {
                     if (i == -1) {
-                        aa4 aa4Var = k10Var.c;
-                        if (aa4Var != null) {
-                            aa4Var.h.b(33, -1, 0).b();
+                        ba4 ba4Var = k10Var.c;
+                        if (ba4Var != null) {
+                            ba4Var.h.b(33, -1, 0).b();
                         }
                         k10Var.a();
                         k10Var.b(1);
                         break;
                     } else if (i == 1) {
                         k10Var.b(2);
-                        aa4 aa4Var2 = k10Var.c;
-                        if (aa4Var2 != null) {
-                            aa4Var2.h.b(33, 1, 0).b();
+                        ba4 ba4Var2 = k10Var.c;
+                        if (ba4Var2 != null) {
+                            ba4Var2.h.b(33, 1, 0).b();
                             break;
                         }
                     } else {
-                        ct8.q(i, "Unknown focus change type: ", "AudioFocusManager");
+                        dt8.q(i, "Unknown focus change type: ", "AudioFocusManager");
                         break;
                     }
                 } else if (i != -2 && ((y00Var = k10Var.d) == null || y00Var.a != 1)) {
                     k10Var.b(4);
                     break;
                 } else {
-                    aa4 aa4Var3 = k10Var.c;
-                    if (aa4Var3 != null) {
-                        aa4Var3.h.b(33, 0, 0).b();
+                    ba4 ba4Var3 = k10Var.c;
+                    if (ba4Var3 != null) {
+                        ba4Var3.h.b(33, 0, 0).b();
                     }
                     k10Var.b(3);
                     break;

@@ -1,23 +1,34 @@
 // default package
 
-import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class keb extends ucb {
-    public final /* synthetic */ leb P;
+public final class keb extends FrameLayout implements xxb {
+    public ayb a;
+    public ShapeDrawable b;
+    public View c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public keb(leb lebVar, Context context, yxb yxbVar) {
-        super(yxbVar, context, false);
-        this.P = lebVar;
+    @Override // xxb
+    public final void updateColors() {
+        try {
+            ShapeDrawable shapeDrawable = this.b;
+            if (shapeDrawable != null) {
+                eyb.A1(eyb.p1(0.12f, eyb.u0(eyb.yf, this.a)), shapeDrawable);
+                View view = this.c;
+                if (view != null) {
+                    view.invalidate();
+                }
+            }
+        } catch (Exception e) {
+            cg4.g(e, true);
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        peb pebVar = this.P.r;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pebVar.E1, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pebVar.E1, TLObject.FLAG_30));
+    @Override // xxb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

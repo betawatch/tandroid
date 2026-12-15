@@ -6,13 +6,13 @@ import java.util.concurrent.locks.LockSupport;
 import org.telegram.tgnet.ConnectionsManager;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class i03 extends Thread {
     public static final /* synthetic */ AtomicIntegerFieldUpdater r = AtomicIntegerFieldUpdater.newUpdater(i03.class, "workerCtl$volatile");
     public static final /* synthetic */ long s = cy.a.objectFieldOffset(i03.class.getDeclaredField("workerCtl$volatile"));
-    public final fed a;
-    public final oh9 b;
+    public final hed a;
+    public final ph9 b;
     public j03 c;
     public long d;
     public long e;
@@ -27,8 +27,8 @@ public final class i03 extends Thread {
         this.n = k03Var;
         setDaemon(true);
         setContextClassLoader(k03.class.getClassLoader());
-        this.a = new fed();
-        this.b = new oh9();
+        this.a = new hed();
+        this.b = new ph9();
         this.c = j03.d;
         this.nextParkedWorker = k03.w;
         int nanoTime = (int) System.nanoTime();
@@ -36,56 +36,56 @@ public final class i03 extends Thread {
         f(i);
     }
 
-    public final wtb a(boolean z) {
-        wtb e;
-        wtb e2;
+    public final ztb a(boolean z) {
+        ztb e;
+        ztb e2;
         long j;
         Unsafe unsafe;
         Unsafe unsafe2;
         j03 j03Var = this.c;
         k03 k03Var = this.n;
-        wtb wtbVar = null;
-        fed fedVar = this.a;
+        ztb ztbVar = null;
+        hed hedVar = this.a;
         j03 j03Var2 = j03.a;
         if (j03Var != j03Var2) {
             AtomicLongFieldUpdater atomicLongFieldUpdater = k03.r;
             do {
                 j = atomicLongFieldUpdater.get(k03Var);
                 if (((int) ((9223367638808264704L & j) >> 42)) == 0) {
-                    fedVar.getClass();
-                    long j2 = fed.f;
+                    hedVar.getClass();
+                    long j2 = hed.f;
                     loop1: while (true) {
                         unsafe = cy.a;
-                        wtb wtbVar2 = (wtb) unsafe.getObjectVolatile(fedVar, j2);
-                        if (wtbVar2 == null || !wtbVar2.b) {
+                        ztb ztbVar2 = (ztb) unsafe.getObjectVolatile(hedVar, j2);
+                        if (ztbVar2 == null || !ztbVar2.b) {
                             break;
                         }
                         do {
                             unsafe2 = cy.a;
-                            if (unsafe2.compareAndSwapObject(fedVar, fed.f, wtbVar2, (Object) null)) {
-                                wtbVar = wtbVar2;
+                            if (unsafe2.compareAndSwapObject(hedVar, hed.f, ztbVar2, (Object) null)) {
+                                ztbVar = ztbVar2;
                                 break loop1;
                             }
-                        } while (unsafe2.getObjectVolatile(fedVar, j2) == wtbVar2);
+                        } while (unsafe2.getObjectVolatile(hedVar, j2) == ztbVar2);
                     }
-                    int intVolatile = unsafe.getIntVolatile(fedVar, fed.e);
-                    int intVolatile2 = unsafe.getIntVolatile(fedVar, fed.g);
+                    int intVolatile = unsafe.getIntVolatile(hedVar, hed.e);
+                    int intVolatile2 = unsafe.getIntVolatile(hedVar, hed.g);
                     while (true) {
-                        if (intVolatile == intVolatile2 || cy.a.getIntVolatile(fedVar, fed.d) == 0) {
+                        if (intVolatile == intVolatile2 || cy.a.getIntVolatile(hedVar, hed.d) == 0) {
                             break;
                         }
                         intVolatile2--;
-                        wtb c = fedVar.c(intVolatile2, true);
+                        ztb c = hedVar.c(intVolatile2, true);
                         if (c != null) {
-                            wtbVar = c;
+                            ztbVar = c;
                             break;
                         }
                     }
-                    if (wtbVar != null) {
-                        return wtbVar;
+                    if (ztbVar != null) {
+                        return ztbVar;
                     }
-                    wtb wtbVar3 = (wtb) k03Var.f.d();
-                    return wtbVar3 == null ? i(1) : wtbVar3;
+                    ztb ztbVar3 = (ztb) k03Var.f.d();
+                    return ztbVar3 == null ? i(1) : ztbVar3;
                 }
             } while (!k03.r.compareAndSet(k03Var, j, j - 4398046511104L));
             this.c = j03Var2;
@@ -95,19 +95,19 @@ public final class i03 extends Thread {
             if (z2 && (e2 = e()) != null) {
                 return e2;
             }
-            fedVar.getClass();
-            wtb wtbVar4 = (wtb) cy.a(fed.f, fedVar, null);
-            if (wtbVar4 == null) {
-                wtbVar4 = fedVar.b();
+            hedVar.getClass();
+            ztb ztbVar4 = (ztb) cy.a(hed.f, hedVar, null);
+            if (ztbVar4 == null) {
+                ztbVar4 = hedVar.b();
             }
-            if (wtbVar4 != null) {
-                return wtbVar4;
+            if (ztbVar4 != null) {
+                return ztbVar4;
             }
             if (!z2 && (e = e()) != null) {
                 return e;
             }
         } else {
-            wtb e3 = e();
+            ztb e3 = e();
             if (e3 != null) {
                 return e3;
             }
@@ -133,17 +133,17 @@ public final class i03 extends Thread {
         return (i6 & i) == 0 ? i5 & i6 : (i5 & ConnectionsManager.DEFAULT_DATACENTER_ID) % i;
     }
 
-    public final wtb e() {
+    public final ztb e() {
         int d = d(2);
         k03 k03Var = this.n;
-        x55 x55Var = k03Var.f;
-        x55 x55Var2 = k03Var.e;
+        y55 y55Var = k03Var.f;
+        y55 y55Var2 = k03Var.e;
         if (d == 0) {
-            wtb wtbVar = (wtb) x55Var2.d();
-            return wtbVar != null ? wtbVar : (wtb) x55Var.d();
+            ztb ztbVar = (ztb) y55Var2.d();
+            return ztbVar != null ? ztbVar : (ztb) y55Var.d();
         }
-        wtb wtbVar2 = (wtb) x55Var.d();
-        return wtbVar2 != null ? wtbVar2 : (wtb) x55Var2.d();
+        ztb ztbVar2 = (ztb) y55Var.d();
+        return ztbVar2 != null ? ztbVar2 : (ztb) y55Var2.d();
     }
 
     public final void f(int i) {
@@ -171,10 +171,10 @@ public final class i03 extends Thread {
         return z;
     }
 
-    public final wtb i(int i) {
+    public final ztb i(int i) {
         int i2;
         long j;
-        wtb wtbVar;
+        ztb ztbVar;
         long j2;
         long j3;
         Unsafe unsafe;
@@ -182,7 +182,7 @@ public final class i03 extends Thread {
         AtomicLongFieldUpdater atomicLongFieldUpdater = k03.r;
         k03 k03Var = this.n;
         int i4 = (int) (atomicLongFieldUpdater.get(k03Var) & 2097151);
-        wtb wtbVar2 = null;
+        ztb ztbVar2 = null;
         if (i4 < 2) {
             return null;
         }
@@ -198,17 +198,17 @@ public final class i03 extends Thread {
             if (i03Var == null || i03Var == this) {
                 i2 = i4;
             } else {
-                fed fedVar = i03Var.a;
+                hed hedVar = i03Var.a;
                 if (i3 == 3) {
-                    wtbVar = fedVar.b();
+                    ztbVar = hedVar.b();
                     i2 = i4;
                     j = 0;
                 } else {
-                    fedVar.getClass();
+                    hedVar.getClass();
                     Unsafe unsafe2 = cy.a;
-                    int intVolatile = unsafe2.getIntVolatile(fedVar, fed.e);
+                    int intVolatile = unsafe2.getIntVolatile(hedVar, hed.e);
                     j = 0;
-                    int intVolatile2 = unsafe2.getIntVolatile(fedVar, fed.g);
+                    int intVolatile2 = unsafe2.getIntVolatile(hedVar, hed.g);
                     boolean z = i3 == 1;
                     while (true) {
                         if (intVolatile == intVolatile2) {
@@ -217,63 +217,63 @@ public final class i03 extends Thread {
                         }
                         if (z) {
                             i2 = i4;
-                            if (cy.a.getIntVolatile(fedVar, fed.d) == 0) {
+                            if (cy.a.getIntVolatile(hedVar, hed.d) == 0) {
                                 break;
                             }
                         } else {
                             i2 = i4;
                         }
                         int i6 = intVolatile + 1;
-                        wtb c = fedVar.c(intVolatile, z);
+                        ztb c = hedVar.c(intVolatile, z);
                         if (c != null) {
-                            wtbVar = c;
+                            ztbVar = c;
                             break;
                         }
                         intVolatile = i6;
                         i4 = i2;
                     }
-                    wtbVar = wtbVar2;
+                    ztbVar = ztbVar2;
                 }
-                oh9 oh9Var = this.b;
-                if (wtbVar != null) {
-                    oh9Var.a = wtbVar;
+                ph9 ph9Var = this.b;
+                if (ztbVar != null) {
+                    ph9Var.a = ztbVar;
                     j3 = -1;
                     j2 = -1;
                 } else {
                     j2 = -1;
-                    long j5 = fed.f;
+                    long j5 = hed.f;
                     while (true) {
-                        wtb wtbVar3 = (wtb) cy.a.getObjectVolatile(fedVar, j5);
-                        if (wtbVar3 == null) {
+                        ztb ztbVar3 = (ztb) cy.a.getObjectVolatile(hedVar, j5);
+                        if (ztbVar3 == null) {
                             break;
                         }
-                        if (((wtbVar3.b ? 1 : 2) & i) == 0) {
+                        if (((ztbVar3.b ? 1 : 2) & i) == 0) {
                             break;
                         }
-                        aub.f.getClass();
-                        fed fedVar2 = fedVar;
-                        long nanoTime = System.nanoTime() - wtbVar3.a;
-                        long j6 = aub.b;
+                        dub.f.getClass();
+                        hed hedVar2 = hedVar;
+                        long nanoTime = System.nanoTime() - ztbVar3.a;
+                        long j6 = dub.b;
                         if (nanoTime < j6) {
                             j3 = j6 - nanoTime;
                             break;
                         }
                         do {
                             unsafe = cy.a;
-                            if (unsafe.compareAndSwapObject(fedVar2, fed.f, wtbVar3, (Object) null)) {
-                                oh9Var.a = wtbVar3;
+                            if (unsafe.compareAndSwapObject(hedVar2, hed.f, ztbVar3, (Object) null)) {
+                                ph9Var.a = ztbVar3;
                                 j3 = -1;
                                 break;
                             }
-                        } while (unsafe.getObjectVolatile(fedVar2, j5) == wtbVar3);
-                        fedVar = fedVar2;
+                        } while (unsafe.getObjectVolatile(hedVar2, j5) == ztbVar3);
+                        hedVar = hedVar2;
                     }
                     j3 = -2;
                 }
                 if (j3 == j2) {
-                    wtb wtbVar4 = (wtb) oh9Var.a;
-                    oh9Var.a = null;
-                    return wtbVar4;
+                    ztb ztbVar4 = (ztb) ph9Var.a;
+                    ph9Var.a = null;
+                    return ztbVar4;
                 }
                 if (j3 > j) {
                     j4 = Math.min(j4, j3);
@@ -282,7 +282,7 @@ public final class i03 extends Thread {
             i5++;
             i3 = i;
             i4 = i2;
-            wtbVar2 = null;
+            ztbVar2 = null;
         }
         if (j4 == Long.MAX_VALUE) {
             j4 = 0;
@@ -317,7 +317,7 @@ public final class i03 extends Thread {
                 if (j03Var2 == j03Var3) {
                     break loop0;
                 }
-                wtb a = a(this.h);
+                ztb a = a(this.h);
                 if (a != null) {
                     this.e = 0L;
                     k03 k03Var = this.n;
@@ -351,8 +351,8 @@ public final class i03 extends Thread {
                     this.h = false;
                     if (this.e == 0) {
                         Object obj = this.nextParkedWorker;
-                        yk9 yk9Var = k03.w;
-                        if (obj != yk9Var) {
+                        zk9 zk9Var = k03.w;
+                        if (obj != zk9Var) {
                             int i = -1;
                             cy.a.putIntVolatile(this, s, -1);
                             while (this.nextParkedWorker != k03.w) {
@@ -409,7 +409,7 @@ public final class i03 extends Thread {
                         } else {
                             k03 k03Var4 = this.n;
                             AtomicLongFieldUpdater atomicLongFieldUpdater2 = k03.n;
-                            if (this.nextParkedWorker == yk9Var) {
+                            if (this.nextParkedWorker == zk9Var) {
                                 while (true) {
                                     long j2 = atomicLongFieldUpdater2.get(k03Var4);
                                     int i3 = this.indexInArray;

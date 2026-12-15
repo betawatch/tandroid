@@ -2,7 +2,7 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class no2 {
     public static final no2 h = new no2(1, 2, 3, null, -1, -1);
@@ -21,7 +21,7 @@ public final class no2 {
     public int g;
 
     static {
-        String str = nmc.a;
+        String str = pmc.a;
         i = "0";
         j = "1";
         k = "2";
@@ -40,15 +40,15 @@ public final class no2 {
     }
 
     public static String a(int i2) {
-        return i2 != -1 ? i2 != 1 ? i2 != 2 ? ps9.j(i2, "Undefined color range ") : "Limited range" : "Full range" : "Unset color range";
+        return i2 != -1 ? i2 != 1 ? i2 != 2 ? qs9.j(i2, "Undefined color range ") : "Limited range" : "Full range" : "Unset color range";
     }
 
     public static String b(int i2) {
-        return i2 != -1 ? i2 != 6 ? i2 != 1 ? i2 != 2 ? ps9.j(i2, "Undefined color space ") : "BT601" : "BT709" : "BT2020" : "Unset color space";
+        return i2 != -1 ? i2 != 6 ? i2 != 1 ? i2 != 2 ? qs9.j(i2, "Undefined color space ") : "BT601" : "BT709" : "BT2020" : "Unset color space";
     }
 
     public static String c(int i2) {
-        return i2 != -1 ? i2 != 10 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? i2 != 6 ? i2 != 7 ? ps9.j(i2, "Undefined color transfer ") : "HLG" : "ST2084 PQ" : "SDR SMPTE 170M" : "sRGB" : "Linear" : "Gamma 2.2" : "Unset color transfer";
+        return i2 != -1 ? i2 != 10 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? i2 != 6 ? i2 != 7 ? qs9.j(i2, "Undefined color transfer ") : "HLG" : "ST2084 PQ" : "SDR SMPTE 170M" : "sRGB" : "Linear" : "Gamma 2.2" : "Unset color transfer";
     }
 
     public static boolean e(no2 no2Var) {

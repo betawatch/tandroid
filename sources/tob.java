@@ -1,13 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.util.List;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public interface tob {
-    job j(int i, int i2, byte[] bArr);
+public abstract class tob extends pc3 implements mob {
+    public mob a;
+    public long b;
 
-    void m(byte[] bArr, int i, int i2, sob sobVar, ew2 ew2Var);
+    @Override // mob
+    public final int b(long j) {
+        mob mobVar = this.a;
+        mobVar.getClass();
+        return mobVar.b(j - this.b);
+    }
 
-    int p();
+    @Override // pc3, f21
+    public final void clear() {
+        super.clear();
+        this.a = null;
+    }
 
-    void reset();
+    @Override // mob
+    public final long d(int i) {
+        mob mobVar = this.a;
+        mobVar.getClass();
+        return mobVar.d(i) + this.b;
+    }
+
+    @Override // mob
+    public final List g(long j) {
+        mob mobVar = this.a;
+        mobVar.getClass();
+        return mobVar.g(j - this.b);
+    }
+
+    @Override // mob
+    public final int h() {
+        mob mobVar = this.a;
+        mobVar.getClass();
+        return mobVar.h();
+    }
 }

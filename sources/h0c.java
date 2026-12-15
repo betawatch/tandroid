@@ -1,31 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.graphics.Point;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class h0c implements o0c {
-    public boolean a;
-    public final /* synthetic */ gw1 b;
+public final class h0c extends t3e {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ov7 b;
 
-    public h0c(gw1 gw1Var, boolean z) {
-        this.b = gw1Var;
-        this.a = z;
+    public /* synthetic */ h0c(ov7 ov7Var, byte b) {
+        this.a = b;
+        this.b = ov7Var;
     }
 
-    @Override // o0c
-    public final void N(boolean z) {
-        boolean z2 = !this.a;
-        this.a = z2;
-        ew1 ew1Var = this.b.Ga;
-        ew1Var.r(ew1Var.f, ew1Var.g, z, Boolean.valueOf(z2), false);
+    @Override // t3e
+    public final void a() {
+        switch (this.a) {
+            case 1:
+                ((yuc) this.b).w.invalidate();
+                break;
+        }
     }
 
-    @Override // o0c
-    public final boolean a() {
-        return this.a;
-    }
-
-    @Override // o0c
-    public final boolean p() {
-        return true;
+    @Override // t3e
+    public final void b(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                Point point = bm.q;
+                if ((point.x <= point.y) == (i <= i2)) {
+                    ((y0c) this.b).z0.invalidate();
+                    break;
+                }
+                break;
+        }
     }
 }

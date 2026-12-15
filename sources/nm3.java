@@ -4,11 +4,11 @@ import android.content.Context;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class nm3 extends FrameLayout {
     public static final /* synthetic */ int M = 0;
-    public hf9 E;
+    public if9 E;
     public boolean F;
     public el3 G;
     public ym3 H;
@@ -20,14 +20,14 @@ public final class nm3 extends FrameLayout {
     public kq b;
     public pk3 c;
     public tk3 d;
-    public y06 e;
+    public z06 e;
     public mm3 f;
     public int h;
     public sk3 n;
-    public k27 r;
+    public l27 r;
     public int s;
     public byte w;
-    public qo4 x;
+    public ro4 x;
     public nk3 y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -74,7 +74,7 @@ public final class nm3 extends FrameLayout {
 
     @Override // android.view.View
     public void setTranslationX(float f) {
-        l45 l45Var;
+        m45 m45Var;
         nm3 nm3Var;
         if (getTranslationX() != f) {
             super.setTranslationX(f);
@@ -82,17 +82,17 @@ public final class nm3 extends FrameLayout {
             if (om3Var.j3 && (nm3Var = om3Var.f0[0]) == this) {
                 om3Var.A0.j(Math.abs(nm3Var.getTranslationX()) / om3Var.f0[0].getMeasuredWidth(), om3Var.f0[1].h);
             }
-            l45Var = ((e) om3Var).glassEngine;
-            l45Var.g();
+            m45Var = ((e) om3Var).glassEngine;
+            m45Var.g();
         }
     }
 
     @Override // android.view.View
     public void setTranslationY(float f) {
-        l45 l45Var;
+        m45 m45Var;
         if (getTranslationY() != f) {
-            l45Var = ((e) this.L).glassEngine;
-            l45Var.g();
+            m45Var = ((e) this.L).glassEngine;
+            m45Var.g();
         }
         super.setTranslationY(f);
     }

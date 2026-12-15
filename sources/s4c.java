@@ -1,25 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public enum s4c extends a7c {
+public enum s4c extends c7c {
     public s4c() {
-        super("ScriptDataLessthanSign", 16);
+        super("RawtextEndTagOpen", 14);
     }
 
-    @Override // a7c
-    public final void c(k4c k4cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        if (d == '!') {
-            k4cVar.h("<!");
-            k4cVar.c = a7c.J;
-        } else if (d == '/') {
-            k4cVar.e();
-            k4cVar.c = a7c.H;
+    @Override // c7c
+    public final void c(m4c m4cVar, ul1 ul1Var) {
+        if (ul1Var.o()) {
+            m4cVar.d(false);
+            m4cVar.c = c7c.F;
         } else {
-            k4cVar.h("<");
-            ul1Var.q();
-            k4cVar.c = a7c.f;
+            m4cVar.h("</");
+            m4cVar.c = c7c.e;
         }
     }
 }

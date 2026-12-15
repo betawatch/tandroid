@@ -5,7 +5,7 @@ import android.text.TextUtils;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public class gz0 {
     public boolean A;
@@ -20,7 +20,7 @@ public class gz0 {
     public o J;
     public ft0 K;
     public boolean L;
-    public iad a;
+    public kad a;
     public uw0 b;
     public m c;
     public Object d;
@@ -59,15 +59,15 @@ public class gz0 {
                 oVar.p();
             }
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 
     public String b() {
         if (this.J != null) {
-            return TextUtils.isEmpty(this.E) ? hi6.M0(2131742383, null) : this.E;
+            return TextUtils.isEmpty(this.E) ? ii6.M0(2131742383, null) : this.E;
         }
-        iad iadVar = this.a;
-        return iadVar == null ? "" : iadVar.g == 6 ? iadVar.e : rlc.r(lj7.s1(iadVar.a).X1(Long.valueOf(this.a.c)));
+        kad kadVar = this.a;
+        return kadVar == null ? "" : kadVar.g == 6 ? kadVar.e : tlc.r(mj7.s1(kadVar.a).X1(Long.valueOf(this.a.c)));
     }
 }

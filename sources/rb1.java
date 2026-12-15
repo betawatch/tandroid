@@ -6,7 +6,7 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.camera.CameraController;
 import org.telegram.messenger.camera.CameraView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rb1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -46,19 +46,19 @@ public final /* synthetic */ class rb1 implements Runnable {
                     zb1Var.Z.setDuration((long) (Math.abs(zb1Var.a0 - zb1Var.b0) * 300.0f));
                     zb1Var.Z.setInterpolator(f73.f);
                     zb1Var.Z.start();
-                    mza mzaVar = zb1Var.c0;
-                    if (mzaVar != null) {
-                        mzaVar.d();
+                    nza nzaVar = zb1Var.c0;
+                    if (nzaVar != null) {
+                        nzaVar.d();
                     }
                     boolean z = zb1Var.P;
                     float f3 = zb1Var.d0;
                     if (!z) {
                         f3 = 1.0f - f3;
                     }
-                    mza mzaVar2 = new mza(new uo4(f3 * 500.0f));
-                    zb1Var.c0 = mzaVar2;
-                    mzaVar2.b(new tb1(zb1Var, b3));
-                    zb1Var.c0.m = new nza(500.0f);
+                    nza nzaVar2 = new nza(new vo4(f3 * 500.0f));
+                    zb1Var.c0 = nzaVar2;
+                    nzaVar2.b(new tb1(zb1Var, b3));
+                    zb1Var.c0.m = new oza(500.0f);
                     zb1Var.c0.m.a(1.0f);
                     zb1Var.c0.m.b(500.0f);
                     zb1Var.c0.h();
@@ -97,11 +97,11 @@ public final /* synthetic */ class rb1 implements Runnable {
                 zb1Var.e0();
                 break;
             case 7:
-                zb1Var.W = new kx8((byte) 3);
+                zb1Var.W = new lx8((byte) 3);
                 Context context = a.b;
-                p7f p7fVar = new p7f();
-                p7fVar.a = 256;
-                zb1Var.X = new jg0(new drd(context, p7fVar));
+                r7f r7fVar = new r7f();
+                r7fVar.a = 256;
+                zb1Var.X = new jg0(new frd(context, r7fVar));
                 break;
             default:
                 if (zb1Var.h.getTag() != null) {

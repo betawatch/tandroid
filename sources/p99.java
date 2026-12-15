@@ -1,69 +1,57 @@
 // default package
 
-import java.io.InputStream;
-import java.io.RandomAccessFile;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class p99 extends InputStream {
-    public int a;
+public class p99 {
+    public static final p99 d;
+    public final /* synthetic */ byte a;
     public int b;
-    public final /* synthetic */ r99 c;
+    public int c;
 
-    public p99(r99 r99Var, o99 o99Var) {
-        this.c = r99Var;
-        this.a = r99Var.d(o99Var.b + 4);
-        this.b = o99Var.c;
+    static {
+        int i = 0;
+        d = new p99(i, i, (byte) 0);
     }
 
-    @Override // java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        if (bArr == null) {
-            xad.f("buffer");
-            return 0;
-        }
-        if ((i | i2) < 0 || i2 > bArr.length - i) {
-            throw new ArrayIndexOutOfBoundsException();
-        }
-        int i3 = this.b;
-        if (i3 <= 0) {
-            return -1;
-        }
-        if (i2 > i3) {
-            i2 = i3;
-        }
-        int i4 = this.a;
-        r99 r99Var = this.c;
-        int d = r99Var.d(i4);
-        int i5 = d + i2;
-        int i6 = r99Var.b;
-        RandomAccessFile randomAccessFile = r99Var.a;
-        if (i5 <= i6) {
-            randomAccessFile.seek(d);
-            randomAccessFile.readFully(bArr, i, i2);
-        } else {
-            int i7 = i6 - d;
-            randomAccessFile.seek(d);
-            randomAccessFile.readFully(bArr, i, i7);
-            randomAccessFile.seek(16L);
-            randomAccessFile.readFully(bArr, i + i7, i2 - i7);
-        }
-        this.a = r99Var.d(this.a + i2);
-        this.b -= i2;
-        return i2;
+    public /* synthetic */ p99(int i, int i2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // java.io.InputStream
-    public final int read() {
-        r99 r99Var = this.c;
-        RandomAccessFile randomAccessFile = r99Var.a;
-        if (this.b == 0) {
-            return -1;
+    public final int a() {
+        int i = this.c;
+        if (i == 2) {
+            return 10;
         }
-        randomAccessFile.seek(this.a);
-        int read = randomAccessFile.read();
-        this.a = r99Var.d(this.a + 1);
-        this.b--;
-        return read;
+        if (i == 5) {
+            return 11;
+        }
+        if (i == 29) {
+            return 12;
+        }
+        if (i != 42) {
+            return i != 22 ? i != 23 ? 0 : 15 : TLObject.FLAG_30;
+        }
+        return 16;
+    }
+
+    public final int b() {
+        return this.b | this.c;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder(p99.class.getSimpleName());
+                sb.append("[position = ");
+                sb.append(this.b);
+                sb.append(", length = ");
+                return qs9.k(sb, this.c, "]");
+            default:
+                return super.toString();
+        }
     }
 }

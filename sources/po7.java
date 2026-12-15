@@ -1,69 +1,145 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class po7 {
-    public int a;
-    public String b;
-    public int c;
-    public int d;
-    public byte e;
-    public int f;
-    public int g;
+import org.telegram.tgnet.TLObject;
 
-    public final boolean a(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
-            return false;
-        }
-        this.a = i2;
-        this.b = qqd.a[3 - i3];
-        int i6 = qqd.b[i5];
-        this.d = i6;
-        if (i2 == 2) {
-            i6 /= 2;
-            this.d = i6;
-        } else if (i2 == 0) {
-            i6 /= 4;
-            this.d = i6;
-        }
-        int i7 = (i >>> 9) & 1;
-        int i8 = 1152;
-        if (i3 != 1) {
-            if (i3 != 2) {
-                if (i3 != 3) {
-                    id8.h();
-                    return false;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class po7 implements cy3 {
+    public final t68 a;
+    public final qo7 b;
+    public final String c;
+    public final int d;
+    public final String e;
+    public fcc f;
+    public String g;
+    public byte h = 0;
+    public int i;
+    public boolean j;
+    public boolean k;
+    public long l;
+    public int m;
+    public long n;
+
+    public po7(String str, int i, String str2) {
+        t68 t68Var = new t68(4);
+        this.a = t68Var;
+        t68Var.a[0] = -1;
+        this.b = new qo7();
+        this.n = -9223372036854775807L;
+        this.c = str;
+        this.d = i;
+        this.e = str2;
+    }
+
+    @Override // cy3
+    public final void b(t68 t68Var) {
+        this.f.getClass();
+        while (t68Var.a() > 0) {
+            byte b = this.h;
+            t68 t68Var2 = this.a;
+            if (b == 0) {
+                byte[] bArr = t68Var.a;
+                int i = t68Var.b;
+                int i2 = t68Var.c;
+                while (true) {
+                    if (i >= i2) {
+                        t68Var.N(i2);
+                        break;
+                    }
+                    byte b2 = bArr[i];
+                    boolean z = (b2 & 255) == 255;
+                    boolean z2 = this.k && (b2 & 224) == 224;
+                    this.k = z;
+                    if (z2) {
+                        t68Var.N(i + 1);
+                        this.k = false;
+                        t68Var2.a[1] = bArr[i];
+                        this.i = 2;
+                        this.h = (byte) 1;
+                        break;
+                    }
+                    i++;
                 }
-                i8 = 384;
-            }
-        } else if (i2 != 3) {
-            i8 = 576;
-        }
-        this.g = i8;
-        if (i3 == 3) {
-            int i9 = i2 == 3 ? qqd.c[i4 - 1] : qqd.d[i4 - 1];
-            this.f = i9;
-            this.c = d37.y(i9, 12, i6, i7) << 2;
-        } else {
-            int i10 = rv7.Z1;
-            if (i2 == 3) {
-                int i11 = i3 == 2 ? qqd.e[i4 - 1] : qqd.f[i4 - 1];
-                this.f = i11;
-                this.c = d37.y(i11, rv7.Z1, i6, i7);
+            } else if (b == 1) {
+                int min = Math.min(t68Var.a(), 4 - this.i);
+                t68Var.k(this.i, min, t68Var2.a);
+                int i3 = this.i + min;
+                this.i = i3;
+                if (i3 >= 4) {
+                    t68Var2.N(0);
+                    int m = t68Var2.m();
+                    qo7 qo7Var = this.b;
+                    if (qo7Var.a(m)) {
+                        this.m = qo7Var.c;
+                        if (!this.j) {
+                            this.l = (qo7Var.g * 1000000) / qo7Var.d;
+                            hs4 hs4Var = new hs4();
+                            hs4Var.a = this.g;
+                            hs4Var.r = um7.n(this.e);
+                            hs4Var.s = um7.n(qo7Var.b);
+                            hs4Var.t = TLObject.FLAG_12;
+                            hs4Var.M = qo7Var.e;
+                            hs4Var.O = qo7Var.d;
+                            hs4Var.d = this.c;
+                            hs4Var.f = this.d;
+                            this.f.g(new is4(hs4Var));
+                            this.j = true;
+                        }
+                        t68Var2.N(0);
+                        this.f.e(4, t68Var2);
+                        this.h = (byte) 2;
+                    } else {
+                        this.i = 0;
+                        this.h = (byte) 1;
+                    }
+                }
             } else {
-                int i12 = qqd.g[i4 - 1];
-                this.f = i12;
-                if (i3 == 1) {
-                    i10 = 72;
+                if (b != 2) {
+                    trb.a();
+                    return;
                 }
-                this.c = d37.y(i10, i12, i6, i7);
+                int min2 = Math.min(t68Var.a(), this.m - this.i);
+                this.f.e(min2, t68Var);
+                int i4 = this.i + min2;
+                this.i = i4;
+                if (i4 >= this.m) {
+                    m7f.p(this.n != -9223372036854775807L);
+                    this.f.a(this.n, 1, this.m, 0, null);
+                    this.n += this.l;
+                    this.i = 0;
+                    this.h = (byte) 0;
+                }
             }
         }
-        this.e = ((i >> 6) & 3) == 3 ? (byte) 1 : (byte) 2;
-        return true;
+    }
+
+    @Override // cy3
+    public final void d() {
+        this.h = (byte) 0;
+        this.i = 0;
+        this.k = false;
+        this.n = -9223372036854775807L;
+    }
+
+    @Override // cy3
+    public final void g(int i, long j) {
+        this.n = j;
+    }
+
+    @Override // cy3
+    public final void h(eb4 eb4Var, vgc vgcVar) {
+        vgcVar.a();
+        vgcVar.b();
+        this.g = vgcVar.e;
+        vgcVar.b();
+        this.f = eb4Var.m0(vgcVar.d, 1);
+    }
+
+    @Override // cy3
+    public final void e() {
+    }
+
+    @Override // cy3
+    public final void f() {
     }
 }

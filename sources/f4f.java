@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class f4f implements fz7 {
-    public static final f4f a = new f4f();
-
-    static {
-        j4c.y(j4c.p(xxd.class, new svd(1)));
+public abstract class f4f {
+    public static long[] a(long[]... jArr) {
+        long j = 0;
+        for (long[] jArr2 : jArr) {
+            j += jArr2.length;
+        }
+        int i = (int) j;
+        m7f.d(j, "the total number of elements (%s) in the arrays must fit in an int", j == ((long) i));
+        long[] jArr3 = new long[i];
+        int i2 = 0;
+        for (long[] jArr4 : jArr) {
+            System.arraycopy(jArr4, 0, jArr3, i2, jArr4.length);
+            i2 += jArr4.length;
+        }
+        return jArr3;
     }
 
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

@@ -1,28 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public class va6 {
-    public final int a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final int e;
-    public boolean f;
+public final class va6 extends wa6 {
+    public final int g;
+    public final boolean h;
 
-    public va6(int i, int i2, int i3, String str, String str2) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
-        this.e = i3;
-    }
-
-    public static va6 a(int i, int i2) {
-        return new va6(i, i2, -1, null, null);
-    }
-
-    public static va6 b(int i, int i2, String str) {
-        return new va6(i, -1, i2, null, str);
+    public va6(int i, boolean z) {
+        super(-1, -1, -1, null, null);
+        this.g = i;
+        this.h = z;
     }
 }

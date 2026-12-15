@@ -1,144 +1,169 @@
 // default package
 
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class sc8 {
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    private Path i;
-    public Paint j;
-    public Drawable k;
-    public final e61 l;
-    public boolean m;
-    public final gn n;
-    public int o;
-    public final /* synthetic */ tc8 r;
-    public final Paint a = new Paint(1);
-    public final Paint b = new Paint(1);
-    public final Paint c = new Paint(1);
-    private final Path d = new Path();
-    private final Path e = new Path();
-    public final RectF p = new RectF();
-    public final RectF q = new RectF();
+public final class sc8 extends Drawable {
+    public static final /* synthetic */ int j = 0;
+    public float a = bm.O(10.6665f);
+    public final boolean b;
+    public Paint c;
+    public final Paint d;
+    public final Paint e;
+    public final Paint f;
+    private final Path g;
+    private final Path h;
+    public final om i;
 
-    public sc8(tc8 tc8Var) {
-        this.r = tc8Var;
-        this.l = new e61(tc8Var);
-        this.n = new gn(tc8Var, 0L, 320L, f73.h);
+    public sc8(int i, int i2, int i3, long j2) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        Paint paint3 = new Paint(1);
+        this.f = paint3;
+        this.g = new Path();
+        this.h = new Path();
+        this.b = i3 != i;
+        paint.setColor(i);
+        paint2.setColor(i2);
+        paint3.setColor(i3);
+        d();
+        om omVar = new om(bm.M(14.0f), null);
+        this.i = omVar;
+        omVar.j(j2, false);
     }
 
-    public final void a(Canvas canvas) {
-        tc8 tc8Var = this.r;
-        Paint paint = tc8Var.b;
+    public static sc8 a(int i, int i2) {
+        if (i2 < 7) {
+            int[] iArr = eyb.l8;
+            return new sc8(eyb.v0(null, iArr[i2], false), eyb.v0(null, iArr[i2], false), eyb.v0(null, iArr[i2], false));
+        }
+        cj7 cj7Var = mj7.s1(i).H3;
+        return b(cj7Var != null ? cj7Var.d(i2) : null, false);
+    }
+
+    public static sc8 b(bj7 bj7Var, boolean z) {
+        if (bj7Var == null) {
+            return new sc8(0, 0, 0);
+        }
+        return new sc8(bj7Var.f(), (!z || bj7Var.o(eyb.I.o())) ? bj7Var.g() : bj7Var.f(), z ? bj7Var.f() : bj7Var.i());
+    }
+
+    public static sc8 c(int i, int i2) {
+        cj7 cj7Var = mj7.s1(i).I3;
+        return b(cj7Var == null ? null : cj7Var.d(i2), true);
+    }
+
+    public final void d() {
+        this.h.rewind();
+        Path path = this.h;
+        float f = this.a;
+        path.addCircle(f, f, f, Path.Direction.CW);
+        this.g.rewind();
+        this.g.moveTo(this.a * 2.0f, 0.0f);
+        Path path2 = this.g;
+        float f2 = this.a;
+        path2.lineTo(f2 * 2.0f, f2 * 2.0f);
+        this.g.lineTo(0.0f, this.a * 2.0f);
+        this.g.close();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
         canvas.save();
-        float a = this.l.a(0.05f);
-        RectF rectF = this.p;
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        canvas.save();
-        this.d.rewind();
-        this.d.addCircle(rectF.centerX(), rectF.centerY(), Math.min(rectF.height() / 2.0f, rectF.width() / 2.0f), Path.Direction.CW);
-        canvas.clipPath(this.d);
-        canvas.drawPaint(this.a);
-        if (this.f) {
-            this.e.rewind();
-            this.e.moveTo(rectF.right, rectF.top);
-            this.e.lineTo(rectF.right, rectF.bottom);
-            this.e.lineTo(rectF.left, rectF.bottom);
-            this.e.close();
-            canvas.drawPath(this.e, this.b);
+        canvas.translate(getBounds().centerX() - this.a, getBounds().centerY() - this.a);
+        Paint paint = this.c;
+        if (paint != null) {
+            float f = this.a;
+            canvas.drawCircle(f, f, f, paint);
+        }
+        canvas.clipPath(this.h);
+        canvas.drawPaint(this.d);
+        canvas.drawPath(this.g, this.e);
+        if (this.b) {
+            RectF rectF = bm.P;
+            rectF.set(this.a - bm.M(3.66f), this.a - bm.M(3.66f), this.a + bm.M(3.66f), this.a + bm.M(3.66f));
+            float f2 = this.a;
+            canvas.rotate(45.0f, f2, f2);
+            canvas.drawRoundRect(rectF, bm.M(2.33f), bm.M(2.33f), this.f);
         }
         canvas.restore();
-        if (this.g) {
-            canvas.save();
-            float width = rectF.width() * 0.315f;
-            RectF rectF2 = bm.P;
-            float f = width / 2.0f;
-            rectF2.set(rectF.centerX() - f, rectF.centerY() - f, rectF.centerX() + f, rectF.centerY() + f);
-            canvas.rotate(45.0f, rectF.centerX(), rectF.centerY());
-            canvas.drawRoundRect(rectF2, bm.M(2.33f), bm.M(2.33f), this.c);
-            canvas.restore();
+        om omVar = this.i;
+        if (omVar != null) {
+            int M = bm.M(14.0f) / 2;
+            omVar.setBounds(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
+            omVar.draw(canvas);
         }
-        float d = this.n.d(this.m);
-        if (d > 0.0f) {
-            paint.setStrokeWidth(bm.O(2.0f));
-            paint.setColor(cyb.u0(cyb.X5, tc8Var.a));
-            canvas.drawCircle(rectF.centerX(), rectF.centerY(), (bm.U1(0.5f, -2.0f, d) * paint.getStrokeWidth()) + Math.min(rectF.height() / 2.0f, rectF.width() / 2.0f), paint);
-        }
-        if (this.h) {
-            if (tc8Var.e) {
-                if (this.k == null) {
-                    Drawable drawable = tc8Var.getContext().getResources().getDrawable(R.drawable.msg_mini_lock3);
-                    this.k = drawable;
-                    drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-                }
-                this.k.setBounds((int) ps9.w(this.k.getIntrinsicWidth(), 2.0f, 1.2f, rectF.centerX()), (int) ps9.w(this.k.getIntrinsicHeight(), 2.0f, 1.2f, rectF.centerY()), (int) o40.B(this.k.getIntrinsicWidth(), 2.0f, 1.2f, rectF.centerX()), (int) o40.B(this.k.getIntrinsicHeight(), 2.0f, 1.2f, rectF.centerY()));
-                this.k.draw(canvas);
-            } else {
-                if (this.i == null) {
-                    this.i = new Path();
-                }
-                if (this.j == null) {
-                    Paint paint2 = new Paint(1);
-                    this.j = paint2;
-                    paint2.setColor(-1);
-                    this.j.setStyle(Paint.Style.STROKE);
-                    this.j.setStrokeCap(Paint.Cap.ROUND);
-                }
-                this.j.setStrokeWidth(bm.M(2.0f));
-                this.i.rewind();
-                float X1 = bm.X1(d, bm.M(5.0f), bm.M(4.0f));
-                this.i.moveTo(rectF.centerX() - X1, rectF.centerY() - X1);
-                this.i.lineTo(rectF.centerX() + X1, rectF.centerY() + X1);
-                this.i.moveTo(rectF.centerX() + X1, rectF.centerY() - X1);
-                this.i.lineTo(rectF.centerX() - X1, rectF.centerY() + X1);
-                canvas.drawPath(this.i, this.j);
+    }
+
+    public final void e(View view) {
+        om omVar = this.i;
+        if (view != null) {
+            if (omVar != null) {
+                omVar.l(view);
             }
+            view.addOnAttachStateChangeListener(new id(this, (byte) 13));
+        } else if (omVar != null) {
+            omVar.b();
+            omVar.l(null);
         }
-        canvas.restore();
     }
 
-    public final void b(aj7 aj7Var) {
-        tc8 tc8Var = this.r;
-        yxb yxbVar = tc8Var.a;
-        if (aj7Var == null) {
-            return;
+    public final void f(float f, int i) {
+        if (this.c == null) {
+            Paint paint = new Paint(1);
+            this.c = paint;
+            paint.setStyle(Paint.Style.STROKE);
         }
-        int[] iArr = aj7Var.g;
-        int[] iArr2 = aj7Var.h;
-        boolean o = yxbVar == null ? cyb.I.o() : yxbVar.a();
-        byte b = tc8Var.c;
-        Paint paint = this.b;
-        Paint paint2 = this.a;
-        if (b != 1) {
-            paint2.setColor(aj7Var.e(0, yxbVar));
-            paint.setColor(aj7Var.o(o) ? aj7Var.e(1, yxbVar) : aj7Var.e(0, yxbVar));
-            this.f = aj7Var.o(o);
-            this.g = false;
-            return;
-        }
-        if (o && aj7Var.g() != aj7Var.f() && aj7Var.i() == aj7Var.f()) {
-            paint2.setColor(aj7Var.e(1, yxbVar));
-            paint.setColor(aj7Var.e(0, yxbVar));
-        } else {
-            paint2.setColor(aj7Var.e(0, yxbVar));
-            paint.setColor(aj7Var.e(1, yxbVar));
-        }
-        this.c.setColor(aj7Var.e(2, yxbVar));
-        this.f = aj7Var.h(o) != (o ? iArr2 : iArr)[0];
-        int j = aj7Var.j(o);
-        if (o) {
-            iArr = iArr2;
-        }
-        this.g = j != iArr[0];
+        this.c.setStrokeWidth(f);
+        this.c.setColor(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return (int) (this.a * 2.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return (int) (this.a * 2.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public sc8(int i, int i2, int i3) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        Paint paint3 = new Paint(1);
+        this.f = paint3;
+        this.g = new Path();
+        this.h = new Path();
+        this.b = i3 != i;
+        paint.setColor(i);
+        paint2.setColor(i2);
+        paint3.setColor(i3);
+        this.i = null;
+        d();
     }
 }

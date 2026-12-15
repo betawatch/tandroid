@@ -1,35 +1,23 @@
 // default package
 
-import android.view.Surface;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class hz9 implements n0a {
-    public final iz9 a;
-    public final n0a b;
+public final class hz9 implements j0a {
+    public final /* synthetic */ jz9 a;
 
-    public hz9(iz9 iz9Var, n0a n0aVar) {
-        this.a = iz9Var;
-        this.b = n0aVar;
+    public hz9(jz9 jz9Var) {
+        this.a = jz9Var;
     }
 
-    @Override // n0a
-    public final void a(int i, int i2) {
-        if (this.a.W != i || this.a.X != i2) {
-            this.a.W = i;
-            this.a.X = i2;
-            bm.f3(new iv9(this, (byte) 7));
-        }
-        this.b.a(i, i2);
+    @Override // j0a
+    public final void onRejoinRequested() {
+        bm.f3(new jv9(this, (byte) 6));
     }
 
-    @Override // n0a
-    public final boolean b() {
-        return this.b.b();
-    }
-
-    @Override // n0a
-    public final Surface getSurface() {
-        return this.b.getSurface();
+    @Override // j0a
+    public final void onStreamChannels(ArrayList arrayList) {
+        bm.f3(new uy9(this, arrayList, (byte) 4));
     }
 }

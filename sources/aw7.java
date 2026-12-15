@@ -1,25 +1,76 @@
 // default package
 
 import android.app.Notification;
-import android.app.PendingIntent;
-import androidx.core.graphics.drawable.IconCompat;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class aw7 {
-    public static Notification.BubbleMetadata a(cw7 cw7Var) {
-        PendingIntent pendingIntent;
-        if (cw7Var == null || (pendingIntent = cw7Var.a) == null) {
-            return null;
+public final class aw7 extends ow7 {
+    public final /* synthetic */ byte e;
+    public Object f;
+
+    public aw7(byte b) {
+        this.e = b;
+        switch (b) {
+            case 1:
+                this.f = new ArrayList();
+                break;
         }
-        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder();
-        IconCompat iconCompat = cw7Var.b;
-        iconCompat.getClass();
-        Notification.BubbleMetadata.Builder suppressNotification = builder.setIcon(t0f.a(iconCompat, null)).setIntent(pendingIntent).setDeleteIntent(null).setAutoExpandBubble((cw7Var.d & 1) != 0).setSuppressNotification((cw7Var.d & 2) != 0);
-        int i = cw7Var.c;
-        if (i != 0) {
-            suppressNotification.setDesiredHeight(i);
+    }
+
+    @Override // ow7
+    public final void b(z41 z41Var) {
+        switch (this.e) {
+            case 0:
+                Notification.BigTextStyle bigText = new Notification.BigTextStyle((Notification.Builder) z41Var.c).setBigContentTitle(this.b).bigText((CharSequence) this.f);
+                if (this.d) {
+                    bigText.setSummaryText(this.c);
+                    break;
+                }
+                break;
+            default:
+                Notification.InboxStyle bigContentTitle = new Notification.InboxStyle((Notification.Builder) z41Var.c).setBigContentTitle(this.b);
+                if (this.d) {
+                    bigContentTitle.setSummaryText(this.c);
+                }
+                ArrayList arrayList = (ArrayList) this.f;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    bigContentTitle.addLine((CharSequence) obj);
+                }
+                break;
         }
-        return suppressNotification.build();
+    }
+
+    @Override // ow7
+    public final String c() {
+        switch (this.e) {
+            case 0:
+                return "androidx.core.app.NotificationCompat$BigTextStyle";
+            default:
+                return "androidx.core.app.NotificationCompat$InboxStyle";
+        }
+    }
+
+    public final void d(String str) {
+        if (str != null) {
+            ((ArrayList) this.f).add(fw7.c(str));
+        }
+    }
+
+    public final void e(String str) {
+        this.f = fw7.c(str);
+    }
+
+    public final void f(String str) {
+        this.b = fw7.c(str);
+    }
+
+    public final void g(String str) {
+        this.c = fw7.c(str);
+        this.d = true;
     }
 }

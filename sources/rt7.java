@@ -1,58 +1,161 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class rt7 extends fic {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class rt7 implements zmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
 
-    static {
-        fic.h(new rt7());
+    public /* synthetic */ rt7(Object obj, long j, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = j;
+        this.c = i;
     }
 
-    @Override // fic
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
-        int i;
-        eq6 eq6Var = (eq6) view;
-        long j = gicVar.y;
-        eq6Var.setDelegate(new m12((qmc) gicVar.H, j, (byte) 10));
-        TLRPC.Chat M0 = lj7.s1(dlc.t0).M0(Long.valueOf(j));
-        eq6Var.c(M0, M0 != null ? M0.title : "", (M0 == null || (i = M0.participants_count) <= 0) ? hi6.M0(2131752282, null) : hi6.H(',', "Subscribers", i), z);
-    }
-
-    @Override // fic
-    public final boolean c(gic gicVar, gic gicVar2) {
-        return gicVar.y == gicVar2.y;
-    }
-
-    @Override // fic
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        eq6 eq6Var = new eq6(context, 6, 2, true, yxbVar);
-        for (int i2 = 0; i2 < eq6Var.getChildCount(); i2++) {
-            View childAt = eq6Var.getChildAt(i2);
-            if ((childAt instanceof ImageView) && hi6.M0(2131754735, null).contentEquals(String.valueOf(childAt.getContentDescription()))) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                layoutParams.width = bm.M(50.0f);
-                childAt.setLayoutParams(layoutParams);
-                childAt.setTranslationX(hi6.a0 ? bm.M(2.7f) : -bm.M(2.7f));
-                childAt.setBackground(cyb.c0(cyb.u0(cyb.c6, yxbVar), 1, -1));
-            }
+    @Override // zmc
+    public final void a(Object obj) {
+        byte b = this.a;
+        long j = this.b;
+        int i = this.c;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                ((tt7) obj2).f0(i, j, (TLRPC.TL_error) obj);
+                break;
+            case 1:
+                b28 b28Var = (b28) obj2;
+                Long l = (Long) obj;
+                if (!b28Var.I) {
+                    final Context context = b28Var.getContext();
+                    final int i2 = b28Var.a;
+                    final TL_stars.TL_starGiftUnique tL_starGiftUnique = b28Var.h1;
+                    final long j2 = b28Var.i1;
+                    long longValue = l.longValue();
+                    final ayb aybVar = b28Var.H0;
+                    o61 o61Var = b28Var.r1;
+                    Objects.requireNonNull(o61Var);
+                    final mb7 mb7Var = new mb7(o61Var, (byte) 8);
+                    final m41 m41Var = new m41(b28Var.c, b28Var.H0);
+                    final z18 z18Var = new z18(b28Var, (byte) 1);
+                    final z18 z18Var2 = new z18(b28Var, (byte) 2);
+                    HashMap hashMap = e18.a;
+                    TL_stars.sendStarGiftOnchainOffer sendstargiftonchainoffer = new TL_stars.sendStarGiftOnchainOffer();
+                    sendstargiftonchainoffer.slug = tL_starGiftUnique.slug;
+                    final long j3 = this.b;
+                    sendstargiftonchainoffer.amount = j3;
+                    sendstargiftonchainoffer.duration = i;
+                    sendstargiftonchainoffer.random_id = longValue;
+                    w18.j(tL_starGiftUnique);
+                    mb7Var.a(Boolean.TRUE);
+                    ConnectionsManager.getInstance(i2).sendRequestTyped(sendstargiftonchainoffer, new tc((byte) 0), new smc() { // from class: a18
+                        /* JADX WARN: Multi-variable type inference failed */
+                        /* JADX WARN: Type inference failed for: r9v11 */
+                        /* JADX WARN: Type inference failed for: r9v5 */
+                        /* JADX WARN: Type inference failed for: r9v6, types: [java.lang.String, k61[], ltb[]] */
+                        @Override // smc
+                        public final void a(Object obj3, Object obj4) {
+                            ?? r9;
+                            ayb aybVar2;
+                            long j4;
+                            TL_stars.TL_payments_starGiftOnchainOfferTx tL_payments_starGiftOnchainOfferTx = (TL_stars.TL_payments_starGiftOnchainOfferTx) obj3;
+                            TLRPC.TL_error tL_error = (TLRPC.TL_error) obj4;
+                            mb7.this.a(Boolean.FALSE);
+                            int i3 = i2;
+                            TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
+                            Context context2 = context;
+                            ayb aybVar3 = aybVar;
+                            m41 m41Var2 = m41Var;
+                            if (tL_payments_starGiftOnchainOfferTx == null || tL_payments_starGiftOnchainOfferTx.message == null) {
+                                if (tL_error != null && "STARGIFT_ONCHAIN_OFFER_INTENT_CONFLICT".equals(tL_error.text)) {
+                                    String str = tL_starGiftUnique2.slug;
+                                    am7 a0 = am7.a0(i3);
+                                    a0.a.b(new gl7(a0, str, (byte) 1));
+                                }
+                                w18.w(context2, i3, aybVar3, m41Var2, tL_error, null);
+                                return;
+                            }
+                            x85 p = e18.p(context2, aybVar3, m41Var2, i3, tL_payments_starGiftOnchainOfferTx);
+                            if (p == null) {
+                                return;
+                            }
+                            String j5 = w18.j(tL_starGiftUnique2);
+                            v08 v08Var = new v08(context2, i3, tL_starGiftUnique2, aybVar3);
+                            long j6 = j2;
+                            String r = j6 != 0 ? si3.r(i3, j6) : null;
+                            v08Var.b1(bm.V2(!TextUtils.isEmpty(r) ? ii6.a0(null, null, 2131749535, r, j5) : ii6.a0(null, null, 2131749536, j5)), ii6.M0(2131749534, null));
+                            int h = w18.h(tL_starGiftUnique2);
+                            long j7 = j3;
+                            long r2 = w18.r(h, j7);
+                            long j8 = p.b;
+                            long j9 = ((j8 + 99999) / 100000) * 100000;
+                            long max = Math.max(0L, j9 - j7);
+                            String M0 = ii6.M0(2131749501, null);
+                            SpannableStringBuilder l2 = w18.l(j7 - r2);
+                            mtb mtbVar = v08Var.U1;
+                            mtbVar.g(M0, l2, null, null);
+                            if (r2 > 0) {
+                                aybVar2 = aybVar3;
+                                r9 = 0;
+                                mtbVar.g(ii6.M0(2131749503, null), TextUtils.concat(w18.l(r2), " ", l61.b(w18.i(h), null, aybVar2, null)), null, null);
+                            } else {
+                                r9 = 0;
+                                aybVar2 = aybVar3;
+                            }
+                            if (j8 > j7) {
+                                mtbVar.g(ii6.M0(2131749468, r9), w18.l(max), r9, r9);
+                            }
+                            mtbVar.g(ii6.M0(2131749502, r9), w18.l(j9), r9, r9);
+                            mtbVar.g(ii6.M0(2131749460, r9), j5, r9, r9);
+                            int i4 = tL_payments_starGiftOnchainOfferTx.expires_at;
+                            if (i4 > 0) {
+                                j4 = r2;
+                                mtbVar.g(ii6.M0(2131749504, r9), ii6.x(i4, true), r9, r9);
+                            } else {
+                                j4 = r2;
+                            }
+                            TL_wallet.walletOnchainGiftActionOfferCreate walletonchaingiftactionoffercreate = new TL_wallet.walletOnchainGiftActionOfferCreate();
+                            walletonchaingiftactionoffercreate.offer_address = tL_payments_starGiftOnchainOfferTx.offer_address;
+                            if (!TextUtils.isEmpty(tL_starGiftUnique2.owner_address)) {
+                                walletonchaingiftactionoffercreate.flags |= 1;
+                                walletonchaingiftactionoffercreate.counterparty_address = tL_starGiftUnique2.owner_address;
+                            }
+                            walletonchaingiftactionoffercreate.price = j7;
+                            walletonchaingiftactionoffercreate.amount = j8;
+                            walletonchaingiftactionoffercreate.service_fee = j4;
+                            if (i4 > 0) {
+                                walletonchaingiftactionoffercreate.flags |= 2;
+                                walletonchaingiftactionoffercreate.expires_at = i4;
+                            }
+                            p.h = walletonchaingiftactionoffercreate;
+                            p.i = tL_starGiftUnique2;
+                            v08Var.a1(bm.V2(ii6.M0(2131749507, null)));
+                            v08Var.l2 = 2131749542;
+                            v08Var.Z0(p);
+                            v08Var.o2 = new wc5(z18Var2, p, i4, (byte) 22);
+                            v08Var.X0(new da7(z18Var, (byte) 27), new mb7(tL_starGiftUnique2, (byte) 7), new w08(context2, i3, aybVar2, v08Var, (byte) 1));
+                            v08Var.show();
+                        }
+                    });
+                    break;
+                }
+                break;
+            default:
+                ((rsa) obj2).H0(i, j, (ArrayList) obj);
+                break;
         }
-        return eq6Var;
-    }
-
-    @Override // fic
-    public final boolean e(gic gicVar, gic gicVar2) {
-        return gicVar.y == gicVar2.y;
-    }
-
-    @Override // fic
-    public final boolean f() {
-        return true;
     }
 }

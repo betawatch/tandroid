@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.RandomAccess;
 import java.util.Timer;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class zzgz implements zzgs {
     private static Timer zza;
@@ -58,12 +58,12 @@ public final class zzgz implements zzgs {
                 Iterator it2 = zzd.iterator();
                 it2.getClass();
                 if (it2.hasNext()) {
-                    xwa xwaVar = new xwa(it2, null);
-                    gha ghaVar = new gha();
-                    ghaVar.c = xwaVar.create(ghaVar, ghaVar);
-                    it = ghaVar;
+                    ywa ywaVar = new ywa(it2, null);
+                    hha hhaVar = new hha();
+                    hhaVar.c = ywaVar.create(hhaVar, hhaVar);
+                    it = hhaVar;
                 } else {
-                    it = w54.a;
+                    it = x54.a;
                 }
                 while (it.hasNext()) {
                     arrayList.add((List) it.next());
@@ -114,7 +114,7 @@ public final class zzgz implements zzgs {
             byte[] zzd = ((zzwq) zzi.zzk()).zzd();
             try {
                 int i2 = zzby.zza;
-                if (!((zzha) i3f.b(zzgt.zza).getValue()).zza(zzd) || (zzgoVar = this.zzc) == null) {
+                if (!((zzha) k3f.b(zzgt.zza).getValue()).zza(zzd) || (zzgoVar = this.zzc) == null) {
                     return;
                 }
                 zzgoVar.zza(arrayList);
@@ -135,7 +135,7 @@ public final class zzgz implements zzgs {
     public final void zza(zzzm zzzmVar) {
         try {
             int i = zzby.zza;
-            s5e.b(((zzcr) i3f.b(zzgx.zza).getValue()).zza(), new zzgy(this, zzzmVar, null));
+            u5e.b(((zzcr) k3f.b(zzgx.zza).getValue()).zza(), new zzgy(this, zzzmVar, null));
         } catch (Exception unused) {
         }
         zzh();

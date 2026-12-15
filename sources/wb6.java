@@ -1,21 +1,30 @@
 // default package
 
 import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class wb6 extends o79 {
-    public final /* synthetic */ zb6 p1;
+public final class wb6 extends una {
+    public final /* synthetic */ ac6 Q2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wb6(zb6 zb6Var, Context context, String str, String str2, String str3) {
-        super(context, str, str2, str3, false);
-        this.p1 = zb6Var;
+    public wb6(ac6 ac6Var, Context context, String str, String str2, ayb aybVar) {
+        super(context, null, str, false, str2, false, aybVar);
+        this.Q2 = ac6Var;
     }
 
-    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
-    public final void dismiss() {
-        super.dismiss();
-        this.p1.F = null;
+    @Override // una
+    public final void G0(uo6 uo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String a0;
+        if (z) {
+            if (uo6Var == null || uo6Var.m() != 1) {
+                a0 = ii6.a0(null, null, 2131748908, ii6.G(i, "Chats", new Object[0]));
+            } else {
+                long j = ((TLRPC.Dialog) uo6Var.n(0)).id;
+                a0 = (j == 0 || j == glc.h(this.a).e()) ? ii6.M0(2131748906, null) : ii6.a0(null, null, 2131748905, mj7.s1(this.a).A1(j, true));
+            }
+            this.Q2.f(bm.V2(a0));
+        }
     }
 }

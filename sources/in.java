@@ -2,9 +2,9 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class in implements pd6, qh3 {
+public final class in implements qd6, qh3 {
     public final View a;
     public boolean b;
     public boolean c;
@@ -23,7 +23,7 @@ public final class in implements pd6, qh3 {
         this.c = false;
     }
 
-    @Override // pd6
+    @Override // qd6
     public final int b(boolean z) {
         return 0;
     }
@@ -35,12 +35,12 @@ public final class in implements pd6, qh3 {
         return this.a.equals(((in) obj).a);
     }
 
-    @Override // pd6
+    @Override // qd6
     public final int getHeight() {
         return this.a.getMeasuredHeight();
     }
 
-    @Override // pd6
+    @Override // qd6
     public final int getWidth() {
         return this.a.getMeasuredWidth();
     }

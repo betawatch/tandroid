@@ -14,7 +14,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class h0 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -63,7 +63,7 @@ public final class h0 extends AnimatorListenerAdapter {
                 break;
             case 1:
                 t1 t1Var = (t1) obj;
-                ((s09) t1Var).l0.f.c.r = false;
+                ((t09) t1Var).l0.f.c.r = false;
                 FrameLayout frameLayout = t1Var.K;
                 if (frameLayout.getBackground() == null) {
                     frameLayout.setBackground(t1Var.L);
@@ -148,12 +148,12 @@ public final class h0 extends AnimatorListenerAdapter {
             case 10:
                 dt dtVar = (dt) obj;
                 Button button = dtVar.n;
-                z49 z49Var = dtVar.f;
-                if (button == z49Var) {
+                a59 a59Var = dtVar.f;
+                if (button == a59Var) {
                     dtVar.e.setVisibility(4);
                     break;
                 } else {
-                    z49Var.setVisibility(4);
+                    a59Var.setVisibility(4);
                     break;
                 }
             case 11:
@@ -189,7 +189,7 @@ public final class h0 extends AnimatorListenerAdapter {
                     hzVar.E = (byte) 0;
                     bm.f3(new c1(this, (byte) 28));
                 }
-                rv7.e().k(rv7.m1, 512);
+                sv7.e().k(sv7.m1, 512);
                 break;
             case 15:
                 ez ezVar = (ez) obj;
@@ -197,7 +197,7 @@ public final class h0 extends AnimatorListenerAdapter {
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
                     ezVar.c = null;
                 }
-                rv7.e().k(rv7.m1, 512);
+                sv7.e().k(sv7.m1, 512);
                 break;
             case 16:
                 mf0 mf0Var = (mf0) obj;
@@ -301,7 +301,7 @@ public final class h0 extends AnimatorListenerAdapter {
         Object obj = this.b;
         switch (b) {
             case 1:
-                ((s09) ((t1) obj)).l0.f.c.r = true;
+                ((t09) ((t1) obj)).l0.f.c.r = true;
                 break;
             case 18:
                 ((bd0) obj).setVisibility(0);

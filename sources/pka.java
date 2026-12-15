@@ -1,61 +1,30 @@
 // default package
 
-import android.view.View;
-import android.widget.Toast;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pka implements View.OnClickListener {
+public final /* synthetic */ class pka implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zka b;
+    public final /* synthetic */ ala b;
 
-    public /* synthetic */ pka(zka zkaVar, byte b) {
+    public /* synthetic */ pka(ala alaVar, byte b) {
         this.a = b;
-        this.b = zkaVar;
+        this.b = alaVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        zka zkaVar = this.b;
+        ala alaVar = this.b;
         switch (b) {
             case 0:
-                v11.u(zkaVar.getParentActivity(), zkaVar.getMessagesController().n4.x2.f);
-                zkaVar.getMessagesController().w4(0L, "PREMIUM_GRACE");
+                alaVar.d0();
                 break;
             case 1:
-                zkaVar.getClass();
-                zkaVar.presentFragment(new x8(3));
-                break;
-            case 2:
-                zkaVar.getMessagesController().w4(0L, "VALIDATE_PHONE_NUMBER");
-                break;
-            case 3:
-                zkaVar.getClass();
-                zkaVar.presentFragment(new thc(8, null));
-                break;
-            case 4:
-                zkaVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
-                break;
-            case 5:
-                zkaVar.e0();
+                v11.u(alaVar.getParentActivity(), ii6.M0(2131752113, null));
                 break;
             default:
-                int i = zkaVar.R + 1;
-                zkaVar.R = i;
-                if (i >= 2) {
-                    zkaVar.presentFragment(new fc3());
-                    break;
-                } else {
-                    boolean z = o21.a;
-                    try {
-                        Toast.makeText(zkaVar.getParentActivity(), hi6.M0(2131751584, null), 0).show();
-                        break;
-                    } catch (Exception e) {
-                        bg4.g(e, true);
-                        return;
-                    }
-                }
+                alaVar.c.h3.O(true);
+                break;
         }
     }
 }

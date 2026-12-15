@@ -1,12 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class qn0 implements t36 {
+public final class qn0 implements u36 {
     public static final qn0 a = new qn0();
-    public static final lv8 b = new lv8("kotlin.Boolean", kv8.b);
+    public static final mv8 b = new mv8("kotlin.Boolean", lv8.b);
 
-    @Override // t36
+    @Override // u36
     public final void b(k40 k40Var, Object obj) {
         boolean booleanValue = ((Boolean) obj).booleanValue();
         if (k40Var.a) {
@@ -16,15 +16,15 @@ public final class qn0 implements t36 {
         }
     }
 
-    @Override // t36
-    public final Object c(yvf yvfVar) {
+    @Override // u36
+    public final Object c(awf awfVar) {
         boolean z;
         boolean z2;
-        jcc jccVar = (jcc) yvfVar.d;
-        int t = jccVar.t();
-        String str = (String) jccVar.f;
+        lcc lccVar = (lcc) awfVar.d;
+        int t = lccVar.t();
+        String str = (String) lccVar.f;
         if (t == str.length()) {
-            jcc.m(jccVar, "EOF", 0, 6);
+            lcc.m(lccVar, "EOF", 0, 6);
             throw null;
         }
         if (str.charAt(t) == '\"') {
@@ -33,40 +33,40 @@ public final class qn0 implements t36 {
         } else {
             z = false;
         }
-        int r = jccVar.r(t);
+        int r = lccVar.r(t);
         if (r >= str.length() || r == -1) {
-            jcc.m(jccVar, "EOF", 0, 6);
+            lcc.m(lccVar, "EOF", 0, 6);
             throw null;
         }
         int i = r + 1;
         int charAt = str.charAt(r) | ' ';
         if (charAt == 102) {
-            jccVar.f(i, "alse");
+            lccVar.f(i, "alse");
             z2 = false;
         } else {
             if (charAt != 116) {
-                jcc.m(jccVar, "Expected valid boolean literal prefix, but had '" + jccVar.k() + '\'', 0, 6);
+                lcc.m(lccVar, "Expected valid boolean literal prefix, but had '" + lccVar.k() + '\'', 0, 6);
                 throw null;
             }
-            jccVar.f(i, "rue");
+            lccVar.f(i, "rue");
             z2 = true;
         }
         if (z) {
-            if (jccVar.b == str.length()) {
-                jcc.m(jccVar, "EOF", 0, 6);
+            if (lccVar.b == str.length()) {
+                lcc.m(lccVar, "EOF", 0, 6);
                 throw null;
             }
-            if (str.charAt(jccVar.b) != '\"') {
-                jcc.m(jccVar, "Expected closing quotation mark", 0, 6);
+            if (str.charAt(lccVar.b) != '\"') {
+                lcc.m(lccVar, "Expected closing quotation mark", 0, 6);
                 throw null;
             }
-            jccVar.b++;
+            lccVar.b++;
         }
         return Boolean.valueOf(z2);
     }
 
-    @Override // t36
-    public final oha d() {
+    @Override // u36
+    public final pha d() {
         return b;
     }
 }

@@ -1,8 +1,916 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.widget.FrameLayout;
+import java.util.Arrays;
+import java.util.Iterator;
 import java.util.List;
+import java.util.UUID;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public interface h74 extends List {
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public abstract class h74 extends FrameLayout {
+    public static final List r0 = Arrays.asList(-90, 0, 90, Integer.valueOf(sv7.J2));
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public f74 H;
+    public PointF I;
+    public g74 J;
+    public final c74 K;
+    public final UUID L;
+    public boolean M;
+    public int N;
+    public int O;
+    public f33 P;
+    public float Q;
+    public ValueAnimator R;
+    public ValueAnimator S;
+    public int T;
+    public int U;
+    public final c74 V;
+    public final c74 W;
+    public final e61 a;
+    public int a0;
+    public float b;
+    public int b0;
+    public float c;
+    public ValueAnimator c0;
+    public float d;
+    public ValueAnimator d0;
+    public float e;
+    public boolean e0;
+    public float f;
+    public boolean f0;
+    public final float[] g0;
+    public float h;
+    public final float[] h0;
+    public final float[] i0;
+    public float j0;
+    public float k0;
+    public float l0;
+    public ValueAnimator m0;
+    public boolean n;
+    public boolean n0;
+    public FrameLayout o0;
+    public float p0;
+    public ValueAnimator q0;
+    public boolean r;
+    public boolean s;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+
+    /* JADX WARN: Type inference failed for: r0v0, types: [c74] */
+    /* JADX WARN: Type inference failed for: r0v2, types: [c74] */
+    /* JADX WARN: Type inference failed for: r1v1, types: [c74] */
+    public h74(Context context, PointF pointF) {
+        super(context);
+        this.a = new e61(this);
+        final byte b = 0;
+        this.n = false;
+        this.r = false;
+        this.w = false;
+        this.x = false;
+        this.y = false;
+        this.E = false;
+        this.F = false;
+        this.G = false;
+        this.K = new Runnable(this) { // from class: c74
+            public final /* synthetic */ h74 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b2 = b;
+                h74 h74Var = this.b;
+                switch (b2) {
+                    case 0:
+                        h74Var.G = true;
+                        if (h74Var.H != null) {
+                            try {
+                                h74Var.performHapticFeedback(0);
+                            } catch (Exception unused) {
+                            }
+                            h74Var.H.A(h74Var);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        h74Var.n();
+                        break;
+                    default:
+                        h74Var.o();
+                        break;
+                }
+            }
+        };
+        final byte b2 = 1;
+        this.M = true;
+        this.N = 0;
+        this.O = -1;
+        this.T = 0;
+        this.U = 0;
+        this.V = new Runnable(this) { // from class: c74
+            public final /* synthetic */ h74 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b2;
+                h74 h74Var = this.b;
+                switch (b22) {
+                    case 0:
+                        h74Var.G = true;
+                        if (h74Var.H != null) {
+                            try {
+                                h74Var.performHapticFeedback(0);
+                            } catch (Exception unused) {
+                            }
+                            h74Var.H.A(h74Var);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        h74Var.n();
+                        break;
+                    default:
+                        h74Var.o();
+                        break;
+                }
+            }
+        };
+        final byte b3 = 2;
+        this.W = new Runnable(this) { // from class: c74
+            public final /* synthetic */ h74 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b3;
+                h74 h74Var = this.b;
+                switch (b22) {
+                    case 0:
+                        h74Var.G = true;
+                        if (h74Var.H != null) {
+                            try {
+                                h74Var.performHapticFeedback(0);
+                            } catch (Exception unused) {
+                            }
+                            h74Var.H.A(h74Var);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        h74Var.n();
+                        break;
+                    default:
+                        h74Var.o();
+                        break;
+                }
+            }
+        };
+        this.g0 = new float[2];
+        this.h0 = new float[2];
+        this.i0 = new float[2];
+        this.j0 = 1.0f;
+        this.n0 = false;
+        this.p0 = 1.0f;
+        this.L = UUID.randomUUID();
+        this.I = pointF;
+    }
+
+    public g74 a() {
+        uc9 uc9Var = new uc9(this, getContext(), (byte) 0);
+        uc9Var.r = new RectF();
+        return uc9Var;
+    }
+
+    public final float b() {
+        return (float) ((Math.abs(Math.sin((getRotation() / 180.0f) * 3.141592653589793d)) * getMeasuredWidth()) + (Math.abs(Math.cos((getRotation() / 180.0f) * 3.141592653589793d)) * getMeasuredHeight()));
+    }
+
+    public final boolean c(float f, float f2, float f3, float f4, boolean z) {
+        float f5;
+        float f6;
+        f74 f74Var;
+        f74 f74Var2;
+        f74 f74Var3;
+        f74 f74Var4;
+        if (getParent() != null) {
+            float scaleX = ((View) getParent()).getScaleX();
+            if (z) {
+                f5 = (f + f3) / 2.0f;
+                f6 = (f2 + f4) / 2.0f;
+            } else {
+                f5 = f;
+                f6 = f2;
+            }
+            float f7 = (f5 - this.f) / scaleX;
+            float f8 = (f6 - this.h) / scaleX;
+            if (((float) Math.hypot(f7, f8)) > (this.n ? 6.0f : 16.0f) || z) {
+                bm.r(this.K);
+                e(f7, f8);
+                if (z) {
+                    float a = n4f.a(f, f2, f3, f4);
+                    float a2 = n4f.a(this.b, this.c, this.d, this.e);
+                    if (a2 > 0.0f) {
+                        j(a / a2);
+                    }
+                    f(this.k0 + ((float) Math.toDegrees(Math.atan2(f2 - f4, f - f3) - Math.atan2(this.c - this.e, this.b - this.d))));
+                }
+                this.b = f;
+                this.c = f2;
+                this.f = f5;
+                this.h = f6;
+                if (z) {
+                    this.d = f3;
+                    this.e = f4;
+                }
+                byte b = 1;
+                this.n = true;
+                if ((getParent() instanceof a74) && (this.T != 0 || this.U != 0)) {
+                    ((a74) getParent()).invalidate();
+                }
+                if (!this.x && (f74Var4 = this.H) != null) {
+                    this.x = true;
+                    f74Var4.C();
+                }
+                if (!this.y && z && (f74Var3 = this.H) != null) {
+                    this.y = true;
+                    f74Var3.g();
+                }
+                if (this.y && !z && (f74Var2 = this.H) != null) {
+                    this.y = false;
+                    f74Var2.f();
+                }
+                if (!this.n0 && !this.E && (f74Var = this.H) != null) {
+                    f74Var.i(this);
+                    this.E = true;
+                }
+                f74 f74Var5 = this.H;
+                if (f74Var5 != null) {
+                    f74Var5.B(qs9.w((float) getHeight(), 2.0f, scaleX, this.I.y) < ((float) bm.M(66.0f)));
+                    this.H.d(o40.B((float) getHeight(), 2.0f, scaleX, this.I.y) > ((float) (((View) getParent()).getHeight() - bm.M(114.0f))));
+                }
+                f74 f74Var6 = this.H;
+                boolean z2 = (f74Var6 == null || f74Var6.o()) && !z && n4f.a(f5, f6, ((float) ((View) getParent()).getWidth()) / 2.0f, (float) (((View) getParent()).getHeight() - bm.M(76.0f))) < ((float) bm.M(32.0f));
+                if (this.F != z2) {
+                    ValueAnimator valueAnimator = this.q0;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                        this.q0 = null;
+                    }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(this.p0, z2 ? 0.5f : 1.0f);
+                    this.q0 = ofFloat;
+                    ofFloat.addUpdateListener(new d74(this, b));
+                    this.q0.setInterpolator(f73.h);
+                    this.q0.setDuration(280L);
+                    this.q0.start();
+                    this.F = z2;
+                    f74 f74Var7 = this.H;
+                    if (f74Var7 != null) {
+                        f74Var7.j(z2);
+                    }
+                }
+                this.a.c(false);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void d(boolean z) {
+        f74 f74Var;
+        f74 f74Var2;
+        if (this.x) {
+            this.H.e(this.F);
+            this.x = false;
+        }
+        this.y = false;
+        if (!z && !this.G && !this.n && !this.w && !this.E && (f74Var2 = this.H) != null) {
+            f74Var2.i(this);
+        }
+        if (this.n && (f74Var = this.H) != null) {
+            f74Var.B(false);
+            this.H.d(false);
+        }
+        bm.r(this.K);
+        this.G = false;
+        this.n = false;
+        this.w = false;
+        this.r = true;
+        this.s = false;
+        this.E = false;
+        this.O = this.N;
+        f33 f33Var = this.P;
+        if (f33Var != null) {
+            bm.r(f33Var);
+            this.P = null;
+        }
+        this.a0 = this.T;
+        bm.r(this.V);
+        this.b0 = this.U;
+        bm.r(this.W);
+        if (getParent() instanceof a74) {
+            ((a74) getParent()).invalidate();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        float a = this.a.a(getBounceScale());
+        canvas.save();
+        canvas.scale(a, a, getWidth() / 2.0f, getHeight() / 2.0f);
+        if (getParent() instanceof View) {
+            View view = (View) getParent();
+            if (this instanceof oy9) {
+                float f = this.p0;
+                canvas.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
+            } else {
+                float width = (view.getWidth() / 2.0f) - getX();
+                float height = (view.getHeight() - bm.M(76.0f)) - getY();
+                float f2 = this.p0;
+                canvas.scale(f2, f2, width, height);
+            }
+        }
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x012e, code lost:
+    
+        if (java.lang.Math.abs(((getScaleY() * ((b() / 2.0f) - getStickyPaddingBottom())) + r9.I.y) - (r10.getMeasuredHeight() - bm.M(64.0f))) > bm.M(12.0f)) goto L34;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x00ae  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x00bf  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0135  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void e(float f, float f2) {
+        int i;
+        PointF pointF = this.I;
+        pointF.x += f;
+        pointF.y += f2;
+        if (((View) getParent()) != null) {
+            int i2 = 3;
+            if (!this.e0) {
+                if (Math.abs(this.I.x - (r10.getMeasuredWidth() / 2.0f)) > bm.M(12.0f) || this.I.y >= r10.getMeasuredHeight() - bm.M(112.0f)) {
+                    if (Math.abs((this.I.x - (getScaleX() * (getStickyPaddingLeft() + (p() / 2.0f)))) - bm.M(8.0f)) <= bm.M(12.0f)) {
+                        i = 1;
+                    } else {
+                        if (Math.abs(((getScaleX() * ((p() / 2.0f) - getStickyPaddingRight())) + this.I.x) - (r10.getMeasuredWidth() - bm.M(8.0f))) <= bm.M(12.0f)) {
+                            i = 3;
+                        }
+                    }
+                } else {
+                    i = 2;
+                }
+                if (this.a0 != i) {
+                    this.a0 = i;
+                    if (i == 0) {
+                        n();
+                    } else {
+                        bm.g3(this.V, 250L);
+                    }
+                }
+                if (!this.e0) {
+                    if (Math.abs(this.I.y - (r10.getMeasuredHeight() / 2.0f)) <= bm.M(12.0f)) {
+                        i2 = 2;
+                    } else {
+                        if (Math.abs((this.I.y - (getScaleY() * (getStickyPaddingTop() + (b() / 2.0f)))) - bm.M(64.0f)) <= bm.M(12.0f)) {
+                            i2 = 1;
+                        }
+                    }
+                    if (this.b0 != i2) {
+                        this.b0 = i2;
+                        if (i2 == 0) {
+                            o();
+                        } else {
+                            bm.g3(this.W, 250L);
+                        }
+                    }
+                }
+                i2 = 0;
+                if (this.b0 != i2) {
+                }
+            }
+            i = 0;
+            if (this.a0 != i) {
+            }
+            if (!this.e0) {
+            }
+            i2 = 0;
+            if (this.b0 != i2) {
+            }
+        }
+        k();
+    }
+
+    public final void f(float f) {
+        byte b = 0;
+        if (this.T != 0) {
+            this.a0 = 0;
+            n();
+        }
+        if (this.U != 0) {
+            this.b0 = 0;
+            o();
+        }
+        this.k0 = f;
+        if (this.M) {
+            if (Math.abs(this.N - f) >= 12.0f || this.e0) {
+                this.O = -1;
+                f33 f33Var = this.P;
+                if (f33Var != null) {
+                    bm.r(f33Var);
+                    this.P = null;
+                }
+                ValueAnimator valueAnimator = this.R;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                }
+                ValueAnimator valueAnimator2 = this.S;
+                if (valueAnimator2 != null) {
+                    valueAnimator2.cancel();
+                }
+                ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
+                this.S = duration;
+                duration.setInterpolator(f73.f);
+                this.S.addUpdateListener(new d74(this, b));
+                this.S.addListener(new e74(this, (byte) 3));
+                this.S.start();
+                this.M = false;
+            } else {
+                f = this.R != null ? this.Q : this.N;
+            }
+        } else if (!this.e0) {
+            Iterator it = r0.iterator();
+            while (true) {
+                if (!it.hasNext()) {
+                    break;
+                }
+                int intValue = ((Integer) it.next()).intValue();
+                if (Math.abs(intValue - f) < 4.0f) {
+                    if (this.O != intValue) {
+                        this.O = intValue;
+                        f33 f33Var2 = this.P;
+                        if (f33Var2 != null) {
+                            bm.r(f33Var2);
+                        }
+                        f33 f33Var3 = new f33((Object) this, intValue, (byte) 7);
+                        this.P = f33Var3;
+                        bm.g3(f33Var3, 250L);
+                    }
+                }
+            }
+        }
+        ValueAnimator valueAnimator3 = this.S;
+        if (valueAnimator3 != null) {
+            f = bm.c2(0.0f, f, valueAnimator3.getAnimatedFraction());
+        }
+        g(f);
+    }
+
+    public final void g(float f) {
+        setRotation(f);
+        if (this.T != 0 || this.U != 0) {
+            k();
+        }
+        m();
+    }
+
+    public float getBounceScale() {
+        return 0.04f;
+    }
+
+    public float getMaxScale() {
+        return 100.0f;
+    }
+
+    public float getMinScale() {
+        return 0.0f;
+    }
+
+    public PointF getPosition() {
+        return this.I;
+    }
+
+    public float getPositionX() {
+        float f;
+        float f2 = this.I.x;
+        if (getParent() != null) {
+            View view = (View) getParent();
+            int i = this.T;
+            if (i == 1) {
+                f = (getScaleX() * ((p() / 2.0f) - getStickyPaddingLeft())) + bm.M(8.0f);
+            } else if (i == 2) {
+                f = view.getMeasuredWidth() / 2.0f;
+            } else if (i == 3) {
+                f = (view.getMeasuredWidth() - bm.M(8.0f)) - (getScaleX() * (getStickyPaddingRight() + (p() / 2.0f)));
+            } else {
+                f = f2;
+            }
+            ValueAnimator valueAnimator = this.c0;
+            if (valueAnimator != null) {
+                return bm.U1(f2, f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+            }
+            if (f != 0.0f) {
+                return f;
+            }
+        }
+        return f2;
+    }
+
+    public float getPositionY() {
+        float f;
+        float f2 = this.I.y;
+        if (getParent() != null) {
+            View view = (View) getParent();
+            int i = this.U;
+            if (i == 1) {
+                f = (getScaleY() * ((b() / 2.0f) - getStickyPaddingTop())) + bm.M(64.0f);
+            } else if (i == 2) {
+                f = view.getMeasuredHeight() / 2.0f;
+            } else if (i == 3) {
+                f = (view.getMeasuredHeight() - bm.M(64.0f)) - (getScaleY() * (getStickyPaddingBottom() + (b() / 2.0f)));
+            } else {
+                f = f2;
+            }
+            ValueAnimator valueAnimator = this.d0;
+            if (valueAnimator != null) {
+                return bm.U1(f2, f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+            }
+            if (f != 0.0f) {
+                return f;
+            }
+        }
+        return f2;
+    }
+
+    public float getScale() {
+        return getScaleX();
+    }
+
+    public bf9 getSelectionBounds() {
+        return new bf9(0.0f, 0.0f, 0.0f, 0.0f);
+    }
+
+    public float getStickyPaddingBottom() {
+        return 0.0f;
+    }
+
+    public float getStickyPaddingLeft() {
+        return 0.0f;
+    }
+
+    public float getStickyPaddingRight() {
+        return 0.0f;
+    }
+
+    public float getStickyPaddingTop() {
+        return 0.0f;
+    }
+
+    public final int getStickyX() {
+        return this.T;
+    }
+
+    public final int getStickyY() {
+        return this.U;
+    }
+
+    public UUID getUUID() {
+        return this.L;
+    }
+
+    public final void h(float... fArr) {
+        ValueAnimator valueAnimator = this.c0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator duration = ValueAnimator.ofFloat(fArr).setDuration(150L);
+        this.c0 = duration;
+        duration.setInterpolator(f73.f);
+        this.c0.addUpdateListener(new d74(this, (byte) 3));
+        this.c0.addListener(new e74(this, (byte) 0));
+        this.c0.start();
+    }
+
+    public final void i(float... fArr) {
+        ValueAnimator valueAnimator = this.d0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator duration = ValueAnimator.ofFloat(fArr).setDuration(150L);
+        this.d0 = duration;
+        duration.setInterpolator(f73.f);
+        this.d0.addUpdateListener(new d74(this, (byte) 4));
+        this.d0.addListener(new e74(this, (byte) 1));
+        this.d0.start();
+    }
+
+    @Override // android.view.View
+    public final boolean isSelected() {
+        return this.n0;
+    }
+
+    public final void j(float f) {
+        float f2 = this.j0;
+        float f3 = f * f2;
+        this.j0 = f3;
+        float i = Utilities.i(Math.max(f3, 0.1f), getMaxScale(), getMinScale());
+        if (!(this instanceof vc9)) {
+            if ((i >= getMaxScale() || i <= getMinScale()) != (f2 >= getMaxScale() || f2 <= getMinScale())) {
+                try {
+                    performHapticFeedback(3, 1);
+                } catch (Exception unused) {
+                }
+            }
+        }
+        setScaleX(i);
+        setScaleY(i);
+    }
+
+    public void k() {
+        setX(getPositionX() - (getMeasuredWidth() / 2.0f));
+        setY(getPositionY() - (getMeasuredHeight() / 2.0f));
+        m();
+    }
+
+    public final void l(FrameLayout frameLayout, boolean z) {
+        if (this.n0 != z) {
+            this.n0 = z;
+            ValueAnimator valueAnimator = this.m0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.m0 = null;
+            }
+            if (this.J == null) {
+                if (!z && frameLayout == null) {
+                    return;
+                }
+                g74 a = a();
+                this.J = a;
+                a.f = !this.e0;
+                a.invalidate();
+                frameLayout.addView(this.J);
+                this.l0 = 0.0f;
+            }
+            this.J.b();
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.l0, z ? 1.0f : 0.0f);
+            this.m0 = ofFloat;
+            ofFloat.addUpdateListener(new d74(this, (byte) 2));
+            this.m0.addListener(new e74(this, (byte) 4));
+            this.m0.setDuration(280L);
+            this.m0.setInterpolator(f73.h);
+            this.m0.start();
+        }
+    }
+
+    public final void m() {
+        g74 g74Var = this.J;
+        if (g74Var != null) {
+            g74Var.b();
+        }
+    }
+
+    public final void n() {
+        bm.r(this.V);
+        int i = this.T;
+        int i2 = this.a0;
+        if (i == i2) {
+            return;
+        }
+        this.T = i2;
+        if (getParent() instanceof a74) {
+            ((a74) getParent()).invalidate();
+        }
+        ValueAnimator valueAnimator = this.c0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        if (this.a0 == 0) {
+            h(1.0f, 0.0f);
+        } else {
+            try {
+                performHapticFeedback(3, 2);
+            } catch (Exception unused) {
+            }
+            h(0.0f, 1.0f);
+        }
+    }
+
+    public final void o() {
+        bm.r(this.W);
+        int i = this.U;
+        int i2 = this.b0;
+        if (i == i2) {
+            return;
+        }
+        this.U = i2;
+        if (getParent() instanceof a74) {
+            ((a74) getParent()).invalidate();
+        }
+        ValueAnimator valueAnimator = this.d0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        if (this.b0 == 0) {
+            i(1.0f, 0.0f);
+        } else {
+            try {
+                performHapticFeedback(3, 2);
+            } catch (Exception unused) {
+            }
+            i(0.0f, 1.0f);
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return this.H.p();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0041  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0060  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0091  */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0107 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x00c0  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x0054  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int actionMasked;
+        h74 h74Var;
+        boolean z2;
+        if (this.H.p()) {
+            f74 f74Var = this.H;
+            float rawX = motionEvent.getRawX();
+            float rawY = motionEvent.getRawY();
+            float[] fArr = this.g0;
+            f74Var.u(rawX, rawY, fArr);
+            boolean z3 = motionEvent.getPointerCount() > 1;
+            float[] fArr2 = this.h0;
+            if (z3) {
+                if (Build.VERSION.SDK_INT < 29) {
+                    z = false;
+                    float[] fArr3 = this.i0;
+                    if (z) {
+                        fArr3[0] = fArr[0];
+                        fArr3[1] = fArr[1];
+                    } else {
+                        fArr3[0] = (fArr[0] + fArr2[0]) / 2.0f;
+                        fArr3[1] = (fArr[1] + fArr2[1]) / 2.0f;
+                    }
+                    if (this.e0 != z) {
+                        this.b = fArr[0];
+                        this.c = fArr[1];
+                        this.d = fArr2[0];
+                        this.e = fArr2[1];
+                        this.f = fArr3[0];
+                        this.h = fArr3[1];
+                        g74 g74Var = this.J;
+                        if (g74Var != null) {
+                            g74Var.f = !z;
+                            g74Var.invalidate();
+                        }
+                    }
+                    this.e0 = z;
+                    float f = fArr3[0];
+                    float f2 = fArr3[1];
+                    actionMasked = motionEvent.getActionMasked();
+                    e61 e61Var = this.a;
+                    if (actionMasked == 0) {
+                        if (actionMasked != 1) {
+                            if (actionMasked == 2) {
+                                h74Var = this;
+                                z2 = h74Var.c(fArr[0], fArr[1], fArr2[0], fArr2[1], z);
+                            } else if (actionMasked != 3) {
+                                h74Var = this;
+                                z2 = false;
+                            }
+                            h74Var.f0 = z;
+                            if (!super.onTouchEvent(motionEvent) || z2) {
+                                return true;
+                            }
+                        }
+                        h74Var = this;
+                        h74Var.d(actionMasked == 3);
+                        e61Var.c(false);
+                        g74 g74Var2 = h74Var.J;
+                        if (g74Var2 != null) {
+                            g74Var2.f = true;
+                            g74Var2.invalidate();
+                        }
+                    } else {
+                        h74Var = this;
+                        h74Var.f0 = false;
+                        h74Var.b = fArr[0];
+                        h74Var.c = fArr[1];
+                        h74Var.f = f;
+                        h74Var.h = f2;
+                        h74Var.r = false;
+                        h74Var.s = true;
+                        if ((h74Var.getParent() instanceof a74) && (h74Var.T != 0 || h74Var.U != 0)) {
+                            ((a74) h74Var.getParent()).invalidate();
+                        }
+                        e61Var.c(true);
+                        c74 c74Var = h74Var.K;
+                        bm.r(c74Var);
+                        if (!z) {
+                            bm.g3(c74Var, ViewConfiguration.getLongPressTimeout());
+                        }
+                    }
+                    z2 = true;
+                    h74Var.f0 = z;
+                    if (!super.onTouchEvent(motionEvent)) {
+                    }
+                    return true;
+                }
+                this.H.u(motionEvent.getRawX(1), motionEvent.getRawY(1), fArr2);
+            }
+            z = z3;
+            float[] fArr32 = this.i0;
+            if (z) {
+            }
+            if (this.e0 != z) {
+            }
+            this.e0 = z;
+            float f3 = fArr32[0];
+            float f22 = fArr32[1];
+            actionMasked = motionEvent.getActionMasked();
+            e61 e61Var2 = this.a;
+            if (actionMasked == 0) {
+            }
+            z2 = true;
+            h74Var.f0 = z;
+            if (!super.onTouchEvent(motionEvent)) {
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final float p() {
+        return (float) ((Math.abs(Math.sin((getRotation() / 180.0f) * 3.141592653589793d)) * getMeasuredHeight()) + (Math.abs(Math.cos((getRotation() / 180.0f) * 3.141592653589793d)) * getMeasuredWidth()));
+    }
+
+    public void setDelegate(f74 f74Var) {
+        this.H = f74Var;
+    }
+
+    public void setPosition(PointF pointF) {
+        this.I = pointF;
+        k();
+    }
+
+    public void setScale(float f) {
+        this.j0 = f;
+        setScaleX(f);
+        setScaleY(f);
+    }
+
+    public void setSelectionVisibility(boolean z) {
+        g74 g74Var = this.J;
+        if (g74Var == null) {
+            return;
+        }
+        g74Var.setVisibility(z ? 0 : 8);
+    }
+
+    public void setStickyX(int i) {
+        this.a0 = i;
+        this.T = i;
+    }
+
+    public void setStickyY(int i) {
+        this.b0 = i;
+        this.U = i;
+    }
+
+    public void setIsVideo(boolean z) {
+    }
 }

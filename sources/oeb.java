@@ -1,63 +1,7 @@
 // default package
 
-import android.animation.ValueAnimator;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oeb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eq b;
-    public final /* synthetic */ int c;
-
-    public /* synthetic */ oeb(eq eqVar, int i, byte b) {
-        this.a = b;
-        this.b = eqVar;
-        this.c = i;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = this.c;
-        eq eqVar = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) eqVar.d;
-                Float f = (Float) valueAnimator.getAnimatedValue();
-                f.getClass();
-                arrayList.set(i, f);
-                break;
-            case 1:
-                ArrayList arrayList2 = (ArrayList) eqVar.e;
-                Float f2 = (Float) valueAnimator.getAnimatedValue();
-                f2.getClass();
-                arrayList2.set(i, f2);
-                break;
-            case 2:
-                ArrayList arrayList3 = (ArrayList) eqVar.f;
-                Float f3 = (Float) valueAnimator.getAnimatedValue();
-                f3.getClass();
-                arrayList3.set(i, f3);
-                break;
-            case 3:
-                ArrayList arrayList4 = (ArrayList) eqVar.d;
-                Float f4 = (Float) valueAnimator.getAnimatedValue();
-                f4.getClass();
-                arrayList4.set(i, f4);
-                break;
-            case 4:
-                ArrayList arrayList5 = (ArrayList) eqVar.e;
-                Float f5 = (Float) valueAnimator.getAnimatedValue();
-                f5.getClass();
-                arrayList5.set(i, f5);
-                break;
-            default:
-                ArrayList arrayList6 = (ArrayList) eqVar.f;
-                Float f6 = (Float) valueAnimator.getAnimatedValue();
-                f6.getClass();
-                arrayList6.set(i, f6);
-                break;
-        }
-    }
+public interface oeb {
+    void a();
 }

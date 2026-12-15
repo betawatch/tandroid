@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vp1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -20,10 +20,10 @@ public final /* synthetic */ class vp1 implements Runnable {
                 bm.H3(a00Var);
                 break;
             default:
-                rp8 rp8Var = (rp8) a00Var.g2;
-                yd2 yd2Var = rp8Var.n;
+                sp8 sp8Var = (sp8) a00Var.g2;
+                yd2 yd2Var = sp8Var.n;
                 if (yd2Var != null && yd2Var.getDelegate() != null) {
-                    rp8Var.n.getDelegate().D1(rp8Var.n, false);
+                    sp8Var.n.getDelegate().D1(sp8Var.n, false);
                     break;
                 }
                 break;

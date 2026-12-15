@@ -2,19 +2,19 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class yh1 extends vl5 {
-    public final fd6 r;
+public final class yh1 extends wl5 {
+    public final gd6 r;
 
-    public yh1(Context context, yxb yxbVar) {
-        super(context, yxbVar);
-        fd6 fd6Var = new fd6(context, yxbVar);
-        this.r = fd6Var;
-        fd6Var.setTextSize(1, 14.0f);
-        ezb.X(fd6Var, cyb.t6, yxbVar);
-        ezb.G(fd6Var, cyb.F6, yxbVar);
-        fd6Var.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
-        addView(fd6Var, h3f.d(-2, -2.0f, (hi6.a0 ? 3 : 5) | 48, 10.0f, 14.0f, 10.0f, 0.0f));
+    public yh1(Context context, ayb aybVar) {
+        super(context, aybVar);
+        gd6 gd6Var = new gd6(context, aybVar);
+        this.r = gd6Var;
+        gd6Var.setTextSize(1, 14.0f);
+        gzb.X(gd6Var, eyb.t6, aybVar);
+        gzb.G(gd6Var, eyb.F6, aybVar);
+        gd6Var.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
+        addView(gd6Var, j3f.d(-2, -2.0f, (ii6.a0 ? 3 : 5) | 48, 10.0f, 14.0f, 10.0f, 0.0f));
     }
 }

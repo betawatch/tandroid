@@ -1,27 +1,106 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class rv9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tv9 b;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.RandomAccess;
 
-    public /* synthetic */ rv9(tv9 tv9Var, byte b) {
-        this.a = b;
-        this.b = tv9Var;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class rv9 extends z2 implements RandomAccess {
+    public final Object[] a;
+    public final int b;
+    public int c;
+    public int d;
+
+    public rv9(int i, Object[] objArr) {
+        this.a = objArr;
+        if (i < 0) {
+            kja.j(qs9.j(i, "ring buffer filled size should not be negative but it is "));
+            throw null;
+        }
+        if (i <= objArr.length) {
+            this.b = objArr.length;
+            this.d = i;
+        } else {
+            StringBuilder l = qs9.l(i, "ring buffer filled size: ", " cannot be larger than the buffer size: ");
+            l.append(objArr.length);
+            throw new IllegalArgumentException(l.toString().toString());
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        tv9 tv9Var = this.b;
-        switch (b) {
-            case 0:
-                tv9Var.g(false);
-                break;
-            default:
-                rv7.f(tv9Var.c).k(rv7.j5, new Object[0]);
-                break;
+    @Override // java.util.List
+    public final Object get(int i) {
+        int i2 = this.d;
+        if (i < 0 || i >= i2) {
+            wu3.g(o40.i(i, i2, "index: ", ", size: "));
+            return null;
         }
+        return this.a[(this.c + i) % this.b];
+    }
+
+    @Override // z2
+    public final int h() {
+        return this.d;
+    }
+
+    public final void i() {
+        if (20 > this.d) {
+            throw new IllegalArgumentException(("n shouldn't be greater than the buffer size: n = 20, size = " + this.d).toString());
+        }
+        int i = this.c;
+        int i2 = this.b;
+        int i3 = (i + 20) % i2;
+        Object[] objArr = this.a;
+        if (i > i3) {
+            Arrays.fill(objArr, i, i2, (Object) null);
+            Arrays.fill(objArr, 0, i3, (Object) null);
+        } else {
+            Arrays.fill(objArr, i, i3, (Object) null);
+        }
+        this.c = i3;
+        this.d -= 20;
+    }
+
+    @Override // z2, java.util.List, java.util.Collection, java.lang.Iterable
+    public final Iterator iterator() {
+        return new qv9(this);
+    }
+
+    @Override // z2, java.util.List, java.util.Collection
+    public final Object[] toArray(Object[] objArr) {
+        Object[] objArr2;
+        objArr.getClass();
+        int length = objArr.length;
+        int i = this.d;
+        if (length < i) {
+            objArr = Arrays.copyOf(objArr, i);
+        }
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = 0;
+        int i5 = 0;
+        while (true) {
+            objArr2 = this.a;
+            if (i5 >= i2 || i3 >= this.b) {
+                break;
+            }
+            objArr[i5] = objArr2[i3];
+            i5++;
+            i3++;
+        }
+        while (i5 < i2) {
+            objArr[i5] = objArr2[i4];
+            i5++;
+            i4++;
+        }
+        if (i2 < objArr.length) {
+            objArr[i2] = null;
+        }
+        return objArr;
+    }
+
+    @Override // z2, java.util.List, java.util.Collection
+    public final Object[] toArray() {
+        return toArray(new Object[h()]);
     }
 }

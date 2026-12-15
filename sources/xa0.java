@@ -2,7 +2,7 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class xa0 extends t43 {
     public final Context a;
@@ -12,24 +12,24 @@ public final class xa0 extends t43 {
 
     public xa0(Context context, zl2 zl2Var, zl2 zl2Var2, String str) {
         if (context == null) {
-            xad.f("Null applicationContext");
+            zad.f("Null applicationContext");
             throw null;
         }
         this.a = context;
         if (zl2Var == null) {
-            xad.f("Null wallClock");
+            zad.f("Null wallClock");
             throw null;
         }
         this.b = zl2Var;
         if (zl2Var2 == null) {
-            xad.f("Null monotonicClock");
+            zad.f("Null monotonicClock");
             throw null;
         }
         this.c = zl2Var2;
         if (str != null) {
             this.d = str;
         } else {
-            xad.f("Null backendName");
+            zad.f("Null backendName");
             throw null;
         }
     }

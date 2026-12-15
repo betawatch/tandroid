@@ -1,26 +1,27 @@
 // default package
 
 import android.os.Bundle;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class r9b extends gw1 {
-    public final /* synthetic */ boolean Yd;
-    public final /* synthetic */ aab Zd;
+public final class r9b extends ProfileActivity {
+    public final /* synthetic */ boolean u7;
+    public final /* synthetic */ bab v7;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r9b(aab aabVar, Bundle bundle, boolean z) {
-        super(bundle);
-        this.Zd = aabVar;
-        this.Yd = z;
+    public r9b(bab babVar, Bundle bundle, boolean z) {
+        super(bundle, null);
+        this.v7 = babVar;
+        this.u7 = z;
     }
 
-    @Override // gw1, org.telegram.ui.ActionBar.e
+    @Override // org.telegram.ui.ProfileActivity, org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        if (this.Yd) {
+        if (this.u7) {
             return;
         }
-        this.Zd.show();
+        this.v7.show();
     }
 }

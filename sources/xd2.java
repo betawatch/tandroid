@@ -4,7 +4,7 @@ import android.text.StaticLayout;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class xd2 {
     public StaticLayout A;
@@ -28,14 +28,14 @@ public final class xd2 {
     public float n;
     public boolean o;
     public StaticLayout p;
-    public tub q;
+    public vub q;
     public xm r;
     public TLRPC.PollAnswer s;
     public TLRPC.TodoItem t;
     public boolean u;
     public int v;
-    public wv9 w;
-    public eq8 x;
+    public xv9 w;
+    public fq8 x;
     public ad0 y;
     public ImageReceiver z;
 
@@ -48,11 +48,11 @@ public final class xd2 {
         if (imageReceiver != null) {
             imageReceiver.I();
         }
-        eq8 eq8Var = this.x;
-        if (eq8Var != null) {
-            eq8Var.b.a();
-            eq8Var.c.I();
-            eq8Var.F.d();
+        fq8 fq8Var = this.x;
+        if (fq8Var != null) {
+            fq8Var.b.a();
+            fq8Var.c.I();
+            fq8Var.F.d();
         }
     }
 
@@ -61,11 +61,11 @@ public final class xd2 {
         if (imageReceiver != null) {
             imageReceiver.K();
         }
-        eq8 eq8Var = this.x;
-        if (eq8Var != null) {
-            eq8Var.b.b();
-            eq8Var.c.K();
-            eq8Var.F.e();
+        fq8 fq8Var = this.x;
+        if (fq8Var != null) {
+            fq8Var.b.b();
+            fq8Var.c.K();
+            fq8Var.F.e();
         }
     }
 }

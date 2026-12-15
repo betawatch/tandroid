@@ -2,7 +2,7 @@
 
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public abstract class du2 {
     public static final /* synthetic */ long a;
@@ -17,8 +17,8 @@ public abstract class du2 {
         b = unsafe.objectFieldOffset(du2.class.getDeclaredField("_prev$volatile"));
     }
 
-    public du2(f8a f8aVar) {
-        this._prev$volatile = f8aVar;
+    public du2(g8a g8aVar) {
+        this._prev$volatile = g8aVar;
     }
 
     public final void b() {

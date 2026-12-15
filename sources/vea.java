@@ -1,36 +1,38 @@
 // default package
 
-import java.util.List;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class vea implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qga b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ List d;
+    public final /* synthetic */ rga b;
+    public final /* synthetic */ TLRPC.Message c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ vea(qga qgaVar, String str, List list, byte b) {
+    public /* synthetic */ vea(rga rgaVar, TLRPC.Message message, int i, byte b) {
         this.a = b;
-        this.b = qgaVar;
-        this.c = str;
-        this.d = list;
+        this.b = rgaVar;
+        this.c = message;
+        this.d = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        List list = this.d;
-        String str = this.c;
-        qga qgaVar = this.b;
+        int i = this.d;
+        TLRPC.Message message = this.c;
+        rga rgaVar = this.b;
         switch (b) {
             case 0:
-                qgaVar.r.remove(str);
-                list.remove(str);
+                message.send_state = 2;
+                rgaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
+                rgaVar.c0(message.id);
+                rgaVar.h0(message.id, i != 0);
                 break;
             default:
-                qgaVar.r.remove(str);
-                list.remove(str);
+                message.send_state = 0;
+                rgaVar.getNotificationCenter().k(20, Integer.valueOf(i));
                 break;
         }
     }

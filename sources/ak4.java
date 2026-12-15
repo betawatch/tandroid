@@ -1,23 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public interface ak4 {
-    void M(int i, int i2);
+public final class ak4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gk4 b;
 
-    int N(int i);
+    public /* synthetic */ ak4(gk4 gk4Var, byte b) {
+        this.a = b;
+        this.b = gk4Var;
+    }
 
-    void O(bk4 bk4Var, boolean z);
-
-    void a(float f);
-
-    boolean b();
-
-    void d();
-
-    boolean f(dk4 dk4Var);
-
-    boolean k();
-
-    void v(int i);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        gk4 gk4Var = this.b;
+        switch (b) {
+            case 0:
+                if (gk4Var.D0 == animator) {
+                    gk4Var.D0 = null;
+                    break;
+                }
+                break;
+            default:
+                gk4Var.W = gk4Var.e0;
+                gk4Var.d0 = gk4Var.h0;
+                gk4Var.a0 = gk4Var.f0;
+                gk4Var.b0 = gk4Var.g0;
+                gk4Var.e0 = -1;
+                gk4Var.f0 = -1;
+                gk4Var.g0 = -1;
+                gk4Var.h0 = -1;
+                break;
+        }
+    }
 }

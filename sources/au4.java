@@ -1,11 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class au4 {
-    public final /* synthetic */ hu4 a;
+    public boolean a = false;
+    public final CopyOnWriteArrayList b = new CopyOnWriteArrayList();
+    public rv4 c;
+    public final /* synthetic */ iu4 d;
 
-    public au4(hu4 hu4Var) {
-        this.a = hu4Var;
+    public au4(iu4 iu4Var) {
+        this.d = iu4Var;
+    }
+
+    public final void a() {
+        boolean K = iu4.K(3);
+        iu4 iu4Var = this.d;
+        if (K) {
+            Log.d("FragmentManager", "handleOnBackCancelled. PREDICTIVE_BACK = true fragment manager " + iu4Var);
+        }
+        if (iu4.K(3)) {
+            Log.d("FragmentManager", "cancelBackStackTransition for transition " + iu4Var.h);
+        }
+        te0 te0Var = iu4Var.h;
+        if (te0Var != null) {
+            te0Var.r = false;
+            te0Var.d();
+            te0 te0Var2 = iu4Var.h;
+            ll4 ll4Var = new ll4(iu4Var, (byte) 10);
+            ArrayList arrayList = te0Var2.p;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                te0Var2.p = arrayList;
+            }
+            arrayList.add(ll4Var);
+            iu4Var.h.e(false, true);
+            iu4Var.i = true;
+            iu4Var.A(true);
+            iu4Var.E();
+            iu4Var.i = false;
+            iu4Var.h = null;
+        }
     }
 }

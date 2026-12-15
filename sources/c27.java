@@ -1,19 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class c27 {
-    public final i17 a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
+import java.util.ArrayList;
 
-    public c27(i17 i17Var, int i, boolean z, boolean z2, boolean z3) {
-        this.a = i17Var;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class c27 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w64 b;
+    public final /* synthetic */ j17 c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ e27 e;
+
+    public /* synthetic */ c27(e27 e27Var, w64 w64Var, j17 j17Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.e = e27Var;
+        this.b = w64Var;
+        this.c = j17Var;
+        this.d = arrayList;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.d;
+        j17 j17Var = this.c;
+        e27 e27Var = this.e;
+        w64 w64Var = this.b;
+        switch (b) {
+            case 0:
+                w64Var.n0(e27Var, j17Var, arrayList);
+                break;
+            default:
+                w64Var.n0(e27Var, j17Var, arrayList);
+                break;
+        }
     }
 }

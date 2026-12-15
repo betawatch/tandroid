@@ -1,60 +1,79 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class ge8 implements hx5 {
-    public final /* synthetic */ ef8 a;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class ge8 extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ff8 b;
 
-    public ge8(ef8 ef8Var) {
-        this.a = ef8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ge8(ff8 ff8Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = ff8Var;
     }
 
-    @Override // hx5
-    public final void I(tu6 tu6Var, xoc xocVar, boolean z, int i, boolean z2, long j) {
-        k5 accountInstance;
-        k5 accountInstance2;
-        k5 accountInstance3;
-        ef8 ef8Var = this.a;
-        TL_stories.StoryItem storyItem = ef8Var.p1.a;
-        if (storyItem == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int x;
+        byte b = this.a;
+        ff8 ff8Var = this.b;
+        switch (b) {
+            case 0:
+                if (ff8Var.g2.getVisibility() == 0 && ff8Var.g2.getLayoutParams().width != (x = (int) (((ff8Var.b2.getX() + ff8Var.b2.getMeasuredWidth()) - ff8Var.g2.getX()) + bm.M(10.0f)))) {
+                    ff8Var.g2.getLayoutParams().width = x;
+                    ff8Var.g2.invalidate();
+                    ff8Var.g2.requestLayout();
+                }
+                super.dispatchDraw(canvas);
+                break;
+            case 1:
+                super.dispatchDraw(canvas);
+                if (ff8Var.e1 && ff8Var.s0 != null) {
+                    canvas.save();
+                    canvas.translate((getMeasuredWidth() - ff8Var.s0.c()) - bm.M(6.0f), 0.0f);
+                    float e = ff8Var.u0.e(false, ff8Var.w0 ? 1.0f : 0.0f);
+                    canvas.scale(e, e, ff8Var.s0.c() / 2.0f, bm.M(20.0f));
+                    io ioVar = ff8Var.s0;
+                    ioVar.C = sv7.d4;
+                    ioVar.draw(canvas);
+                    canvas.restore();
+                    break;
+                }
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                if (ff8Var.e1 && ff8Var.r0 != null) {
+                    canvas.save();
+                    canvas.translate((getMeasuredWidth() - ff8Var.r0.c()) - bm.M(6.0f), 0.0f);
+                    float e2 = ff8Var.t0.e(false, ff8Var.v0 ? 1.0f : 0.0f);
+                    canvas.scale(e2, e2, ff8Var.r0.c() / 2.0f, bm.M(20.0f));
+                    io ioVar2 = ff8Var.r0;
+                    ioVar2.C = sv7.d4;
+                    ioVar2.draw(canvas);
+                    canvas.restore();
+                    break;
+                }
+                break;
         }
-        storyItem.dialogId = ef8Var.c1;
-        if (tu6Var.b) {
-            accountInstance3 = ef8Var.getAccountInstance();
-            String str = tu6Var.I;
-            qga.a0(tu6Var.x, i, ef8Var.c1, 0L, j, 0L, accountInstance3, null, null, null, null, null, null, xocVar, tu6Var.a, str, null, tu6Var.n, null, storyItem, z, false, tu6Var.M);
-        } else if (tu6Var.h != null) {
-            accountInstance2 = ef8Var.getAccountInstance();
-            qga.Y(accountInstance2, tu6Var.h, tu6Var.c, null, ef8Var.c1, null, null, null, tu6Var.n, tu6Var.r, null, tu6Var.x, null, xocVar, z, i, false, tu6Var.a, null, 0L, j, 0L, null);
-        } else if (tu6Var.I != null) {
-            accountInstance = ef8Var.getAccountInstance();
-            qga.Y(accountInstance, tu6Var.I, tu6Var.c, null, ef8Var.c1, null, null, null, tu6Var.n, tu6Var.r, null, tu6Var.x, null, xocVar, z, i, false, tu6Var.a, null, 0L, j, 0L, null);
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        byte b = this.a;
+        ff8 ff8Var = this.b;
+        switch (b) {
+            case 1:
+                return drawable == ff8Var.s0 || super.verifyDrawable(drawable);
+            case 2:
+                return drawable == ff8Var.r0 || super.verifyDrawable(drawable);
+            default:
+                return super.verifyDrawable(drawable);
         }
-        ef8Var.U(j <= 0);
-    }
-
-    @Override // hx5
-    public final int getClassGuid() {
-        return this.a.a2;
-    }
-
-    @Override // hx5
-    public final View getFragmentView() {
-        return this.a;
-    }
-
-    @Override // hx5
-    public final Activity getParentActivity() {
-        return bm.X(this.a.getContext());
-    }
-
-    @Override // hx5
-    public final boolean z() {
-        return false;
     }
 }

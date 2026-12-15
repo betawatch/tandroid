@@ -1,25 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public enum w5c extends a7c {
+public enum w5c extends c7c {
     public w5c() {
-        super("MarkupDeclarationOpen", 43);
+        super("SelfClosingStartTag", 41);
     }
 
-    @Override // a7c
-    public final void c(k4c k4cVar, ul1 ul1Var) {
-        if (ul1Var.k("--")) {
-            k4cVar.n.s();
-            k4cVar.c = a7c.i0;
-        } else if (ul1Var.l("DOCTYPE")) {
-            k4cVar.c = a7c.o0;
-        } else if (ul1Var.k("[CDATA[")) {
-            k4cVar.e();
-            k4cVar.c = a7c.E0;
+    @Override // c7c
+    public final void c(m4c m4cVar, ul1 ul1Var) {
+        char d = ul1Var.d();
+        x4c x4cVar = c7c.a;
+        if (d == '>') {
+            m4cVar.i.l = true;
+            m4cVar.k();
+            m4cVar.c = x4cVar;
+        } else if (d == 65535) {
+            m4cVar.l(this);
+            m4cVar.c = x4cVar;
         } else {
-            k4cVar.m(this);
-            k4cVar.a(a7c.g0);
+            m4cVar.m(this);
+            ul1Var.q();
+            m4cVar.c = c7c.X;
         }
     }
 }

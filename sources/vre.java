@@ -1,13 +1,33 @@
 // default package
 
-import java.util.logging.Logger;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class vre {
-    public static final /* synthetic */ int a = 0;
+public final class vre extends c4 {
+    public static final Parcelable.Creator<vre> CREATOR = new jee((byte) 29);
+    public final String a;
+    public final String b;
+    public final float c;
+    public final int d;
 
-    static {
-        Logger.getLogger(vre.class.getName());
+    public vre(float f, int i, String str, String str2) {
+        this.b = str2;
+        this.c = f;
+        this.a = str;
+        this.d = i;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.l(parcel, 2, this.b);
+        o9f.q(parcel, 3, 4);
+        parcel.writeFloat(this.c);
+        o9f.l(parcel, 4, this.a);
+        o9f.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        o9f.s(parcel, r);
     }
 }

@@ -4,9 +4,9 @@ import android.text.TextUtils;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class sl3 implements bk, nu4 {
+public final class sl3 implements bk, ou4 {
     public final /* synthetic */ om3 a;
 
     public /* synthetic */ sl3(om3 om3Var) {
@@ -25,17 +25,17 @@ public final class sl3 implements bk, nu4 {
         }
         ArrayList arrayList2 = new ArrayList();
         for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            arrayList2.add(yl7.a(((Long) om3Var.K2.get(i3)).longValue(), 0L));
+            arrayList2.add(zl7.a(((Long) om3Var.K2.get(i3)).longValue(), 0L));
         }
         om3Var.E2.r(om3Var, arrayList2, om3Var.D1.getFieldText(), false, z, i, i2, null);
     }
 
-    public final void a(pl4 pl4Var) {
+    public final void a(ql4 ql4Var) {
         om3 om3Var = this.a;
         if (om3Var.s3) {
             vl3 vl3Var = om3Var.D0;
             if (vl3Var != null) {
-                vl3Var.D0.remove(pl4Var);
+                vl3Var.D0.remove(ql4Var);
                 vl3 vl3Var2 = om3Var.D0;
                 String obj = om3Var.k0.getSearchField().getText().toString();
                 View currentView = vl3Var2.getCurrentView();

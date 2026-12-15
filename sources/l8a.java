@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class l8a {
-    public final pb9 a;
-    public final long b;
-    public final long c;
+public final class l8a extends m8a {
+    public final long d;
+    public final long e;
 
-    public l8a(pb9 pb9Var, long j, long j2) {
-        this.a = pb9Var;
-        this.b = j;
-        this.c = j2;
+    public l8a(qb9 qb9Var, long j, long j2, long j3, long j4) {
+        super(qb9Var, j, j2);
+        this.d = j3;
+        this.e = j4;
     }
 
-    public abstract l8a a();
-
-    public pb9 b(vk9 vk9Var) {
-        return this.a;
+    @Override // m8a
+    public final m8a a() {
+        return new l8a(this.a, this.b, 0L, this.d, this.e);
     }
 }

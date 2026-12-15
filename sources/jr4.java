@@ -1,70 +1,201 @@
 // default package
 
-import android.content.Context;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class jr4 extends FrameLayout {
-    public final jo a;
-    public final jo b;
+public final class jr4 extends FrameLayout implements xxb {
+    public float E;
+    public boolean F;
+    public ValueAnimator G;
+    public nk2 H;
+    public int I;
+    public boolean J;
+    public Paint a;
+    public io b;
+    public io c;
+    public float d;
+    public gn e;
+    public View f;
+    public ShapeDrawable h;
+    public float n;
+    public boolean r;
+    public ValueAnimator s;
+    public float w;
+    public ValueAnimator x;
+    public int y;
 
-    public jr4(Context context) {
-        super(context);
-        jo joVar = new jo(context, true, true, false);
-        this.a = joVar;
-        joVar.setTextSize(bm.M(15.0f));
-        joVar.setTypeface(bm.o());
-        int i = cyb.F6;
-        ezb.U(joVar, i, null);
-        joVar.setGravity(hi6.a0 ? 5 : 3);
-        addView(joVar, h3f.d(-1, 20.0f, (hi6.a0 ? 5 : 3) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
-        jo joVar2 = new jo(context, true, true, true);
-        this.b = joVar2;
-        joVar2.b(0.45f, 250L, f73.h);
-        joVar2.setTextSize(bm.M(15.0f));
-        ezb.U(joVar2, i, null);
-        joVar2.setGravity(hi6.a0 ? 3 : 5);
-        addView(joVar2, h3f.d(-2, 20.0f, (hi6.a0 ? 3 : 5) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
-        WeakHashMap weakHashMap = rrc.a;
-        new frc(R.id.tag_accessibility_heading, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
+    public final void a(boolean z) {
+        if (this.r != z) {
+            ValueAnimator valueAnimator = this.s;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.s = null;
+            }
+            float f = this.n;
+            this.r = z;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, z ? 1.0f : 0.0f);
+            this.s = ofFloat;
+            ofFloat.addUpdateListener(new hr4(this, (byte) 2));
+            this.s.addListener(new gj4((byte) 2, this, z));
+            this.s.setDuration(320L);
+            this.s.setInterpolator(f73.h);
+            this.s.start();
+        }
     }
 
-    public final void a(String str, Runnable runnable) {
-        boolean z = !hi6.a0;
-        jo joVar = this.b;
-        joVar.c(str, z, true);
-        joVar.setOnClickListener(new xn3(runnable, (byte) 3));
-    }
-
-    public final void b(String str, boolean z) {
-        boolean z2;
-        jo joVar = this.a;
+    public final void b(CharSequence charSequence, boolean z) {
+        io ioVar = this.b;
         if (z) {
-            joVar.a();
-            if (!hi6.a0) {
-                z2 = true;
-                joVar.c(str, z2, true);
+            ioVar.a();
+        }
+        ioVar.t(charSequence, z, true);
+        invalidate();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        boolean z;
+        Paint paint = this.a;
+        io ioVar = this.c;
+        io ioVar2 = this.b;
+        this.f.draw(canvas);
+        if (this.n > 0.0f) {
+            if (this.H == null) {
+                this.H = new nk2(ioVar2.a.getColor());
+            }
+            int M = (int) ((1.0f - this.n) * bm.M(24.0f));
+            this.H.setBounds(0, M, getWidth(), getHeight() + M);
+            this.H.setAlpha((int) (this.n * 255.0f));
+            this.H.draw(canvas);
+            invalidate();
+        }
+        float f = this.n;
+        if (f < 1.0f) {
+            if (f != 0.0f) {
+                canvas.save();
+                canvas.translate(0.0f, (int) (this.n * bm.M(-24.0f)));
+                canvas.scale(1.0f, 1.0f - (this.n * 0.4f));
+                z = true;
+            } else {
+                z = false;
+            }
+            float c = ioVar2.c();
+            float e = this.e.e(false, this.d);
+            float c2 = ((ioVar.c() + bm.M(15.66f)) * e) + c;
+            Rect rect = bm.Q;
+            rect.set((int) (((getMeasuredWidth() - c2) - getWidth()) / 2.0f), (int) (((getMeasuredHeight() - ioVar2.e) / 2.0f) - bm.M(1.0f)), (int) jo4.f(getMeasuredWidth() - c2, getWidth(), 2.0f, c), (int) (((getMeasuredHeight() + ioVar2.e) / 2.0f) - bm.M(1.0f)));
+            ioVar2.C = (int) (bm.U1(0.5f, 1.0f, this.E) * (1.0f - this.n) * 255.0f);
+            ioVar2.setBounds(rect);
+            ioVar2.draw(canvas);
+            rect.set((int) (ds1.y(getMeasuredWidth(), c2, 2.0f, c) + bm.M(5.0f)), (int) ((getMeasuredHeight() - bm.M(18.0f)) / 2.0f), (int) (Math.max(bm.M(9.0f), ioVar.c()) + ds1.y(getMeasuredWidth(), c2, 2.0f, c) + bm.M(13.0f)), (int) ((bm.M(18.0f) + getMeasuredHeight()) / 2.0f));
+            RectF rectF = bm.P;
+            rectF.set(rect);
+            if (this.w != 1.0f) {
+                canvas.save();
+                float f2 = this.w;
+                canvas.scale(f2, f2, rect.centerX(), rect.centerY());
+            }
+            paint.setAlpha((int) ((1.0f - this.n) * 255.0f * e * e));
+            canvas.drawRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), paint);
+            rect.offset(-bm.M(0.3f), -bm.M(0.4f));
+            ioVar.C = (int) jo4.y(1.0f, this.n, 255.0f, e);
+            ioVar.setBounds(rect);
+            ioVar.draw(canvas);
+            if (this.w != 1.0f) {
+                canvas.restore();
+            }
+            if (z) {
+                canvas.restore();
             }
         }
-        z2 = false;
-        joVar.c(str, z2, true);
     }
 
     @Override // android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setText(this.a.getText());
+        accessibilityNodeInfo.setClassName("android.widget.Button");
+        StringBuilder sb = new StringBuilder();
+        sb.append((Object) this.b.i);
+        sb.append(this.y > 0 ? ", ".concat(ii6.G(this.y, "Chats", new Object[0])) : "");
+        accessibilityNodeInfo.setContentDescription(sb.toString());
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    @Override // android.view.View
+    public final void setEnabled(boolean z) {
+        if (this.F != z) {
+            ValueAnimator valueAnimator = this.G;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.G = null;
+            }
+            float f = this.E;
+            this.F = z;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, z ? 1.0f : 0.0f);
+            this.G = ofFloat;
+            ofFloat.addUpdateListener(new hr4(this, (byte) 0));
+            this.G.addListener(new ir4());
+            this.G.start();
+        }
+    }
+
+    @Override // xxb
+    public final void updateColors() {
+        ShapeDrawable shapeDrawable = this.h;
+        io ioVar = this.b;
+        Paint paint = this.a;
+        if (paint == null || ioVar == null) {
+            return;
+        }
+        int i = eyb.xi;
+        int v0 = eyb.v0(null, i, false);
+        if (v0 != this.I || this.J != eyb.I.o()) {
+            this.I = v0;
+            this.J = eyb.I.o();
+            View view = this.f;
+            if (view != null) {
+                view.setBackground(wxb.d(0, wxb.b(v0), 8.0f));
+            }
+            if (shapeDrawable != null) {
+                shapeDrawable.getPaint().setColor(v0);
+                shapeDrawable.invalidateSelf();
+            }
+        }
+        int i2 = eyb.Bi;
+        paint.setColor(eyb.v0(null, i2, false));
+        ioVar.u(eyb.v0(null, i2, false));
+        try {
+            io ioVar2 = this.c;
+            if (ioVar2 != null) {
+                ioVar2.u(eyb.v0(null, i, false));
+            }
+        } catch (Exception e) {
+            cg4.g(e, true);
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.b == drawable || this.c == drawable || super.verifyDrawable(drawable);
+    }
+
+    @Override // xxb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

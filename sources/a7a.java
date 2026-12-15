@@ -1,126 +1,84 @@
 // default package
 
 import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.View;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.widget.FrameLayout;
-import java.util.Locale;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class a7a extends FrameLayout {
-    public float a;
-    public final boolean b;
-    public final boolean c;
-    public boolean d;
-    public int e;
-    public final uo4 f;
-    public final mza h;
-    public final pn n;
-    public final /* synthetic */ SecretMediaViewer r;
+    public static final /* synthetic */ int E = 0;
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    public final d3c d;
+    public boolean e;
+    public long f;
+    public long h;
+    public final eb9 n;
+    public final TextPaint r;
+    public StaticLayout s;
+    public float w;
+    public float x;
+    public final /* synthetic */ SecretMediaViewer y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public a7a(SecretMediaViewer secretMediaViewer, Activity activity) {
         super(activity);
-        this.r = secretMediaViewer;
-        this.a = 1.0f;
-        this.b = true;
-        this.c = true;
-        uo4 uo4Var = new uo4(0.0f);
-        this.f = uo4Var;
-        mza mzaVar = new mza(uo4Var);
-        mzaVar.m = ds1.n(0.0f, 750.0f, 1.0f);
-        mzaVar.b(new p20(this, (byte) 15));
-        this.h = mzaVar;
-        this.n = new pn("progress", (byte) 16);
+        this.y = secretMediaViewer;
+        this.c = new RectF();
+        this.d = new d3c();
+        this.r = new TextPaint(1);
         setWillNotDraw(false);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStrokeWidth(bm.M(1.5f));
+        paint.setColor(-1644826);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint paint2 = new Paint(1);
+        this.a = paint2;
+        paint2.setStyle(style);
+        paint2.setStrokeCap(cap);
+        paint2.setColor(-1644826);
+        paint2.setStrokeWidth(bm.M(2.0f));
+        new Paint(1).setColor(2130706432);
+        eb9 eb9Var = new eb9(R.raw.fire_on, bm.M(16.0f), bm.M(16.0f));
+        this.n = eb9Var;
+        eb9Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        eb9Var.N(this);
+        eb9Var.start();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.f.a = 0.0f;
-        this.e = 0;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        SecretMediaViewer secretMediaViewer = this.r;
-        secretMediaViewer.P.h(false, secretMediaViewer.E != null ? r1.S() / secretMediaViewer.E.U() : 0.0f);
+    /*  JADX ERROR: NullPointerException in pass: LoopRegionVisitor
+        java.lang.NullPointerException
+        */
+    @Override // android.view.View
+    public final void onDraw(android.graphics.Canvas r15) {
+        /*
+            Method dump skipped, instructions count: 213
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: a7a.onDraw(android.graphics.Canvas):void");
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        Locale locale;
-        String format;
-        this.d = true;
-        SecretMediaViewer secretMediaViewer = this.r;
-        ((FrameLayout.LayoutParams) secretMediaViewer.R.getLayoutParams()).rightMargin = bm.M(12.0f);
-        this.d = false;
         super.onMeasure(i, i2);
-        rk8 rk8Var = secretMediaViewer.E;
-        long j = 0;
-        if (rk8Var != null) {
-            long U = rk8Var.U();
-            if (U != -9223372036854775807L) {
-                j = U;
-            }
-        }
-        long j2 = j / 1000;
-        long j3 = j2 / 60;
-        if (j3 > 60) {
-            locale = Locale.ROOT;
-            format = String.format(locale, "%02d:%02d:%02d", Long.valueOf(j3 / 60), Long.valueOf(j3 % 60), Long.valueOf(j2 % 60));
-        } else {
-            locale = Locale.ROOT;
-            format = String.format(locale, "%02d:%02d", Long.valueOf(j3), Long.valueOf(j2 % 60));
-        }
-        int ceil = (int) Math.ceil(secretMediaViewer.R.getPaint().measureText(String.format(locale, "%1$s / %1$s", format)));
-        mza mzaVar = this.h;
-        mzaVar.d();
-        int i3 = this.e;
-        uo4 uo4Var = this.f;
-        if (i3 != 0) {
-            float f = ceil;
-            if (uo4Var.a != f) {
-                mzaVar.m.i = f;
-                mzaVar.h();
-                this.e = ceil;
-            }
-        }
-        cqc cqcVar = secretMediaViewer.P;
-        int x = d37.x(16.0f, getMeasuredWidth(), ceil);
-        int measuredHeight = getMeasuredHeight();
-        cqcVar.h = x;
-        cqcVar.i = measuredHeight;
-        View view = cqcVar.v;
-        if (view != null) {
-            view.invalidate();
-        }
-        uo4Var.a = ceil;
-        this.e = ceil;
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.a < 1.0f) {
-            return false;
-        }
-        SecretMediaViewer secretMediaViewer = this.r;
-        if (secretMediaViewer.P.e(motionEvent.getX() - bm.M(2.0f), motionEvent.getY(), motionEvent.getAction())) {
-            getParent().requestDisallowInterceptTouchEvent(true);
-            secretMediaViewer.Q.invalidate();
-        }
-        return true;
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.d) {
-            return;
-        }
-        super.requestLayout();
+        float measuredWidth = getMeasuredWidth() - bm.M(35.0f);
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        float O = bm.O(10.5f);
+        this.c.set(measuredWidth - O, measuredHeight - O, measuredWidth + O, O + measuredHeight);
+        setPivotX(measuredWidth);
+        setPivotY(measuredHeight);
     }
 }

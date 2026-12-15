@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class jy implements kh3 {
     public final char a;
@@ -18,27 +18,27 @@ public final class jy implements kh3 {
     }
 
     @Override // kh3
-    public final void a(uub uubVar, uub uubVar2, int i) {
+    public final void a(wub wubVar, wub wubVar2, int i) {
         String.valueOf(this.a);
-        p54 p54Var = i == 1 ? new p54((byte) 0) : new p54((byte) 3);
-        rp6 rp6Var = (rp6) uubVar.f;
-        while (rp6Var != null && rp6Var != uubVar2) {
-            rp6 rp6Var2 = (rp6) rp6Var.f;
-            p54Var.b(rp6Var);
-            rp6Var = rp6Var2;
+        q54 q54Var = i == 1 ? new q54((byte) 0) : new q54((byte) 3);
+        sp6 sp6Var = (sp6) wubVar.f;
+        while (sp6Var != null && sp6Var != wubVar2) {
+            sp6 sp6Var2 = (sp6) sp6Var.f;
+            q54Var.b(sp6Var);
+            sp6Var = sp6Var2;
         }
-        p54Var.g();
-        rp6 rp6Var3 = (rp6) uubVar.f;
-        p54Var.f = rp6Var3;
-        if (rp6Var3 != null) {
-            rp6Var3.e = p54Var;
+        q54Var.g();
+        sp6 sp6Var3 = (sp6) wubVar.f;
+        q54Var.f = sp6Var3;
+        if (sp6Var3 != null) {
+            sp6Var3.e = q54Var;
         }
-        p54Var.e = uubVar;
-        uubVar.f = p54Var;
-        rp6 rp6Var4 = (rp6) uubVar.b;
-        p54Var.b = rp6Var4;
-        if (((rp6) p54Var.f) == null) {
-            rp6Var4.d = p54Var;
+        q54Var.e = wubVar;
+        wubVar.f = q54Var;
+        sp6 sp6Var4 = (sp6) wubVar.b;
+        q54Var.b = sp6Var4;
+        if (((sp6) q54Var.f) == null) {
+            sp6Var4.d = q54Var;
         }
     }
 

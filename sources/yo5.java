@@ -1,113 +1,120 @@
 // default package
 
-import android.graphics.Point;
-import j$.util.concurrent.ConcurrentHashMap;
+import android.graphics.Bitmap;
+import android.os.AsyncTask;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class yo5 {
-    public final /* synthetic */ byte a;
-    public int b;
-    public String c;
+public final class yo5 extends AsyncTask {
+    public final /* synthetic */ byte a = 0;
+    public final HashMap b = new HashMap();
+    public Exception c;
+    public final zmc d;
 
-    public yo5(String str, byte b) {
-        this.a = b;
+    public yo5(zmc zmcVar) {
+        this.d = zmcVar;
+    }
+
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
+        byte b = this.a;
+        HashMap hashMap = this.b;
         switch (b) {
-            case 4:
-                this.c = str;
-                this.b = 0;
-                return;
-            default:
-                String[] split = str.split(" +", 3);
-                if (split.length < 2) {
-                    id8.h();
-                    throw null;
+            case 0:
+                try {
+                    HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(((String[]) objArr)[0]).openConnection();
+                    for (Map.Entry entry : hashMap.entrySet()) {
+                        if (entry.getKey() != null && entry.getValue() != null) {
+                            httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
+                        }
+                    }
+                    httpURLConnection.setRequestMethod("GET");
+                    httpURLConnection.setDoInput(true);
+                    int responseCode = httpURLConnection.getResponseCode();
+                    if (responseCode < 200 || responseCode >= 300) {
+                        httpURLConnection.disconnect();
+                        break;
+                    } else if (httpURLConnection.getContentType() == null || !httpURLConnection.getContentType().contains("svg")) {
+                        break;
+                    } else {
+                        break;
+                    }
+                } catch (Exception e) {
+                    this.c = e;
+                    return null;
                 }
-                String str2 = split[0];
-                this.b = Integer.parseInt(split[1]);
-                if (split.length == 3) {
-                    String str3 = split[2];
-                }
-                this.c = str;
-                return;
-        }
-    }
-
-    public static yo5 c(String str) {
-        ConcurrentHashMap concurrentHashMap = l6d.a;
-        Point point = bm.q;
-        int min = Math.min(1440, Math.min(point.x, point.y));
-        if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(str)) {
-            return new yo5("r-default_pattern", min);
-        }
-        StringBuilder sb = new StringBuilder("s-");
-        StringBuilder sb2 = new StringBuilder(str.length());
-        int length = str.length();
-        for (int i = 0; i < length; i++) {
-            char charAt = str.charAt(i);
-            if ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && ((charAt < '0' || charAt > '9') && charAt != '-' && charAt != '_'))) {
-                charAt = '.';
-            }
-            sb2.append(charAt);
-        }
-        sb.append(sb2.toString());
-        return new yo5(sb.toString(), min);
-    }
-
-    public final String a() {
-        StringBuilder sb = new StringBuilder(this.c);
-        sb.append("_w");
-        return ps9.k(sb, this.b, "_v1.pgm.gz");
-    }
-
-    public final int b() {
-        String str = this.c;
-        int i = this.b;
-        this.b = i + 1;
-        char charAt = str.charAt(i);
-        if (charAt < 55296) {
-            return charAt;
-        }
-        int i2 = charAt & 8191;
-        int i3 = 13;
-        while (true) {
-            int i4 = this.b;
-            this.b = i4 + 1;
-            char charAt2 = str.charAt(i4);
-            if (charAt2 < 55296) {
-                return i2 | (charAt2 << i3);
-            }
-            i2 |= (charAt2 & 8191) << i3;
-            i3 += 13;
-        }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return this.b + ": " + this.c;
-            case 2:
-                return this.c;
+                break;
             default:
-                return super.toString();
+                try {
+                    HttpURLConnection httpURLConnection2 = (HttpURLConnection) new URL(((String[]) objArr)[0]).openConnection();
+                    for (Map.Entry entry2 : hashMap.entrySet()) {
+                        if (entry2.getKey() != null && entry2.getValue() != null) {
+                            httpURLConnection2.setRequestProperty((String) entry2.getKey(), (String) entry2.getValue());
+                        }
+                    }
+                    httpURLConnection2.setRequestMethod("GET");
+                    httpURLConnection2.setDoInput(true);
+                    int responseCode2 = httpURLConnection2.getResponseCode();
+                    BufferedReader bufferedReader = (responseCode2 < 200 || responseCode2 >= 300) ? new BufferedReader(new InputStreamReader(httpURLConnection2.getErrorStream())) : new BufferedReader(new InputStreamReader(httpURLConnection2.getInputStream()));
+                    StringBuilder sb = new StringBuilder();
+                    while (true) {
+                        String readLine = bufferedReader.readLine();
+                        if (readLine == null) {
+                            bufferedReader.close();
+                            break;
+                        } else {
+                            sb.append(readLine);
+                        }
+                    }
+                } catch (Exception e2) {
+                    this.c = e2;
+                    return null;
+                }
+                break;
+        }
+        return null;
+    }
+
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        byte b = this.a;
+        zmc zmcVar = this.d;
+        switch (b) {
+            case 0:
+                Bitmap bitmap = (Bitmap) obj;
+                p8d p8dVar = (p8d) zmcVar;
+                if (p8dVar != null) {
+                    if (this.c != null) {
+                        p8dVar.a(null);
+                        break;
+                    } else {
+                        p8dVar.a(bitmap);
+                        break;
+                    }
+                }
+                break;
+            default:
+                String str = (String) obj;
+                if (zmcVar != null) {
+                    if (this.c != null) {
+                        zmcVar.a(null);
+                        break;
+                    } else {
+                        zmcVar.a(str);
+                        break;
+                    }
+                }
+                break;
         }
     }
 
-    public yo5(int i, String str, Object[] objArr) {
-        this.a = (byte) 1;
-        this.c = String.format(str, objArr);
-        this.b = i;
-    }
-
-    public yo5(int i, String str) {
-        this.a = (byte) 0;
-        this.b = i;
-        this.c = str;
-    }
-
-    public yo5(String str, int i) {
-        this.a = (byte) 3;
-        this.c = str;
-        this.b = i;
+    public yo5(p8d p8dVar) {
+        this.d = p8dVar;
     }
 }

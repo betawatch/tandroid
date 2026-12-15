@@ -23,7 +23,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public abstract class rp2 {
     public static final AtomicInteger a = new AtomicInteger((int) SystemClock.elapsedRealtime());
@@ -85,7 +85,7 @@ public abstract class rp2 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static u37 a(FirebaseMessagingService firebaseMessagingService, tz6 tz6Var) {
+    public static v37 a(FirebaseMessagingService firebaseMessagingService, uz6 uz6Var) {
         Bundle bundle;
         String string;
         String packageName;
@@ -125,7 +125,7 @@ public abstract class rp2 {
         }
         bundle = Bundle.EMPTY;
         Bundle bundle2 = bundle;
-        String e9 = tz6Var.e("gcm.n.android_channel_id");
+        String e9 = uz6Var.e("gcm.n.android_channel_id");
         if (Build.VERSION.SDK_INT >= 26) {
             if (firebaseMessagingService.getPackageManager().getApplicationInfo(firebaseMessagingService.getPackageName(), 0).targetSdkVersion >= 26) {
                 NotificationManager notificationManager = (NotificationManager) firebaseMessagingService.getSystemService(NotificationManager.class);
@@ -136,29 +136,29 @@ public abstract class rp2 {
                     packageName = firebaseMessagingService.getPackageName();
                     Resources resources = firebaseMessagingService.getResources();
                     packageManager = firebaseMessagingService.getPackageManager();
-                    ew7 ew7Var = new ew7(firebaseMessagingService, e9);
-                    d = tz6Var.d(resources, packageName, "gcm.n.title");
+                    fw7 fw7Var = new fw7(firebaseMessagingService, e9);
+                    d = uz6Var.d(resources, packageName, "gcm.n.title");
                     if (!TextUtils.isEmpty(d)) {
-                        ew7Var.e(d);
+                        fw7Var.e(d);
                     }
-                    d2 = tz6Var.d(resources, packageName, "gcm.n.body");
+                    d2 = uz6Var.d(resources, packageName, "gcm.n.body");
                     if (!TextUtils.isEmpty(d2)) {
-                        ew7Var.d(d2);
-                        zv7 zv7Var = new zv7((byte) 0);
-                        zv7Var.f = ew7.c(d2);
-                        ew7Var.i(zv7Var);
+                        fw7Var.d(d2);
+                        aw7 aw7Var = new aw7((byte) 0);
+                        aw7Var.f = fw7.c(d2);
+                        fw7Var.i(aw7Var);
                     }
-                    e = tz6Var.e("gcm.n.icon");
+                    e = uz6Var.e("gcm.n.icon");
                     if (!TextUtils.isEmpty(e)) {
                         i = resources.getIdentifier(e, "drawable", packageName);
                         if ((i == 0 || !b(resources, i)) && ((i = resources.getIdentifier(e, "mipmap", packageName)) == 0 || !b(resources, i))) {
                             Log.w("FirebaseMessaging", "Icon resource " + e + " not found. Notification will use default icon.");
                         }
-                        Notification notification = ew7Var.F;
+                        Notification notification = fw7Var.F;
                         notification.icon = i;
-                        e2 = tz6Var.e("gcm.n.sound2");
+                        e2 = uz6Var.e("gcm.n.sound2");
                         if (TextUtils.isEmpty(e2)) {
-                            e2 = tz6Var.e("gcm.n.sound");
+                            e2 = uz6Var.e("gcm.n.sound");
                         }
                         if (TextUtils.isEmpty(e2)) {
                             defaultUri = null;
@@ -170,13 +170,13 @@ public abstract class rp2 {
                         if (defaultUri != null) {
                             notification.sound = defaultUri;
                             notification.audioStreamType = -1;
-                            notification.audioAttributes = dw7.a(dw7.e(dw7.c(dw7.b(), 4), 5));
+                            notification.audioAttributes = ew7.a(ew7.e(ew7.c(ew7.b(), 4), 5));
                         }
-                        e3 = tz6Var.e("gcm.n.click_action");
+                        e3 = uz6Var.e("gcm.n.click_action");
                         if (TextUtils.isEmpty(e3)) {
-                            String e10 = tz6Var.e("gcm.n.link_android");
+                            String e10 = uz6Var.e("gcm.n.link_android");
                             if (TextUtils.isEmpty(e10)) {
-                                e10 = tz6Var.e("gcm.n.link");
+                                e10 = uz6Var.e("gcm.n.link");
                             }
                             Uri parse = !TextUtils.isEmpty(e10) ? Uri.parse(e10) : null;
                             if (parse != null) {
@@ -199,7 +199,7 @@ public abstract class rp2 {
                             activity = null;
                         } else {
                             launchIntentForPackage.addFlags(67108864);
-                            Bundle bundle3 = tz6Var.a;
+                            Bundle bundle3 = uz6Var.a;
                             Bundle bundle4 = new Bundle(bundle3);
                             for (String str : bundle3.keySet()) {
                                 if (str.startsWith("google.c.") || str.startsWith("gcm.n.") || str.startsWith("gcm.notification.")) {
@@ -207,17 +207,17 @@ public abstract class rp2 {
                                 }
                             }
                             launchIntentForPackage.putExtras(bundle4);
-                            if (tz6Var.a("google.c.a.e")) {
-                                launchIntentForPackage.putExtra("gcm.n.analytics_data", tz6Var.g());
+                            if (uz6Var.a("google.c.a.e")) {
+                                launchIntentForPackage.putExtra("gcm.n.analytics_data", uz6Var.g());
                             }
                             activity = PendingIntent.getActivity(firebaseMessagingService, atomicInteger.incrementAndGet(), launchIntentForPackage, 1140850688);
                         }
-                        ew7Var.g = activity;
-                        broadcast = !tz6Var.a("google.c.a.e") ? null : PendingIntent.getBroadcast(firebaseMessagingService, atomicInteger.incrementAndGet(), new Intent("com.google.android.c2dm.intent.RECEIVE").setPackage(firebaseMessagingService.getPackageName()).putExtra("wrapped_intent", new Intent("com.google.firebase.messaging.NOTIFICATION_DISMISS").putExtras(tz6Var.g())), 1140850688);
+                        fw7Var.g = activity;
+                        broadcast = !uz6Var.a("google.c.a.e") ? null : PendingIntent.getBroadcast(firebaseMessagingService, atomicInteger.incrementAndGet(), new Intent("com.google.android.c2dm.intent.RECEIVE").setPackage(firebaseMessagingService.getPackageName()).putExtra("wrapped_intent", new Intent("com.google.firebase.messaging.NOTIFICATION_DISMISS").putExtras(uz6Var.g())), 1140850688);
                         if (broadcast != null) {
                             notification.deleteIntent = broadcast;
                         }
-                        e4 = tz6Var.e("gcm.n.color");
+                        e4 = uz6Var.e("gcm.n.color");
                         if (!TextUtils.isEmpty(e4)) {
                             try {
                                 valueOf = Integer.valueOf(Color.parseColor(e4));
@@ -225,50 +225,50 @@ public abstract class rp2 {
                                 Log.w("FirebaseMessaging", "Color is invalid: " + e4 + ". Notification will use default color.");
                             }
                             if (valueOf != null) {
-                                ew7Var.w = valueOf.intValue();
+                                fw7Var.w = valueOf.intValue();
                             }
-                            ew7Var.f(16, !tz6Var.a("gcm.n.sticky"));
-                            ew7Var.t = tz6Var.a("gcm.n.local_only");
-                            e5 = tz6Var.e("gcm.n.ticker");
+                            fw7Var.f(16, !uz6Var.a("gcm.n.sticky"));
+                            fw7Var.t = uz6Var.a("gcm.n.local_only");
+                            e5 = uz6Var.e("gcm.n.ticker");
                             if (e5 != null) {
-                                ew7Var.k(e5);
+                                fw7Var.k(e5);
                             }
-                            b = tz6Var.b("gcm.n.notification_priority");
+                            b = uz6Var.b("gcm.n.notification_priority");
                             if (b != null) {
                                 if (b.intValue() < -2 || b.intValue() > 2) {
                                     Log.w("FirebaseMessaging", "notificationPriority is invalid " + b + ". Skipping setting notificationPriority.");
                                 }
                                 if (b != null) {
-                                    ew7Var.j = b.intValue();
+                                    fw7Var.j = b.intValue();
                                 }
-                                b2 = tz6Var.b("gcm.n.visibility");
+                                b2 = uz6Var.b("gcm.n.visibility");
                                 if (b2 != null) {
                                     if (b2.intValue() < -1 || b2.intValue() > 1) {
                                         Log.w("NotificationParams", "visibility is invalid: " + b2 + ". Skipping setting visibility.");
                                     }
                                     if (b2 != null) {
-                                        ew7Var.x = b2.intValue();
+                                        fw7Var.x = b2.intValue();
                                     }
-                                    b3 = tz6Var.b("gcm.n.notification_count");
+                                    b3 = uz6Var.b("gcm.n.notification_count");
                                     if (b3 != null) {
                                         if (b3.intValue() < 0) {
                                             Log.w("FirebaseMessaging", "notificationCount is invalid: " + b3 + ". Skipping setting notificationCount.");
                                         }
                                         if (b3 != null) {
-                                            ew7Var.i = b3.intValue();
+                                            fw7Var.i = b3.intValue();
                                         }
-                                        e6 = tz6Var.e("gcm.n.event_time");
+                                        e6 = uz6Var.e("gcm.n.event_time");
                                         if (!TextUtils.isEmpty(e6)) {
                                             try {
                                                 valueOf2 = Long.valueOf(Long.parseLong(e6));
                                             } catch (NumberFormatException unused2) {
-                                                Log.w("NotificationParams", "Couldn't parse value of " + tz6.k("gcm.n.event_time") + "(" + e6 + ") into a long");
+                                                Log.w("NotificationParams", "Couldn't parse value of " + uz6.k("gcm.n.event_time") + "(" + e6 + ") into a long");
                                             }
                                             if (valueOf2 != null) {
-                                                ew7Var.k = true;
+                                                fw7Var.k = true;
                                                 notification.when = valueOf2.longValue();
                                             }
-                                            c = tz6Var.c("gcm.n.vibrate_timings");
+                                            c = uz6Var.c("gcm.n.vibrate_timings");
                                             if (c != null) {
                                                 try {
                                                 } catch (NumberFormatException | JSONException unused3) {
@@ -285,7 +285,7 @@ public abstract class rp2 {
                                                 if (jArr != null) {
                                                     notification.vibrate = jArr;
                                                 }
-                                                c2 = tz6Var.c("gcm.n.light_settings");
+                                                c2 = uz6Var.c("gcm.n.light_settings");
                                                 if (c2 != null) {
                                                     int[] iArr2 = new int[3];
                                                     try {
@@ -314,222 +314,222 @@ public abstract class rp2 {
                                                         notification.ledOffMS = i6;
                                                         notification.flags = (notification.flags & (-2)) | ((i5 == 0 || i6 == 0) ? 0 : 1);
                                                     }
-                                                    boolean a2 = tz6Var.a("gcm.n.default_sound");
+                                                    boolean a2 = uz6Var.a("gcm.n.default_sound");
                                                     boolean z = a2;
-                                                    if (tz6Var.a("gcm.n.default_vibrate_timings")) {
+                                                    if (uz6Var.a("gcm.n.default_vibrate_timings")) {
                                                         z = (a2 ? 1 : 0) | 2;
                                                     }
                                                     r0 = z;
-                                                    if (tz6Var.a("gcm.n.default_light_settings")) {
+                                                    if (uz6Var.a("gcm.n.default_light_settings")) {
                                                         r0 = (z ? 1 : 0) | 4;
                                                     }
                                                     notification.defaults = r0;
                                                     if ((r0 & 4) != 0) {
                                                         notification.flags |= 1;
                                                     }
-                                                    e7 = tz6Var.e("gcm.n.tag");
+                                                    e7 = uz6Var.e("gcm.n.tag");
                                                     if (TextUtils.isEmpty(e7)) {
                                                         e7 = "FCM-Notification:" + SystemClock.uptimeMillis();
                                                     }
-                                                    return new u37(ew7Var, e7, false, (byte) 14);
+                                                    return new v37(fw7Var, e7, false, (byte) 14);
                                                 }
                                                 iArr = null;
                                                 if (iArr != null) {
                                                 }
-                                                boolean a22 = tz6Var.a("gcm.n.default_sound");
+                                                boolean a22 = uz6Var.a("gcm.n.default_sound");
                                                 boolean z2 = a22;
-                                                if (tz6Var.a("gcm.n.default_vibrate_timings")) {
+                                                if (uz6Var.a("gcm.n.default_vibrate_timings")) {
                                                 }
                                                 r0 = z2;
-                                                if (tz6Var.a("gcm.n.default_light_settings")) {
+                                                if (uz6Var.a("gcm.n.default_light_settings")) {
                                                 }
                                                 notification.defaults = r0;
                                                 if ((r0 & 4) != 0) {
                                                 }
-                                                e7 = tz6Var.e("gcm.n.tag");
+                                                e7 = uz6Var.e("gcm.n.tag");
                                                 if (TextUtils.isEmpty(e7)) {
                                                 }
-                                                return new u37(ew7Var, e7, false, (byte) 14);
+                                                return new v37(fw7Var, e7, false, (byte) 14);
                                             }
                                             jArr = null;
                                             if (jArr != null) {
                                             }
-                                            c2 = tz6Var.c("gcm.n.light_settings");
+                                            c2 = uz6Var.c("gcm.n.light_settings");
                                             if (c2 != null) {
                                             }
                                             iArr = null;
                                             if (iArr != null) {
                                             }
-                                            boolean a222 = tz6Var.a("gcm.n.default_sound");
+                                            boolean a222 = uz6Var.a("gcm.n.default_sound");
                                             boolean z22 = a222;
-                                            if (tz6Var.a("gcm.n.default_vibrate_timings")) {
+                                            if (uz6Var.a("gcm.n.default_vibrate_timings")) {
                                             }
                                             r0 = z22;
-                                            if (tz6Var.a("gcm.n.default_light_settings")) {
+                                            if (uz6Var.a("gcm.n.default_light_settings")) {
                                             }
                                             notification.defaults = r0;
                                             if ((r0 & 4) != 0) {
                                             }
-                                            e7 = tz6Var.e("gcm.n.tag");
+                                            e7 = uz6Var.e("gcm.n.tag");
                                             if (TextUtils.isEmpty(e7)) {
                                             }
-                                            return new u37(ew7Var, e7, false, (byte) 14);
+                                            return new v37(fw7Var, e7, false, (byte) 14);
                                         }
                                         valueOf2 = null;
                                         if (valueOf2 != null) {
                                         }
-                                        c = tz6Var.c("gcm.n.vibrate_timings");
+                                        c = uz6Var.c("gcm.n.vibrate_timings");
                                         if (c != null) {
                                         }
                                         jArr = null;
                                         if (jArr != null) {
                                         }
-                                        c2 = tz6Var.c("gcm.n.light_settings");
+                                        c2 = uz6Var.c("gcm.n.light_settings");
                                         if (c2 != null) {
                                         }
                                         iArr = null;
                                         if (iArr != null) {
                                         }
-                                        boolean a2222 = tz6Var.a("gcm.n.default_sound");
+                                        boolean a2222 = uz6Var.a("gcm.n.default_sound");
                                         boolean z222 = a2222;
-                                        if (tz6Var.a("gcm.n.default_vibrate_timings")) {
+                                        if (uz6Var.a("gcm.n.default_vibrate_timings")) {
                                         }
                                         r0 = z222;
-                                        if (tz6Var.a("gcm.n.default_light_settings")) {
+                                        if (uz6Var.a("gcm.n.default_light_settings")) {
                                         }
                                         notification.defaults = r0;
                                         if ((r0 & 4) != 0) {
                                         }
-                                        e7 = tz6Var.e("gcm.n.tag");
+                                        e7 = uz6Var.e("gcm.n.tag");
                                         if (TextUtils.isEmpty(e7)) {
                                         }
-                                        return new u37(ew7Var, e7, false, (byte) 14);
+                                        return new v37(fw7Var, e7, false, (byte) 14);
                                     }
                                     b3 = null;
                                     if (b3 != null) {
                                     }
-                                    e6 = tz6Var.e("gcm.n.event_time");
+                                    e6 = uz6Var.e("gcm.n.event_time");
                                     if (!TextUtils.isEmpty(e6)) {
                                     }
                                     valueOf2 = null;
                                     if (valueOf2 != null) {
                                     }
-                                    c = tz6Var.c("gcm.n.vibrate_timings");
+                                    c = uz6Var.c("gcm.n.vibrate_timings");
                                     if (c != null) {
                                     }
                                     jArr = null;
                                     if (jArr != null) {
                                     }
-                                    c2 = tz6Var.c("gcm.n.light_settings");
+                                    c2 = uz6Var.c("gcm.n.light_settings");
                                     if (c2 != null) {
                                     }
                                     iArr = null;
                                     if (iArr != null) {
                                     }
-                                    boolean a22222 = tz6Var.a("gcm.n.default_sound");
+                                    boolean a22222 = uz6Var.a("gcm.n.default_sound");
                                     boolean z2222 = a22222;
-                                    if (tz6Var.a("gcm.n.default_vibrate_timings")) {
+                                    if (uz6Var.a("gcm.n.default_vibrate_timings")) {
                                     }
                                     r0 = z2222;
-                                    if (tz6Var.a("gcm.n.default_light_settings")) {
+                                    if (uz6Var.a("gcm.n.default_light_settings")) {
                                     }
                                     notification.defaults = r0;
                                     if ((r0 & 4) != 0) {
                                     }
-                                    e7 = tz6Var.e("gcm.n.tag");
+                                    e7 = uz6Var.e("gcm.n.tag");
                                     if (TextUtils.isEmpty(e7)) {
                                     }
-                                    return new u37(ew7Var, e7, false, (byte) 14);
+                                    return new v37(fw7Var, e7, false, (byte) 14);
                                 }
                                 b2 = null;
                                 if (b2 != null) {
                                 }
-                                b3 = tz6Var.b("gcm.n.notification_count");
+                                b3 = uz6Var.b("gcm.n.notification_count");
                                 if (b3 != null) {
                                 }
                                 b3 = null;
                                 if (b3 != null) {
                                 }
-                                e6 = tz6Var.e("gcm.n.event_time");
+                                e6 = uz6Var.e("gcm.n.event_time");
                                 if (!TextUtils.isEmpty(e6)) {
                                 }
                                 valueOf2 = null;
                                 if (valueOf2 != null) {
                                 }
-                                c = tz6Var.c("gcm.n.vibrate_timings");
+                                c = uz6Var.c("gcm.n.vibrate_timings");
                                 if (c != null) {
                                 }
                                 jArr = null;
                                 if (jArr != null) {
                                 }
-                                c2 = tz6Var.c("gcm.n.light_settings");
+                                c2 = uz6Var.c("gcm.n.light_settings");
                                 if (c2 != null) {
                                 }
                                 iArr = null;
                                 if (iArr != null) {
                                 }
-                                boolean a222222 = tz6Var.a("gcm.n.default_sound");
+                                boolean a222222 = uz6Var.a("gcm.n.default_sound");
                                 boolean z22222 = a222222;
-                                if (tz6Var.a("gcm.n.default_vibrate_timings")) {
+                                if (uz6Var.a("gcm.n.default_vibrate_timings")) {
                                 }
                                 r0 = z22222;
-                                if (tz6Var.a("gcm.n.default_light_settings")) {
+                                if (uz6Var.a("gcm.n.default_light_settings")) {
                                 }
                                 notification.defaults = r0;
                                 if ((r0 & 4) != 0) {
                                 }
-                                e7 = tz6Var.e("gcm.n.tag");
+                                e7 = uz6Var.e("gcm.n.tag");
                                 if (TextUtils.isEmpty(e7)) {
                                 }
-                                return new u37(ew7Var, e7, false, (byte) 14);
+                                return new v37(fw7Var, e7, false, (byte) 14);
                             }
                             b = null;
                             if (b != null) {
                             }
-                            b2 = tz6Var.b("gcm.n.visibility");
+                            b2 = uz6Var.b("gcm.n.visibility");
                             if (b2 != null) {
                             }
                             b2 = null;
                             if (b2 != null) {
                             }
-                            b3 = tz6Var.b("gcm.n.notification_count");
+                            b3 = uz6Var.b("gcm.n.notification_count");
                             if (b3 != null) {
                             }
                             b3 = null;
                             if (b3 != null) {
                             }
-                            e6 = tz6Var.e("gcm.n.event_time");
+                            e6 = uz6Var.e("gcm.n.event_time");
                             if (!TextUtils.isEmpty(e6)) {
                             }
                             valueOf2 = null;
                             if (valueOf2 != null) {
                             }
-                            c = tz6Var.c("gcm.n.vibrate_timings");
+                            c = uz6Var.c("gcm.n.vibrate_timings");
                             if (c != null) {
                             }
                             jArr = null;
                             if (jArr != null) {
                             }
-                            c2 = tz6Var.c("gcm.n.light_settings");
+                            c2 = uz6Var.c("gcm.n.light_settings");
                             if (c2 != null) {
                             }
                             iArr = null;
                             if (iArr != null) {
                             }
-                            boolean a2222222 = tz6Var.a("gcm.n.default_sound");
+                            boolean a2222222 = uz6Var.a("gcm.n.default_sound");
                             boolean z222222 = a2222222;
-                            if (tz6Var.a("gcm.n.default_vibrate_timings")) {
+                            if (uz6Var.a("gcm.n.default_vibrate_timings")) {
                             }
                             r0 = z222222;
-                            if (tz6Var.a("gcm.n.default_light_settings")) {
+                            if (uz6Var.a("gcm.n.default_light_settings")) {
                             }
                             notification.defaults = r0;
                             if ((r0 & 4) != 0) {
                             }
-                            e7 = tz6Var.e("gcm.n.tag");
+                            e7 = uz6Var.e("gcm.n.tag");
                             if (TextUtils.isEmpty(e7)) {
                             }
-                            return new u37(ew7Var, e7, false, (byte) 14);
+                            return new v37(fw7Var, e7, false, (byte) 14);
                         }
                         i2 = bundle2.getInt("com.google.firebase.messaging.default_notification_color", 0);
                         if (i2 != 0) {
@@ -540,120 +540,120 @@ public abstract class rp2 {
                             }
                             if (valueOf != null) {
                             }
-                            ew7Var.f(16, !tz6Var.a("gcm.n.sticky"));
-                            ew7Var.t = tz6Var.a("gcm.n.local_only");
-                            e5 = tz6Var.e("gcm.n.ticker");
+                            fw7Var.f(16, !uz6Var.a("gcm.n.sticky"));
+                            fw7Var.t = uz6Var.a("gcm.n.local_only");
+                            e5 = uz6Var.e("gcm.n.ticker");
                             if (e5 != null) {
                             }
-                            b = tz6Var.b("gcm.n.notification_priority");
+                            b = uz6Var.b("gcm.n.notification_priority");
                             if (b != null) {
                             }
                             b = null;
                             if (b != null) {
                             }
-                            b2 = tz6Var.b("gcm.n.visibility");
+                            b2 = uz6Var.b("gcm.n.visibility");
                             if (b2 != null) {
                             }
                             b2 = null;
                             if (b2 != null) {
                             }
-                            b3 = tz6Var.b("gcm.n.notification_count");
+                            b3 = uz6Var.b("gcm.n.notification_count");
                             if (b3 != null) {
                             }
                             b3 = null;
                             if (b3 != null) {
                             }
-                            e6 = tz6Var.e("gcm.n.event_time");
+                            e6 = uz6Var.e("gcm.n.event_time");
                             if (!TextUtils.isEmpty(e6)) {
                             }
                             valueOf2 = null;
                             if (valueOf2 != null) {
                             }
-                            c = tz6Var.c("gcm.n.vibrate_timings");
+                            c = uz6Var.c("gcm.n.vibrate_timings");
                             if (c != null) {
                             }
                             jArr = null;
                             if (jArr != null) {
                             }
-                            c2 = tz6Var.c("gcm.n.light_settings");
+                            c2 = uz6Var.c("gcm.n.light_settings");
                             if (c2 != null) {
                             }
                             iArr = null;
                             if (iArr != null) {
                             }
-                            boolean a22222222 = tz6Var.a("gcm.n.default_sound");
+                            boolean a22222222 = uz6Var.a("gcm.n.default_sound");
                             boolean z2222222 = a22222222;
-                            if (tz6Var.a("gcm.n.default_vibrate_timings")) {
+                            if (uz6Var.a("gcm.n.default_vibrate_timings")) {
                             }
                             r0 = z2222222;
-                            if (tz6Var.a("gcm.n.default_light_settings")) {
+                            if (uz6Var.a("gcm.n.default_light_settings")) {
                             }
                             notification.defaults = r0;
                             if ((r0 & 4) != 0) {
                             }
-                            e7 = tz6Var.e("gcm.n.tag");
+                            e7 = uz6Var.e("gcm.n.tag");
                             if (TextUtils.isEmpty(e7)) {
                             }
-                            return new u37(ew7Var, e7, false, (byte) 14);
+                            return new v37(fw7Var, e7, false, (byte) 14);
                         }
                         valueOf = null;
                         if (valueOf != null) {
                         }
-                        ew7Var.f(16, !tz6Var.a("gcm.n.sticky"));
-                        ew7Var.t = tz6Var.a("gcm.n.local_only");
-                        e5 = tz6Var.e("gcm.n.ticker");
+                        fw7Var.f(16, !uz6Var.a("gcm.n.sticky"));
+                        fw7Var.t = uz6Var.a("gcm.n.local_only");
+                        e5 = uz6Var.e("gcm.n.ticker");
                         if (e5 != null) {
                         }
-                        b = tz6Var.b("gcm.n.notification_priority");
+                        b = uz6Var.b("gcm.n.notification_priority");
                         if (b != null) {
                         }
                         b = null;
                         if (b != null) {
                         }
-                        b2 = tz6Var.b("gcm.n.visibility");
+                        b2 = uz6Var.b("gcm.n.visibility");
                         if (b2 != null) {
                         }
                         b2 = null;
                         if (b2 != null) {
                         }
-                        b3 = tz6Var.b("gcm.n.notification_count");
+                        b3 = uz6Var.b("gcm.n.notification_count");
                         if (b3 != null) {
                         }
                         b3 = null;
                         if (b3 != null) {
                         }
-                        e6 = tz6Var.e("gcm.n.event_time");
+                        e6 = uz6Var.e("gcm.n.event_time");
                         if (!TextUtils.isEmpty(e6)) {
                         }
                         valueOf2 = null;
                         if (valueOf2 != null) {
                         }
-                        c = tz6Var.c("gcm.n.vibrate_timings");
+                        c = uz6Var.c("gcm.n.vibrate_timings");
                         if (c != null) {
                         }
                         jArr = null;
                         if (jArr != null) {
                         }
-                        c2 = tz6Var.c("gcm.n.light_settings");
+                        c2 = uz6Var.c("gcm.n.light_settings");
                         if (c2 != null) {
                         }
                         iArr = null;
                         if (iArr != null) {
                         }
-                        boolean a222222222 = tz6Var.a("gcm.n.default_sound");
+                        boolean a222222222 = uz6Var.a("gcm.n.default_sound");
                         boolean z22222222 = a222222222;
-                        if (tz6Var.a("gcm.n.default_vibrate_timings")) {
+                        if (uz6Var.a("gcm.n.default_vibrate_timings")) {
                         }
                         r0 = z22222222;
-                        if (tz6Var.a("gcm.n.default_light_settings")) {
+                        if (uz6Var.a("gcm.n.default_light_settings")) {
                         }
                         notification.defaults = r0;
                         if ((r0 & 4) != 0) {
                         }
-                        e7 = tz6Var.e("gcm.n.tag");
+                        e7 = uz6Var.e("gcm.n.tag");
                         if (TextUtils.isEmpty(e7)) {
                         }
-                        return new u37(ew7Var, e7, false, (byte) 14);
+                        return new v37(fw7Var, e7, false, (byte) 14);
                     }
                     i = bundle2.getInt("com.google.firebase.messaging.default_notification_icon", 0);
                     if (i != 0 || !b(resources, i)) {
@@ -662,27 +662,27 @@ public abstract class rp2 {
                     if (i != 0 || !b(resources, i)) {
                         i = 17301651;
                     }
-                    Notification notification2 = ew7Var.F;
+                    Notification notification2 = fw7Var.F;
                     notification2.icon = i;
-                    e2 = tz6Var.e("gcm.n.sound2");
+                    e2 = uz6Var.e("gcm.n.sound2");
                     if (TextUtils.isEmpty(e2)) {
                     }
                     if (TextUtils.isEmpty(e2)) {
                     }
                     if (defaultUri != null) {
                     }
-                    e3 = tz6Var.e("gcm.n.click_action");
+                    e3 = uz6Var.e("gcm.n.click_action");
                     if (TextUtils.isEmpty(e3)) {
                     }
                     AtomicInteger atomicInteger2 = a;
                     if (launchIntentForPackage == null) {
                     }
-                    ew7Var.g = activity;
-                    if (!tz6Var.a("google.c.a.e")) {
+                    fw7Var.g = activity;
+                    if (!uz6Var.a("google.c.a.e")) {
                     }
                     if (broadcast != null) {
                     }
-                    e4 = tz6Var.e("gcm.n.color");
+                    e4 = uz6Var.e("gcm.n.color");
                     if (!TextUtils.isEmpty(e4)) {
                     }
                     i2 = bundle2.getInt("com.google.firebase.messaging.default_notification_color", 0);
@@ -691,61 +691,61 @@ public abstract class rp2 {
                     valueOf = null;
                     if (valueOf != null) {
                     }
-                    ew7Var.f(16, !tz6Var.a("gcm.n.sticky"));
-                    ew7Var.t = tz6Var.a("gcm.n.local_only");
-                    e5 = tz6Var.e("gcm.n.ticker");
+                    fw7Var.f(16, !uz6Var.a("gcm.n.sticky"));
+                    fw7Var.t = uz6Var.a("gcm.n.local_only");
+                    e5 = uz6Var.e("gcm.n.ticker");
                     if (e5 != null) {
                     }
-                    b = tz6Var.b("gcm.n.notification_priority");
+                    b = uz6Var.b("gcm.n.notification_priority");
                     if (b != null) {
                     }
                     b = null;
                     if (b != null) {
                     }
-                    b2 = tz6Var.b("gcm.n.visibility");
+                    b2 = uz6Var.b("gcm.n.visibility");
                     if (b2 != null) {
                     }
                     b2 = null;
                     if (b2 != null) {
                     }
-                    b3 = tz6Var.b("gcm.n.notification_count");
+                    b3 = uz6Var.b("gcm.n.notification_count");
                     if (b3 != null) {
                     }
                     b3 = null;
                     if (b3 != null) {
                     }
-                    e6 = tz6Var.e("gcm.n.event_time");
+                    e6 = uz6Var.e("gcm.n.event_time");
                     if (!TextUtils.isEmpty(e6)) {
                     }
                     valueOf2 = null;
                     if (valueOf2 != null) {
                     }
-                    c = tz6Var.c("gcm.n.vibrate_timings");
+                    c = uz6Var.c("gcm.n.vibrate_timings");
                     if (c != null) {
                     }
                     jArr = null;
                     if (jArr != null) {
                     }
-                    c2 = tz6Var.c("gcm.n.light_settings");
+                    c2 = uz6Var.c("gcm.n.light_settings");
                     if (c2 != null) {
                     }
                     iArr = null;
                     if (iArr != null) {
                     }
-                    boolean a2222222222 = tz6Var.a("gcm.n.default_sound");
+                    boolean a2222222222 = uz6Var.a("gcm.n.default_sound");
                     boolean z222222222 = a2222222222;
-                    if (tz6Var.a("gcm.n.default_vibrate_timings")) {
+                    if (uz6Var.a("gcm.n.default_vibrate_timings")) {
                     }
                     r0 = z222222222;
-                    if (tz6Var.a("gcm.n.default_light_settings")) {
+                    if (uz6Var.a("gcm.n.default_light_settings")) {
                     }
                     notification2.defaults = r0;
                     if ((r0 & 4) != 0) {
                     }
-                    e7 = tz6Var.e("gcm.n.tag");
+                    e7 = uz6Var.e("gcm.n.tag");
                     if (TextUtils.isEmpty(e7)) {
                     }
-                    return new u37(ew7Var, e7, false, (byte) 14);
+                    return new v37(fw7Var, e7, false, (byte) 14);
                 }
                 e9 = bundle2.getString("com.google.firebase.messaging.default_notification_channel_id");
                 if (!TextUtils.isEmpty(e9)) {
@@ -755,14 +755,14 @@ public abstract class rp2 {
                     packageName = firebaseMessagingService.getPackageName();
                     Resources resources2 = firebaseMessagingService.getResources();
                     packageManager = firebaseMessagingService.getPackageManager();
-                    ew7 ew7Var2 = new ew7(firebaseMessagingService, e9);
-                    d = tz6Var.d(resources2, packageName, "gcm.n.title");
+                    fw7 fw7Var2 = new fw7(firebaseMessagingService, e9);
+                    d = uz6Var.d(resources2, packageName, "gcm.n.title");
                     if (!TextUtils.isEmpty(d)) {
                     }
-                    d2 = tz6Var.d(resources2, packageName, "gcm.n.body");
+                    d2 = uz6Var.d(resources2, packageName, "gcm.n.body");
                     if (!TextUtils.isEmpty(d2)) {
                     }
-                    e = tz6Var.e("gcm.n.icon");
+                    e = uz6Var.e("gcm.n.icon");
                     if (!TextUtils.isEmpty(e)) {
                     }
                     i = bundle2.getInt("com.google.firebase.messaging.default_notification_icon", 0);
@@ -772,27 +772,27 @@ public abstract class rp2 {
                     if (i != 0) {
                     }
                     i = 17301651;
-                    Notification notification22 = ew7Var2.F;
+                    Notification notification22 = fw7Var2.F;
                     notification22.icon = i;
-                    e2 = tz6Var.e("gcm.n.sound2");
+                    e2 = uz6Var.e("gcm.n.sound2");
                     if (TextUtils.isEmpty(e2)) {
                     }
                     if (TextUtils.isEmpty(e2)) {
                     }
                     if (defaultUri != null) {
                     }
-                    e3 = tz6Var.e("gcm.n.click_action");
+                    e3 = uz6Var.e("gcm.n.click_action");
                     if (TextUtils.isEmpty(e3)) {
                     }
                     AtomicInteger atomicInteger22 = a;
                     if (launchIntentForPackage == null) {
                     }
-                    ew7Var2.g = activity;
-                    if (!tz6Var.a("google.c.a.e")) {
+                    fw7Var2.g = activity;
+                    if (!uz6Var.a("google.c.a.e")) {
                     }
                     if (broadcast != null) {
                     }
-                    e4 = tz6Var.e("gcm.n.color");
+                    e4 = uz6Var.e("gcm.n.color");
                     if (!TextUtils.isEmpty(e4)) {
                     }
                     i2 = bundle2.getInt("com.google.firebase.messaging.default_notification_color", 0);
@@ -801,61 +801,61 @@ public abstract class rp2 {
                     valueOf = null;
                     if (valueOf != null) {
                     }
-                    ew7Var2.f(16, !tz6Var.a("gcm.n.sticky"));
-                    ew7Var2.t = tz6Var.a("gcm.n.local_only");
-                    e5 = tz6Var.e("gcm.n.ticker");
+                    fw7Var2.f(16, !uz6Var.a("gcm.n.sticky"));
+                    fw7Var2.t = uz6Var.a("gcm.n.local_only");
+                    e5 = uz6Var.e("gcm.n.ticker");
                     if (e5 != null) {
                     }
-                    b = tz6Var.b("gcm.n.notification_priority");
+                    b = uz6Var.b("gcm.n.notification_priority");
                     if (b != null) {
                     }
                     b = null;
                     if (b != null) {
                     }
-                    b2 = tz6Var.b("gcm.n.visibility");
+                    b2 = uz6Var.b("gcm.n.visibility");
                     if (b2 != null) {
                     }
                     b2 = null;
                     if (b2 != null) {
                     }
-                    b3 = tz6Var.b("gcm.n.notification_count");
+                    b3 = uz6Var.b("gcm.n.notification_count");
                     if (b3 != null) {
                     }
                     b3 = null;
                     if (b3 != null) {
                     }
-                    e6 = tz6Var.e("gcm.n.event_time");
+                    e6 = uz6Var.e("gcm.n.event_time");
                     if (!TextUtils.isEmpty(e6)) {
                     }
                     valueOf2 = null;
                     if (valueOf2 != null) {
                     }
-                    c = tz6Var.c("gcm.n.vibrate_timings");
+                    c = uz6Var.c("gcm.n.vibrate_timings");
                     if (c != null) {
                     }
                     jArr = null;
                     if (jArr != null) {
                     }
-                    c2 = tz6Var.c("gcm.n.light_settings");
+                    c2 = uz6Var.c("gcm.n.light_settings");
                     if (c2 != null) {
                     }
                     iArr = null;
                     if (iArr != null) {
                     }
-                    boolean a22222222222 = tz6Var.a("gcm.n.default_sound");
+                    boolean a22222222222 = uz6Var.a("gcm.n.default_sound");
                     boolean z2222222222 = a22222222222;
-                    if (tz6Var.a("gcm.n.default_vibrate_timings")) {
+                    if (uz6Var.a("gcm.n.default_vibrate_timings")) {
                     }
                     r0 = z2222222222;
-                    if (tz6Var.a("gcm.n.default_light_settings")) {
+                    if (uz6Var.a("gcm.n.default_light_settings")) {
                     }
                     notification22.defaults = r0;
                     if ((r0 & 4) != 0) {
                     }
-                    e7 = tz6Var.e("gcm.n.tag");
+                    e7 = uz6Var.e("gcm.n.tag");
                     if (TextUtils.isEmpty(e7)) {
                     }
-                    return new u37(ew7Var2, e7, false, (byte) 14);
+                    return new v37(fw7Var2, e7, false, (byte) 14);
                 }
                 Log.w("FirebaseMessaging", "Missing Default Notification Channel metadata in AndroidManifest. Default value will be used.");
                 e9 = "fcm_fallback_notification_channel";
@@ -872,14 +872,14 @@ public abstract class rp2 {
                 packageName = firebaseMessagingService.getPackageName();
                 Resources resources22 = firebaseMessagingService.getResources();
                 packageManager = firebaseMessagingService.getPackageManager();
-                ew7 ew7Var22 = new ew7(firebaseMessagingService, e9);
-                d = tz6Var.d(resources22, packageName, "gcm.n.title");
+                fw7 fw7Var22 = new fw7(firebaseMessagingService, e9);
+                d = uz6Var.d(resources22, packageName, "gcm.n.title");
                 if (!TextUtils.isEmpty(d)) {
                 }
-                d2 = tz6Var.d(resources22, packageName, "gcm.n.body");
+                d2 = uz6Var.d(resources22, packageName, "gcm.n.body");
                 if (!TextUtils.isEmpty(d2)) {
                 }
-                e = tz6Var.e("gcm.n.icon");
+                e = uz6Var.e("gcm.n.icon");
                 if (!TextUtils.isEmpty(e)) {
                 }
                 i = bundle2.getInt("com.google.firebase.messaging.default_notification_icon", 0);
@@ -889,27 +889,27 @@ public abstract class rp2 {
                 if (i != 0) {
                 }
                 i = 17301651;
-                Notification notification222 = ew7Var22.F;
+                Notification notification222 = fw7Var22.F;
                 notification222.icon = i;
-                e2 = tz6Var.e("gcm.n.sound2");
+                e2 = uz6Var.e("gcm.n.sound2");
                 if (TextUtils.isEmpty(e2)) {
                 }
                 if (TextUtils.isEmpty(e2)) {
                 }
                 if (defaultUri != null) {
                 }
-                e3 = tz6Var.e("gcm.n.click_action");
+                e3 = uz6Var.e("gcm.n.click_action");
                 if (TextUtils.isEmpty(e3)) {
                 }
                 AtomicInteger atomicInteger222 = a;
                 if (launchIntentForPackage == null) {
                 }
-                ew7Var22.g = activity;
-                if (!tz6Var.a("google.c.a.e")) {
+                fw7Var22.g = activity;
+                if (!uz6Var.a("google.c.a.e")) {
                 }
                 if (broadcast != null) {
                 }
-                e4 = tz6Var.e("gcm.n.color");
+                e4 = uz6Var.e("gcm.n.color");
                 if (!TextUtils.isEmpty(e4)) {
                 }
                 i2 = bundle2.getInt("com.google.firebase.messaging.default_notification_color", 0);
@@ -918,75 +918,75 @@ public abstract class rp2 {
                 valueOf = null;
                 if (valueOf != null) {
                 }
-                ew7Var22.f(16, !tz6Var.a("gcm.n.sticky"));
-                ew7Var22.t = tz6Var.a("gcm.n.local_only");
-                e5 = tz6Var.e("gcm.n.ticker");
+                fw7Var22.f(16, !uz6Var.a("gcm.n.sticky"));
+                fw7Var22.t = uz6Var.a("gcm.n.local_only");
+                e5 = uz6Var.e("gcm.n.ticker");
                 if (e5 != null) {
                 }
-                b = tz6Var.b("gcm.n.notification_priority");
+                b = uz6Var.b("gcm.n.notification_priority");
                 if (b != null) {
                 }
                 b = null;
                 if (b != null) {
                 }
-                b2 = tz6Var.b("gcm.n.visibility");
+                b2 = uz6Var.b("gcm.n.visibility");
                 if (b2 != null) {
                 }
                 b2 = null;
                 if (b2 != null) {
                 }
-                b3 = tz6Var.b("gcm.n.notification_count");
+                b3 = uz6Var.b("gcm.n.notification_count");
                 if (b3 != null) {
                 }
                 b3 = null;
                 if (b3 != null) {
                 }
-                e6 = tz6Var.e("gcm.n.event_time");
+                e6 = uz6Var.e("gcm.n.event_time");
                 if (!TextUtils.isEmpty(e6)) {
                 }
                 valueOf2 = null;
                 if (valueOf2 != null) {
                 }
-                c = tz6Var.c("gcm.n.vibrate_timings");
+                c = uz6Var.c("gcm.n.vibrate_timings");
                 if (c != null) {
                 }
                 jArr = null;
                 if (jArr != null) {
                 }
-                c2 = tz6Var.c("gcm.n.light_settings");
+                c2 = uz6Var.c("gcm.n.light_settings");
                 if (c2 != null) {
                 }
                 iArr = null;
                 if (iArr != null) {
                 }
-                boolean a222222222222 = tz6Var.a("gcm.n.default_sound");
+                boolean a222222222222 = uz6Var.a("gcm.n.default_sound");
                 boolean z22222222222 = a222222222222;
-                if (tz6Var.a("gcm.n.default_vibrate_timings")) {
+                if (uz6Var.a("gcm.n.default_vibrate_timings")) {
                 }
                 r0 = z22222222222;
-                if (tz6Var.a("gcm.n.default_light_settings")) {
+                if (uz6Var.a("gcm.n.default_light_settings")) {
                 }
                 notification222.defaults = r0;
                 if ((r0 & 4) != 0) {
                 }
-                e7 = tz6Var.e("gcm.n.tag");
+                e7 = uz6Var.e("gcm.n.tag");
                 if (TextUtils.isEmpty(e7)) {
                 }
-                return new u37(ew7Var22, e7, false, (byte) 14);
+                return new v37(fw7Var22, e7, false, (byte) 14);
             }
         }
         e9 = null;
         packageName = firebaseMessagingService.getPackageName();
         Resources resources222 = firebaseMessagingService.getResources();
         packageManager = firebaseMessagingService.getPackageManager();
-        ew7 ew7Var222 = new ew7(firebaseMessagingService, e9);
-        d = tz6Var.d(resources222, packageName, "gcm.n.title");
+        fw7 fw7Var222 = new fw7(firebaseMessagingService, e9);
+        d = uz6Var.d(resources222, packageName, "gcm.n.title");
         if (!TextUtils.isEmpty(d)) {
         }
-        d2 = tz6Var.d(resources222, packageName, "gcm.n.body");
+        d2 = uz6Var.d(resources222, packageName, "gcm.n.body");
         if (!TextUtils.isEmpty(d2)) {
         }
-        e = tz6Var.e("gcm.n.icon");
+        e = uz6Var.e("gcm.n.icon");
         if (!TextUtils.isEmpty(e)) {
         }
         i = bundle2.getInt("com.google.firebase.messaging.default_notification_icon", 0);
@@ -996,27 +996,27 @@ public abstract class rp2 {
         if (i != 0) {
         }
         i = 17301651;
-        Notification notification2222 = ew7Var222.F;
+        Notification notification2222 = fw7Var222.F;
         notification2222.icon = i;
-        e2 = tz6Var.e("gcm.n.sound2");
+        e2 = uz6Var.e("gcm.n.sound2");
         if (TextUtils.isEmpty(e2)) {
         }
         if (TextUtils.isEmpty(e2)) {
         }
         if (defaultUri != null) {
         }
-        e3 = tz6Var.e("gcm.n.click_action");
+        e3 = uz6Var.e("gcm.n.click_action");
         if (TextUtils.isEmpty(e3)) {
         }
         AtomicInteger atomicInteger2222 = a;
         if (launchIntentForPackage == null) {
         }
-        ew7Var222.g = activity;
-        if (!tz6Var.a("google.c.a.e")) {
+        fw7Var222.g = activity;
+        if (!uz6Var.a("google.c.a.e")) {
         }
         if (broadcast != null) {
         }
-        e4 = tz6Var.e("gcm.n.color");
+        e4 = uz6Var.e("gcm.n.color");
         if (!TextUtils.isEmpty(e4)) {
         }
         i2 = bundle2.getInt("com.google.firebase.messaging.default_notification_color", 0);
@@ -1025,61 +1025,61 @@ public abstract class rp2 {
         valueOf = null;
         if (valueOf != null) {
         }
-        ew7Var222.f(16, !tz6Var.a("gcm.n.sticky"));
-        ew7Var222.t = tz6Var.a("gcm.n.local_only");
-        e5 = tz6Var.e("gcm.n.ticker");
+        fw7Var222.f(16, !uz6Var.a("gcm.n.sticky"));
+        fw7Var222.t = uz6Var.a("gcm.n.local_only");
+        e5 = uz6Var.e("gcm.n.ticker");
         if (e5 != null) {
         }
-        b = tz6Var.b("gcm.n.notification_priority");
+        b = uz6Var.b("gcm.n.notification_priority");
         if (b != null) {
         }
         b = null;
         if (b != null) {
         }
-        b2 = tz6Var.b("gcm.n.visibility");
+        b2 = uz6Var.b("gcm.n.visibility");
         if (b2 != null) {
         }
         b2 = null;
         if (b2 != null) {
         }
-        b3 = tz6Var.b("gcm.n.notification_count");
+        b3 = uz6Var.b("gcm.n.notification_count");
         if (b3 != null) {
         }
         b3 = null;
         if (b3 != null) {
         }
-        e6 = tz6Var.e("gcm.n.event_time");
+        e6 = uz6Var.e("gcm.n.event_time");
         if (!TextUtils.isEmpty(e6)) {
         }
         valueOf2 = null;
         if (valueOf2 != null) {
         }
-        c = tz6Var.c("gcm.n.vibrate_timings");
+        c = uz6Var.c("gcm.n.vibrate_timings");
         if (c != null) {
         }
         jArr = null;
         if (jArr != null) {
         }
-        c2 = tz6Var.c("gcm.n.light_settings");
+        c2 = uz6Var.c("gcm.n.light_settings");
         if (c2 != null) {
         }
         iArr = null;
         if (iArr != null) {
         }
-        boolean a2222222222222 = tz6Var.a("gcm.n.default_sound");
+        boolean a2222222222222 = uz6Var.a("gcm.n.default_sound");
         boolean z222222222222 = a2222222222222;
-        if (tz6Var.a("gcm.n.default_vibrate_timings")) {
+        if (uz6Var.a("gcm.n.default_vibrate_timings")) {
         }
         r0 = z222222222222;
-        if (tz6Var.a("gcm.n.default_light_settings")) {
+        if (uz6Var.a("gcm.n.default_light_settings")) {
         }
         notification2222.defaults = r0;
         if ((r0 & 4) != 0) {
         }
-        e7 = tz6Var.e("gcm.n.tag");
+        e7 = uz6Var.e("gcm.n.tag");
         if (TextUtils.isEmpty(e7)) {
         }
-        return new u37(ew7Var222, e7, false, (byte) 14);
+        return new v37(fw7Var222, e7, false, (byte) 14);
     }
 
     public static boolean b(Resources resources, int i) {

@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class ie2 {
     public final gw1 a;
@@ -47,21 +47,21 @@ public final class ie2 {
         ArrayList arrayList3 = ie2Var.d;
         arrayList3.clear();
         while (i4 < i5) {
-            ab7 ab7Var = (ab7) G.get(i4);
-            if (gw1Var.m4 != ab7Var && ab7Var.f1() > 0 && ((ab7Var.k.action == null || ab7Var.z()) && j - ab7Var.E > 15000)) {
-                ab7Var.E = j;
-                arrayList.add(ab7Var);
+            bb7 bb7Var = (bb7) G.get(i4);
+            if (gw1Var.m4 != bb7Var && bb7Var.f1() > 0 && ((bb7Var.k.action == null || bb7Var.z()) && j - bb7Var.E > 15000)) {
+                bb7Var.E = j;
+                arrayList.add(bb7Var);
             }
-            if (gw1Var.m4 != ab7Var && ab7Var.f1() > 0 && ((ab7Var.r2() || ((messageMedia = ab7Var.k.media) != null && (messageMedia instanceof TLRPC.TL_messageMediaPaidMedia) && !messageMedia.extended_media.isEmpty() && (ab7Var.k.media.extended_media.get(0) instanceof TLRPC.TL_messageExtendedMediaPreview))) && j - ab7Var.F > 30000)) {
-                ab7Var.F = j;
-                arrayList2.add(ab7Var);
+            if (gw1Var.m4 != bb7Var && bb7Var.f1() > 0 && ((bb7Var.r2() || ((messageMedia = bb7Var.k.media) != null && (messageMedia instanceof TLRPC.TL_messageMediaPaidMedia) && !messageMedia.extended_media.isEmpty() && (bb7Var.k.media.extended_media.get(0) instanceof TLRPC.TL_messageExtendedMediaPreview))) && j - bb7Var.F > 30000)) {
+                bb7Var.F = j;
+                arrayList2.add(bb7Var);
             }
-            int i6 = ab7Var.D;
-            if (i6 == 23 || i6 == 24 || ab7Var.k.replyStory != null) {
-                TL_stories.StoryItem storyItem2 = (i6 == 23 || i6 == 24) ? ab7Var.k.media.storyItem : ab7Var.k.replyStory;
+            int i6 = bb7Var.D;
+            if (i6 == 23 || i6 == 24 || bb7Var.k.replyStory != null) {
+                TL_stories.StoryItem storyItem2 = (i6 == 23 || i6 == 24) ? bb7Var.k.media.storyItem : bb7Var.k.replyStory;
                 if (storyItem2 != null && !(storyItem2 instanceof TL_stories.TL_storyItemDeleted) && j - storyItem2.lastUpdateTime > 300000) {
                     storyItem2.lastUpdateTime = j;
-                    arrayList3.add(ab7Var);
+                    arrayList3.add(bb7Var);
                 }
             }
             i4++;
@@ -71,7 +71,7 @@ public final class ie2 {
             TLRPC.TL_messages_getMessagesReactions tL_messages_getMessagesReactions = new TLRPC.TL_messages_getMessagesReactions();
             tL_messages_getMessagesReactions.peer = gw1Var.getMessagesController().j1(a);
             for (int i7 = 0; i7 < arrayList.size(); i7++) {
-                tL_messages_getMessagesReactions.id.add(Integer.valueOf(((ab7) arrayList.get(i7)).f1()));
+                tL_messages_getMessagesReactions.id.add(Integer.valueOf(((bb7) arrayList.get(i7)).f1()));
             }
             final byte b2 = 1;
             Integer valueOf = Integer.valueOf(gw1Var.getConnectionsManager().sendRequest(tL_messages_getMessagesReactions, new RequestDelegate(ie2Var) { // from class: he2
@@ -120,7 +120,7 @@ public final class ie2 {
             TLRPC.TL_messages_getExtendedMedia tL_messages_getExtendedMedia = new TLRPC.TL_messages_getExtendedMedia();
             tL_messages_getExtendedMedia.peer = gw1Var.getMessagesController().j1(a2);
             for (int i8 = 0; i8 < arrayList2.size(); i8++) {
-                tL_messages_getExtendedMedia.id.add(Integer.valueOf(((ab7) arrayList2.get(i8)).f1()));
+                tL_messages_getExtendedMedia.id.add(Integer.valueOf(((bb7) arrayList2.get(i8)).f1()));
             }
             arrayList5.add(Integer.valueOf(gw1Var.getConnectionsManager().sendRequest(tL_messages_getExtendedMedia, new RequestDelegate(ie2Var) { // from class: he2
                 public final /* synthetic */ ie2 b;
@@ -165,16 +165,16 @@ public final class ie2 {
         int i9 = 0;
         while (i9 < arrayList3.size()) {
             TL_stories.TL_stories_getStoriesByID tL_stories_getStoriesByID = new TL_stories.TL_stories_getStoriesByID();
-            ab7 ab7Var2 = (ab7) arrayList3.get(i9);
+            bb7 bb7Var2 = (bb7) arrayList3.get(i9);
             new TL_stories.TL_storyItem();
-            int i10 = ab7Var2.D;
+            int i10 = bb7Var2.D;
             if (i10 == 23 || i10 == 24) {
-                TLRPC.MessageMedia messageMedia2 = ab7Var2.k.media;
+                TLRPC.MessageMedia messageMedia2 = bb7Var2.k.media;
                 TL_stories.StoryItem storyItem3 = messageMedia2.storyItem;
                 storyItem3.dialogId = messageMedia2.user_id;
                 storyItem = storyItem3;
             } else {
-                TLRPC.Message message = ab7Var2.k;
+                TLRPC.Message message = bb7Var2.k;
                 TLRPC.MessageReplyHeader messageReplyHeader = message.reply_to;
                 if (messageReplyHeader != null) {
                     storyItem = message.replyStory;
@@ -187,7 +187,7 @@ public final class ie2 {
             long j2 = storyItem.dialogId;
             tL_stories_getStoriesByID.peer = gw1Var.getMessagesController().j1(j2);
             tL_stories_getStoriesByID.id.add(Integer.valueOf(storyItem.id));
-            arrayList5.add(Integer.valueOf(gw1Var.getConnectionsManager().sendRequest(tL_stories_getStoriesByID, new ah((Object) ie2Var, storyItem.id, (Object) ab7Var2, j2, (byte) 2))));
+            arrayList5.add(Integer.valueOf(gw1Var.getConnectionsManager().sendRequest(tL_stories_getStoriesByID, new ah((Object) ie2Var, storyItem.id, (Object) bb7Var2, j2, (byte) 2))));
             i9++;
             ie2Var = this;
         }

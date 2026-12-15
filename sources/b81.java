@@ -1,18 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class b81 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ m7a c;
+    public final /* synthetic */ n7a c;
     public final /* synthetic */ long[] d;
     public final /* synthetic */ c81 e;
 
-    public /* synthetic */ b81(boolean[] zArr, m7a m7aVar, long[] jArr, c81 c81Var, byte b) {
+    public /* synthetic */ b81(boolean[] zArr, n7a n7aVar, long[] jArr, c81 c81Var, byte b) {
         this.a = b;
         this.b = zArr;
-        this.c = m7aVar;
+        this.c = n7aVar;
         this.d = jArr;
         this.e = c81Var;
     }

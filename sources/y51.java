@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class y51 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -36,8 +36,8 @@ public final /* synthetic */ class y51 implements RequestDelegate {
                                 if (tLObject2 instanceof TL_account.TL_businessChatLink) {
                                     TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
                                     a61Var2.b.add(tL_businessChatLink);
-                                    rv7.f(i).k(128, new Object[0]);
-                                    rv7.f(i).k(rv7.M1, tL_businessChatLink);
+                                    sv7.f(i).k(128, new Object[0]);
+                                    sv7.f(i).k(sv7.M1, tL_businessChatLink);
                                     a61Var2.f();
                                     break;
                                 }
@@ -49,13 +49,13 @@ public final /* synthetic */ class y51 implements RequestDelegate {
                                     TL_account.businessChatLinks businesschatlinks = (TL_account.businessChatLinks) tLObject2;
                                     arrayList.clear();
                                     arrayList.addAll(businesschatlinks.links);
-                                    lj7.s1(i2).k4(businesschatlinks.users, false);
-                                    lj7.s1(i2).d4(businesschatlinks.chats, false);
-                                    zl7.a0(i2).q1(businesschatlinks.users, businesschatlinks.chats, true, true);
-                                    rv7.f(i2).k(128, new Object[0]);
+                                    mj7.s1(i2).k4(businesschatlinks.users, false);
+                                    mj7.s1(i2).d4(businesschatlinks.chats, false);
+                                    am7.a0(i2).q1(businesschatlinks.users, businesschatlinks.chats, true, true);
+                                    sv7.f(i2).k(128, new Object[0]);
                                     a61Var2.f();
                                 } else {
-                                    bg4.g(new RuntimeException("Unexpected response from server!"), true);
+                                    cg4.g(new RuntimeException("Unexpected response from server!"), true);
                                 }
                                 a61Var2.c = false;
                                 a61Var2.d = true;
@@ -78,8 +78,8 @@ public final /* synthetic */ class y51 implements RequestDelegate {
                                 if (tLObject2 instanceof TL_account.TL_businessChatLink) {
                                     TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
                                     a61Var2.b.add(tL_businessChatLink);
-                                    rv7.f(i).k(128, new Object[0]);
-                                    rv7.f(i).k(rv7.M1, tL_businessChatLink);
+                                    sv7.f(i).k(128, new Object[0]);
+                                    sv7.f(i).k(sv7.M1, tL_businessChatLink);
                                     a61Var2.f();
                                     break;
                                 }
@@ -91,13 +91,13 @@ public final /* synthetic */ class y51 implements RequestDelegate {
                                     TL_account.businessChatLinks businesschatlinks = (TL_account.businessChatLinks) tLObject2;
                                     arrayList.clear();
                                     arrayList.addAll(businesschatlinks.links);
-                                    lj7.s1(i2).k4(businesschatlinks.users, false);
-                                    lj7.s1(i2).d4(businesschatlinks.chats, false);
-                                    zl7.a0(i2).q1(businesschatlinks.users, businesschatlinks.chats, true, true);
-                                    rv7.f(i2).k(128, new Object[0]);
+                                    mj7.s1(i2).k4(businesschatlinks.users, false);
+                                    mj7.s1(i2).d4(businesschatlinks.chats, false);
+                                    am7.a0(i2).q1(businesschatlinks.users, businesschatlinks.chats, true, true);
+                                    sv7.f(i2).k(128, new Object[0]);
                                     a61Var2.f();
                                 } else {
-                                    bg4.g(new RuntimeException("Unexpected response from server!"), true);
+                                    cg4.g(new RuntimeException("Unexpected response from server!"), true);
                                 }
                                 a61Var2.c = false;
                                 a61Var2.d = true;

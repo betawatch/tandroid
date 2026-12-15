@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import android.app.Application;
 import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzr extends zpb implements gw4 {
+final class zzr extends dqb implements hw4 {
     int zza;
     final /* synthetic */ zzu zzb;
     final /* synthetic */ String zzc;
@@ -22,9 +22,9 @@ final class zzr extends zpb implements gw4 {
         return new zzr(this.zzb, this.zzc, qz2Var);
     }
 
-    @Override // gw4
+    @Override // hw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzr) create((zzhk) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((zzr) create((zzhk) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:22:0x007d, code lost:
@@ -51,7 +51,7 @@ final class zzr extends zpb implements gw4 {
         try {
             try {
                 if (i == 0) {
-                    a9f.b(obj);
+                    c9f.b(obj);
                     ng3Var = this.zzb.zzc;
                     if (ng3Var == null) {
                         ng3Var = null;
@@ -60,10 +60,10 @@ final class zzr extends zpb implements gw4 {
                     obj = ng3Var.await(this);
                 } else {
                     if (i != 1) {
-                        a9f.b(obj);
-                        String str2 = ((l84) obj).a;
+                        c9f.b(obj);
+                        String str2 = ((m84) obj).a;
                         if (str2 == null) {
-                            prb.b("Required value was null.");
+                            trb.b("Required value was null.");
                             return null;
                         }
                         String str3 = this.zzc;
@@ -72,35 +72,35 @@ final class zzr extends zpb implements gw4 {
                         zzxi zzf2 = zzxj.zzf();
                         zzf2.zze(str2);
                         zzf.zzf((zzxj) zzf2.zzk());
-                        return new cn9((zzxx) zzf.zzk());
+                        return new dn9((zzxx) zzf.zzk());
                     }
-                    a9f.b(obj);
+                    c9f.b(obj);
                 }
-                k84 k84Var = new k84();
+                l84 l84Var = new l84();
                 zzu zzuVar = this.zzb;
                 str = zzuVar.zzb;
                 if (str == null) {
                     str = null;
                 }
-                k84Var.a = str;
-                k84Var.b = this.zzc;
+                l84Var.a = str;
+                l84Var.b = this.zzc;
                 Application zzl = zzu.zzl(zzuVar);
                 zzl.getClass();
-                pe4 pe4Var = new pe4(zzl, pe4.s, xo.g, b65.c);
-                xtb b = ytb.b();
-                b.c = new xb4[]{oud.a};
-                b.a = new rle(k84Var);
+                qe4 qe4Var = new qe4(zzl, qe4.s, xo.g, c65.c);
+                aub b = bub.b();
+                b.c = new yb4[]{qud.a};
+                b.a = new tle(l84Var);
                 b.d = (char) 34002;
-                Task e = pe4Var.e(0, b.a());
+                Task e = qe4Var.e(0, b.a());
                 e.getClass();
                 ng3 zza = zzdf.zza(e);
                 this.zza = 2;
                 obj = zza.await(this);
             } catch (Exception unused) {
-                return new cn9(new an9(new zzcg(zzce.zzb, zzcd.zzau, null, null, 12, null)));
+                return new dn9(new bn9(new zzcg(zzce.zzb, zzcd.zzau, null, null, 12, null)));
             }
         } catch (Exception unused2) {
-            return new cn9(new an9(new zzcg(zzce.zzb, zzcd.zzat, null, null, 12, null)));
+            return new dn9(new bn9(new zzcg(zzce.zzb, zzcd.zzat, null, null, 12, null)));
         }
     }
 }

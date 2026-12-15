@@ -1,47 +1,274 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mba implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rba b;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ mba(rba rbaVar, byte b) {
-        this.a = b;
-        this.b = rbaVar;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class mba extends oa {
+    public final ayb d;
+    public final Context e;
+    public eg9 f;
+    public ArrayList n;
+    public boolean s;
+    public vb5 w;
+    public final boolean x;
+    public boolean y;
+    public final HashMap r = new HashMap();
+    public boolean E = true;
+    public final boolean h = true;
+
+    public mba(ayb aybVar, Context context, boolean z) {
+        this.e = context;
+        this.x = z;
+        this.d = aybVar;
+        ip9 ip9Var = new ip9(this, (byte) 5);
+        am7 a0 = am7.a0(glc.t0);
+        a0.a.b(new d40(a0, ip9Var, (byte) 9));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        rba rbaVar = this.b;
-        switch (b) {
-            case 0:
-                rbaVar.Y0(true);
-                break;
-            case 1:
-                rbaVar.d1(true, false);
-                break;
-            case 2:
-                rbaVar.T0();
-                break;
-            case 3:
-                rbaVar.d1(true, false);
-                break;
-            case 4:
-                rbaVar.d1(true, false);
-                break;
-            case 5:
-                rbaVar.d1(true, false);
-                break;
-            case 6:
-                rbaVar.V1.clear();
-                rbaVar.W1.clear();
-                rbaVar.dismiss();
-                break;
-            default:
-                rbaVar.dismiss();
-                break;
+    @Override // dg9
+    public final boolean D(fh9 fh9Var) {
+        int i = fh9Var.f;
+        return i == 3 || i == 6 || i == 9;
+    }
+
+    public final int F(TLRPC.Chat chat) {
+        Integer num;
+        int i;
+        TLRPC.ChatFull N0 = mj7.s1(glc.t0).N0(chat.id);
+        if (N0 != null && (i = N0.participants_count) > 0) {
+            return i;
+        }
+        HashMap hashMap = this.r;
+        return (hashMap.isEmpty() || (num = (Integer) hashMap.get(Long.valueOf(chat.id))) == null) ? chat.participants_count : num.intValue();
+    }
+
+    public final void G() {
+        ArrayList arrayList = this.n;
+        if (arrayList == null || arrayList.isEmpty()) {
+            return;
+        }
+        g(this.n.size() - 1);
+    }
+
+    @Override // jg9
+    public final int b() {
+        ArrayList arrayList = this.n;
+        if (arrayList == null) {
+            return 0;
+        }
+        return arrayList.size();
+    }
+
+    @Override // jg9
+    public final int d(int i) {
+        ArrayList arrayList = this.n;
+        if (arrayList == null || i < 0) {
+            return -1;
+        }
+        return ((lba) arrayList.get(i)).a;
+    }
+
+    @Override // jg9
+    public final void t(fh9 fh9Var, int i) {
+        boolean z;
+        int i2;
+        ArrayList arrayList = this.n;
+        if (arrayList == null || i < 0) {
+            return;
+        }
+        lba lbaVar = (lba) arrayList.get(i);
+        int i3 = fh9Var.f;
+        View view = fh9Var.a;
+        int i4 = 8;
+        if (i3 == 3) {
+            dca dcaVar = (dca) view;
+            lbaVar.getClass();
+            TLRPC.User user = lbaVar.c;
+            if (user != null) {
+                dcaVar.setUser(user);
+                String str = lbaVar.g;
+                if (str != null) {
+                    dcaVar.setSubtitle(str);
+                    gzb.W(dcaVar.e, eyb.l5, this.d);
+                }
+            } else {
+                TLRPC.InputPeer inputPeer = lbaVar.d;
+                if (inputPeer != null) {
+                    if (inputPeer instanceof TLRPC.TL_inputPeerSelf) {
+                        dcaVar.setUser(glc.h(glc.t0).f());
+                    } else if (inputPeer instanceof TLRPC.TL_inputPeerUser) {
+                        dcaVar.setUser(mj7.s1(glc.t0).X1(Long.valueOf(inputPeer.user_id)));
+                    } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
+                        TLRPC.Chat M0 = mj7.s1(glc.t0).M0(Long.valueOf(inputPeer.chat_id));
+                        dcaVar.h(F(M0), M0);
+                    } else if (inputPeer instanceof TLRPC.TL_inputPeerChannel) {
+                        TLRPC.Chat M02 = mj7.s1(glc.t0).M0(Long.valueOf(inputPeer.channel_id));
+                        dcaVar.h(F(M02), M02);
+                    }
+                }
+            }
+            dcaVar.c(lbaVar.j, false);
+            dcaVar.i(false, 1.0f);
+            int i5 = i + 1;
+            dcaVar.setDivider(i5 >= this.n.size() || ((lba) this.n.get(i5)).a == i3);
+            if (i5 < this.n.size() && ((lba) this.n.get(i5)).a == 7) {
+                dcaVar.setDivider(false);
+            }
+            dcaVar.setOptions(lbaVar.m);
+            wlc wlcVar = lbaVar.n;
+            wlc wlcVar2 = lbaVar.o;
+            ImageView imageView = dcaVar.G;
+            ImageView imageView2 = dcaVar.E;
+            boolean z2 = wlcVar != null;
+            dcaVar.y = z2;
+            imageView2.setVisibility((z2 && dcaVar.H) ? 0 : 8);
+            imageView2.setOnClickListener(wlcVar);
+            z = wlcVar2 != null;
+            dcaVar.F = z;
+            if (z && dcaVar.H) {
+                i4 = 0;
+            }
+            imageView.setVisibility(i4);
+            imageView.setOnClickListener(wlcVar2);
+            dcaVar.g(this.E, false);
+            return;
+        }
+        if (i3 == 6) {
+            uba ubaVar = (uba) view;
+            z = i < this.n.size() - 1 && (i2 = i + 1) < this.n.size() - 1 && ((lba) this.n.get(i2)).a != 7;
+            ubaVar.w = lbaVar.e;
+            ubaVar.f();
+            ubaVar.setDivider(z);
+            ubaVar.c(lbaVar.j, false);
+            return;
+        }
+        if (i3 == -1) {
+            int i6 = lbaVar.k;
+            if (i6 < 0) {
+                i6 = (int) (bm.q.y * 0.3f);
+            }
+            view.setLayoutParams(new rg9(-1, i6));
+            return;
+        }
+        if (i3 == 7) {
+            ((wba) view).setLetter(lbaVar.f);
+            return;
+        }
+        if (i3 == 5) {
+            try {
+                ((xcb) view).b.getImageReceiver().w0(false);
+                return;
+            } catch (Exception unused) {
+                return;
+            }
+        }
+        if (i3 != 8) {
+            if (i3 == 9) {
+                yub yubVar = (yub) view;
+                yubVar.g(eyb.p6, eyb.o6);
+                yubVar.o(lbaVar.i, lbaVar.f, false);
+                return;
+            } else {
+                if (i3 == 10) {
+                    FrameLayout frameLayout = (FrameLayout) view;
+                    if (frameLayout.getChildCount() == 1 && frameLayout.getChildAt(0) == lbaVar.p) {
+                        return;
+                    }
+                    bm.E2(lbaVar.p);
+                    frameLayout.addView(lbaVar.p, j3f.c(-2.0f, -1));
+                    return;
+                }
+                return;
+            }
+        }
+        vb5 vb5Var = (vb5) view;
+        if (TextUtils.equals(vb5Var.getText(), lbaVar.f)) {
+            String str2 = lbaVar.g;
+            if (str2 == null) {
+                str2 = "";
+            }
+            vb5Var.a(str2, lbaVar.l);
+        } else {
+            vb5Var.setText(ry3.q(lbaVar.f, vb5Var.getTextView(), null));
+            if (!TextUtils.isEmpty(lbaVar.g)) {
+                String str3 = lbaVar.g;
+                jsb jsbVar = lbaVar.l;
+                mj mjVar = vb5Var.b;
+                mjVar.c(str3, false, true);
+                mjVar.setOnClickListener(jsbVar);
+                mjVar.setVisibility(0);
+            }
+        }
+        this.w = vb5Var;
+    }
+
+    @Override // jg9
+    public final fh9 x(ViewGroup viewGroup, int i) {
+        View vb5Var;
+        View view;
+        Context context = this.e;
+        if (i == -1) {
+            View view2 = new View(context);
+            view2.setTag(-33024);
+            view = view2;
+        } else if (i == 3) {
+            view = new dca(this.e, this.x, this.y, this.d, this.s);
+        } else {
+            ayb aybVar = this.d;
+            if (i == 5) {
+                xcb xcbVar = new xcb(context, null, 1, aybVar);
+                xcbVar.d.setText(ii6.M0(2131747813, null));
+                xcbVar.e.setText(ii6.M0(2131745447, null));
+                xcbVar.a.setTranslationY(bm.M(24.0f));
+                view = xcbVar;
+            } else {
+                boolean z = this.h;
+                if (i == 7) {
+                    vb5Var = new wba(context, aybVar);
+                    vb5Var.setTag(-33024);
+                    if (z) {
+                        vb5Var.setBackground(null);
+                    }
+                } else if (i == 6) {
+                    vb5Var = new uba(context, aybVar);
+                    vb5Var.setTag(-33024);
+                    if (z) {
+                        vb5Var.setBackground(null);
+                    }
+                } else if (i == 8) {
+                    vb5Var = new vb5(context, aybVar);
+                    vb5Var.setTag(-33024);
+                    if (z) {
+                        vb5Var.setBackground(null);
+                    }
+                } else if (i == 9) {
+                    yub yubVar = new yub(context, aybVar);
+                    yubVar.n = (byte) 16;
+                    yubVar.y = 19;
+                    view = yubVar;
+                } else {
+                    view = i == 10 ? new FrameLayout(context) : new View(context);
+                }
+                view = vb5Var;
+            }
+        }
+        return new of9(view);
+    }
+
+    @Override // jg9
+    public final void y(fh9 fh9Var) {
+        View view = fh9Var.a;
+        if (view instanceof dca) {
+            ((dca) view).g(this.E, false);
         }
     }
 }

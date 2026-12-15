@@ -1,242 +1,80 @@
 // default package
 
-import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.StaticLayout;
-import java.util.ArrayList;
-import java.util.Stack;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class yha {
-    public final lm1 a;
-    public StaticLayout b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public boolean j;
-    public xm k;
-    public int n;
-    public int o;
-    public final ArrayList h = new ArrayList();
-    public final Stack i = new Stack();
-    private final Path l = new Path();
-    public boolean m = true;
-    public final ArrayList p = new ArrayList();
-    public final ArrayList q = new ArrayList();
-    public final RectF r = new RectF();
+    public final Paint[] a = new Paint[dt8.G(3).length];
+    public ayb b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
 
-    public yha(lm1 lm1Var) {
-        this.a = lm1Var;
-    }
-
-    public final boolean a(int i, int i2) {
-        RectF rectF;
-        ArrayList arrayList;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        ArrayList arrayList2;
-        float f;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        if (!this.m) {
-            return false;
-        }
-        this.m = false;
-        this.n = i;
-        this.o = 0;
-        int M = bm.M(4.0f);
-        StaticLayout staticLayout = this.b;
-        ArrayList arrayList3 = this.p;
-        arrayList3.clear();
-        int lineCount = staticLayout == null ? 0 : staticLayout.getLineCount();
-        int M2 = bm.M(11.0f);
-        int M3 = bm.M(8.0f);
-        int i11 = 0;
-        for (int i12 = 0; i12 < lineCount; i12 = io4.g(i11, i12, 1, arrayList3)) {
-            int ceil = (int) Math.ceil(staticLayout.getLineWidth(i12));
-            if (i12 == 0 || (i10 = i11 - ceil) <= 0 || i10 > (M2 * 1.5f) + M3) {
-                i11 = ceil;
-            }
-        }
-        for (int i13 = lineCount - 2; i13 >= 0; i13--) {
-            int intValue = ((Integer) arrayList3.get(i13)).intValue();
-            int i14 = i11 - intValue;
-            if (i14 <= 0 || i14 > (M2 * 1.5f) + M3) {
-                i11 = intValue;
-            }
-            arrayList3.set(i13, Integer.valueOf(i11));
-        }
-        int M4 = bm.M(3.0f);
-        int M5 = bm.M(6.0f);
-        int i15 = M2 - M4;
-        ArrayList arrayList4 = this.q;
-        arrayList4.clear();
-        this.l.reset();
-        float f2 = i2;
-        this.l.moveTo(f2, M);
-        int i16 = 0;
-        int i17 = 0;
+    public yha(ayb aybVar) {
+        int i = 0;
         while (true) {
-            rectF = this.r;
-            if (i16 >= lineCount) {
-                break;
-            }
-            float f3 = f2;
-            int intValue2 = ((Integer) arrayList3.get(i16)).intValue();
-            int lineBottom = staticLayout.getLineBottom(i16);
-            StaticLayout staticLayout2 = staticLayout;
-            int i18 = lineCount - 1;
-            if (i16 < i18) {
-                i5 = lineCount;
-                i6 = ((Integer) arrayList3.get(i16 + 1)).intValue();
+            Paint[] paintArr = this.a;
+            if (i >= paintArr.length) {
+                this.b = aybVar;
+                return;
             } else {
-                i5 = lineCount;
-                i6 = 0;
+                paintArr[i] = new Paint(5);
+                i++;
             }
-            int i19 = lineBottom - i17;
-            if (i16 == 0 || intValue2 > i11) {
-                i19 = bm.M(3.0f) + i19;
-            }
-            if (i16 == i18 || intValue2 > i6) {
-                i19 = bm.M(3.0f) + i19;
-            }
-            int i20 = M3;
-            float f4 = (intValue2 / 2.0f) + f3;
-            int i21 = (i16 == i18 || intValue2 >= i6 || i16 == 0 || intValue2 >= i11) ? i20 : M5;
-            if (i16 == 0 || intValue2 > i11) {
-                arrayList2 = arrayList3;
-                f = f4;
-                i7 = M5;
-                i8 = i19;
-                rectF.set((f - M4) - M2, M, f + i15, (M2 << 1) + M);
-                d();
-                this.l.arcTo(rectF, -90.0f, 90.0f);
-            } else if (intValue2 < i11) {
-                f = f4;
-                float f5 = f + i15;
-                i7 = M5;
-                i8 = i19;
-                arrayList2 = arrayList3;
-                rectF.set(f5, M, (i21 << 1) + f5, r15 + M);
-                d();
-                this.l.arcTo(rectF, -90.0f, -90.0f);
-            } else {
-                arrayList2 = arrayList3;
-                f = f4;
-                i7 = M5;
-                i8 = i19;
-            }
-            M += i8;
-            if (i16 == i18 || intValue2 >= i6) {
-                i9 = i8;
-            } else {
-                M -= bm.M(3.0f);
-                i9 = i8 - bm.M(3.0f);
-            }
-            if (i16 != 0 && intValue2 < i11) {
-                M -= bm.M(3.0f);
-                i9 -= bm.M(3.0f);
-            }
-            arrayList4.add(Integer.valueOf(i9));
-            if (i16 == i18 || intValue2 > i6) {
-                rectF.set((f - M4) - M2, M - (M2 << 1), f + i15, M);
-                d();
-                this.l.arcTo(rectF, 0.0f, 90.0f);
-            } else if (intValue2 < i6) {
-                float f6 = f + i15;
-                rectF.set(f6, M - r4, (i21 << 1) + f6, M);
-                d();
-                this.l.arcTo(rectF, 180.0f, -90.0f);
-            }
-            i16++;
-            i11 = intValue2;
-            i17 = lineBottom;
-            f2 = f3;
-            staticLayout = staticLayout2;
-            lineCount = i5;
-            M3 = i20;
-            M5 = i7;
-            arrayList3 = arrayList2;
-        }
-        ArrayList arrayList5 = arrayList3;
-        int i22 = M3;
-        int i23 = M5;
-        int i24 = lineCount - 1;
-        int i25 = i24;
-        while (i25 >= 0) {
-            if (i25 != 0) {
-                arrayList = arrayList5;
-                i3 = ((Integer) arrayList.get(i25 - 1)).intValue();
-            } else {
-                arrayList = arrayList5;
-                i3 = 0;
-            }
-            int intValue3 = ((Integer) arrayList.get(i25)).intValue();
-            int intValue4 = i25 != i24 ? ((Integer) arrayList.get(i25 + 1)).intValue() : 0;
-            float f7 = i2 - (intValue3 / 2);
-            int i26 = (i25 == i24 || intValue3 >= intValue4 || i25 == 0 || intValue3 >= i3) ? i22 : i23;
-            if (i25 == i24 || intValue3 > intValue4) {
-                arrayList5 = arrayList;
-                i4 = i24;
-                rectF.set(f7 - i15, M - (M2 << 1), M4 + f7 + M2, M);
-                d();
-                this.l.arcTo(rectF, 90.0f, 90.0f);
-            } else if (intValue3 < intValue4) {
-                float f8 = f7 - i15;
-                arrayList5 = arrayList;
-                i4 = i24;
-                rectF.set(f8 - (i26 << 1), M - r15, f8, M);
-                d();
-                this.l.arcTo(rectF, 90.0f, -90.0f);
-            } else {
-                arrayList5 = arrayList;
-                i4 = i24;
-            }
-            M -= ((Integer) arrayList4.get(i25)).intValue();
-            if (i25 == 0 || intValue3 > i3) {
-                rectF.set(f7 - i15, M, f7 + M4 + M2, (M2 << 1) + M);
-                d();
-                this.l.arcTo(rectF, 180.0f, 90.0f);
-            } else if (intValue3 < i3) {
-                float f9 = f7 - i15;
-                rectF.set(f9 - (i26 << 1), M, f9, r12 + M);
-                d();
-                this.l.arcTo(rectF, 0.0f, -90.0f);
-            }
-            i25--;
-            i24 = i4;
-        }
-        this.l.close();
-        return true;
-    }
-
-    public final void b(Canvas canvas, Paint paint, Paint paint2) {
-        canvas.drawPath(this.l, paint);
-        if (paint2 != null) {
-            canvas.drawPath(this.l, paint2);
         }
     }
 
-    public final void c(RectF rectF, float f) {
-        this.l.rewind();
-        this.l.addRoundRect(rectF, f, f, Path.Direction.CW);
-        this.n = (int) rectF.left;
-        this.o = (int) Math.ceil(rectF.right);
+    public final void a(Paint paint, float f) {
+        wha L0 = eyb.L0(this.b);
+        float f2 = this.c;
+        if (f2 <= 0.0f) {
+            f2 = bm.q.x;
+        }
+        float f3 = f2;
+        float f4 = this.d;
+        if (f4 <= 0.0f) {
+            f4 = bm.q.y;
+        }
+        float f5 = f4;
+        float f6 = this.e;
+        float f7 = this.f;
+        i55 i55Var = L0.e;
+        vha i = L0.i(1);
+        if (!wha.d(i)) {
+            i.c.t(paint, f3, f5, f6, f7, f);
+            return;
+        }
+        i55Var.c(i.i);
+        h55 h55Var = i.h;
+        if (h55Var == null) {
+            h55Var = i55.x;
+        }
+        i55Var.d = h55Var;
+        L0.e.t(paint, f3, f5, f6, f7, f * i.k);
     }
 
-    public final void d() {
-        float f = this.n;
-        RectF rectF = this.r;
-        this.n = (int) Math.min(f, rectF.left);
-        this.o = (int) Math.max(this.o, rectF.right);
+    public final Paint b(float f, int i) {
+        Paint paint = this.a[dt8.F(i)];
+        wha L0 = eyb.L0(this.b);
+        float f2 = this.c;
+        if (f2 <= 0.0f) {
+            f2 = bm.q.x;
+        }
+        float f3 = f2;
+        float f4 = this.d;
+        if (f4 <= 0.0f) {
+            f4 = bm.q.y;
+        }
+        L0.a(i, paint, f3, f4, this.e, this.f, f);
+        return paint;
+    }
+
+    public final void c(float f, float f2, float f3, float f4) {
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        this.f = f4;
     }
 }

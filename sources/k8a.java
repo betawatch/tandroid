@@ -1,19 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class k8a extends l8a {
-    public final long d;
-    public final long e;
+public final class k8a {
+    public final long a;
+    public final long b;
 
-    public k8a(pb9 pb9Var, long j, long j2, long j3, long j4) {
-        super(pb9Var, j, j2);
-        this.d = j3;
-        this.e = j4;
+    public k8a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override // l8a
-    public final l8a a() {
-        return new k8a(this.a, this.b, 0L, this.d, this.e);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && k8a.class == obj.getClass()) {
+            k8a k8aVar = (k8a) obj;
+            if (this.a == k8aVar.a && this.b == k8aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

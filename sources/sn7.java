@@ -1,47 +1,27 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class sn7 extends pn7 implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
+public final class sn7 extends q2 implements Runnable {
+    public final Runnable n;
 
-    public sn7(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    public sn7(Runnable runnable) {
+        runnable.getClass();
+        this.n = runnable;
     }
 
-    @Override // pn7, java.lang.AutoCloseable
-    public final /* synthetic */ void close() {
-        a3.g(this);
+    @Override // u2
+    public final String j() {
+        return "task=[" + this.n + "]";
     }
 
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        pgc pgcVar = new pgc(Executors.callable(runnable, null));
-        return new qn7(pgcVar, this.b.schedule(pgcVar, j, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        rn7 rn7Var = new rn7(runnable);
-        return new qn7(rn7Var, this.b.scheduleAtFixedRate(rn7Var, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        rn7 rn7Var = new rn7(runnable);
-        return new qn7(rn7Var, this.b.scheduleWithFixedDelay(rn7Var, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        pgc pgcVar = new pgc(callable);
-        return new qn7(pgcVar, this.b.schedule(pgcVar, j, timeUnit));
+    @Override // java.lang.Runnable
+    public final void run() {
+        try {
+            this.n.run();
+        } catch (Throwable th) {
+            m(th);
+            throw th;
+        }
     }
 }

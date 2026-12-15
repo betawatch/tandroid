@@ -1,41 +1,137 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.os.Process;
+import android.os.SystemClock;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class ur3 {
-    public static ArrayList j;
-    public static ur3 k;
-    public static final ArrayList l = new ArrayList();
-    public static final pw m = new pw(6);
-    public ArrayList a;
-    public SparseIntArray b;
-    public ArrayList c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public boolean h;
-    public p1 i;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public class ur3 extends Thread {
+    private static final int THREAD_PRIORITY_DEFAULT = -1000;
+    private static int indexPointer;
+    public final int index;
+    private long lastTaskTime;
+    private int threadPriority;
+    private volatile Handler handler = null;
+    private CountDownLatch syncLatch = new CountDownLatch(1);
 
-    public static void a(Runnable runnable) {
-        if (Thread.currentThread() != a.d.getLooper().getThread()) {
-            boolean z = o21.a;
-            bg4.g(new RuntimeException("wrong thread"), true);
-            return;
+    public ur3(String str, boolean z) {
+        int i = indexPointer;
+        indexPointer = i + 1;
+        this.index = i;
+        this.threadPriority = THREAD_PRIORITY_DEFAULT;
+        setName(str);
+        if (z) {
+            start();
         }
-        if (j == null) {
-            ArrayList arrayList = l;
-            if (arrayList.isEmpty()) {
-                j = new ArrayList(100);
-            } else {
-                j = (ArrayList) io4.l(1, arrayList);
+    }
+
+    public void cancelRunnable(Runnable runnable) {
+        try {
+            this.syncLatch.await();
+            this.handler.removeCallbacks(runnable);
+        } catch (Exception e) {
+            cg4.g(e, false);
+        }
+    }
+
+    public void cancelRunnables(Runnable[] runnableArr) {
+        try {
+            this.syncLatch.await();
+            for (Runnable runnable : runnableArr) {
+                this.handler.removeCallbacks(runnable);
             }
-            bm.f3(m);
+        } catch (Exception e) {
+            cg4.g(e, false);
         }
-        j.add(runnable);
+    }
+
+    public void cleanupQueue() {
+        try {
+            this.syncLatch.await();
+            this.handler.removeCallbacksAndMessages(null);
+        } catch (Exception e) {
+            cg4.g(e, false);
+        }
+    }
+
+    public Handler getHandler() {
+        return this.handler;
+    }
+
+    public long getLastTaskTime() {
+        return this.lastTaskTime;
+    }
+
+    public boolean isReady() {
+        return this.syncLatch.getCount() == 0;
+    }
+
+    public boolean postRunnable(Runnable runnable, long j) {
+        try {
+            this.syncLatch.await();
+        } catch (Exception e) {
+            cg4.g(e, false);
+        }
+        Handler handler = this.handler;
+        return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
+    }
+
+    public boolean postToFrontRunnable(Runnable runnable) {
+        try {
+            this.syncLatch.await();
+        } catch (Exception e) {
+            cg4.g(e, false);
+        }
+        return this.handler.postAtFrontOfQueue(runnable);
+    }
+
+    public void recycle() {
+        this.handler.getLooper().quit();
+    }
+
+    @Override // java.lang.Thread, java.lang.Runnable
+    public void run() {
+        Looper.prepare();
+        this.handler = new Handler(Looper.myLooper(), new qr3(this, (byte) 0));
+        this.syncLatch.countDown();
+        int i = this.threadPriority;
+        if (i != THREAD_PRIORITY_DEFAULT) {
+            Process.setThreadPriority(i);
+        }
+        Looper.loop();
+    }
+
+    public void sendMessage(Message message, int i) {
+        try {
+            this.syncLatch.await();
+            Handler handler = this.handler;
+            if (i <= 0) {
+                handler.sendMessage(message);
+            } else {
+                handler.sendMessageDelayed(message, i);
+            }
+        } catch (Exception unused) {
+        }
+    }
+
+    public void handleMessage(Message message) {
+    }
+
+    public boolean postRunnable(Runnable runnable) {
+        this.lastTaskTime = SystemClock.elapsedRealtime();
+        return postRunnable(runnable, 0L);
+    }
+
+    public ur3(String str, int i) {
+        int i2 = indexPointer;
+        indexPointer = i2 + 1;
+        this.index = i2;
+        this.threadPriority = i;
+        setName(str);
+        start();
     }
 }

@@ -1,11 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class p65 implements bq5 {
-    public final el0 a;
+import com.google.android.gms.location.LocationRequest;
 
-    public p65(el0 el0Var) {
-        this.a = el0Var;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class p65 implements aq5 {
+    public LocationRequest a;
+
+    public final void a() {
+        this.a.c = 1000L;
+    }
+
+    public final void b() {
+        LocationRequest locationRequest = this.a;
+        long j = locationRequest.c;
+        long j2 = locationRequest.b;
+        if (j == j2 / 6) {
+            locationRequest.c = 166L;
+        }
+        if (locationRequest.r == j2) {
+            locationRequest.r = 1000L;
+        }
+        locationRequest.b = 1000L;
+    }
+
+    public final void c() {
+        this.a.a = 100;
     }
 }

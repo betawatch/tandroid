@@ -1,25 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public interface co9 {
-    fwb E0();
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
 
-    void L0(CharSequence charSequence);
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class co9 implements rwb {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ eo9 d;
 
-    ewb P0();
+    public co9(eo9 eo9Var, Layout layout, int i, int i2) {
+        this.d = eo9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
+    }
 
-    wl0 V0();
+    @Override // rwb
+    public final Layout a() {
+        return this.a;
+    }
 
-    boolean Y0();
+    @Override // rwb
+    public final Rect c() {
+        return null;
+    }
 
-    void d(yo9 yo9Var);
+    @Override // rwb
+    public final CharSequence getPrefix() {
+        return null;
+    }
 
-    void d1(int i, int i2);
+    @Override // rwb
+    public final int getRow() {
+        return 0;
+    }
 
-    void m1();
+    @Override // rwb
+    public final CharSequence getText() {
+        TL_iv.PageBlock pageBlock;
+        TL_iv.PageCaption pageCaption;
+        TL_iv.RichText richText;
+        wl0 V0 = this.d.c.V0();
+        return (V0 == null || (pageBlock = V0.b) == null || (pageCaption = pageBlock.caption) == null || (richText = pageCaption.text) == null) ? "" : iv9.r(richText, null, true);
+    }
 
-    void n2();
+    @Override // rwb
+    public final int getX() {
+        return this.b;
+    }
 
-    void p();
+    @Override // rwb
+    public final int getY() {
+        return this.c;
+    }
 }

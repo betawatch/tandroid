@@ -1,97 +1,34 @@
 // default package
 
 import android.view.View;
-import android.widget.Toast;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mma implements View.OnClickListener {
+public final /* synthetic */ class mma implements rv3 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ tna b;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ ov7 c;
+    public final /* synthetic */ View d;
 
-    public /* synthetic */ mma(tna tnaVar, byte b) {
+    public /* synthetic */ mma(ov7 ov7Var, View view, int[] iArr, byte b) {
         this.a = b;
-        this.b = tnaVar;
+        this.c = ov7Var;
+        this.d = view;
+        this.b = iArr;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // rv3
+    public final void a(nza nzaVar, float f, float f2) {
         byte b = this.a;
-        tna tnaVar = this.b;
+        int[] iArr = this.b;
+        View view = this.d;
+        ov7 ov7Var = this.c;
         switch (b) {
             case 0:
-                tnaVar.K0(true);
-                break;
-            case 1:
-                tnaVar.V1.a(!r6.a.q, true);
-                tnaVar.Q0();
-                break;
-            case 2:
-                o8 o8Var = tnaVar.A2;
-                if (o8Var != null && o8Var.isShowing()) {
-                    tnaVar.A2.d(true);
-                }
-                tnaVar.K0(false);
-                break;
-            case 3:
-                o8 o8Var2 = tnaVar.A2;
-                if (o8Var2 != null && o8Var2.isShowing()) {
-                    tnaVar.A2.d(true);
-                }
-                tnaVar.K0(true);
-                break;
-            case 4:
-                String[] strArr = tnaVar.f2;
-                if (tnaVar.L1.m() == 0) {
-                    if (tnaVar.e2 || strArr[0] != null) {
-                        tnaVar.dismiss();
-                        PhotoViewer.r0().A(true, false);
-                        if (strArr[0] != null || !tnaVar.c2) {
-                            tnaVar.getContext();
-                            tnaVar.A0();
-                            break;
-                        } else {
-                            tnaVar.d2 = true;
-                            Toast.makeText(tnaVar.getContext(), hi6.M0(2131748497, null), 0).show();
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 5:
-                String[] strArr2 = tnaVar.f2;
-                if (tnaVar.L1.m() == 0) {
-                    if (tnaVar.e2 || strArr2[0] != null) {
-                        tnaVar.dismiss();
-                        if (strArr2[0] != null || !tnaVar.c2) {
-                            tnaVar.getContext();
-                            tnaVar.A0();
-                            break;
-                        } else {
-                            tnaVar.d2 = true;
-                            Toast.makeText(tnaVar.getContext(), hi6.M0(2131748497, null), 0).show();
-                            break;
-                        }
-                    }
-                }
+                ((una) ov7Var).F0((xna) view, iArr, f / 1000.0f);
                 break;
             default:
-                String[] strArr3 = tnaVar.f2;
-                if (tnaVar.L1.m() == 0) {
-                    if (tnaVar.e2 || strArr3[0] != null) {
-                        tnaVar.dismiss();
-                        if (strArr3[0] != null || !tnaVar.c2) {
-                            tnaVar.getContext();
-                            tnaVar.A0();
-                            break;
-                        } else {
-                            tnaVar.d2 = true;
-                            Toast.makeText(tnaVar.getContext(), hi6.M0(2131748497, null), 0).show();
-                            break;
-                        }
-                    }
-                }
+                ((bna) ov7Var).d.F0(view, iArr, f / 1000.0f);
                 break;
         }
     }

@@ -1,43 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class v3b extends FrameLayout {
-    public final /* synthetic */ w3b a;
+public final class v3b {
+    public final jk a;
+    public final TLRPC.TL_payments_paymentFormStarGift b;
+    public final ik c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v3b(w3b w3bVar, Context context) {
-        super(context);
-        this.a = w3bVar;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        w3b w3bVar = this.a;
-        io5 io5Var = w3bVar.i;
-        if (io5Var == null || io5Var.d.getChildCount() < 2 || w3bVar.u == null || w3bVar.n == null) {
+    public v3b(jk jkVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
+        long j;
+        this.a = jkVar;
+        this.b = tL_payments_paymentFormStarGift;
+        e7b[][] e7bVarArr = e7b.S;
+        if (tL_payments_paymentFormStarGift != null) {
+            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
+            int size = arrayList.size();
+            int i = 0;
+            j = 0;
+            while (i < size) {
+                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
+                i++;
+                j += tL_labeledPrice.amount;
+            }
+        } else {
+            j = 0;
+        }
+        jk jkVar2 = jk.a;
+        if (jkVar == jkVar2) {
+            this.c = ik.h(j, jkVar2);
             return;
         }
-        View childAt = io5Var.d.getChildAt(1);
-        float f = 0.0f;
-        float f2 = 0.0f;
-        while (childAt != null) {
-            if (childAt == w3bVar.n) {
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) w3bVar.u.getLayoutParams();
-                w3bVar.u.setTranslationY(((f2 - w3bVar.n.getPaddingTop()) - marginLayoutParams.topMargin) - w3bVar.u.getMeasuredHeight());
-                w3bVar.u.p(0.0f, ((r3.getMeasuredWidth() / 2.0f) + ((f - w3bVar.n.getPaddingLeft()) - marginLayoutParams.leftMargin)) - bm.M(12.0f));
-                return;
-            } else {
-                f += childAt.getLeft() - childAt.getScrollX();
-                f2 += childAt.getTop() - childAt.getScrollY();
-                childAt = childAt.getParent() instanceof View ? (View) childAt.getParent() : null;
-            }
+        jk jkVar3 = jk.b;
+        if (jkVar == jkVar3) {
+            this.c = ik.j(j, jkVar3);
+        } else {
+            this.c = ik.j(0L, jkVar2);
         }
     }
 }

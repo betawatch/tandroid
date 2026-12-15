@@ -1,53 +1,13 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class qcc {
-    public final HashSet a = new HashSet();
-    public final HashMap b = new HashMap();
+public final class qcc extends TL_wallet.walletTransaction {
+    public final TL_wallet.walletTransaction a;
 
-    public static String c(int i, String str) {
-        if (str.length() <= (i << 1) + 1) {
-            return str;
-        }
-        return str.substring(0, i) + "…" + str.substring(str.length() - i);
-    }
-
-    public final String a(String str) {
-        if (str == null) {
-            return null;
-        }
-        String str2 = (String) this.b.get(str);
-        return str2 == null ? str : str2;
-    }
-
-    public final void b(int i, ArrayList arrayList) {
-        HashMap hashMap = new HashMap();
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            String str = (String) obj;
-            String c = c(i, str);
-            ArrayList arrayList2 = (ArrayList) hashMap.get(c);
-            if (arrayList2 == null) {
-                arrayList2 = new ArrayList();
-                hashMap.put(c, arrayList2);
-            }
-            arrayList2.add(str);
-        }
-        for (ArrayList arrayList3 : hashMap.values()) {
-            if (arrayList3.size() == 1) {
-                String str2 = (String) arrayList3.get(0);
-                this.b.put(str2, c(i, str2));
-            } else {
-                b(i + 1, arrayList3);
-            }
-        }
+    public qcc(TL_wallet.walletTransaction wallettransaction) {
+        this.a = wallettransaction;
     }
 }

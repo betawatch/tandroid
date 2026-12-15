@@ -1,28 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class y94 {
-    public final z57 a;
-    public final long b;
-    public final long c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final byte i;
+    public boolean a;
+    public io8 b;
+    public int c;
+    public boolean d;
+    public byte e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public y94(z57 z57Var, long j, long j2, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, int i) {
-        this.a = z57Var;
-        this.b = j;
-        this.c = j2;
-        this.d = z;
-        this.e = z2;
-        this.f = z3;
-        this.g = z4;
-        this.h = z5;
-        this.i = i;
+    public y94(io8 io8Var) {
+        this.b = io8Var;
+    }
+
+    public final void a(int i) {
+        this.a |= i > 0;
+        this.c += i;
     }
 }

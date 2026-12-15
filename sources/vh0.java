@@ -5,47 +5,47 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public abstract class vh0 extends FrameLayout implements h38 {
-    public final yxb a;
-    public final dg9 b;
-    public final nb6 c;
+public abstract class vh0 extends FrameLayout implements i38 {
+    public final ayb a;
+    public final eg9 b;
+    public final ob6 c;
 
-    public vh0(Context context, yxb yxbVar) {
+    public vh0(Context context, ayb aybVar) {
         super(context);
-        this.a = yxbVar;
-        dg9 dg9Var = new dg9(context, yxbVar);
-        this.b = dg9Var;
-        dg9Var.setNestedScrollingEnabled(true);
-        dg9Var.setAdapter(a());
-        nb6 nb6Var = new nb6(1, false);
-        this.c = nb6Var;
-        dg9Var.setLayoutManager(nb6Var);
-        dg9Var.setClipToPadding(false);
-        addView(dg9Var, h3f.c(-1.0f, -1));
+        this.a = aybVar;
+        eg9 eg9Var = new eg9(context, aybVar);
+        this.b = eg9Var;
+        eg9Var.setNestedScrollingEnabled(true);
+        eg9Var.setAdapter(a());
+        ob6 ob6Var = new ob6(1, false);
+        this.c = ob6Var;
+        eg9Var.setLayoutManager(ob6Var);
+        eg9Var.setClipToPadding(false);
+        addView(eg9Var, j3f.c(-1.0f, -1));
     }
 
-    public ig9 a() {
+    public jg9 a() {
         return new wy0(this, (byte) 2);
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        Paint T0 = cyb.T0(this.a);
+        Paint T0 = eyb.T0(this.a);
         if (T0 == null) {
-            T0 = cyb.h0;
+            T0 = eyb.h0;
         }
         canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, T0);
     }
 
-    @Override // h38
+    @Override // i38
     public void setOffset(float f) {
         if (Math.abs(f / getMeasuredWidth()) == 1.0f) {
-            dg9 dg9Var = this.b;
-            if (dg9Var.M(0) == null || dg9Var.M(0).a.getTop() != dg9Var.getPaddingTop()) {
-                dg9Var.A0(0);
+            eg9 eg9Var = this.b;
+            if (eg9Var.M(0) == null || eg9Var.M(0).a.getTop() != eg9Var.getPaddingTop()) {
+                eg9Var.A0(0);
             }
         }
     }

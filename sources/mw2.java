@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mw2 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -40,7 +40,7 @@ public final /* synthetic */ class mw2 implements Runnable {
                 ((tw2) obj5).h0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
                 break;
             default:
-                py6 py6Var = (py6) obj5;
+                qy6 qy6Var = (qy6) obj5;
                 boolean[] zArr = (boolean[]) obj4;
                 ArrayList arrayList = (ArrayList) obj3;
                 Context context = (Context) obj2;
@@ -48,7 +48,7 @@ public final /* synthetic */ class mw2 implements Runnable {
                 if (!zArr[0]) {
                     zArr[0] = true;
                     for (int i = 0; i < arrayList.size(); i++) {
-                        py6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
+                        qy6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
                     }
                     break;
                 }
@@ -57,8 +57,8 @@ public final /* synthetic */ class mw2 implements Runnable {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ mw2(py6 py6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
-        this.c = py6Var;
+    public /* synthetic */ mw2(qy6 qy6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
+        this.c = qy6Var;
         this.d = zArr;
         this.e = arrayList;
         this.f = context;

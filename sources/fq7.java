@@ -1,130 +1,39 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.content.Context;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class fq7 extends FrameLayout {
-    public final FrameLayout a;
-    public final View b;
-    public final ImageView c;
-    public final op0 d;
-    public boolean e;
-    public ValueAnimator f;
-    public boolean h;
-    public float n;
-    public ValueAnimator r;
+public final /* synthetic */ class fq7 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gq7 b;
 
-    public fq7(Context context, km0 km0Var) {
-        super(context);
-        r9f.a(this);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.a = frameLayout;
-        unb unbVar = new unb();
-        unbVar.a = km0Var;
-        unbVar.a();
-        unbVar.g.setColor(-14670806);
-        unbVar.invalidateSelf();
-        unbVar.f = bm.M(1.0f);
-        frameLayout.setBackground(unbVar);
-        addView(frameLayout, h3f.e(40, 40, 17));
-        View view = new View(context);
-        this.b = view;
-        view.setBackground(cyb.H(bm.M(40.0f), -13522392));
-        frameLayout.addView(view, h3f.e(38, 38, 17));
-        view.setAlpha(0.0f);
-        view.setScaleX(0.0f);
-        view.setScaleY(0.0f);
-        op0 op0Var = new op0(context);
-        this.d = op0Var;
-        addView(op0Var, h3f.e(42, 42, 17));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setScaleX(0.75f);
-        imageView.setScaleY(0.75f);
-        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, PorterDuff.Mode.SRC_IN));
-        frameLayout.addView(imageView, h3f.e(40, 40, 17));
-        b(false, false);
+    public /* synthetic */ fq7(gq7 gq7Var, byte b) {
+        this.a = b;
+        this.b = gq7Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.e == z && z2) {
-            return;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        gq7 gq7Var = this.b;
+        switch (b) {
+            case 0:
+                gq7Var.d.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gq7Var.n = floatValue;
+                View view = gq7Var.b;
+                view.setAlpha(1.0f - floatValue);
+                view.setScaleX(1.0f - gq7Var.n);
+                view.setScaleY(1.0f - gq7Var.n);
+                gq7Var.c.setColorFilter(new PorterDuffColorFilter(hp2.f(gq7Var.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
+                gq7Var.a.invalidate();
+                break;
         }
-        this.e = z;
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.f = null;
-        }
-        boolean z3 = true;
-        op0 op0Var = this.d;
-        if (z2) {
-            op0Var.setVisibility(0);
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(op0Var.getAlpha(), z ? 0.0f : 1.0f);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new eq7(this, (byte) 0));
-            this.f.setDuration(320L);
-            this.f.setInterpolator(f73.h);
-            this.f.start();
-        } else {
-            op0Var.setAlpha(z ? 0.0f : 1.0f);
-            op0Var.setVisibility(z ? 8 : 0);
-        }
-        if (!this.h && z) {
-            z3 = false;
-        }
-        c(z3, z2);
-    }
-
-    public final void b(boolean z, boolean z2) {
-        this.h = z;
-        int i = R.drawable.msg_voice_unmuted;
-        ImageView imageView = this.c;
-        if (z2) {
-            if (z) {
-                i = R.drawable.msg_voice_muted;
-            }
-            imageView.setImageResource(i);
-        } else {
-            if (z) {
-                i = R.drawable.msg_voice_muted;
-            }
-            bm.O3(imageView, i);
-        }
-        c(z || !this.e, z2);
-    }
-
-    public final void c(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.r;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.r = null;
-        }
-        if (z2) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, z ? 1.0f : 0.0f);
-            this.r = ofFloat;
-            ofFloat.addUpdateListener(new eq7(this, (byte) 1));
-            this.r.setInterpolator(f73.h);
-            this.r.setDuration(420L);
-            this.r.start();
-            return;
-        }
-        float f = z ? 1.0f : 0.0f;
-        this.n = f;
-        View view = this.b;
-        view.setAlpha(1.0f - f);
-        view.setScaleX(1.0f - this.n);
-        view.setScaleY(1.0f - this.n);
-        this.c.setColorFilter(new PorterDuffColorFilter(hp2.f(this.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
-        this.a.invalidate();
     }
 }

@@ -8,9 +8,9 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LanguageSelectActivity;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ke implements vd, r78 {
+public final /* synthetic */ class ke implements vd, s78 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ LaunchActivity b;
 
@@ -19,10 +19,10 @@ public final /* synthetic */ class ke implements vd, r78 {
         this.b = launchActivity;
     }
 
-    @Override // r78
-    public final void b(t78 t78Var) {
+    @Override // s78
+    public final void b(u78 u78Var) {
         String str = LaunchActivity.D1;
-        goa.B = false;
+        hoa.B = false;
         LaunchActivity launchActivity = this.b;
         Intent intent = launchActivity.K0;
         if (intent != null) {
@@ -50,11 +50,11 @@ public final /* synthetic */ class ke implements vd, r78 {
                 launchActivity.r0.getView().setVisibility(0);
             }
         }
-        rv7.e().k(rv7.q0, t78Var);
+        sv7.e().k(sv7.q0, u78Var);
         try {
-            px7.n(dlc.t0).Y();
+            qx7.n(glc.t0).Y();
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 
@@ -70,7 +70,7 @@ public final /* synthetic */ class ke implements vd, r78 {
                     launchActivity.startActivity(intent);
                     break;
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                     return;
                 }
             case 1:
@@ -81,7 +81,7 @@ public final /* synthetic */ class ke implements vd, r78 {
                 break;
             default:
                 String str = LaunchActivity.D1;
-                lj7.s1(launchActivity.P).K3(2);
+                mj7.s1(launchActivity.P).K3(2);
                 break;
         }
     }

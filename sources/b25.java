@@ -1,233 +1,375 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.Shader;
+import android.content.Context;
+import android.graphics.Matrix;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.NinePatchDrawable;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.text.InputFilter;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.a;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.Arrays;
+import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class b25 extends Drawable {
-    public NinePatchDrawable a;
-    public NinePatchDrawable b;
-    public final TextPaint c;
-    public final ImageReceiver d;
-    public final ad0 e;
-    public final int f;
-    public final int g;
-    public final float h;
-    public final float i;
-    public final int j;
-    public final int k;
-    public boolean l;
-    public CharSequence m;
-    public StaticLayout n;
-    public float o;
-    public float p;
-    public xm q;
-    public View r;
-    public int s;
-    public int t;
-    public int u;
+public final class b25 extends vy0 {
+    public a25 A1;
+    public boolean B1;
+    public final w4b h1;
+    public final a6d i1;
+    public final o55 j1;
+    public final tm0 k1;
+    public final ac2 l1;
+    public final xdd m1;
+    public final x15 n1;
+    public final FrameLayout o1;
+    public final yi2 p1;
+    public final TextView q1;
+    public final jo r1;
+    public final ImageView s1;
+    public final Drawable t1;
+    public final int u1;
+    public int v1;
+    public boolean w1;
+    public final z15 x1;
+    public final TL_stars.TL_starGiftUnique y1;
+    public final long z1;
 
-    public b25() {
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.d = imageReceiver;
-        this.e = new ad0((yxb) null);
-        int M = bm.M(10.66f);
-        this.f = M << 1;
-        this.g = bm.M(4.0f);
-        this.h = bm.O(15.33f);
-        this.i = bm.O(7.33f);
-        this.j = bm.M(8.0f);
-        this.k = (int) bm.O(22.66f);
-        f73 f73Var = f73.f;
-        textPaint.setTextSize(bm.M(12.0f));
-        textPaint.setColor(-1);
-        imageReceiver.q0(M);
-    }
-
-    public final void a() {
-        if (this.a == null) {
-            Drawable drawable = a.b.getResources().getDrawable(R.drawable.gift_message_bubble_24);
-            int intrinsicWidth = drawable.getIntrinsicWidth();
-            int intrinsicHeight = drawable.getIntrinsicHeight();
-            Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, intrinsicHeight, Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(createBitmap);
-            drawable.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
-            drawable.draw(canvas);
-            int i = (intrinsicWidth * 27) / rv7.x2;
-            int i2 = (intrinsicHeight << 2) / rv7.Z1;
-            this.a = v5f.a(createBitmap, new Rect(i, i2, (intrinsicWidth * 5) / rv7.x2, i2), (intrinsicWidth * 94) / rv7.x2, (intrinsicHeight * 71) / rv7.Z1);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b25(Context context, ayb aybVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j) {
+        super((ayb) null, context, true, true);
+        gw1 gw1Var;
+        final byte b = 1;
+        this.i1 = new a6d();
+        final byte b2 = 0;
+        xdd xddVar = new xdd(new u15(this, b2));
+        this.m1 = xddVar;
+        bm.T(getWindow());
+        this.y1 = tL_starGiftUnique;
+        this.z1 = j;
+        this.u1 = mj7.s1(this.a).n4.N1.f();
+        o55 o55Var = new o55();
+        this.j1 = o55Var;
+        tm0 tm0Var = new tm0(o55Var, o55Var, o55Var);
+        this.k1 = tm0Var;
+        w15 w15Var = new w15(this, context);
+        this.b = w15Var;
+        int i = this.s0;
+        w15Var.setPadding(i, 0, i, 0);
+        itc itcVar = new itc(this.b);
+        ViewGroup viewGroup = this.b;
+        tm0Var.h = itcVar;
+        tm0Var.i = viewGroup;
+        ncd ncdVar = new ncd(this.c);
+        ViewGroup viewGroup2 = this.b;
+        xddVar.E = ncdVar;
+        xddVar.F = viewGroup2;
+        ncdVar.d.add(xddVar);
+        Drawable d = kv8.d(null, this.a, j, eyb.I.o());
+        this.t1 = d;
+        w15Var.P(d);
+        w4b w4bVar = new w4b(this.a, aybVar, context);
+        this.h1 = w4bVar;
+        w4bVar.a(tL_starGiftUnique, glc.h(this.a).e(), null, ii6.M0(2131749660, null), false);
+        w4bVar.setPadding(0, bm.M(4.0f), 0, bm.M(4.0f));
+        w4bVar.setLayoutBackground(eyb.e0(bm.M(18.0f), w4bVar, this.b, aybVar));
+        w15Var.addView(w4bVar, j3f.e(-2, -2, 48));
+        ac2 ac2Var = new ac2(context);
+        this.l1 = ac2Var;
+        ac2Var.setClipChildren(false);
+        ac2Var.setWindowInsetsProvider(xddVar);
+        ac2Var.setInputIslandBubbleDrawable(tm0Var.c(ac2Var, s4e.b(aybVar), false));
+        ac2Var.setUnderKeyboardBackgroundDrawable(tm0Var.c(ac2Var, s4e.b(aybVar), false));
+        FrameLayout inputIslandBubbleContainer = ac2Var.getInputIslandBubbleContainer();
+        inputIslandBubbleContainer.setClipChildren(false);
+        FrameLayout inAppKeyboardBubbleContainer = ac2Var.getInAppKeyboardBubbleContainer();
+        x15 x15Var = new x15(this, bm.v0(), w15Var);
+        this.n1 = x15Var;
+        x15Var.setInAppInsetsController(xddVar);
+        x15Var.setOverrideHint(ii6.M0(2131749665, null));
+        x15Var.i6 = false;
+        this.b.setClipChildren(false);
+        this.b.setClipToPadding(false);
+        x15Var.X2 = !bm.E && ((gw1Var = x15Var.E3) == null || !gw1Var.isInBubbleMode());
+        x15Var.F1(false, false, false);
+        x15Var.Q1(true, false);
+        x15Var.o2.setPadding(0, bm.M(1.0f), bm.M(20.0f), 0);
+        x15Var.getSendButton().setAlpha(0.0f);
+        x15Var.getEditField().setMaxLines(3);
+        x15Var.setCustomWindowView(this.c);
+        x15Var.setViewParentForEmoji(inAppKeyboardBubbleContainer);
+        inputIslandBubbleContainer.addView(x15Var, j3f.d(-1, -2.0f, 83, 7.0f, 0.0f, 7.0f, 0.0f));
+        this.b.addView(ac2Var.getFadeView(), j3f.c(-1.0f, -1));
+        this.b.addView(ac2Var, j3f.c(-1.0f, -1));
+        x15Var.setDelegate(new y15(this, tL_starGiftUnique));
+        az1 az1Var = x15Var.F0;
+        hx1 hx1Var = new hx1(b2);
+        InputFilter[] filters = az1Var.getFilters();
+        if (filters == null) {
+            az1Var.setFilters(new InputFilter[]{hx1Var});
+        } else {
+            InputFilter[] inputFilterArr = (InputFilter[]) Arrays.copyOf(filters, filters.length + 1);
+            inputFilterArr[filters.length] = hx1Var;
+            az1Var.setFilters(inputFilterArr);
         }
-        if (this.b == null) {
-            Drawable drawable2 = a.b.getResources().getDrawable(R.drawable.gift_message_bubble_border_24);
-            int intrinsicWidth2 = drawable2.getIntrinsicWidth();
-            int intrinsicHeight2 = drawable2.getIntrinsicHeight();
-            Bitmap createBitmap2 = Bitmap.createBitmap(intrinsicWidth2, intrinsicHeight2, Bitmap.Config.ARGB_8888);
-            Canvas canvas2 = new Canvas(createBitmap2);
-            drawable2.setBounds(0, 0, intrinsicWidth2, intrinsicHeight2);
-            drawable2.draw(canvas2);
-            Paint paint = new Paint(1);
-            float f = intrinsicWidth2;
-            float f2 = intrinsicHeight2;
-            paint.setShader(new LinearGradient(f, 0.0f, 0.0f, f2, new int[]{1090519039, -805306369, 1090519039}, (float[]) null, Shader.TileMode.CLAMP));
-            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.MULTIPLY));
-            canvas2.drawRect(0.0f, 0.0f, f, f2, paint);
-            int i3 = (intrinsicWidth2 * 27) / rv7.x2;
-            int i4 = (intrinsicHeight2 << 2) / rv7.Z1;
-            this.b = v5f.a(createBitmap2, new Rect(i3, i4, (intrinsicWidth2 * 5) / rv7.x2, i4), (intrinsicWidth2 * 94) / rv7.x2, (intrinsicHeight2 * 71) / rv7.Z1);
-        }
-    }
+        jo joVar = new jo(context, false, false, false);
+        this.r1 = joVar;
+        joVar.setAllowCancel(true);
+        joVar.setScaleProperty(0.6f);
+        joVar.setVisibility(8);
+        joVar.setTextSize(bm.M(15.0f));
+        gzb.U(joVar, eyb.s6, aybVar);
+        joVar.setTypeface(bm.o());
+        joVar.setGravity(17);
+        this.b.addView(joVar, j3f.d(56, 20.0f, 85, 3.0f, 0.0f, 3.0f, 54.0f));
+        z15 z15Var = new z15(R.drawable.send_plane_24, aybVar, context, false);
+        this.x1 = z15Var;
+        int M = bm.M(38.0f);
+        int M2 = bm.M(38.0f);
+        z15Var.L = M;
+        z15Var.M = M2;
+        float M3 = bm.M(6.0f);
+        float M4 = bm.M(8.0f);
+        z15Var.P = M3;
+        z15Var.Q = M4;
+        z15Var.t0 = true;
+        this.b.addView(z15Var, j3f.e(sv7.u1, 50, 85));
+        z15Var.setScrimViewBackgroundColor(eyb.u0(eyb.X5, this.H0));
+        z15Var.setOnClickListener(new View.OnClickListener(this) { // from class: v15
+            public final /* synthetic */ b25 b;
 
-    public final void b(int i) {
-        int ceil;
-        a();
-        if (i != this.s || this.n == null) {
-            this.s = i;
-            int i2 = !this.l ? 0 : this.g + this.f;
-            int i3 = this.j;
-            int i4 = i2 + i3;
-            int i5 = (i - i4) - i3;
-            int i6 = this.k;
-            if (i5 <= 0 || TextUtils.isEmpty(this.m)) {
-                this.n = null;
-                this.t = i6;
-                this.u = i6;
-                return;
+            {
+                this.b = this;
             }
-            CharSequence charSequence = this.m;
-            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-            TextPaint textPaint = this.c;
-            StaticLayout staticLayout = new StaticLayout(charSequence, textPaint, i5, alignment, 1.0f, 0.0f, false);
-            int lineCount = staticLayout.getLineCount();
-            float f = 0.0f;
-            float f2 = 0.0f;
-            for (int i7 = 0; i7 < lineCount; i7++) {
-                f2 = Math.max(f2, staticLayout.getLineWidth(i7));
-            }
-            if (lineCount > 1 && (ceil = (int) Math.ceil(f2)) < i5) {
-                StaticLayout staticLayout2 = new StaticLayout(this.m, textPaint, ceil, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                if (staticLayout2.getLineCount() == lineCount) {
-                    for (int i8 = 0; i8 < staticLayout2.getLineCount(); i8++) {
-                        f = Math.max(f, staticLayout2.getLineWidth(i8));
-                    }
-                    f2 = f;
-                    staticLayout = staticLayout2;
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                b25 b25Var = this.b;
+                switch (b3) {
+                    case 0:
+                        if (b25Var.u1 - b25Var.v1 >= 0) {
+                            a25 a25Var = b25Var.A1;
+                            if (a25Var != null) {
+                                a25Var.b(b25Var.n1.getTextWithEntities(), b25Var.w1);
+                                break;
+                            }
+                        } else {
+                            bm.C3(b25Var.r1);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        boolean z = b25Var.w1;
+                        b25Var.w1 = !z;
+                        b25Var.p1.a(z, true);
+                        break;
+                    default:
+                        b25Var.dismiss();
+                        break;
                 }
             }
-            this.n = staticLayout;
-            this.o = i4;
-            this.t = ((int) Math.ceil(f2)) + i4 + i3;
-            int lineCount2 = this.n.getLineCount() - 1;
-            float lineBaseline = this.n.getLineBaseline(0);
-            float lineBaseline2 = this.n.getLineBaseline(lineCount2) - lineBaseline;
-            float f3 = this.h;
-            this.u = Math.max(i6, (int) Math.ceil(lineBaseline2 + f3 + this.i));
-            this.p = f3 - lineBaseline;
-        }
-    }
+        });
+        TextView textView = new TextView(context);
+        this.q1 = textView;
+        int i2 = eyb.Tc;
+        zu2.s(textView, i2, aybVar, 1, 14.0f);
+        textView.setText(ii6.M0(2131749661, null));
+        textView.setGravity(17);
+        textView.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
+        final byte b3 = 2;
+        textView.setBackground(eyb.e0(bm.M(23.0f) / 2, textView, this.b, aybVar));
+        this.b.addView(textView, j3f.e(-2, 23, 49));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.o1 = frameLayout;
+        TextView textView2 = new TextView(context);
+        gzb.X(textView2, i2, aybVar);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTypeface(bm.o());
+        textView2.setText(ii6.M0(2131749662, null));
+        frameLayout.addView(textView2, j3f.d(-2, -2.0f, 16, 36.0f, 0.0f, 14.0f, 0.0f));
+        yi2 yi2Var = new yi2(18, aybVar, context);
+        this.p1 = yi2Var;
+        yi2Var.getCheckBoxBase().j(true);
+        yi2Var.getCheckBoxBase().e = 0.9f;
+        yi2Var.b(i2, i2, eyb.e7);
+        yi2Var.setDrawUnchecked(true);
+        yi2Var.a(!this.w1, false);
+        w4bVar.getLayout().V = new u15(this, b);
+        w4bVar.getLayout().U = new u15(this, b3);
+        yi2Var.setDrawBackgroundAsArc(10);
+        frameLayout.addView(yi2Var, j3f.d(18, 18.0f, 19, 10.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.setBackground(eyb.e0(bm.M(16.0f), frameLayout, this.b, aybVar));
+        frameLayout.setOnClickListener(new View.OnClickListener(this) { // from class: v15
+            public final /* synthetic */ b25 b;
 
-    public final void c(TLObject tLObject) {
-        boolean z = tLObject != null;
-        this.l = z;
-        if (z) {
-            ad0 ad0Var = this.e;
-            ad0Var.k(tLObject);
-            boolean z2 = tLObject instanceof TLRPC.User;
-            ImageReceiver imageReceiver = this.d;
-            if (z2) {
-                imageReceiver.d0(st5.l(dlc.t0, 1, (TLRPC.User) tLObject), "48_48", ad0Var, null, null, 0);
-            } else if (tLObject instanceof TLRPC.Chat) {
-                imageReceiver.d0(st5.a(1, (TLRPC.Chat) tLObject), "48_48", ad0Var, null, null, 0);
-            } else {
-                imageReceiver.g0(ad0Var);
+            {
+                this.b = this;
             }
-        }
-        this.s = -1;
-    }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        a();
-        Rect bounds = getBounds();
-        canvas.save();
-        boolean z = this.l;
-        float f = z ? 1.0f : 0.0f;
-        NinePatchDrawable ninePatchDrawable = this.a;
-        int i = bounds.left;
-        int i2 = this.g;
-        int i3 = this.f;
-        au3.g(ninePatchDrawable, i + (z ? i2 + i3 : 0), bounds.top, bounds.right, bounds.bottom);
-        this.a.draw(canvas);
-        au3.g(this.b, bounds.left + (this.l ? i2 + i3 : 0), bounds.top, bounds.right, bounds.bottom);
-        this.b.draw(canvas);
-        if (this.n != null) {
-            canvas.save();
-            canvas.translate(bounds.left + this.o, bounds.top + this.p);
-            this.n.draw(canvas);
-            View view = this.r;
-            if (view != null && (this.m instanceof Spanned)) {
-                xm update = bn.update(0, view, false, this.q, this.n);
-                this.q = update;
-                bn.drawAnimatedEmojis(canvas, this.n, update, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, null);
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b;
+                b25 b25Var = this.b;
+                switch (b32) {
+                    case 0:
+                        if (b25Var.u1 - b25Var.v1 >= 0) {
+                            a25 a25Var = b25Var.A1;
+                            if (a25Var != null) {
+                                a25Var.b(b25Var.n1.getTextWithEntities(), b25Var.w1);
+                                break;
+                            }
+                        } else {
+                            bm.C3(b25Var.r1);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        boolean z = b25Var.w1;
+                        b25Var.w1 = !z;
+                        b25Var.p1.a(z, true);
+                        break;
+                    default:
+                        b25Var.dismiss();
+                        break;
+                }
             }
-            canvas.restore();
+        });
+        this.b.addView(frameLayout, j3f.e(-2, 32, 81));
+        ImageView imageView = new ImageView(context);
+        this.s1 = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.ic_close_white);
+        i3a e0 = eyb.e0(bm.M(16.0f), imageView, this.b, aybVar);
+        int M5 = bm.M(32.0f);
+        int M6 = bm.M(32.0f);
+        Matrix matrix = em0.a;
+        imageView.setBackground(new dm0(M5, M6, e0));
+        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: v15
+            public final /* synthetic */ b25 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b3;
+                b25 b25Var = this.b;
+                switch (b32) {
+                    case 0:
+                        if (b25Var.u1 - b25Var.v1 >= 0) {
+                            a25 a25Var = b25Var.A1;
+                            if (a25Var != null) {
+                                a25Var.b(b25Var.n1.getTextWithEntities(), b25Var.w1);
+                                break;
+                            }
+                        } else {
+                            bm.C3(b25Var.r1);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        boolean z = b25Var.w1;
+                        b25Var.w1 = !z;
+                        b25Var.p1.a(z, true);
+                        break;
+                    default:
+                        b25Var.dismiss();
+                        break;
+                }
+            }
+        });
+        this.b.addView(imageView, j3f.e(56, 56, 53));
+        t9f.b(frameLayout, 0.05f, 1.2f);
+        t9f.a(imageView);
+        ViewGroup viewGroup3 = this.b;
+        hx3 hx3Var = new hx3(this, (byte) 27);
+        WeakHashMap weakHashMap = trc.a;
+        lrc.i(viewGroup3, hx3Var);
+    }
+
+    @Override // vy0
+    public final boolean A() {
+        return false;
+    }
+
+    @Override // vy0
+    public final void F() {
+        super.F();
+        this.n1.f1();
+    }
+
+    @Override // vy0
+    public final void i0() {
+        n0(false);
+        dz dzVar = new dz(this, (byte) 11);
+        my0 my0Var = this.c;
+        e41.a(my0Var, dzVar);
+        xm5 xm5Var = xm5.s;
+        if (xm5Var.c()) {
+            xm5Var.b();
+            TLObject b2 = mj7.s1(this.a).b2(this.z1);
+            StringBuilder sb = new StringBuilder();
+            sb.append(this.y1.title);
+            sb.append(" #");
+            new m41(my0Var, this.H0).V(Arrays.asList(b2), ii6.M0(2131749664, null), bm.V2(ii6.a0(null, null, 2131749666, si3.t(b2), e37.m(r4.num, ',', sb))), null).k(true);
         }
-        if (f > 0.0f) {
-            int i4 = bounds.left;
-            float f2 = bounds.bottom - i3;
-            float f3 = i3;
-            ImageReceiver imageReceiver = this.d;
-            imageReceiver.i0(i4, f2, f3, f3);
-            canvas.save();
-            canvas.scale(f, f, imageReceiver.r(), imageReceiver.s());
-            imageReceiver.h(canvas, null);
-            canvas.restore();
+    }
+
+    @Override // vy0
+    public final void l0() {
+        super.l0();
+        try {
+            z15 z15Var = this.x1;
+            if (z15Var != null) {
+                z15Var.setScrimViewBackgroundColor(eyb.u0(eyb.X5, this.H0));
+            }
+        } catch (Exception e) {
+            cg4.g(e, true);
         }
-        canvas.restore();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumHeight() {
-        return this.u;
+    @Override // vy0, android.app.Dialog
+    public final void onBackPressed() {
+        x15 x15Var = this.n1;
+        if (x15Var == null || !x15Var.T0()) {
+            super.onBackPressed();
+        } else {
+            x15Var.M0(true);
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumWidth() {
-        return this.t;
+    public final void y0() {
+        xdd xddVar = this.m1;
+        int i = xddVar.f(647).b;
+        float M = bm.M(36.0f) + i;
+        float inputBubbleHeight = this.l1.getInputBubbleHeight() + xddVar.d() + bm.M(9.0f);
+        int height = this.b.getHeight();
+        w4b w4bVar = this.h1;
+        FrameLayout frameLayout = this.o1;
+        w4bVar.setTranslationY(Math.min(((M - (bm.M(46.0f) + inputBubbleHeight)) / 2.0f) + ((height - w4bVar.getHeight()) / 2.0f), ((((this.b.getHeight() - inputBubbleHeight) - bm.M(14.0f)) - frameLayout.getHeight()) - bm.M(10.0f)) - w4bVar.getHeight()));
+        w4bVar.invalidate();
+        float y = w4bVar.getY() - bm.M(33.0f);
+        TextView textView = this.q1;
+        textView.setTranslationY(y);
+        textView.invalidate();
+        frameLayout.setTranslationY(-(inputBubbleHeight + bm.M(14.0f)));
+        frameLayout.invalidate();
+        ImageView imageView = this.s1;
+        imageView.setTranslationY(i);
+        imageView.invalidate();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void z0(boolean z) {
+        if (this.B1 != z) {
+            this.B1 = z;
+            this.x1.h(z);
+        }
     }
 }

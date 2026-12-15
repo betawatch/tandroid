@@ -1,33 +1,40 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class dp9 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class dp9 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ tp9 b;
+    public final /* synthetic */ vy0 b;
+    public final /* synthetic */ Runnable c;
 
-    public /* synthetic */ dp9(tp9 tp9Var, byte b) {
+    public /* synthetic */ dp9(vy0 vy0Var, Runnable runnable, byte b) {
         this.a = b;
-        this.b = tp9Var;
+        this.b = vy0Var;
+        this.c = runnable;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        tp9 tp9Var = this.b;
+        Runnable runnable = this.c;
+        vy0 vy0Var = this.b;
         switch (b) {
             case 0:
-                tp9Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tp9Var.B0();
-                tp9Var.Q.setTranslationX(bm.X1(tp9Var.J, tp9Var.H[0] - tp9Var.I[0], 0));
-                tp9Var.Q.setTranslationY(bm.X1(tp9Var.J, tp9Var.H[1] - tp9Var.I[1], 0));
-                tp9Var.P.invalidate();
+                vy0Var.dismiss();
+                runnable.run();
+                break;
+            case 1:
+                vy0Var.dismiss();
+                runnable.run();
                 break;
             default:
-                tp9Var.R0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tp9Var.d0();
+                vy0Var.dismiss();
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
                 break;
         }
     }

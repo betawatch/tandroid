@@ -1,35 +1,73 @@
 // default package
 
-import j$.util.DesugarCollections;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.Set;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class z86 implements a69 {
-    public volatile Set a;
-    public volatile Set b;
+public final class z86 {
+    public final Object a;
+    public final Object b;
+    public volatile Object c;
 
-    public final synchronized void a() {
-        Iterator it = this.a.iterator();
-        while (it.hasNext()) {
-            this.b.add(((a69) it.next()).get());
+    public z86(Class cls, byte b) {
+        switch (b) {
+            case 3:
+                this.b = new fb1();
+                this.a = cls.getName();
+                break;
+            default:
+                this.b = new Object();
+                this.a = cls.getName();
+                break;
         }
-        this.a = null;
     }
 
-    @Override // a69
-    public final Object get() {
-        if (this.b == null) {
-            synchronized (this) {
-                if (this.b == null) {
-                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
-                    a();
-                }
-            }
+    public final Logger a() {
+        Logger logger = (Logger) this.c;
+        if (logger != null) {
+            return logger;
         }
-        return DesugarCollections.unmodifiableSet(this.b);
+        synchronized (this.b) {
+            Logger logger2 = (Logger) this.c;
+            if (logger2 != null) {
+                return logger2;
+            }
+            Logger logger3 = Logger.getLogger((String) this.a);
+            this.c = logger3;
+            return logger3;
+        }
+    }
+
+    public final synchronized int[] b() {
+        if (((int[]) this.c) == null) {
+            this.c = ((vv8) this.a).b(this);
+        }
+        return (int[]) this.c;
+    }
+
+    public final Logger c() {
+        Logger logger = (Logger) this.c;
+        if (logger != null) {
+            return logger;
+        }
+        synchronized (((fb1) this.b)) {
+            Logger logger2 = (Logger) this.c;
+            if (logger2 != null) {
+                return logger2;
+            }
+            Logger logger3 = Logger.getLogger((String) this.a);
+            this.c = logger3;
+            return logger3;
+        }
+    }
+
+    public z86(String str, lx8 lx8Var, tv4 tv4Var, l03 l03Var) {
+        this.a = str;
+        this.b = new Object();
+    }
+
+    public z86(int[] iArr, vv8 vv8Var) {
+        this.b = iArr;
+        this.a = vv8Var;
     }
 }

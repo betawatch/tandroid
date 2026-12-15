@@ -6,7 +6,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class h33 implements Runnable {
     public final /* synthetic */ int E;
@@ -14,29 +14,29 @@ public final /* synthetic */ class h33 implements Runnable {
     public final /* synthetic */ vy0 G;
     public final /* synthetic */ boolean[] a;
     public final /* synthetic */ int[] b;
-    public final /* synthetic */ mv6 c;
+    public final /* synthetic */ nv6 c;
     public final /* synthetic */ String[] d;
     public final /* synthetic */ o61 e;
-    public final /* synthetic */ zw3 f;
+    public final /* synthetic */ ax3 f;
     public final /* synthetic */ TreeSet h;
     public final /* synthetic */ g33 n;
-    public final /* synthetic */ mvb r;
-    public final /* synthetic */ yxb s;
+    public final /* synthetic */ ovb r;
+    public final /* synthetic */ ayb s;
     public final /* synthetic */ int[] w;
     public final /* synthetic */ Runnable[] x;
     public final /* synthetic */ int[] y;
 
-    public /* synthetic */ h33(boolean[] zArr, int[] iArr, mv6 mv6Var, String[] strArr, o61 o61Var, zw3 zw3Var, TreeSet treeSet, g33 g33Var, mvb mvbVar, yxb yxbVar, int[] iArr2, Runnable[] runnableArr, int[] iArr3, int i, f33 f33Var, vy0 vy0Var) {
+    public /* synthetic */ h33(boolean[] zArr, int[] iArr, nv6 nv6Var, String[] strArr, o61 o61Var, ax3 ax3Var, TreeSet treeSet, g33 g33Var, ovb ovbVar, ayb aybVar, int[] iArr2, Runnable[] runnableArr, int[] iArr3, int i, f33 f33Var, vy0 vy0Var) {
         this.a = zArr;
         this.b = iArr;
-        this.c = mv6Var;
+        this.c = nv6Var;
         this.d = strArr;
         this.e = o61Var;
-        this.f = zw3Var;
+        this.f = ax3Var;
         this.h = treeSet;
         this.n = g33Var;
-        this.r = mvbVar;
-        this.s = yxbVar;
+        this.r = ovbVar;
+        this.s = aybVar;
         this.w = iArr2;
         this.x = runnableArr;
         this.y = iArr3;
@@ -58,7 +58,7 @@ public final /* synthetic */ class h33 implements Runnable {
         o61Var.setLoading(false);
         o61Var.setEnabled(false);
         String charSequence = this.f.getText().toString();
-        StringBuilder r = io4.r(charSequence);
+        StringBuilder r = jo4.r(charSequence);
         boolean a = l33.a(charSequence, "bot");
         final TreeSet treeSet = this.h;
         r.append((a || l33.c(charSequence, treeSet) != null) ? "" : "bot");
@@ -70,15 +70,15 @@ public final /* synthetic */ class h33 implements Runnable {
             return;
         }
         int length = sb.length();
-        final mvb mvbVar = this.r;
-        final yxb yxbVar = this.s;
+        final ovb ovbVar = this.r;
+        final ayb aybVar = this.s;
         if (length < 4 || sb.length() > 32) {
-            mvbVar.setText(hi6.M0(sb.length() < 4 ? 2131743212 : 2131743213, null));
-            ezb.X(mvbVar.getTextView(), cyb.k7, yxbVar);
+            ovbVar.setText(ii6.M0(sb.length() < 4 ? 2131743212 : 2131743213, null));
+            gzb.X(ovbVar.getTextView(), eyb.k7, aybVar);
             return;
         }
-        mvbVar.setText(hi6.M0(2131743224, null));
-        ezb.X(mvbVar.getTextView(), cyb.v6, yxbVar);
+        ovbVar.setText(ii6.M0(2131743224, null));
+        gzb.X(ovbVar.getTextView(), eyb.v6, aybVar);
         final int[] iArr = this.w;
         final int i = iArr[0];
         final Runnable[] runnableArr = this.x;
@@ -111,11 +111,11 @@ public final /* synthetic */ class h33 implements Runnable {
                     final g33 g33Var2 = g33Var;
                     final TreeSet treeSet2 = treeSet;
                     final f33 f33Var2 = f33Var;
-                    final yxb yxbVar2 = yxbVar;
-                    final mvb mvbVar2 = mvbVar;
+                    final ayb aybVar2 = aybVar;
+                    final ovb ovbVar2 = ovbVar;
                     final vy0 vy0Var2 = vy0Var;
-                    iArr4[0] = connectionsManager.sendRequestTyped(checkusername, tcVar, new qmc() { // from class: d33
-                        @Override // qmc
+                    iArr4[0] = connectionsManager.sendRequestTyped(checkusername, tcVar, new smc() { // from class: d33
+                        @Override // smc
                         public final void a(Object obj, Object obj2) {
                             TLRPC.Bool bool = (TLRPC.Bool) obj;
                             TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
@@ -137,17 +137,17 @@ public final /* synthetic */ class h33 implements Runnable {
                                 int i6 = i5;
                                 TreeSet treeSet3 = treeSet2;
                                 f33 f33Var3 = f33Var2;
-                                yxb yxbVar3 = yxbVar2;
-                                CharSequence d = l33.d(i6, str2, treeSet3, str3, f33Var3, yxbVar3);
-                                CharSequence M0 = d != null ? d : hi6.M0(2131751686, null);
-                                mvb mvbVar3 = mvbVar2;
-                                mvbVar3.setText(M0);
-                                ezb.X(mvbVar3.getTextView(), cyb.k7, yxbVar3);
+                                ayb aybVar3 = aybVar2;
+                                CharSequence d = l33.d(i6, str2, treeSet3, str3, f33Var3, aybVar3);
+                                CharSequence M0 = d != null ? d : ii6.M0(2131751686, null);
+                                ovb ovbVar3 = ovbVar2;
+                                ovbVar3.setText(M0);
+                                gzb.X(ovbVar3.getTextView(), eyb.k7, aybVar3);
                                 if (d != null || tL_error == null) {
                                     return;
                                 }
                                 o61Var3.setEnabled(true);
-                                ct8.v(vy0Var2.E, yxbVar3, tL_error, false);
+                                dt8.v(vy0Var2.E, aybVar3, tL_error, false);
                             }
                         }
                     });

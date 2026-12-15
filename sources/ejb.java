@@ -1,113 +1,58 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class ejb extends vy0 implements nv7 {
-    public final int h1;
-    public ArrayList i1;
-    public final TLRPC.InputPeer j1;
-    public final dg9 k1;
-    public final djb l1;
-    public final TextView m1;
+public final class ejb extends FrameLayout {
+    public final Paint a;
+    public final gn b;
+    public final /* synthetic */ ayb c;
+    public final /* synthetic */ hjb d;
 
-    public ejb(Context context, final int i, boolean z, TLRPC.InputPeer inputPeer, final xmc xmcVar, final yxb yxbVar) {
-        super(1, yxbVar, context, false);
-        G();
-        lj7.s1(i).O1().T();
-        this.h1 = i;
-        this.i1 = lj7.s1(i).O1().T;
-        this.j1 = inputPeer;
-        this.b = new bjb(this, context, yxbVar);
-        dg9 dg9Var = new dg9(context, yxbVar);
-        this.k1 = dg9Var;
-        int i2 = this.s0;
-        dg9Var.setPadding(i2, 0, i2, 0);
-        djb djbVar = new djb(this);
-        this.l1 = djbVar;
-        dg9Var.setAdapter(djbVar);
-        dg9Var.setLayoutManager(new nb6());
-        this.b.addView(dg9Var, h3f.e(-1, -1, rv7.D1));
-        dg9Var.setOnItemClickListener(new rf9() { // from class: ajb
-            @Override // rf9
-            public final void c(int i3, View view) {
-                if (i3 <= 1) {
-                    return;
-                }
-                ejb ejbVar = ejb.this;
-                TLRPC.InputPeer inputPeer2 = (TLRPC.InputPeer) ejbVar.i1.get(i3 - 2);
-                long j = inputPeer2.channel_id;
-                xmc xmcVar2 = xmcVar;
-                if (j == 0 && inputPeer2.chat_id == 0) {
-                    xmcVar2.a(inputPeer2);
-                    ejbVar.dismiss();
-                    return;
-                }
-                Context context2 = ejbVar.getContext();
-                yxb yxbVar2 = yxbVar;
-                de deVar = new de(3, yxbVar2, context2);
-                deVar.r(200L);
-                lj7.s1(i).O1().j(si3.m(inputPeer2), new xt7((Object) deVar, (Object) xmcVar2, (Object) inputPeer2, (byte) 13), true, yxbVar2);
-                ejbVar.dismiss();
-            }
-        });
-        dg9Var.setOnScrollListener(new cjb(this));
-        TextView textView = new TextView(getContext());
-        this.m1 = textView;
-        ezb.X(textView, cyb.A6, yxbVar);
-        textView.setTextSize(1, 20.0f);
-        textView.setPadding(bm.M(22.0f) + this.s0, bm.M(2.0f), bm.M(22.0f) + this.s0, bm.M(14.0f));
-        ezb.h(cyb.b5, yxbVar, textView);
-        textView.setTypeface(bm.o());
-        textView.setText(hi6.M0(z ? 2131744074 : 2131744075, null));
-        this.b.addView(textView, h3f.c(-2.0f, -1));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ejb(hjb hjbVar, Context context, ayb aybVar) {
+        super(context);
+        this.d = hjbVar;
+        this.c = aybVar;
+        this.a = new Paint(1);
+        this.b = new gn(this, 0L, 350L, f73.h);
     }
 
-    @Override // vy0
-    public final boolean A() {
-        return y0() > ((float) ((int) (((float) bm.q.y) * 0.5f)));
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int u0 = eyb.u0(eyb.b5, this.c);
+        Paint paint = this.a;
+        paint.setColor(u0);
+        hjb hjbVar = this.d;
+        float max = Math.max(0.0f, hjbVar.y0());
+        boolean z = max < ((float) bm.m);
+        gn gnVar = this.b;
+        float U1 = bm.U1(max, 0.0f, gnVar.d(z));
+        RectF rectF = bm.P;
+        rectF.set(hjbVar.s0, U1, getWidth() - hjbVar.s0, bm.M(14.0f) + getHeight());
+        float M = (1.0f - gnVar.c) * bm.M(14.0f);
+        canvas.drawRoundRect(rectF, M, M, paint);
+        hjbVar.m1.setTranslationY(Math.max(bm.M(8.0f) + bm.m, bm.M(14.0f) + U1));
+        canvas.save();
+        canvas.clipRect(hjbVar.s0, bm.M(14.0f) + bm.m, getWidth() - hjbVar.s0, getHeight());
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    @Override // nv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == rv7.f3) {
-            this.i1 = lj7.s1(this.h1).O1().T;
-            this.l1.f();
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float y = motionEvent.getY();
+        hjb hjbVar = this.d;
+        if (y >= hjbVar.y0()) {
+            return super.dispatchTouchEvent(motionEvent);
         }
-    }
-
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        rv7.f(this.h1).b(this, rv7.f3);
-    }
-
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        rv7.f(this.h1).n(this, rv7.f3);
-    }
-
-    public final float y0() {
-        int T;
-        float measuredHeight = this.b.getMeasuredHeight();
-        int i = 0;
-        while (true) {
-            dg9 dg9Var = this.k1;
-            if (i >= dg9Var.getChildCount()) {
-                return measuredHeight;
-            }
-            View childAt = dg9Var.getChildAt(i);
-            if (childAt != null && (T = RecyclerView.T(childAt)) != -1 && T > 0) {
-                measuredHeight = Math.min(bm.U1(measuredHeight, childAt.getY(), childAt.getAlpha()), measuredHeight);
-            }
-            i++;
-        }
+        hjbVar.dismiss();
+        return true;
     }
 }

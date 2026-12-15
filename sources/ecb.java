@@ -1,23 +1,21 @@
 // default package
 
-import android.net.Uri;
 import j$.util.Objects;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class ecb {
-    public final int a;
-    public final long b;
-    public final Uri c;
-    public final yu5 d;
-    public final yu5 e;
+    public final String a;
+    public final dv5 b;
+    public final dv5 c;
+    public final dv5 d;
 
-    public ecb(int i, long j, Uri uri, ii9 ii9Var, ii9 ii9Var2) {
-        this.a = i;
-        this.b = j;
-        this.c = uri;
-        this.d = yu5.q(ii9Var);
-        this.e = yu5.q(ii9Var2);
+    public ecb(String str, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
+        this.a = str;
+        this.b = dv5.b(hashMap);
+        this.c = dv5.b(hashMap2);
+        this.d = dv5.b(hashMap3);
     }
 
     public final boolean equals(Object obj) {
@@ -28,10 +26,10 @@ public final class ecb {
             return false;
         }
         ecb ecbVar = (ecb) obj;
-        return this.a == ecbVar.a && this.b == ecbVar.b && Objects.equals(this.c, ecbVar.c) && Objects.equals(this.d, ecbVar.d) && Objects.equals(this.e, ecbVar.e);
+        return Objects.equals(this.a, ecbVar.a) && this.b.equals(ecbVar.b) && this.c.equals(ecbVar.c) && this.d.equals(ecbVar.d);
     }
 
     public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, this.e);
+        return Objects.hash(this.a, this.b, this.c, this.d);
     }
 }

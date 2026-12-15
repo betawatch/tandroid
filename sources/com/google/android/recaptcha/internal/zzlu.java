@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzlu extends zpb implements gw4 {
+final class zzlu extends dqb implements hw4 {
     int zza;
     final /* synthetic */ zzly zzb;
     private /* synthetic */ Object zzc;
@@ -20,9 +20,9 @@ final class zzlu extends zpb implements gw4 {
         return zzluVar;
     }
 
-    @Override // gw4
+    @Override // hw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlu) create((zzhk) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((zzlu) create((zzhk) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:10:0x0056, code lost:
@@ -32,9 +32,9 @@ final class zzlu extends zpb implements gw4 {
     /* JADX WARN: Code restructure failed: missing block: B:12:0x0058, code lost:
     
         r8 = r8.zzb;
-        r8.zza = u9e.a();
+        r8.zza = w9e.a();
         r9 = r8.zzD();
-        s5e.b(r9.zza(), new com.google.android.recaptcha.internal.zzlt(r5, r8, null));
+        u5e.b(r9.zza(), new com.google.android.recaptcha.internal.zzlt(r5, r8, null));
      */
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0071, code lost:
     
@@ -51,10 +51,10 @@ final class zzlu extends zpb implements gw4 {
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         int i = this.zza;
-        mjc mjcVar = mjc.a;
+        ojc ojcVar = ojc.a;
         m03 m03Var = m03.a;
         if (i == 0) {
-            a9f.b(obj);
+            c9f.b(obj);
             zzhk zzhkVar2 = (zzhk) this.zzc;
             zzdj zzn = this.zzb.zzn();
             zzmc[] zzmcVarArr = {zzmc.zzd, zzmc.zzc, zzmc.zzb};
@@ -68,9 +68,9 @@ final class zzlu extends zpb implements gw4 {
             return m03Var;
         }
         zzhkVar = (zzhk) this.zzc;
-        a9f.b(obj);
+        c9f.b(obj);
         if (((Boolean) obj).booleanValue()) {
-            return mjcVar;
+            return ojcVar;
         }
         zzdj zzn2 = this.zzb.zzn();
         zzmc zzmcVar = zzmc.zzb;

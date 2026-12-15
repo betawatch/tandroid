@@ -1,51 +1,41 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import android.content.DialogInterface;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qc5 implements RequestDelegate {
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qc5 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ vf5 b;
 
-    public /* synthetic */ qc5(hi6 hi6Var, boolean z, int i) {
-        this.a = (byte) 1;
-        this.d = hi6Var;
-        this.b = z;
-        this.c = i;
+    public /* synthetic */ qc5(vf5 vf5Var, byte b) {
+        this.a = b;
+        this.b = vf5Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        Object obj = this.d;
+        vf5 vf5Var = this.b;
         switch (b) {
             case 0:
-                bm.f3(new wt1(obj, (Object) tLObject, this.c, this.b, (byte) 5));
-                break;
-            case 1:
-                hi6 hi6Var = (hi6) obj;
-                if (tLObject instanceof Vector) {
-                    bm.f3(new wt1((Object) hi6Var, tLObject, this.b, this.c, (byte) 7));
+                e S = LaunchActivity.S();
+                if (vf5Var.n2 && (S instanceof gw1)) {
+                    ((gw1) S).fa(true, true);
                     break;
                 }
                 break;
+            case 1:
+                vf5Var.dismiss();
+                break;
+            case 2:
+                vf5Var.g2 = null;
+                break;
             default:
-                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, tL_error);
+                vf5Var.u3 = null;
                 break;
         }
-    }
-
-    public /* synthetic */ qc5(nv7 nv7Var, int i, boolean z, byte b) {
-        this.a = b;
-        this.d = nv7Var;
-        this.c = i;
-        this.b = z;
     }
 }

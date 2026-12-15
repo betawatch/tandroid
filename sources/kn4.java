@@ -1,31 +1,35 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class kn4 extends rz2 {
-    public LinkedHashMap a;
-    public Iterator b;
-    public oja c;
-    public LinkedHashMap d;
-    public Object e;
-    public /* synthetic */ Object f;
-    public final /* synthetic */ ln4 h;
-    public int n;
+public final class kn4 {
+    public final CountDownLatch a;
+    public k13 b = null;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kn4(ln4 ln4Var, qz2 qz2Var) {
-        super(qz2Var);
-        this.h = ln4Var;
+    public kn4(CountDownLatch countDownLatch) {
+        this.a = countDownLatch;
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= TLObject.FLAG_31;
-        return this.h.b(this);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof kn4)) {
+            return false;
+        }
+        kn4 kn4Var = (kn4) obj;
+        return this.a.equals(kn4Var.a) && ey5.a(this.b, kn4Var.b);
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        k13 k13Var = this.b;
+        return hashCode + (k13Var == null ? 0 : k13Var.hashCode());
+    }
+
+    public final String toString() {
+        return "Dependency(latch=" + this.a + ", subscriber=" + this.b + ')';
     }
 }

@@ -1,18 +1,37 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class mx8 extends rz2 {
-    public ah4 a;
-    public /* synthetic */ Object b;
-    public int c;
+public final class mx8 implements y96 {
+    public static final mx8 r = new mx8();
+    public int a;
+    public int b;
+    public Handler e;
+    public boolean c = true;
+    public boolean d = true;
+    public final aa6 f = new aa6(this);
+    public final hl8 h = new hl8(this, 18);
+    public final lx8 n = new lx8((Object) this, (byte) 0);
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= TLObject.FLAG_31;
-        return y7f.a(null, null, this);
+    public final void a() {
+        int i = this.b + 1;
+        this.b = i;
+        if (i == 1) {
+            if (this.c) {
+                this.f.e(o96.ON_RESUME);
+                this.c = false;
+            } else {
+                Handler handler = this.e;
+                handler.getClass();
+                handler.removeCallbacks(this.h);
+            }
+        }
+    }
+
+    @Override // y96
+    public final aa6 m() {
+        return this.f;
     }
 }

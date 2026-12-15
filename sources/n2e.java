@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import j$.util.DesugarCollections;
+import java.util.List;
+
 /* loaded from: classes.dex */
-public final class n2e implements fz7 {
-    public static final n2e a = new n2e();
+public abstract class n2e {
+    public static final p3e a = new p3e();
+    public static final q3e b = new q3e();
 
-    static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) nfe.l(j, obj);
+        if (list instanceof i2e) {
+            unmodifiableList = ((i2e) list).g();
+        } else if (p3e.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        throw null;
+        nfe.d(j, obj, unmodifiableList);
     }
+
+    public abstract void b(pyd pydVar, pyd pydVar2, long j);
 }

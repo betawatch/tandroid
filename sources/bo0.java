@@ -3,13 +3,13 @@
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bo0 implements Runnable {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ TLRPC.Chat b;
 
-    public /* synthetic */ bo0(s4b s4bVar, TLRPC.Chat chat) {
+    public /* synthetic */ bo0(t4b t4bVar, TLRPC.Chat chat) {
         this.b = chat;
     }
 
@@ -27,7 +27,7 @@ public final /* synthetic */ class bo0 implements Runnable {
                 }
                 break;
             default:
-                s4b.d2(sbb.f0(chat, true));
+                t4b.d2(tbb.f0(chat, true));
                 break;
         }
     }

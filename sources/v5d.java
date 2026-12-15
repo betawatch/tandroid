@@ -1,82 +1,97 @@
 // default package
 
-import android.text.TextUtils;
+import android.content.Context;
 import android.view.View;
-import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
-import java.io.File;
-import org.telegram.messenger.ApplicationLoaderImpl;
-import org.telegram.messenger.a;
-import org.telegram.ui.web.HttpGetFileTask;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class v5d implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class v5d extends FrameLayout {
+    public final TextView a;
+    public final ImageView b;
+    public q2d c;
+    public float d;
+    public float e;
+    public boolean f;
 
-    public /* synthetic */ v5d(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public v5d(Context context) {
+        super(context);
+        setClipChildren(false);
+        setClipToPadding(false);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setSingleLine(true);
+        textView.setIncludeFontPadding(false);
+        textView.setGravity(21);
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(bm.q1("fonts/rmedium.ttf"));
+        addView(textView);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        imageView.setImportantForAccessibility(2);
+        addView(imageView, j3f.c(16.0f, 16));
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                w5d w5dVar = (w5d) obj;
-                EditText editText = w5dVar.a;
-                TextView[] textViewArr = w5dVar.O;
-                TextView textView = textViewArr[i];
-                if (textView != null && !TextUtils.isEmpty(textView.getText())) {
-                    String charSequence = textViewArr[i].getText().toString();
-                    editText.setText(charSequence);
-                    editText.setSelection(charSequence.length());
-                    w5dVar.a();
-                    w5dVar.a();
-                    Runnable runnable = w5dVar.r;
-                    if (runnable != null) {
-                        editText.post(runnable);
-                        break;
-                    }
-                }
-                break;
-            default:
-                qkc qkcVar = (qkc) obj;
-                int i2 = qkcVar.b.i.q;
-                if (i2 != 2) {
-                    if (i2 != 3) {
-                        File g = a.a.g();
-                        if (g != null) {
-                            bm.v2(g, "Telegram.apk", "application/vnd.android.package-archive", qkcVar.d, null, false);
-                            break;
-                        }
-                    } else {
-                        ((ApplicationLoaderImpl) a.a).getClass();
-                        yi0 e = yi0.e();
-                        if (e.j) {
-                            HttpGetFileTask httpGetFileTask = e.l;
-                            if (httpGetFileTask != null) {
-                                httpGetFileTask.cancel(false);
-                            }
-                            e.j = false;
-                            rv7.e().k(rv7.V4, new Object[0]);
-                        }
-                        qkcVar.updateAppUpdateViews(i, true);
-                        break;
-                    }
-                } else {
-                    ((ApplicationLoaderImpl) a.a).getClass();
-                    yi0.e().b(false);
-                    qkcVar.updateAppUpdateViews(i, true);
-                    break;
-                }
-                break;
+    public final void a() {
+        float height = (((getHeight() * 0.5f) - bm.M(19.0f)) * this.d) + bm.M(19.0f);
+        float width = getWidth() - (c() * 0.5f);
+        TextView textView = this.a;
+        textView.setPivotX(textView.getWidth());
+        textView.setPivotY(textView.getHeight() * 0.5f);
+        textView.setScaleX((this.d * 0.42857146f) + 1.0f);
+        textView.setScaleY((this.d * 0.42857146f) + 1.0f);
+        textView.setTranslationX(((getWidth() - c()) - b()) - textView.getWidth());
+        textView.setTranslationY(height - (textView.getHeight() * 0.5f));
+        ImageView imageView = this.b;
+        imageView.setTranslationX(width - bm.M(8.0f));
+        imageView.setTranslationY(height - bm.M(8.0f));
+        imageView.setAlpha(1.0f - this.d);
+        q2d q2dVar = this.c;
+        if (q2dVar != null) {
+            q2dVar.setTranslationX(width - bm.M(20.0f));
+            this.c.setTranslationY(height - bm.M(20.0f));
+            this.c.setPivotX(bm.M(20.0f));
+            this.c.setPivotY(bm.M(20.0f));
+            this.c.setScaleX(((this.d * 0.4f) + 0.6f) * ((this.e * 0.12f) + 1.0f));
+            this.c.setScaleY(((this.d * 0.4f) + 0.6f) * (1.0f - (this.e * 0.18f)));
+            this.c.setAlpha(this.f ? 0.0f : this.d);
         }
+    }
+
+    public final float b() {
+        return ((bm.M(7.0f) - bm.M(2.0f)) * this.d) + bm.M(2.0f);
+    }
+
+    public final float c() {
+        return ((bm.M(23.0f) - bm.M(16.0f)) * this.d) + bm.M(16.0f);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        TextView textView = this.a;
+        textView.layout(0, 0, textView.getMeasuredWidth(), textView.getMeasuredHeight());
+        this.b.layout(0, 0, bm.M(16.0f), bm.M(16.0f));
+        q2d q2dVar = this.c;
+        if (q2dVar != null) {
+            q2dVar.layout(0, 0, bm.M(40.0f), bm.M(40.0f));
+        }
+        a();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((int) (Math.max(0, View.MeasureSpec.getSize(i) - Math.round(b() + c())) / ((this.d * 0.42857146f) + 1.0f)), TLObject.FLAG_31);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(bm.M(16.0f), TLObject.FLAG_30);
+        this.a.measure(makeMeasureSpec, makeMeasureSpec2);
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(bm.M(16.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(16.0f), TLObject.FLAG_30));
+        q2d q2dVar = this.c;
+        if (q2dVar != null) {
+            q2dVar.measure(View.MeasureSpec.makeMeasureSpec(bm.M(40.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(40.0f), TLObject.FLAG_30));
+        }
+        setMeasuredDimension(View.resolveSize((int) Math.ceil(c() + b() + l4c.f(this.d, 0.42857146f, 1.0f, r6.getMeasuredWidth())), i), View.resolveSize(bm.M(40.0f), i2));
     }
 }

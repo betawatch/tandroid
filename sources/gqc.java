@@ -1,45 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class gqc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sgc b;
+    public final /* synthetic */ kc3 c;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class gqc extends gy {
-    private final Path h;
-    public final /* synthetic */ iqc n;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gqc(iqc iqcVar, Context context) {
-        super(context);
-        this.n = iqcVar;
-        this.h = new Path();
+    public /* synthetic */ gqc(sgc sgcVar, kc3 kc3Var, byte b) {
+        this.a = b;
+        this.b = sgcVar;
+        this.c = kc3Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.h);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // gy, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        RectF rectF;
-        super.onMeasure(i, i2);
-        this.h.reset();
-        iqc iqcVar = this.n;
-        if (iqcVar.d) {
-            rectF = bm.P;
-            rectF.set(0.0f, -iqcVar.N, getMeasuredWidth(), getMeasuredHeight());
-        } else {
-            rectF = bm.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), (int) (getMeasuredHeight() + iqcVar.N));
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                sgc sgcVar = this.b;
+                kc3 kc3Var = this.c;
+                hqc hqcVar = (hqc) sgcVar.c;
+                String str = pmc.a;
+                zc3 zc3Var = ((m94) hqcVar).a.s;
+                ok U = zc3Var.U();
+                zc3Var.V(U, 1015, new vc3(U, kc3Var, (byte) 24));
+                break;
+            default:
+                sgc sgcVar2 = this.b;
+                kc3 kc3Var2 = this.c;
+                synchronized (kc3Var2) {
+                }
+                hqc hqcVar2 = (hqc) sgcVar2.c;
+                String str2 = pmc.a;
+                r94 r94Var = ((m94) hqcVar2).a;
+                zc3 zc3Var2 = r94Var.s;
+                ok R = zc3Var2.R((a67) zc3Var2.d.e);
+                zc3Var2.V(R, 1020, new ow2(R, kc3Var2, (byte) 16));
+                r94Var.S = null;
+                break;
         }
-        float M = iqcVar.N - bm.M(3.0f);
-        this.h.addRoundRect(rectF, M, M, Path.Direction.CW);
     }
 }

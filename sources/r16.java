@@ -1,27 +1,24 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public interface r16 extends b03 {
-    hj2 attachChild(kj2 kj2Var);
+public enum r16 {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(z61.class, z61.c),
+    s(Integer.class, null),
+    w(Object.class, null);
 
-    void cancel(CancellationException cancellationException);
+    public final Class a;
 
-    CancellationException getCancellationException();
-
-    fha getChildren();
-
-    ds3 invokeOnCompletion(sv4 sv4Var);
-
-    ds3 invokeOnCompletion(boolean z, boolean z2, sv4 sv4Var);
-
-    boolean isActive();
-
-    boolean isCancelled();
-
-    Object join(qz2 qz2Var);
-
-    boolean start();
+    r16(Class cls, Serializable serializable) {
+        this.a = cls;
+    }
 }

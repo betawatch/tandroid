@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class hcf implements fz7 {
-    public static final hcf a = new hcf();
+public final class hcf {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final cvf e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)));
-    }
-
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public /* synthetic */ hcf(h8f h8fVar) {
+        this.a = h8fVar.a;
+        this.b = h8fVar.b;
+        this.c = h8fVar.c;
+        this.d = h8fVar.d;
+        this.e = (cvf) h8fVar.k;
+        this.f = h8fVar.e;
+        this.g = h8fVar.f;
+        this.h = h8fVar.g;
+        this.i = h8fVar.h;
+        this.j = h8fVar.i;
+        this.k = h8fVar.j;
     }
 }

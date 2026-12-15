@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class oae implements fz7 {
-    public static final oae a = new oae();
+public interface oae {
+    Object a();
 
-    static {
-        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)), 3)));
-    }
+    void b(Object obj);
 
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, oqd oqdVar);
+
+    void d(pyd pydVar, pyd pydVar2);
+
+    int e(pyd pydVar);
+
+    boolean f(pyd pydVar, pyd pydVar2);
+
+    boolean g(Object obj);
 }

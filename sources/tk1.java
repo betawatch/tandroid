@@ -12,7 +12,7 @@ import java.text.DecimalFormatSymbols;
 import java.util.Locale;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class tk1 extends LinearLayout {
     public final LinearLayout a;
@@ -22,7 +22,7 @@ public final class tk1 extends LinearLayout {
     public final TextView e;
     public final DecimalFormat f;
 
-    public tk1(Context context, yxb yxbVar) {
+    public tk1(Context context, ayb aybVar) {
         super(context);
         this.b = new LinearLayout[2];
         this.c = new an[2];
@@ -31,26 +31,26 @@ public final class tk1 extends LinearLayout {
         LinearLayout linearLayout = new LinearLayout(context);
         this.a = linearLayout;
         linearLayout.setOrientation(1);
-        addView(linearLayout, h3f.k(22.0f, 9.0f, 22.0f, 0.0f, -1, -2));
+        addView(linearLayout, j3f.k(22.0f, 9.0f, 22.0f, 0.0f, -1, -2));
         for (int i = 0; i < 2; i++) {
             this.b[i] = new LinearLayout(context);
             this.b[i].setOrientation(0);
-            this.a.addView(this.b[i], h3f.p(-1, -2, 1.0f, rv7.D1));
+            this.a.addView(this.b[i], j3f.p(-1, -2, 1.0f, sv7.D1));
             this.c[i] = new an(context);
             this.c[i].setTypeface(bm.o());
             this.c[i].setTextSize(1, 16.0f);
-            ezb.X(this.c[i], cyb.A6, yxbVar);
-            this.b[i].addView(this.c[i], h3f.t(-2, -2, 80, 0, 0, 5, 0));
+            gzb.X(this.c[i], eyb.A6, aybVar);
+            this.b[i].addView(this.c[i], j3f.t(-2, -2, 80, 0, 0, 5, 0));
             this.d[i] = new an(context);
             this.d[i].setTextSize(1, 11.5f);
-            ezb.X(this.d[i], cyb.s6, yxbVar);
-            this.b[i].addView(this.d[i], h3f.r(-2, -2, 80));
+            gzb.X(this.d[i], eyb.s6, aybVar);
+            this.b[i].addView(this.d[i], j3f.r(-2, -2, 80));
         }
         TextView textView = new TextView(context);
         this.e = textView;
         textView.setTextSize(1, 13.0f);
-        ezb.X(textView, cyb.s6, yxbVar);
-        addView(textView, h3f.t(-1, -2, 55, 22, 5, 22, 9));
+        gzb.X(textView, eyb.s6, aybVar);
+        addView(textView, j3f.t(-1, -2, 55, 22, 5, 22, 9));
         DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
         decimalFormatSymbols.setDecimalSeparator('.');
         DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
@@ -84,7 +84,7 @@ public final class tk1 extends LinearLayout {
             if (i2 == 0 && !sk1Var.a) {
                 linearLayoutArr[i2].setVisibility(8);
             } else if (i2 != 1 || sk1Var.g) {
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(io4.o(str, " "));
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(jo4.o(str, " "));
                 boolean equalsIgnoreCase = "TON".equalsIgnoreCase(str);
                 TextView[] textViewArr = this.c;
                 if (equalsIgnoreCase) {
@@ -92,7 +92,7 @@ public final class tk1 extends LinearLayout {
                     int indexOf2 = format.indexOf(46);
                     i = i2;
                     if (indexOf2 >= 0) {
-                        spannableStringBuilder.append((CharSequence) hi6.E((long) Math.floor(sk1Var.d / 1.0E9d), ' '));
+                        spannableStringBuilder.append((CharSequence) ii6.E((long) Math.floor(sk1Var.d / 1.0E9d), ' '));
                         spannableStringBuilder.append((CharSequence) format.substring(indexOf2));
                     } else {
                         spannableStringBuilder.append((CharSequence) format);
@@ -102,11 +102,11 @@ public final class tk1 extends LinearLayout {
                     i = i2;
                     if ("XTR".equalsIgnoreCase(str)) {
                         if (i == 0) {
-                            spannableStringBuilder.append((CharSequence) hi6.E(sk1Var.d, ' '));
+                            spannableStringBuilder.append((CharSequence) ii6.E(sk1Var.d, ' '));
                         } else {
-                            spannableStringBuilder.append((CharSequence) j9b.I0(sk1Var.i, 0.8f, ' '));
+                            spannableStringBuilder.append((CharSequence) k9b.I0(sk1Var.i, 0.8f, ' '));
                         }
-                        spannableStringBuilder = j9b.c1(false, spannableStringBuilder, 0.7f, null);
+                        spannableStringBuilder = k9b.c1(false, spannableStringBuilder, 0.7f, null);
                     } else {
                         spannableStringBuilder.append((CharSequence) Long.toString(sk1Var.d));
                     }

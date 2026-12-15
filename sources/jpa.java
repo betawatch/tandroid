@@ -1,30 +1,72 @@
 // default package
 
-import android.content.Context;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class jpa extends nsa {
-    public final /* synthetic */ qsa H;
+public final /* synthetic */ class jpa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ de[] b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jpa(qsa qsaVar, Context context) {
-        super(qsaVar, context, 0, true);
-        this.H = qsaVar;
+    public /* synthetic */ jpa(de[] deVarArr, int i, int i2, byte b) {
+        this.a = b;
+        this.b = deVarArr;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // nsa, ig9
-    public final void f() {
-        super.f();
-        qsa qsaVar = this.H;
-        kra R = qsaVar.R(9);
-        if (R != null && R.n.getVisibility() == 0) {
-            qsaVar.i0.f();
-        }
-        if (R != null) {
-            fqa fqaVar = R.w;
-            ufb ufbVar = this.s;
-            fqaVar.e(ufbVar != null && (ufbVar.k() || (qsaVar.f0() && this.s.g() > 0)), true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        final int i = this.d;
+        final int i2 = this.c;
+        de[] deVarArr = this.b;
+        final byte b2 = 0;
+        switch (b) {
+            case 0:
+                de deVar = deVarArr[0];
+                if (deVar != null) {
+                    deVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: ooa
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (b2) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                            }
+                        }
+                    });
+                    deVarArr[0].show();
+                    break;
+                }
+                break;
+            default:
+                de deVar2 = deVarArr[0];
+                if (deVar2 != null) {
+                    final byte b3 = 1;
+                    deVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: ooa
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (b3) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                            }
+                        }
+                    });
+                    deVarArr[0].show();
+                    break;
+                }
+                break;
         }
     }
 }

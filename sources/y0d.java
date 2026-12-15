@@ -1,153 +1,37 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PathMeasure;
-import android.graphics.RectF;
 import android.view.View;
-import android.view.animation.LinearInterpolator;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class y0d extends View {
-    public ValueAnimator E;
-    public final Paint a;
-    private final Path b;
-    public final PathMeasure c;
-    public final String d;
-    public final RectF e;
-    public final float[] f;
-    public final float[] h;
-    public String n;
-    public float[] r;
-    public float s;
-    public float w;
-    public float x;
-    public float y;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class y0d extends w1d {
+    public final /* synthetic */ k1d m0;
 
-    public y0d(Context context, String str) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y0d(k1d k1dVar, Context context) {
         super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
-        this.c = new PathMeasure();
-        this.e = new RectF();
-        this.f = new float[2];
-        this.h = new float[2];
-        this.d = i1d.o0(str.toUpperCase().replace('_', ' ').replace('-', ' ')).concat("   ·   ");
-        paint.setColor(-16747826);
-        paint.setTextSize(bm.M(12.0f));
-        paint.setTypeface(bm.q1("fonts/rmono.ttf"));
+        this.m0 = k1dVar;
     }
 
-    public final void a() {
-        if (!isAttachedToWindow() || this.x <= 0.0f) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, 0);
+        k1d k1dVar = this.m0;
+        if (k1dVar.r <= 0 || getMeasuredHeight() <= k1dVar.r) {
             return;
         }
-        ValueAnimator valueAnimator = this.E;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, this.x);
-        this.E = ofFloat;
-        ofFloat.setDuration(Math.max(1L, (long) ((this.x / bm.M(24.0f)) * 1000.0f)));
-        this.E.setInterpolator(new LinearInterpolator());
-        this.E.setRepeatCount(-1);
-        this.E.addUpdateListener(new tjb(this, (byte) 23));
-        this.E.start();
+        int paddingRight = getPaddingRight() + getPaddingLeft();
+        int paddingBottom = getPaddingBottom() + getPaddingTop();
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, k1dVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), TLObject.FLAG_30), 0);
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        ValueAnimator valueAnimator = this.E;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.E = null;
-        }
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        if (this.r == null || this.w <= 0.0f || this.x <= 0.0f) {
-            return;
-        }
-        int i = 0;
-        float f = 0.0f;
-        while (i < this.n.length()) {
-            float f2 = this.r[i] * this.s;
-            float f3 = ((f2 / 2.0f) + f) - this.y;
-            float f4 = this.w;
-            float f5 = f3 % f4;
-            if (f5 < 0.0f) {
-                f5 += f4;
-            }
-            if (this.n.charAt(i) != ' ') {
-                PathMeasure pathMeasure = this.c;
-                float[] fArr = this.f;
-                if (pathMeasure.getPosTan(f5, fArr, this.h)) {
-                    canvas.save();
-                    canvas.translate(fArr[0], fArr[1]);
-                    canvas.rotate((float) Math.toDegrees(Math.atan2(r7[1], r7[0])));
-                    canvas2 = canvas;
-                    canvas2.drawText(this.n, i, i + 1, (-this.r[i]) / 2.0f, bm.M(3.0f), this.a);
-                    canvas2.restore();
-                    f += f2;
-                    i++;
-                    canvas = canvas2;
-                }
-            }
-            canvas2 = canvas;
-            f += f2;
-            i++;
-            canvas = canvas2;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        float M = bm.M(12.0f) + bm.M(266.0f);
-        RectF rectF = this.e;
-        rectF.set(((i - bm.M(212.0f)) / 2.0f) - bm.M(12.0f), bm.M(22.0f) - bm.M(12.0f), ((bm.M(212.0f) + i) / 2.0f) + bm.M(12.0f), M);
-        this.b.reset();
-        this.b.addRoundRect(rectF, bm.M(32.0f), bm.M(32.0f), Path.Direction.CW);
-        Path path = this.b;
-        PathMeasure pathMeasure = this.c;
-        pathMeasure.setPath(path, true);
-        this.w = pathMeasure.getLength();
-        Paint paint = this.a;
-        String str = this.d;
-        int max = Math.max(1, Math.round(this.w / paint.measureText(str)));
-        StringBuilder sb = new StringBuilder(str.length() * max);
-        int i5 = 0;
-        for (int i6 = 0; i6 < max; i6++) {
-            sb.append(str);
-        }
-        String sb2 = sb.toString();
-        this.n = sb2;
-        this.r = new float[sb2.length()];
-        float f = 0.0f;
-        while (i5 < this.n.length()) {
-            int i7 = i5 + 1;
-            this.r[i5] = paint.measureText(this.n, i5, i7);
-            f += this.r[i5];
-            i5 = i7;
-        }
-        float f2 = this.w;
-        this.s = f2 / f;
-        this.x = f2 / max;
-        a();
+    @Override // w1d
+    public final void setStickerStyle(float[] fArr) {
+        super.setStickerStyle(fArr);
+        k1d k1dVar = this.m0;
+        k1dVar.d1(k1dVar.F0);
+        k1dVar.e1(fArr);
     }
 }

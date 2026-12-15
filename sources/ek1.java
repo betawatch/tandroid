@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ek1 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -16,9 +16,9 @@ public final /* synthetic */ class ek1 implements RequestDelegate {
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ ek1(hz3 hz3Var, boolean z, TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults, String str) {
+    public /* synthetic */ ek1(iz3 iz3Var, boolean z, TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults, String str) {
         this.a = (byte) 4;
-        this.c = hz3Var;
+        this.c = iz3Var;
         this.b = z;
         this.d = tL_messages_getInlineBotResults;
         this.e = str;
@@ -32,36 +32,36 @@ public final /* synthetic */ class ek1 implements RequestDelegate {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                bm.f3(new xfa((KeyEvent.Callback) obj3, tL_error, obj, obj2, this.b, tLObject, (byte) 2));
+                bm.f3(new yfa((KeyEvent.Callback) obj3, tL_error, obj, obj2, this.b, tLObject, (byte) 2));
                 break;
             case 1:
-                bm.f3(new ih7(obj3, obj, (Object) tLObject, obj2, this.b, (byte) 7));
+                bm.f3(new jh7(obj3, obj, (Object) tLObject, obj2, this.b, (byte) 7));
                 break;
             case 2:
-                bm.f3(new xfa((rb2) obj3, (TLRPC.TL_channels_toggleUsername) obj, tLObject, (TLRPC.TL_username) obj2, this.b, tL_error));
+                bm.f3(new yfa((rb2) obj3, (TLRPC.TL_channels_toggleUsername) obj, tLObject, (TLRPC.TL_username) obj2, this.b, tL_error));
                 break;
             case 3:
-                bm.f3(new xfa((c43) obj3, tLObject, (o61) obj, this.b, (HashSet) obj2, tL_error));
+                bm.f3(new yfa((c43) obj3, tLObject, (o61) obj, this.b, (HashSet) obj2, tL_error));
                 break;
             case 4:
-                bm.f3(new ih7(obj3, (Object) tLObject, this.b, obj, obj2, (byte) 11));
+                bm.f3(new jh7(obj3, (Object) tLObject, this.b, obj, obj2, (byte) 11));
                 break;
             case 5:
-                bm.f3(new ih7(obj3, obj, this.b, obj2, (Object) tLObject, (byte) 12));
+                bm.f3(new jh7(obj3, obj, this.b, obj2, (Object) tLObject, (byte) 12));
                 break;
             case 6:
-                bm.f3(new ih7(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 13));
+                bm.f3(new jh7(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 13));
                 break;
             default:
-                bm.f3(new xfa((KeyEvent.Callback) obj3, tL_error, obj2, obj, this.b, tLObject, (byte) 14));
+                bm.f3(new yfa((KeyEvent.Callback) obj3, tL_error, obj2, obj, this.b, tLObject, (byte) 14));
                 break;
         }
     }
 
-    public /* synthetic */ ek1(s4b s4bVar, wa5 wa5Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
+    public /* synthetic */ ek1(t4b t4bVar, xa5 xa5Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
         this.a = (byte) 7;
-        this.c = s4bVar;
-        this.e = wa5Var;
+        this.c = t4bVar;
+        this.e = xa5Var;
         this.d = twoStepVerificationActivity;
         this.b = z;
     }

@@ -1,16 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class rr3 {
-    public final boolean a;
-    public final Runnable b;
-    public final long c;
+import android.os.Handler;
+import android.os.Message;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public rr3(int i, long j, Runnable runnable) {
-        this.a = i;
-        this.b = runnable;
-        this.c = j;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class rr3 implements Handler.Callback {
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        return true;
     }
 }

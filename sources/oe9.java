@@ -1,39 +1,24 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class oe9 extends fic {
-    public static final /* synthetic */ int b = 0;
+public final class oe9 extends yjc {
+    public final /* synthetic */ int o3;
 
-    static {
-        fic.h(new oe9());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oe9(e eVar, ne9 ne9Var, int i) {
+        super(eVar, ne9Var, null, null);
+        this.o3 = i;
     }
 
-    @Override // fic
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
-        kc7 kc7Var = (kc7) view;
-        kc7Var.a((TLObject) gicVar.H, gicVar.A, true);
-        kc7Var.setOnClickListener(gicVar.E);
-    }
-
-    @Override // fic
-    public final boolean c(gic gicVar, gic gicVar2) {
-        return gicVar.C == gicVar2.C;
-    }
-
-    @Override // fic
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        kc7 kc7Var = new kc7(context);
-        kc7Var.setBackground(cyb.K0(false));
-        return kc7Var;
-    }
-
-    @Override // fic
-    public final boolean e(gic gicVar, gic gicVar2) {
-        return gicVar.C == gicVar2.C;
+    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(bm.M(220.0f), View.MeasureSpec.getSize(i));
+        View.MeasureSpec.getSize(i2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(o4f.b(this.o3, 1, 5) * 48), TLObject.FLAG_30));
     }
 }

@@ -1,59 +1,76 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class qh8 extends dg9 {
-    public final Paint g3;
-    public final Paint h3;
-    public boolean i3;
-    public boolean j3;
-    public final gn k3;
-    public final gn l3;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class qh8 extends View {
+    public boolean E;
+    public long F;
+    public float G;
+    public float H;
+    public float I;
+    public j38 J;
+    public TextPaint a;
+    public TextPaint b;
+    public StaticLayout c;
+    public float d;
+    public float e;
+    public StaticLayout f;
+    public float h;
+    public float n;
+    public boolean r;
+    public gn s;
+    public boolean w;
+    public sh8 x;
+    public gkb y;
 
-    public qh8(Context context) {
-        super(context, null);
-        Paint paint = new Paint(1);
-        this.g3 = paint;
-        Paint paint2 = new Paint(1);
-        this.h3 = paint2;
-        this.k3 = new gn(this);
-        this.l3 = new gn(this);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(8.0f), new int[]{-16777216, 0}, new float[]{0.0f, 1.0f}, tileMode));
-        paint2.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(8.0f), new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, tileMode));
-    }
-
-    @Override // dg9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int e = (int) (this.k3.e(false, this.i3 ? 1.0f : 0.0f) * 255.0f);
-        Paint paint = this.g3;
-        paint.setAlpha(e);
-        canvas.drawRect(0.0f, 0.0f, getWidth(), bm.M(8.0f), paint);
-        int e2 = (int) (this.l3.e(false, this.j3 ? 1.0f : 0.0f) * 255.0f);
-        Paint paint2 = this.h3;
-        paint2.setAlpha(e2);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float d = this.s.d(this.r);
+        if (d <= 0.0f || this.c == null || this.f == null) {
+            return;
+        }
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (d * 255.0f), 31);
         canvas.save();
-        canvas.translate(0.0f, getHeight() - bm.M(8.0f));
-        canvas.drawRect(0.0f, 0.0f, getWidth(), bm.M(8.0f), paint2);
+        canvas.translate(((getWidth() - this.d) / 2.0f) - this.e, getHeight() * 0.22f);
+        this.c.draw(canvas);
+        canvas.restore();
+        canvas.save();
+        canvas.translate(((getWidth() - this.h) / 2.0f) - this.n, (getHeight() * 0.22f) + bm.M(60.0f));
+        this.f.draw(canvas);
+        canvas.restore();
         canvas.restore();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void p0(int i) {
-        boolean canScrollVertically = canScrollVertically(-1);
-        boolean canScrollVertically2 = canScrollVertically(1);
-        if (canScrollVertically == this.i3 && canScrollVertically2 == this.j3) {
-            return;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        TextPaint textPaint = this.a;
+        textPaint.setColor(-1);
+        textPaint.setShadowLayer(bm.M(8.0f), 0.0f, 0.0f, 805306368);
+        textPaint.setTextSize(bm.M(34.0f));
+        TextPaint textPaint2 = this.b;
+        textPaint2.setColor(-1);
+        textPaint2.setShadowLayer(bm.M(12.0f), 0.0f, 0.0f, 805306368);
+        textPaint2.setTextSize(bm.M(58.0f));
+        if (this.c == null) {
+            StaticLayout staticLayout = new StaticLayout(ii6.M0(2131751085, null), textPaint, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            this.d = staticLayout.getLineCount() > 0 ? this.c.getLineWidth(0) : 0.0f;
+            this.e = this.c.getLineCount() > 0 ? this.c.getLineLeft(0) : 0.0f;
         }
-        this.i3 = canScrollVertically;
-        this.j3 = canScrollVertically2;
-        invalidate();
+    }
+
+    public void setAllowTouch(boolean z) {
+        this.w = z;
+    }
+
+    public void setFilterView(sh8 sh8Var) {
+        this.x = sh8Var;
     }
 }

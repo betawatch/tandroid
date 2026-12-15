@@ -3,36 +3,36 @@
 import android.view.View;
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fq2 implements vmc, wmc, vz7, ql7 {
+public final /* synthetic */ class fq2 implements xmc, ymc, wz7, rl7 {
     public final /* synthetic */ iq2 a;
 
     public /* synthetic */ fq2(iq2 iq2Var) {
         this.a = iq2Var;
     }
 
-    @Override // wmc
-    public final Boolean i(gic gicVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.e0(gicVar, view));
+    @Override // ymc
+    public final Boolean i(iic iicVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.e0(iicVar, view));
     }
 
-    @Override // vmc
+    @Override // xmc
     public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.d0((gic) obj);
+        this.a.d0((iic) obj);
     }
 
-    @Override // ql7
+    @Override // rl7
     public final void n(boolean z) {
         iq2 iq2Var = this.a;
         iq2Var.finishFragment();
-        iq2Var.getNotificationCenter().k(rv7.L2, Long.valueOf(-iq2Var.c), null, iq2Var.J, Boolean.valueOf(z));
+        iq2Var.getNotificationCenter().k(sv7.L2, Long.valueOf(-iq2Var.c), null, iq2Var.J, Boolean.valueOf(z));
     }
 
-    @Override // vz7
-    public final ndd r1(View view, ndd nddVar) {
-        uw5 f = nddVar.a.f(519);
+    @Override // wz7
+    public final pdd r1(View view, pdd pddVar) {
+        vw5 f = pddVar.a.f(519);
         this.a.e.setPadding(0, f.b, 0, f.d);
-        return ndd.b;
+        return pdd.b;
     }
 }

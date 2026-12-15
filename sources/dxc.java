@@ -1,186 +1,168 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.WindowInsets;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import org.telegram.messenger.voip.OrientationHelper;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class dxc extends View {
-    public boolean E;
-    public boolean F;
-    public int G;
-    public boolean H;
-    public final stc I;
-    public final Paint J;
-    public final Rect K;
-    public final boolean L;
-    public final syc[] a;
-    public final syc[] b;
-    public ValueAnimator c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
-    public int y;
+public abstract class dxc extends FrameLayout {
+    public Activity a;
+    public boolean b;
+    public qo c;
+    public VelocityTracker d;
+    public boolean e;
+    public boolean f;
+    public float h;
+    public float n;
+    public boolean r;
 
-    public dxc(Activity activity, TLRPC.User user, stc stcVar) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.J = paint;
-        this.K = new Rect();
-        boolean e = ye6.e(512);
-        this.L = e;
-        this.I = stcVar;
-        if (e) {
-            this.a = new syc[]{new syc(user, this, bm.M(32.0f)), new syc(user, this, bm.M(28.0f)), new syc(user, this, bm.M(35.0f)), new syc(user, this, bm.M(28.0f)), new syc(user, this, bm.M(26.0f))};
-            this.b = new syc[]{new syc(user, this, bm.M(32.0f)), new syc(user, this, bm.M(28.0f)), new syc(user, this, bm.M(35.0f)), new syc(user, this, bm.M(28.0f)), new syc(user, this, bm.M(26.0f))};
-            stcVar.a(this);
-            setLayerType(2, null);
-            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        }
+    public static WindowManager.LayoutParams a() {
+        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+        layoutParams.height = -1;
+        layoutParams.format = -2;
+        layoutParams.width = -1;
+        layoutParams.gravity = 51;
+        layoutParams.type = 99;
+        layoutParams.screenOrientation = 1;
+        bm.m(layoutParams);
+        layoutParams.flags = -2144665216;
+        return layoutParams;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.L) {
-            for (syc sycVar : this.a) {
-                om omVar = sycVar.a;
-                if (omVar != null) {
-                    omVar.a();
-                    ValueAnimator valueAnimator = sycVar.b;
-                    if (valueAnimator != null) {
-                        valueAnimator.start();
-                    }
-                }
-            }
-            for (syc sycVar2 : this.b) {
-                om omVar2 = sycVar2.a;
-                if (omVar2 != null) {
-                    omVar2.a();
-                    ValueAnimator valueAnimator2 = sycVar2.b;
-                    if (valueAnimator2 != null) {
-                        valueAnimator2.start();
-                    }
-                }
-            }
-        }
+    public final void b() {
+        c(330L);
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        if (this.L) {
-            for (syc sycVar : this.a) {
-                om omVar = sycVar.a;
-                if (omVar != null) {
-                    ValueAnimator valueAnimator = sycVar.b;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                        sycVar.b = null;
-                    }
-                    omVar.b();
-                }
-            }
-            for (syc sycVar2 : this.b) {
-                om omVar2 = sycVar2.a;
-                if (omVar2 != null) {
-                    ValueAnimator valueAnimator2 = sycVar2.b;
-                    if (valueAnimator2 != null) {
-                        valueAnimator2.cancel();
-                        sycVar2.b = null;
-                    }
-                    omVar2.b();
-                }
-            }
-            ValueAnimator valueAnimator3 = this.c;
-            if (valueAnimator3 != null) {
-                valueAnimator3.cancel();
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (!this.L || this.H) {
+    public final void c(long j) {
+        if (this.f) {
             return;
         }
-        int width = getWidth();
-        int height = getHeight();
-        Rect rect = this.K;
-        rect.set(0, 0, width, height);
-        float x = getX();
-        float y = getY();
-        stc stcVar = this.I;
-        stcVar.d(x, y);
-        int measuredWidth = getMeasuredWidth() / 2;
-        syc[] sycVarArr = this.a;
-        sycVarArr[0].b((measuredWidth - bm.M(120.0f)) - this.d, bm.M(120.0f) - this.r);
-        sycVarArr[1].b((measuredWidth - bm.M(180.0f)) - this.e, bm.M(150.0f) - this.s);
-        sycVarArr[2].b((measuredWidth - bm.M(150.0f)) - this.f, bm.M(185.0f) - this.w);
-        sycVarArr[3].b((measuredWidth - bm.M(176.0f)) - this.h, bm.M(240.0f) - this.x);
-        sycVarArr[4].b((measuredWidth - bm.M(130.0f)) - this.n, bm.M(265.0f) - this.y);
-        for (syc sycVar : sycVarArr) {
-            sycVar.a(canvas);
+        this.f = true;
+        byte b = 0;
+        if (yuc.m1 != null) {
+            if (VoIPService.getSharedInstance() != null) {
+                int measuredHeight = yuc.m1.u0.getMeasuredHeight();
+                if (yuc.m1.D0 && !VoIPService.getSharedInstance().isConverting()) {
+                    yuc yucVar = yuc.m1;
+                    pvc.f(yucVar.b, yucVar.a, yucVar.u0.getMeasuredWidth(), measuredHeight, 0);
+                    WindowInsets windowInsets = yuc.m1.r0;
+                    if (windowInsets != null) {
+                        pvc.W = windowInsets.getSystemWindowInsetTop();
+                        yuc.m1.r0.getSystemWindowInsetBottom();
+                    }
+                }
+            }
+            yuc.m1.d0.d.e();
+            yuc.m1.e0.d.e();
+            yuc.m1.c0.e();
+            yuc.m1.b();
         }
-        syc[] sycVarArr2 = this.b;
-        sycVarArr2[0].b(bm.M(50.0f) + measuredWidth + this.d, bm.M(120.0f) - this.r);
-        sycVarArr2[1].b(bm.M(110.0f) + measuredWidth + this.e, bm.M(150.0f) - this.s);
-        sycVarArr2[2].b(bm.M(80.0f) + measuredWidth + this.f, bm.M(185.0f) - this.w);
-        sycVarArr2[3].b(bm.M(106.0f) + measuredWidth + this.h, bm.M(240.0f) - this.x);
-        sycVarArr2[4].b(bm.M(60.0f) + measuredWidth + this.n, bm.M(265.0f) - this.y);
-        for (syc sycVar2 : sycVarArr2) {
-            sycVar2.a(canvas);
+        yuc.m1 = null;
+        qvc.b();
+        if (this.b) {
+            try {
+                ((WindowManager) this.a.getSystemService("window")).removeView(this);
+            } catch (Exception unused) {
+            }
+        } else {
+            this.c.d();
+            animate().translationY(getMeasuredHeight()).alpha(0.0f).setListener(new cxc(this, b)).setDuration(j).setInterpolator(f73.f).start();
         }
-        int alpha = stcVar.b().getAlpha();
-        Paint paint = this.J;
-        paint.setAlpha(rv7.d4);
-        canvas.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint, 31);
-        stcVar.b().setAlpha(rv7.d4);
-        canvas.drawRect(rect, stcVar.b());
-        stcVar.b().setAlpha(alpha);
-        if (stcVar.e) {
-            int alpha2 = ((Paint) stcVar.d.a).getAlpha();
-            ((Paint) stcVar.d.a).setAlpha(rv7.d4);
-            canvas.drawRect(rect, (Paint) stcVar.d.a);
-            ((Paint) stcVar.d.a).setAlpha(alpha2);
+    }
+
+    public final void d() {
+        if (getParent() != null) {
+            bm.N3(this.a);
+            WindowManager windowManager = (WindowManager) this.a.getSystemService("window");
+            setVisibility(8);
+            windowManager.removeView(this);
+            OrientationHelper.cameraRotationDisabled = false;
         }
-        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return onTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (this.e) {
+            return;
+        }
+        this.e = true;
+        if (this.b) {
+            return;
+        }
+        setTranslationY(getMeasuredHeight());
+        setAlpha(0.0f);
+        animate().translationY(0.0f).alpha(1.0f).setDuration(330L).setInterpolator(f73.f).start();
     }
 
     @Override // android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.L) {
-            for (syc sycVar : this.a) {
-                int measuredWidth = getMeasuredWidth();
-                getMeasuredHeight();
-                sycVar.o = measuredWidth;
-                sycVar.k.invalidate();
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.b) {
+            if (motionEvent.getAction() == 0) {
+                this.h = motionEvent.getX();
+                this.n = motionEvent.getY();
+                VelocityTracker velocityTracker = this.d;
+                if (velocityTracker == null) {
+                    velocityTracker = VelocityTracker.obtain();
+                    this.d = velocityTracker;
+                }
+                velocityTracker.clear();
+                return false;
             }
-            for (syc sycVar2 : this.b) {
-                int measuredWidth2 = getMeasuredWidth();
-                getMeasuredHeight();
-                sycVar2.o = measuredWidth2;
-                sycVar2.k.invalidate();
+            if (motionEvent.getAction() == 2) {
+                float x = motionEvent.getX() - this.h;
+                float y = motionEvent.getY() - this.n;
+                if (!this.r && Math.abs(y) > bm.c1(true, 0.4f) && Math.abs(y) / 3.0f > x) {
+                    this.n = motionEvent.getY();
+                    this.r = true;
+                    y = 0.0f;
+                }
+                if (this.r) {
+                    float f = y >= 0.0f ? y : 0.0f;
+                    VelocityTracker velocityTracker2 = this.d;
+                    if (velocityTracker2 == null) {
+                        velocityTracker2 = VelocityTracker.obtain();
+                        this.d = velocityTracker2;
+                    }
+                    velocityTracker2.addMovement(motionEvent);
+                    setTranslationY(f);
+                }
+                return this.r;
+            }
+            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                float translationY = getTranslationY();
+                VelocityTracker velocityTracker3 = this.d;
+                if (velocityTracker3 == null) {
+                    velocityTracker3 = VelocityTracker.obtain();
+                    this.d = velocityTracker3;
+                }
+                velocityTracker3.computeCurrentVelocity(1000);
+                float xVelocity = this.d.getXVelocity();
+                float yVelocity = this.d.getYVelocity();
+                if (translationY >= getMeasuredHeight() / 3.0f || (xVelocity >= 3500.0f && xVelocity >= yVelocity)) {
+                    c(Math.max((int) ((200.0f / getMeasuredHeight()) * (getMeasuredHeight() - getTranslationY())), 50));
+                } else {
+                    animate().translationY(0.0f).start();
+                }
+                this.r = false;
+                return false;
             }
         }
+        return false;
     }
 
-    public void setState(boolean z) {
-        this.H = z;
-        invalidate();
+    public void setLockOnScreen(boolean z) {
+        this.b = z;
     }
 }

@@ -1,125 +1,15 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public abstract class z3a extends HorizontalScrollView {
-    public boolean a;
-    public LinearLayout b;
-    public ValueAnimator c;
-    public boolean d;
-    public int e;
-    public ValueAnimator f;
+public interface z3a {
+    void a(float f);
 
-    public z3a(Context context) {
-        super(context);
-        this.e = -1;
-    }
+    void c(int i, boolean z);
 
-    public final void a(int i) {
-        if (this.e != i) {
-            this.e = i;
-            ValueAnimator valueAnimator = this.f;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            if (getScrollX() == i) {
-                return;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(getScrollX(), i);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new e29(this, (byte) 22));
-            this.f.setInterpolator(f73.h);
-            this.f.setDuration(250L);
-            this.f.addListener(new z09((Object) this, (byte) 11));
-            this.f.start();
-        }
-    }
+    void d();
 
-    public final void b(int i, int i2) {
-        int measuredWidth;
-        if (getChildCount() > 0) {
-            int M = bm.M(50.0f);
-            if (i < getScrollX() + M) {
-                measuredWidth = i - M;
-            } else {
-                if (i2 <= (getMeasuredWidth() - M) + getScrollX()) {
-                    return;
-                } else {
-                    measuredWidth = (i2 - getMeasuredWidth()) + M;
-                }
-            }
-            a(m4f.b(measuredWidth, 0, getChildAt(0).getMeasuredWidth() - getMeasuredWidth()));
-        }
-    }
-
-    public final void c() {
-        qm qmVar;
-        hm hmVar;
-        db9 db9Var;
-        ValueAnimator valueAnimator;
-        int childCount = this.b.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = this.b.getChildAt(i);
-            if (childAt instanceof u14) {
-                u14 u14Var = (u14) childAt;
-                boolean z = childAt.getRight() - getScrollX() > 0 && childAt.getLeft() - getScrollX() < getMeasuredWidth();
-                boolean z2 = this.d && ((valueAnimator = this.c) == null || !valueAnimator.isRunning());
-                if (!u14Var.E && z && (db9Var = u14Var.e) != null && !db9Var.l0 && !z2) {
-                    u14Var.e.P(true, 0.0f);
-                    u14Var.e.start();
-                }
-                if (u14Var.E != z) {
-                    u14Var.E = z;
-                    if (z) {
-                        u14Var.invalidate();
-                        wt8 wt8Var = u14Var.f;
-                        if (wt8Var != null) {
-                            wt8Var.invalidate();
-                        }
-                        wt8 wt8Var2 = u14Var.f;
-                        if (wt8Var2 != null && (qmVar = u14Var.x) != null && (hmVar = qmVar.k) != null) {
-                            wt8Var2.setImageReceiver(hmVar);
-                        }
-                        mf0 mf0Var = u14Var.d;
-                        if (mf0Var != null) {
-                            mf0Var.invalidate();
-                        }
-                    } else {
-                        u14Var.b();
-                    }
-                    u14Var.c();
-                }
-            }
-        }
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        c();
-    }
-
-    @Override // android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        if ((Math.abs(i2 - i4) < 2 || i2 >= getMeasuredHeight() || i2 == 0) && !this.a) {
-            requestDisallowInterceptTouchEvent(false);
-        }
-        c();
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.view.View
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 && motionEvent.getAction() != 1) {
-            motionEvent.getAction();
-        }
-        return super.onTouchEvent(motionEvent);
-    }
+    boolean o2(int i, View view);
 }

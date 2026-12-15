@@ -1,55 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class h26 extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ n26 b;
+public final /* synthetic */ class h26 implements DialogInterface.OnCancelListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k5 b;
+    public final /* synthetic */ int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h26(n26 n26Var, Context context) {
-        super(context);
-        this.b = n26Var;
+    public /* synthetic */ h26(k5 k5Var, int i, byte b) {
+        this.a = b;
+        this.b = k5Var;
+        this.c = i;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        n26 n26Var = this.b;
-        ArrayList arrayList = n26Var.o1;
-        if (n26Var.r1 == 0) {
-            int size = View.MeasureSpec.getSize(i);
-            int M = bm.M(95.0f) * arrayList.size();
-            LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) n26Var.l1.getLayoutParams();
-            if (M > size) {
-                layoutParams.width = -1;
-                layoutParams.gravity = 51;
-                if (!this.a) {
-                    TLRPC.Peer peer = n26Var.s1;
-                    if (peer != null) {
-                        arrayList.remove(peer);
-                        arrayList.add(0, n26Var.s1);
-                    }
-                    this.a = true;
-                }
-            } else {
-                layoutParams.width = -2;
-                layoutParams.gravity = 49;
-                if (!this.a) {
-                    if (n26Var.s1 != null) {
-                        int max = arrayList.size() % 2 == 0 ? Math.max(0, (arrayList.size() / 2) - 1) : arrayList.size() / 2;
-                        arrayList.remove(n26Var.s1);
-                        arrayList.add(max, n26Var.s1);
-                    }
-                    this.a = true;
-                }
-            }
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        switch (this.a) {
+            case 0:
+                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
+                break;
+            default:
+                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
+                break;
         }
-        super.onMeasure(i, i2);
     }
 }

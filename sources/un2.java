@@ -3,7 +3,7 @@
 import android.view.TextureView;
 import org.telegram.messenger.video.VideoPlayerHolderBase;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class un2 extends VideoPlayerHolderBase {
     public final /* synthetic */ byte a;
@@ -35,11 +35,11 @@ public final class un2 extends VideoPlayerHolderBase {
                 vn2Var.p.invalidate();
                 break;
             default:
-                iqc iqcVar = (iqc) obj;
-                TextureView textureView = iqcVar.K;
-                if (textureView != null && !iqcVar.G) {
+                kqc kqcVar = (kqc) obj;
+                TextureView textureView = kqcVar.K;
+                if (textureView != null && !kqcVar.G) {
                     textureView.setAlpha(0.0f);
-                    textureView.animate().alpha(1.0f).setListener(new hcb(this, (byte) 24)).setDuration(200L);
+                    textureView.animate().alpha(1.0f).setListener(new icb(this, (byte) 24)).setDuration(200L);
                     break;
                 }
                 break;
@@ -50,8 +50,8 @@ public final class un2 extends VideoPlayerHolderBase {
     public final void onStateChanged(boolean z, int i) {
         switch (this.a) {
             case 1:
-                iqc iqcVar = (iqc) this.b;
-                un2 un2Var = iqcVar.I;
+                kqc kqcVar = (kqc) this.b;
+                un2 un2Var = kqcVar.I;
                 if (un2Var != null) {
                     if (i != 4) {
                         if (i == 1) {
@@ -60,7 +60,7 @@ public final class un2 extends VideoPlayerHolderBase {
                         }
                     } else {
                         un2Var.seekTo(0L);
-                        iqcVar.I.play();
+                        kqcVar.I.play();
                         break;
                     }
                 }

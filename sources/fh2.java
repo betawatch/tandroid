@@ -5,21 +5,21 @@ import java.util.List;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class fh2 implements ResultCallback {
-    public final /* synthetic */ jzb a;
+    public final /* synthetic */ lzb a;
     public final /* synthetic */ om1 b;
 
-    public fh2(jzb jzbVar, om1 om1Var) {
-        this.a = jzbVar;
+    public fh2(lzb lzbVar, om1 om1Var) {
+        this.a = lzbVar;
         this.b = om1Var;
     }
 
     @Override // org.telegram.tgnet.ResultCallback
     public final void onComplete(Object obj) {
         om1 om1Var;
-        e24 e24Var;
+        f24 f24Var;
         Iterator it = ((List) obj).iterator();
         do {
             boolean hasNext = it.hasNext();
@@ -28,10 +28,10 @@ public final class fh2 implements ResultCallback {
                 om1Var.onComplete(null);
                 return;
             }
-            e24Var = (e24) it.next();
-        } while (!this.a.equals(e24Var.c));
-        e24Var.k();
-        om1Var.onComplete(e24Var);
+            f24Var = (f24) it.next();
+        } while (!this.a.equals(f24Var.c));
+        f24Var.k();
+        om1Var.onComplete(f24Var);
     }
 
     @Override // org.telegram.tgnet.ResultCallback

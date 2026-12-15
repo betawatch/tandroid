@@ -4,7 +4,7 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sm1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -21,7 +21,7 @@ public final /* synthetic */ class sm1 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         yd2 yd2Var;
-        ab7 messageObject;
+        bb7 messageObject;
         byte b = this.a;
         boolean z = this.c;
         gw1 gw1Var = this.b;

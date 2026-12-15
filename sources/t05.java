@@ -1,38 +1,182 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class t05 extends View {
-    public final /* synthetic */ y05 a;
+public final class t05 extends Drawable {
+    public final Paint a;
+    private final Path b;
+    public boolean c;
+    public float d;
+    public float e;
+    public ValueAnimator f;
+    public ValueAnimator g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t05(y05 y05Var, Context context) {
-        super(context);
-        this.a = y05Var;
+    public t05(int i) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        this.c = false;
+        this.d = 0.0f;
+        paint.setColor(i);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(bm.M(1.33f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int M;
-        int size = View.MeasureSpec.getSize(i);
-        Object obj = y05.N1;
-        y05 y05Var = this.a;
-        ArrayList arrayList = y05Var.j1;
-        cv cvVar = y05Var.q1;
-        int measuredHeight = cvVar.getMeasuredHeight();
-        int i3 = 0;
-        if (measuredHeight > 0) {
-            if (arrayList.isEmpty()) {
-                M = 0;
-            } else {
-                M = bm.M(44.0f) * (arrayList.size() + 1);
+    public final void a(Canvas canvas, float f, float f2, float f3) {
+        this.b.rewind();
+        float f4 = f3 * 4.0f;
+        float f5 = (f2 - f4) * f;
+        this.b.moveTo(18.25f * f, f5);
+        this.b.lineTo(27.0f * f, (f2 + f4) * f);
+        this.b.lineTo(f * 35.75f, f5);
+        canvas.drawPath(this.b, this.a);
+    }
+
+    public final void b(int i, boolean z) {
+        ValueAnimator valueAnimator;
+        float f = i == 0 ? 1.0f : 0.0f;
+        final byte b = 0;
+        final byte b2 = 1;
+        if (i != 0) {
+            boolean z2 = i == 2;
+            boolean z3 = z && this.e < 0.5f;
+            if (this.c != z2 || ((valueAnimator = this.g) != null && valueAnimator.isRunning())) {
+                this.c = z2;
+                ValueAnimator valueAnimator2 = this.g;
+                if (valueAnimator2 != null) {
+                    valueAnimator2.cancel();
+                }
+                if (z3) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z2 ? 1.0f : 0.0f);
+                    this.g = ofFloat;
+                    ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: s05
+                        public final /* synthetic */ t05 b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                        public final void onAnimationUpdate(ValueAnimator valueAnimator3) {
+                            byte b3 = b2;
+                            t05 t05Var = this.b;
+                            switch (b3) {
+                                case 0:
+                                    t05Var.e = ((Float) valueAnimator3.getAnimatedValue()).floatValue();
+                                    t05Var.invalidateSelf();
+                                    break;
+                                default:
+                                    t05Var.d = ((Float) valueAnimator3.getAnimatedValue()).floatValue();
+                                    t05Var.invalidateSelf();
+                                    break;
+                            }
+                        }
+                    });
+                    this.g.setDuration(260L);
+                    this.g.setInterpolator(f73.h);
+                    this.g.start();
+                } else {
+                    this.d = z2 ? 1.0f : 0.0f;
+                    invalidateSelf();
+                }
             }
-            i3 = Math.max(0, (((measuredHeight + y05Var.C1) - cvVar.getPaddingTop()) - M) - cvVar.getPaddingBottom());
         }
-        setMeasuredDimension(size, i3);
+        ValueAnimator valueAnimator3 = this.f;
+        if (valueAnimator3 != null) {
+            valueAnimator3.cancel();
+        }
+        if (!z) {
+            this.e = f;
+            invalidateSelf();
+            return;
+        }
+        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.e, f);
+        this.f = ofFloat2;
+        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: s05
+            public final /* synthetic */ t05 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator32) {
+                byte b3 = b;
+                t05 t05Var = this.b;
+                switch (b3) {
+                    case 0:
+                        t05Var.e = ((Float) valueAnimator32.getAnimatedValue()).floatValue();
+                        t05Var.invalidateSelf();
+                        break;
+                    default:
+                        t05Var.d = ((Float) valueAnimator32.getAnimatedValue()).floatValue();
+                        t05Var.invalidateSelf();
+                        break;
+                }
+            }
+        });
+        this.f.setDuration(220L);
+        this.f.setInterpolator(f73.h);
+        this.f.start();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float width = bounds.width() / 54.0f;
+        float f = this.e;
+        float f2 = this.d;
+        float f3 = ((1.0f - f) * f2) + f;
+        float z = jo4.z(1.0f, f2, 1.0f - f, f);
+        float f4 = 1.0f - f;
+        Paint paint = this.a;
+        int alpha = paint.getAlpha();
+        canvas.save();
+        canvas.translate(bounds.left, bounds.top);
+        if (f3 > 0.0f) {
+            paint.setAlpha(Math.round(alpha * f3));
+            a(canvas, width, bm.U1(15.5f, 27.0f, f4), -1.0f);
+        }
+        if (z > 0.0f) {
+            paint.setAlpha(Math.round(alpha * z));
+            a(canvas, width, bm.U1(38.5f, 27.0f, f4), 1.0f);
+        }
+        paint.setAlpha(alpha);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return bm.M(14.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return bm.M(14.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

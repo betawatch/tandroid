@@ -2,52 +2,81 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public final class vd8 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ef8 b;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ ff8 c;
 
-    public /* synthetic */ vd8(ef8 ef8Var, byte b) {
+    public /* synthetic */ vd8(ff8 ff8Var, boolean z, byte b) {
         this.a = b;
-        this.b = ef8Var;
+        this.c = ff8Var;
+        this.b = z;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        zd8 zd8Var;
-        Runnable runnable;
+        float hideInterfaceAlpha;
         byte b = this.a;
-        ef8 ef8Var = this.b;
+        boolean z = this.b;
+        ff8 ff8Var = this.c;
         switch (b) {
             case 0:
-                ef8Var.U2 = 0.0f;
-                ef8Var.S2.setAlpha(1.0f);
-                ef8Var.S2.setVisibility(8);
-                ef8Var.S2.k();
+                if (!z) {
+                    ff8Var.S2.setVisibility(8);
+                    ff8Var.S2.k();
+                    break;
+                }
                 break;
             default:
-                super.onAnimationEnd(animator);
-                ef8Var.o2.e();
-                ef8Var.i2 = ef8Var.P1;
-                xd8 xd8Var = ef8Var.C1;
-                if (xd8Var != null && (runnable = xd8Var.x) != null) {
-                    runnable.run();
-                    xd8Var.x = null;
+                ckb ckbVar = ff8Var.d0;
+                b6 b6Var = ff8Var.W;
+                ImageView imageView = ff8Var.V;
+                ImageView imageView2 = ff8Var.U;
+                cf8 cf8Var = ff8Var.P0;
+                ff8Var.E3 = z ? 1.0f : 0.0f;
+                cf8Var.setTranslationY((-bm.M(8.0f)) * ff8Var.E3);
+                cf8Var.setAlpha(1.0f - ff8Var.E3);
+                imageView2.setTranslationY((-bm.M(8.0f)) * ff8Var.E3);
+                imageView2.setAlpha(1.0f - ff8Var.E3);
+                imageView.setTranslationY((-bm.M(8.0f)) * ff8Var.E3);
+                imageView.setAlpha(1.0f - ff8Var.E3);
+                b6Var.setTranslationY((-bm.M(8.0f)) * ff8Var.E3);
+                b6Var.setAlpha((1.0f - ff8Var.E3) * ff8Var.F2);
+                ge8 ge8Var = ff8Var.x1;
+                if (ge8Var != null) {
+                    ge8Var.setTranslationY(bm.M(8.0f) * ff8Var.E3);
+                    ff8Var.x1.setAlpha(1.0f - ff8Var.E3);
                 }
-                if (ef8Var.l1 && !ef8Var.W1) {
-                    nmb nmbVar = ((emb) ef8Var.r1).d;
-                    if (nmbVar.y) {
-                        nmbVar.y = false;
-                        nmbVar.U();
-                    }
+                if (ckbVar != null) {
+                    ckbVar.setTranslationY((-bm.M(8.0f)) * ff8Var.E3);
+                    ckbVar.setAlpha(1.0f - ff8Var.E3);
                 }
-                if (!ef8Var.W1 && (zd8Var = ef8Var.E2) != null) {
-                    zd8Var.setVisibility(8);
+                ff8Var.l0.setAlpha(1.0f - ff8Var.E3);
+                bf8 bf8Var = ff8Var.r1;
+                float f = bf8Var != null ? ((hmb) bf8Var).d.W : 0.0f;
+                hideInterfaceAlpha = ff8Var.getHideInterfaceAlpha();
+                ge8 ge8Var2 = ff8Var.e0;
+                if (ge8Var2 != null) {
+                    ge8Var2.setAlpha((1.0f - ff8Var.E3) * (1.0f - f) * hideInterfaceAlpha);
                 }
-                ef8Var.w2 = true;
-                ef8Var.invalidate();
+                ImageView imageView3 = ff8Var.o0;
+                if (imageView3 != null) {
+                    imageView3.setAlpha((1.0f - ff8Var.E3) * (1.0f - f) * hideInterfaceAlpha);
+                }
+                ge8 ge8Var3 = ff8Var.q0;
+                if (ge8Var3 != null) {
+                    ge8Var3.setAlpha((1.0f - ff8Var.E3) * (1.0f - f) * hideInterfaceAlpha);
+                }
+                yd8 yd8Var = ff8Var.C1;
+                if (yd8Var != null) {
+                    yd8Var.setAlpha(1.0f - ff8Var.E3);
+                    ff8Var.invalidate();
+                }
+                ff8Var.D0.invalidate();
                 break;
         }
     }

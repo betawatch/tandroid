@@ -1,97 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.os.CountDownTimer;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import java.util.Date;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ge9 extends cg9 {
-    public final /* synthetic */ ke9 c;
+public final class ge9 extends CountDownTimer {
+    public final /* synthetic */ le9 a;
 
-    public ge9(ke9 ke9Var) {
-        this.c = ke9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ge9(le9 le9Var) {
+        super(Long.MAX_VALUE, 1000L);
+        this.a = le9Var;
     }
 
-    @Override // cg9
-    public final boolean D(eh9 eh9Var) {
-        return eh9Var.f == 3;
-    }
-
-    @Override // ig9
-    public final int b() {
-        return this.c.P1.size() + 3;
-    }
-
-    @Override // ig9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
+    @Override // android.os.CountDownTimer
+    public final void onTick(long j) {
+        le9 le9Var = this.a;
+        eg9 eg9Var = le9Var.j1;
+        ArrayList arrayList = le9Var.P1;
+        ArrayList arrayList2 = new ArrayList(arrayList.size());
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            TL_stories.TL_myBoost tL_myBoost = (TL_stories.TL_myBoost) obj;
+            if (tL_myBoost.cooldown_until_date > 0) {
+                arrayList2.add(tL_myBoost);
+            }
+            if (tL_myBoost.cooldown_until_date * 1000 < System.currentTimeMillis()) {
+                tL_myBoost.cooldown_until_date = 0;
+            }
         }
-        if (i != 1) {
-            return i != 2 ? 3 : 2;
-        }
-        return 1;
-    }
-
-    @Override // ig9
-    public final void t(eh9 eh9Var, int i) {
-        int i2 = eh9Var.f;
-        View view = eh9Var.a;
-        ke9 ke9Var = this.c;
-        if (i2 == 3) {
-            TL_stories.TL_myBoost tL_myBoost = (TL_stories.TL_myBoost) ke9Var.P1.get(i - 3);
-            cca ccaVar = (cca) view;
-            ccaVar.setBoost(tL_myBoost);
-            ccaVar.c(ke9Var.O1.contains(tL_myBoost), false);
+        if (arrayList2.isEmpty()) {
             return;
         }
-        if (i2 == 2) {
-            vl5 vl5Var = (vl5) view;
-            vl5Var.setTextSize(15.0f);
-            vl5Var.setPadding(0, 0, 0, bm.M(2.0f));
-            vl5Var.setText(hi6.M0(2131753282, null));
-            return;
-        }
-        if (i2 == 0) {
-            je9 je9Var = (je9) view;
-            ke9Var.S1 = je9Var;
-            TLRPC.Chat chat = ke9Var.Q1;
-            fd6 fd6Var = je9Var.e;
-            try {
-                SpannableStringBuilder V2 = bm.V2(hi6.G(xo0.b(), "BoostingReassignBoostTextPluralWithLink", chat == null ? "" : chat.title, "%3$s"));
-                SpannableStringBuilder Q2 = bm.Q2(hi6.M0(2131753307, "BoostingReassignBoostTextLink"), cyb.Rc, 2, new iy0(ke9Var, (byte) 4), null);
-                int indexOf = TextUtils.indexOf(V2, "%3$s");
-                V2.replace(indexOf, indexOf + 4, (CharSequence) Q2);
-                fd6Var.setText(V2, TextView.BufferType.EDITABLE);
-                fd6Var.post(new ji7(je9Var, indexOf, (byte) 17));
-            } catch (Exception e) {
-                bg4.g(e, true);
+        for (int i2 = 0; i2 < eg9Var.getChildCount(); i2++) {
+            View childAt = eg9Var.getChildAt(i2);
+            if (childAt instanceof dca) {
+                dca dcaVar = (dca) childAt;
+                if (arrayList2.contains(dcaVar.getBoost())) {
+                    wva wvaVar = dcaVar.e;
+                    og0 og0Var = dcaVar.d;
+                    int i3 = dcaVar.K.cooldown_until_date;
+                    if (i3 > 0) {
+                        dcaVar.setSubtitle(ii6.a0(null, null, 2131753581, dca.f((i3 * 1000) - System.currentTimeMillis())));
+                        og0Var.setAlpha(0.65f);
+                        wvaVar.setAlpha(0.65f);
+                        dcaVar.i(false, 0.3f);
+                    } else {
+                        dcaVar.setSubtitle(ii6.a0(null, null, 2131753648, ii6.D0().n0().format(new Date(dcaVar.K.expires * 1000))));
+                        if (og0Var.getAlpha() < 1.0f) {
+                            og0Var.animate().alpha(1.0f).start();
+                            wvaVar.animate().alpha(1.0f).start();
+                            dcaVar.i(true, 1.0f);
+                        } else {
+                            og0Var.setAlpha(1.0f);
+                            wvaVar.setAlpha(1.0f);
+                            dcaVar.i(false, 1.0f);
+                        }
+                    }
+                }
             }
         }
     }
 
-    @Override // ig9
-    public final eh9 x(ViewGroup viewGroup, int i) {
-        View view;
-        Context context = viewGroup.getContext();
-        ke9 ke9Var = this.c;
-        if (i == 0) {
-            je9 je9Var = new je9(context);
-            je9Var.a(ke9Var.O1, ke9Var.Q1);
-            view = je9Var;
-        } else if (i != 1) {
-            view = i != 2 ? i != 3 ? new View(context) : new cca(context, true, false, ke9Var.H0, true) : new vl5(context, 22);
-        } else {
-            int i2 = cyb.U6;
-            view = new zla(context, cyb.v0(null, i2, false), 0);
-            ezb.h(i2, null, view);
-        }
-        return d37.h(view, view, -1, -2);
+    @Override // android.os.CountDownTimer
+    public final void onFinish() {
     }
 }

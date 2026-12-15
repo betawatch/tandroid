@@ -3,21 +3,21 @@
 import java.io.Serializable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class p61 extends r28 implements Serializable {
-    public final cw4 a;
-    public final r28 b;
+public final class p61 extends s28 implements Serializable {
+    public final dw4 a;
+    public final s28 b;
 
-    public p61(cw4 cw4Var, r28 r28Var) {
-        this.a = cw4Var;
-        this.b = r28Var;
+    public p61(dw4 dw4Var, s28 s28Var) {
+        this.a = dw4Var;
+        this.b = s28Var;
     }
 
     @Override // java.util.Comparator
     public final int compare(Object obj, Object obj2) {
-        cw4 cw4Var = this.a;
-        return this.b.compare(cw4Var.apply(obj), cw4Var.apply(obj2));
+        dw4 dw4Var = this.a;
+        return this.b.compare(dw4Var.apply(obj), dw4Var.apply(obj2));
     }
 
     @Override // java.util.Comparator

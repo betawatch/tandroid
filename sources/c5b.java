@@ -1,31 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class c5b {
-    public aj7 a;
-    public yxb b;
-    public int c;
-    public int d;
-    public float e;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
 
-    public final void a(aj7 aj7Var) {
-        this.a = aj7Var;
-        if (aj7Var == null) {
-            this.c = cyb.u0(cyb.u8, this.b);
-            this.d = cyb.u0(cyb.m8, this.b);
-            this.c = hp2.f(this.e, this.c, 603979776);
-            this.d = hp2.f(this.e, this.d, -1);
-            return;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class c5b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f5b b;
+
+    public /* synthetic */ c5b(f5b f5bVar, byte b) {
+        this.a = b;
+        this.b = f5bVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        f5b f5bVar = this.b;
+        switch (b) {
+            case 0:
+                f5bVar.invalidate();
+                bm.f3(new c5b(f5bVar, (byte) 1));
+                break;
+            default:
+                e5b e5bVar = f5bVar.e;
+                if (e5bVar != null) {
+                    f5bVar.getVisibilityFactor();
+                    ProfileActivity profileActivity = ((xx8) e5bVar).b;
+                    RectF rectF = ProfileActivity.s7;
+                    profileActivity.r.setTranslationX(profileActivity.q2(profileActivity.U6, profileActivity.W6));
+                    profileActivity.r.setTranslationY(profileActivity.r2(profileActivity.X6));
+                    break;
+                }
+                break;
         }
-        int c = aj7Var.c(cyb.I.o());
-        int d = aj7Var.d(cyb.I.o());
-        yxb yxbVar = this.b;
-        int f = hp2.f(0.75f, d, c);
-        int u0 = bm.B(f) > 0.721f ? cyb.u0(cyb.p6, yxbVar) : cyb.a(0.08f, -0.08f, f);
-        this.c = u0;
-        this.d = bm.B(u0) > 0.721f ? -16777216 : -1;
-        this.c = hp2.f(this.e, this.c, 603979776);
-        this.d = hp2.f(this.e, this.d, -1);
     }
 }

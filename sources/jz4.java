@@ -1,9 +1,51 @@
 // default package
 
-import android.view.GestureDetector;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public abstract class jz4 extends GestureDetector.SimpleOnGestureListener {
-    public abstract boolean a();
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class jz4 {
+    public static final int w = ViewConfiguration.getTapTimeout();
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final kz4 f;
+    public final kz4 g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public MotionEvent m;
+    public MotionEvent n;
+    public boolean o;
+    public float p;
+    public float q;
+    public float r;
+    public float s;
+    public boolean t;
+    public VelocityTracker v;
+    public long u = ViewConfiguration.getLongPressTimeout();
+    public final d1 e = new d1(this, (byte) 5);
+
+    public jz4(Context context, kz4 kz4Var) {
+        this.f = kz4Var;
+        this.g = kz4Var;
+        if (context == null) {
+            hi6.j("Context must not be null");
+            throw null;
+        }
+        this.t = true;
+        ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
+        int scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
+        int scaledDoubleTapSlop = viewConfiguration.getScaledDoubleTapSlop();
+        this.c = viewConfiguration.getScaledMinimumFlingVelocity();
+        this.d = viewConfiguration.getScaledMaximumFlingVelocity();
+        this.a = scaledTouchSlop * scaledTouchSlop;
+        this.b = scaledDoubleTapSlop * scaledDoubleTapSlop;
+    }
 }

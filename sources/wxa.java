@@ -1,195 +1,241 @@
 // default package
 
-import java.math.RoundingMode;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class wxa implements w30 {
-    public float b;
-    public float c;
-    public s30 d;
-    public s30 e;
-    public s30 f;
-    public s30 g;
-    public boolean h;
-    public vxa i;
-    public ByteBuffer j;
-    public ByteBuffer k;
-    public long l;
-    public long m;
-    public boolean n;
+public final class wxa {
+    public final int a;
+    public final int b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final uxa i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
+    public double q;
 
-    @Override // w30
-    public final boolean a() {
-        if (this.n) {
-            vxa vxaVar = this.i;
-            if (vxaVar != null) {
-                k7f.p(vxaVar.k >= 0);
-                if (vxaVar.i.o() * vxaVar.k * vxaVar.b == 0) {
+    public wxa(int i, int i2, float f, float f2, int i3, boolean z) {
+        this.a = i;
+        this.b = i2;
+        this.c = f;
+        this.d = f2;
+        this.e = i / i3;
+        this.f = i / 400;
+        int i4 = i / 65;
+        this.g = i4;
+        this.h = i4 << 1;
+        this.i = z ? new txa(this) : new vxa(this);
+    }
+
+    public final void a(int i, int i2) {
+        uxa uxaVar = this.i;
+        uxaVar.i(i2);
+        Object g = uxaVar.g();
+        int i3 = this.b;
+        System.arraycopy(g, i * i3, uxaVar.h(), this.k * i3, i3 * i2);
+        this.k += i2;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void b() {
+        float f;
+        int i;
+        double d;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        long j;
+        long j2;
+        int i9;
+        int i10 = this.k;
+        float f2 = this.c;
+        float f3 = this.d;
+        double d2 = f2 / f3;
+        float f4 = this.e * f3;
+        int i11 = this.a;
+        int i12 = 1;
+        uxa uxaVar = this.i;
+        int i13 = this.b;
+        if (d2 > 1.0000100135803223d || d2 < 0.9999899864196777d) {
+            int i14 = this.j;
+            int i15 = this.h;
+            if (i14 >= i15) {
+                int i16 = 0;
+                while (true) {
+                    int i17 = this.o;
+                    if (i17 > 0) {
+                        int min = Math.min(i15, i17);
+                        a(i16, min);
+                        this.o -= min;
+                        i16 += min;
+                        f = f4;
+                        d = d2;
+                        i4 = i12;
+                        i2 = i15;
+                    } else {
+                        int i18 = i11 > 4000 ? i11 / 4000 : i12;
+                        int i19 = this.g;
+                        int i20 = this.f;
+                        if (i13 == i12 && i18 == i12) {
+                            i = uxaVar.e(i16, i20, i19);
+                            f = f4;
+                        } else {
+                            uxaVar.d(i16, i18);
+                            f = f4;
+                            int q = uxaVar.q(i20 / i18, i19 / i18);
+                            if (i18 != i12) {
+                                int i21 = q * i18;
+                                int i22 = i18 << 2;
+                                int i23 = i21 - i22;
+                                int i24 = i21 + i22;
+                                if (i23 >= i20) {
+                                    i20 = i23;
+                                }
+                                if (i24 <= i19) {
+                                    i19 = i24;
+                                }
+                                if (i13 == i12) {
+                                    i = uxaVar.e(i16, i20, i19);
+                                } else {
+                                    uxaVar.d(i16, i12);
+                                    i = uxaVar.q(i20, i19);
+                                }
+                            } else {
+                                i = q;
+                            }
+                        }
+                        int i25 = uxaVar.j() ? this.p : i;
+                        uxaVar.f();
+                        this.p = i;
+                        double d3 = this.q;
+                        if (d2 > 1.0d) {
+                            if (d2 >= 2.0d) {
+                                i5 = i12;
+                                double d4 = (i25 / (d2 - 1.0d)) + d3;
+                                i6 = (int) Math.round(d4);
+                                d = d2;
+                                this.q = d4 - i6;
+                                uxaVar = uxaVar;
+                            } else {
+                                d = d2;
+                                i5 = i12;
+                                double d5 = (((2.0d - d) * i25) / (d - 1.0d)) + d3;
+                                int round = (int) Math.round(d5);
+                                this.o = round;
+                                this.q = d5 - round;
+                                i6 = i25;
+                            }
+                            uxaVar.i(i6);
+                            int i26 = i15;
+                            int i27 = i6;
+                            uxaVar.m(i27, this.b, this.k, i16, i16 + i25);
+                            this.k += i27;
+                            i16 = i25 + i27 + i16;
+                            i2 = i26;
+                            i4 = i5;
+                        } else {
+                            d = d2;
+                            int i28 = i12;
+                            i2 = i15;
+                            if (d < 0.5d) {
+                                double d6 = ((i25 * d) / (1.0d - d)) + d3;
+                                i3 = (int) Math.round(d6);
+                                this.q = d6 - i3;
+                            } else {
+                                double d7 = ((((2.0d * d) - 1.0d) * i25) / (1.0d - d)) + d3;
+                                int round2 = (int) Math.round(d7);
+                                this.o = round2;
+                                this.q = d7 - round2;
+                                i3 = i25;
+                            }
+                            int i29 = i25 + i3;
+                            uxaVar.i(i29);
+                            i4 = i28;
+                            System.arraycopy(uxaVar.g(), i16 * i13, uxaVar.h(), this.k * i13, i25 * i13);
+                            int i30 = i16;
+                            uxaVar.m(i3, this.b, this.k + i25, i25 + i16, i30);
+                            this.k += i29;
+                            i16 = i30 + i3;
+                        }
+                    }
+                    if (i16 + i2 > i14) {
+                        break;
+                    }
+                    i15 = i2;
+                    f4 = f;
+                    i12 = i4;
+                    d2 = d;
                 }
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Override // w30
-    public final ByteBuffer b() {
-        vxa vxaVar = this.i;
-        if (vxaVar != null) {
-            txa txaVar = vxaVar.i;
-            int i = vxaVar.b;
-            k7f.p(vxaVar.k >= 0);
-            int o = txaVar.o() * vxaVar.k * i;
-            if (o > 0) {
-                if (this.j.capacity() < o) {
-                    this.j = ByteBuffer.allocateDirect(o).order(ByteOrder.nativeOrder());
-                } else {
-                    this.j.clear();
+                int i31 = this.j - i16;
+                System.arraycopy(uxaVar.g(), i16 * i13, uxaVar.g(), 0, i31 * i13);
+                this.j = i31;
+                if (f != 1.0f || this.k == i10) {
                 }
-                ByteBuffer byteBuffer = this.j;
-                k7f.p(vxaVar.k >= 0);
-                int min = Math.min(byteBuffer.remaining() / (txaVar.o() * i), vxaVar.k);
-                txaVar.b(min, byteBuffer);
-                vxaVar.k -= min;
-                System.arraycopy(txaVar.h(), min * i, txaVar.h(), 0, vxaVar.k * i);
-                this.j.flip();
-                this.m += o;
-                this.k = this.j;
-            }
-        }
-        ByteBuffer byteBuffer2 = this.k;
-        this.k = w30.a;
-        return byteBuffer2;
-    }
-
-    @Override // w30
-    public final void c(u30 u30Var) {
-        if (isActive()) {
-            s30 s30Var = this.d;
-            this.f = s30Var;
-            s30 s30Var2 = this.e;
-            this.g = s30Var2;
-            if (this.h) {
-                this.i = new vxa(s30Var.a, s30Var.b, this.b, this.c, s30Var2.a, s30Var.c == 4);
-            } else {
-                vxa vxaVar = this.i;
-                if (vxaVar != null) {
-                    vxaVar.j = 0;
-                    vxaVar.k = 0;
-                    vxaVar.l = 0;
-                    vxaVar.m = 0;
-                    vxaVar.n = 0;
-                    vxaVar.o = 0;
-                    vxaVar.p = 0;
-                    vxaVar.q = 0.0d;
-                    vxaVar.i.flush();
+                long j3 = (long) (i11 / f);
+                long j4 = i11;
+                while (j3 != 0 && j4 != 0 && j3 % 2 == 0 && j4 % 2 == 0) {
+                    j3 /= 2;
+                    j4 /= 2;
                 }
+                int i32 = this.k - i10;
+                uxaVar.n(i32);
+                System.arraycopy(uxaVar.h(), i10 * i13, uxaVar.l(), this.l * i13, i32 * i13);
+                this.k = i10;
+                this.l += i32;
+                int i33 = 0;
+                while (true) {
+                    i7 = this.l - 1;
+                    if (i33 >= i7) {
+                        break;
+                    }
+                    while (true) {
+                        i8 = this.m + 1;
+                        j = i8;
+                        long j5 = j * j3;
+                        j2 = this.n;
+                        i9 = i4;
+                        if (j5 <= j2 * j4) {
+                            break;
+                        }
+                        uxaVar.i(i9);
+                        uxaVar.k(j4, i33, j3);
+                        this.n += i9;
+                        this.k += i9;
+                    }
+                    this.m = i8;
+                    if (j == j4) {
+                        this.m = 0;
+                        m7f.p(j2 == j3 ? i9 : 0);
+                        this.n = 0;
+                    }
+                    i33++;
+                    i4 = i9;
+                }
+                if (i7 != 0) {
+                    System.arraycopy(uxaVar.l(), i7 * i13, uxaVar.l(), 0, (this.l - i7) * i13);
+                    this.l -= i7;
+                    return;
+                }
+                return;
             }
+        } else {
+            a(0, this.j);
+            this.j = 0;
         }
-        this.k = w30.a;
-        this.l = 0L;
-        this.m = 0L;
-        this.n = false;
-    }
-
-    @Override // w30
-    public final void d(ByteBuffer byteBuffer) {
-        if (byteBuffer.hasRemaining()) {
-            vxa vxaVar = this.i;
-            vxaVar.getClass();
-            this.l += byteBuffer.remaining();
-            int remaining = byteBuffer.remaining();
-            int i = vxaVar.b;
-            txa txaVar = vxaVar.i;
-            int o = remaining / (txaVar.o() * i);
-            txaVar.p(o);
-            txaVar.a(remaining, byteBuffer);
-            vxaVar.j += o;
-            vxaVar.b();
+        f = f4;
+        i4 = 1;
+        if (f != 1.0f) {
         }
-    }
-
-    @Override // w30
-    public final s30 e(s30 s30Var) {
-        int i = s30Var.c;
-        if (i != 2 && i != 4) {
-            throw new v30(s30Var);
-        }
-        int i2 = s30Var.a;
-        this.d = s30Var;
-        s30 s30Var2 = new s30(i2, s30Var.b, i);
-        this.e = s30Var2;
-        this.h = true;
-        return s30Var2;
-    }
-
-    @Override // w30
-    public final void f() {
-        vxa vxaVar = this.i;
-        if (vxaVar != null) {
-            int i = vxaVar.j;
-            float f = vxaVar.c;
-            float f2 = vxaVar.d;
-            double d = f / f2;
-            int i2 = vxaVar.k + ((int) (((((((i - r7) / d) + vxaVar.o) + vxaVar.q) + vxaVar.l) / (vxaVar.e * f2)) + 0.5d));
-            vxaVar.q = 0.0d;
-            txa txaVar = vxaVar.i;
-            int i3 = vxaVar.h << 1;
-            txaVar.p(i + i3);
-            txaVar.c(i * vxaVar.b, i3);
-            vxaVar.j += i3;
-            vxaVar.b();
-            if (vxaVar.k > i2) {
-                vxaVar.k = Math.max(i2, 0);
-            }
-            vxaVar.j = 0;
-            vxaVar.o = 0;
-            vxaVar.l = 0;
-        }
-        this.n = true;
-    }
-
-    @Override // w30
-    public final long g(long j) {
-        if (this.m < 1024) {
-            return (long) (j / this.b);
-        }
-        long j2 = this.l;
-        this.i.getClass();
-        long o = j2 - (r2.i.o() * (r2.j * r2.b));
-        int i = this.g.a;
-        int i2 = this.f.a;
-        long j3 = this.m;
-        return i == i2 ? nmc.b0(j, j3, o, RoundingMode.DOWN) : nmc.b0(j, j3 * i2, o * i, RoundingMode.DOWN);
-    }
-
-    @Override // w30
-    public final boolean isActive() {
-        if (this.e.a != -1) {
-            return Math.abs(this.b - 1.0f) >= 1.0E-4f || Math.abs(this.c - 1.0f) >= 1.0E-4f || this.e.a != this.d.a;
-        }
-        return false;
-    }
-
-    @Override // w30
-    public final void reset() {
-        this.b = 1.0f;
-        this.c = 1.0f;
-        s30 s30Var = s30.e;
-        this.d = s30Var;
-        this.e = s30Var;
-        this.f = s30Var;
-        this.g = s30Var;
-        ByteBuffer byteBuffer = w30.a;
-        this.j = byteBuffer;
-        this.k = byteBuffer;
-        this.h = false;
-        this.i = null;
-        this.l = 0L;
-        this.m = 0L;
-        this.n = false;
     }
 }

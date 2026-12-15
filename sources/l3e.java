@@ -1,36 +1,19 @@
 // default package
 
-import android.os.Build;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class l3e implements gz7 {
+    public static final l3e a = new l3e();
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public abstract class l3e {
-    public static int a(sk0 sk0Var, rk0 rk0Var) {
-        byte b = sk0Var.d;
-        if (b != 0) {
-            return b;
-        }
-        if (rk0Var != null) {
-            return 15;
-        }
-        return rv7.d4;
+    static {
+        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
     }
 
-    public static boolean b(int i) {
-        return (i & 32768) != 0;
-    }
-
-    public static boolean c(int i) {
-        if (i == 15 || i == 255) {
-            return true;
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i == 32768) {
-            return Build.VERSION.SDK_INT >= 30;
-        }
-        if (i != 32783) {
-            return i == 33023 || i == 0;
-        }
-        int i2 = Build.VERSION.SDK_INT;
-        return i2 < 28 || i2 > 29;
+        throw null;
     }
 }

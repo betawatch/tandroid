@@ -1,80 +1,76 @@
 // default package
 
-import java.io.Serializable;
-import java.lang.reflect.Array;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Collection;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class r6e extends AbstractCollection implements Serializable {
-    public static final Object[] a = new Object[0];
+public final class r6e {
+    public static final r6e b = new r6e(0);
+    public static final r6e c = new r6e(1);
+    public static final r6e d = new r6e(2);
+    public static final r6e e = new r6e(3);
+    public static final r6e f = new r6e(4);
+    public static final r6e g = new r6e(5);
+    public static final r6e h = new r6e(6);
+    public static final r6e i = new r6e(7);
+    public final /* synthetic */ byte a;
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
+    public /* synthetic */ r6e(byte b2) {
+        this.a = b2;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract int h(Object[] objArr);
-
-    public abstract int i();
-
-    public int j() {
-        return 0;
-    }
-
-    public boolean k() {
-        return true;
-    }
-
-    public abstract Object[] l();
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean retainAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        int size = size();
-        int length = objArr.length;
-        if (length < size) {
-            Object[] l = l();
-            if (l != null) {
-                return Arrays.copyOfRange(l, j(), i(), objArr.getClass());
-            }
-            objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size);
-        } else if (length > size) {
-            objArr[size] = null;
+    public final boolean a(int i2) {
+        switch (this.a) {
+            case 0:
+                switch (i2) {
+                }
+            case 1:
+                switch (i2) {
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 7:
+                    case 8:
+                    case 9:
+                    case 10:
+                    case 11:
+                    case 12:
+                    case 13:
+                    case 14:
+                    case 15:
+                        break;
+                    default:
+                        switch (i2) {
+                        }
+                }
+                break;
+            case 2:
+                if (l4c.d(i2) != 0) {
+                    break;
+                }
+                break;
+            case 3:
+                if ((i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? null : vze.e : vze.d : vze.c : vze.b) != null) {
+                    break;
+                }
+                break;
+            case 4:
+                if (i2 == 0 || i2 == 1 || i2 == 2 || i2 == 3) {
+                    break;
+                }
+            case 5:
+                switch (i2) {
+                }
+            case 6:
+                switch (i2) {
+                }
+            default:
+                if (i2 == 0 || i2 == 1) {
+                    break;
+                }
         }
-        h(objArr);
-        return objArr;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray() {
-        return toArray(a);
+        return true;
     }
 }

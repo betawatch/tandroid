@@ -3,9 +3,9 @@
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bk1 implements jhc {
+public final /* synthetic */ class bk1 implements lhc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ vk1 b;
     public final /* synthetic */ TwoStepVerificationActivity c;
@@ -16,7 +16,7 @@ public final /* synthetic */ class bk1 implements jhc {
         this.c = twoStepVerificationActivity;
     }
 
-    @Override // jhc
+    @Override // lhc
     public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
         byte b = this.a;
         TwoStepVerificationActivity twoStepVerificationActivity = this.c;

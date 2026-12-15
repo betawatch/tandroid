@@ -1,33 +1,24 @@
 // default package
 
-import j$.util.Objects;
-import java.util.ArrayList;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class h5f {
-    public static String a(ArrayList arrayList) {
-        int size = arrayList.size();
-        boolean z = false;
-        String str = null;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            String str2 = ((ecc) obj).a.g.t;
-            if (tm7.m(str2)) {
-                return "video/mp4";
-            }
-            if (tm7.i(str2)) {
-                z = true;
-            } else if (tm7.k(str2)) {
-                if (Objects.equals(str2, "image/heic")) {
-                    str = "image/heif";
-                } else if (Objects.equals(str2, "image/avif")) {
-                    str = "image/avif";
-                }
-            }
-        }
-        return z ? "audio/mp4" : str != null ? str : "application/mp4";
+public enum h5f {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(kye.class, kye.c),
+    s(Integer.class, null),
+    w(Object.class, null);
+
+    public final Class a;
+
+    h5f(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

@@ -1,38 +1,32 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.UUID;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class gjc implements b03, c03 {
+    public static final gjc a = new gjc();
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class gjc {
-    public fjc a;
-    public final HashMap b = new HashMap();
-    public final ArrayList c = new ArrayList();
-
-    public final boolean a() {
-        return !this.c.isEmpty();
+    @Override // d03
+    public final Object fold(Object obj, hw4 hw4Var) {
+        return hw4Var.invoke(obj, this);
     }
 
-    public final void b(UUID uuid, Runnable runnable) {
-        this.b.put(uuid, runnable);
-        this.c.add(uuid);
-        bm.f3(new cub(this, (byte) 25));
+    @Override // d03
+    public final b03 get(c03 c03Var) {
+        return zoe.a(this, c03Var);
     }
 
-    public final void c() {
-        ArrayList arrayList = this.c;
-        if (arrayList.size() == 0) {
-            return;
-        }
-        int size = arrayList.size() - 1;
-        UUID uuid = (UUID) arrayList.get(size);
-        HashMap hashMap = this.b;
-        Runnable runnable = (Runnable) hashMap.get(uuid);
-        hashMap.remove(uuid);
-        arrayList.remove(size);
-        runnable.run();
-        bm.f3(new cub(this, (byte) 25));
+    @Override // d03
+    public final d03 minusKey(c03 c03Var) {
+        return zoe.b(this, c03Var);
+    }
+
+    @Override // d03
+    public final d03 plus(d03 d03Var) {
+        return zoe.c(this, d03Var);
+    }
+
+    @Override // b03
+    public final c03 getKey() {
+        return this;
     }
 }

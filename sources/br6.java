@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class br6 {
-    public static final ar6 a;
-    public static final ar6 b;
-
-    static {
-        t59 t59Var = t59.c;
-        ar6 ar6Var = null;
-        try {
-            ar6Var = (ar6) Class.forName("androidx.datastore.preferences.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+public final class br6 {
+    public static ar6 a(Object obj, Object obj2) {
+        ar6 ar6Var = (ar6) obj;
+        ar6 ar6Var2 = (ar6) obj2;
+        if (!ar6Var2.isEmpty()) {
+            if (!ar6Var.a) {
+                ar6Var = ar6Var.c();
+            }
+            ar6Var.b();
+            if (!ar6Var2.isEmpty()) {
+                ar6Var.putAll(ar6Var2);
+            }
         }
-        a = ar6Var;
-        b = new ar6();
+        return ar6Var;
     }
 }

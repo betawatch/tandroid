@@ -2,9 +2,9 @@
 
 import android.os.CancellationSignal;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class z43 implements sv4 {
+public final class z43 implements tv4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -13,19 +13,19 @@ public final class z43 implements sv4 {
         this.b = obj;
     }
 
-    @Override // sv4
+    @Override // tv4
     public final Object invoke(Object obj) {
         byte b = this.a;
-        mjc mjcVar = mjc.a;
+        ojc ojcVar = ojc.a;
         Object obj2 = this.b;
         switch (b) {
             case 0:
                 ((CancellationSignal) obj2).cancel();
                 break;
             default:
-                ((jc1) obj2).resumeWith(mjcVar);
+                ((jc1) obj2).resumeWith(ojcVar);
                 break;
         }
-        return mjcVar;
+        return ojcVar;
     }
 }

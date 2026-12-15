@@ -6,18 +6,18 @@ import android.net.Uri;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public class NotificationBadge$SonyHomeBadger implements fv7 {
-    public static gv7 b;
+public class NotificationBadge$SonyHomeBadger implements gv7 {
+    public static hv7 b;
     public final Uri a = Uri.parse("content://com.sonymobile.home.resourceprovider/badge");
 
-    @Override // fv7
+    @Override // gv7
     public final void a(int i) {
         if (a.b.getPackageManager().resolveContentProvider("com.sonymobile.home.resourceprovider", 0) == null) {
             Intent intent = new Intent("com.sonyericsson.home.action.UPDATE_BADGE");
-            intent.putExtra("com.sonyericsson.home.intent.extra.badge.PACKAGE_NAME", hv7.d.getPackageName());
-            intent.putExtra("com.sonyericsson.home.intent.extra.badge.ACTIVITY_NAME", hv7.d.getClassName());
+            intent.putExtra("com.sonyericsson.home.intent.extra.badge.PACKAGE_NAME", iv7.d.getPackageName());
+            intent.putExtra("com.sonyericsson.home.intent.extra.badge.ACTIVITY_NAME", iv7.d.getClassName());
             intent.putExtra("com.sonyericsson.home.intent.extra.badge.MESSAGE", String.valueOf(i));
             intent.putExtra("com.sonyericsson.home.intent.extra.badge.SHOW_MESSAGE", i > 0);
             bm.f3(new bl(intent, (byte) 5));
@@ -27,10 +27,10 @@ public class NotificationBadge$SonyHomeBadger implements fv7 {
             return;
         }
         if (b == null) {
-            b = new gv7(a.b.getApplicationContext().getContentResolver());
+            b = new hv7(a.b.getApplicationContext().getContentResolver());
         }
-        String packageName = hv7.d.getPackageName();
-        String className = hv7.d.getClassName();
+        String packageName = iv7.d.getPackageName();
+        String className = iv7.d.getClassName();
         ContentValues contentValues = new ContentValues();
         contentValues.put("badge_count", Integer.valueOf(i));
         contentValues.put("package_name", packageName);
@@ -38,7 +38,7 @@ public class NotificationBadge$SonyHomeBadger implements fv7 {
         b.startInsert(0, null, this.a, contentValues);
     }
 
-    @Override // fv7
+    @Override // gv7
     public final List b() {
         return Arrays.asList("com.sonyericsson.home", "com.sonymobile.home");
     }

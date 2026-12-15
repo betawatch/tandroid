@@ -9,26 +9,26 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class ef2 extends lm1 {
     public final RectF A0;
     public StaticLayout y0;
     public int z0;
 
-    public ef2(yxb yxbVar, Context context, boolean z) {
-        super(yxbVar, context, z);
+    public ef2(ayb aybVar, Context context, boolean z) {
+        super(aybVar, context, z);
         this.A0 = new RectF();
     }
 
     public static CharSequence j0(CharSequence charSequence, TextPaint textPaint) {
         if (charSequence instanceof Spannable) {
             Spannable spannable = (Spannable) charSequence;
-            for (ny3 ny3Var : (ny3[]) spannable.getSpans(0, spannable.length(), ny3.class)) {
-                spannable.removeSpan(ny3Var);
+            for (oy3 oy3Var : (oy3[]) spannable.getSpans(0, spannable.length(), oy3.class)) {
+                spannable.removeSpan(oy3Var);
             }
         }
-        return qy3.n(charSequence, textPaint.getFontMetricsInt(), false, null, 0, 0.85f, 0);
+        return ry3.n(charSequence, textPaint.getFontMetricsInt(), false, null, 0, 0.85f, 0);
     }
 
     @Override // lm1
@@ -39,7 +39,7 @@ public final class ef2 extends lm1 {
             return super.G(i, textPaint, charSequence);
         }
         CharSequence j0 = j0(charSequence, textPaint);
-        StaticLayout staticLayout = new StaticLayout(qy3.n(bm.V2(hi6.M0(2131743922, null)), textPaint.getFontMetricsInt(), false, null, 0, 1.0f, 0), textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        StaticLayout staticLayout = new StaticLayout(ry3.n(bm.V2(ii6.M0(2131743922, null)), textPaint.getFontMetricsInt(), false, null, 0, 1.0f, 0), textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
         this.y0 = staticLayout;
         this.z0 = bm.M(12.0f) + staticLayout.getHeight();
         return new StaticLayout(j0, textPaint, i, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
@@ -92,13 +92,13 @@ public final class ef2 extends lm1 {
         return bm.M(24.0f) + this.z0;
     }
 
-    @Override // lm1, yq5
+    @Override // lm1, zq5
     public float getCheckBoxTranslation() {
         return 0.0f;
     }
 
     @Override // lm1
-    public sa7 getCurrentPosition() {
+    public ta7 getCurrentPosition() {
         return null;
     }
 
@@ -112,7 +112,7 @@ public final class ef2 extends lm1 {
         return getMeasuredHeight();
     }
 
-    @Override // lm1, yq5
+    @Override // lm1, zq5
     public float getSlidingOffsetX() {
         return 0.0f;
     }

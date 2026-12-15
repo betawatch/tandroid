@@ -6,20 +6,20 @@ import android.view.ActionMode;
 import android.view.Menu;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class p82 extends tq8 {
+public final class p82 extends uq8 {
     public final /* synthetic */ int G;
     public final /* synthetic */ t82 H;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p82(t82 t82Var, Context context, int i, yxb yxbVar, int i2) {
-        super(context, i, null, yxbVar);
+    public p82(t82 t82Var, Context context, int i, ayb aybVar, int i2) {
+        super(context, i, null, aybVar);
         this.H = t82Var;
         this.G = i2;
     }
 
-    @Override // tq8
+    @Override // uq8
     public final void h(a00 a00Var, ActionMode actionMode) {
         v82 v82Var = (v82) this.H.e;
         if (!v82Var.J && this.G == 11 && a00Var.isFocused() && a00Var.hasSelection()) {
@@ -30,26 +30,26 @@ public final class p82 extends tq8 {
         }
     }
 
-    @Override // tq8
+    @Override // uq8
     public final void j(boolean z) {
         v82 v82Var = (v82) this.H.e;
         f73 f73Var = v82.E1;
         v82Var.q0(this, z);
     }
 
-    @Override // tq8
-    public final void k(tq8 tq8Var) {
+    @Override // uq8
+    public final void k(uq8 uq8Var) {
         v82 v82Var = (v82) this.H.e;
         f73 f73Var = v82.E1;
-        v82Var.r0(tq8Var);
+        v82Var.r0(uq8Var);
     }
 
-    @Override // tq8
+    @Override // uq8
     public final void l(a00 a00Var) {
         ((v82) this.H.e).d.A0(a00Var, true);
     }
 
-    @Override // tq8
+    @Override // uq8
     public final boolean m(ArrayList arrayList) {
         v82 v82Var = (v82) this.H.e;
         if (arrayList.isEmpty()) {

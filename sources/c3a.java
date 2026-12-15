@@ -1,23 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public interface c3a {
-    zy4 a();
+public final class c3a {
+    public static final c3a a;
+    public static final c3a b;
+    public static final c3a c;
+    public static final /* synthetic */ c3a[] d;
 
-    void b(Object obj, Object obj2);
+    static {
+        c3a c3aVar = new c3a("NETWORK_UNMETERED", 0);
+        a = c3aVar;
+        c3a c3aVar2 = new c3a("DEVICE_IDLE", 1);
+        b = c3aVar2;
+        c3a c3aVar3 = new c3a("DEVICE_CHARGING", 2);
+        c = c3aVar3;
+        d = new c3a[]{c3aVar, c3aVar2, c3aVar3};
+    }
 
-    void c(Object obj);
+    public static c3a valueOf(String str) {
+        return (c3a) Enum.valueOf(c3a.class, str);
+    }
 
-    boolean d(Object obj);
-
-    boolean e(zy4 zy4Var, zy4 zy4Var2);
-
-    int f(zy4 zy4Var);
-
-    int g(zy4 zy4Var);
-
-    void h(Object obj, lg0 lg0Var, ta4 ta4Var);
-
-    void i(Object obj, xi9 xi9Var);
+    public static c3a[] values() {
+        return (c3a[]) d.clone();
+    }
 }

@@ -9,31 +9,31 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ha2 extends qg0 implements vxb {
+public final class ha2 extends qg0 implements xxb {
     public int E;
     public final ImageView s;
     public ga2 w;
     public TLRPC.Chat x;
     public boolean y;
 
-    public ha2(Context context, yxb yxbVar) {
-        super(context, yxbVar);
+    public ha2(Context context, ayb aybVar) {
+        super(context, aybVar);
         this.d.setTypeface(bm.o());
         ImageView imageView = new ImageView(context);
         this.s = imageView;
         imageView.setFocusable(false);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int v0 = cyb.v0(null, cyb.Ei, false);
+        int v0 = eyb.v0(null, eyb.Ei, false);
         this.E = v0;
-        imageView.setBackground(cyb.c0(v0, 1, -1));
+        imageView.setBackground(eyb.c0(v0, 1, -1));
         imageView.setImageResource(R.drawable.poll_remove);
-        ezb.s(imageView, cyb.g6, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setContentDescription(hi6.M0(2131751557, null));
-        boolean z = hi6.a0;
-        addView(imageView, h3f.d(48, 50.0f, (z ? 3 : 5) | 17, z ? 3.0f : 0.0f, 0.0f, z ? 0.0f : 3.0f, 0.0f));
-        this.d.setPadding(bm.M(hi6.a0 ? 24.0f : 0.0f), 0, bm.M(hi6.a0 ? 0.0f : 24.0f), 0);
+        gzb.s(imageView, eyb.g6, null, PorterDuff.Mode.MULTIPLY);
+        imageView.setContentDescription(ii6.M0(2131751557, null));
+        boolean z = ii6.a0;
+        addView(imageView, j3f.d(48, 50.0f, (z ? 3 : 5) | 17, z ? 3.0f : 0.0f, 0.0f, z ? 0.0f : 3.0f, 0.0f));
+        this.d.setPadding(bm.M(ii6.a0 ? 24.0f : 0.0f), 0, bm.M(ii6.a0 ? 0.0f : 24.0f), 0);
     }
 
     public final void f(TLRPC.Chat chat, int i, boolean z, int i2) {
@@ -48,19 +48,19 @@ public final class ha2 extends qg0 implements vxb {
         mf0Var.g(chat, ad0Var);
         String str = chat.title;
         og0 og0Var = this.d;
-        og0Var.k(qy3.m(str, og0Var.getPaint().getFontMetricsInt(), false, null, 0));
+        og0Var.k(ry3.m(str, og0Var.getPaint().getFontMetricsInt(), false, null, 0));
         boolean V = bf2.V(chat);
         if (z) {
             if (i2 >= 1) {
-                M0 = hi6.G(i2, V ? "Subscribers" : "Members", new Object[0]);
+                M0 = ii6.G(i2, V ? "Subscribers" : "Members", new Object[0]);
             } else {
-                M0 = hi6.M0(V ? 2131751349 : 2131754872, null);
+                M0 = ii6.M0(V ? 2131751349 : 2131754872, null);
             }
             setSubtitle(M0);
         } else {
-            setSubtitle(hi6.G(i, V ? "BoostingChannelWillReceiveBoost" : "BoostingGroupWillReceiveBoost", new Object[0]));
+            setSubtitle(ii6.G(i, V ? "BoostingChannelWillReceiveBoost" : "BoostingGroupWillReceiveBoost", new Object[0]));
         }
-        ezb.W(this.e, cyb.l5, this.a);
+        gzb.W(this.e, eyb.l5, this.a);
         setDivider(true);
         ImageView imageView = this.s;
         if (z) {
@@ -85,23 +85,23 @@ public final class ha2 extends qg0 implements vxb {
         this.w = ga2Var;
     }
 
-    @Override // vxb
+    @Override // xxb
     public final void updateColors() {
         try {
-            int v0 = cyb.v0(null, cyb.Ei, false);
+            int v0 = eyb.v0(null, eyb.Ei, false);
             ImageView imageView = this.s;
             if (imageView == null || v0 == this.E) {
                 return;
             }
             this.E = v0;
-            cyb.F1(imageView.getBackground(), v0, true);
+            eyb.F1(imageView.getBackground(), v0, true);
             imageView.invalidate();
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 
-    @Override // vxb
+    @Override // xxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

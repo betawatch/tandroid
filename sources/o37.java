@@ -2,12 +2,13 @@
 
 import android.content.Context;
 import android.media.session.MediaSession;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class o37 extends m37 {
-    @Override // i37
-    public final MediaSession a(Context context, String str) {
-        return iw1.e(context, str);
+public class o37 extends m37 {
+    @Override // l37
+    public MediaSession a(Context context, String str, Bundle bundle) {
+        return iw1.f(context, str, bundle);
     }
 }

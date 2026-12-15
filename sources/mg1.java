@@ -6,9 +6,9 @@ import org.telegram.ui.NotificationsCustomSettingsActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mg1 implements sl7 {
+public final /* synthetic */ class mg1 implements tl7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -17,9 +17,9 @@ public final /* synthetic */ class mg1 implements sl7 {
         this.b = obj;
     }
 
-    @Override // sl7
+    @Override // tl7
     public final void a(int i) {
-        tl8 tl8Var;
+        ul8 ul8Var;
         byte b = this.a;
         jk jkVar = jk.b;
         jk jkVar2 = jk.a;
@@ -34,12 +34,12 @@ public final /* synthetic */ class mg1 implements sl7 {
                 dk.X(b32Var.N2, b32Var.k0(), b32Var.f0() + 1, new sr0(i62Var, i, (byte) 1));
                 break;
             case 2:
-                g25 g25Var = (g25) obj;
+                h25 h25Var = (h25) obj;
                 if (i == 0) {
                     jkVar = jkVar2;
                 }
-                g25Var.z0(ik.j(0L, jkVar), true, false, true);
-                g25Var.n1.setText("");
+                h25Var.z0(ik.j(0L, jkVar), true, false, true);
+                h25Var.n1.setText("");
                 break;
             case 3:
                 ((NotificationsCustomSettingsActivity) obj).r0(true);
@@ -47,8 +47,8 @@ public final /* synthetic */ class mg1 implements sl7 {
             case 4:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
                 Drawable[] drawableArr = PhotoViewer.f9;
-                if (photoViewer.E != null && (tl8Var = photoViewer.f0) != null && i > 0) {
-                    m41.F(tl8Var, true).j();
+                if (photoViewer.E != null && (ul8Var = photoViewer.f0) != null && i > 0) {
+                    m41.F(ul8Var, true).j();
                     break;
                 }
                 break;
@@ -66,20 +66,20 @@ public final /* synthetic */ class mg1 implements sl7 {
                     break;
                 }
             case 6:
-                w3b w3bVar = (w3b) obj;
+                x3b x3bVar = (x3b) obj;
                 if (i == 0) {
                     jkVar = jkVar2;
                 }
-                w3bVar.t = jkVar;
-                w3bVar.a(true);
+                x3bVar.t = jkVar;
+                x3bVar.a(true);
                 break;
             default:
-                z9c z9cVar = ((g9c) obj).a;
+                bac bacVar = ((i9c) obj).a;
                 if (i != 0) {
-                    z9cVar.finishFragment();
+                    bacVar.finishFragment();
                     break;
                 } else {
-                    z9cVar.T0(false);
+                    bacVar.T0(false);
                     break;
                 }
         }

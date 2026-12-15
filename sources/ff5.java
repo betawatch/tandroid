@@ -1,81 +1,57 @@
 // default package
 
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ff5 implements hu5 {
-    public float a;
-    public TLRPC.FileLocation b;
-    public TLRPC.FileLocation c;
-    public st5 d;
-    public final long e;
-    public final /* synthetic */ uf5 f;
+public final class ff5 extends vg9 {
+    public final /* synthetic */ vf5 a;
 
-    public ff5(uf5 uf5Var, long j) {
-        this.f = uf5Var;
-        this.e = j;
+    public ff5(vf5 vf5Var) {
+        this.a = vf5Var;
     }
 
-    @Override // hu5
-    public final void J(float f) {
-        this.f.h1.O(this.d, f);
-        a(f);
-    }
-
-    @Override // hu5
-    public final void V(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
-        bm.f3(new nj1(this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize));
-    }
-
-    public final void a(float f) {
-        this.a = f;
-        df5 df5Var = this.f.F1;
-        if (df5Var != null) {
-            for (int i = 0; i < df5Var.getChildCount(); i++) {
-                View childAt = df5Var.getChildAt(i);
-                if (childAt instanceof ji5) {
-                    ji5 ji5Var = (ji5) childAt;
-                    if (ji5Var.c()) {
-                        fi5 fi5Var = ji5Var.y;
-                        fi5Var.setProgress(f);
-                        if (f < 1.0f) {
-                            bm.W3(fi5Var, true, 1.0f, true, true);
-                        } else {
-                            bm.W3(fi5Var, false, 1.0f, true, true);
-                        }
-                    }
-                }
+    @Override // vg9
+    public final void a(RecyclerView recyclerView, int i) {
+        of9 of9Var;
+        vf5 vf5Var = this.a;
+        ef5 ef5Var = vf5Var.F1;
+        if (i != 0) {
+            wm5 wm5Var = vf5Var.b2;
+            if (wm5Var != null) {
+                wm5Var.a();
             }
+            wm5 wm5Var2 = vf5Var.c2;
+            if (wm5Var2 != null) {
+                wm5Var2.a();
+                return;
+            }
+            return;
+        }
+        float M = vf5Var.o2 - bm.M(74.0f);
+        ef5Var.getChildAt(0);
+        if (M + vf5Var.r0 >= a.getCurrentActionBarHeight() || !ef5Var.canScrollVertically(1) || (of9Var = (of9) ef5Var.M(0)) == null) {
+            return;
+        }
+        View view = of9Var.a;
+        if (view.getTop() > 0) {
+            ef5Var.B0(0, view.getTop(), null);
         }
     }
 
-    @Override // hu5
-    public final boolean e() {
-        return true;
-    }
-
-    @Override // hu5
-    public final yl8 getCloseIntoObject() {
-        return null;
-    }
-
-    @Override // hu5
-    public final String getInitialSearchString() {
-        return null;
-    }
-
-    @Override // hu5
-    public final boolean y() {
-        return false;
-    }
-
-    @Override // hu5
-    public final void U() {
-    }
-
-    @Override // hu5
-    public final void P(boolean z, boolean z2) {
+    @Override // vg9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ze2 ze2Var;
+        vf5 vf5Var = this.a;
+        if (vf5Var.F1.getChildCount() <= 0 || (ze2Var = vf5Var.P2) == null) {
+            return;
+        }
+        if (!ze2Var.u && !ze2Var.t && vf5Var.N1.M0() > vf5Var.E1.G - 5) {
+            vf5Var.P2.l(false);
+        }
+        vf5Var.A1();
+        vf5Var.b.invalidate();
     }
 }

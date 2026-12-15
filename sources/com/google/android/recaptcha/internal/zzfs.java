@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzfs extends zpb implements gw4 {
+final class zzfs extends dqb implements hw4 {
     int zza;
     final /* synthetic */ zzgb zzb;
 
@@ -17,16 +17,16 @@ final class zzfs extends zpb implements gw4 {
         return new zzfs(this.zzb, qz2Var);
     }
 
-    @Override // gw4
+    @Override // hw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfs) create((l03) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((zzfs) create((l03) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
         fs2 fs2Var;
         int i = this.zza;
-        a9f.b(obj);
+        c9f.b(obj);
         if (i == 0) {
             fs2Var = this.zzb.zzb;
             this.zza = 1;
@@ -36,6 +36,6 @@ final class zzfs extends zpb implements gw4 {
                 return m03Var;
             }
         }
-        return mjc.a;
+        return ojc.a;
     }
 }

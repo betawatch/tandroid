@@ -4,25 +4,25 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Map;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public abstract class ah0 implements ca3 {
     private ia3 dataSpec;
     private final boolean isNetwork;
     private int listenerCount;
-    private final ArrayList<bdc> listeners = new ArrayList<>(1);
+    private final ArrayList<ddc> listeners = new ArrayList<>(1);
 
     public ah0(boolean z) {
         this.isNetwork = z;
     }
 
     @Override // ca3
-    public final void addTransferListener(bdc bdcVar) {
-        bdcVar.getClass();
-        if (this.listeners.contains(bdcVar)) {
+    public final void addTransferListener(ddc ddcVar) {
+        ddcVar.getClass();
+        if (this.listeners.contains(ddcVar)) {
             return;
         }
-        this.listeners.add(bdcVar);
+        this.listeners.add(ddcVar);
         this.listenerCount++;
     }
 
@@ -35,11 +35,11 @@ public abstract class ah0 implements ca3 {
     */
     public final void bytesTransferred(int i) {
         ia3 ia3Var = this.dataSpec;
-        String str = nmc.a;
+        String str = pmc.a;
         for (int i2 = 0; i2 < this.listenerCount; i2++) {
-            bdc bdcVar = this.listeners.get(i2);
+            ddc ddcVar = this.listeners.get(i2);
             boolean z = this.isNetwork;
-            gd3 gd3Var = (gd3) bdcVar;
+            gd3 gd3Var = (gd3) ddcVar;
             synchronized (gd3Var) {
                 if (z) {
                     if (ia3Var != null) {
@@ -57,7 +57,7 @@ public abstract class ah0 implements ca3 {
 
     public final void transferEnded() {
         ia3 ia3Var = this.dataSpec;
-        String str = nmc.a;
+        String str = pmc.a;
         for (int i = 0; i < this.listenerCount; i++) {
             ((gd3) this.listeners.get(i)).g(ia3Var, this.isNetwork);
         }

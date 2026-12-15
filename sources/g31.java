@@ -2,9 +2,9 @@
 
 import java.util.LinkedList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g31 implements pv3 {
+public final /* synthetic */ class g31 implements qv3 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -15,8 +15,8 @@ public final /* synthetic */ class g31 implements pv3 {
         this.c = obj2;
     }
 
-    @Override // pv3
-    public final void a(mza mzaVar, boolean z, float f, float f2) {
+    @Override // qv3
+    public final void a(nza nzaVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.b;
@@ -32,7 +32,7 @@ public final /* synthetic */ class g31 implements pv3 {
             case 1:
                 b32 b32Var = (b32) obj2;
                 es0 es0Var = (es0) obj;
-                if (b32Var.z2 == mzaVar) {
+                if (b32Var.z2 == nzaVar) {
                     b32Var.H1.F(1.0f);
                     b32Var.I1.F(1.0f);
                     b32Var.H1.v();
@@ -45,7 +45,7 @@ public final /* synthetic */ class g31 implements pv3 {
             case 2:
                 v32 v32Var = (v32) obj2;
                 Runnable runnable = (Runnable) obj;
-                if (mzaVar == v32Var.H) {
+                if (nzaVar == v32Var.H) {
                     v32Var.H = null;
                     if (runnable != null) {
                         runnable.run();
@@ -67,41 +67,41 @@ public final /* synthetic */ class g31 implements pv3 {
                 }
                 break;
             case 3:
-                ((o15) obj2).b(0.0f);
-                ((kl4) obj).run();
+                ((p15) obj2).b(0.0f);
+                ((ll4) obj).run();
                 break;
             case 4:
-                t78 t78Var = (t78) obj2;
-                xn7 xn7Var = (xn7) obj;
-                LinkedList linkedList = t78Var.V;
-                t78Var.U = null;
-                xn7Var.A = null;
-                xn7Var.A();
+                u78 u78Var = (u78) obj2;
+                yn7 yn7Var = (yn7) obj;
+                LinkedList linkedList = u78Var.V;
+                u78Var.U = null;
+                yn7Var.A = null;
+                yn7Var.A();
                 if (!z) {
-                    xn7Var.f = 1.0f;
-                    xn7Var.A();
+                    yn7Var.f = 1.0f;
+                    yn7Var.A();
                     if (!linkedList.isEmpty()) {
                         ((Runnable) linkedList.poll()).run();
-                        t78Var.W.poll();
+                        u78Var.W.poll();
                         break;
                     }
                 }
                 break;
             case 5:
-                aha ahaVar = (aha) obj2;
-                mza mzaVar2 = (mza) obj;
+                bha bhaVar = (bha) obj2;
+                nza nzaVar2 = (nza) obj;
                 if (!z) {
-                    ahaVar.A.remove(mzaVar2);
-                    mzaVar.d();
+                    bhaVar.A.remove(nzaVar2);
+                    nzaVar.d();
                     break;
                 }
                 break;
             default:
                 qy1 qy1Var = (qy1) obj2;
-                mza mzaVar3 = (mza) obj;
+                nza nzaVar3 = (nza) obj;
                 if (!z) {
-                    qy1Var.A.remove(mzaVar3);
-                    mzaVar.d();
+                    qy1Var.A.remove(nzaVar3);
+                    nzaVar.d();
                     break;
                 } else {
                     qy1Var.getClass();

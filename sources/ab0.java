@@ -3,12 +3,12 @@
 import java.util.Arrays;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class ab0 {
     public final String a;
     public final Integer b;
-    public final j64 c;
+    public final k64 c;
     public final long d;
     public final long e;
     public final HashMap f;
@@ -17,10 +17,10 @@ public final class ab0 {
     public final byte[] i;
     public final byte[] j;
 
-    public ab0(String str, Integer num, j64 j64Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
+    public ab0(String str, Integer num, k64 k64Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
         this.a = str;
         this.b = num;
-        this.c = j64Var;
+        this.c = k64Var;
         this.d = j;
         this.e = j2;
         this.f = hashMap;
@@ -47,7 +47,7 @@ public final class ab0 {
         za0 za0Var = new za0();
         String str = this.a;
         if (str == null) {
-            xad.f("Null transportName");
+            zad.f("Null transportName");
             return null;
         }
         za0Var.a = str;
@@ -56,12 +56,12 @@ public final class ab0 {
         za0Var.b = this.h;
         za0Var.i = this.i;
         za0Var.j = this.j;
-        j64 j64Var = this.c;
-        if (j64Var == null) {
-            xad.f("Null encodedPayload");
+        k64 k64Var = this.c;
+        if (k64Var == null) {
+            zad.f("Null encodedPayload");
             return null;
         }
-        za0Var.e = j64Var;
+        za0Var.e = k64Var;
         za0Var.f = Long.valueOf(this.d);
         za0Var.g = Long.valueOf(this.e);
         za0Var.h = new HashMap(this.f);

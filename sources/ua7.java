@@ -1,22 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
 public final class ua7 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public yd2 m;
-    public float n;
-    public boolean o;
-    public boolean p;
+    public int[] a;
+    public float[] b;
 }

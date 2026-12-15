@@ -1,57 +1,33 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class p85 implements Runnable, nv7 {
-    public boolean a;
-    public final /* synthetic */ rv7 b;
-    public final /* synthetic */ no6 c;
-    public final /* synthetic */ c d;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class p85 implements Runnable {
+    public volatile boolean a;
+    public Runnable b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ byte[] f;
+    public final /* synthetic */ smc h;
+    public final /* synthetic */ c n;
 
-    public p85(rv7 rv7Var, no6 no6Var, c cVar) {
-        this.b = rv7Var;
-        this.c = no6Var;
-        this.d = cVar;
-    }
-
-    public final void a() {
-        if (this.a) {
-            return;
-        }
-        c cVar = this.d;
-        if (cVar.e != null) {
-            ArrayList arrayList = cVar.K;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                if (((x85) obj).d) {
-                    return;
-                }
-            }
-            run();
-        }
-    }
-
-    @Override // nv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == rv7.e4) {
-            a();
-        }
+    public p85(c cVar, String str, long j, String str2, byte[] bArr, smc smcVar) {
+        this.n = cVar;
+        this.c = str;
+        this.d = j;
+        this.e = str2;
+        this.f = bArr;
+        this.h = smcVar;
     }
 
     @Override // java.lang.Runnable
-    public final void run() {
+    public final synchronized void run() {
         if (this.a) {
             return;
         }
-        this.a = true;
-        bm.r(this);
-        this.b.n(this, rv7.e4);
-        this.c.run();
+        this.b = this.n.b.emulateSend(this.c, this.d, this.e, this.f, new xg2((Object) this, (Object) this.h, (byte) 19));
     }
 }

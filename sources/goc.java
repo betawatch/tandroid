@@ -1,147 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class goc {
-    public final pt a;
-    public final pt b;
-    public final pt c;
+public final class goc {
+    public final byte a;
+    public final byte b;
 
-    public goc(pt ptVar, pt ptVar2, pt ptVar3) {
-        this.a = ptVar;
-        this.b = ptVar2;
-        this.c = ptVar3;
-    }
-
-    public abstract hoc a();
-
-    public final Class b(Class cls) {
-        String name = cls.getName();
-        pt ptVar = this.c;
-        Class cls2 = (Class) ptVar.get(name);
-        if (cls2 != null) {
-            return cls2;
-        }
-        Class<?> cls3 = Class.forName(cls.getPackage().getName() + "." + cls.getSimpleName() + "Parcelizer", false, cls.getClassLoader());
-        ptVar.put(cls.getName(), cls3);
-        return cls3;
-    }
-
-    public final Method c(String str) {
-        pt ptVar = this.a;
-        Method method = (Method) ptVar.get(str);
-        if (method != null) {
-            return method;
-        }
-        System.currentTimeMillis();
-        Method declaredMethod = Class.forName(str, true, goc.class.getClassLoader()).getDeclaredMethod("read", goc.class);
-        ptVar.put(str, declaredMethod);
-        return declaredMethod;
+    public goc(int i) {
+        this.a = (byte) (i & sv7.A3);
+        this.b = (byte) (i & 31);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public final Method d(Class cls) {
-        String name = cls.getName();
-        pt ptVar = this.b;
-        Method method = (Method) ptVar.get(name);
-        if (method != null) {
-            return method;
-        }
-        Class b = b(cls);
-        System.currentTimeMillis();
-        Method declaredMethod = b.getDeclaredMethod("write", cls, goc.class);
-        ptVar.put(cls.getName(), declaredMethod);
-        return declaredMethod;
-    }
-
-    public abstract boolean e(int i);
-
-    public final int f(int i, int i2) {
-        return !e(i2) ? i : ((hoc) this).e.readInt();
-    }
-
-    public final Parcelable g(Parcelable parcelable, int i) {
-        if (!e(i)) {
-            return parcelable;
-        }
-        return ((hoc) this).e.readParcelable(hoc.class.getClassLoader());
-    }
-
-    public final ioc h() {
-        String readString = ((hoc) this).e.readString();
-        if (readString == null) {
-            return null;
-        }
-        try {
-            return (ioc) c(readString).invoke(null, a());
-        } catch (ClassNotFoundException e) {
-            nfc.h("VersionedParcel encountered ClassNotFoundException", e);
-            return null;
-        } catch (IllegalAccessException e2) {
-            nfc.h("VersionedParcel encountered IllegalAccessException", e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            nfc.h("VersionedParcel encountered NoSuchMethodException", e3);
-            return null;
-        } catch (InvocationTargetException e4) {
-            if (e4.getCause() instanceof RuntimeException) {
-                throw ((RuntimeException) e4.getCause());
-            }
-            nfc.h("VersionedParcel encountered InvocationTargetException", e4);
-            return null;
-        }
-    }
-
-    public abstract void i(int i);
-
-    public final void j(int i, int i2) {
-        i(i2);
-        ((hoc) this).e.writeInt(i);
-    }
-
-    public final void k(Parcelable parcelable, int i) {
-        i(i);
-        ((hoc) this).e.writeParcelable(parcelable, 0);
-    }
-
-    public final void l(ioc iocVar) {
-        if (iocVar == null) {
-            ((hoc) this).e.writeString(null);
-            return;
-        }
-        try {
-            ((hoc) this).e.writeString(b(iocVar.getClass()).getName());
-            hoc a = a();
-            try {
-                d(iocVar.getClass()).invoke(null, iocVar, a);
-                Parcel parcel = a.e;
-                int i = a.i;
-                if (i >= 0) {
-                    int i2 = a.d.get(i);
-                    int dataPosition = parcel.dataPosition();
-                    parcel.setDataPosition(i2);
-                    parcel.writeInt(dataPosition - i2);
-                    parcel.setDataPosition(dataPosition);
-                }
-            } catch (ClassNotFoundException e) {
-                nfc.h("VersionedParcel encountered ClassNotFoundException", e);
-            } catch (IllegalAccessException e2) {
-                nfc.h("VersionedParcel encountered IllegalAccessException", e2);
-            } catch (NoSuchMethodException e3) {
-                nfc.h("VersionedParcel encountered NoSuchMethodException", e3);
-            } catch (InvocationTargetException e4) {
-                if (e4.getCause() instanceof RuntimeException) {
-                    throw ((RuntimeException) e4.getCause());
-                }
-                nfc.h("VersionedParcel encountered InvocationTargetException", e4);
-            }
-        } catch (ClassNotFoundException e5) {
-            nfc.h(iocVar.getClass().getSimpleName().concat(" does not have a Parcelizer"), e5);
-        }
+    public goc(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 }

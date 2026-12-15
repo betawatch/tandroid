@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class lef implements fz7 {
-    public static final lef a = new lef();
+import android.content.Context;
 
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)));
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class lef implements hdf {
+    public final y86 a;
+    public final zbf b;
+
+    public lef(Context context, zbf zbfVar) {
+        this.b = zbfVar;
+        c71 c71Var = c71.e;
+        rfc.b(context);
+        ofc c = rfc.a().c(c71Var);
+        if (c71.d.contains(new o64("json"))) {
+            new y86(new bef(c, (byte) 0));
+        }
+        this.a = new y86(new bef(c, (byte) 1));
     }
 
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // hdf
+    public final void a(oy oyVar) {
+        this.b.getClass();
+        ((qfc) this.a.get()).a(oyVar.b ? ya0.a(oyVar.k()) : new ya0(null, oyVar.k(), nv8.b, null), new pfc((byte) 0));
     }
 }

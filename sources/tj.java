@@ -2,11 +2,11 @@
 
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class tj extends fd6 {
-    @Override // fd6, android.widget.TextView
+public final class tj extends gd6 {
+    @Override // gd6, android.widget.TextView
     public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(qy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+        super.setText(ry3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
     }
 }

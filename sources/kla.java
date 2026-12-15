@@ -1,178 +1,94 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
+import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.text.TextPaint;
+import android.text.style.ImageSpan;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class kla extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public boolean d;
-    public byte e;
+public final class kla extends ImageSpan {
+    public static bdc b;
+    public final /* synthetic */ byte a = 1;
 
-    public kla(Context context) {
-        super(context);
-        int i;
-        float f;
-        int i2;
-        float f2;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        ezb.X(textView, cyb.A6, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setGravity(hi6.a0 ? 5 : 3);
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z = hi6.a0;
-        if (z) {
-            f = 16.0f;
-            i = 5;
-        } else {
-            i = 3;
-            f = 71.0f;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public kla() {
+        super(r0, 0);
+        bdc bdcVar = b;
+        if (bdcVar == null) {
+            bdcVar = new bdc(eyb.i2);
+            b = bdcVar;
         }
-        addView(textView, h3f.d(-2, -2.0f, i, f, 10.0f, z ? 71.0f : 16.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        ezb.X(textView2, cyb.t6, null);
-        ct8.x(textView2, 1, 13.0f, 1, 1);
-        textView2.setSingleLine(true);
-        textView2.setGravity(hi6.a0 ? 5 : 3);
-        boolean z2 = hi6.a0;
-        if (z2) {
-            f2 = 16.0f;
-            i2 = 5;
-        } else {
-            i2 = 3;
-            f2 = 71.0f;
-        }
-        addView(textView2, h3f.d(-2, -2.0f, i2, f2, 33.0f, z2 ? 71.0f : 16.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        ezb.s(imageView, cyb.g6, null, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, h3f.d(48, 48.0f, hi6.a0 ? 5 : 3, 10.0f, 8.0f, 10.0f, 0.0f));
+        float textSize = eyb.i2.getTextSize() * 0.89f;
+        int i = (int) (0.02f * textSize);
+        getDrawable().setBounds(0, i, (int) textSize, ((int) (textSize * 1.25f)) + i);
     }
 
-    public final void a(CharSequence charSequence, String[] strArr, boolean z, boolean z2) {
-        TextView textView = this.a;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        TextView textView2 = this.b;
-        if (z) {
-            textView2.setText(charSequence);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            for (int i = 0; i < strArr.length; i++) {
-                if (i != 0) {
-                    spannableStringBuilder.append((CharSequence) " > ");
-                    Drawable mutate = getContext().getResources().getDrawable(R.drawable.settings_arrow).mutate();
-                    mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
-                    ezb.x(this, mutate, cyb.A6, null, PorterDuff.Mode.MULTIPLY);
-                    spannableStringBuilder.setSpan(new jla(mutate), spannableStringBuilder.length() - 2, spannableStringBuilder.length() - 1, 33);
+    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        switch (this.a) {
+            case 0:
+                Drawable drawable = getDrawable();
+                canvas.save();
+                int i6 = paint.getFontMetricsInt().descent;
+                canvas.translate(f, ((i4 + i6) - ((i6 - r3.ascent) / 2)) - ((drawable.getBounds().bottom - drawable.getBounds().top) / 2));
+                if (ii6.a0) {
+                    canvas.scale(-1.0f, 1.0f, drawable.getIntrinsicWidth() / 2, drawable.getIntrinsicHeight() / 2);
                 }
-                spannableStringBuilder.append((CharSequence) strArr[i]);
-            }
-            textView.setText(spannableStringBuilder);
-            textView2.setVisibility(0);
-            layoutParams.topMargin = bm.M(10.0f);
-        } else {
-            textView.setText(charSequence);
-            if (strArr != null) {
-                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-                for (int i2 = 0; i2 < strArr.length; i2++) {
-                    if (i2 != 0) {
-                        spannableStringBuilder2.append((CharSequence) " > ");
-                        Drawable mutate2 = getContext().getResources().getDrawable(R.drawable.settings_arrow).mutate();
-                        mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
-                        ezb.x(this, mutate2, cyb.t6, null, PorterDuff.Mode.MULTIPLY);
-                        spannableStringBuilder2.setSpan(new jla(mutate2), spannableStringBuilder2.length() - 2, spannableStringBuilder2.length() - 1, 33);
-                    }
-                    spannableStringBuilder2.append((CharSequence) strArr[i2]);
+                drawable.draw(canvas);
+                canvas.restore();
+                break;
+            default:
+                super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+                break;
+        }
+    }
+
+    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                Rect bounds = getDrawable().getBounds();
+                if (fontMetricsInt != null) {
+                    Paint.FontMetricsInt fontMetricsInt2 = paint.getFontMetricsInt();
+                    int i3 = fontMetricsInt2.descent;
+                    int i4 = fontMetricsInt2.ascent;
+                    int i5 = ((i3 - i4) / 2) + i4;
+                    int i6 = (bounds.bottom - bounds.top) / 2;
+                    int i7 = i5 - i6;
+                    fontMetricsInt.ascent = i7;
+                    fontMetricsInt.top = i7;
+                    int i8 = i5 + i6;
+                    fontMetricsInt.bottom = i8;
+                    fontMetricsInt.descent = i8;
                 }
-                textView2.setText(spannableStringBuilder2);
-                textView2.setVisibility(0);
-                layoutParams.topMargin = bm.M(10.0f);
-            } else {
-                layoutParams.topMargin = bm.M(21.0f);
-                textView2.setVisibility(8);
-            }
-        }
-        int M = bm.M(16.0f);
-        layoutParams.rightMargin = M;
-        layoutParams.leftMargin = M;
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView2.getLayoutParams();
-        int M2 = bm.M(16.0f);
-        layoutParams2.rightMargin = M2;
-        layoutParams2.leftMargin = M2;
-        this.c.setVisibility(8);
-        this.d = z2;
-        setWillNotDraw(!z2);
-        this.e = (byte) 16;
-    }
-
-    public final void b(CharSequence charSequence, String[] strArr, int i, boolean z) {
-        TextView textView = this.a;
-        textView.setText(charSequence);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        layoutParams.leftMargin = bm.M(hi6.a0 ? 16.0f : 71.0f);
-        layoutParams.rightMargin = bm.M(hi6.a0 ? 71.0f : 16.0f);
-        TextView textView2 = this.b;
-        if (strArr != null) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            for (int i2 = 0; i2 < strArr.length; i2++) {
-                if (i2 != 0) {
-                    spannableStringBuilder.append((CharSequence) " > ");
-                    Drawable mutate = getContext().getResources().getDrawable(R.drawable.settings_arrow).mutate();
-                    mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
-                    ezb.x(this, mutate, cyb.t6, null, PorterDuff.Mode.MULTIPLY);
-                    spannableStringBuilder.setSpan(new jla(mutate), spannableStringBuilder.length() - 2, spannableStringBuilder.length() - 1, 33);
-                }
-                spannableStringBuilder.append((CharSequence) strArr[i2]);
-            }
-            textView2.setText(spannableStringBuilder);
-            textView2.setVisibility(0);
-            layoutParams.topMargin = bm.M(10.0f);
-            FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView2.getLayoutParams();
-            layoutParams2.leftMargin = bm.M(hi6.a0 ? 16.0f : 71.0f);
-            layoutParams2.rightMargin = bm.M(hi6.a0 ? 71.0f : 16.0f);
-        } else {
-            layoutParams.topMargin = bm.M(21.0f);
-            textView2.setVisibility(8);
-        }
-        ImageView imageView = this.c;
-        if (i != 0) {
-            imageView.setImageResource(i);
-            imageView.setVisibility(0);
-        } else {
-            imageView.setVisibility(8);
-        }
-        this.e = (byte) 69;
-        this.d = z;
-        setWillNotDraw(!z);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawLine(hi6.a0 ? 0.0f : bm.M(this.e), getMeasuredHeight() - 1, getMeasuredWidth() - (hi6.a0 ? bm.M(this.e) : 0), getMeasuredHeight() - 1, cyb.h0);
+                return bounds.right;
+            default:
+                return getDrawable().getBounds().width();
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(64.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
+    @Override // android.text.style.ReplacementSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 1:
+                float textSize = textPaint.getTextSize() * 0.89f;
+                int i = (int) (0.02f * textSize);
+                getDrawable().setBounds(0, i, (int) textSize, ((int) (textSize * 1.25f)) + i);
+                super.updateDrawState(textPaint);
+                break;
+            default:
+                super.updateDrawState(textPaint);
+                break;
+        }
+    }
+
+    public /* synthetic */ kla(Drawable drawable) {
+        super(drawable);
     }
 }

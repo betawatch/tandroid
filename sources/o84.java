@@ -1,11 +1,107 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class o84 {
-    public final a69 a;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-    public o84(a69 a69Var) {
-        this.a = a69Var;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class o84 extends n84 implements rg3 {
+    public final Executor c;
+
+    public o84(Executor executor) {
+        this.c = executor;
+        if (executor instanceof ScheduledThreadPoolExecutor) {
+            ((ScheduledThreadPoolExecutor) executor).setRemoveOnCancelPolicy(true);
+        }
+    }
+
+    @Override // rg3
+    public final es3 a(long j, x2c x2cVar, d03 d03Var) {
+        Executor executor = this.c;
+        ScheduledFuture<?> scheduledFuture = null;
+        ScheduledExecutorService scheduledExecutorService = executor instanceof ScheduledExecutorService ? (ScheduledExecutorService) executor : null;
+        if (scheduledExecutorService != null) {
+            try {
+                scheduledFuture = scheduledExecutorService.schedule(x2cVar, j, TimeUnit.MILLISECONDS);
+            } catch (RejectedExecutionException e) {
+                CancellationException cancellationException = new CancellationException("The task was rejected");
+                cancellationException.initCause(e);
+                s16 s16Var = (s16) d03Var.get(am5.c);
+                if (s16Var != null) {
+                    s16Var.cancel(cancellationException);
+                }
+            }
+        }
+        return scheduledFuture != null ? new ds3(scheduledFuture) : wd3.w.a(j, x2cVar, d03Var);
+    }
+
+    @Override // rg3
+    public final void b(long j, jc1 jc1Var) {
+        Executor executor = this.c;
+        ScheduledFuture<?> scheduledFuture = null;
+        ScheduledExecutorService scheduledExecutorService = executor instanceof ScheduledExecutorService ? (ScheduledExecutorService) executor : null;
+        if (scheduledExecutorService != null) {
+            n1e n1eVar = new n1e(this, jc1Var, (byte) 8);
+            d03 d03Var = jc1Var.e;
+            try {
+                scheduledFuture = scheduledExecutorService.schedule(n1eVar, j, TimeUnit.MILLISECONDS);
+            } catch (RejectedExecutionException e) {
+                CancellationException cancellationException = new CancellationException("The task was rejected");
+                cancellationException.initCause(e);
+                s16 s16Var = (s16) d03Var.get(am5.c);
+                if (s16Var != null) {
+                    s16Var.cancel(cancellationException);
+                }
+            }
+        }
+        if (scheduledFuture != null) {
+            jc1Var.v(new ec1(scheduledFuture, (byte) 0));
+        } else {
+            wd3.w.b(j, jc1Var);
+        }
+    }
+
+    @Override // g03
+    public final void c(d03 d03Var, Runnable runnable) {
+        try {
+            this.c.execute(runnable);
+        } catch (RejectedExecutionException e) {
+            CancellationException cancellationException = new CancellationException("The task was rejected");
+            cancellationException.initCause(e);
+            s16 s16Var = (s16) d03Var.get(am5.c);
+            if (s16Var != null) {
+                s16Var.cancel(cancellationException);
+            }
+            mf3 mf3Var = bs3.a;
+            me3.c.c(d03Var, runnable);
+        }
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        Executor executor = this.c;
+        ExecutorService executorService = executor instanceof ExecutorService ? (ExecutorService) executor : null;
+        if (executorService != null) {
+            executorService.shutdown();
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        return (obj instanceof o84) && ((o84) obj).c == this.c;
+    }
+
+    public final int hashCode() {
+        return System.identityHashCode(this.c);
+    }
+
+    @Override // g03
+    public final String toString() {
+        return this.c.toString();
     }
 }

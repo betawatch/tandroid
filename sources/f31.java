@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class f31 implements qv3 {
+public final /* synthetic */ class f31 implements rv3 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ i31 b;
     public final /* synthetic */ fw2 c;
@@ -13,8 +13,8 @@ public final /* synthetic */ class f31 implements qv3 {
         this.b = i31Var;
     }
 
-    @Override // qv3
-    public final void a(mza mzaVar, float f, float f2) {
+    @Override // rv3
+    public final void a(nza nzaVar, float f, float f2) {
         byte b = this.a;
         i31 i31Var = this.b;
         fw2 fw2Var = this.c;

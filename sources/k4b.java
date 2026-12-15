@@ -1,39 +1,41 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.widget.FrameLayout;
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k4b implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class k4b implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ o4b b;
+    public final /* synthetic */ p4b b;
 
-    public /* synthetic */ k4b(o4b o4bVar, byte b) {
+    public /* synthetic */ k4b(p4b p4bVar, byte b) {
         this.a = b;
-        this.b = o4bVar;
+        this.b = p4bVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        View.OnClickListener onClickListener;
         byte b = this.a;
-        o4b o4bVar = this.b;
+        p4b p4bVar = this.b;
         switch (b) {
             case 0:
-                o4bVar.A0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o4bVar.d(o4bVar.c0);
-                break;
-            case 1:
-                float y = o40.y((float) Math.pow((r5 * 2.0f) - 2.0f, 2.0d), 0.075f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
-                o4bVar.B0 = y;
-                FrameLayout frameLayout = o4bVar.b;
-                frameLayout.setScaleX(y);
-                frameLayout.setScaleY(o4bVar.B0);
-                o4bVar.invalidate();
+                CharSequence text = p4bVar.w.getText();
+                if (text instanceof Spanned) {
+                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
+                    if (clickableSpanArr.length > 0) {
+                        clickableSpanArr[0].onClick(view);
+                        break;
+                    }
+                }
                 break;
             default:
-                o4bVar.A0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o4bVar.d(o4bVar.c0);
+                if (p4bVar.Q.getVisibility() == 0 && (onClickListener = p4bVar.b0) != null) {
+                    onClickListener.onClick(view);
+                    break;
+                }
                 break;
         }
     }

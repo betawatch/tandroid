@@ -1,40 +1,37 @@
 // default package
 
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class nxd {
-    public static final /* synthetic */ int[] a;
-    public static final /* synthetic */ int[] b;
+import j$.util.Objects;
+import java.util.AbstractMap;
 
-    static {
-        int[] iArr = new int[y0e.values().length];
-        b = iArr;
-        try {
-            iArr[y0e.r.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            b[y0e.w.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            int[] iArr2 = b;
-            y0e y0eVar = y0e.b;
-            iArr2[6] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        int[] iArr3 = new int[ct8.G(4).length];
-        a = iArr3;
-        try {
-            iArr3[3] = 1;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[1] = 2;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 3;
-        } catch (NoSuchFieldError unused6) {
-        }
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class nxd extends yud {
+    public final /* synthetic */ uxd c;
+
+    public nxd(uxd uxdVar) {
+        this.c = uxdVar;
+    }
+
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        uxd uxdVar = this.c;
+        ggf.a(i, uxdVar.e);
+        Object[] objArr = uxdVar.d;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + 1];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override // hud
+    public final boolean l() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c.e;
     }
 }

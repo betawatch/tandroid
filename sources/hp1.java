@@ -15,7 +15,7 @@ import org.telegram.ui.Components.l;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hp1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -40,10 +40,10 @@ public final /* synthetic */ class hp1 implements Runnable {
         int i2;
         int i3;
         boolean z;
-        me4 me4Var;
-        ab7 ab7Var;
-        ce4 ce4Var;
-        ce4 ce4Var2;
+        ne4 ne4Var;
+        bb7 bb7Var;
+        de4 de4Var;
+        de4 de4Var2;
         gw1 gw1Var;
         kd kdVar;
         byte b = this.a;
@@ -69,12 +69,12 @@ public final /* synthetic */ class hp1 implements Runnable {
             case 4:
                 mr1 mr1Var = (mr1) obj;
                 i = ((e) ((gw1) mr1Var.d)).currentAccount;
-                rv7.f(i).j(mr1Var.b);
+                sv7.f(i).j(mr1Var.b);
                 break;
             case 5:
                 nr1 nr1Var = (nr1) obj;
                 i2 = ((e) ((gw1) nr1Var.e)).currentAccount;
-                rv7.f(i2).j(nr1Var.c);
+                sv7.f(i2).j(nr1Var.c);
                 break;
             case 6:
                 ((es1) obj).H3.F4();
@@ -86,7 +86,7 @@ public final /* synthetic */ class hp1 implements Runnable {
                 Bundle bundle = new Bundle();
                 pu1 pu1Var = ((ju1) obj).c.a;
                 i3 = ((e) pu1Var.R).currentAccount;
-                bundle.putLong("user_id", dlc.h(i3).n);
+                bundle.putLong("user_id", glc.h(i3).n);
                 pu1Var.R.presentFragment(new ProfileActivity(bundle, null));
                 break;
             case 9:
@@ -128,12 +128,12 @@ public final /* synthetic */ class hp1 implements Runnable {
                 chatActivityEnterView2.e2();
                 break;
             case 17:
-                bm.E2((gyc) obj);
+                bm.E2((iyc) obj);
                 break;
             case 18:
                 ChatActivityEnterView chatActivityEnterView3 = ((l) obj).W0;
                 if (!MediaController.y().J()) {
-                    lj7.e1().edit().putInt("voicepausehint", 3).apply();
+                    mj7.e1().edit().putInt("voicepausehint", 3).apply();
                 }
                 if (chatActivityEnterView3.j5) {
                     chatActivityEnterView3.x4 = true;
@@ -152,28 +152,28 @@ public final /* synthetic */ class hp1 implements Runnable {
             case 20:
                 z02 z02Var = (z02) obj;
                 z02Var.I = false;
-                boolean e = de4.e(z02Var.r);
-                if (e && (((kdVar = (gw1Var = z02Var.r).Z3) == null || kdVar.getVisibility() != 0 || gw1Var.Z3.getAlpha() < 0.5f) && de4.d(z02Var.F))) {
+                boolean e = ee4.e(z02Var.r);
+                if (e && (((kdVar = (gw1Var = z02Var.r).Z3) == null || kdVar.getVisibility() != 0 || gw1Var.Z3.getAlpha() < 0.5f) && ee4.d(z02Var.F))) {
                     gw1 gw1Var4 = z02Var.r;
                     if (!gw1Var4.Eb || !gw1Var4.Fb) {
                         z = true;
                         MediaController y = MediaController.y();
-                        me4Var = z02Var.h;
-                        if (me4Var.b == null) {
+                        ne4Var = z02Var.h;
+                        if (ne4Var.b == null) {
                             z02Var.s = null;
                         }
-                        ab7Var = z02Var.s;
-                        if (ab7Var != null ? !(!PhotoViewer.C0() || !PhotoViewer.r0().V0()) : !(!y.H(ab7Var) || y.G())) {
+                        bb7Var = z02Var.s;
+                        if (bb7Var != null ? !(!PhotoViewer.C0() || !PhotoViewer.r0().V0()) : !(!y.H(bb7Var) || y.G())) {
                             z2 = true;
                         }
-                        me4Var.c(e, e, z2, de4.l(z02Var.r));
+                        ne4Var.c(e, e, z2, ee4.l(z02Var.r));
                         z02Var.e();
-                        ce4Var = z02Var.G;
-                        if (ce4Var != null) {
-                            ce4Var.a.b(z);
+                        de4Var = z02Var.G;
+                        if (de4Var != null) {
+                            de4Var.a.b(z);
                             z02Var.G.a.c();
                         }
-                        if (!z02Var.x || z02Var.e.size() > 0 || z02Var.h.b != null || ((ce4Var2 = z02Var.G) != null && !ce4Var2.a.c.isEmpty())) {
+                        if (!z02Var.x || z02Var.e.size() > 0 || z02Var.h.b != null || ((de4Var2 = z02Var.G) != null && !de4Var2.a.c.isEmpty())) {
                             z02Var.h(z ? 100L : 400L);
                             break;
                         }
@@ -181,24 +181,24 @@ public final /* synthetic */ class hp1 implements Runnable {
                 }
                 z = false;
                 MediaController y2 = MediaController.y();
-                me4Var = z02Var.h;
-                if (me4Var.b == null) {
+                ne4Var = z02Var.h;
+                if (ne4Var.b == null) {
                 }
-                ab7Var = z02Var.s;
-                if (ab7Var != null) {
-                    me4Var.c(e, e, z2, de4.l(z02Var.r));
+                bb7Var = z02Var.s;
+                if (bb7Var != null) {
+                    ne4Var.c(e, e, z2, ee4.l(z02Var.r));
                     z02Var.e();
-                    ce4Var = z02Var.G;
-                    if (ce4Var != null) {
+                    de4Var = z02Var.G;
+                    if (de4Var != null) {
                     }
                     if (!z02Var.x) {
                     }
                     z02Var.h(z ? 100L : 400L);
                 } else {
-                    me4Var.c(e, e, z2, de4.l(z02Var.r));
+                    ne4Var.c(e, e, z2, ee4.l(z02Var.r));
                     z02Var.e();
-                    ce4Var = z02Var.G;
-                    if (ce4Var != null) {
+                    de4Var = z02Var.G;
+                    if (de4Var != null) {
                     }
                     if (!z02Var.x) {
                     }
@@ -224,7 +224,7 @@ public final /* synthetic */ class hp1 implements Runnable {
                     h52Var.o0();
                     break;
                 } catch (Exception e2) {
-                    bg4.g(e2, true);
+                    cg4.g(e2, true);
                     return;
                 }
             case 24:
@@ -249,7 +249,7 @@ public final /* synthetic */ class hp1 implements Runnable {
                     if (p22Var == v72Var && chatAttachAlertPhotoLayout3 != null) {
                         c8 c8Var = chatAttachAlertPhotoLayout3.D1;
                         c8Var.setIcon(R.drawable.ic_ab_back);
-                        c8Var.setText(hi6.M0(2131753742, null));
+                        c8Var.setText(ii6.M0(2131753742, null));
                         c8Var.setRightIcon(0);
                         break;
                     }
@@ -263,7 +263,7 @@ public final /* synthetic */ class hp1 implements Runnable {
             case 28:
                 fb2 fb2Var = ((bb2) obj).a;
                 fb2Var.e.setImageDrawable(fb2Var.r);
-                fb2Var.c0.o(R.drawable.msg_addphoto, hi6.M0(2131752171, "ChatSetPhotoOrVideo"), true);
+                fb2Var.c0.o(R.drawable.msg_addphoto, ii6.M0(2131752171, "ChatSetPhotoOrVideo"), true);
                 TLRPC.User user = fb2Var.D0;
                 if (user != null) {
                     user.photo = null;
@@ -271,7 +271,7 @@ public final /* synthetic */ class hp1 implements Runnable {
                 }
                 fb2Var.P0 = true;
                 if (fb2Var.S0 == null) {
-                    fb2Var.S0 = new db9(R.raw.camera_outline, bm.M(50.0f), bm.M(50.0f), false, null);
+                    fb2Var.S0 = new eb9(R.raw.camera_outline, bm.M(50.0f), bm.M(50.0f), false, null);
                 }
                 fb2Var.c0.e.setTranslationX(-bm.M(8.0f));
                 fb2Var.c0.e.setAnimation(fb2Var.S0);

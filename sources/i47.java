@@ -1,135 +1,118 @@
 // default package
 
-import android.graphics.Bitmap;
 import android.os.Bundle;
-import android.text.TextUtils;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class i47 implements t47 {
-    public final /* synthetic */ u47 a;
-    public final /* synthetic */ sy6 b;
-    public final /* synthetic */ int c;
+public final /* synthetic */ class i47 implements u47 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v47 b;
 
-    public /* synthetic */ i47(u47 u47Var, sy6 sy6Var, int i) {
-        this.a = u47Var;
-        this.b = sy6Var;
-        this.c = i;
+    public /* synthetic */ i47(v47 v47Var, vb9 vb9Var) {
+        this.a = (byte) 1;
+        this.b = v47Var;
     }
 
-    @Override // t47
-    public final void a(a37 a37Var) {
-        byte[] bArr;
-        sy6 sy6Var = this.b;
-        if (TextUtils.isEmpty(sy6Var.a)) {
-            jqd.f("MediaSessionLegacyStub", "onAddQueueItem(): Media ID shouldn't be empty");
-            return;
-        }
-        int i = c96.a;
-        String str = sy6Var.a;
-        yy6 yy6Var = new yy6();
-        bz6 bz6Var = new bz6();
-        List list = Collections.EMPTY_LIST;
-        wu5 wu5Var = yu5.b;
-        ii9 ii9Var = ii9.e;
-        dz6 dz6Var = new dz6();
-        gz6 gz6Var = gz6.d;
-        if (str == null) {
-            str = "";
-        }
-        String str2 = str;
-        lp3 lp3Var = new lp3((byte) 17, false);
-        lp3Var.b = sy6Var.r;
-        gz6 gz6Var2 = new gz6(lp3Var);
-        CharSequence charSequence = sy6Var.b;
-        qz6 qz6Var = new qz6();
-        qz6Var.f = sy6Var.c;
-        qz6Var.g = sy6Var.d;
-        qz6Var.n = sy6Var.h;
-        qz6Var.i = c96.c(null);
-        Bitmap bitmap = sy6Var.e;
-        if (bitmap == null) {
-            bArr = null;
-        } else {
-            if (sy6Var.f == null) {
-                try {
-                    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-                    try {
-                        bitmap.compress(Bitmap.CompressFormat.PNG, 0, byteArrayOutputStream);
-                        sy6Var.f = byteArrayOutputStream.toByteArray();
-                        byteArrayOutputStream.close();
-                    } finally {
-                    }
-                } catch (IOException e) {
-                    jqd.g("MediaDescriptionCompat", "Failed to compress MediaDescriptionCompat artwork", e);
+    @Override // u47
+    public final void a(b37 b37Var) {
+        byte b = this.a;
+        v47 v47Var = this.b;
+        switch (b) {
+            case 0:
+                v47Var.j.m(b37Var);
+                break;
+            case 1:
+                e47 e47Var = v47Var.j;
+                e47Var.t();
+                if (e47Var.t.S0() != null) {
+                    uuf uufVar = e47Var.e;
+                    e47Var.q(b37Var);
+                    uufVar.getClass();
+                    pye.c(new nja(-6));
+                    break;
                 }
-            }
-            bArr = sy6Var.f;
-        }
-        int i2 = 3;
-        if (bArr != null) {
-            qz6Var.b(bArr, 3);
-        }
-        Bundle bundle = sy6Var.n;
-        Bundle bundle2 = bundle != null ? new Bundle(bundle) : null;
-        boolean z = true;
-        if (bundle2 != null && bundle2.containsKey("android.media.extra.BT_FOLDER_TYPE")) {
-            long j = bundle2.getLong("android.media.extra.BT_FOLDER_TYPE");
-            if (j != 0) {
-                if (j == 1) {
-                    i2 = 1;
-                } else if (j == 2) {
-                    i2 = 2;
-                } else if (j != 3) {
-                    if (j == 4) {
-                        i2 = 4;
-                    } else if (j == 5) {
-                        i2 = 5;
-                    } else if (j == 6) {
-                        i2 = 6;
+                break;
+            case 2:
+                e47 e47Var2 = v47Var.j;
+                e47Var2.t();
+                e47Var2.t.S();
+                break;
+            case 3:
+                e47 e47Var3 = v47Var.j;
+                e47Var3.t();
+                e47Var3.t.C();
+                break;
+            case 4:
+                e47 e47Var4 = v47Var.j;
+                e47Var4.t();
+                e47Var4.t.L0();
+                break;
+            case 5:
+                e47 e47Var5 = v47Var.j;
+                e47Var5.t();
+                e47Var5.t.K0();
+                break;
+            case 6:
+                e47 e47Var6 = v47Var.j;
+                e47Var6.getClass();
+                nu5 c = pye.c(Boolean.TRUE);
+                a47 a47Var = new a47(e47Var6, b37Var, true);
+                c.b(new ww4(c, a47Var, (byte) 0), new wg2(e47Var6, (byte) 3));
+                break;
+            case 7:
+                e47 e47Var7 = v47Var.j;
+                e47Var7.t();
+                e47Var7.t.a();
+                break;
+            case 8:
+                e47 e47Var8 = v47Var.j;
+                e47Var8.t();
+                e47Var8.t.stop();
+                break;
+            case 9:
+                e47 e47Var9 = v47Var.j;
+                e47Var9.t();
+                jp8 jp8Var = e47Var9.t;
+                if (!pmc.d0(jp8Var, e47Var9.p)) {
+                    if (jp8Var != null && jp8Var.m0(1)) {
+                        jp8Var.f();
+                        break;
                     }
+                } else {
+                    pmc.L(jp8Var);
+                    break;
                 }
-                qz6Var.q = Integer.valueOf(i2);
-                bundle2.remove("android.media.extra.BT_FOLDER_TYPE");
-            }
-            i2 = 0;
-            qz6Var.q = Integer.valueOf(i2);
-            bundle2.remove("android.media.extra.BT_FOLDER_TYPE");
+                break;
+            case 10:
+                e47 e47Var10 = v47Var.j;
+                e47Var10.t();
+                e47Var10.t.J0();
+                break;
+            case 11:
+                e47 e47Var11 = v47Var.j;
+                e47Var11.t();
+                e47Var11.t.d0();
+                break;
+            default:
+                e47 e47Var12 = v47Var.j;
+                e47Var12.t();
+                jp8 jp8Var2 = e47Var12.t;
+                String str = pmc.a;
+                if (jp8Var2 != null && jp8Var2.m0(1)) {
+                    jp8Var2.f();
+                    break;
+                }
+                break;
         }
-        qz6Var.r = Boolean.FALSE;
-        if (bundle2 != null && bundle2.containsKey("androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT")) {
-            qz6Var.I = Integer.valueOf((int) bundle2.getLong("androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT"));
-            bundle2.remove("androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT");
-        }
-        if (bundle2 != null && bundle2.containsKey("androidx.media.utils.extras.CUSTOM_BROWSER_ACTION_ID_LIST")) {
-            ArrayList<String> stringArrayList = bundle2.getStringArrayList("androidx.media.utils.extras.CUSTOM_BROWSER_ACTION_ID_LIST");
-            stringArrayList.getClass();
-            qz6Var.K = yu5.q(yu5.q(stringArrayList));
-        }
-        if (bundle2 == null || !bundle2.containsKey("androidx.media3.mediadescriptioncompat.title")) {
-            qz6Var.a = charSequence;
-        } else {
-            qz6Var.a = bundle2.getCharSequence("androidx.media3.mediadescriptioncompat.title");
-            qz6Var.e = charSequence;
-            bundle2.remove("androidx.media3.mediadescriptioncompat.title");
-        }
-        if (bundle2 != null && !bundle2.isEmpty()) {
-            qz6Var.J = bundle2;
-        }
-        qz6Var.s = Boolean.TRUE;
-        sz6 sz6Var = new sz6(qz6Var);
-        if (bz6Var.b != null && bz6Var.a == null) {
-            z = false;
-        }
-        k7f.p(z);
-        kz6 kz6Var = new kz6(str2, new az6(yy6Var), null, new ez6(dz6Var), sz6Var, gz6Var2);
-        u47 u47Var = this.a;
-        ne6 k = u47Var.j.k(a37Var, yu5.u(kz6Var));
-        k.b(new vw4(k, new kq(u47Var, a37Var, this.c), (byte) 0), new wg2(u47Var, (byte) 4));
+    }
+
+    public /* synthetic */ i47(v47 v47Var, byte b) {
+        this.a = b;
+        this.b = v47Var;
+    }
+
+    public /* synthetic */ i47(v47 v47Var, nia niaVar, Bundle bundle) {
+        this.a = (byte) 0;
+        this.b = v47Var;
     }
 }

@@ -1,149 +1,31 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import java.util.Iterator;
+import android.graphics.Color;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class j55 implements d55, sm0, m45 {
-    public final d55 a;
-    public final d55 b;
-    public final qh9 c = new qh9(0, false);
-    public float d;
+public final class j55 implements m55 {
+    public final Paint a = new Paint(1);
+    public int b;
 
-    public j55(d55 d55Var, d55 d55Var2) {
-        this.a = d55Var;
-        this.b = d55Var2;
-    }
-
-    public static m45 h(d55 d55Var) {
-        if (d55Var instanceof m45) {
-            m45 m45Var = (m45) d55Var;
-            if (m45Var.g()) {
-                return m45Var;
-            }
-        }
-        return null;
-    }
-
-    @Override // d55
+    @Override // e55
     public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
-        float f5;
-        float f6;
-        float f7;
-        float f8;
-        Canvas canvas2;
-        if (this.d < 1.0f) {
-            this.a.J(f, f2, f3, f4, canvas);
-            f5 = f;
-            canvas2 = canvas;
-            f8 = f4;
-            f7 = f3;
-            f6 = f2;
-        } else {
-            f5 = f;
-            f6 = f2;
-            f7 = f3;
-            f8 = f4;
-            canvas2 = canvas;
-        }
-        float f9 = this.d;
-        if (f9 > 0.0f) {
-            if (f9 < 1.0f) {
-                canvas2.saveLayerAlpha(f5, f6, f7, f8, (int) (f9 * 255.0f));
-            }
-            Canvas canvas3 = canvas2;
-            this.b.J(f5, f6, f7, f8, canvas3);
-            if (this.d < 1.0f) {
-                canvas3.restore();
-            }
+        canvas.drawRect(f, f2, f3, f4, this.a);
+    }
+
+    public final void a(int i) {
+        if (this.b != i) {
+            this.b = i;
+            this.a.setColor(i);
         }
     }
 
-    @Override // m45
-    public final int a() {
-        return i().a();
-    }
-
-    @Override // sm0
-    public final rm0 b() {
-        rm0 rm0Var = new rm0(this, this, this);
-        c(rm0Var);
-        return rm0Var;
-    }
-
-    @Override // sm0
-    public final void c(rm0 rm0Var) {
-        this.c.add(rm0Var);
-    }
-
-    @Override // m45
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        float f3;
-        float f4;
-        int i2;
-        Canvas canvas2;
-        RectF rectF2;
-        if (this.d < 1.0f) {
-            f3 = f;
-            f4 = f2;
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
-            h(this.a).d(f3, f4, i2, canvas2, rectF2);
-        } else {
-            f3 = f;
-            f4 = f2;
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
-        }
-        float f5 = this.d;
-        if (f5 > 0.0f) {
-            if (f5 < 1.0f) {
-                canvas2.saveLayerAlpha(null, (int) (f5 * 255.0f));
-            }
-            RectF rectF3 = rectF2;
-            Canvas canvas3 = canvas2;
-            int i3 = i2;
-            h(this.b).d(f3, f4, i3, canvas3, rectF3);
-            if (this.d < 1.0f) {
-                canvas3.restore();
-            }
-        }
-    }
-
-    @Override // m45
-    public final int e() {
-        return i().e();
-    }
-
-    @Override // m45
-    public final int f() {
-        return i().f();
-    }
-
-    @Override // m45
-    public final boolean g() {
-        return (h(this.a) == null || h(this.b) == null) ? false : true;
-    }
-
-    public final m45 i() {
-        m45 h = h(this.a);
-        m45 h2 = h(this.b);
-        return h.e() <= h2.e() ? h : h2;
-    }
-
-    public final void j(float f) {
-        if (this.d != f) {
-            this.d = f;
-            Iterator it = this.c.iterator();
-            while (it.hasNext()) {
-                rm0 rm0Var = (rm0) it.next();
-                rm0Var.updateColors();
-                rm0Var.invalidateSelf();
-            }
-        }
+    @Override // m55
+    public final void t(Paint paint, float f, float f2, float f3, float f4, float f5) {
+        paint.setShader(null);
+        paint.setColor(this.b);
+        paint.setAlpha(jo4.d(f5, Color.alpha(this.b)));
     }
 }

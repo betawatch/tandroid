@@ -2,14 +2,14 @@
 
 import android.app.Activity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class it1 extends lec {
+public final class it1 extends nec {
     public final /* synthetic */ gw1 E;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public it1(gw1 gw1Var, Activity activity, gw1 gw1Var2, yxb yxbVar) {
-        super(gw1Var2, yxbVar, activity);
+    public it1(gw1 gw1Var, Activity activity, gw1 gw1Var2, ayb aybVar) {
+        super(gw1Var2, aybVar, activity);
         this.E = gw1Var;
     }
 }

@@ -2,7 +2,7 @@
 
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class sl1 implements Iterator {
     public final int a;
@@ -11,7 +11,7 @@ public final class sl1 implements Iterator {
 
     public sl1(char c, char c2) {
         this.a = c2;
-        boolean z = dy5.b(c, c2) <= 0;
+        boolean z = ey5.b(c, c2) <= 0;
         this.b = z;
         this.c = z ? c : c2;
     }
@@ -28,7 +28,7 @@ public final class sl1 implements Iterator {
             this.c = i + 1;
         } else {
             if (!this.b) {
-                g95.p();
+                h95.p();
                 return null;
             }
             this.b = false;

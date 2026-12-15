@@ -1,22 +1,562 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class v14 extends u14 {
-    public final /* synthetic */ w14 P;
+public class v14 extends ViewGroup implements xxb {
+    public boolean E;
+    public Boolean F;
+    public float G;
+    public float H;
+    public boolean I;
+    public ValueAnimator J;
+    public int K;
+    public int L;
+    public int M;
+    public float N;
+    public final /* synthetic */ y14 O;
+    public Long a;
+    public boolean b;
+    public final boolean c;
+    public final mf0 d;
+    public final eb9 e;
+    public final xt8 f;
+    public final boolean h;
+    public final boolean n;
+    public Long r;
+    public TLRPC.Document s;
+    public d44 w;
+    public qm x;
+    public boolean y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v14(w14 w14Var, Context context, int i) {
-        super(w14Var.s, context, i);
-        this.P = w14Var;
+    public v14(y14 y14Var, Context context, int i) {
+        super(context);
+        this.O = y14Var;
+        setFocusable(true);
+        this.N = -1.0f;
+        this.h = true;
+        this.n = false;
+        setBackground(eyb.K(y14Var.k(), 0, 0));
+        eb9 eb9Var = new eb9(i, bm.M(24.0f), bm.M(24.0f), false, null);
+        this.e = eb9Var;
+        eb9Var.setBounds(bm.M(3.0f), bm.M(3.0f), bm.M(27.0f), bm.M(27.0f));
+        eb9Var.N(this);
+        eb9Var.F(true);
+        eb9Var.start();
+        d();
+    }
+
+    private void setColor(int i) {
+        y14 y14Var = this.O;
+        int i2 = y14Var.T;
+        if (i2 == 5 || i2 == 7) {
+            i = y14Var.Q;
+        }
+        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
+        mf0 mf0Var = this.d;
+        if (mf0Var != null && !this.c) {
+            mf0Var.setColorFilter(porterDuffColorFilter);
+            mf0Var.invalidate();
+        }
+        eb9 eb9Var = this.e;
+        if (eb9Var != null) {
+            eb9Var.setColorFilter(porterDuffColorFilter);
+            invalidate();
+        }
+    }
+
+    public final void a(Boolean bool) {
+        xt8 xt8Var = this.f;
+        if (xt8Var == null) {
+            return;
+        }
+        this.F = bool;
+        if (bool == null) {
+            e(false);
+            return;
+        }
+        e(true);
+        if (bool.booleanValue()) {
+            xt8Var.setImageResource(R.drawable.msg_mini_lockedemoji);
+            return;
+        }
+        Drawable mutate = getResources().getDrawable(R.drawable.msg_mini_addemoji).mutate();
+        mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
+        xt8Var.setImageDrawable(mutate);
+    }
+
+    @Override // xxb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(eyb.yf));
+        hashSet.add(Integer.valueOf(eyb.Af));
+        hashSet.add(Integer.valueOf(eyb.Fl));
+    }
+
+    public final void b() {
+        hm hmVar;
+        qm qmVar = this.x;
+        if (qmVar == null || (hmVar = qmVar.k) == null) {
+            return;
+        }
+        if (hmVar.y() != null) {
+            hmVar.y().I(0);
+            hmVar.y().stop();
+        } else if (hmVar.m() != null) {
+            hmVar.m().stop();
+        }
+    }
+
+    public final void c() {
+        tt5 tt5Var;
+        TLRPC.PhotoSize x;
+        TLRPC.InputStickerSet tL_inputStickerSetShortName;
+        qm m;
+        mf0 mf0Var = this.d;
+        if (mf0Var == null) {
+            return;
+        }
+        if (this.y && this.E) {
+            qm qmVar = this.x;
+            if (qmVar != null) {
+                qmVar.o(mf0Var);
+                this.x = null;
+            } else if (this.s != null || this.r != null) {
+                mf0Var.c();
+                TLRPC.Document document = this.s;
+                int i = glc.t0;
+                y14 y14Var = this.O;
+                if (document != null) {
+                    m = qm.l(i, y14Var.S, document);
+                    this.x = m;
+                } else {
+                    m = qm.m(i, this.r.longValue(), null, y14Var.S);
+                    this.x = m;
+                }
+                m.b(mf0Var);
+                mf0Var.setImageDrawable(this.x);
+            }
+            mf0Var.c();
+            d44 d44Var = this.w;
+            if (d44Var != null) {
+                TLRPC.StickerSet stickerSet = d44Var.b;
+                if (stickerSet == null || (x = xf4.x(stickerSet.thumbs, 90, false, null, false)) == null) {
+                    tt5Var = null;
+                } else {
+                    if (stickerSet.access_hash != 0) {
+                        tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetID();
+                        tL_inputStickerSetShortName.id = stickerSet.id;
+                        tL_inputStickerSetShortName.access_hash = stickerSet.access_hash;
+                    } else {
+                        tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
+                        tL_inputStickerSetShortName.short_name = stickerSet.short_name;
+                    }
+                    TLRPC.InputStickerSet inputStickerSet = tL_inputStickerSetShortName;
+                    TLRPC.FileLocation fileLocation = x.location;
+                    tt5Var = tt5.h(fileLocation, x.size, null, null, null, 1, fileLocation.dc_id, inputStickerSet, x.type);
+                }
+                this.d.o(tt5Var, "24_24", null, null, this.w);
+                if (this.w.d != null) {
+                    qy6.d0(glc.t0).n0(this.w.d, false);
+                    this.w.d = null;
+                }
+            }
+        } else {
+            qm qmVar2 = this.x;
+            if (qmVar2 != null) {
+                qmVar2.o(mf0Var);
+                this.x = null;
+            }
+            mf0Var.c();
+        }
+        if (this.y && this.E) {
+            mf0Var.onAttachedToWindow();
+        } else {
+            mf0Var.onDetachedFromWindow();
+        }
+        f();
+    }
+
+    public final void d() {
+        Drawable background = getBackground();
+        y14 y14Var = this.O;
+        int k = y14Var.k();
+        ayb aybVar = y14Var.s;
+        eyb.F1(background, k, false);
+        if (y14Var.P) {
+            setColor(hp2.o(eyb.u0(eyb.Fl, aybVar), (int) (bm.U1(0.4f, 0.8f, this.H) * 255.0f)));
+        } else {
+            setColor(hp2.f(this.H, eyb.u0(eyb.yf, aybVar), eyb.u0(eyb.Af, aybVar)));
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        eb9 eb9Var = this.e;
+        if (eb9Var == null || !this.E) {
+            return;
+        }
+        eb9Var.draw(canvas);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (this.E) {
+            return super.drawChild(canvas, view, j);
+        }
+        return true;
+    }
+
+    public final void e(boolean z) {
+        if (Math.abs(this.G - (z ? 1.0f : 0.0f)) < 0.01f) {
+            return;
+        }
+        float f = z ? 1.0f : 0.0f;
+        this.G = f;
+        xt8 xt8Var = this.f;
+        xt8Var.setScaleX(f);
+        xt8Var.setScaleY(this.G);
+        xt8Var.setAlpha(this.G);
+        xt8Var.setVisibility(z ? 0 : 8);
+    }
+
+    public final void f() {
+        xt8 xt8Var = this.f;
+        if (xt8Var == null || xt8Var.h || !(getDrawable() instanceof qm)) {
+            return;
+        }
+        if (((qm) getDrawable()).c()) {
+            xt8Var.setImageReceiver(null);
+            xt8Var.setColor(this.O.Q);
+            return;
+        }
+        hm hmVar = ((qm) getDrawable()).k;
+        if (hmVar != null) {
+            xt8Var.setImageReceiver(hmVar);
+            xt8Var.invalidate();
+        }
+    }
+
+    public final void g(boolean z, boolean z2) {
+        mf0 mf0Var = this.d;
+        if ((mf0Var == null || mf0Var.getImageReceiver().T != null || this.O.P) && this.I != z) {
+            this.I = z;
+            ValueAnimator valueAnimator = this.J;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.J = null;
+            }
+            if (!z) {
+                b();
+            }
+            if (!z2) {
+                this.H = z ? 1.0f : 0.0f;
+                d();
+                return;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.H, z ? 1.0f : 0.0f);
+            this.J = ofFloat;
+            ofFloat.addUpdateListener(new h02(this, (byte) 24));
+            this.J.addListener(new a8((byte) 29, (Object) this, z));
+            this.J.setDuration(bp5.d() ? 0L : 350L);
+            this.J.setInterpolator(f73.h);
+            this.J.start();
+        }
+    }
+
+    public Drawable getDrawable() {
+        mf0 mf0Var = this.d;
+        if (mf0Var != null) {
+            return mf0Var.getImageReceiver().T;
+        }
+        return null;
     }
 
     @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.P.d(motionEvent);
-        return super.onTouchEvent(motionEvent);
+    public final void invalidate() {
+        if (bp5.b(this)) {
+            return;
+        }
+        super.invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.y = true;
+        c();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.y = false;
+        c();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.E) {
+            super.onDraw(canvas);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        TLRPC.Document e;
+        TLRPC.StickerSet stickerSet;
+        String str;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        CharSequence contentDescription = accessibilityNodeInfo.getContentDescription();
+        if (contentDescription == null) {
+            d44 d44Var = this.w;
+            if (d44Var == null || (stickerSet = d44Var.b) == null || (str = stickerSet.title) == null) {
+                TLRPC.Document document = this.s;
+                if (document != null) {
+                    contentDescription = bb7.V(document, null, null);
+                } else {
+                    Long l = this.r;
+                    if (l != null && (e = qm.e(glc.t0, l.longValue())) != null) {
+                        contentDescription = bb7.V(e, null, null);
+                    }
+                }
+            } else {
+                contentDescription = str;
+            }
+        }
+        Boolean bool = this.F;
+        if (bool != null && !bool.booleanValue()) {
+            String M0 = ii6.M0(2131750790, null);
+            if (contentDescription == null) {
+                contentDescription = M0;
+            } else {
+                contentDescription = ((Object) contentDescription) + ", " + M0;
+            }
+        }
+        if (contentDescription != null) {
+            accessibilityNodeInfo.setContentDescription(contentDescription);
+        }
+        accessibilityNodeInfo.setSelected(this.I);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        mf0 mf0Var = this.d;
+        if (mf0Var != null) {
+            int i5 = (i3 - i) / 2;
+            int i6 = (i4 - i2) / 2;
+            mf0Var.layout(i5 - (mf0Var.getMeasuredWidth() / 2), i6 - (mf0Var.getMeasuredHeight() / 2), (mf0Var.getMeasuredWidth() / 2) + i5, (mf0Var.getMeasuredHeight() / 2) + i6);
+        }
+        xt8 xt8Var = this.f;
+        if (xt8Var != null) {
+            int i7 = i3 - i;
+            int i8 = i4 - i2;
+            xt8Var.layout(i7 - xt8Var.getMeasuredWidth(), i8 - xt8Var.getMeasuredHeight(), i7, i8);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(bm.M(30.0f), bm.M(30.0f));
+        mf0 mf0Var = this.d;
+        if (mf0Var != null) {
+            mf0Var.measure(View.MeasureSpec.makeMeasureSpec(bm.M(24.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(24.0f), TLObject.FLAG_30));
+        }
+        xt8 xt8Var = this.f;
+        if (xt8Var != null) {
+            xt8Var.measure(View.MeasureSpec.makeMeasureSpec(bm.M(12.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(12.0f), TLObject.FLAG_30));
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean performClick() {
+        hm hmVar;
+        qm qmVar = this.x;
+        if (qmVar != null && (hmVar = qmVar.k) != null) {
+            if (hmVar.m() != null) {
+                hmVar.m().y(0L, true, false);
+            }
+            hmVar.w0(false);
+        }
+        return super.performClick();
+    }
+
+    public void setAnimatedEmojiDocument(TLRPC.Document document) {
+        TLRPC.Document document2 = this.s;
+        if ((document2 != null || this.r != null) && document != null) {
+            Long l = this.r;
+            if ((l != null ? l.longValue() : document2.id) == document.id) {
+                return;
+            }
+        }
+        qm qmVar = this.x;
+        mf0 mf0Var = this.d;
+        if (qmVar != null) {
+            qmVar.o(mf0Var);
+            this.x = null;
+        }
+        mf0Var.c();
+        this.s = document;
+        this.r = null;
+        c();
+    }
+
+    public void setAnimatedEmojiDocumentId(long j) {
+        TLRPC.Document document = this.s;
+        if ((document != null || this.r != null) && j != 0) {
+            Long l = this.r;
+            if ((l != null ? l.longValue() : document.id) == j) {
+                return;
+            }
+        }
+        qm qmVar = this.x;
+        mf0 mf0Var = this.d;
+        if (qmVar != null) {
+            qmVar.o(mf0Var);
+            this.x = null;
+        }
+        mf0Var.c();
+        this.s = null;
+        this.r = j != 0 ? Long.valueOf(j) : null;
+        c();
+    }
+
+    public void setDrawable(Drawable drawable) {
+        setAnimatedEmojiDocument(null);
+        setStickerThumb(null);
+        this.d.setImageDrawable(drawable);
+    }
+
+    public void setStickerThumb(d44 d44Var) {
+        if (d44Var != null && d44Var.b == null) {
+            d44Var = null;
+        }
+        d44 d44Var2 = this.w;
+        if (d44Var2 == null || d44Var == null || d44Var2.b.id != d44Var.b.id) {
+            qm qmVar = this.x;
+            mf0 mf0Var = this.d;
+            if (qmVar != null && this.s == null && this.r == null) {
+                qmVar.o(mf0Var);
+                this.x = null;
+            }
+            mf0Var.c();
+            this.w = d44Var;
+            c();
+        }
+    }
+
+    @Override // xxb
+    public final void updateColors() {
+        y14 y14Var = this.O;
+        try {
+            int u0 = eyb.u0(eyb.yf, y14Var.s);
+            int u02 = eyb.u0(eyb.Af, y14Var.s);
+            int k = y14Var.k();
+            if (u0 == this.K && u02 == this.L && k == this.M && this.N == this.H) {
+                return;
+            }
+            this.K = u0;
+            this.L = u02;
+            this.M = k;
+            this.N = this.H;
+            d();
+        } catch (Exception e) {
+            cg4.g(e, true);
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (bp5.b(this)) {
+            return;
+        }
+        super.invalidate(i, i2, i3, i4);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v14(y14 y14Var, Context context, int i, boolean z) {
+        super(context);
+        this.O = y14Var;
+        setFocusable(true);
+        this.N = -1.0f;
+        this.h = false;
+        this.n = z;
+        if (z) {
+            setBackground(eyb.V(y14Var.k(), 8, 8));
+        }
+        mf0 mf0Var = new mf0(context);
+        this.d = mf0Var;
+        mf0Var.x = false;
+        mf0Var.setImageDrawable(context.getResources().getDrawable(i).mutate());
+        d();
+        addView(mf0Var);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v14(y14 y14Var, Context context, TLRPC.Document document) {
+        super(context);
+        this.O = y14Var;
+        setFocusable(true);
+        this.N = -1.0f;
+        this.b = true;
+        this.h = false;
+        this.n = false;
+        s14 s14Var = new s14(this, context);
+        this.d = s14Var;
+        s14Var.x = false;
+        this.s = document;
+        this.c = true;
+        s14Var.setColorFilter(y14Var.getEmojiColorFilter());
+        addView(s14Var);
+        int i = xt8.M;
+        t14 t14Var = new t14(1, y14Var.s, context);
+        this.f = t14Var;
+        t14Var.setAlpha(0.0f);
+        t14Var.setScaleX(0.0f);
+        t14Var.setScaleY(0.0f);
+        f();
+        addView(t14Var);
+        d();
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v14(y14 y14Var, Context context, long j) {
+        super(context);
+        this.O = y14Var;
+        setFocusable(true);
+        this.N = -1.0f;
+        this.b = true;
+        this.h = false;
+        this.n = false;
+        vc0 vc0Var = new vc0((byte) 4, context, this);
+        this.d = vc0Var;
+        vc0Var.x = false;
+        this.r = Long.valueOf(j);
+        this.c = true;
+        vc0Var.setColorFilter(y14Var.getEmojiColorFilter());
+        addView(vc0Var);
+        int i = xt8.M;
+        u14 u14Var = new u14(1, y14Var.s, context);
+        this.f = u14Var;
+        u14Var.setAlpha(0.0f);
+        u14Var.setScaleX(0.0f);
+        u14Var.setScaleY(0.0f);
+        f();
+        addView(u14Var);
+        d();
     }
 }

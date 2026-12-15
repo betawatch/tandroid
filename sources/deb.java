@@ -1,36 +1,38 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class deb extends tna {
-    public final /* synthetic */ peb Q2;
+public final /* synthetic */ class deb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qeb b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public deb(peb pebVar, Context context, String str, String str2, yxb yxbVar) {
-        super(context, null, str, false, str2, false, yxbVar);
-        this.Q2 = pebVar;
+    public /* synthetic */ deb(qeb qebVar, byte b) {
+        this.a = b;
+        this.b = qebVar;
     }
 
-    @Override // tna, vy0
-    public final void F() {
-        super.F();
-        e eVar = this.Q2.B1;
-        if (eVar instanceof gw1) {
-            bm.Y2(eVar.getParentActivity(), eVar.getClassGuid());
-            if (((gw1) eVar).a0.getVisibility() == 0) {
-                eVar.getFragmentView().requestLayout();
-            }
-        }
-    }
-
-    @Override // tna
-    public final void G0(to6 to6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            bm.g3(new iy8(this, to6Var, i, (byte) 22), 100L);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        qeb qebVar = this.b;
+        switch (b) {
+            case 0:
+                qebVar.j1.f();
+                break;
+            case 1:
+                qebVar.j1.f();
+                break;
+            case 2:
+                qebVar.dismiss();
+                qy6.d0(qebVar.a).i2(qebVar.getContext(), qebVar.I1, 1, qebVar.B1, false, false);
+                break;
+            case 3:
+                mj7.s1(qebVar.a).I3("stickers", qebVar.B1, 1, null);
+                break;
+            default:
+                qebVar.dismiss();
+                qy6.d0(qebVar.a).i2(qebVar.getContext(), qebVar.I1, 1, qebVar.B1, false, false);
+                break;
         }
     }
 }

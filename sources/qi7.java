@@ -1,101 +1,20 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class qi7 {
-    public static int q = 10;
-    public int a;
-    public String b;
-    public int d;
-    public volatile int e;
-    public int f;
-    public int g;
-    public int m;
-    public boolean n;
-    public final int o;
-    public boolean p;
-    public ArrayList c = new ArrayList();
-    public ArrayList h = new ArrayList();
-    public ArrayList i = new ArrayList();
-    public final LongSparseIntArray j = new LongSparseIntArray();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList l = new ArrayList();
+    public final TL_communities.CommunityPeer a;
+    public final TLRPC.Chat b;
+    public final TLRPC.User c;
+    public final TLRPC.Dialog d;
 
-    public qi7() {
-        int i = q;
-        q = i + 1;
-        this.o = i;
-    }
-
-    public final boolean a(k5 k5Var, long j) {
-        TLRPC.Dialog dialog = (TLRPC.Dialog) lj7.s1(k5Var.a).T.f(j);
-        if (dialog == null) {
-            return false;
-        }
-        return b(k5Var, j, dialog, false);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0070, code lost:
-    
-        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogCommunity ? r3.V0(r13) == 0 && !r13.unread_mark && r13.unread_mentions_count == 0 : !r3.s2(r13)) == false) goto L33;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean b(k5 k5Var, long j, TLRPC.Dialog dialog, boolean z) {
-        TLRPC.Chat M0;
-        int i = k5Var.a;
-        if (!lj7.s1(i).D2(j) && !this.i.contains(Long.valueOf(j))) {
-            if (!this.h.contains(Long.valueOf(j))) {
-                if (dialog.folder_id == 0 || (this.g & 128) == 0) {
-                    lj7 s1 = lj7.s1(i);
-                    by2 r = by2.r(i);
-                    if ((this.g & 32) == 0 || !s1.p2(dialog.id, 0L, null) || dialog.unread_mentions_count != 0) {
-                        if (!z && (this.g & 64) != 0) {
-                        }
-                        if (j > 0) {
-                            TLRPC.User X1 = s1.X1(Long.valueOf(j));
-                            if (X1 != null) {
-                                if (!X1.bot) {
-                                }
-                            }
-                        } else if (j < 0 && (M0 = s1.M0(Long.valueOf(-j))) != null) {
-                            if (bf2.Y(M0)) {
-                                int i2 = this.g;
-                                int i3 = lj7.x5;
-                                if ((i2 & i3) == i3) {
-                                }
-                            } else if (bf2.X(i, M0) || (!bf2.T(M0) || M0.megagroup ? (this.g & 4) == 0 : (this.g & 8) == 0)) {
-                            }
-                        }
-                    }
-                }
-            }
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean c() {
-        int i = this.g;
-        int i2 = lj7.w5;
-        return (i & 512) > 0;
-    }
-
-    public final boolean d() {
-        return this.a == 0;
-    }
-
-    public final boolean e() {
-        if (!c()) {
-            return false;
-        }
-        int i = this.g;
-        int i2 = lj7.w5;
-        return (i & 1024) > 0;
+    public qi7(TLRPC.Chat chat, TLRPC.Dialog dialog, TLRPC.User user, TL_communities.CommunityPeer communityPeer) {
+        this.a = communityPeer;
+        this.b = chat;
+        this.c = user;
+        this.d = dialog;
     }
 }

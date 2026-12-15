@@ -1,39 +1,72 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yx7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zx7 b;
-    public final /* synthetic */ String c;
+public final class yx7 extends na {
+    public int c;
+    public int d;
+    public String e;
+    public String f;
+    public dy7 g;
+    public int h;
+    public boolean i;
 
-    public /* synthetic */ yx7(zx7 zx7Var, String str, byte b) {
-        this.a = b;
-        this.b = zx7Var;
-        this.c = str;
+    public static yx7 b(int i, String str, boolean z) {
+        yx7 yx7Var = new yx7(1, true);
+        yx7Var.c = i;
+        yx7Var.e = str;
+        yx7Var.i = z;
+        return yx7Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                zx7 zx7Var = this.b;
-                String str = this.c;
-                zx7Var.getClass();
-                bm.f3(new yx7(zx7Var, str, r1));
-                break;
-            default:
-                zx7 zx7Var2 = this.b;
-                String str2 = this.c;
-                p4a p4aVar = zx7Var2.h;
-                int i = zx7Var2.n.s;
-                p4aVar.g(str2, true, (i == 1 || i == 3) ? (byte) 0 : (byte) 1, true, false, 0L, false, 0, 0);
-                Utilities.g.b(new fj7(zx7Var2, str2, new ArrayList(zx7Var2.n.x), (byte) 19));
-                break;
+    public static yx7 c(int i, String str, String str2) {
+        yx7 yx7Var = new yx7(5, true);
+        yx7Var.c = i;
+        yx7Var.e = str;
+        yx7Var.f = str2;
+        return yx7Var;
+    }
+
+    public static yx7 d(int i, String str) {
+        yx7 yx7Var = new yx7(4, true);
+        yx7Var.c = i;
+        yx7Var.e = str;
+        return yx7Var;
+    }
+
+    @Override // na
+    public final boolean a(na naVar) {
+        if (this == naVar) {
+            return true;
         }
+        if (yx7.class != naVar.getClass()) {
+            return false;
+        }
+        yx7 yx7Var = (yx7) naVar;
+        return this.c == yx7Var.c && this.d == yx7Var.d && this.h == yx7Var.h && this.i == yx7Var.i && Objects.equals(this.e, yx7Var.e) && Objects.equals(this.f, yx7Var.f) && this.g == yx7Var.g;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || yx7.class != obj.getClass()) {
+            return false;
+        }
+        yx7 yx7Var = (yx7) obj;
+        if (this.c != yx7Var.c || this.h != yx7Var.h) {
+            return false;
+        }
+        if (this.a != 8) {
+            if (this.d != yx7Var.d || !Objects.equals(this.e, yx7Var.e)) {
+                return false;
+            }
+            if (this.a != 6 && !Objects.equals(this.f, yx7Var.f)) {
+                return false;
+            }
+        }
+        return this.g == yx7Var.g;
     }
 }

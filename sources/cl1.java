@@ -2,9 +2,9 @@
 
 import java.util.concurrent.atomic.AtomicReferenceArray;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class cl1 extends f8a {
+public final class cl1 extends g8a {
     public final i21 g;
     public final /* synthetic */ AtomicReferenceArray h;
 
@@ -14,7 +14,7 @@ public final class cl1 extends f8a {
         this.h = new AtomicReferenceArray(k21.b << 1);
     }
 
-    @Override // f8a
+    @Override // g8a
     public final int g() {
         return k21.b;
     }
@@ -39,7 +39,7 @@ public final class cl1 extends f8a {
     
         return;
      */
-    @Override // f8a
+    @Override // g8a
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -52,9 +52,9 @@ public final class cl1 extends f8a {
         this.h.get(i << 1);
         while (true) {
             Object l = l(i);
-            boolean z2 = l instanceof azc;
+            boolean z2 = l instanceof czc;
             i21 i21Var = this.g;
-            if (z2 || (l instanceof bzc)) {
+            if (z2 || (l instanceof dzc)) {
                 if (k(i, l, z ? k21.j : k21.k)) {
                     n(i, null);
                     m(i, !z);
@@ -72,7 +72,7 @@ public final class cl1 extends f8a {
                     if (l == k21.i || l == k21.d || l == k21.l) {
                         return;
                     }
-                    g95.j(l, "unexpected state: ");
+                    h95.j(l, "unexpected state: ");
                     return;
                 }
             }
@@ -108,7 +108,7 @@ public final class cl1 extends f8a {
         this.h.set(i << 1, obj);
     }
 
-    public final void o(int i, yk9 yk9Var) {
-        this.h.set((i << 1) + 1, yk9Var);
+    public final void o(int i, zk9 zk9Var) {
+        this.h.set((i << 1) + 1, zk9Var);
     }
 }

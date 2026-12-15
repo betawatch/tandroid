@@ -13,7 +13,7 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class yd extends ce {
     public wd k;
@@ -58,7 +58,7 @@ public final class yd extends ce {
         this.k = new wd(deVar.getContext());
         FrameLayout frameLayout = new FrameLayout(deVar.getContext());
         this.l = frameLayout;
-        this.k.addView(frameLayout, h3f.c(-1.0f, -1));
+        this.k.addView(frameLayout, j3f.c(-1.0f, -1));
         final byte b = 0;
         this.k.setOnClickListener(new View.OnClickListener(this) { // from class: xd
             public final /* synthetic */ yd b;
@@ -81,15 +81,15 @@ public final class yd extends ce {
                         break;
                     default:
                         de deVar3 = ydVar.o;
-                        new z8b(deVar3.getContext(), deVar3.P0).show();
+                        new a9b(deVar3.getContext(), deVar3.P0).show();
                         break;
                 }
             }
         });
         if (deVar.X0 == null) {
-            rf0 rf0Var = new rf0(dlc.t0, deVar.P0, deVar.getContext());
+            rf0 rf0Var = new rf0(glc.t0, deVar.P0, deVar.getContext());
             deVar.X0 = rf0Var;
-            r9f.a(rf0Var);
+            t9f.a(rf0Var);
             final byte b2 = 1;
             deVar.X0.setOnClickListener(new View.OnClickListener(this) { // from class: xd
                 public final /* synthetic */ yd b;
@@ -112,7 +112,7 @@ public final class yd extends ce {
                             break;
                         default:
                             de deVar3 = ydVar.o;
-                            new z8b(deVar3.getContext(), deVar3.P0).show();
+                            new a9b(deVar3.getContext(), deVar3.P0).show();
                             break;
                     }
                 }
@@ -123,13 +123,13 @@ public final class yd extends ce {
         FrameLayout frameLayout2 = new FrameLayout(deVar.getContext());
         this.m = frameLayout2;
         frameLayout2.setClipChildren(false);
-        this.m.addView(deVar.X0, h3f.c(-2.0f, -2));
-        this.l.addView(deVar.Y0, h3f.e(-2, -2, 17));
-        this.l.addView(this.m, h3f.d(-2, -2.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
+        this.m.addView(deVar.X0, j3f.c(-2.0f, -2));
+        this.l.addView(deVar.Y0, j3f.e(-2, -2, 17));
+        this.l.addView(this.m, j3f.d(-2, -2.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
         wd wdVar = this.k;
         m0 m0Var = new m0(this, (byte) 8);
-        WeakHashMap weakHashMap = rrc.a;
-        jrc.i(wdVar, m0Var);
+        WeakHashMap weakHashMap = trc.a;
+        lrc.i(wdVar, m0Var);
         deVar.W0 = this.l;
         return this.k;
     }
@@ -162,12 +162,12 @@ public final class yd extends ce {
                 return;
             }
             Window window2 = X.getWindow();
-            kx8 kx8Var = new kx8(window2.getDecorView());
+            lx8 lx8Var = new lx8(window2.getDecorView());
             int i = Build.VERSION.SDK_INT;
-            oef rddVar = i >= 35 ? new rdd(window2, kx8Var) : i >= 30 ? new qdd(window2, kx8Var) : i >= 26 ? new pdd(window2, kx8Var) : new odd(window2, kx8Var);
+            qef tddVar = i >= 35 ? new tdd(window2, lx8Var) : i >= 30 ? new sdd(window2, lx8Var) : i >= 26 ? new rdd(window2, lx8Var) : new qdd(window2, lx8Var);
             boolean z2 = true;
-            bm.q3(window, rddVar.c() || (window2.getDecorView().getSystemUiVisibility() & TLObject.FLAG_13) != 0);
-            if (!rddVar.b() && !bm.P0(window2)) {
+            bm.q3(window, tddVar.c() || (window2.getDecorView().getSystemUiVisibility() & TLObject.FLAG_13) != 0);
+            if (!tddVar.b() && !bm.P0(window2)) {
                 z2 = false;
             }
             bm.l3(deVar, z2);
@@ -214,7 +214,7 @@ public final class yd extends ce {
         }
         bm.m(layoutParams);
         if (i2 >= 30) {
-            wta.e(layoutParams);
+            xta.e(layoutParams);
         }
         deVar.Y0.getLayoutParams().width = deVar.e();
         if (z) {

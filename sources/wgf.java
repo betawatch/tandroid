@@ -1,32 +1,14 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public abstract class wgf {
-    public static boolean a(lka lkaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof qud) {
-            collection = ((qud) collection).zza();
-        }
-        boolean z = false;
-        if (!(collection instanceof Set) || collection.size() <= lkaVar.size()) {
-            Iterator it = collection.iterator();
-            while (it.hasNext()) {
-                z |= lkaVar.remove(it.next());
-            }
-            return z;
-        }
-        Iterator<E> it2 = lkaVar.iterator();
-        while (it2.hasNext()) {
-            if (collection.contains(it2.next())) {
-                it2.remove();
-                z = true;
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                zad.f(qs9.j(i2, "at index "));
+                return;
             }
         }
-        return z;
     }
 }

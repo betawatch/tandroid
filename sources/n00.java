@@ -5,22 +5,22 @@ import android.graphics.Canvas;
 import android.graphics.Path;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class n00 extends o4b {
+public final class n00 extends p4b {
     Path I0;
     public final float[] J0;
     public final /* synthetic */ p00 K0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n00(p00 p00Var, Context context, yxb yxbVar, f00 f00Var, f20 f20Var, f20 f20Var2, f20 f20Var3, f20 f20Var4, f20 f20Var5, f20 f20Var6) {
-        super(context, yxbVar, f00Var, f20Var, null, f20Var2, f20Var3, f20Var4, f20Var5, f20Var6);
+    public n00(p00 p00Var, Context context, ayb aybVar, f00 f00Var, f20 f20Var, f20 f20Var2, f20 f20Var3, f20 f20Var4, f20 f20Var5, f20 f20Var6) {
+        super(context, aybVar, f00Var, f20Var, null, f20Var2, f20Var3, f20Var4, f20Var5, f20Var6);
         this.K0 = p00Var;
         this.I0 = new Path();
         this.J0 = new float[8];
     }
 
-    @Override // o4b, android.view.ViewGroup, android.view.View
+    @Override // p4b, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         canvas.save();
         canvas.clipPath(this.I0);
@@ -28,20 +28,20 @@ public final class n00 extends o4b {
         canvas.restore();
     }
 
-    @Override // o4b
+    @Override // p4b
     public final int getFinalHeight() {
         return bm.M(288.0f);
     }
 
-    @Override // o4b
+    @Override // p4b
     public final float getRealHeight() {
         return bm.M(288.0f);
     }
 
-    @Override // o4b
+    @Override // p4b
     public final void k(int i) {
         TextView textView = this.K0.S1;
-        if (textView == null || !cyb.F1(textView.getBackground(), i, false)) {
+        if (textView == null || !eyb.F1(textView.getBackground(), i, false)) {
             return;
         }
         textView.invalidate();

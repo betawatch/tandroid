@@ -1,78 +1,17 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class taa implements TextWatcher {
-    public final iv9 a = new iv9(this, 24);
-    public final /* synthetic */ aba b;
-
-    public taa(aba abaVar) {
-        this.b = abaVar;
-    }
-
-    public final void a() {
-        boolean z;
-        boolean z2;
-        TLRPC.TL_channelParticipantsSearch tL_channelParticipantsSearch = new TLRPC.TL_channelParticipantsSearch();
-        aba abaVar = this.b;
-        String obj = abaVar.T1.getText().toString();
-        tL_channelParticipantsSearch.q = obj;
-        zaa zaaVar = abaVar.X1;
-        TLRPC.ChannelParticipantsFilter channelParticipantsFilter = zaaVar.c;
-        if (channelParticipantsFilter instanceof TLRPC.TL_channelParticipantsSearch) {
-            z = !TextUtils.equals(channelParticipantsFilter.q, obj);
-            z2 = false;
-        } else {
-            z = true;
-            z2 = true;
+public final class taa extends EditTextBoldCursor {
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && !bm.H3(this)) {
+            clearFocus();
+            requestFocus();
         }
-        zaaVar.c = tL_channelParticipantsSearch;
-        if (z) {
-            if (z2) {
-                zaaVar.r = false;
-                if (zaaVar.n >= 0) {
-                    ConnectionsManager.getInstance(zaaVar.a).cancelRequest(zaaVar.n, true);
-                    zaaVar.n = -1;
-                }
-                zaaVar.f = false;
-                zaaVar.d.clear();
-                zaaVar.h = false;
-            } else {
-                zaaVar.r = true;
-                zaaVar.h = false;
-            }
-            zaaVar.b();
-        }
-        rjc rjcVar = abaVar.Z1;
-        if (rjcVar != null) {
-            rjcVar.O(true);
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        int length = editable.length();
-        iv9 iv9Var = this.a;
-        if (length <= 0) {
-            bm.r(iv9Var);
-            a();
-        } else {
-            bm.r(iv9Var);
-            bm.g3(iv9Var, 300L);
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        return super.onTouchEvent(motionEvent);
     }
 }

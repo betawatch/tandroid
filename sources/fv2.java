@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class fv2 extends i21 {
     public final g21 G;
@@ -12,10 +12,10 @@ public final class fv2 extends i21 {
             if (i >= 1) {
                 return;
             }
-            jja.j(io4.n(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
+            kja.j(jo4.n(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
             throw null;
         }
-        throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + rh9.a(i21.class).b() + " instead").toString());
+        throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + sh9.a(i21.class).b() + " instead").toString());
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:53:0x00b2, code lost:
@@ -28,10 +28,10 @@ public final class fv2 extends i21 {
     public final Object G(Object obj, boolean z) {
         g21 g21Var = this.G;
         g21 g21Var2 = g21.c;
-        mjc mjcVar = mjc.a;
+        ojc ojcVar = ojc.a;
         if (g21Var == g21Var2) {
             Object d = super.d(obj);
-            return (!(d instanceof al1) || (d instanceof zk1)) ? d : mjcVar;
+            return (!(d instanceof al1) || (d instanceof zk1)) ? d : ojcVar;
         }
         Object obj2 = k21.d;
         cl1 cl1Var = (cl1) cy.a.getObjectVolatile(this, i21.E);
@@ -54,14 +54,14 @@ public final class fv2 extends i21 {
             int D = D(cl1Var, i2, obj, j, obj2, r);
             if (D == 0) {
                 cl1Var.b();
-                return mjcVar;
+                return ojcVar;
             }
             if (D == 1) {
                 break;
             }
             if (D != 2) {
                 if (D == 3) {
-                    prb.b("unexpected");
+                    trb.b("unexpected");
                     return null;
                 }
                 if (D == 4) {
@@ -78,24 +78,24 @@ public final class fv2 extends i21 {
                     cl1Var.i();
                     return new zk1(n());
                 }
-                azc azcVar = obj2 instanceof azc ? (azc) obj2 : null;
-                if (azcVar != null) {
-                    azcVar.a(cl1Var, i2 + i);
+                czc czcVar = obj2 instanceof czc ? (czc) obj2 : null;
+                if (czcVar != null) {
+                    czcVar.a(cl1Var, i2 + i);
                 }
                 f((cl1Var.d * j2) + i2);
             }
         }
     }
 
-    @Override // i21, mda
+    @Override // i21, nda
     public final Object a(qz2 qz2Var, Object obj) {
         if (G(obj, true) instanceof zk1) {
             throw n();
         }
-        return mjc.a;
+        return ojc.a;
     }
 
-    @Override // i21, mda
+    @Override // i21, nda
     public final Object d(Object obj) {
         return G(obj, false);
     }

@@ -23,7 +23,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public abstract class nr0 extends View {
     public int E;
@@ -32,7 +32,7 @@ public abstract class nr0 extends View {
     public boolean H;
     public final int I;
     public boolean J;
-    public final wv9 K;
+    public final xv9 K;
     public int L;
     public StaticLayout a;
     public String b;
@@ -42,27 +42,27 @@ public abstract class nr0 extends View {
     public int f;
     public int h;
     public int n;
-    public gd6 r;
-    public final cd6 s;
+    public hd6 r;
+    public final dd6 s;
     public lr0 w;
     public final int x;
-    public final yxb y;
+    public final ayb y;
 
-    public nr0(int i, yxb yxbVar, Context context) {
+    public nr0(int i, ayb aybVar, Context context) {
         super(context);
-        this.s = new cd6(this);
+        this.s = new dd6(this);
         this.I = bm.M(4.0f);
         this.x = i;
-        this.y = yxbVar;
+        this.y = aybVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.F = imageReceiver;
         imageReceiver.K0 = true;
         imageReceiver.B0 = true;
         imageReceiver.t1 = (short) 300;
-        int u0 = cyb.u0(cyb.c6, yxbVar);
-        int i2 = goa.U0;
+        int u0 = eyb.u0(eyb.c6, aybVar);
+        int i2 = hoa.U0;
         this.L = i2;
-        wv9 V = cyb.V(u0, i2, i2);
+        xv9 V = eyb.V(u0, i2, i2);
         this.K = V;
         V.setCallback(this);
     }
@@ -123,7 +123,7 @@ public abstract class nr0 extends View {
             if (!Objects.equals(this.d, "setup")) {
                 this.d = "setup";
                 imageReceiver.g0(new tl2(new mr0(getContext())));
-                int M = bm.M(goa.U0) - bm.M(2.0f);
+                int M = bm.M(hoa.U0) - bm.M(2.0f);
                 int M2 = bm.M(4.0f);
                 if (!this.H) {
                     M2 = M;
@@ -131,16 +131,16 @@ public abstract class nr0 extends View {
                 imageReceiver.r0(M, M, M2, M2);
             }
         } else if (z7) {
-            String o = xg4.o(botInfo);
+            String o = yg4.o(botInfo);
             if (!Objects.equals(this.d, o)) {
                 this.d = o;
                 if (tLObject instanceof TLRPC.TL_photo) {
                     TLRPC.Photo photo = (TLRPC.Photo) tLObject;
-                    imageReceiver.d0(st5.i(wf4.x(photo.sizes, 400, false, null, false), photo), "400_400", null, "jpg", botInfo, 0);
+                    imageReceiver.d0(tt5.i(xf4.x(photo.sizes, 400, false, null, false), photo), "400_400", null, "jpg", botInfo, 0);
                 } else if (tLObject instanceof TLRPC.Document) {
                     TLRPC.Document document = (TLRPC.Document) tLObject;
-                    TLRPC.PhotoSize x = wf4.x(document.thumbs, 400, false, null, false);
-                    if (goa.o() != 0) {
+                    TLRPC.PhotoSize x = xf4.x(document.thumbs, 400, false, null, false);
+                    if (hoa.o() != 0) {
                         ArrayList<TLRPC.PhotoSize> arrayList = document.thumbs;
                         int size = arrayList.size();
                         f = 2.0f;
@@ -152,7 +152,7 @@ public abstract class nr0 extends View {
                             float f4 = f3;
                             TLRPC.PhotoSize photoSize2 = photoSize;
                             if (photoSize2 instanceof TLRPC.TL_photoStrippedSize) {
-                                bitmapDrawable2 = new BitmapDrawable(getResources(), rt5.B("b", photoSize2.bytes));
+                                bitmapDrawable2 = new BitmapDrawable(getResources(), st5.B("b", photoSize2.bytes));
                             }
                             f3 = f4;
                         }
@@ -163,8 +163,8 @@ public abstract class nr0 extends View {
                     }
                     f2 = f3;
                     z2 = true;
-                    imageReceiver.Y(st5.b(document), "g", st5.d(ab7.K0(document), document), null, st5.c(x, document), "86_86_b", bitmapDrawable, document.size, "mp4", botInfo, 0);
-                    int M3 = bm.M(goa.U0) - bm.M(f);
+                    imageReceiver.Y(tt5.b(document), "g", tt5.d(bb7.K0(document), document), null, tt5.c(x, document), "86_86_b", bitmapDrawable, document.size, "mp4", botInfo, 0);
+                    int M3 = bm.M(hoa.U0) - bm.M(f);
                     int M4 = bm.M(f2);
                     if (!this.H) {
                         M4 = M3;
@@ -189,10 +189,10 @@ public abstract class nr0 extends View {
                             Object[] objArr = new Object[2];
                             objArr[0] = si3.k(this.x, j);
                             objArr[z3] = str2;
-                            d37.s(null, null, 2131748409, objArr, spannableStringBuilder);
+                            e37.s(null, null, 2131748409, objArr, spannableStringBuilder);
                             z4 = false;
                         } else {
-                            String M0 = hi6.M0(2131753047, null);
+                            String M0 = ii6.M0(2131753047, null);
                             if (z) {
                                 spannableStringBuilder.append((CharSequence) M0);
                                 spannableStringBuilder.append((CharSequence) "\n\n");
@@ -204,14 +204,14 @@ public abstract class nr0 extends View {
                                 }
                             }
                             z4 = false;
-                            ab7.d(spannableStringBuilder, false);
+                            bb7.d(spannableStringBuilder, false);
                             if (z) {
-                                spannableStringBuilder.setSpan(new dic(bm.o()), 0, M0.length(), 33);
+                                spannableStringBuilder.setSpan(new fic(bm.o()), 0, M0.length(), 33);
                             }
                         }
-                        qy3.l(spannableStringBuilder, cyb.i2.getFontMetricsInt(), z4);
+                        ry3.l(spannableStringBuilder, eyb.i2.getFontMetricsInt(), z4);
                         try {
-                            StaticLayout staticLayout = new StaticLayout(spannableStringBuilder, cyb.i2, i3 - (this.G ? bm.M(5.0f) : 0), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                            StaticLayout staticLayout = new StaticLayout(spannableStringBuilder, eyb.i2, i3 - (this.G ? bm.M(5.0f) : 0), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
                             this.a = staticLayout;
                             int i5 = 0;
                             this.e = 0;
@@ -229,7 +229,7 @@ public abstract class nr0 extends View {
                                 this.e = i3;
                             }
                         } catch (Exception e) {
-                            bg4.g(e, z3);
+                            cg4.g(e, z3);
                         }
                     } else if (this.G) {
                         this.e = i3;
@@ -240,7 +240,7 @@ public abstract class nr0 extends View {
                         int i6 = this.f;
                         int i7 = (int) (M5 * 0.5625d);
                         this.E = i7;
-                        this.f = ps9.v(f2, i7, i6);
+                        this.f = qs9.v(f2, i7, i6);
                         return;
                     }
                     return;
@@ -248,7 +248,7 @@ public abstract class nr0 extends View {
                 f = 2.0f;
                 f2 = 4.0f;
                 z2 = true;
-                int M32 = bm.M(goa.U0) - bm.M(f);
+                int M32 = bm.M(hoa.U0) - bm.M(f);
                 int M42 = bm.M(f2);
                 if (!this.H) {
                 }
@@ -316,7 +316,7 @@ public abstract class nr0 extends View {
         canvas.translate(getSideMenuWidth() / 2.0f, 0.0f);
         int width = (getWidth() - this.e) / 2;
         int M = bm.M(2.0f) + this.E;
-        Drawable l = cyb.k3.l();
+        Drawable l = eyb.k3.l();
         if (l != null) {
             l.setBounds(width, M, this.e + width, this.f + M);
             l.draw(canvas);
@@ -329,25 +329,25 @@ public abstract class nr0 extends View {
             i = view.getMeasuredWidth();
             i2 = view.getMeasuredHeight();
         }
-        yxb yxbVar = this.y;
-        Drawable drawable = yxbVar != null ? yxbVar.getDrawable("drawableMsgInMedia") : null;
+        ayb aybVar = this.y;
+        Drawable drawable = aybVar != null ? aybVar.getDrawable("drawableMsgInMedia") : null;
         if (drawable == null) {
-            drawable = cyb.P0("drawableMsgInMedia");
+            drawable = eyb.P0("drawableMsgInMedia");
         }
-        z97 z97Var = (z97) drawable;
-        z97Var.p((int) getY(), i, i2);
-        z97Var.setBounds(width, 0, this.e + width, this.f);
-        z97Var.draw(canvas);
-        wv9 wv9Var = this.K;
-        if (wv9Var != null) {
+        aa7 aa7Var = (aa7) drawable;
+        aa7Var.p((int) getY(), i, i2);
+        aa7Var.setBounds(width, 0, this.e + width, this.f);
+        aa7Var.draw(canvas);
+        xv9 xv9Var = this.K;
+        if (xv9Var != null) {
             int i3 = this.L;
-            int i4 = goa.U0;
+            int i4 = hoa.U0;
             if (i3 != i4) {
                 this.L = i4;
-                cyb.E1(wv9Var, i4, i4);
+                eyb.E1(xv9Var, i4, i4);
             }
-            wv9Var.setBounds(bm.M(2.0f) + width, bm.M(2.0f), (this.e + width) - bm.M(2.0f), this.f - bm.M(2.0f));
-            wv9Var.draw(canvas);
+            xv9Var.setBounds(bm.M(2.0f) + width, bm.M(2.0f), (this.e + width) - bm.M(2.0f), this.f - bm.M(2.0f));
+            xv9Var.draw(canvas);
         }
         int i5 = this.I;
         float f = width + i5;
@@ -357,8 +357,8 @@ public abstract class nr0 extends View {
         ImageReceiver imageReceiver = this.F;
         imageReceiver.i0(f, f2, f3, f4);
         imageReceiver.h(canvas, null);
-        cyb.i2.setColor(cyb.u0(cyb.Pc, yxbVar));
-        cyb.i2.linkColor = cyb.u0(cyb.Rc, yxbVar);
+        eyb.i2.setColor(eyb.u0(eyb.Pc, aybVar));
+        eyb.i2.linkColor = eyb.u0(eyb.Rc, aybVar);
         canvas.save();
         int M2 = bm.M(this.G ? 14.0f : 11.0f) + width;
         this.h = M2;
@@ -400,7 +400,7 @@ public abstract class nr0 extends View {
     */
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         boolean z;
-        wv9 wv9Var;
+        xv9 xv9Var;
         lr0 lr0Var;
         boolean z2;
         float x = motionEvent.getX();
@@ -422,15 +422,15 @@ public abstract class nr0 extends View {
                             ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
                             if (clickableSpanArr.length != 0) {
                                 a();
-                                this.r = new gd6(clickableSpanArr[0], this.y, f, i, 0);
+                                this.r = new hd6(clickableSpanArr[0], this.y, f, i, 0);
                                 try {
                                     try {
                                         int spanStart = spannable.getSpanStart(clickableSpanArr[0]);
-                                        vc6 b = this.r.b();
+                                        wc6 b = this.r.b();
                                         b.d(this.a, spanStart, 0.0f);
                                         this.a.getSelectionPath(spanStart, spannable.getSpanEnd(clickableSpanArr[0]), b);
                                     } catch (Exception e) {
-                                        bg4.g(e, true);
+                                        cg4.g(e, true);
                                     }
                                     this.s.a(this.r, null);
                                     invalidate();
@@ -439,10 +439,10 @@ public abstract class nr0 extends View {
                                     e = e2;
                                     z2 = true;
                                     a();
-                                    bg4.g(e, true);
+                                    cg4.g(e, true);
                                     z = z2;
-                                    wv9Var = this.K;
-                                    if (wv9Var != null) {
+                                    xv9Var = this.K;
+                                    if (xv9Var != null) {
                                     }
                                     if (z) {
                                     }
@@ -456,12 +456,12 @@ public abstract class nr0 extends View {
                         z2 = false;
                     }
                 } else {
-                    gd6 gd6Var = this.r;
-                    if (gd6Var != null) {
+                    hd6 hd6Var = this.r;
+                    if (hd6Var != null) {
                         try {
-                            ClickableSpan clickableSpan = (ClickableSpan) gd6Var.i;
-                            if (clickableSpan instanceof kic) {
-                                String url = ((kic) clickableSpan).getURL();
+                            ClickableSpan clickableSpan = (ClickableSpan) hd6Var.i;
+                            if (clickableSpan instanceof mic) {
+                                String url = ((mic) clickableSpan).getURL();
                                 if ((url.startsWith("@") || url.startsWith("#") || url.startsWith("/") || url.startsWith("$")) && (lr0Var = this.w) != null) {
                                     ((ff1) lr0Var).g(url);
                                 }
@@ -474,20 +474,20 @@ public abstract class nr0 extends View {
                                 clickableSpan.onClick(this);
                             }
                         } catch (Exception e4) {
-                            bg4.g(e4, true);
+                            cg4.g(e4, true);
                         }
                         a();
                         z = true;
                     }
                 }
-                wv9Var = this.K;
-                if (wv9Var != null) {
+                xv9Var = this.K;
+                if (xv9Var != null) {
                     if (!z && y > 0.0f && motionEvent.getAction() == 0 && isClickable()) {
-                        wv9Var.setState(new int[]{R.attr.state_pressed, R.attr.state_enabled});
-                        wv9Var.setHotspot(motionEvent.getX(), motionEvent.getY());
+                        xv9Var.setState(new int[]{R.attr.state_pressed, R.attr.state_enabled});
+                        xv9Var.setHotspot(motionEvent.getX(), motionEvent.getY());
                         invalidate();
                     } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                        wv9Var.setState(new int[0]);
+                        xv9Var.setState(new int[0]);
                         invalidate();
                         if (!z && motionEvent.getAction() == 1) {
                             performClick();
@@ -502,8 +502,8 @@ public abstract class nr0 extends View {
             }
         }
         z = false;
-        wv9Var = this.K;
-        if (wv9Var != null) {
+        xv9Var = this.K;
+        if (xv9Var != null) {
         }
         if (z) {
             return true;

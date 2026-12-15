@@ -4,7 +4,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class az2 implements View.OnClickListener {
     public final /* synthetic */ ArrayList a;
@@ -41,7 +41,7 @@ public final class az2 implements View.OnClickListener {
                     gz2Var2.P(iz2Var.a0, iz2Var.i);
                 }
             } else if (((Integer) arrayList.get(intValue)).intValue() == 2) {
-                py6.d0(iz2Var.r).d(2, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
+                qy6.d0(iz2Var.r).d(2, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
             } else if (((Integer) arrayList.get(intValue)).intValue() == 3) {
                 TLRPC.Document document2 = iz2Var.W;
                 Object obj2 = iz2Var.b0;
@@ -53,7 +53,7 @@ public final class az2 implements View.OnClickListener {
                     dk.J(iz2Var.w, gz2Var3.a(), new mu((Object) gz2Var3, (Object) document2, obj2, str2, (byte) 8));
                 }
             } else if (((Integer) arrayList.get(intValue)).intValue() == 4) {
-                py6.d0(iz2Var.r).d(0, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), true);
+                qy6.d0(iz2Var.r).d(0, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), true);
             } else if (((Integer) arrayList.get(intValue)).intValue() == 5) {
                 iz2Var.l.J(iz2Var.X);
             } else if (((Integer) arrayList.get(intValue)).intValue() == 7) {

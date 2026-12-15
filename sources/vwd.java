@@ -1,43 +1,21 @@
 // default package
 
-import android.os.Looper;
-import android.util.SparseArray;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.os.Build;
+import android.util.Log;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class vwd implements OnCompleteListener, Runnable {
-    public static final ai9 d = new ai9(Looper.getMainLooper());
-    public static final SparseArray e = new SparseArray(2);
-    public static final AtomicInteger f = new AtomicInteger();
-    public int a;
-    public y2e b;
-    public Task c;
-
-    public final void a() {
-        if (this.c == null || this.b == null) {
-            return;
+public final class vwd extends ClassLoader {
+    @Override // java.lang.ClassLoader
+    public final Class loadClass(String str, boolean z) {
+        if (!Objects.equals(str, "com.google.android.gms.iid.MessengerCompat")) {
+            return super.loadClass(str, z);
         }
-        e.delete(this.a);
-        d.removeCallbacks(this);
-        y2e y2eVar = this.b;
-        if (y2eVar != null) {
-            Task task = this.c;
-            int i = y2e.d;
-            y2eVar.a(task);
+        if (!Log.isLoggable("CloudMessengerCompat", 3) && (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("CloudMessengerCompat", 3))) {
+            return b3e.class;
         }
-    }
-
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
-        this.c = task;
-        a();
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        e.delete(this.a);
+        Log.d("CloudMessengerCompat", "Using renamed FirebaseIidMessengerCompat class");
+        return b3e.class;
     }
 }

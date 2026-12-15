@@ -10,22 +10,22 @@ import java.util.concurrent.atomic.AtomicLongFieldUpdater;
 import java.util.concurrent.atomic.AtomicReferenceArray;
 import java.util.concurrent.locks.LockSupport;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class k03 implements Executor, Closeable {
     public static final /* synthetic */ AtomicLongFieldUpdater n = AtomicLongFieldUpdater.newUpdater(k03.class, "parkedWorkersStack$volatile");
     public static final /* synthetic */ AtomicLongFieldUpdater r = AtomicLongFieldUpdater.newUpdater(k03.class, "controlState$volatile");
     public static final /* synthetic */ AtomicIntegerFieldUpdater s = AtomicIntegerFieldUpdater.newUpdater(k03.class, "_isTerminated$volatile");
-    public static final yk9 w = new yk9("NOT_IN_STACK", (byte) 1);
+    public static final zk9 w = new zk9("NOT_IN_STACK", (byte) 1);
     private volatile /* synthetic */ int _isTerminated$volatile;
     public final int a;
     public final int b;
     public final long c;
     private volatile /* synthetic */ long controlState$volatile;
     public final String d;
-    public final x55 e;
-    public final x55 f;
-    public final km9 h;
+    public final y55 e;
+    public final y55 f;
+    public final lm9 h;
     private volatile /* synthetic */ long parkedWorkersStack$volatile;
 
     public k03(int i, long j, String str, int i2) {
@@ -34,24 +34,24 @@ public final class k03 implements Executor, Closeable {
         this.c = j;
         this.d = str;
         if (i < 1) {
-            jja.j(io4.n(i, "Core pool size ", " should be at least 1"));
+            kja.j(jo4.n(i, "Core pool size ", " should be at least 1"));
             throw null;
         }
         if (i2 < i) {
-            jja.j(o40.i(i2, i, "Max pool size ", " should be greater than or equals to core pool size "));
+            kja.j(o40.i(i2, i, "Max pool size ", " should be greater than or equals to core pool size "));
             throw null;
         }
         if (i2 > 2097150) {
-            jja.j(io4.n(i2, "Max pool size ", " should not exceed maximal supported number of threads 2097150"));
+            kja.j(jo4.n(i2, "Max pool size ", " should not exceed maximal supported number of threads 2097150"));
             throw null;
         }
         if (j <= 0) {
-            jja.j(ct8.n(j, "Idle worker keep alive time ", " must be positive"));
+            kja.j(dt8.n(j, "Idle worker keep alive time ", " must be positive"));
             throw null;
         }
-        this.e = new x55();
-        this.f = new x55();
-        this.h = new km9((i + 1) << 1);
+        this.e = new y55();
+        this.f = new y55();
+        this.h = new lm9((i + 1) << 1);
         this.controlState$volatile = i << 42;
         this._isTerminated$volatile = 0;
     }
@@ -90,18 +90,18 @@ public final class k03 implements Executor, Closeable {
     }
 
     public final void b(Runnable runnable, boolean z) {
-        wtb ztbVar;
+        ztb cubVar;
         j03 j03Var;
-        aub.f.getClass();
+        dub.f.getClass();
         long nanoTime = System.nanoTime();
-        if (runnable instanceof wtb) {
-            ztbVar = (wtb) runnable;
-            ztbVar.a = nanoTime;
-            ztbVar.b = z;
+        if (runnable instanceof ztb) {
+            cubVar = (ztb) runnable;
+            cubVar.a = nanoTime;
+            cubVar.b = z;
         } else {
-            ztbVar = new ztb(nanoTime, z, runnable);
+            cubVar = new cub(nanoTime, z, runnable);
         }
-        boolean z2 = ztbVar.b;
+        boolean z2 = cubVar.b;
         AtomicLongFieldUpdater atomicLongFieldUpdater = r;
         long addAndGet = z2 ? atomicLongFieldUpdater.addAndGet(this, 2097152L) : 0L;
         Thread currentThread = Thread.currentThread();
@@ -109,29 +109,29 @@ public final class k03 implements Executor, Closeable {
         if (i03Var == null || i03Var.n != this) {
             i03Var = null;
         }
-        if (i03Var != null && (j03Var = i03Var.c) != j03.e && (ztbVar.b || j03Var != j03.b)) {
+        if (i03Var != null && (j03Var = i03Var.c) != j03.e && (cubVar.b || j03Var != j03.b)) {
             i03Var.h = true;
-            fed fedVar = i03Var.a;
-            fedVar.getClass();
-            ztbVar = (wtb) cy.a(fed.f, fedVar, ztbVar);
-            if (ztbVar != null) {
-                AtomicReferenceArray atomicReferenceArray = fedVar.a;
-                if (fedVar.a() != 127) {
-                    if (ztbVar.b) {
-                        fed.c.incrementAndGet(fedVar);
+            hed hedVar = i03Var.a;
+            hedVar.getClass();
+            cubVar = (ztb) cy.a(hed.f, hedVar, cubVar);
+            if (cubVar != null) {
+                AtomicReferenceArray atomicReferenceArray = hedVar.a;
+                if (hedVar.a() != 127) {
+                    if (cubVar.b) {
+                        hed.c.incrementAndGet(hedVar);
                     }
-                    int intVolatile = cy.a.getIntVolatile(fedVar, fed.g) & rv7.K1;
+                    int intVolatile = cy.a.getIntVolatile(hedVar, hed.g) & sv7.K1;
                     while (atomicReferenceArray.get(intVolatile) != null) {
                         Thread.yield();
                     }
-                    atomicReferenceArray.lazySet(intVolatile, ztbVar);
-                    fed.b.incrementAndGet(fedVar);
+                    atomicReferenceArray.lazySet(intVolatile, cubVar);
+                    hed.b.incrementAndGet(hedVar);
                 }
             }
-            ztbVar = null;
+            cubVar = null;
         }
-        if (ztbVar != null) {
-            if (!(ztbVar.b ? this.f.a(ztbVar) : this.e.a(ztbVar))) {
+        if (cubVar != null) {
+            if (!(cubVar.b ? this.f.a(cubVar) : this.e.a(cubVar))) {
                 throw new RejectedExecutionException(o40.l(new StringBuilder(), this.d, " was terminated"));
             }
         }
@@ -200,7 +200,7 @@ public final class k03 implements Executor, Closeable {
     */
     public final void close() {
         int i;
-        wtb wtbVar;
+        ztb ztbVar;
         if (s.compareAndSet(this, 0, 1)) {
             Thread currentThread = Thread.currentThread();
             i03 i03Var = currentThread instanceof i03 ? (i03) currentThread : null;
@@ -221,19 +221,19 @@ public final class k03 implements Executor, Closeable {
                             LockSupport.unpark(i03Var2);
                             i03Var2.join(10000L);
                         }
-                        fed fedVar = i03Var2.a;
-                        x55 x55Var = this.f;
-                        fedVar.getClass();
-                        wtb wtbVar2 = (wtb) cy.a(fed.f, fedVar, null);
-                        if (wtbVar2 != null) {
-                            x55Var.a(wtbVar2);
+                        hed hedVar = i03Var2.a;
+                        y55 y55Var = this.f;
+                        hedVar.getClass();
+                        ztb ztbVar2 = (ztb) cy.a(hed.f, hedVar, null);
+                        if (ztbVar2 != null) {
+                            y55Var.a(ztbVar2);
                         }
                         while (true) {
-                            wtb b2 = fedVar.b();
+                            ztb b2 = hedVar.b();
                             if (b2 == null) {
                                 break;
                             } else {
-                                x55Var.a(b2);
+                                y55Var.a(b2);
                             }
                         }
                     }
@@ -248,14 +248,14 @@ public final class k03 implements Executor, Closeable {
             this.e.b();
             while (true) {
                 if (i03Var != null) {
-                    wtbVar = i03Var.a(true);
+                    ztbVar = i03Var.a(true);
                 }
-                wtbVar = (wtb) this.e.d();
-                if (wtbVar == null && (wtbVar = (wtb) this.f.d()) == null) {
+                ztbVar = (ztb) this.e.d();
+                if (ztbVar == null && (ztbVar = (ztb) this.f.d()) == null) {
                     break;
                 }
                 try {
-                    wtbVar.run();
+                    ztbVar.run();
                 } catch (Throwable th) {
                     Thread currentThread2 = Thread.currentThread();
                     currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th);
@@ -289,7 +289,7 @@ public final class k03 implements Executor, Closeable {
 
     public final boolean e() {
         k03 k03Var;
-        yk9 yk9Var;
+        zk9 zk9Var;
         int i;
         while (true) {
             AtomicLongFieldUpdater atomicLongFieldUpdater = n;
@@ -302,8 +302,8 @@ public final class k03 implements Executor, Closeable {
                 long j2 = (2097152 + j) & (-2097152);
                 Object c = i03Var.c();
                 while (true) {
-                    yk9Var = w;
-                    if (c == yk9Var) {
+                    zk9Var = w;
+                    if (c == zk9Var) {
                         i = -1;
                         break;
                     }
@@ -325,7 +325,7 @@ public final class k03 implements Executor, Closeable {
                     boolean compareAndSet = atomicLongFieldUpdater.compareAndSet(k03Var2, j, j2 | i);
                     k03Var = k03Var2;
                     if (compareAndSet) {
-                        i03Var.g(yk9Var);
+                        i03Var.g(zk9Var);
                     }
                     this = k03Var;
                 } else {
@@ -350,20 +350,20 @@ public final class k03 implements Executor, Closeable {
 
     public final String toString() {
         ArrayList arrayList = new ArrayList();
-        km9 km9Var = this.h;
-        int a = km9Var.a();
+        lm9 lm9Var = this.h;
+        int a = lm9Var.a();
         int i = 0;
         int i2 = 0;
         int i3 = 0;
         int i4 = 0;
         int i5 = 0;
         for (int i6 = 1; i6 < a; i6++) {
-            i03 i03Var = (i03) km9Var.b(i6);
+            i03 i03Var = (i03) lm9Var.b(i6);
             if (i03Var != null) {
-                fed fedVar = i03Var.a;
-                fedVar.getClass();
-                Object objectVolatile = cy.a.getObjectVolatile(fedVar, fed.f);
-                int a2 = fedVar.a();
+                hed hedVar = i03Var.a;
+                hedVar.getClass();
+                Object objectVolatile = cy.a.getObjectVolatile(hedVar, hed.f);
+                int a2 = hedVar.a();
                 if (objectVolatile != null) {
                     a2++;
                 }

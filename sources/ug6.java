@@ -1,57 +1,488 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.graphics.SurfaceTexture;
-import android.view.Surface;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ug6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Surface b;
-    public final /* synthetic */ SurfaceTexture c;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class ug6 implements en8 {
+    public static ug6 E;
+    public hn8 a;
+    public qg6 b;
+    public qmb c;
+    public tg6 d;
+    public fn8 e;
+    public wg6 f;
+    public rg6 h;
+    public VideoSink n;
+    public o0a r;
+    public boolean s;
+    public final sg6 w = new sg6(this, 1);
+    public LaunchActivity x;
+    public boolean y;
 
-    public /* synthetic */ ug6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
-        this.a = b;
-        this.b = surface;
-        this.c = surfaceTexture;
+    public static boolean a(qg6 qg6Var) {
+        hn8 hn8Var;
+        ug6 ug6Var = E;
+        return (qg6Var == null || ug6Var == null || ug6Var.b != qg6Var || (hn8Var = ug6Var.a) == null || !hn8Var.f() || ug6Var.a.c == 0) ? false : true;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        SurfaceTexture surfaceTexture = this.c;
-        Surface surface = this.b;
-        switch (b) {
-            case 0:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                break;
-            case 1:
-                if (surface != null) {
-                    surface.release();
-                }
-                if (surfaceTexture != null) {
-                    surfaceTexture.release();
-                    break;
-                }
-                break;
-            case 2:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                break;
-            case 3:
-                bm.f3(new ug6(surface, surfaceTexture, (byte) 4));
-                break;
-            default:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                break;
+    @Override // en8
+    public final void A0(View view) {
+        rg6 rg6Var;
+        qg6 qg6Var = this.b;
+        if (qg6Var == null || view != (rg6Var = this.h)) {
+            return;
         }
+        if (qg6Var instanceof jz9) {
+            this.r = ((jz9) qg6Var).U;
+            this.s = true;
+            rg6Var.a(qg6Var);
+        } else {
+            cz9 cz9Var = (cz9) qg6Var;
+            this.n = cz9Var.b0;
+            d().a = this.h.getSink();
+            cz9Var.L(d());
+        }
+        this.b.F(1.0f);
+        c(true);
+    }
+
+    @Override // en8
+    public final boolean C2() {
+        return false;
+    }
+
+    @Override // en8
+    public final View E0() {
+        return null;
+    }
+
+    @Override // en8
+    public final boolean F() {
+        return false;
+    }
+
+    @Override // en8
+    public final boolean J0() {
+        qg6 qg6Var;
+        qmb qmbVar = this.c;
+        return (qmbVar == null || qmbVar.H0 || (qg6Var = this.b) == null || qmbVar.B0 != qg6Var) ? false : true;
+    }
+
+    @Override // en8
+    public final void K0(in8 in8Var) {
+        qg6 qg6Var = this.b;
+        if (qg6Var == null) {
+            return;
+        }
+        if (qg6Var instanceof jz9) {
+            jz9 jz9Var = (jz9) qg6Var;
+            this.r = jz9Var.U;
+            this.s = true;
+            wg6 wg6Var = new wg6(in8Var);
+            this.f = wg6Var;
+            jz9Var.L(wg6Var);
+            return;
+        }
+        cz9 cz9Var = (cz9) qg6Var;
+        this.e = new fn8(in8Var);
+        d().a = this.e;
+        this.n = cz9Var.b0;
+        cz9Var.L(d());
+    }
+
+    @Override // en8
+    public final void K1(View view) {
+        this.h = (rg6) view;
+    }
+
+    @Override // en8
+    public final int L0() {
+        return 0;
+    }
+
+    @Override // en8
+    public final void O1() {
+        LaunchActivity launchActivity;
+        qg6 qg6Var = this.b;
+        if (qg6Var != null) {
+            int i = qg6Var.e;
+            if (!qg6Var.w) {
+                if (i != glc.t0 && (launchActivity = LaunchActivity.I1) != null) {
+                    launchActivity.N0(i);
+                }
+                e S = LaunchActivity.S();
+                TL_stories.StoryItem t = mj7.s1(i).O1().t(qg6Var.c, qg6Var.b);
+                if (t == null) {
+                    t = qg6Var.a;
+                }
+                if (S != null && t != null && S.getContext() != null) {
+                    S.getOrCreateStoryViewer().E(i, S.getContext(), t, null);
+                    return;
+                }
+                hn8 hn8Var = this.a;
+                if (hn8Var != null) {
+                    hn8Var.b();
+                    return;
+                }
+                return;
+            }
+        }
+        hn8 hn8Var2 = this.a;
+        if (hn8Var2 != null) {
+            hn8Var2.b();
+        }
+    }
+
+    @Override // en8
+    public final int R1() {
+        int i;
+        rg6 rg6Var;
+        qg6 qg6Var = this.b;
+        if (qg6Var instanceof jz9) {
+            int i2 = ((jz9) qg6Var).X;
+            if (i2 > 0) {
+                return i2;
+            }
+            return 16;
+        }
+        tg6 tg6Var = this.d;
+        if (tg6Var != null && tg6Var.c > 0) {
+            return this.d.c;
+        }
+        qmb qmbVar = this.c;
+        hxb hxbVar = (qmbVar == null || (rg6Var = qmbVar.E0) == null) ? null : rg6Var.c;
+        if (hxbVar == null || (i = hxbVar.f) <= 0) {
+            return 16;
+        }
+        return i;
+    }
+
+    @Override // en8
+    public final boolean S() {
+        return true;
+    }
+
+    @Override // en8
+    public final boolean T(boolean z, float f, b8a b8aVar) {
+        return false;
+    }
+
+    @Override // en8
+    public final boolean U() {
+        return false;
+    }
+
+    @Override // en8
+    public final int U0() {
+        int i;
+        rg6 rg6Var;
+        qg6 qg6Var = this.b;
+        if (qg6Var instanceof jz9) {
+            int i2 = ((jz9) qg6Var).W;
+            if (i2 > 0) {
+                return i2;
+            }
+            return 9;
+        }
+        tg6 tg6Var = this.d;
+        if (tg6Var != null && tg6Var.b > 0) {
+            return this.d.b;
+        }
+        qmb qmbVar = this.c;
+        hxb hxbVar = (qmbVar == null || (rg6Var = qmbVar.E0) == null) ? null : rg6Var.c;
+        if (hxbVar == null || (i = hxbVar.e) <= 0) {
+            return 9;
+        }
+        return i;
+    }
+
+    @Override // en8
+    public final float Z1() {
+        return 0.0f;
+    }
+
+    public final void b(qg6 qg6Var) {
+        qg6 qg6Var2 = this.b;
+        if (qg6Var2 != qg6Var) {
+            if (qg6Var2 instanceof jz9) {
+                ((jz9) qg6Var2).Y = null;
+            }
+            this.b = qg6Var;
+            if (qg6Var instanceof jz9) {
+                ((jz9) qg6Var).Y = new sg6(this, (byte) 0);
+            }
+        }
+    }
+
+    public final void c(boolean z) {
+        emb embVar;
+        qmb qmbVar = this.c;
+        if (qmbVar == null || (embVar = qmbVar.s) == null) {
+            return;
+        }
+        embVar.setVisibility(z ? 8 : 0);
+    }
+
+    public final tg6 d() {
+        tg6 tg6Var = this.d;
+        if (tg6Var != null) {
+            return tg6Var;
+        }
+        tg6 tg6Var2 = new tg6(this);
+        this.d = tg6Var2;
+        return tg6Var2;
+    }
+
+    @Override // en8
+    public final boolean d1() {
+        qg6 qg6Var = this.b;
+        return (qg6Var == null || qg6Var.w) ? false : true;
+    }
+
+    @Override // en8
+    public final void f() {
+        if (this.y) {
+            return;
+        }
+        this.y = true;
+        qg6 qg6Var = this.b;
+        if (qg6Var != null) {
+            qg6Var.F(0.0f);
+        }
+    }
+
+    @Override // en8
+    public final boolean g1() {
+        return true;
+    }
+
+    @Override // en8
+    public final long getDuration() {
+        return 0L;
+    }
+
+    @Override // en8
+    public final boolean k() {
+        return !this.y;
+    }
+
+    @Override // en8
+    public final void l() {
+        if (this.y) {
+            this.y = false;
+            qg6 qg6Var = this.b;
+            if (qg6Var != null) {
+                qg6Var.F(1.0f);
+            }
+        }
+    }
+
+    @Override // en8
+    public final yo8 m1() {
+        return null;
+    }
+
+    @Override // en8
+    public final long n() {
+        return 0L;
+    }
+
+    @Override // en8
+    public final void o(View view) {
+        VideoSink videoSink;
+        c(false);
+        if (view == this.h) {
+            tg6 tg6Var = this.d;
+            if (tg6Var != null) {
+                tg6Var.a = null;
+            }
+            qg6 qg6Var = this.b;
+            if ((qg6Var instanceof cz9) && (videoSink = this.n) != null) {
+                ((cz9) qg6Var).L(videoSink);
+            }
+            qg6 qg6Var2 = this.b;
+            if ((qg6Var2 instanceof jz9) && this.s) {
+                ((jz9) qg6Var2).L(this.r);
+            }
+            this.n = null;
+            this.r = null;
+            this.s = false;
+            this.h = null;
+        }
+    }
+
+    @Override // en8
+    public final void p0(Rect rect) {
+        rect.setEmpty();
+    }
+
+    @Override // en8
+    public final View r0(LaunchActivity launchActivity) {
+        qg6 qg6Var = this.b;
+        return new rg6(launchActivity, qg6Var != null ? qg6Var.e : glc.t0);
+    }
+
+    @Override // en8
+    public final boolean r1() {
+        return false;
+    }
+
+    @Override // en8
+    public final void s0(View view) {
+        if (view == this.h) {
+            tg6 tg6Var = this.d;
+            if (tg6Var != null) {
+                tg6Var.a = null;
+            }
+            this.h = null;
+        }
+        rg6 rg6Var = (rg6) view;
+        hxb hxbVar = rg6Var.c;
+        if (hxbVar != null) {
+            hxbVar.e();
+        }
+        rg6Var.y = false;
+        rg6Var.f(false, false);
+    }
+
+    @Override // en8
+    public final int v() {
+        return 0;
+    }
+
+    @Override // en8
+    public final void v1() {
+        VideoSink videoSink;
+        this.y = false;
+        qg6 qg6Var = this.b;
+        qmb qmbVar = this.c;
+        boolean z = (this.h == null && this.n == null && !this.s) ? false : true;
+        this.a = null;
+        b(null);
+        tg6 tg6Var = this.d;
+        if (tg6Var != null) {
+            tg6Var.a = null;
+        }
+        fn8 fn8Var = this.e;
+        if (fn8Var != null) {
+            fn8Var.a();
+            this.e = null;
+        }
+        if (!z || qmbVar == null) {
+            this.c = null;
+            if (qg6Var != null && !qg6Var.w && (qmbVar == null || qmbVar.B0 != qg6Var)) {
+                if (qg6Var.n || qg6Var == qg6.N) {
+                    qg6Var.d();
+                } else {
+                    qg6Var.h();
+                }
+            }
+            wg6 wg6Var = this.f;
+            if (wg6Var != null) {
+                in8 in8Var = wg6Var.a;
+                SurfaceTexture surfaceTexture = in8Var.a;
+                in8Var.a = null;
+                this.f = null;
+                wg6Var.c(surfaceTexture);
+                return;
+            }
+            return;
+        }
+        c(false);
+        if ((qg6Var instanceof cz9) && (videoSink = this.n) != null) {
+            ((cz9) qg6Var).L(videoSink);
+        }
+        if ((qg6Var instanceof jz9) && this.s) {
+            ((jz9) qg6Var).L(this.r);
+        }
+        this.n = null;
+        this.r = null;
+        this.s = false;
+        wg6 wg6Var2 = this.f;
+        if (wg6Var2 != null) {
+            in8 in8Var2 = wg6Var2.a;
+            SurfaceTexture surfaceTexture2 = in8Var2.a;
+            in8Var2.a = null;
+            this.f = null;
+            wg6Var2.c(surfaceTexture2);
+        }
+        this.c = null;
+        qmbVar.o(false);
+    }
+
+    @Override // en8
+    public final boolean v2() {
+        return true;
+    }
+
+    @Override // en8
+    public final void y(SurfaceTexture surfaceTexture, Bitmap bitmap) {
+        VideoSink videoSink;
+        if (this.f != null) {
+            qg6 qg6Var = this.b;
+            if ((qg6Var instanceof jz9) && this.s) {
+                ((jz9) qg6Var).L(this.r);
+            }
+            this.r = null;
+            this.s = false;
+            wg6 wg6Var = this.f;
+            this.f = null;
+            if (wg6Var != null) {
+                wg6Var.c(surfaceTexture);
+                return;
+            } else {
+                surfaceTexture.release();
+                return;
+            }
+        }
+        fn8 fn8Var = this.e;
+        this.e = null;
+        tg6 tg6Var = this.d;
+        if (tg6Var != null) {
+            tg6Var.a = null;
+        }
+        qg6 qg6Var2 = this.b;
+        if ((qg6Var2 instanceof cz9) && (videoSink = this.n) != null) {
+            ((cz9) qg6Var2).L(videoSink);
+        }
+        this.n = null;
+        if (fn8Var != null) {
+            fn8Var.a();
+        }
+        surfaceTexture.release();
+    }
+
+    @Override // en8
+    public final void P0() {
+    }
+
+    @Override // en8
+    public final void D2(int i) {
+    }
+
+    @Override // en8
+    public final void W0(float f) {
+    }
+
+    @Override // en8
+    public final void g(long j) {
+    }
+
+    @Override // en8
+    public final void m2(int i, ArrayList arrayList) {
+    }
+
+    @Override // en8
+    public final void p2(Canvas canvas, int i, int i2) {
     }
 }

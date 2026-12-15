@@ -1,55 +1,20 @@
 // default package
 
-import java.util.ListIterator;
-import java.util.NoSuchElementException;
+import java.util.Map;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class w54 implements ListIterator {
-    public static final w54 a = new w54();
+public final class w54 extends av5 {
+    public static final w54 h = new w54(oi9.h, 0);
 
-    @Override // java.util.ListIterator
-    public final /* bridge */ /* synthetic */ void add(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    @Override // av5, r3
+    public final Map a() {
+        return this.e;
     }
 
-    @Override // java.util.ListIterator, java.util.Iterator
-    public final boolean hasNext() {
-        return false;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return false;
-    }
-
-    @Override // java.util.ListIterator, java.util.Iterator
-    public final Object next() {
-        throw new NoSuchElementException();
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return 0;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        throw new NoSuchElementException();
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return -1;
-    }
-
-    @Override // java.util.ListIterator, java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.ListIterator
-    public final /* bridge */ /* synthetic */ void set(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    @Override // av5
+    /* renamed from: m */
+    public final dv5 a() {
+        return this.e;
     }
 }

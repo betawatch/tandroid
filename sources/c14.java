@@ -1,134 +1,438 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
 import java.util.ArrayList;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class c14 extends eu3 {
-    public int N;
-    public ArrayList O;
-    public final ArrayList P = new ArrayList();
-    public final /* synthetic */ d14 Q;
+public final class c14 extends dg9 {
+    public final /* synthetic */ m14 c;
 
-    public c14(d14 d14Var) {
-        this.Q = d14Var;
+    public c14(m14 m14Var) {
+        this.c = m14Var;
     }
 
-    @Override // eu3
-    public final void a(Canvas canvas, long j, int i, int i2, float f) {
-        ArrayList arrayList = this.O;
-        if (arrayList == null) {
+    @Override // dg9
+    public final boolean D(fh9 fh9Var) {
+        return fh9Var.f == 1;
+    }
+
+    public final int E(int i) {
+        m14 m14Var = this.c;
+        y04 y04Var = m14Var.k1;
+        int i2 = m14Var.y1 ? 2 : 1;
+        int i3 = 0;
+        while (true) {
+            ArrayList[] arrayListArr = y04Var.c;
+            if (i3 >= arrayListArr.length || i3 == i) {
+                break;
+            }
+            int size = arrayListArr[i3].size();
+            if (y04Var.c.length > 1) {
+                size = Math.min(m14Var.t1.J << 1, size);
+            }
+            i2 += size + 2;
+            i3++;
+        }
+        return i2;
+    }
+
+    /* JADX WARN: Type inference failed for: r1v13 */
+    /* JADX WARN: Type inference failed for: r1v3 */
+    /* JADX WARN: Type inference failed for: r1v4, types: [boolean, int] */
+    @Override // jg9
+    public final int b() {
+        int i;
+        ArrayList arrayList;
+        m14 m14Var = this.c;
+        y04 y04Var = m14Var.k1;
+        ?? r1 = (glc.h(m14Var.a).p() || (arrayList = y04Var.b) == null || arrayList.size() != 1 || !bb7.W3((TLRPC.TL_messages_stickerSet) y04Var.b.get(0))) ? 0 : 1;
+        m14Var.y1 = r1;
+        int i2 = r1 + 1;
+        if (y04Var.c != null) {
+            int i3 = 0;
+            i = 0;
+            while (true) {
+                ArrayList[] arrayListArr = y04Var.c;
+                if (i3 >= arrayListArr.length) {
+                    break;
+                }
+                ArrayList arrayList2 = arrayListArr[i3];
+                if (arrayList2 != null) {
+                    i = (arrayListArr.length == 1 ? arrayList2.size() : Math.min(y04Var.f.t1.J << 1, arrayList2.size())) + i + 1;
+                }
+                i3++;
+            }
+        } else {
+            i = 0;
+        }
+        return Math.max(0, y04Var.c.length - 1) + i2 + i;
+    }
+
+    @Override // jg9
+    public final int d(int i) {
+        m14 m14Var = this.c;
+        y04 y04Var = m14Var.k1;
+        int i2 = 0;
+        if (i == 0) {
+            return 0;
+        }
+        int i3 = i - 1;
+        if (m14Var.y1) {
+            if (i3 == 1) {
+                return 3;
+            }
+            if (i3 > 0) {
+                i3 = i - 2;
+            }
+        }
+        int i4 = 0;
+        while (true) {
+            ArrayList[] arrayListArr = y04Var.c;
+            if (i2 >= arrayListArr.length) {
+                return 1;
+            }
+            if (i3 == i4) {
+                return 2;
+            }
+            int size = arrayListArr[i2].size();
+            if (y04Var.c.length > 1) {
+                size = Math.min(m14Var.t1.J << 1, size);
+            }
+            int i5 = size + 1 + i4;
+            if (i3 == i5) {
+                return 4;
+            }
+            i4 = i5 + 1;
+            i2++;
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:67:0x013d  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x014c  */
+    /* JADX WARN: Removed duplicated region for block: B:80:0x0173 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:83:0x0183  */
+    /* JADX WARN: Removed duplicated region for block: B:91:0x0195  */
+    /* JADX WARN: Removed duplicated region for block: B:94:0x019b  */
+    /* JADX WARN: Removed duplicated region for block: B:96:0x01a0  */
+    /* JADX WARN: Removed duplicated region for block: B:98:0x01a5  */
+    /* JADX WARN: Type inference failed for: r6v12, types: [android.text.SpannableStringBuilder] */
+    /* JADX WARN: Type inference failed for: r6v15 */
+    /* JADX WARN: Type inference failed for: r6v21 */
+    /* JADX WARN: Type inference failed for: r7v10, types: [boolean] */
+    /* JADX WARN: Type inference failed for: r7v11 */
+    /* JADX WARN: Type inference failed for: r7v16 */
+    /* JADX WARN: Type inference failed for: r7v9 */
+    @Override // jg9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(fh9 fh9Var, int i) {
+        v34 v34Var;
+        TLRPC.Document document;
+        boolean z;
+        TextView textView;
+        boolean z2;
+        TLRPC.StickerSet stickerSet;
+        ?? r7;
+        ArrayList<TLRPC.Document> arrayList;
+        m14 m14Var = this.c;
+        bc5 bc5Var = m14Var.t1;
+        y04 y04Var = m14Var.k1;
+        int i2 = i - 1;
+        int i3 = fh9Var.f;
+        View view = fh9Var.a;
+        CharSequence charSequence = null;
+        charSequence = null;
+        charSequence = null;
+        byte b = 1;
+        if (i3 == 1) {
+            if (m14Var.y1) {
+                i2 = i - 2;
+            }
+            f14 f14Var = (f14) view;
+            int i4 = 0;
+            int i5 = 0;
+            while (true) {
+                ArrayList[] arrayListArr = y04Var.c;
+                if (i4 >= arrayListArr.length) {
+                    v34Var = null;
+                    break;
+                }
+                int size = arrayListArr[i4].size();
+                if (y04Var.c.length > 1) {
+                    size = Math.min(bc5Var.J << 1, size);
+                }
+                if (i2 > i5 && i2 <= i5 + size) {
+                    v34Var = (v34) y04Var.c[i4].get((i2 - i5) - 1);
+                    break;
+                } else {
+                    i5 += size + 2;
+                    i4++;
+                }
+            }
+            bn bnVar = f14Var.c;
+            if (bnVar != null || v34Var == null) {
+                if (v34Var == null) {
+                    if (bnVar == null) {
+                        return;
+                    }
+                } else if (bnVar.documentId == v34Var.b) {
+                    return;
+                }
+            }
+            if (v34Var == null) {
+                f14Var.c = null;
+                return;
+            }
+            TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = v34Var.a;
+            TLRPC.StickerSet stickerSet2 = tL_messages_stickerSet.set;
+            tL_inputStickerSetID.id = stickerSet2.id;
+            tL_inputStickerSetID.short_name = stickerSet2.short_name;
+            tL_inputStickerSetID.access_hash = stickerSet2.access_hash;
+            if (tL_messages_stickerSet.documents != null) {
+                for (int i6 = 0; i6 < v34Var.a.documents.size(); i6++) {
+                    document = v34Var.a.documents.get(i6);
+                    if (document != null && document.id == v34Var.b) {
+                        break;
+                    }
+                }
+            }
+            document = null;
+            if (document != null) {
+                f14Var.c = new bn(document, (Paint.FontMetricsInt) null);
+                return;
+            } else {
+                f14Var.c = new bn(v34Var.b, (Paint.FontMetricsInt) null);
+                return;
+            }
+        }
+        if (i3 != 2) {
+            if (i3 == 3) {
+                TextView textView2 = (TextView) view;
+                textView2.setTextSize(1, 13.0f);
+                gzb.X(textView2, eyb.If, m14Var.H0);
+                textView2.setText(bm.V2(ii6.M0(2131746649, null)));
+                textView2.setPadding(bm.M(14.0f), 0, bm.M(30.0f), bm.M(14.0f));
+                return;
+            }
             return;
         }
-        boolean z = true;
-        boolean z2 = arrayList.size() <= 3 || goa.o() == 0;
-        if (!z2) {
-            for (int i3 = 0; i3 < this.O.size(); i3++) {
-                e14 e14Var = (e14) this.O.get(i3);
-                if (e14Var.e != 0.0f || e14Var.d != null || e14Var.getTranslationX() != 0.0f || e14Var.getTranslationY() != 0.0f || e14Var.getAlpha() != 1.0f) {
+        if (m14Var.y1 && i2 > 0) {
+            i2 = i - 2;
+        }
+        int i7 = 0;
+        int i8 = 0;
+        while (true) {
+            ArrayList[] arrayListArr2 = y04Var.c;
+            if (i7 >= arrayListArr2.length) {
+                break;
+            }
+            int size2 = arrayListArr2[i7].size();
+            if (y04Var.c.length > 1) {
+                size2 = Math.min(bc5Var.J << 1, size2);
+            }
+            if (i2 == i8) {
+                break;
+            }
+            i8 += size2 + 2;
+            i7++;
+        }
+        ArrayList arrayList2 = y04Var.b;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (arrayList2 == null || i7 >= arrayList2.size()) ? null : (TLRPC.TL_messages_stickerSet) y04Var.b.get(i7);
+        if (tL_messages_stickerSet2 != null && tL_messages_stickerSet2.documents != null) {
+            for (int i9 = 0; i9 < tL_messages_stickerSet2.documents.size(); i9++) {
+                if (!bb7.o3(tL_messages_stickerSet2.documents.get(i9))) {
+                    z = true;
                     break;
                 }
             }
         }
-        z = z2;
-        if (!z) {
-            super.a(canvas, j, i, i2, 1.0f);
-            return;
-        }
-        i(System.currentTimeMillis());
-        d(canvas, 1.0f);
-        k();
-    }
-
-    @Override // eu3
-    public final void c(Canvas canvas) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.P;
-            if (i >= arrayList.size()) {
-                return;
+        z = false;
+        if (i7 < y04Var.c.length) {
+            i14 i14Var = (i14) view;
+            int size3 = (tL_messages_stickerSet2 == null || (arrayList = tL_messages_stickerSet2.documents) == null) ? 0 : arrayList.size();
+            TextView textView3 = i14Var.d;
+            TextView textView4 = i14Var.c;
+            m14 m14Var2 = i14Var.y;
+            jt8 jt8Var = i14Var.e;
+            gd6 gd6Var = i14Var.a;
+            i14Var.r = tL_messages_stickerSet2;
+            if (tL_messages_stickerSet2 == null || tL_messages_stickerSet2.set == null) {
+                gd6Var.setText((CharSequence) null);
+            } else {
+                try {
+                    Pattern pattern = m14.L1;
+                    if (pattern == null) {
+                        try {
+                            pattern = Pattern.compile("@[a-zA-Z\\d_]{1,32}");
+                            m14.L1 = pattern;
+                        } catch (Exception e) {
+                            e = e;
+                            r7 = b;
+                            charSequence = charSequence;
+                            cg4.g(e, r7);
+                            if (charSequence == null) {
+                            }
+                            gd6Var.setText(charSequence);
+                            textView = i14Var.b;
+                            if (textView != null) {
+                            }
+                            if (z) {
+                            }
+                            if (jt8Var != null) {
+                            }
+                            if (textView4 != null) {
+                            }
+                            if (textView3 != null) {
+                            }
+                            if (tL_messages_stickerSet2 != null) {
+                            }
+                            z2 = false;
+                            i14Var.a(z2, false);
+                        }
+                    }
+                    Matcher matcher = pattern.matcher(tL_messages_stickerSet2.set.title);
+                    while (true) {
+                        ?? r6 = charSequence;
+                        if (!matcher.find()) {
+                            break;
+                        }
+                        if (charSequence == null) {
+                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(tL_messages_stickerSet2.set.title);
+                            try {
+                                gd6Var.setMovementMethod(new xl(b));
+                                r6 = spannableStringBuilder;
+                            } catch (Exception e2) {
+                                e = e2;
+                                r7 = b;
+                                charSequence = spannableStringBuilder;
+                                cg4.g(e, r7);
+                                if (charSequence == null) {
+                                }
+                                gd6Var.setText(charSequence);
+                                textView = i14Var.b;
+                                if (textView != null) {
+                                }
+                                if (z) {
+                                    Pattern pattern2 = m14.L1;
+                                    if (!glc.h(m14Var2.a).p()) {
+                                    }
+                                }
+                                if (jt8Var != null) {
+                                }
+                                if (textView4 != null) {
+                                }
+                                if (textView3 != null) {
+                                }
+                                if (tL_messages_stickerSet2 != null) {
+                                }
+                                z2 = false;
+                                i14Var.a(z2, false);
+                            }
+                        }
+                        int start = matcher.start();
+                        int end = matcher.end();
+                        if (tL_messages_stickerSet2.set.title.charAt(start) != '@') {
+                            start++;
+                        }
+                        r6.setSpan(new h14(i14Var, tL_messages_stickerSet2.set.title.subSequence(start + 1, end).toString()), start, end, 0);
+                        b = 1;
+                        charSequence = r6;
+                    }
+                } catch (Exception e3) {
+                    e = e3;
+                    r7 = 1;
+                    charSequence = charSequence;
+                }
+                if (charSequence == null) {
+                    charSequence = tL_messages_stickerSet2.set.title;
+                }
+                gd6Var.setText(charSequence);
             }
-            e14 e14Var = (e14) arrayList.get(i);
-            e14Var.b.h(canvas, e14Var.a[this.L]);
-            i++;
-        }
-    }
-
-    @Override // eu3
-    public final void d(Canvas canvas, float f) {
-        qm qmVar;
-        if (this.O != null) {
-            for (int i = 0; i < this.O.size(); i++) {
-                e14 e14Var = (e14) this.O.get(i);
-                bn bnVar = e14Var.c;
-                if (bnVar != null && (qmVar = (qm) this.Q.E.h1.get(bnVar.getDocumentId())) != null && qmVar.k != null && e14Var.b != null) {
-                    qmVar.setAlpha((int) (e14Var.getAlpha() * 255.0f * f));
-                    float width = ((e14Var.getWidth() - e14Var.getPaddingLeft()) - e14Var.getPaddingRight()) / 2.0f;
-                    float height = ((e14Var.getHeight() - e14Var.getPaddingTop()) - e14Var.getPaddingBottom()) / 2.0f;
-                    float right = (e14Var.getRight() + e14Var.getLeft()) / 2.0f;
-                    float paddingTop = e14Var.getPaddingTop() + height;
-                    float f2 = e14Var.e;
-                    float f3 = f2 != 0.0f ? 1.0f * (((1.0f - f2) * 0.2f) + 0.8f) : 1.0f;
-                    qmVar.setBounds((int) (right - ((e14Var.getScaleX() * width) * f3)), (int) (paddingTop - ((e14Var.getScaleY() * height) * f3)), (int) ((e14Var.getScaleX() * width * f3) + right), (int) ((e14Var.getScaleY() * height * f3) + paddingTop));
-                    qmVar.draw(canvas);
+            textView = i14Var.b;
+            if (textView != null) {
+                if (tL_messages_stickerSet2 == null || (stickerSet = tL_messages_stickerSet2.set) == null || stickerSet.emojis) {
+                    textView.setText(ii6.G(size3, "EmojiCount", new Object[0]));
+                } else {
+                    textView.setText(ii6.G(size3, "Stickers", new Object[0]));
                 }
             }
-        }
-    }
-
-    @Override // eu3
-    public final void g() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.P;
-            if (i >= arrayList.size()) {
-                l14 l14Var = this.Q.E;
-                Pattern pattern = l14.L1;
-                l14Var.b.invalidate();
-                return;
-            }
-            ((e14) arrayList.get(i)).a[this.L].c();
-            i++;
-        }
-    }
-
-    @Override // eu3
-    public final void i(long j) {
-        qm qmVar;
-        PorterDuffColorFilter porterDuffColorFilter;
-        l14 l14Var = this.Q.E;
-        ArrayList arrayList = this.P;
-        arrayList.clear();
-        for (int i = 0; i < this.O.size(); i++) {
-            e14 e14Var = (e14) this.O.get(i);
-            bn bnVar = e14Var.c;
-            ut5[] ut5VarArr = e14Var.a;
-            if (bnVar != null && (qmVar = (qm) l14Var.h1.get(bnVar.getDocumentId())) != null && qmVar.k != null) {
-                qmVar.s(j);
-                hm hmVar = qmVar.k;
-                int i2 = this.L;
-                ut5 Q = hmVar.Q(ut5VarArr[i2], i2);
-                ut5VarArr[i2] = Q;
-                Q.c = j;
-                qmVar.setAlpha(rv7.d4);
-                Rect rect = bm.Q;
-                rect.set(e14Var.getPaddingLeft() + e14Var.getLeft(), e14Var.getPaddingTop(), e14Var.getRight() - e14Var.getPaddingRight(), e14Var.getMeasuredHeight() - e14Var.getPaddingBottom());
-                ut5VarArr[i2].d(rect);
-                int u0 = cyb.u0(cyb.A6, l14Var.H0);
-                if (u0 != l14Var.K1 || (porterDuffColorFilter = l14Var.J1) == null) {
-                    l14Var.K1 = u0;
-                    porterDuffColorFilter = new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN);
-                    l14Var.J1 = porterDuffColorFilter;
+            if (z && jt8Var != null) {
+                Pattern pattern22 = m14.L1;
+                if (!glc.h(m14Var2.a).p()) {
+                    jt8Var.setVisibility(0);
+                    if (textView4 != null) {
+                        textView4.setVisibility(8);
+                    }
+                    if (textView3 != null) {
+                        textView3.setVisibility(8);
+                        return;
+                    }
+                    return;
                 }
-                qmVar.setColorFilter(porterDuffColorFilter);
-                e14Var.b = qmVar.k;
-                arrayList.add(e14Var);
+            }
+            if (jt8Var != null) {
+                jt8Var.setVisibility(8);
+            }
+            if (textView4 != null) {
+                textView4.setVisibility(0);
+            }
+            if (textView3 != null) {
+                textView3.setVisibility(0);
+            }
+            if (tL_messages_stickerSet2 != null) {
+                Pattern pattern3 = m14.L1;
+                if (qy6.d0(m14Var2.a).D0(tL_messages_stickerSet2.set.id, true)) {
+                    z2 = true;
+                    i14Var.a(z2, false);
+                }
+            }
+            z2 = false;
+            i14Var.a(z2, false);
+        }
+    }
+
+    @Override // jg9
+    public final fh9 x(ViewGroup viewGroup, int i) {
+        View view;
+        View l14Var;
+        m14 m14Var = this.c;
+        if (i == 0) {
+            view = m14Var.j1;
+        } else {
+            if (i == 1) {
+                f14 f14Var = new f14(m14Var.getContext());
+                f14Var.a = new vt5[2];
+                view = f14Var;
+            } else {
+                if (i == 2) {
+                    l14Var = new i14(m14Var, m14Var.getContext(), m14Var.k1.c.length <= 1);
+                } else if (i == 3) {
+                    l14Var = new TextView(m14Var.getContext());
+                } else if (i == 4) {
+                    l14Var = new l14(m14Var.getContext());
+                    int i2 = eyb.wf;
+                    Pattern pattern = m14.L1;
+                    gzb.h(i2, m14Var.H0, l14Var);
+                    rg9 rg9Var = new rg9(-1, bm.h1());
+                    ((ViewGroup.MarginLayoutParams) rg9Var).topMargin = bm.M(14.0f);
+                    l14Var.setLayoutParams(rg9Var);
+                } else {
+                    view = null;
+                }
+                view = l14Var;
             }
         }
+        return new of9(view);
     }
 }

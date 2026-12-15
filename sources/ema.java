@@ -1,11 +1,17 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class ema {
-    public int a;
-    public ArrayList b = new ArrayList();
-    public int c;
+    public double a;
+    public double b;
+
+    public ema(double d, double d2) {
+        this.a = d;
+        this.b = d2;
+    }
+
+    public final double a(double d, double d2) {
+        return Math.sqrt(Math.pow(d2 - this.b, 2.0d) + Math.pow(d - this.a, 2.0d));
+    }
 }

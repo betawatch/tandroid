@@ -1,161 +1,87 @@
 // default package
 
-import android.text.Layout;
-import android.text.TextPaint;
-import java.text.BreakIterator;
-import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
 public abstract class bbf {
-    public static int[] a(int i, int i2, int i3, ArrayList arrayList) {
-        int[] iArr = null;
-        for (int i4 = 1; i4 <= 4; i4++) {
-            iArr = c(i, i4, i3, arrayList);
-            int i5 = 0;
-            for (int i6 : iArr) {
-                i5 += i6;
-            }
-            if (i5 <= i2) {
-                break;
-            }
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0092  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00d0  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final long a(String str, long j, long j2, long j3) {
+        String str2;
+        Long l;
+        boolean z;
+        int i = hrb.a;
+        try {
+            str2 = System.getProperty(str);
+        } catch (SecurityException unused) {
+            str2 = null;
         }
-        if (iArr == null) {
-            return new int[Math.max(0, i)];
+        if (str2 == null) {
+            return j;
         }
-        int i7 = 0;
-        for (int i8 : iArr) {
-            i7 += i8;
-        }
-        int i9 = i2 - i7;
-        if (i9 > 0) {
-            int[] c = c(i, 1, i3, arrayList);
-            int i10 = 0;
-            for (int i11 = 0; i11 < i; i11++) {
-                i10 += Math.max(0, c[i11] - iArr[i11]);
-            }
-            if (i10 > 0) {
-                float min = Math.min(1.0f, i9 / i10);
-                for (int i12 = 0; i12 < i; i12++) {
-                    iArr[i12] = iArr[i12] + ((int) Math.floor(Math.max(0, c[i12] - r1) * min));
-                }
-            }
-        }
-        return iArr;
-    }
-
-    public static msb b(CharSequence charSequence, TextPaint textPaint, int i, int i2, int i3, int i4, int i5) {
-        float f;
-        float measureText;
-        float measureText2;
-        msb msbVar = new msb();
-        msbVar.a = i;
-        int i6 = 1;
-        msbVar.b = Math.max(1, i2);
-        msbVar.c = i3;
-        int i7 = 0;
-        msbVar.e = Math.max(0, Math.min(i4, i5));
-        if (charSequence == null || charSequence.length() == 0 || textPaint == null) {
-            msbVar.d = msbVar.e;
-            msbVar.g = true;
-            return msbVar;
-        }
-        int length = charSequence.length();
-        for (int i8 = 0; i8 < length; i8++) {
-            if (charSequence.charAt(i8) == '\n') {
-                i6++;
-            }
-        }
-        msbVar.f = new float[i6];
-        int length2 = charSequence.length();
-        int i9 = 0;
-        int i10 = 0;
-        while (true) {
-            f = 0.0f;
-            if (i7 > length2) {
-                break;
-            }
-            if (i7 == length2 || charSequence.charAt(i7) == '\n') {
-                float[] fArr = msbVar.f;
-                int i11 = i10 + 1;
-                if (i7 > i9) {
-                    try {
-                        measureText2 = Layout.getDesiredWidth(charSequence, i9, i7, textPaint);
-                    } catch (Exception unused) {
-                        measureText2 = textPaint.measureText(charSequence, i9, i7);
+        str2.getClass();
+        int length = str2.length();
+        if (length != 0) {
+            int i2 = 0;
+            char charAt = str2.charAt(0);
+            long j4 = -9223372036854775807L;
+            if (ey5.b(charAt, 48) < 0) {
+                z = true;
+                if (length != 1) {
+                    if (charAt == '+') {
+                        z = false;
+                        i2 = 1;
+                    } else if (charAt == '-') {
+                        j4 = Long.MIN_VALUE;
+                        i2 = 1;
                     }
-                    f = measureText2;
                 }
-                fArr[i10] = f;
-                i9 = i7 + 1;
-                i10 = i11;
+            } else {
+                z = false;
             }
-            i7++;
-        }
-        String charSequence2 = charSequence.toString();
-        BreakIterator lineInstance = BreakIterator.getLineInstance();
-        lineInstance.setText(charSequence2);
-        int first = lineInstance.first();
-        while (true) {
-            int i12 = first;
-            first = lineInstance.next();
-            if (first == -1) {
-                msbVar.d = Math.min(msbVar.e, (int) Math.ceil(f));
-                return msbVar;
-            }
-            int i13 = first;
-            while (true) {
-                if (i13 <= i12) {
-                    break;
-                }
-                if (!Character.isWhitespace(charSequence2.charAt(i13 - 1))) {
-                    try {
-                        measureText = Layout.getDesiredWidth(charSequence, i12, i13, textPaint);
-                    } catch (Exception unused2) {
-                        measureText = textPaint.measureText(charSequence, i12, i13);
+            long j5 = 0;
+            long j6 = -256204778801521550L;
+            while (i2 < length) {
+                int digit = Character.digit((int) str2.charAt(i2), 10);
+                if (digit >= 0) {
+                    if (j5 < j6) {
+                        if (j6 == -256204778801521550L) {
+                            j6 = j4 / 10;
+                            if (j5 < j6) {
+                            }
+                        }
                     }
-                    f = Math.max(f, measureText);
-                    break;
+                    long j7 = j5 * 10;
+                    int i3 = length;
+                    int i4 = i2;
+                    long j8 = digit;
+                    if (j7 >= j4 + j8) {
+                        j5 = j7 - j8;
+                        i2 = i4 + 1;
+                        length = i3;
+                    }
                 }
-                i13--;
             }
+            l = z ? Long.valueOf(j5) : Long.valueOf(-j5);
+            if (l != null) {
+                throw new IllegalStateException(("System property '" + str + "' has unrecognized value '" + str2 + '\'').toString());
+            }
+            long longValue = l.longValue();
+            if (j2 <= longValue && longValue <= j3) {
+                return longValue;
+            }
+            throw new IllegalStateException(("System property '" + str + "' should be in range " + j2 + ".." + j3 + ", but is '" + longValue + '\'').toString());
+        }
+        l = null;
+        if (l != null) {
         }
     }
 
-    public static int[] c(int i, int i2, int i3, ArrayList arrayList) {
-        int i4;
-        int i5;
-        int max = Math.max(0, i);
-        int[] iArr = new int[max];
-        for (int i6 = 0; i6 < max; i6++) {
-            iArr[i6] = i3;
-        }
-        int size = arrayList.size();
-        for (int i7 = 0; i7 < size; i7++) {
-            msb msbVar = (msb) arrayList.get(i7);
-            if (msbVar.b == 1 && (i5 = msbVar.a) >= 0 && i5 < i) {
-                iArr[i5] = Math.max(iArr[i5], msbVar.b(i2));
-            }
-        }
-        int size2 = arrayList.size();
-        for (int i8 = 0; i8 < size2; i8++) {
-            msb msbVar2 = (msb) arrayList.get(i8);
-            int i9 = msbVar2.b;
-            if (i9 > 1 && (i4 = msbVar2.a) >= 0 && i4 < i) {
-                int min = Math.min(i, i4 + i9);
-                int i10 = 0;
-                for (int i11 = msbVar2.a; i11 < min; i11++) {
-                    i10 += iArr[i11];
-                }
-                int b = msbVar2.b(i2) - i10;
-                for (int i12 = msbVar2.a; i12 < min && b > 0; i12++) {
-                    int i13 = min - i12;
-                    int i14 = ((b + i13) - 1) / i13;
-                    iArr[i12] = iArr[i12] + i14;
-                    b -= i14;
-                }
-            }
-        }
-        return iArr;
+    public static int b(int i, int i2, String str) {
+        return (int) a(str, i, 1L, (i2 & 8) != 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : 2097150);
     }
 }

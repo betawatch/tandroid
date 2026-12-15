@@ -1,388 +1,194 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
 import android.content.Context;
-import android.content.DialogInterface;
-import android.os.Bundle;
-import android.text.InputFilter;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Collections;
+import android.widget.ImageView;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class z99 extends e implements nv7 {
-    public static de f;
-    public wjc a;
-    public final ArrayList b;
-    public iva c;
-    public int d;
-    public boolean e;
+public final class z99 extends FrameLayout {
+    public final ad0 a;
+    public final ImageReceiver b;
+    public final lza c;
+    public final yi2 d;
+    public final ImageView e;
+    public final ayb f;
+    public boolean h;
+    public final int[] n;
+    public boolean r;
 
-    public z99() {
-        super(null);
-        this.b = new ArrayList();
-        this.e = true;
-    }
-
-    /* JADX WARN: Type inference failed for: r10v5 */
-    /* JADX WARN: Type inference failed for: r10v6, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r10v7 */
-    public static void i0(Activity activity, int i, String str, ca9 ca9Var, yxb yxbVar, xmc xmcVar) {
-        ?? r10;
-        e Q = LaunchActivity.Q();
-        Activity X = bm.X(activity);
-        View currentFocus = X != null ? X.getCurrentFocus() : null;
-        boolean z = false;
-        boolean z2 = Q != null && (Q.getFragmentView() instanceof mwa) && ((mwa) Q.getFragmentView()).J() > bm.M(20.0f);
-        de[] deVarArr = new de[1];
-        AlertDialog$Builder ieVar = z2 ? new ie(0, yxbVar, activity) : new AlertDialog$Builder(0, yxbVar, activity);
-        String M0 = hi6.M0((ca9Var == null && str == null) ? 2131752634 : 2131752648, null);
-        de deVar = ieVar.a;
-        deVar.S = M0;
-        final s52 s52Var = new s52(activity, yxbVar);
-        py6.d0(i).O(bm.G0(), true);
-        s52Var.setTextSize(1, 18.0f);
-        s52Var.setText(ca9Var == null ? str == null ? "" : str : ca9Var.b);
-        int i2 = cyb.d5;
-        ezb.X(s52Var, i2, yxbVar);
-        ezb.l(s52Var, 34, cyb.Gi, yxbVar);
-        s52Var.setHintText(hi6.M0(2131752636, null));
-        s52Var.setSingleLine(true);
-        s52Var.setFocusable(true);
-        ezb.F(s52Var, cyb.e6, cyb.f6, cyb.j7, yxbVar);
-        s52Var.setImeOptions(6);
-        s52Var.setBackgroundDrawable(null);
-        s52Var.setPadding(0, 0, bm.M(42.0f), 0);
-        s52Var.setFilters(new InputFilter[]{new cj6((byte) 1)});
-        LinearLayout k = zu2.k(activity, 1);
-        FrameLayout frameLayout = new FrameLayout(activity);
-        TextView textView = new TextView(activity);
-        ezb.X(textView, i2, yxbVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setText(hi6.M0((ca9Var == null && str == null) ? 2131752635 : 2131752649, null));
-        frameLayout.addView(textView, h3f.e(-1, -2, 83));
-        TextView textView2 = new TextView(activity);
-        ezb.X(textView2, cyb.k7, yxbVar);
-        zu2.p(16.0f, 1, 2131752637, textView2, null);
-        textView2.setAlpha(0.0f);
-        frameLayout.addView(textView2, h3f.e(-1, -2, 83));
-        Runnable[] runnableArr = {new i49(r15, (byte) 5)};
-        tv0 tv0Var = new tv0((Object) runnableArr, (Object) new ValueAnimator[1], (Object) textView2, (Object) textView, (byte) 17);
-        s52Var.addTextChangedListener(new b00(textView2, runnableArr, z, (byte) 10));
-        k.addView(frameLayout, h3f.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
-        k.addView(s52Var, h3f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
-        ieVar.n(k);
-        deVar.a = bm.M(292.0f);
-        s52Var.setOnEditorActionListener(new w99(s52Var, i, ca9Var, textView2, tv0Var, xmcVar, deVarArr, currentFocus));
-        ieVar.j(hi6.M0(2131751313, null), new h66(s52Var, tv0Var, i, ca9Var, textView2, xmcVar));
-        ieVar.g(hi6.M0(2131752564, null), new id8((byte) 20));
-        if (z2) {
-            f = deVar;
-            r10 = 0;
-            deVarArr[0] = deVar;
-            deVar.setOnDismissListener(new r51(currentFocus, (byte) 2));
-            de deVar2 = f;
-            final boolean z3 = false ? 1 : 0;
-            deVar2.setOnShowListener(new DialogInterface.OnShowListener() { // from class: v99
-                @Override // android.content.DialogInterface.OnShowListener
-                public final void onShow(DialogInterface dialogInterface) {
-                    byte b = z3;
-                    s52 s52Var2 = s52Var;
-                    switch (b) {
-                        case 0:
-                            s52Var2.requestFocus();
-                            bm.H3(s52Var2);
-                            break;
-                        default:
-                            s52Var2.requestFocus();
-                            bm.H3(s52Var2);
-                            break;
-                    }
-                }
-            });
-            f.r(250L);
+    public z99(ayb aybVar, Context context, boolean z) {
+        super(context);
+        this.a = new ad0((ayb) null);
+        this.b = new ImageReceiver(this);
+        this.n = new int[1];
+        this.f = aybVar;
+        setWillNotDraw(false);
+        int i = z ? 42 : 16;
+        lza lzaVar = new lza(context);
+        this.c = lzaVar;
+        lzaVar.setLines(2);
+        lzaVar.setEllipsize(TextUtils.TruncateAt.END);
+        gzb.X(lzaVar, eyb.t6, aybVar);
+        lzaVar.setTextSize(1, 14.0f);
+        boolean z2 = ii6.a0;
+        addView(lzaVar, j3f.d(-1, -2.0f, 7, z2 ? i : 64.0f, 7.0f, z2 ? 64.0f : i, 0.0f));
+        if (z) {
+            ImageView imageView = new ImageView(context);
+            this.e = imageView;
+            imageView.setScaleType(ImageView.ScaleType.CENTER);
+            imageView.setImageResource(R.drawable.list_reorder);
+            gzb.s(imageView, eyb.Di, null, PorterDuff.Mode.MULTIPLY);
+            imageView.setAlpha(0.0f);
+            addView(imageView, j3f.e(50, 50, (ii6.a0 ? 3 : 5) | sv7.w1));
         } else {
-            r10 = 0;
-            deVar.P = new lb7(s52Var, (byte) 26);
-            deVarArr[0] = deVar;
-            deVar.setOnDismissListener(new yi8(s52Var, (byte) 4));
-            final byte b = 1;
-            deVarArr[0].setOnShowListener(new DialogInterface.OnShowListener() { // from class: v99
-                @Override // android.content.DialogInterface.OnShowListener
-                public final void onShow(DialogInterface dialogInterface) {
-                    byte b2 = b;
-                    s52 s52Var2 = s52Var;
-                    switch (b2) {
-                        case 0:
-                            s52Var2.requestFocus();
-                            bm.H3(s52Var2);
-                            break;
-                        default:
-                            s52Var2.requestFocus();
-                            bm.H3(s52Var2);
-                            break;
-                    }
+            this.e = null;
+        }
+        yi2 yi2Var = new yi2(21, aybVar, getContext());
+        this.d = yi2Var;
+        yi2Var.b(-1, eyb.X5, eyb.e7);
+        yi2Var.setDrawUnchecked(false);
+        yi2Var.setDrawBackgroundAsArc(3);
+        addView(yi2Var, j3f.i(24.0f, 24.0f, 8388659, 33.0f, 25.0f, 0.0f, 0.0f));
+    }
+
+    public final void a(da9 da9Var, String str, boolean z) {
+        TLRPC.WebPage webPage;
+        TLRPC.Photo photo;
+        long j;
+        String str2;
+        tt5 tt5Var;
+        String str3 = str;
+        this.h = da9Var != null ? da9Var.g : false;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (str3 != null && str3.length() > 0 && !str3.startsWith("/")) {
+            str3 = "/".concat(str3);
+        }
+        spannableStringBuilder.append((CharSequence) "/").append((CharSequence) da9Var.b);
+        spannableStringBuilder.setSpan(new fic(bm.o()), 0, spannableStringBuilder.length(), 33);
+        int i = eyb.A6;
+        ayb aybVar = this.f;
+        spannableStringBuilder.setSpan(new fs4(i, aybVar), 0, spannableStringBuilder.length(), 33);
+        if (str3 != null) {
+            spannableStringBuilder.setSpan(new fs4(eyb.i6, aybVar), 0, Math.min(str3.length() <= 0 ? 1 : str3.length(), spannableStringBuilder.length()), 33);
+        }
+        bb7 bb7Var = da9Var.e;
+        lza lzaVar = this.c;
+        if (bb7Var != null) {
+            spannableStringBuilder.append((CharSequence) " ");
+            CharSequence charSequence = da9Var.e.z;
+            if (TextUtils.isEmpty(charSequence)) {
+                charSequence = da9Var.e.v;
+            }
+            CharSequence m = ry3.m(new SpannableStringBuilder(charSequence), lzaVar.getPaint().getFontMetricsInt(), false, null, 0);
+            TLRPC.Message message = da9Var.e.k;
+            if (message != null) {
+                bb7.E5(m, message.entities, lzaVar.getPaint().getFontMetricsInt(), false);
+            }
+            spannableStringBuilder.append(m);
+        }
+        if (da9Var.a() > 1) {
+            spannableStringBuilder.append((CharSequence) "  ");
+            int M = bm.q.x - bm.M(80.0f);
+            int a = da9Var.a() - 1;
+            int i2 = t0.d;
+            SpannableString spannableString = new SpannableString("+");
+            t0 t0Var = new t0(a);
+            int M2 = (int) (t0Var.c.c + bm.M(10.0f));
+            this.n[0] = M2;
+            spannableString.setSpan(t0Var, 0, spannableString.length(), 33);
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(TextUtils.ellipsize(spannableStringBuilder, lzaVar.getPaint(), (M * 1.5f) - r13[0], TextUtils.TruncateAt.END));
+            if (spannableStringBuilder2.length() > 0 && spannableStringBuilder2.charAt(spannableStringBuilder2.length() - 1) == 8230) {
+                spannableStringBuilder2.append((CharSequence) "  ");
+            }
+            spannableStringBuilder2.append((CharSequence) spannableString);
+            spannableStringBuilder = spannableStringBuilder2;
+        }
+        lzaVar.setText(spannableStringBuilder);
+        int i3 = glc.t0;
+        TLRPC.MessageMedia n1 = bb7.n1(da9Var.e);
+        ImageReceiver imageReceiver = this.b;
+        if (n1 != null) {
+            TLRPC.Photo photo2 = n1.photo;
+            if (photo2 != null) {
+                TLRPC.PhotoSize x = xf4.x(photo2.sizes, bm.M(36.0f), true, null, true);
+                tt5 f = tt5.f(x, n1.photo);
+                bb7 bb7Var2 = da9Var.e;
+                imageReceiver.c0(f, "36_36", bb7Var2.I1, x != null ? x.size : 0L, null, bb7Var2, 0);
+                imageReceiver.q0(bm.M(4.0f));
+            } else if (n1.document != null && (bb7.N4(da9Var.e.k) || da9Var.e.u4())) {
+                TLRPC.PhotoSize x2 = xf4.x(n1.document.thumbs, bm.M(36.0f), true, null, true);
+                TLRPC.Document document = n1.document;
+                if (x2 == null) {
+                    tt5 b = tt5.b(document);
+                    j = n1.document.size;
+                    tt5Var = b;
+                    str2 = "g";
+                } else {
+                    tt5 f2 = tt5.f(x2, document);
+                    j = x2.size;
+                    str2 = "36_36";
+                    tt5Var = f2;
                 }
-            });
-            deVarArr[0].show();
-        }
-        deVarArr[r10].k0 = r10;
-        s52Var.setSelection(s52Var.getText().length());
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        final byte b = 1;
-        setHasOwnBackground(true);
-        final byte b2 = 0;
-        this.simpleActionBar.setBackButtonDrawable(new pe0(false));
-        this.simpleActionBar.setTitle(hi6.M0(2131752658, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new ow8(this, (byte) 6));
-        hva A = this.simpleActionBar.A();
-        iva a = A.a(1, R.drawable.msg_edit);
-        this.c = a;
-        a.setContentDescription(hi6.M0(2131751294, null));
-        A.a(2, R.drawable.msg_delete).setContentDescription(hi6.M0(2131751557, null));
-        ya4 ya4Var = new ya4(context, null, (byte) 2);
-        wjc wjcVar = new wjc(this, new qmc(this) { // from class: t99
-            public final /* synthetic */ z99 b;
-
-            {
-                this.b = this;
+                long j2 = j;
+                bb7 bb7Var3 = da9Var.e;
+                imageReceiver.c0(tt5Var, str2, bb7Var3.I1, j2, null, bb7Var3, 0);
+                imageReceiver.q0(bm.M(4.0f));
             }
-
-            @Override // qmc
-            public final void a(Object obj, Object obj2) {
-                byte b3 = b2;
-                z99 z99Var = this.b;
-                switch (b3) {
-                    case 0:
-                        z99Var.g0((ArrayList) obj, (rjc) obj2);
-                        break;
-                    default:
-                        z99Var.k0(((Integer) obj).intValue(), (ArrayList) obj2);
-                        break;
-                }
-            }
-        }, new u99(this), new u99(this));
-        this.a = wjcVar;
-        wjcVar.y1();
-        this.a.setSectionsDrawBackground(true);
-        wjc wjcVar2 = this.a;
-        wjcVar2.h3.r = false;
-        wjcVar2.L1(new qmc(this) { // from class: t99
-            public final /* synthetic */ z99 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // qmc
-            public final void a(Object obj, Object obj2) {
-                byte b3 = b;
-                z99 z99Var = this.b;
-                switch (b3) {
-                    case 0:
-                        z99Var.g0((ArrayList) obj, (rjc) obj2);
-                        break;
-                    default:
-                        z99Var.k0(((Integer) obj).intValue(), (ArrayList) obj2);
-                        break;
-                }
-            }
-        }, false);
-        ya4Var.addView(this.a, h3f.c(-1.0f, -1));
-        this.fragmentView = ya4Var;
-        return ya4Var;
-    }
-
-    @Override // nv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        wjc wjcVar;
-        rjc rjcVar;
-        if (i != rv7.H1 || (wjcVar = this.a) == null || (rjcVar = wjcVar.h3) == null) {
-            return;
+            this.r = z;
+            invalidate();
         }
-        rjcVar.O(true);
-    }
-
-    public final void f0() {
-        this.b.clear();
-        bm.e0(this.a, new jn0((byte) 22));
-        this.simpleActionBar.L();
-        this.a.G1(false);
-    }
-
-    public final void g0(ArrayList arrayList, rjc rjcVar) {
-        String M0 = hi6.M0(2131752658, null);
-        String M02 = hi6.M0(2131752645, null);
-        gic gicVar = new gic(2);
-        gicVar.m = M0;
-        gicVar.p = M02;
-        gicVar.n = "RestrictedEmoji";
-        gicVar.o = "📝";
-        arrayList.add(gicVar);
-        rjcVar.V();
-        da9 f2 = da9.f(this.currentAccount);
-        ArrayList arrayList2 = f2.b;
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-            i2 = (i2 != 0 || "hello".equalsIgnoreCase(((ca9) arrayList2.get(i4)).b)) ? 1 : 0;
-            i3 = (i3 != 0 || "away".equalsIgnoreCase(((ca9) arrayList2.get(i4)).b)) ? 1 : 0;
-            if (i2 != 0 && i3 != 0) {
-                break;
-            }
-        }
-        if (arrayList2.size() + (i2 ^ 1) + (i3 ^ 1) < lj7.s1(f2.a).n4.j2.f()) {
-            gic c = gic.c(1, R.drawable.msg_viewintopic, hi6.M0(2131752657, null));
-            c.r = true;
-            arrayList.add(c);
-        }
-        this.d = rjcVar.M();
-        ArrayList arrayList3 = da9.f(this.currentAccount).b;
-        int size = arrayList3.size();
-        while (i < size) {
-            Object obj = arrayList3.get(i);
-            i++;
-            ca9 ca9Var = (ca9) obj;
-            gic gicVar2 = new gic(16);
-            gicVar2.H = ca9Var;
-            gicVar2.N(this.b.contains(Integer.valueOf(ca9Var.a)));
-            arrayList.add(gicVar2);
-        }
-        rjcVar.L();
-        rjcVar.U();
-        arrayList.add(gic.E(hi6.M0(2131752656, null)));
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final dg9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    public final void h0(gic gicVar, View view) {
-        if (gicVar.d == 1) {
-            i0(getParentActivity(), this.currentAccount, null, null, getResourceProvider(), new lb7(this, (byte) 25));
-            return;
-        }
-        if (gicVar.a == 16 && (gicVar.H instanceof ca9)) {
-            if (!this.b.isEmpty()) {
-                j0(gicVar, view);
-                return;
-            }
-            ca9 ca9Var = (ca9) gicVar.H;
-            if (ca9Var.g) {
-                return;
-            }
-            Bundle j = d37.j(5, "chatMode");
-            j.putLong("user_id", getUserConfig().e());
-            j.putString("quick_reply", ca9Var.b);
-            gw1 gw1Var = new gw1(j);
-            gw1Var.Kb(ca9Var.a);
-            presentFragment(gw1Var);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    public final void j0(gic gicVar, View view) {
-        ca9 ca9Var = (ca9) gicVar.H;
-        y99 y99Var = (y99) view;
-        Integer valueOf = Integer.valueOf(ca9Var.a);
-        ArrayList arrayList = this.b;
-        boolean contains = arrayList.contains(valueOf);
-        int i = ca9Var.a;
-        if (contains) {
-            arrayList.remove(Integer.valueOf(i));
+        if (n1 == null || (webPage = n1.webpage) == null || (photo = webPage.photo) == null) {
+            TLRPC.User f3 = glc.h(i3).f();
+            ad0 ad0Var = this.a;
+            ad0Var.q(f3);
+            imageReceiver.U(glc.h(i3).f(), ad0Var, null);
+            imageReceiver.q0(bm.M(36.0f));
         } else {
-            arrayList.add(Integer.valueOf(i));
+            TLRPC.PhotoSize x3 = xf4.x(photo.sizes, bm.M(36.0f), true, null, true);
+            imageReceiver.c0(tt5.f(x3, n1.webpage.photo), "36_36", da9Var.e.I1, x3 != null ? x3.size : 0L, null, n1.webpage, 0);
+            imageReceiver.q0(bm.M(4.0f));
         }
-        this.a.G1(!arrayList.isEmpty());
-        boolean contains2 = arrayList.contains(Integer.valueOf(ca9Var.a));
-        gicVar.e = contains2;
-        y99Var.d.a(contains2, true);
-        if (this.simpleActionBar.M() == arrayList.isEmpty()) {
-            boolean isEmpty = arrayList.isEmpty();
-            bva bvaVar = this.simpleActionBar;
-            if (isEmpty) {
-                bvaVar.L();
-            } else {
-                bvaVar.f0();
+        this.r = z;
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = ii6.a0 ? getMeasuredWidth() - bm.M(51.0f) : bm.M(15.0f);
+        float M = bm.M(7.0f);
+        float M2 = bm.M(36.0f);
+        float M3 = bm.M(36.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.i0(measuredWidth, M, M2, M3);
+        imageReceiver.h(canvas, null);
+        super.onDraw(canvas);
+        if (this.r) {
+            Paint T0 = eyb.T0(this.f);
+            if (T0 == null) {
+                T0 = eyb.h0;
             }
-        }
-        this.simpleActionBar.Y(Math.max(1, arrayList.size()), true);
-        boolean z = false;
-        boolean z2 = arrayList.size() == 1;
-        if (z2) {
-            ca9 c = da9.f(this.currentAccount).c(((Integer) arrayList.get(0)).intValue());
-            if (c != null && !da9.g(c.b)) {
-                z = true;
-            }
-            z2 = z;
-        }
-        if (this.e != z2) {
-            this.e = z2;
-            this.c.Y(z2, true);
+            canvas.drawRect(bm.M(ii6.a0 ? 0.0f : 64.0f), getMeasuredHeight() - 1, getWidth() - bm.M(ii6.a0 ? 64.0f : 0.0f), getMeasuredHeight(), T0);
         }
     }
 
-    public final void k0(int i, ArrayList arrayList) {
-        if (i == this.d) {
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                if (((gic) arrayList.get(i2)).H instanceof ca9) {
-                    ((ca9) ((gic) arrayList.get(i2)).H).c = i2;
-                }
-            }
-            da9 f2 = da9.f(this.currentAccount);
-            ArrayList arrayList2 = f2.b;
-            ArrayList arrayList3 = new ArrayList();
-            for (int i3 = 0; i3 < arrayList2.size(); i3 = io4.g(((ca9) arrayList2.get(i3)).a, i3, 1, arrayList3)) {
-            }
-            Collections.sort(arrayList2, new ns7((byte) 15));
-            for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-                if (((ca9) arrayList2.get(i4)).a != ((Integer) arrayList3.get(i4)).intValue()) {
-                    TLRPC.TL_messages_reorderQuickReplies tL_messages_reorderQuickReplies = new TLRPC.TL_messages_reorderQuickReplies();
-                    for (int i5 = 0; i5 < arrayList2.size(); i5 = io4.g(((ca9) arrayList2.get(i5)).a, i5, 1, tL_messages_reorderQuickReplies.order)) {
-                    }
-                    ConnectionsManager.getInstance(f2.a).sendRequest(tL_messages_reorderQuickReplies, new eh2((byte) 5));
-                    f2.l();
-                    return;
-                }
-            }
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f) + (this.r ? 1 : 0), TLObject.FLAG_30));
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, rv7.H1);
-        da9.f(this.currentAccount).h();
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, rv7.H1);
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    public void setReorder(boolean z) {
+        this.e.animate().alpha((!z || this.h) ? 0.0f : 1.0f).start();
     }
 }

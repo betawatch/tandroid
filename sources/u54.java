@@ -1,40 +1,33 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class u54 implements d03, Serializable {
-    public static final u54 a = new u54();
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class u54 extends FrameLayout {
+    public int a;
 
-    @Override // d03
-    public final b03 get(c03 c03Var) {
-        c03Var.getClass();
-        return null;
+    public u54(Context context) {
+        this(context, 8);
     }
 
-    public final int hashCode() {
-        return 0;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
     }
 
-    @Override // d03
-    public final d03 minusKey(c03 c03Var) {
-        c03Var.getClass();
-        return this;
+    public void setHeight(int i) {
+        if (this.a != i) {
+            this.a = i;
+            requestLayout();
+        }
     }
 
-    @Override // d03
-    public final d03 plus(d03 d03Var) {
-        d03Var.getClass();
-        return d03Var;
-    }
-
-    public final String toString() {
-        return "EmptyCoroutineContext";
-    }
-
-    @Override // d03
-    public final Object fold(Object obj, gw4 gw4Var) {
-        return obj;
+    public u54(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 }

@@ -1,71 +1,48 @@
 // default package
 
 import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final class h8d extends fic {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class h8d {
+    public dj2 a;
+    public de b;
+    public TextView c;
 
-    static {
-        fic.h(new h8d());
-    }
-
-    @Override // fic
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
-        i8d i8dVar = (i8d) view;
-        String str = gicVar.o;
-        String str2 = (String) gicVar.m;
-        long j = gicVar.C;
-        ImageView imageView = i8dVar.a;
-        i8dVar.b.setText(str);
-        ny0 ny0Var = i8dVar.c;
-        ny0Var.setText(str2);
-        if (TextUtils.isEmpty(str)) {
-            ny0Var.setTranslationY(-bm.M(14.0f));
-            ny0Var.setScaleX(1.3f);
-            ny0Var.setScaleY(1.3f);
-        } else {
-            ny0Var.setTranslationY(0.0f);
-            ny0Var.setScaleX(1.0f);
-            ny0Var.setScaleY(1.0f);
-        }
-        i8dVar.e = str2;
-        if (TextUtils.isEmpty(str)) {
-            str = (str2.isEmpty() || TextUtils.isEmpty(str2)) ? "" : str2;
-        }
-        String charSequence = str.toString();
-        qm qmVar = i8dVar.d;
-        if (qmVar != null) {
-            qmVar.o(imageView);
-            i8dVar.d = null;
-        }
-        i8dVar.h = null;
-        if (j != 0) {
-            qm m = qm.m(dlc.t0, j, null, 1);
-            i8dVar.d = m;
-            m.b(imageView);
-            imageView.setImageDrawable(i8dVar.d);
-        } else {
-            ShapeDrawable Y = cyb.Y(bm.M(6.0f), cyb.p1(0.1f, cyb.v0(null, cyb.A6, false)));
-            i8dVar.h = Y;
-            lp2 lp2Var = new lp2(Y, new tm5(charSequence));
-            int M = bm.M(28.0f);
-            int M2 = bm.M(28.0f);
-            lp2Var.h = M;
-            lp2Var.n = M2;
-            imageView.setImageDrawable(lp2Var);
-        }
-        i8dVar.f = z;
-        i8dVar.invalidate();
-    }
-
-    @Override // fic
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        return new i8d(context);
+    public static void a(Context context, zmc zmcVar, Runnable runnable) {
+        h8d h8dVar = new h8d();
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
+        String M0 = ii6.M0(2131743751, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M0;
+        LinearLayout i = qs9.i(context, 1);
+        TextView textView = new TextView(context);
+        textView.setLetterSpacing(0.025f);
+        gzb.X(textView, eyb.d5, null);
+        textView.setTextSize(1, 14.0f);
+        i.addView(textView, j3f.t(-1, -2, 0, 24, 0, 24, 0));
+        dj2 dj2Var = new dj2(1, null, context);
+        h8dVar.a = dj2Var;
+        dj2Var.getTextView().getLayoutParams().width = -1;
+        h8dVar.a.getTextView().setTextSize(1, 14.0f);
+        i.addView(h8dVar.a, j3f.t(-1, 48, 3, 8, 0, 8, 0));
+        boolean[] zArr = new boolean[1];
+        textView.setText(bm.V2(ii6.M0(2131752894, null)));
+        h8dVar.a.e(bm.Q2(ii6.M0(2131752895, null), -1, 0, new jh1(context, (byte) 28), null), "", false, false, false);
+        alertDialog$Builder.n(i);
+        alertDialog$Builder.j(ii6.M0(2131751730, null), new ye((byte) 1, zmcVar, zArr));
+        alertDialog$Builder.g(ii6.M0(2131752564, null), new pfc((byte) 19));
+        h8dVar.b = deVar;
+        deVar.show();
+        TextView textView2 = (TextView) h8dVar.b.d(-1);
+        h8dVar.c = textView2;
+        textView2.setEnabled(false);
+        h8dVar.c.setAlpha(0.5f);
+        h8dVar.a.setOnClickListener(new n2d(h8dVar, (byte) 4));
+        h8dVar.a.setBackground(eyb.c0(eyb.v0(null, eyb.c6, false), 7, -1));
+        h8dVar.b.setOnDismissListener(new qg(zArr, runnable));
     }
 }

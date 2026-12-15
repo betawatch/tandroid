@@ -1,23 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final class dcd {
-    public final gbd a;
-    public final float[] b;
-    public final float[] c;
-    public final double d;
-    public final double e;
-    public final boolean f;
-    public final float[] g;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+import org.telegram.utils.twidget.x;
 
-    public dcd(gbd gbdVar, float[] fArr, float[] fArr2, double d, double d2, boolean z, float[] fArr3) {
-        this.a = gbdVar;
-        this.b = fArr;
-        this.c = fArr2;
-        this.d = d;
-        this.e = d2;
-        this.f = z;
-        this.g = fArr3;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class dcd implements gs4 {
+    public final /* synthetic */ Context a;
+
+    public dcd(Context context) {
+        this.a = context;
+    }
+
+    @Override // gs4
+    public final void a() {
+        x xVar = x.w;
+        synchronized (xVar.a) {
+            xVar.l = false;
+        }
+        xVar.b.removeCallbacks(xVar.v);
+        xVar.b.postDelayed(xVar.v, 30000L);
+    }
+
+    @Override // gs4
+    public final void b() {
+        Utilities.e.b(new jh1(this.a, (byte) 29));
     }
 }

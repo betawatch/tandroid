@@ -1,27 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public abstract class x9f {
-    public final /* synthetic */ byte a = 1;
-
-    public final int hashCode() {
-        switch (this.a) {
-            case 1:
-                return toString().hashCode();
-            default:
-                return super.hashCode();
+    public static final g8a a(Object obj) {
+        if (obj != pg3.a) {
+            return (g8a) obj;
         }
+        trb.b("Does not contain segment");
+        return null;
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                String b = rh9.a(getClass()).b();
-                b.getClass();
-                return b;
-            default:
-                return super.toString();
-        }
+    public static final boolean b(Object obj) {
+        return obj == pg3.a;
     }
 }

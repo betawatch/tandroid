@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class x83 {
     public final int[] a;
@@ -11,10 +11,10 @@ public final class x83 {
     public final int f;
     public final int g;
     public final int h;
-    public final hs4 i;
+    public final is4 i;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public x83(int i, int i2, int[] iArr, int i3, int i4, int i5, int i6, int i7, hs4 hs4Var) {
+    public x83(int i, int i2, int[] iArr, int i3, int i4, int i5, int i6, int i7, is4 is4Var) {
         this.b = i;
         this.a = iArr;
         this.c = i2;
@@ -23,6 +23,6 @@ public final class x83 {
         this.g = i5;
         this.h = i6;
         this.d = i7;
-        this.i = hs4Var;
+        this.i = is4Var;
     }
 }

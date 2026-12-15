@@ -1,56 +1,73 @@
 // default package
 
 import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class doa extends fic {
-    public static final /* synthetic */ int b = 0;
+public final class doa extends FrameLayout {
+    public final mf0 a;
+    public final vna b;
+    public final TextView c;
+    public long d;
+    public long e;
+    public final int f;
+    public final ayb h;
 
-    static {
-        fic.h(new doa());
+    public doa(Context context, ayb aybVar) {
+        super(context);
+        this.f = glc.t0;
+        this.h = aybVar;
+        setWillNotDraw(false);
+        mf0 mf0Var = new mf0(context);
+        this.a = mf0Var;
+        mf0Var.setRoundRadius(bm.M(28.0f));
+        addView(mf0Var, j3f.d(56, 56.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        gzb.X(textView, eyb.d5, aybVar);
+        textView.setTextSize(1, 12.0f);
+        textView.setMaxLines(2);
+        textView.setGravity(49);
+        textView.setLines(2);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, j3f.d(-1, -2.0f, 51, 6.0f, 66.0f, 6.0f, 0.0f));
+        this.b = new vna(this, aybVar, (byte) 1);
+        int i = eyb.c6;
+        Drawable V = eyb.V(eyb.v0(null, i, false), bm.M(2.0f), bm.M(2.0f));
+        czb M = gzb.M(i);
+        setBackground(V);
+        gzb.j(this, V, null, M, null);
     }
 
-    public static gic i(ju6 ju6Var, ymc ymcVar) {
-        gic M = gic.M(doa.class);
-        M.H = ju6Var;
-        M.I = ymcVar;
-        return M;
+    public long getCurrentDialog() {
+        return this.d;
     }
 
-    @Override // fic
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
-        eoa eoaVar = (eoa) view;
-        Object obj = gicVar.H;
-        if (obj instanceof ab7) {
-            eoaVar.f((ab7) obj, z);
-        } else if (obj instanceof ju6) {
-            ju6 ju6Var = (ju6) obj;
-            eoaVar.setTag(ju6Var);
-            eoaVar.f(ju6Var.e, z);
-        }
-        Object obj2 = gicVar.I;
-        if (obj2 instanceof ymc) {
-            eoaVar.setNeedPlayMessageListener((ymc) obj2);
-        }
-        eoaVar.e(gicVar.e, false);
+    public long getCurrentTopic() {
+        return this.e;
     }
 
-    @Override // fic
-    public final boolean c(gic gicVar, gic gicVar2) {
-        return gicVar.d == gicVar2.d && gicVar.H == gicVar2.H;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(103.0f), TLObject.FLAG_30));
     }
 
-    @Override // fic
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        eoa eoaVar = new eoa(0, yxbVar, context);
-        eoaVar.setCheckForButtonPress(true);
-        return eoaVar;
-    }
-
-    @Override // fic
-    public final boolean e(gic gicVar, gic gicVar2) {
-        return gicVar.d == gicVar2.d && gicVar.H == gicVar2.H;
+    public void setAsNewBotForumTopic(boolean z) {
+        this.c.setText(ii6.M0(z ? 2131745069 : 2131745068, null));
+        mf0 mf0Var = this.a;
+        mf0Var.setAnimatedEmojiDrawable(null);
+        ms4 ms4Var = new ms4(ms4.k[0]);
+        i96 i96Var = new i96(1, null);
+        i96Var.a("");
+        i96Var.i = 1.8f;
+        lp2 lp2Var = new lp2(ms4Var, i96Var, 0, 0);
+        lp2Var.x = true;
+        mf0Var.setImageDrawable(lp2Var);
     }
 }

@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public abstract class si3 {
     public static boolean A(TLRPC.EmojiStatus emojiStatus) {
@@ -54,8 +54,8 @@ public abstract class si3 {
             return str;
         }
         TLRPC.User user = (TLRPC.User) tLObject;
-        if (rlc.B(user)) {
-            String M0 = hi6.M0(2131745906, null);
+        if (tlc.B(user)) {
+            String M0 = ii6.M0(2131745906, null);
             if (ad0Var != null) {
                 ad0Var.f(12);
             }
@@ -64,8 +64,8 @@ public abstract class si3 {
             }
             return M0;
         }
-        if (rlc.D(user)) {
-            String M02 = hi6.M0(2131745541, null);
+        if (tlc.D(user)) {
+            String M02 = ii6.M0(2131745541, null);
             if (ad0Var != null) {
                 ad0Var.f(1);
             }
@@ -74,7 +74,7 @@ public abstract class si3 {
             }
             return M02;
         }
-        String r = rlc.r(user);
+        String r = tlc.r(user);
         if (ad0Var != null) {
             ad0Var.q(user);
         }
@@ -223,11 +223,11 @@ public abstract class si3 {
     }
 
     public static String k(int i, long j) {
-        return l(lj7.s1(i).b2(j));
+        return l(mj7.s1(i).b2(j));
     }
 
     public static String l(TLObject tLObject) {
-        return tLObject instanceof TLRPC.User ? bm.F2(bm.D2(rlc.r((TLRPC.User) tLObject))) : tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : "";
+        return tLObject instanceof TLRPC.User ? bm.F2(bm.D2(tlc.r((TLRPC.User) tLObject))) : tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : "";
     }
 
     public static long m(TLRPC.InputPeer inputPeer) {
@@ -299,15 +299,15 @@ public abstract class si3 {
     }
 
     public static String r(int i, long j) {
-        return t(lj7.s1(i).b2(j));
+        return t(mj7.s1(i).b2(j));
     }
 
     public static String s(long j) {
-        return t(lj7.s1(dlc.t0).b2(j));
+        return t(mj7.s1(glc.t0).b2(j));
     }
 
     public static String t(TLObject tLObject) {
-        return tLObject instanceof TLRPC.User ? bm.F2(bm.D2(rlc.l((TLRPC.User) tLObject))) : tLObject instanceof TLRPC.Chat ? bm.F2(bm.D2(((TLRPC.Chat) tLObject).title)) : "";
+        return tLObject instanceof TLRPC.User ? bm.F2(bm.D2(tlc.l((TLRPC.User) tLObject))) : tLObject instanceof TLRPC.Chat ? bm.F2(bm.D2(((TLRPC.Chat) tLObject).title)) : "";
     }
 
     public static String u(String str, ArrayList arrayList, String str2) {
@@ -334,21 +334,21 @@ public abstract class si3 {
     }
 
     public static String v(long j) {
-        int i = dlc.t0;
-        TLObject b2 = lj7.s1(i).b2(j);
+        int i = glc.t0;
+        TLObject b2 = mj7.s1(i).b2(j);
         if (b2 instanceof TLRPC.User) {
-            return hi6.d0(i, (TLRPC.User) b2, null, null);
+            return ii6.d0(i, (TLRPC.User) b2, null, null);
         }
         if (!(b2 instanceof TLRPC.Chat)) {
             return "";
         }
         TLRPC.Chat chat = (TLRPC.Chat) b2;
         if (chat.participants_count <= 1) {
-            return bf2.V(chat) ? hi6.M0(2131751349, null) : hi6.M0(2131754872, null);
+            return bf2.V(chat) ? ii6.M0(2131751349, null) : ii6.M0(2131754872, null);
         }
         boolean V = bf2.V(chat);
         int i2 = chat.participants_count;
-        return V ? hi6.H(',', "Subscribers", i2) : hi6.H(',', "Members", i2);
+        return V ? ii6.H(',', "Subscribers", i2) : ii6.H(',', "Members", i2);
     }
 
     public static void w(TLRPC.Dialog dialog) {
@@ -392,7 +392,7 @@ public abstract class si3 {
     }
 
     public static boolean z() {
-        TLRPC.User X1 = lj7.s1(dlc.t0).X1(0L);
+        TLRPC.User X1 = mj7.s1(glc.t0).X1(0L);
         if (X1 == null) {
             return false;
         }

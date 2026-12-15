@@ -1,63 +1,82 @@
 // default package
 
+import android.app.Activity;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class rab extends vsc {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ FrameLayout d;
-    public final /* synthetic */ sbb e;
+public final class rab extends ftc {
+    public boolean W;
+    public final /* synthetic */ tbb a0;
 
-    public rab(sbb sbbVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
-        this.e = sbbVar;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = frameLayout;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rab(tbb tbbVar, Activity activity) {
+        super(activity, null);
+        this.a0 = tbbVar;
     }
 
-    @Override // vsc
-    public final View d(int i) {
-        sbb sbbVar = this.e;
-        if (sbbVar.o0) {
-            return sbbVar.j0;
-        }
-        if (this.a) {
-            if (i != 0) {
-                i--;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            tbb tbbVar = this.a0;
+            if (tbbVar.k0 != null) {
+                View currentView = getCurrentView();
+                vk1 vk1Var = tbbVar.k0;
+                if (currentView == vk1Var) {
+                    boolean H = vk1Var.H(motionEvent.getX() - tbbVar.k0.getX(), motionEvent.getY() - tbbVar.k0.getY());
+                    vk1Var.Q0 = H;
+                    if (H && vk1Var.a1.b.canScrollHorizontally(-1)) {
+                        z = true;
+                        this.W = z;
+                    }
+                }
             }
-            return this.d;
+            z = false;
+            this.W = z;
         }
-        if (this.b) {
-            if (i == 0) {
-                return sbbVar.j0;
+        try {
+            boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
+            if (actionMasked != 1 && actionMasked != 3) {
+                return dispatchTouchEvent;
             }
-            i--;
+            this.W = false;
+            return dispatchTouchEvent;
+        } catch (Throwable th) {
+            if (actionMasked == 1 || actionMasked == 3) {
+                this.W = false;
+            }
+            throw th;
         }
-        if (this.c && i == 0) {
-            return sbbVar.k0;
-        }
-        return this.d;
     }
 
-    @Override // vsc
-    public final int e() {
-        if (this.e.o0) {
-            return 1;
+    @Override // ftc, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return !this.W && super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // ftc, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.W && B(motionEvent);
+    }
+
+    @Override // ftc
+    public final void t() {
+        tbb tbbVar = this.a0;
+        tbbVar.q0(tbbVar.i0.getCurrentPosition(), true);
+        tbbVar.r0(false, 0.0f);
+    }
+
+    @Override // ftc
+    public final void w(boolean z) {
+        tbb tbbVar = this.a0;
+        float positionAnimated = tbbVar.i0.getPositionAnimated();
+        tbbVar.r0(!z, positionAnimated);
+        if (z) {
+            return;
         }
-        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
-    }
-
-    @Override // vsc
-    public final int h(int i) {
-        return i;
-    }
-
-    @Override // vsc
-    public final void b(View view, int i, int i2) {
+        tbbVar.q0(Math.round(positionAnimated), true);
     }
 }

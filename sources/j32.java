@@ -3,35 +3,35 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class j32 extends fic {
+public final class j32 extends hic {
     static {
-        fic.h(new j32());
+        hic.h(new j32());
     }
 
-    public static gic i(CharSequence charSequence, String str) {
-        gic M = gic.M(j32.class);
+    public static iic i(CharSequence charSequence, String str) {
+        iic M = iic.M(j32.class);
         M.m = str;
         M.n = charSequence;
         return M;
     }
 
-    @Override // fic
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
+    @Override // hic
+    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
         k32 k32Var = (k32) view;
-        CharSequence charSequence = gicVar.m;
-        CharSequence charSequence2 = gicVar.n;
+        CharSequence charSequence = iicVar.m;
+        CharSequence charSequence2 = iicVar.n;
         k32Var.b.setText(charSequence);
         k32Var.c.setText(charSequence2);
     }
 
-    @Override // fic
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        return new k32(context, yxbVar);
+    @Override // hic
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        return new k32(context, aybVar);
     }
 
-    @Override // fic
+    @Override // hic
     public final boolean f() {
         return false;
     }

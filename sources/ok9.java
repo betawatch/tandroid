@@ -1,288 +1,95 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.Paint;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.ConnectionsManager;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_ephemeral;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ok9 extends vy0 {
-    public static final /* synthetic */ int r1 = 0;
-    public final rs1 h1;
-    public final Paint i1;
-    public int j1;
-    public final boolean k1;
-    public final boolean l1;
-    public final boolean m1;
-    public final ArrayList n1;
-    public final byte[] o1;
-    public final long p1;
-    public kk9 q1;
+public final class ok9 extends FrameLayout implements xxb {
+    public int a;
+    public TLRPC.TL_channels_sponsoredMessageReportResultChooseOption b;
+    public TLRPC.TL_reportResultChooseOption c;
+    public TLRPC.TL_reportResultAddComment d;
+    public final FrameLayout e;
+    public final yjc f;
+    public final sp0 h;
+    public nk9 n;
+    public FrameLayout r;
+    public o61 s;
+    public final /* synthetic */ pk9 w;
 
-    public ok9(boolean z, Context context, yxb yxbVar, long j, boolean z2, boolean z3, ArrayList arrayList, byte[] bArr) {
-        super(1, yxbVar, context, true);
-        Paint paint = new Paint(1);
-        this.i1 = paint;
-        this.k1 = z;
-        this.n1 = arrayList;
-        this.l1 = z2;
-        this.m1 = z3;
-        this.o1 = bArr;
-        this.p1 = j;
-        int i = cyb.b5;
-        paint.setColor(cyb.u0(i, yxbVar));
-        I(i);
-        this.j1 = this.F0;
-        this.O0 = true;
-        this.P0 = true;
-        this.b = new jk9(this, context);
-        rs1 rs1Var = new rs1((byte) 7, context, this);
-        this.h1 = rs1Var;
-        int i2 = this.s0;
-        rs1Var.setPadding(i2, 0, i2, 0);
-        this.b.addView(rs1Var, h3f.e(-1, -1, rv7.D1));
-        rs1Var.setAdapter(new ko0((byte) 5, context, this));
-        if (arrayList == null && bArr == null) {
-            if (z) {
-                D0(null);
-            } else {
-                E0(null);
-            }
-        }
-    }
-
-    public static void A0(long j, e eVar) {
-        int currentAccount = eVar.getCurrentAccount();
-        Context context = eVar.getContext();
-        if (context == null) {
-            return;
-        }
-        y0(currentAccount, context, j, false, false, new ArrayList(), null, null, new byte[0], null, null);
-    }
-
-    public static void B0(gw1 gw1Var, ab7 ab7Var) {
-        int currentAccount = gw1Var.getCurrentAccount();
-        Activity parentActivity = gw1Var.getParentActivity();
-        if (parentActivity == null) {
-            return;
-        }
-        y0(currentAccount, parentActivity, ab7.B0(ab7Var.k), false, ab7.e3(ab7Var.k), new ArrayList(Collections.singleton(Integer.valueOf(ab7.e3(ab7Var.k) ? ab7Var.Q0() : ab7Var.f1()))), m41.b0(gw1Var), gw1Var.getResourceProvider(), new byte[0], null, null);
-    }
-
-    public static void C0(gw1 gw1Var, ab7 ab7Var, yxb yxbVar) {
-        if (gw1Var != null) {
-            int currentAccount = gw1Var.getCurrentAccount();
-            Activity parentActivity = gw1Var.getParentActivity();
-            long a = gw1Var.a();
-            if (parentActivity == null) {
-                return;
-            }
-            TLRPC.TL_messages_reportSponsoredMessage tL_messages_reportSponsoredMessage = new TLRPC.TL_messages_reportSponsoredMessage();
-            byte[] bArr = ab7Var.R0;
-            tL_messages_reportSponsoredMessage.random_id = bArr;
-            tL_messages_reportSponsoredMessage.option = new byte[0];
-            ConnectionsManager.getInstance(currentAccount).sendRequest(tL_messages_reportSponsoredMessage, new gt0(parentActivity, yxbVar, a, bArr, gw1Var, ab7Var, currentAccount));
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static void y0(int i, final Context context, final long j, final boolean z, final boolean z2, final ArrayList arrayList, final m41 m41Var, final yxb yxbVar, byte[] bArr, String str, final xmc xmcVar) {
-        TLRPC.TL_messages_report tL_messages_report;
-        if (context != null) {
-            byte b = 0;
-            final boolean[] zArr = {false};
-            if (z) {
-                TL_stories.TL_stories_report tL_stories_report = new TL_stories.TL_stories_report();
-                tL_stories_report.peer = lj7.s1(i).j1(j);
-                tL_stories_report.id.addAll(arrayList);
-                tL_stories_report.option = bArr;
-                tL_stories_report.message = TextUtils.isEmpty(str) ? "" : str;
-                tL_messages_report = tL_stories_report;
-            } else if (z2) {
-                TL_ephemeral.TL_reportMessage tL_reportMessage = new TL_ephemeral.TL_reportMessage();
-                tL_reportMessage.peer = lj7.s1(i).j1(j);
-                if (!arrayList.isEmpty()) {
-                    tL_reportMessage.id = ((Integer) arrayList.get(0)).intValue();
-                }
-                tL_reportMessage.message = TextUtils.isEmpty(str) ? "" : str;
-                tL_reportMessage.option = bArr;
-                tL_messages_report = tL_reportMessage;
-            } else {
-                TLRPC.TL_messages_report tL_messages_report2 = new TLRPC.TL_messages_report();
-                tL_messages_report2.peer = lj7.s1(i).j1(j);
-                tL_messages_report2.id.addAll(arrayList);
-                tL_messages_report2.option = bArr;
-                tL_messages_report2.message = TextUtils.isEmpty(str) ? "" : str;
-                tL_messages_report = tL_messages_report2;
-            }
-            ConnectionsManager.getInstance(i).sendRequestTyped(tL_messages_report, new tc(b), new qmc() { // from class: hk9
-                @Override // qmc
-                public final void a(Object obj, Object obj2) {
-                    TLRPC.ReportResult reportResult = (TLRPC.ReportResult) obj;
-                    boolean z3 = reportResult instanceof TLRPC.TL_reportResultChooseOption;
-                    boolean[] zArr2 = zArr;
-                    xmc xmcVar2 = xmcVar;
-                    if (!z3 && !(reportResult instanceof TLRPC.TL_reportResultAddComment)) {
-                        bm.g3(new ck9((byte) 1, xmcVar2, zArr2), 200L);
-                        return;
-                    }
-                    ok9 ok9Var = new ok9(false, context, yxbVar, j, z, z2, arrayList, null);
-                    if (z3) {
-                        ok9Var.E0((TLRPC.TL_reportResultChooseOption) reportResult);
-                    } else if (reportResult instanceof TLRPC.TL_reportResultAddComment) {
-                        TLRPC.TL_reportResultAddComment tL_reportResultAddComment = (TLRPC.TL_reportResultAddComment) reportResult;
-                        View[] viewPages = ok9Var.h1.getViewPages();
-                        View view = viewPages[0];
-                        if (view instanceof nk9) {
-                            ((nk9) view).a(0);
-                            ok9Var.b.post(new dk9(viewPages, tL_reportResultAddComment, (byte) 1));
-                        }
-                        View view2 = viewPages[1];
-                        if (view2 instanceof nk9) {
-                            ((nk9) view2).a(1);
-                        }
-                    }
-                    ok9Var.q1 = new lp3(zArr2, xmcVar2, m41Var, (byte) 28);
-                    ok9Var.n(new ck9((byte) 0, xmcVar2, zArr2));
-                    ok9Var.show();
-                }
-            });
-        }
-    }
-
-    public static void z0(int i, Context context, m41 m41Var, long j) {
-        y0(i, context, j, false, false, new ArrayList(), m41Var, null, new byte[0], null, null);
-    }
-
-    @Override // vy0
-    public final boolean A() {
-        if (this.h1.getCurrentView() instanceof nk9) {
-            return !((nk9) r2).f.canScrollVertically(-1);
-        }
-        return true;
-    }
-
-    public final void D0(TLRPC.TL_channels_sponsoredMessageReportResultChooseOption tL_channels_sponsoredMessageReportResultChooseOption) {
-        View[] viewPages = this.h1.getViewPages();
-        byte b = 0;
-        View view = viewPages[0];
-        if (view instanceof nk9) {
-            ((nk9) view).a(0);
-            this.b.post(new dk9(viewPages, tL_channels_sponsoredMessageReportResultChooseOption, b));
-        }
-        View view2 = viewPages[1];
-        if (view2 instanceof nk9) {
-            ((nk9) view2).a(1);
-        }
-    }
-
-    public final void E0(TLRPC.TL_reportResultChooseOption tL_reportResultChooseOption) {
-        View[] viewPages = this.h1.getViewPages();
-        View view = viewPages[0];
-        if (view instanceof nk9) {
-            ((nk9) view).a(0);
-            this.b.post(new wz8((Object) viewPages, (Object) tL_reportResultChooseOption, (byte) 29));
-        }
-        View view2 = viewPages[1];
-        if (view2 instanceof nk9) {
-            ((nk9) view2).a(1);
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void F0(CharSequence charSequence, byte[] bArr, String str) {
-        TLRPC.TL_messages_report tL_messages_report;
-        if (this.k1) {
-            TLRPC.TL_messages_reportSponsoredMessage tL_messages_reportSponsoredMessage = new TLRPC.TL_messages_reportSponsoredMessage();
-            tL_messages_reportSponsoredMessage.random_id = this.o1;
-            tL_messages_reportSponsoredMessage.option = bArr;
-            tL_messages_report = tL_messages_reportSponsoredMessage;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ok9(pk9 pk9Var, Context context) {
+        super(context);
+        this.w = pk9Var;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.e = frameLayout;
+        frameLayout.setPadding(0, bm.m, 0, 0);
+        frameLayout.setClipToPadding(true);
+        addView(frameLayout, j3f.e(-1, -1, sv7.D1));
+        int i = pk9.r1;
+        sp0 sp0Var = new sp0(context, pk9Var.H0);
+        TextView textView = (TextView) sp0Var.b;
+        this.h = sp0Var;
+        sp0Var.e = new mk9(this, (byte) 0);
+        if (pk9Var.k1) {
+            textView.setText(ii6.M0(2131745874, null));
+        } else if (pk9Var.l1) {
+            textView.setText(ii6.M0(2131745835, null));
         } else {
-            boolean z = this.l1;
-            long j = this.p1;
-            ArrayList arrayList = this.n1;
-            if (z) {
-                TL_stories.TL_stories_report tL_stories_report = new TL_stories.TL_stories_report();
-                tL_stories_report.peer = lj7.s1(this.a).j1(j);
-                if (arrayList != null) {
-                    tL_stories_report.id.addAll(arrayList);
-                }
-                tL_stories_report.message = str != null ? str : "";
-                tL_stories_report.option = bArr;
-                tL_messages_report = tL_stories_report;
-            } else if (this.m1) {
-                TL_ephemeral.TL_reportMessage tL_reportMessage = new TL_ephemeral.TL_reportMessage();
-                tL_reportMessage.peer = lj7.s1(this.a).j1(j);
-                if (arrayList != null && !arrayList.isEmpty()) {
-                    tL_reportMessage.id = ((Integer) arrayList.get(0)).intValue();
-                }
-                tL_reportMessage.message = str != null ? str : "";
-                tL_reportMessage.option = bArr;
-                tL_messages_report = tL_reportMessage;
-            } else {
-                TLRPC.TL_messages_report tL_messages_report2 = new TLRPC.TL_messages_report();
-                tL_messages_report2.peer = lj7.s1(this.a).j1(j);
-                if (arrayList != null) {
-                    tL_messages_report2.id.addAll(arrayList);
-                }
-                tL_messages_report2.message = str != null ? str : "";
-                tL_messages_report2.option = bArr;
-                tL_messages_report = tL_messages_report2;
-            }
+            textView.setText(ii6.M0(2131745883, null));
         }
-        ConnectionsManager.getInstance(this.a).sendRequest(tL_messages_report, new jv0((Object) this, (Object) charSequence, (Object) bArr, str, (byte) 17));
+        ((pe0) sp0Var.d).a(eyb.u0(eyb.A6, pk9Var.H0));
+        gzb.h(eyb.b5, pk9Var.H0, sp0Var);
+        addView(sp0Var, j3f.e(-1, -2, 55));
+        yjc yjcVar = new yjc(context, pk9Var.a, 0, true, new gr8(this, (byte) 9), new y78(this, (byte) 29), null, pk9Var.H0);
+        this.f = yjcVar;
+        yjcVar.setClipToPadding(false);
+        yjcVar.g3.j1(true);
+        yjcVar.setOnScrollListener(new ap7(this, (byte) 13));
+        frameLayout.addView(yjcVar, j3f.c(-1.0f, -1));
     }
 
-    @Override // vy0
-    public final void l0() {
-        int i;
-        Paint paint = this.i1;
-        super.l0();
+    public final void a(int i) {
+        this.a = i;
+        this.h.a(i != 0);
+        yjc yjcVar = this.f;
+        if (yjcVar != null) {
+            yjcVar.h3.O(true);
+        }
+    }
+
+    public final void b(TLRPC.TL_reportResultAddComment tL_reportResultAddComment) {
+        this.b = null;
+        this.c = null;
+        this.d = tL_reportResultAddComment;
+        this.f.h3.O(false);
+        if (this.n != null) {
+            bm.g3(new mk9(this, (byte) 1), 120L);
+        }
+    }
+
+    @Override // xxb
+    public final void updateColors() {
+        pe0 pe0Var;
         try {
-            int u0 = cyb.u0(cyb.b5, this.H0);
-            if (paint.getColor() != u0) {
-                paint.setColor(u0);
-                ViewGroup viewGroup = this.b;
-                if (viewGroup != null) {
-                    viewGroup.invalidate();
-                }
-            }
-            if (this.E0 >= 0 || (i = this.F0) != this.j1 || u0 == i) {
+            sp0 sp0Var = this.h;
+            if (sp0Var == null || (pe0Var = (pe0) sp0Var.d) == null) {
                 return;
             }
-            this.F0 = u0;
-            this.j1 = u0;
-            t0(u0);
+            int i = eyb.A6;
+            pk9 pk9Var = this.w;
+            int i2 = pk9.r1;
+            pe0Var.a(eyb.u0(i, pk9Var.H0));
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 
-    @Override // vy0, android.app.Dialog
-    public final void onBackPressed() {
-        mk9 mk9Var;
-        rs1 rs1Var = this.h1;
-        if ((rs1Var.getCurrentView() instanceof nk9) && (mk9Var = ((nk9) rs1Var.getCurrentView()).n) != null) {
-            bm.w1(mk9Var);
-        }
-        if (rs1Var.getCurrentPosition() > 0) {
-            rs1Var.E(rs1Var.getCurrentPosition() - 1);
-        } else {
-            super.onBackPressed();
-        }
-    }
-
-    public ok9(Context context, yxb yxbVar, long j, byte[] bArr) {
-        this(true, context, yxbVar, j, false, false, null, bArr);
+    @Override // xxb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

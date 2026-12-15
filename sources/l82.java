@@ -3,9 +3,9 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class l82 extends ob6 {
+public final class l82 extends pb6 {
     public final /* synthetic */ d42 r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -14,7 +14,7 @@ public final class l82 extends ob6 {
         this.r = d42Var;
     }
 
-    @Override // ob6
+    @Override // pb6
     public final int k(int i, View view) {
         int i2;
         v82 v82Var = (v82) this.r.V;
@@ -26,7 +26,7 @@ public final class l82 extends ob6 {
             k += bm.M(160.0f);
         }
         if (!v82Var.h1) {
-            k = ps9.f(7.0f, v82Var.d1 - v82Var.d.T.c, k);
+            k = qs9.f(7.0f, v82Var.d1 - v82Var.d.T.c, k);
         }
         if (v82Var.h1 && k == 0 && (i2 = v82Var.i1) >= 0) {
             v82Var.z0(i2);
@@ -36,7 +36,7 @@ public final class l82 extends ob6 {
         return k;
     }
 
-    @Override // ob6
+    @Override // pb6
     public final int m(int i) {
         return super.m(i) << 1;
     }

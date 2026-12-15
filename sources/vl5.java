@@ -1,207 +1,180 @@
 // default package
 
-import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.os.Build;
-import android.text.TextUtils;
-import android.util.Property;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.method.LinkMovementMethod;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public class vl5 extends FrameLayout {
-    public int a;
-    public final byte b;
-    public final byte c;
-    public final TextView d;
-    public final jo e;
-    public final vva f;
-    public int h;
-    public final boolean n;
+public final class vl5 extends FrameLayout {
+    public final gc4 a;
+    public final sl5 b;
+    public final TextView c;
+    public final gd6 d;
+    public final ayb e;
+    public final dd6 f;
+    public final Paint[] h;
+    public ValueAnimator n;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public vl5(Context context, int i, int i2, int i3, int i4, boolean z, boolean z2, yxb yxbVar) {
+    public vl5(Context context, ayb aybVar) {
         super(context);
-        this.h = 40;
-        this.b = i2;
-        this.c = i4;
-        this.n = z2;
-        if (z2) {
-            jo joVar = new jo(getContext(), false, false, false);
-            this.e = joVar;
-            joVar.setTextSize(bm.M(14.0f));
-            joVar.setTypeface(bm.o());
-            joVar.setGravity((hi6.a0 ? 5 : 3) | 16);
-            ezb.U(joVar, i, yxbVar);
-            joVar.setTag(Integer.valueOf(i));
-            joVar.getDrawable().r(true, false);
-            float f = i2;
-            addView(joVar, h3f.d(-1, this.h - i3, (hi6.a0 ? 5 : 3) | 48, f, i3, f, z ? 0.0f : i4));
-        } else {
-            TextView textView = new TextView(getContext());
-            this.d = textView;
-            zu2.r(textView, 1, 14.0f);
-            textView.setEllipsize(TextUtils.TruncateAt.END);
-            textView.setGravity((hi6.a0 ? 5 : 3) | 16);
-            textView.setMinHeight(bm.M(this.h - i3));
-            ezb.X(textView, i, yxbVar);
-            textView.setTag(Integer.valueOf(i));
-            float f2 = i2;
-            addView(textView, h3f.d(-1, -1.0f, (hi6.a0 ? 5 : 3) | 48, f2, i3, f2, z ? 0.0f : i4));
+        this.e = aybVar;
+        LinearLayout i = qs9.i(context, 1);
+        gc4 gc4Var = new gc4(context, 1, 0, (byte) 1);
+        this.a = gc4Var;
+        Bitmap createBitmap = Bitmap.createBitmap(50, 50, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        int i2 = eyb.vk;
+        canvas.drawColor(hp2.f(0.5f, eyb.u0(i2, aybVar), eyb.u0(eyb.b5, aybVar)));
+        gc4Var.setBackgroundBitmap(createBitmap);
+        xw4 xw4Var = gc4Var.b;
+        xw4Var.z = i2;
+        xw4Var.A = eyb.uk;
+        xw4Var.b();
+        i.addView(gc4Var, j3f.r(sv7.p2, sv7.p2, 1));
+        sl5 sl5Var = new sl5(this, context);
+        this.b = sl5Var;
+        this.h = new Paint[20];
+        a(0.0f);
+        z4b z4bVar = sl5Var.a;
+        z4bVar.q = false;
+        z4bVar.J = false;
+        z4bVar.K = true;
+        z4bVar.H = true;
+        z4bVar.l = new d32(this, (byte) 3);
+        z4bVar.c();
+        gc4Var.setStarParticlesView(sl5Var);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        dt8.w(textView, 1, 22.0f);
+        int i3 = eyb.A6;
+        gzb.X(textView, i3, aybVar);
+        textView.setGravity(1);
+        i.addView(textView, j3f.t(-2, -2, 1, 24, -8, 24, 0));
+        dd6 dd6Var = new dd6(this);
+        this.f = dd6Var;
+        gd6 gd6Var = new gd6(context, dd6Var, aybVar);
+        this.d = gd6Var;
+        gd6Var.setTextSize(1, 15.0f);
+        gd6Var.setGravity(17);
+        gzb.X(gd6Var, i3, aybVar);
+        gd6Var.setMovementMethod(LinkMovementMethod.getInstance());
+        gzb.G(gd6Var, eyb.D6, aybVar);
+        gd6Var.setImportantForAccessibility(2);
+        i.addView(gd6Var, j3f.d(-1, -2.0f, 17, 24.0f, 8.0f, 24.0f, 18.0f));
+        setClipChildren(false);
+        addView(sl5Var, j3f.e(-1, sv7.J3, 48));
+        addView(i);
+        setWillNotDraw(false);
+    }
+
+    public final void a(float f) {
+        int i = eyb.uk;
+        ayb aybVar = this.e;
+        int u0 = eyb.u0(i, aybVar);
+        int u02 = eyb.u0(eyb.vk, aybVar);
+        int f2 = hp2.f(f, u0, -371690);
+        int f3 = hp2.f(f, u02, -14281);
+        int i2 = 0;
+        while (true) {
+            Paint[] paintArr = this.h;
+            if (i2 >= paintArr.length) {
+                return;
+            }
+            paintArr[i2] = new Paint(1);
+            paintArr[i2].setColorFilter(new PorterDuffColorFilter(hp2.f(i2 / (paintArr.length - 1), f2, f3), PorterDuff.Mode.SRC_IN));
+            i2++;
         }
-        if (z) {
-            vva vvaVar = new vva(getContext());
-            this.f = vvaVar;
-            vvaVar.setTextSize(13);
-            vvaVar.setGravity((hi6.a0 ? 3 : 5) | 48);
-            float f3 = i2;
-            addView(vvaVar, h3f.d(-1, -1.0f, (hi6.a0 ? 3 : 5) | 48, f3, 21.0f, f3, i4));
-        }
-        WeakHashMap weakHashMap = rrc.a;
-        new frc(R.id.tag_accessibility_heading, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
-    }
-
-    public final void a(ArrayList arrayList, boolean z) {
-        TextView textView = this.d;
-        if (arrayList != null) {
-            arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) View.ALPHA, z ? 1.0f : 0.5f));
-        } else {
-            textView.setAlpha(z ? 1.0f : 0.5f);
-        }
-    }
-
-    public final void b(boolean z) {
-        super.setEnabled(z);
-        this.d.animate().alpha(z ? 1.0f : 0.5f).start();
-    }
-
-    public final void c(CharSequence charSequence, boolean z) {
-        int i;
-        boolean z2 = hi6.a0;
-        if (this.n) {
-            i = z2 ? 5 : 3;
-            jo joVar = this.e;
-            joVar.setGravity(i | 16);
-            joVar.c(charSequence, z, true);
-            return;
-        }
-        i = z2 ? 5 : 3;
-        TextView textView = this.d;
-        textView.setGravity(i | 16);
-        textView.setText(charSequence);
-    }
-
-    public float getAnimatedWidth() {
-        return this.e.getDrawable().c();
-    }
-
-    public TextView getTextView() {
-        return this.d;
-    }
-
-    public vva getTextView2() {
-        return this.f;
     }
 
     @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (Build.VERSION.SDK_INT >= 28) {
-            accessibilityNodeInfo.setHeading(true);
-        } else {
-            AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
-            if (collectionItemInfo != null) {
-                accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo.getRowIndex(), collectionItemInfo.getRowSpan(), collectionItemInfo.getColumnIndex(), collectionItemInfo.getColumnSpan(), true));
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        dd6 dd6Var = this.f;
+        if (dd6Var != null) {
+            canvas.save();
+            gd6 gd6Var = this.d;
+            canvas.translate(gd6Var.getLeft(), gd6Var.getTop());
+            if (dd6Var.g(canvas)) {
+                invalidate();
             }
+            canvas.restore();
         }
-        accessibilityNodeInfo.setEnabled(true);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
+        super.onMeasure(i, i2);
+        gc4 gc4Var = this.a;
+        sl5 sl5Var = this.b;
+        sl5Var.setTranslationY(((gc4Var.getMeasuredHeight() / 2.0f) + gc4Var.getTop()) - (sl5Var.getMeasuredHeight() / 2.0f));
     }
 
-    public void setBottomMargin(int i) {
-        float f = i;
-        ((FrameLayout.LayoutParams) this.d.getLayoutParams()).bottomMargin = bm.M(f);
-        vva vvaVar = this.f;
-        if (vvaVar != null) {
-            ((FrameLayout.LayoutParams) vvaVar.getLayoutParams()).bottomMargin = bm.M(f);
+    public void setBoostViaGifsText(TLRPC.Chat chat) {
+        setOutlineProvider(new tl5());
+        setClipToOutline(true);
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) getLayoutParams();
+        marginLayoutParams.topMargin = -bm.M(6.0f);
+        setLayoutParams(marginLayoutParams);
+        int i = eyb.U6;
+        ayb aybVar = this.e;
+        gzb.h(i, aybVar, this);
+        this.c.setText(ii6.a0("BoostingBoostsViaGifts", null, 2131753549, new Object[0]));
+        String a0 = ii6.a0(null, null, bf2.V(chat) ? 2131753497 : 2131753492, new Object[0]);
+        gd6 gd6Var = this.d;
+        gd6Var.setText(a0);
+        gzb.X(gd6Var, eyb.l5, aybVar);
+    }
+
+    public void setPaused(boolean z) {
+        this.a.setPaused(z);
+        this.b.setPaused(z);
+    }
+
+    public void setStars(final boolean z) {
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-    }
-
-    public void setHeight(int i) {
-        this.h = i;
-        int M = bm.M(i);
-        TextView textView = this.d;
-        int i2 = M - ((FrameLayout.LayoutParams) textView.getLayoutParams()).topMargin;
-        if (textView.getMinHeight() != i2) {
-            textView.setMinHeight(i2);
-            requestLayout();
-        }
-    }
-
-    public void setOnWidthUpdateListener(Runnable runnable) {
-        this.e.setOnWidthUpdatedListener(runnable);
-    }
-
-    public void setText(CharSequence charSequence) {
-        c(charSequence, false);
-    }
-
-    public void setText2(CharSequence charSequence) {
-        vva vvaVar = this.f;
-        if (vvaVar == null) {
-            return;
-        }
-        vvaVar.l(charSequence, false);
-    }
-
-    public void setTextColor(int i) {
-        TextView textView = this.d;
-        if (textView != null) {
-            textView.setTextColor(i);
-        }
-        jo joVar = this.e;
-        if (joVar != null) {
-            joVar.setTextColor(i);
-        }
-    }
-
-    public void setTextSize(float f) {
-        if (!this.n) {
-            this.d.setTextSize(1, f);
-        } else {
-            this.e.setTextSize(bm.M(f));
-        }
-    }
-
-    public void setTopMargin(int i) {
-        ((FrameLayout.LayoutParams) this.d.getLayoutParams()).topMargin = bm.M(i);
-        setHeight(this.h);
-    }
-
-    public vl5(Context context, yxb yxbVar) {
-        this(context, cyb.F6, 20, 7, false, yxbVar);
-    }
-
-    public vl5(Context context, int i) {
-        this(context, cyb.F6, i, 7, false, null);
-    }
-
-    public vl5(Context context, int i, int i2, int i3, boolean z, yxb yxbVar) {
-        this(context, i, i2, i3, 0, z, false, yxbVar);
-    }
-
-    public vl5(Context context) {
-        this(context, cyb.F6, 20, 7, false, null);
+        gc4 gc4Var = this.a;
+        final float f = gc4Var.b.l;
+        final float f2 = z ? 1.0f : 0.0f;
+        this.n = ValueAnimator.ofFloat(0.0f, 1.0f);
+        final float[] fArr = {0.0f};
+        bm.r(gc4Var.f0);
+        gc4Var.a();
+        gc4Var.l();
+        this.n.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: ql5
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                vl5 vl5Var = vl5.this;
+                float[] fArr2 = fArr;
+                float f3 = f;
+                float f4 = f2;
+                boolean z2 = z;
+                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                float f5 = floatValue - fArr2[0];
+                fArr2[0] = floatValue;
+                vl5Var.a.b.l = bm.U1(f3, f4, floatValue);
+                xw4 xw4Var = vl5Var.a.b;
+                xw4Var.f = (f5 * 360.0f * (z2 ? 1 : -1)) + xw4Var.f;
+                vl5Var.a.b.b();
+                vl5Var.a(vl5Var.a.b.l);
+            }
+        });
+        this.n.addListener(new ul5(this, fArr, f, f2, z));
+        this.n.setDuration(680L);
+        this.n.setInterpolator(f73.h);
+        this.n.start();
     }
 }

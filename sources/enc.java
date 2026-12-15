@@ -1,62 +1,51 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import org.json.JSONArray;
-import org.json.JSONException;
+import android.os.Looper;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class enc extends c4 {
-    public static final Parcelable.Creator<enc> CREATOR = new dpd((byte) 22);
-    public final ArrayList a;
+public abstract class enc {
+    public static final ExecutorService a;
 
-    public enc(ArrayList arrayList) {
-        this.a = arrayList;
+    static {
+        rf3 rf3Var = new rf3(new AtomicLong(1L), (byte) 1);
+        ThreadPoolExecutor.DiscardPolicy discardPolicy = new ThreadPoolExecutor.DiscardPolicy();
+        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), rf3Var, discardPolicy));
+        Runtime.getRuntime().addShutdownHook(new Thread(new q84(unconfigurableExecutorService, (byte) 1), "Crashlytics Shutdown Hook for awaitEvenIfOnMainThread task continuation executor"));
+        a = unconfigurableExecutorService;
     }
 
-    public final JSONArray b() {
-        try {
-            JSONArray jSONArray = new JSONArray();
-            ArrayList arrayList = this.a;
-            if (arrayList != null) {
-                for (int i = 0; i < arrayList.size(); i++) {
-                    fnc fncVar = (fnc) arrayList.get(i);
-                    JSONArray jSONArray2 = new JSONArray();
-                    jSONArray2.put((int) fncVar.c);
-                    jSONArray2.put((int) fncVar.b);
-                    jSONArray2.put((int) fncVar.c);
-                    jSONArray.put(i, jSONArray2);
-                }
+    public static void a(Task task) {
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        task.continueWith(a, new f3c(countDownLatch, (byte) 9));
+        Looper mainLooper = Looper.getMainLooper();
+        Looper myLooper = Looper.myLooper();
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        if (mainLooper == myLooper) {
+            countDownLatch.await(3000L, timeUnit);
+        } else {
+            countDownLatch.await(4000L, timeUnit);
+        }
+        if (task.isSuccessful()) {
+            task.getResult();
+        } else {
+            if (task.isCanceled()) {
+                throw new CancellationException("Task is already canceled");
             }
-            return jSONArray;
-        } catch (JSONException e) {
-            nfc.h("Error encoding UvmEntries to JSON object", e);
-            return null;
+            if (!task.isComplete()) {
+                throw new TimeoutException();
+            }
+            kja.l(task.getException());
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof enc)) {
-            return false;
-        }
-        ArrayList arrayList = ((enc) obj).a;
-        ArrayList arrayList2 = this.a;
-        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
-    }
-
-    public final int hashCode() {
-        ArrayList arrayList = this.a;
-        return Arrays.hashCode(new Object[]{arrayList == null ? null : new HashSet(arrayList)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.p(parcel, 1, this.a);
-        m9f.s(parcel, r);
     }
 }

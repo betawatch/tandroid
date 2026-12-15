@@ -7,9 +7,9 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import android.util.SparseArray;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class xt2 extends my3 {
+public final class xt2 extends ny3 {
     public static final Paint i = new Paint(2);
     public static final Rect j = new Rect();
     public yt2 c;
@@ -28,7 +28,7 @@ public final class xt2 extends my3 {
                 i2 = paint.getAlpha();
                 paint.setAlpha((int) (i2 * f));
             } else {
-                i2 = rv7.d4;
+                i2 = sv7.d4;
             }
             canvas.drawBitmap(bitmap, (Rect) null, rect, paint);
             if (f < 1.0f) {
@@ -37,14 +37,14 @@ public final class xt2 extends my3 {
         }
     }
 
-    @Override // my3
+    @Override // ny3
     public final boolean a() {
         yt2 yt2Var = this.c;
         SparseArray sparseArray = yt2.e;
         return sparseArray.indexOfKey(yt2Var.c) >= 0 && sparseArray.indexOfKey(this.d.c) >= 0;
     }
 
-    @Override // my3
+    @Override // ny3
     public final void b() {
         if (a()) {
             return;
@@ -58,7 +58,7 @@ public final class xt2 extends my3 {
         Rect bounds;
         if (!a()) {
             b();
-            Paint paint = qy3.d;
+            Paint paint = ry3.d;
             paint.setColor(this.b);
             Rect bounds2 = getBounds();
             canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
@@ -69,12 +69,12 @@ public final class xt2 extends my3 {
             int centerX = bounds3.centerX();
             int centerY = bounds3.centerY();
             boolean z = this.a;
-            int i2 = z ? qy3.c : qy3.b;
+            int i2 = z ? ry3.c : ry3.b;
             bounds = j;
             bounds.left = centerX - (i2 / 2);
-            bounds.right = ((z ? qy3.c : qy3.b) / 2) + centerX;
-            bounds.top = centerY - ((z ? qy3.c : qy3.b) / 2);
-            bounds.bottom = ((z ? qy3.c : qy3.b) / 2) + centerY;
+            bounds.right = ((z ? ry3.c : ry3.b) / 2) + centerX;
+            bounds.top = centerY - ((z ? ry3.c : ry3.b) / 2);
+            bounds.bottom = ((z ? ry3.c : ry3.b) / 2) + centerY;
         } else {
             bounds = getBounds();
         }

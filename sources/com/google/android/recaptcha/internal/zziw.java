@@ -4,7 +4,7 @@ import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class zziw extends zzit {
     private final zziv zza;
@@ -19,7 +19,7 @@ public final class zziw extends zzit {
     @Override // com.google.android.recaptcha.internal.zzit
     public final boolean zza(Object obj, Method method, Object[] objArr) {
         List list;
-        if (!dy5.a(method.getName(), this.zzb)) {
+        if (!ey5.a(method.getName(), this.zzb)) {
             return false;
         }
         zziv zzivVar = this.zza;
@@ -27,7 +27,7 @@ public final class zziw extends zzit {
             list = Arrays.asList(objArr);
             list.getClass();
         } else {
-            list = x54.a;
+            list = y54.a;
         }
         zzivVar.zzb(list);
         return true;

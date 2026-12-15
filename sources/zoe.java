@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class zoe implements fz7 {
-    public static final zoe a = new zoe();
-
-    static {
-        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)));
+public abstract class zoe {
+    public static b03 a(b03 b03Var, c03 c03Var) {
+        c03Var.getClass();
+        if (ey5.a(b03Var.getKey(), c03Var)) {
+            return b03Var;
+        }
+        return null;
     }
 
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static d03 b(b03 b03Var, c03 c03Var) {
+        c03Var.getClass();
+        return ey5.a(b03Var.getKey(), c03Var) ? v54.a : b03Var;
+    }
+
+    public static d03 c(b03 b03Var, d03 d03Var) {
+        d03Var.getClass();
+        return d03Var == v54.a ? b03Var : (d03) d03Var.fold(b03Var, new jp2((byte) 1));
     }
 }

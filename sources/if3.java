@@ -1,61 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class if3 {
     public final String a;
     public int b;
     public long c;
-    public final z57 d;
+    public final a67 d;
     public boolean e;
     public boolean f;
     public final /* synthetic */ jf3 g;
 
-    public if3(jf3 jf3Var, String str, int i, z57 z57Var) {
+    public if3(jf3 jf3Var, String str, int i, a67 a67Var) {
         this.g = jf3Var;
         this.a = str;
         this.b = i;
-        this.c = z57Var == null ? -1L : z57Var.d;
-        if (z57Var == null || !z57Var.c()) {
+        this.c = a67Var == null ? -1L : a67Var.d;
+        if (a67Var == null || !a67Var.c()) {
             return;
         }
-        this.d = z57Var;
+        this.d = a67Var;
     }
 
     public final boolean a(ok okVar) {
-        z57 z57Var = okVar.d;
-        h2c h2cVar = okVar.b;
-        if (z57Var == null) {
+        a67 a67Var = okVar.d;
+        j2c j2cVar = okVar.b;
+        if (a67Var == null) {
             return this.b != okVar.c;
         }
         long j = this.c;
         if (j == -1) {
             return false;
         }
-        if (z57Var.d > j) {
+        if (a67Var.d > j) {
             return true;
         }
-        z57 z57Var2 = this.d;
-        if (z57Var2 == null) {
+        a67 a67Var2 = this.d;
+        if (a67Var2 == null) {
             return false;
         }
-        int i = z57Var2.b;
-        int b = h2cVar.b(z57Var.a);
-        int b2 = h2cVar.b(z57Var2.a);
-        if (z57Var.d < z57Var2.d || b < b2) {
+        int i = a67Var2.b;
+        int b = j2cVar.b(a67Var.a);
+        int b2 = j2cVar.b(a67Var2.a);
+        if (a67Var.d < a67Var2.d || b < b2) {
             return false;
         }
         if (b > b2) {
             return true;
         }
-        if (!z57Var.c()) {
-            int i2 = z57Var.e;
+        if (!a67Var.c()) {
+            int i2 = a67Var.e;
             return i2 == -1 || i2 > i;
         }
-        int i3 = z57Var.b;
-        int i4 = z57Var.c;
+        int i3 = a67Var.b;
+        int i4 = a67Var.c;
         if (i3 <= i) {
-            return i3 == i && i4 > z57Var2.c;
+            return i3 == i && i4 > a67Var2.c;
         }
         return true;
     }
@@ -67,23 +67,23 @@ public final class if3 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean b(h2c h2cVar, h2c h2cVar2) {
-        z57 z57Var;
+    public final boolean b(j2c j2cVar, j2c j2cVar2) {
+        a67 a67Var;
         int i = this.b;
-        if (i < h2cVar.o()) {
+        if (i < j2cVar.o()) {
             jf3 jf3Var = this.g;
-            g2c g2cVar = jf3Var.a;
-            h2cVar.n(i, g2cVar);
-            for (int i2 = g2cVar.m; i2 <= g2cVar.n; i2++) {
-                int b = h2cVar2.b(h2cVar.l(i2));
+            i2c i2cVar = jf3Var.a;
+            j2cVar.n(i, i2cVar);
+            for (int i2 = i2cVar.m; i2 <= i2cVar.n; i2++) {
+                int b = j2cVar2.b(j2cVar.l(i2));
                 if (b != -1) {
-                    i = h2cVar2.f(b, jf3Var.b, false).c;
+                    i = j2cVar2.f(b, jf3Var.b, false).c;
                     break;
                 }
             }
             i = -1;
         }
         this.b = i;
-        return i != -1 && ((z57Var = this.d) == null || h2cVar2.b(z57Var.a) != -1);
+        return i != -1 && ((a67Var = this.d) == null || j2cVar2.b(a67Var.a) != -1);
     }
 }

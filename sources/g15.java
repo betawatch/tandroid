@@ -1,110 +1,93 @@
 // default package
 
-import android.content.Context;
+import android.animation.ValueAnimator;
 import android.graphics.Canvas;
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class g15 extends FrameLayout {
-    public final /* synthetic */ byte a = 0;
-    public float b;
-    public final KeyEvent.Callback c;
+public final class g15 extends Drawable {
+    public final Paint a;
+    private final Path b;
+    public float c;
+    public ValueAnimator d;
+    public boolean e;
 
-    public g15(Context context, LinearLayout linearLayout) {
-        super(context);
-        this.b = 1.0f;
-        this.c = linearLayout;
-        addView(linearLayout);
+    public g15() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(bm.M(1.33f));
     }
 
-    public final void a(float f) {
-        this.b = f;
-        setAlpha(Math.max(0.0f, Math.min(1.0f, (Math.max(0.0f, Math.min(1.0f, f)) - 0.15f) / 0.7f)));
-        requestLayout();
-        invalidate();
+    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
+        this.b.rewind();
+        float f5 = f3 * 4.0f;
+        float f6 = (f2 - f5) * f;
+        this.b.moveTo((27.0f - f4) * f, f6);
+        this.b.lineTo(27.0f * f, (f2 + f5) * f);
+        this.b.lineTo((27.0f + f4) * f, f6);
+        canvas.drawPath(this.b, this.a);
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 0:
-                float f = this.b;
-                if (f >= 1.0f) {
-                    return super.drawChild(canvas, view, j);
-                }
-                float max = Math.max(0.01f, f);
-                canvas.save();
-                canvas.scale(max, max, view.getLeft(), getHeight() / 2.0f);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
+    public final void b(boolean z) {
+        if (this.e == z) {
+            return;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 1:
-                super.onAttachedToWindow();
-                e41.a(((bcb) this.c).c, new dz(this, (byte) 21));
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
+        this.e = z;
+        ValueAnimator valueAnimator = this.d;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.c, z ? 1.0f : 0.0f);
+        this.d = ofFloat;
+        ofFloat.addUpdateListener(new nd4((Object) this, (byte) 12));
+        this.d.setDuration(200L);
+        this.d.setInterpolator(f73.g);
+        this.d.start();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 1:
-                super.onDetachedFromWindow();
-                e41.h(((bcb) this.c).c);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        canvas.save();
+        canvas.translate(bounds.left, bounds.top);
+        float width = bounds.width() / 54.0f;
+        float f = this.c;
+        float U1 = bm.U1(8.75f, 7.75f, f);
+        a(width, bm.U1(15.5f, 18.5f, f), bm.U1(-1.0f, 1.0f, f), U1, canvas);
+        a(width, bm.U1(38.5f, 35.5f, f), bm.U1(1.0f, -1.0f, f), U1, canvas);
+        canvas.restore();
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                int round = Math.round(bm.M(4.0f) * this.b);
-                LinearLayout linearLayout = (LinearLayout) this.c;
-                linearLayout.layout(round, 0, linearLayout.getMeasuredWidth() + round, linearLayout.getMeasuredHeight());
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return bm.M(18.0f);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                ((LinearLayout) this.c).measure(0, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
-                setMeasuredDimension(Math.round((bm.M(4.0f) + r3.getMeasuredWidth()) * this.b), View.MeasureSpec.getSize(i2));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return bm.M(18.0f);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g15(bcb bcbVar, Context context, float f) {
-        super(context);
-        this.c = bcbVar;
-        this.b = f;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

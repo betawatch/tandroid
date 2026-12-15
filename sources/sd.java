@@ -8,7 +8,7 @@ import android.view.WindowManager;
 import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class sd extends ce {
     public float k;
@@ -75,7 +75,7 @@ public final class sd extends ce {
         try {
             window.setAttributes(layoutParams);
         } catch (Throwable th) {
-            bg4.g(th, true);
+            cg4.g(th, true);
         }
     }
 

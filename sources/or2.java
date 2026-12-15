@@ -4,7 +4,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class or2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -12,9 +12,9 @@ public final /* synthetic */ class or2 implements Runnable {
     public final /* synthetic */ long c;
     public final /* synthetic */ Object d;
 
-    public /* synthetic */ or2(nv7 nv7Var, boolean z, long j, byte b) {
+    public /* synthetic */ or2(ov7 ov7Var, boolean z, long j, byte b) {
         this.a = b;
-        this.d = nv7Var;
+        this.d = ov7Var;
         this.b = z;
         this.c = j;
     }
@@ -42,17 +42,17 @@ public final /* synthetic */ class or2 implements Runnable {
                 if (pr2Var != null) {
                     pr2Var.Y0();
                 }
-                lj7 s1 = lj7.s1(qr2Var.d);
+                mj7 s1 = mj7.s1(qr2Var.d);
                 long j2 = qr2Var.e;
                 nr2 nr2Var = new nr2(qr2Var, b2);
                 TL_communities.TL_communities_togglePeerLinkRequestApproval tL_communities_togglePeerLinkRequestApproval = new TL_communities.TL_communities_togglePeerLinkRequestApproval();
                 tL_communities_togglePeerLinkRequestApproval.community = s1.h1(j2);
                 tL_communities_togglePeerLinkRequestApproval.peer = s1.j1(j);
                 tL_communities_togglePeerLinkRequestApproval.reject = !z;
-                s1.getConnectionsManager().sendRequestTyped(tL_communities_togglePeerLinkRequestApproval, new tc(b3), new yz4((Object) s1, j2, (Object) nr2Var, (byte) 3));
+                s1.getConnectionsManager().sendRequestTyped(tL_communities_togglePeerLinkRequestApproval, new tc(b3), new zz4((Object) s1, j2, (Object) nr2Var, (byte) 3));
                 break;
             case 1:
-                HashSet hashSet = ((px7) obj).y;
+                HashSet hashSet = ((qx7) obj).y;
                 if (z) {
                     hashSet.add(Long.valueOf(j));
                     break;
@@ -61,46 +61,46 @@ public final /* synthetic */ class or2 implements Runnable {
                     break;
                 }
             case 2:
-                aab aabVar = (aab) obj;
-                aabVar.v1 = j;
-                aabVar.u1 = j;
+                bab babVar = (bab) obj;
+                babVar.v1 = j;
+                babVar.u1 = j;
                 if (z) {
-                    fg6 fg6Var = aabVar.w1;
-                    fg6Var.c = j;
-                    aabVar.x1.set(fg6Var);
+                    gg6 gg6Var = babVar.w1;
+                    gg6Var.c = j;
+                    babVar.x1.set(gg6Var);
                 }
-                aabVar.C0();
-                aabVar.z1.a(true, true);
-                z9b z9bVar = aabVar.t1;
-                if (z9bVar != null) {
-                    z9bVar.setMyPrivacy(aabVar.u1);
+                babVar.C0();
+                babVar.z1.a(true, true);
+                aab aabVar = babVar.t1;
+                if (aabVar != null) {
+                    aabVar.setMyPrivacy(babVar.u1);
                     break;
                 }
                 break;
             case 3:
-                sjb sjbVar = (sjb) obj;
-                yjb yjbVar = sjbVar.a0;
+                vjb vjbVar = (vjb) obj;
+                bkb bkbVar = vjbVar.a0;
                 if (z) {
-                    int i = yjb.T1;
-                    lj7.s1(yjbVar.a).c3(Long.valueOf(j), new c24(sjbVar, j, b2), rv7.d3);
+                    int i = bkb.T1;
+                    mj7.s1(bkbVar.a).c3(Long.valueOf(j), new d24(vjbVar, j, b2), sv7.d3);
                     break;
                 } else {
-                    int i2 = yjb.T1;
-                    lj7.s1(yjbVar.a).e3(0, j, true);
+                    int i2 = bkb.T1;
+                    mj7.s1(bkbVar.a).e3(0, j, true);
                     break;
                 }
             default:
-                z8c z8cVar = (z8c) obj;
-                z8cVar.getUserConfig().j().edit().remove("topics_end_reached_" + j).apply();
-                z8cVar.a.l(j);
-                z8cVar.b.l(j);
-                z8cVar.d.delete(j);
-                z8cVar.s.l(j);
-                TLRPC.Chat M0 = z8cVar.getMessagesController().M0(Long.valueOf(j));
+                b9c b9cVar = (b9c) obj;
+                b9cVar.getUserConfig().j().edit().remove("topics_end_reached_" + j).apply();
+                b9cVar.a.l(j);
+                b9cVar.b.l(j);
+                b9cVar.d.delete(j);
+                b9cVar.s.l(j);
+                TLRPC.Chat M0 = b9cVar.getMessagesController().M0(Long.valueOf(j));
                 if (M0 != null && (M0.forum || M0.monoforum)) {
-                    z8cVar.n(0, j, z);
+                    b9cVar.n(0, j, z);
                 }
-                z8cVar.y(j, true);
+                b9cVar.y(j, true);
                 break;
         }
     }

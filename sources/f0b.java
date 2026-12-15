@@ -4,7 +4,7 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class f0b implements kh3 {
     public final char a;
@@ -16,7 +16,7 @@ public final class f0b implements kh3 {
     }
 
     @Override // kh3
-    public final void a(uub uubVar, uub uubVar2, int i) {
+    public final void a(wub wubVar, wub wubVar2, int i) {
         kh3 kh3Var;
         LinkedList linkedList = this.c;
         Iterator it = linkedList.iterator();
@@ -31,7 +31,7 @@ public final class f0b implements kh3 {
                 }
             }
         }
-        kh3Var.a(uubVar, uubVar2, i);
+        kh3Var.a(wubVar, wubVar2, i);
     }
 
     @Override // kh3

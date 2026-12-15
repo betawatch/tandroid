@@ -12,19 +12,19 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jn0 implements xmc {
+public final /* synthetic */ class jn0 implements zmc {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ jn0(ij1 ij1Var) {
         this.a = (byte) 3;
     }
 
-    @Override // xmc
+    @Override // zmc
     public final void a(Object obj) {
-        ab7 messageObject;
-        ab7 messageObject2;
+        bb7 messageObject;
+        bb7 messageObject2;
         switch (this.a) {
             case 0:
                 View view = (View) obj;
@@ -57,8 +57,8 @@ public final /* synthetic */ class jn0 implements xmc {
                 break;
             case 6:
                 View view4 = (View) obj;
-                if (view4 instanceof y99) {
-                    ((y99) view4).c.invalidate();
+                if (view4 instanceof z99) {
+                    ((z99) view4).c.invalidate();
                     break;
                 }
                 break;
@@ -89,10 +89,10 @@ public final /* synthetic */ class jn0 implements xmc {
                 ((View) obj).invalidate();
                 break;
             case 13:
-                ((rb5) obj).a();
+                ((sb5) obj).a();
                 break;
             case 14:
-                ((rb5) obj).b();
+                ((sb5) obj).b();
                 break;
             case 15:
                 ((Boolean) obj).getClass();
@@ -101,13 +101,13 @@ public final /* synthetic */ class jn0 implements xmc {
                 break;
             case 17:
                 View view7 = (View) obj;
-                if (view7 instanceof k77) {
-                    k77 k77Var = (k77) view7;
-                    k77Var.b.invalidate();
-                    k77Var.c.invalidate();
+                if (view7 instanceof l77) {
+                    l77 l77Var = (l77) view7;
+                    l77Var.b.invalidate();
+                    l77Var.c.invalidate();
                     break;
-                } else if (view7 instanceof y99) {
-                    ((y99) view7).c.invalidate();
+                } else if (view7 instanceof z99) {
+                    ((z99) view7).c.invalidate();
                     break;
                 } else {
                     view7.invalidate();
@@ -122,7 +122,7 @@ public final /* synthetic */ class jn0 implements xmc {
                         break;
                     }
                 } else {
-                    bm.f3(new kn6((byte) 7));
+                    bm.f3(new ln6((byte) 7));
                     break;
                 }
                 break;
@@ -142,32 +142,32 @@ public final /* synthetic */ class jn0 implements xmc {
                 break;
             case 22:
                 View view8 = (View) obj;
-                if (view8 instanceof y99) {
-                    ((y99) view8).d.a(false, true);
+                if (view8 instanceof z99) {
+                    ((z99) view8).d.a(false, true);
                     break;
                 }
                 break;
             case 23:
                 HashSet hashSet = (HashSet) obj;
-                String str = hi6.D0().B.f;
-                hashSet.addAll(ym9.d0());
-                SharedPreferences.Editor edit = lj7.e1().edit();
+                String str = ii6.D0().B.f;
+                hashSet.addAll(zm9.d0());
+                SharedPreferences.Editor edit = mj7.e1().edit();
                 if (hashSet.size() == 1 && TextUtils.equals((CharSequence) hashSet.iterator().next(), str)) {
                     edit.remove("translate_button_restricted_languages");
                 } else {
                     edit.putStringSet("translate_button_restricted_languages", hashSet);
                 }
                 edit.putInt("translate_button_restricted_languages_version", 2).apply();
-                ym9.s = false;
+                zm9.s = false;
                 for (int i = 0; i < 4; i++) {
                     try {
-                        lj7.s1(i).l4.g();
+                        mj7.s1(i).l4.g();
                     } catch (Exception unused) {
                     }
                 }
                 break;
             case 24:
-                rv7.e().k(((Boolean) obj).booleanValue() ? 101 : rv7.m1, 4);
+                sv7.e().k(((Boolean) obj).booleanValue() ? 101 : sv7.m1, 4);
                 break;
             case 25:
                 View view9 = (View) obj;
@@ -178,15 +178,15 @@ public final /* synthetic */ class jn0 implements xmc {
                 break;
             case 27:
                 View view10 = (View) obj;
-                if (view10 instanceof ucb) {
-                    ((ucb) view10).a(true);
+                if (view10 instanceof vcb) {
+                    ((vcb) view10).a(true);
                     break;
                 }
                 break;
             default:
                 View view11 = (View) obj;
-                if (view11 instanceof ucb) {
-                    ((ucb) view11).c(true);
+                if (view11 instanceof vcb) {
+                    ((vcb) view11).c(true);
                     break;
                 }
                 break;

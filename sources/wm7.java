@@ -1,61 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class wm7 {
-    public final fn7 a;
+    public final gn7 a;
     public final int b;
     public final int c;
-    public final int d;
-    public final /* synthetic */ lp3 e;
+    public final byte d;
+    public final wm7 e;
+    public final int f;
 
-    public wm7(lp3 lp3Var, fn7 fn7Var, int i, int i2, int i3) {
-        this.e = lp3Var;
-        this.a = fn7Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public wm7(wl4 wl4Var, gn7 gn7Var, int i, int i2, int i3, wm7 wm7Var, hoc hocVar) {
+        this.a = gn7Var;
         this.b = i;
-        this.c = i2;
+        gn7 gn7Var2 = gn7.h;
+        int i4 = (gn7Var == gn7Var2 || wm7Var == null) ? i2 : wm7Var.c;
+        this.c = i4;
         this.d = i3;
-    }
-
-    public final int a() {
-        fn7 fn7Var = this.a;
-        fn7 fn7Var2 = fn7.h;
-        int i = this.d;
-        if (fn7Var != fn7Var2) {
-            return i;
+        this.e = wm7Var;
+        boolean z = false;
+        int i5 = wm7Var != null ? wm7Var.f : 0;
+        if ((gn7Var == gn7Var2 && wm7Var == null && i4 != 0) || (wm7Var != null && i4 != wm7Var.c)) {
+            z = true;
         }
-        vl4 vl4Var = (vl4) this.e.d;
-        xv3 xv3Var = (xv3) vl4Var.c;
-        String str = (String) vl4Var.b;
-        int i2 = this.b;
-        return str.substring(i2, i + i2).getBytes(xv3Var.a[this.c].charset()).length;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        fn7 fn7Var = this.a;
-        sb.append(fn7Var);
-        sb.append('(');
-        vl4 vl4Var = (vl4) this.e.d;
-        if (fn7Var == fn7.n) {
-            xv3 xv3Var = (xv3) vl4Var.c;
-            sb.append(xv3Var.a[this.c].charset().displayName());
-        } else {
-            String str = (String) vl4Var.b;
-            int i = this.d;
-            int i2 = this.b;
-            String substring = str.substring(i2, i + i2);
-            StringBuilder sb2 = new StringBuilder();
-            for (int i3 = 0; i3 < substring.length(); i3++) {
-                if (substring.charAt(i3) < ' ' || substring.charAt(i3) > '~') {
-                    sb2.append('.');
-                } else {
-                    sb2.append(substring.charAt(i3));
+        i5 = (wm7Var == null || gn7Var != wm7Var.a || z) ? i5 + gn7Var.a(hocVar) + 4 : i5;
+        int ordinal = gn7Var.ordinal();
+        if (ordinal != 1) {
+            if (ordinal == 2) {
+                i5 += i3 != 1 ? 11 : 6;
+            } else if (ordinal == 4) {
+                i5 += ((String) wl4Var.b).substring(i, i3 + i).getBytes(((yv3) wl4Var.c).a[i2].charset()).length << 3;
+                if (z) {
+                    i5 += 12;
                 }
+            } else if (ordinal == 6) {
+                i5 += 13;
             }
-            sb.append(sb2.toString());
+        } else {
+            i5 += i3 != 1 ? i3 == 2 ? 7 : 10 : 4;
         }
-        sb.append(')');
-        return sb.toString();
+        this.f = i5;
     }
 }

@@ -1,69 +1,55 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.view.ScaleGestureDetector;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class vlb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nmb b;
+public final class vlb extends ScaleGestureDetector.SimpleOnScaleGestureListener {
+    public final /* synthetic */ wlb a;
 
-    public /* synthetic */ vlb(nmb nmbVar, byte b) {
-        this.a = b;
-        this.b = nmbVar;
+    public vlb(wlb wlbVar) {
+        this.a = wlbVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        nmb nmbVar = this.b;
-        switch (b) {
-            case 0:
-                nmbVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nmbVar.l();
-                bmb bmbVar = nmbVar.s;
-                if (bmbVar != null) {
-                    bmbVar.invalidate();
-                }
-                pg6 pg6Var = nmbVar.B0;
-                if (pg6Var != null) {
-                    pg6Var.F((1.0f - nmbVar.W) * nmbVar.V);
-                    break;
-                }
-                break;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nmbVar.V = floatValue;
-                cmb cmbVar = nmbVar.w;
-                if (cmbVar != null && floatValue > 0.6f && bp5.c && cmbVar.a) {
-                    cmbVar.a(false);
-                }
-                pg6 pg6Var2 = nmbVar.B0;
-                if (pg6Var2 != null) {
-                    pg6Var2.F((1.0f - nmbVar.W) * nmbVar.V);
-                }
-                nmbVar.l();
-                bmb bmbVar2 = nmbVar.s;
-                if (bmbVar2 != null) {
-                    bmbVar2.invalidate();
-                    break;
-                }
-                break;
-            case 2:
-                nmbVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nmbVar.e0 = Utilities.i(nmbVar.a0 / bm.M(200.0f), 1.0f, 0.0f);
-                dmb dmbVar = nmbVar.o0;
-                ef8 currentPeerView = dmbVar == null ? null : dmbVar.getCurrentPeerView();
-                if (currentPeerView != null) {
-                    currentPeerView.invalidate();
-                    break;
-                }
-                break;
-            default:
-                nmbVar.f0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nmbVar.w.invalidate();
-                break;
+    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
+        clb clbVar;
+        wlb wlbVar = this.a;
+        xlb xlbVar = wlbVar.f0;
+        if (!wlbVar.b0 || (clbVar = xlbVar.C0) == null || xlbVar.g0 != 0 || clbVar.s || xlbVar.B0.getFilledProgress() >= 1.0f) {
+            return false;
         }
+        float scaleFactor = xlbVar.U1 + ((scaleGestureDetector.getScaleFactor() - 1.0f) * 0.75f);
+        xlbVar.U1 = scaleFactor;
+        xlbVar.U1 = Utilities.i(scaleFactor, 1.0f, 0.0f);
+        xlbVar.C0.setZoom(xlbVar.U1);
+        sed sedVar = xlbVar.W0;
+        if (sedVar != null) {
+            sedVar.b(false, xlbVar.U1);
+        }
+        xlbVar.j0(true);
+        return true;
+    }
+
+    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
+        wlb wlbVar = this.a;
+        xlb xlbVar = wlbVar.f0;
+        if (xlbVar.C0 == null || xlbVar.g0 != 0 || xlbVar.L0) {
+            return false;
+        }
+        wlbVar.b0 = true;
+        return super.onScaleBegin(scaleGestureDetector);
+    }
+
+    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
+        wlb wlbVar = this.a;
+        wlbVar.b0 = false;
+        xlb xlbVar = wlbVar.f0;
+        xlbVar.d(false);
+        xlbVar.c();
+        super.onScaleEnd(scaleGestureDetector);
     }
 }

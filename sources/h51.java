@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class h51 {
     public static volatile h51[] g = new h51[4];
@@ -49,10 +49,10 @@ public final class h51 {
         c(null);
     }
 
-    public final void c(xmc xmcVar) {
+    public final void c(zmc zmcVar) {
         boolean z;
-        if (xmcVar != null) {
-            this.d.add(xmcVar);
+        if (zmcVar != null) {
+            this.d.add(zmcVar);
         }
         if (this.e) {
             return;
@@ -71,11 +71,11 @@ public final class h51 {
             ArrayList arrayList = this.d;
             if (i >= arrayList.size()) {
                 arrayList.clear();
-                rv7.f(this.a).k(rv7.d4, new Object[0]);
+                sv7.f(this.a).k(sv7.d4, new Object[0]);
                 return;
             } else {
                 if (arrayList.get(i) != null) {
-                    ((xmc) arrayList.get(i)).a(this.c);
+                    ((zmc) arrayList.get(i)).a(this.c);
                 }
                 i++;
             }

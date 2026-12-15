@@ -1,9 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class bt4 implements u96 {
-    @Override // u96
-    public final void b(x96 x96Var, n96 n96Var) {
+public final class bt4 {
+    public final /* synthetic */ et4 a;
+
+    public bt4(et4 et4Var) {
+        this.a = et4Var;
+    }
+
+    public final void a() {
+        et4 et4Var = this.a;
+        et4Var.h0.f();
+        osd.b(et4Var);
+        Bundle bundle = et4Var.b;
+        et4Var.h0.g(bundle != null ? bundle.getBundle("registryState") : null);
     }
 }

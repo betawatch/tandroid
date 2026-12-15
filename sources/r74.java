@@ -1,42 +1,47 @@
 // default package
 
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.app.DialogFragment;
-import android.content.DialogInterface;
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* JADX WARN: Enum visitor error
+jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r4v1 r74, still in use, count: 1, list:
+  (r4v1 r74) from 0x0033: FILLED_NEW_ARRAY (r1v1 r74), (r0v0 r74), (r5v1 r74), (r4v1 r74) A[WRAPPED] (LINE:52) elemType: r74
+	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
+	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
+	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
+	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
+	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
+	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
+ */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public class r74 extends DialogFragment {
-    public AlertDialog a;
-    public DialogInterface.OnCancelListener b;
-    public AlertDialog c;
+public final class r74 {
+    b(1),
+    c(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(3),
+    d(2);
 
-    @Override // android.app.DialogFragment, android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.b;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
-        }
+    public static final r74[] e;
+    public final byte a;
+
+    static {
+        r74 r74Var = b;
+        r74 r74Var2 = c;
+        r74 r74Var3 = d;
+        e = new r74[]{r74Var2, r74Var, r74Var3, r4};
     }
 
-    @Override // android.app.DialogFragment
-    public final Dialog onCreateDialog(Bundle bundle) {
-        AlertDialog alertDialog = this.a;
-        if (alertDialog != null) {
-            return alertDialog;
-        }
-        setShowsDialog(false);
-        AlertDialog alertDialog2 = this.c;
-        if (alertDialog2 != null) {
-            return alertDialog2;
-        }
-        Activity activity = getActivity();
-        j7f.h(activity);
-        AlertDialog create = new AlertDialog.Builder(activity).create();
-        this.c = create;
-        return create;
+    /* JADX WARN: Multi-variable type inference failed */
+    public r74(int i) {
+        this.a = i;
+    }
+
+    public static r74 valueOf(String str) {
+        return (r74) Enum.valueOf(r74.class, str);
+    }
+
+    public static r74[] values() {
+        return (r74[]) f.clone();
     }
 }

@@ -1,63 +1,31 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class j46 implements Comparable {
+    public static final j46 b = new j46();
+    public final int a = 131594;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class j46 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ j56 b;
-
-    public /* synthetic */ j46(j56 j56Var, byte b) {
-        this.a = b;
-        this.b = j56Var;
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        j46 j46Var = (j46) obj;
+        j46Var.getClass();
+        return this.a - j46Var.a;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        byte b2 = 0;
-        byte b3 = 1;
-        j56 j56Var = this.b;
-        switch (b) {
-            case 0:
-                if (!j56Var.u0) {
-                    j56Var.y0(0);
-                    break;
-                } else {
-                    j56Var.n0(null, true);
-                    break;
-                }
-            case 1:
-                int i = j56Var.H0;
-                j56Var.y0(1);
-                j56Var.postDelayed(new n46(j56Var, b3), 350L);
-                x46 x46Var = new x46(j56Var, j56Var.getContext(), j56Var.r1);
-                j56Var.B1 = x46Var;
-                x46Var.u1 = new q46(j56Var);
-                x46Var.E0(new d32(j56Var, (byte) 4));
-                x46Var.setOnDismissListener(new s46(j56Var, x46Var, i, b2));
-                x46Var.show();
-                j56Var.k0(true);
-                break;
-            case 2:
-                j56Var.a0();
-                o8 o8Var = j56Var.s1;
-                if (o8Var != null && o8Var.isShowing()) {
-                    j56Var.s1.d(true);
-                    break;
-                }
-                break;
-            case 3:
-                j56Var.h0();
-                break;
-            default:
-                j56Var.y0(2);
-                if (!(j56Var.t0 instanceof wvb)) {
-                    j56Var.Z(true);
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        j46 j46Var = obj instanceof j46 ? (j46) obj : null;
+        return j46Var != null && this.a == j46Var.a;
+    }
+
+    public final int hashCode() {
+        return this.a;
+    }
+
+    public final String toString() {
+        return "2.2.10";
     }
 }

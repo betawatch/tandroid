@@ -1,21 +1,12 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class c35 extends yda {
-    public final /* synthetic */ p35 q2;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c35(p35 p35Var, Context context, int i, h25 h25Var, long j, v25 v25Var) {
-        super(context, i, null, h25Var, j, v25Var, false, false);
-        this.q2 = p35Var;
-    }
-
-    @Override // yda
-    public final m41 U0() {
-        p35 p35Var = this.q2;
-        return new m41(p35Var.c, p35Var.H0);
+public final class c35 extends ve3 {
+    @Override // ve3
+    public final float A(View view) {
+        return 0.3f;
     }
 }

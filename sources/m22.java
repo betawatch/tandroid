@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class m22 extends d6 {
     public final /* synthetic */ byte a;
@@ -28,7 +28,7 @@ public final class m22 extends d6 {
                 }
                 break;
             default:
-                bva bvaVar = b32Var.h2;
+                cva cvaVar = b32Var.h2;
                 if (i != -100) {
                     if (i != -101) {
                         if (i != -102) {
@@ -41,7 +41,7 @@ public final class m22 extends d6 {
                                     break;
                                 }
                             } else {
-                                bvaVar.T(b32Var.o2, b32Var.w2);
+                                cvaVar.T(b32Var.o2, b32Var.w2);
                                 break;
                             }
                         } else {
@@ -56,7 +56,7 @@ public final class m22 extends d6 {
                         break;
                     }
                 } else {
-                    bvaVar.T(b32Var.l2, b32Var.q2);
+                    cvaVar.T(b32Var.l2, b32Var.q2);
                     break;
                 }
                 break;

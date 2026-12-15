@@ -20,7 +20,7 @@ import java.util.TreeSet;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class w23 {
     public static final Charset e = Charset.forName("UTF-8");
@@ -29,12 +29,12 @@ public final class w23 {
     public static final v23 h = new v23((byte) 0);
     public static final j13 i = new j13((byte) 3);
     public final AtomicInteger a = new AtomicInteger(0);
-    public final gh4 b;
+    public final hh4 b;
     public final ud1 c;
     public final k13 d;
 
-    public w23(gh4 gh4Var, ud1 ud1Var, k13 k13Var) {
-        this.b = gh4Var;
+    public w23(hh4 hh4Var, ud1 ud1Var, k13 k13Var) {
+        this.b = hh4Var;
         this.c = ud1Var;
         this.d = k13Var;
     }
@@ -92,41 +92,41 @@ public final class w23 {
 
     public final ArrayList c() {
         ArrayList arrayList = new ArrayList();
-        gh4 gh4Var = this.b;
-        arrayList.addAll(gh4.g(((File) gh4Var.f).listFiles()));
-        arrayList.addAll(gh4.g(((File) gh4Var.h).listFiles()));
+        hh4 hh4Var = this.b;
+        arrayList.addAll(hh4.g(((File) hh4Var.f).listFiles()));
+        arrayList.addAll(hh4.g(((File) hh4Var.h).listFiles()));
         v23 v23Var = h;
         Collections.sort(arrayList, v23Var);
-        List g2 = gh4.g(((File) gh4Var.e).listFiles());
+        List g2 = hh4.g(((File) hh4Var.e).listFiles());
         Collections.sort(g2, v23Var);
         arrayList.addAll(g2);
         return arrayList;
     }
 
     public final NavigableSet d() {
-        return new TreeSet(gh4.g(((File) this.b.d).list())).descendingSet();
+        return new TreeSet(hh4.g(((File) this.b.d).list())).descendingSet();
     }
 
     public final void e(o23 o23Var, String str, boolean z) {
-        gh4 gh4Var = this.b;
+        hh4 hh4Var = this.b;
         int i2 = this.c.c().a.a;
         g.getClass();
         try {
-            g(gh4Var.b(str, io4.x("event", String.format(Locale.US, "%010d", Integer.valueOf(this.a.getAndIncrement())), z ? "_" : "")), u23.a.u(o23Var));
+            g(hh4Var.b(str, jo4.x("event", String.format(Locale.US, "%010d", Integer.valueOf(this.a.getAndIncrement())), z ? "_" : "")), u23.a.u(o23Var));
         } catch (IOException e2) {
             Log.w("FirebaseCrashlytics", "Could not persist event for session " + str, e2);
         }
         j13 j13Var = new j13((byte) 4);
-        File file = new File((File) gh4Var.d, str);
+        File file = new File((File) hh4Var.d, str);
         file.mkdirs();
-        List<File> g2 = gh4.g(file.listFiles(j13Var));
+        List<File> g2 = hh4.g(file.listFiles(j13Var));
         Collections.sort(g2, new v23((byte) 1));
         int size = g2.size();
         for (File file2 : g2) {
             if (size <= i2) {
                 return;
             }
-            gh4.f(file2);
+            hh4.f(file2);
             size--;
         }
     }

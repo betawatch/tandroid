@@ -2,7 +2,7 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class m01 {
     public final /* synthetic */ byte a;
@@ -43,13 +43,13 @@ public final /* synthetic */ class m01 {
                                             g11Var2.c = (byte) 2;
                                             long j3 = g11Var2.f;
                                             if (j3 < 0) {
-                                                StringBuilder o = ct8.o(j2, "edge ", ", starting at ");
+                                                StringBuilder o = dt8.o(j2, "edge ", ", starting at ");
                                                 o.append(min);
                                                 v01Var2.a(o.toString());
                                                 g11Var2.g = min;
                                                 g11Var2.e = g11.m(min);
                                             } else if (!g11Var2.F && j2 < j3 - 30000) {
-                                                StringBuilder o2 = ct8.o(j2, "edge ", " behind the buffer at ");
+                                                StringBuilder o2 = dt8.o(j2, "edge ", " behind the buffer at ");
                                                 o2.append(g11Var2.f);
                                                 o2.append(": a new timeline, starting at ");
                                                 o2.append(min);
@@ -68,13 +68,13 @@ public final /* synthetic */ class m01 {
                                                 g11Var2.e = g11.m(min);
                                             } else if (min <= j3) {
                                                 g11Var2.e = Math.max(g11Var2.e, g11Var2.b());
-                                                StringBuilder o3 = ct8.o(j2, "edge ", ", anchor ");
+                                                StringBuilder o3 = dt8.o(j2, "edge ", ", anchor ");
                                                 o3.append(min);
                                                 o3.append(" inside the buffer, continuing at ");
                                                 o3.append(g11Var2.e);
                                                 v01Var2.a(o3.toString());
                                             } else {
-                                                StringBuilder o4 = ct8.o(j2, "edge ", ", jumping to ");
+                                                StringBuilder o4 = dt8.o(j2, "edge ", ", jumping to ");
                                                 o4.append(min);
                                                 v01Var2.a(o4.toString());
                                                 g11Var2.e(true);
@@ -145,13 +145,13 @@ public final /* synthetic */ class m01 {
                                             g11Var22.c = (byte) 2;
                                             long j3 = g11Var22.f;
                                             if (j3 < 0) {
-                                                StringBuilder o = ct8.o(j2, "edge ", ", starting at ");
+                                                StringBuilder o = dt8.o(j2, "edge ", ", starting at ");
                                                 o.append(min);
                                                 v01Var22.a(o.toString());
                                                 g11Var22.g = min;
                                                 g11Var22.e = g11.m(min);
                                             } else if (!g11Var22.F && j2 < j3 - 30000) {
-                                                StringBuilder o2 = ct8.o(j2, "edge ", " behind the buffer at ");
+                                                StringBuilder o2 = dt8.o(j2, "edge ", " behind the buffer at ");
                                                 o2.append(g11Var22.f);
                                                 o2.append(": a new timeline, starting at ");
                                                 o2.append(min);
@@ -170,13 +170,13 @@ public final /* synthetic */ class m01 {
                                                 g11Var22.e = g11.m(min);
                                             } else if (min <= j3) {
                                                 g11Var22.e = Math.max(g11Var22.e, g11Var22.b());
-                                                StringBuilder o3 = ct8.o(j2, "edge ", ", anchor ");
+                                                StringBuilder o3 = dt8.o(j2, "edge ", ", anchor ");
                                                 o3.append(min);
                                                 o3.append(" inside the buffer, continuing at ");
                                                 o3.append(g11Var22.e);
                                                 v01Var22.a(o3.toString());
                                             } else {
-                                                StringBuilder o4 = ct8.o(j2, "edge ", ", jumping to ");
+                                                StringBuilder o4 = dt8.o(j2, "edge ", ", jumping to ");
                                                 o4.append(min);
                                                 v01Var22.a(o4.toString());
                                                 g11Var22.e(true);

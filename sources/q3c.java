@@ -1,64 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class q3c extends yd2 {
-    private final Path je;
-    public final Paint ke;
-    public final /* synthetic */ int le;
-    public final /* synthetic */ int me;
-    public final /* synthetic */ int ne;
-    public final /* synthetic */ s3c oe;
+public final class q3c implements View.OnClickListener {
+    public final /* synthetic */ mc7 a;
+    public final /* synthetic */ gw1 b;
+    public final /* synthetic */ eg9 c;
+    public final /* synthetic */ LinearLayout d;
+    public final /* synthetic */ t06 e;
+    public final /* synthetic */ t06 f;
+    public final /* synthetic */ u3c h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q3c(s3c s3cVar, Context context, int i, yxb yxbVar, int i2, int i3, int i4) {
-        super(context, i, false, null, yxbVar);
-        this.oe = s3cVar;
-        this.le = i2;
-        this.me = i3;
-        this.ne = i4;
-        this.je = new Path();
-        this.ke = new Paint(1);
+    public q3c(u3c u3cVar, mc7 mc7Var, gw1 gw1Var, eg9 eg9Var, LinearLayout linearLayout, t06 t06Var, t06 t06Var2) {
+        this.h = u3cVar;
+        this.a = mc7Var;
+        this.b = gw1Var;
+        this.c = eg9Var;
+        this.d = linearLayout;
+        this.e = t06Var;
+        this.f = t06Var2;
     }
 
-    @Override // yd2
-    public final void i1(Canvas canvas) {
-        this.V4 = 0;
-        this.W4 = this.T4.size() - 1;
-        super.i1(canvas);
-    }
-
-    @Override // yd2, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        int e2 = e2(this.le);
-        float W1 = W1(e2);
-        float V1 = V1(e2);
-        RectF rectF = bm.P;
-        rectF.set(getPollButtonsLeft(), W1, getPollButtonsRight(), V1);
-        this.je.rewind();
-        this.je.addRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), Path.Direction.CW);
-        Paint paint = this.ke;
-        paint.setColor(0);
-        paint.setShadowLayer(bm.M(2.0f), 0.0f, bm.M(0.66f), cyb.p1(this.oe.y * 0.2f, -16777216));
-        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), paint);
-        canvas.clipPath(this.je);
-        c1(canvas);
-        canvas.restore();
-    }
-
-    @Override // yd2, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(this.me, this.ne);
-    }
-
-    @Override // yd2, android.view.View
-    public final void setPressed(boolean z) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        mc7 mc7Var = this.a;
+        ArrayList arrayList = mc7Var.b;
+        ArrayList arrayList2 = mc7Var.c;
+        if (arrayList2.isEmpty()) {
+            return;
+        }
+        int size = arrayList2.size();
+        u3c u3cVar = this.h;
+        gw1 gw1Var = this.b;
+        if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
+            TLObject tLObject = (TLObject) arrayList2.get(0);
+            if (tLObject == null) {
+                return;
+            }
+            Bundle bundle = new Bundle();
+            if (tLObject instanceof TLRPC.User) {
+                bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
+            } else if (tLObject instanceof TLRPC.Chat) {
+                bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
+            }
+            gw1Var.presentFragment(new ProfileActivity(bundle, null));
+            u3cVar.b(false);
+            return;
+        }
+        if (hoa.Y0 > 0 && gw1Var.m1.getKeyboardHeight() < bm.M(20.0f)) {
+            e41 t = new m41(x21.a(u3cVar.getContext()), u3cVar.a).t(bm.V2(ii6.M0(2131748206, null)), null);
+            gw1Var.C1 = t;
+            t.j = 4000;
+            t.j();
+            hoa.O(hoa.Y0 - 1);
+        }
+        eg9 eg9Var = this.c;
+        eg9Var.requestLayout();
+        this.d.requestLayout();
+        eg9Var.getAdapter().f();
+        this.e.N(this.f);
     }
 }

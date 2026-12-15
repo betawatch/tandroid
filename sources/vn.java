@@ -3,9 +3,9 @@
 import android.animation.ObjectAnimator;
 import android.graphics.drawable.AnimationDrawable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class vn extends t1e {
+public final class vn extends v1e {
     public final ObjectAnimator a;
     public final boolean b;
 
@@ -41,22 +41,22 @@ public final class vn extends t1e {
         this.a = ofInt;
     }
 
-    @Override // t1e
+    @Override // v1e
     public final boolean a() {
         return this.b;
     }
 
-    @Override // t1e
+    @Override // v1e
     public final void b() {
         this.a.reverse();
     }
 
-    @Override // t1e
+    @Override // v1e
     public final void c() {
         this.a.start();
     }
 
-    @Override // t1e
+    @Override // v1e
     public final void d() {
         this.a.cancel();
     }

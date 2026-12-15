@@ -1,55 +1,86 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class spa extends yp {
-    public final /* synthetic */ qpa c;
-    public final /* synthetic */ qsa d;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-    public spa(qsa qsaVar, qpa qpaVar) {
-        this.d = qsaVar;
-        this.c = qpaVar;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class spa extends pa4 {
+    public final iwa X;
+    public final /* synthetic */ rpa Y;
+    public final /* synthetic */ rsa Z;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public spa(rsa rsaVar, rpa rpaVar) {
+        super(100, false);
+        this.Z = rsaVar;
+        this.Y = rpaVar;
+        this.X = new iwa();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x003a, code lost:
-    
-        if (r4.getAdapter().d(r9) != 2) goto L11;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:4:0x0020, code lost:
-    
-        if (r4.d(r9) == 2) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:5:0x003c, code lost:
-    
-        r1 = 1;
-     */
-    @Override // yp
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int i(int i) {
-        qsa qsaVar = this.d;
-        int[] iArr = qsaVar.p1;
-        fra fraVar = qsaVar.R;
-        qpa qpaVar = this.c;
-        int i2 = iArr[qsa.m0(qpaVar.F) ? 1 : 0];
-        ig9 adapter = qpaVar.h.getAdapter();
-        vqa vqaVar = qsaVar.K;
-        if (adapter != vqaVar) {
-            int C1 = qsaVar.C1(qpaVar.h.getAdapter());
-            tpa tpaVar = qpaVar.h;
-            if (C1 == -1) {
-                if (tpaVar.getAdapter() != fraVar) {
-                    i2 = qpaVar.x.J;
-                } else if (qpaVar.h.getAdapter() == fraVar && qsaVar.w1[5].a.isEmpty()) {
-                    i2 = qpaVar.x.J;
-                } else {
-                    rpa rpaVar = qpaVar.x;
-                    rpaVar.z1();
-                    i2 = rpaVar.R.get(i);
+    @Override // pa4
+    public final iwa B1(int i) {
+        int i2;
+        int i3;
+        jg9 adapter = this.Y.h.getAdapter();
+        rsa rsaVar = this.Z;
+        gsa[] gsaVarArr = rsaVar.w1;
+        TLRPC.Document F0 = (adapter != rsaVar.R || gsaVarArr[5].a.isEmpty()) ? null : ((bb7) gsaVarArr[5].a.get(i)).F0();
+        iwa iwaVar = this.X;
+        iwaVar.b = 100.0f;
+        iwaVar.a = 100.0f;
+        if (F0 != null) {
+            TLRPC.PhotoSize x = xf4.x(F0.thumbs, 90, false, null, false);
+            if (x != null && (i2 = x.w) != 0 && (i3 = x.h) != 0) {
+                iwaVar.a = i2;
+                iwaVar.b = i3;
+            }
+            ArrayList<TLRPC.DocumentAttribute> arrayList = F0.attributes;
+            for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                    iwaVar.a = documentAttribute.w;
+                    iwaVar.b = documentAttribute.h;
+                    break;
                 }
             }
         }
-        return Math.min(i2, qpaVar.x.J);
+        return iwaVar;
+    }
+
+    @Override // bc5, qg9
+    public final void S(yj2 yj2Var, ch9 ch9Var, View view, v4 v4Var) {
+        super.S(yj2Var, ch9Var, view, v4Var);
+        AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+        AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
+        pv2 pv2Var = collectionItemInfo != null ? new pv2(collectionItemInfo) : null;
+        if (pv2Var != null) {
+            AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) pv2Var.a;
+            if (collectionItemInfo2.isHeading()) {
+                accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
+            }
+        }
+    }
+
+    @Override // ob6
+    public final void y0(ch9 ch9Var, int[] iArr) {
+        super.y0(ch9Var, iArr);
+        rpa rpaVar = this.Y;
+        int i = rpaVar.F;
+        if (i == 0 || rsa.m0(i)) {
+            iArr[1] = Math.max(iArr[1], vsa.a(1) << 1);
+        } else if (rpaVar.F == 1) {
+            iArr[1] = Math.max(iArr[1], bm.M(56.0f) << 1);
+        }
+    }
+
+    @Override // qg9
+    public final int z() {
+        if (this.Y.h.getAdapter() != this.Z.R) {
+            return 0;
+        }
+        return A();
     }
 }

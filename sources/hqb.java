@@ -1,345 +1,418 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.ComposeShader;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.util.SparseArray;
-import android.view.View;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import org.telegram.messenger.ImageReceiver;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class hqb extends Drawable {
-    public static float v;
-    public static float w;
-    public static long x;
-    public static gxa y;
-    public static WeakReference z;
-    public Paint c;
-    public Paint d;
-    public int e;
-    public int f;
-    public ImageReceiver k;
-    public int m;
-    public Integer n;
-    public yxb o;
-    public float p;
-    public static final int[] u = new int[2];
-    public static boolean A = ye6.e(32);
-    public final ArrayList a = new ArrayList();
-    public final HashMap b = new HashMap();
-    public final Bitmap[] g = new Bitmap[3];
-    public final Canvas[] h = new Canvas[3];
-    public final LinearGradient[] i = new LinearGradient[3];
-    public final Matrix[] j = new Matrix[3];
-    public final int[] l = new int[2];
-    public float q = 1.0f;
-    public final SparseArray r = new SparseArray();
-    public boolean s = true;
-    public boolean t = false;
+public final class hqb {
+    public char a;
+    public String b;
+    public int c;
+    public int d;
 
-    public final void a(Object obj, Paint paint) {
-        this.a.add(obj);
-        this.b.put(obj, new Paint(paint));
+    public static void c(char c) {
+        throw new RuntimeException("Unexpected char '" + c + "'.");
     }
 
-    /* renamed from: b, reason: merged with bridge method [inline-methods] */
-    public final hqb clone() {
-        hqb hqbVar = new hqb();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i >= arrayList.size()) {
-                hqbVar.e = this.e;
-                hqbVar.f = this.f;
-                return hqbVar;
-            }
-            hqbVar.a.add(arrayList.get(i));
-            Paint paint = (Paint) this.b.get(arrayList.get(i));
-            if (paint != null) {
-                Paint paint2 = new Paint();
-                paint2.setColor(paint.getColor());
-                paint2.setStrokeCap(paint.getStrokeCap());
-                paint2.setStrokeJoin(paint.getStrokeJoin());
-                paint2.setStrokeWidth(paint.getStrokeWidth());
-                paint2.setStyle(paint.getStyle());
-                hqbVar.b.put(arrayList.get(i), paint2);
-            }
-            i++;
-        }
-    }
-
-    public final void c(Canvas canvas, boolean z2, int i, long j, float f, float f2, float f3, float f4) {
+    /* JADX WARN: Code restructure failed: missing block: B:118:0x0058, code lost:
+    
+        r15 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:48:0x0085, code lost:
+    
+        if (r15 == false) goto L111;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:93:0x00ea, code lost:
+    
+        r3 = r2;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:112:0x003e  */
+    /* JADX WARN: Removed duplicated region for block: B:114:0x0043  */
+    /* JADX WARN: Removed duplicated region for block: B:119:? A[LOOP:6: B:113:0x0041->B:119:?, LOOP_END, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0122  */
+    /* JADX WARN: Removed duplicated region for block: B:120:0x004d  */
+    /* JADX WARN: Removed duplicated region for block: B:121:0x0060  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x013d A[ADDED_TO_REGION, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x002d A[LOOP:1: B:28:0x002d->B:34:?, LOOP_START] */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0069  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x00a4 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x00ed  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x00f1  */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x00f6 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x00fc  */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x0104  */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x00ae  */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x0029  */
+    /* JADX WARN: Removed duplicated region for block: B:80:0x00c5 A[PHI: r4 r6
+      0x00c5: PHI (r4v2 boolean) = (r4v1 boolean), (r4v0 boolean) binds: [B:97:0x00be, B:77:0x00b0] A[DONT_GENERATE, DONT_INLINE]
+      0x00c5: PHI (r6v10 char) = (r6v9 char), (r6v8 char) binds: [B:97:0x00be, B:77:0x00b0] A[DONT_GENERATE, DONT_INLINE]] */
+    /* JADX WARN: Removed duplicated region for block: B:98:0x00c1  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final float a() {
+        boolean z;
+        char b;
+        int i;
         int i2;
-        int i3 = this.m;
-        if (i3 >= 0) {
-            e(i3, this.o, this.p, z2);
-        }
-        float f5 = ((int) f3) / this.e;
-        float f6 = ((int) f4) / this.f;
-        float max = this.s ? Math.max(f5, f6) : Math.min(f5, f6);
-        LinearGradient[] linearGradientArr = this.i;
-        if (linearGradientArr[i] != null) {
-            float f7 = w;
-            if (f7 > 0.0f && A) {
-                if (z2) {
-                    long j2 = j - x;
-                    long j3 = j2 > 64 ? 64L : j2;
-                    if (j3 > 0) {
-                        x = j;
-                        v = io4.A(j3, f7, 1800.0f, v);
-                        while (true) {
-                            float f8 = v;
-                            float f9 = w * 2.0f;
-                            if (f8 < f9) {
+        char c;
+        int i3;
+        char c2;
+        char b2;
+        int i4;
+        int i5;
+        char charAt;
+        d();
+        char c3 = this.a;
+        int i6 = 0;
+        boolean z2 = true;
+        if (c3 == '+') {
+            z = true;
+        } else if (c3 != '-') {
+            b = c3;
+            z = true;
+            float f = 0.0f;
+            switch (b) {
+                case '.':
+                    i = 0;
+                    i2 = 0;
+                    boolean z3 = false;
+                    c = b;
+                    i3 = 0;
+                    if (c == '.') {
+                        c = b();
+                        this.a = c;
+                        switch (c) {
+                            case '0':
+                                if (i3 == 0) {
+                                    while (true) {
+                                        c2 = b();
+                                        this.a = c2;
+                                        i--;
+                                        switch (c2) {
+                                        }
+                                    }
+                                }
                                 break;
-                            } else {
-                                v = f8 - f9;
+                            case '1':
+                            case '2':
+                            case sv7.n0 /* 51 */:
+                            case sv7.o0 /* 52 */:
+                            case sv7.p0 /* 53 */:
+                            case sv7.q0 /* 54 */:
+                            case sv7.r0 /* 55 */:
+                            case '8':
+                            case sv7.t0 /* 57 */:
+                                while (true) {
+                                    if (i3 < 9) {
+                                        i3++;
+                                        i--;
+                                        i2 = (this.a - '0') + (i2 * 10);
+                                    }
+                                    c2 = b();
+                                    this.a = c2;
+                                    switch (c2) {
+                                    }
+                                    if (c2 != 'E' || c2 == 'e') {
+                                        b2 = b();
+                                        this.a = b2;
+                                        if (b2 != '+') {
+                                            if (b2 != '-') {
+                                                switch (b2) {
+                                                    case '0':
+                                                    case '1':
+                                                    case '2':
+                                                    case sv7.n0 /* 51 */:
+                                                    case sv7.o0 /* 52 */:
+                                                    case sv7.p0 /* 53 */:
+                                                    case sv7.q0 /* 54 */:
+                                                    case sv7.r0 /* 55 */:
+                                                    case '8':
+                                                    case sv7.t0 /* 57 */:
+                                                        switch (b2) {
+                                                            case '0':
+                                                                while (true) {
+                                                                    char b3 = b();
+                                                                    this.a = b3;
+                                                                    switch (b3) {
+                                                                    }
+                                                                }
+                                                                break;
+                                                            case '1':
+                                                            case '2':
+                                                            case sv7.n0 /* 51 */:
+                                                            case sv7.o0 /* 52 */:
+                                                            case sv7.p0 /* 53 */:
+                                                            case sv7.q0 /* 54 */:
+                                                            case sv7.r0 /* 55 */:
+                                                            case '8':
+                                                            case sv7.t0 /* 57 */:
+                                                                int i7 = 0;
+                                                                while (true) {
+                                                                    if (i6 < 3) {
+                                                                        i6++;
+                                                                        i7 = (this.a - '0') + (i7 * 10);
+                                                                    }
+                                                                    char b4 = b();
+                                                                    this.a = b4;
+                                                                    switch (b4) {
+                                                                    }
+                                                                }
+                                                                break;
+                                                        }
+                                                    default:
+                                                        c(b2);
+                                                        throw null;
+                                                }
+                                            } else {
+                                                z2 = false;
+                                            }
+                                        }
+                                        b2 = b();
+                                        this.a = b2;
+                                        switch (b2) {
+                                            case '0':
+                                            case '1':
+                                            case '2':
+                                            case sv7.n0 /* 51 */:
+                                            case sv7.o0 /* 52 */:
+                                            case sv7.p0 /* 53 */:
+                                            case sv7.q0 /* 54 */:
+                                            case sv7.r0 /* 55 */:
+                                            case '8':
+                                            case sv7.t0 /* 57 */:
+                                                break;
+                                            default:
+                                                c(b2);
+                                                throw null;
+                                        }
+                                    }
+                                    if (!z2) {
+                                        i6 = -i6;
+                                    }
+                                    i4 = i6 + i;
+                                    if (!z) {
+                                        i2 = -i2;
+                                    }
+                                    if (i4 >= -125 && i2 != 0) {
+                                        if (i4 < 128) {
+                                            f = i2 > 0 ? Float.POSITIVE_INFINITY : Float.NEGATIVE_INFINITY;
+                                        } else if (i4 == 0) {
+                                            f = i2;
+                                        } else {
+                                            if (i2 >= 67108864) {
+                                                i2++;
+                                            }
+                                            double d = i2;
+                                            double[] dArr = mqb.a;
+                                            f = (float) (i4 > 0 ? d * dArr[i4] : d / dArr[-i4]);
+                                        }
+                                    }
+                                    while (true) {
+                                        i5 = this.c;
+                                        if (i5 >= this.d && ((charAt = this.b.charAt(i5)) == '\t' || charAt == '\n' || charAt == ' ' || charAt == ',')) {
+                                            this.a = b();
+                                        }
+                                    }
+                                    return f;
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (!z3) {
+                                    c(c);
+                                    throw null;
+                                }
+                                break;
+                        }
+                    }
+                    c2 = c;
+                    if (c2 != 'E') {
+                    }
+                    b2 = b();
+                    this.a = b2;
+                    if (b2 != '+') {
+                    }
+                    b2 = b();
+                    this.a = b2;
+                    switch (b2) {
+                    }
+                    if (!z2) {
+                    }
+                    i4 = i6 + i;
+                    if (!z) {
+                    }
+                    if (i4 >= -125) {
+                        if (i4 < 128) {
+                        }
+                    }
+                    while (true) {
+                        i5 = this.c;
+                        if (i5 >= this.d) {
+                        }
+                        this.a = b();
+                    }
+                    return f;
+                case '/':
+                default:
+                    f = Float.NaN;
+                    while (true) {
+                        i5 = this.c;
+                        if (i5 >= this.d) {
+                        }
+                        this.a = b();
+                    }
+                    return f;
+                case '0':
+                    while (true) {
+                        char b5 = b();
+                        this.a = b5;
+                        if (b5 != '.' && b5 != 'E' && b5 != 'e') {
+                            switch (b5) {
+                                case '0':
+                                case '1':
+                                case '2':
+                                case sv7.n0 /* 51 */:
+                                case sv7.o0 /* 52 */:
+                                case sv7.p0 /* 53 */:
+                                case sv7.q0 /* 54 */:
+                                case sv7.r0 /* 55 */:
+                                case '8':
+                                case sv7.t0 /* 57 */:
+                                    break;
+                                default:
+                                    while (true) {
+                                        i5 = this.c;
+                                        if (i5 >= this.d) {
+                                        }
+                                        this.a = b();
+                                    }
+                                    return f;
                             }
                         }
                     }
-                } else if (y == null || z.get() == this) {
-                    long j4 = j - x;
-                    long j5 = j4 <= 64 ? j4 : 64L;
-                    long j6 = j5 < 0 ? 0L : j5;
-                    x = j;
-                    v = io4.A(j6, w, 1800.0f, v);
-                    while (true) {
-                        float f10 = v;
-                        float f11 = w;
-                        if (f10 < f11 / 2.0f) {
-                            break;
-                        } else {
-                            v = f10 - f11;
-                        }
-                    }
-                    z = new WeakReference(this);
-                    gxa gxaVar = y;
-                    if (gxaVar != null) {
-                        bm.r(gxaVar);
-                    }
-                    gxa gxaVar2 = new gxa((byte) 7);
-                    y = gxaVar2;
-                    bm.g3(gxaVar2, ((int) (1000.0f / bm.r)) - 1);
-                }
-                ImageReceiver imageReceiver = this.k;
-                if (imageReceiver == null || z2) {
+                    i3 = 0;
+                    i = 0;
                     i2 = 0;
-                } else {
-                    View view = imageReceiver.e;
-                    int[] iArr = u;
-                    if (view != null) {
-                        view.getLocationInWindow(iArr);
+                    while (true) {
+                        if (i3 >= 9) {
+                            i3++;
+                            i2 = (i2 * 10) + (this.a - '0');
+                        } else {
+                            i++;
+                        }
+                        c = b();
+                        this.a = c;
+                        switch (c) {
+                        }
+                        if (c == '.') {
+                        }
+                        c2 = c;
+                        if (c2 != 'E') {
+                        }
+                        b2 = b();
+                        this.a = b2;
+                        if (b2 != '+') {
+                        }
+                        b2 = b();
+                        this.a = b2;
+                        switch (b2) {
+                        }
+                        if (!z2) {
+                        }
+                        i4 = i6 + i;
+                        if (!z) {
+                        }
+                        if (i4 >= -125) {
+                        }
+                        while (true) {
+                            i5 = this.c;
+                            if (i5 >= this.d) {
+                            }
+                            this.a = b();
+                        }
+                        return f;
                     }
-                    i2 = iArr[0];
-                }
-                int i4 = z2 ? i + 1 : 0;
-                Matrix[] matrixArr = this.j;
-                Matrix matrix = matrixArr[i4];
-                if (matrix != null) {
-                    matrix.reset();
-                    if (z2) {
-                        matrixArr[i4].postTranslate(((-i2) + v) - f, 0.0f);
-                    } else {
-                        matrixArr[i4].postTranslate(((-i2) + v) - f, 0.0f);
+                    break;
+                case '1':
+                case '2':
+                case sv7.n0 /* 51 */:
+                case sv7.o0 /* 52 */:
+                case sv7.p0 /* 53 */:
+                case sv7.q0 /* 54 */:
+                case sv7.r0 /* 55 */:
+                case '8':
+                case sv7.t0 /* 57 */:
+                    i3 = 0;
+                    i = 0;
+                    i2 = 0;
+                    while (true) {
+                        if (i3 >= 9) {
+                        }
+                        c = b();
+                        this.a = c;
+                        switch (c) {
+                        }
+                        if (c == '.') {
+                        }
+                        c2 = c;
+                        if (c2 != 'E') {
+                        }
+                        b2 = b();
+                        this.a = b2;
+                        if (b2 != '+') {
+                        }
+                        b2 = b();
+                        this.a = b2;
+                        switch (b2) {
+                        }
+                        if (!z2) {
+                        }
+                        i4 = i6 + i;
+                        if (!z) {
+                        }
+                        if (i4 >= -125) {
+                        }
+                        while (true) {
+                            i5 = this.c;
+                            if (i5 >= this.d) {
+                            }
+                            this.a = b();
+                        }
+                        return f;
+                        break;
                     }
-                    float f12 = 1.0f / max;
-                    matrixArr[i4].postScale(f12, f12);
-                    linearGradientArr[i4].setLocalMatrix(matrixArr[i4]);
-                    ImageReceiver imageReceiver2 = this.k;
-                    if (imageReceiver2 != null && !z2) {
-                        imageReceiver2.invalidate();
-                    }
-                }
+                    break;
             }
+        } else {
+            z = false;
         }
-        canvas.save();
-        canvas.translate(f, f2);
-        if (!this.s || this.t) {
-            canvas.translate(o40.c(this.e, max, f3, 2.0f), o40.c(this.f, max, f4, 2.0f));
+        b = b();
+        this.a = b;
+        float f2 = 0.0f;
+        switch (b) {
         }
-        canvas.scale(max, max);
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        for (int i5 = 0; i5 < size; i5++) {
-            Object obj = arrayList.get(i5);
-            if (obj instanceof Matrix) {
-                canvas.save();
-                canvas.concat((Matrix) obj);
-            } else if (obj == null) {
-                canvas.restore();
-            } else {
-                Paint paint = (Paint) this.r.get(i5);
-                if (paint == null) {
-                    paint = this.c;
-                }
-                if (z2) {
-                    paint = this.d;
-                } else if (paint == null) {
-                    paint = (Paint) this.b.get(obj);
-                }
-                int alpha = paint.getAlpha();
-                paint.setAlpha((int) (this.q * alpha));
-                if (obj instanceof Path) {
-                    canvas.drawPath((Path) obj, paint);
-                } else if (obj instanceof Rect) {
-                    canvas.drawRect((Rect) obj, paint);
-                } else if (obj instanceof RectF) {
-                    canvas.drawRect((RectF) obj, paint);
-                } else if (obj instanceof bqb) {
-                    bqb bqbVar = (bqb) obj;
-                    canvas.drawLine(bqbVar.a, bqbVar.b, bqbVar.c, bqbVar.d, paint);
-                } else if (obj instanceof aqb) {
-                    aqb aqbVar = (aqb) obj;
-                    canvas.drawCircle(aqbVar.a, aqbVar.b, aqbVar.c, paint);
-                } else if (obj instanceof cqb) {
-                    canvas.drawOval(((cqb) obj).a, paint);
-                } else if (obj instanceof eqb) {
-                    eqb eqbVar = (eqb) obj;
-                    RectF rectF = eqbVar.a;
-                    float f13 = eqbVar.b;
-                    canvas.drawRoundRect(rectF, f13, f13, paint);
-                }
-                paint.setAlpha(alpha);
-            }
-        }
-        canvas.restore();
     }
 
-    public final void d(int i, yxb yxbVar) {
-        this.m = i;
-        this.o = yxbVar;
+    public final char b() {
+        int i = this.c;
+        int i2 = this.d;
+        if (i < i2) {
+            i++;
+            this.c = i;
+        }
+        if (i == i2) {
+            return (char) 0;
+        }
+        return this.b.charAt(i);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        c(canvas, false, 0, System.currentTimeMillis(), getBounds().left, getBounds().top, getBounds().width(), getBounds().height());
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r16v1, types: [android.graphics.LinearGradient] */
-    /* JADX WARN: Type inference failed for: r28v1 */
-    /* JADX WARN: Type inference failed for: r28v10 */
-    /* JADX WARN: Type inference failed for: r28v11 */
-    /* JADX WARN: Type inference failed for: r28v12 */
-    /* JADX WARN: Type inference failed for: r28v13 */
-    /* JADX WARN: Type inference failed for: r28v2 */
-    /* JADX WARN: Type inference failed for: r28v3 */
-    /* JADX WARN: Type inference failed for: r28v4 */
-    /* JADX WARN: Type inference failed for: r28v5 */
-    /* JADX WARN: Type inference failed for: r28v6 */
-    /* JADX WARN: Type inference failed for: r28v7 */
-    /* JADX WARN: Type inference failed for: r28v8 */
-    /* JADX WARN: Type inference failed for: r28v9 */
-    public final void e(int i, yxb yxbVar, float f, boolean z2) {
-        BitmapShader bitmapShader;
-        Integer num = this.n;
-        int u0 = num == null ? cyb.u0(i, yxbVar) : num.intValue();
-        this.o = yxbVar;
-        int[] iArr = this.l;
-        if (iArr[z2 ? 1 : 0] != u0) {
-            this.p = f;
-            this.m = i;
-            iArr[z2 ? 1 : 0] = u0;
-            w = bm.q.x << 1;
-            boolean z3 = A;
-            HashMap hashMap = this.b;
-            if (!z3) {
-                int o = hp2.o(u0, 70);
-                if (!z2) {
-                    for (Paint paint : hashMap.values()) {
-                        paint.setShader(null);
-                        paint.setColor(o);
-                    }
-                    return;
-                }
-                Paint paint2 = this.d;
-                if (paint2 == null) {
-                    paint2 = new Paint(1);
-                    this.d = paint2;
-                }
-                paint2.setShader(null);
-                this.d.setColor(o);
+    public final void d() {
+        while (true) {
+            int i = this.c;
+            if (i >= this.d || !Character.isWhitespace(this.b.charAt(i))) {
                 return;
-            }
-            float M = bm.M(180.0f) / w;
-            int argb = Color.argb((int) ((Color.alpha(u0) / 2) * this.p), Color.red(u0), Color.green(u0), Color.blue(u0));
-            float f2 = (1.0f - M) / 2.0f;
-            float f3 = M / 2.0f;
-            Shader.TileMode tileMode = Shader.TileMode.REPEAT;
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, w, 0.0f, new int[]{0, 0, argb, 0, 0}, new float[]{0.0f, f2 - f3, f2, f3 + f2, 1.0f}, tileMode);
-            LinearGradient[] linearGradientArr = this.i;
-            linearGradientArr[z2 ? 1 : 0] = linearGradient;
-            if (Build.VERSION.SDK_INT >= 28) {
-                bitmapShader = new LinearGradient(0.0f, 0.0f, w, 0.0f, new int[]{argb, argb}, (float[]) null, tileMode);
             } else {
-                Bitmap[] bitmapArr = this.g;
-                Bitmap bitmap = bitmapArr[z2 ? 1 : 0];
-                Canvas[] canvasArr = this.h;
-                if (bitmap == null) {
-                    bitmapArr[z2 ? 1 : 0] = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
-                    canvasArr[z2 ? 1 : 0] = new Canvas(bitmapArr[z2 ? 1 : 0]);
-                }
-                canvasArr[z2 ? 1 : 0].drawColor(argb);
-                bitmapShader = new BitmapShader(bitmapArr[z2 ? 1 : 0], tileMode, tileMode);
-            }
-            Matrix matrix = new Matrix();
-            this.j[z2 ? 1 : 0] = matrix;
-            linearGradientArr[z2 ? 1 : 0].setLocalMatrix(matrix);
-            if (!z2) {
-                Iterator it = hashMap.values().iterator();
-                while (it.hasNext()) {
-                    ((Paint) it.next()).setShader(new ComposeShader(linearGradientArr[z2 ? 1 : 0], bitmapShader, PorterDuff.Mode.ADD));
-                }
-            } else {
-                Paint paint3 = this.d;
-                if (paint3 == null) {
-                    paint3 = new Paint(1);
-                    this.d = paint3;
-                }
-                paint3.setShader(new ComposeShader(linearGradientArr[z2 ? 1 : 0], bitmapShader, PorterDuff.Mode.ADD));
+                this.a = b();
             }
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.e;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.f;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.q = i / 255.0f;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

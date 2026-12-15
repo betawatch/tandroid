@@ -1,19 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.io.Serializable;
+import java.util.List;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public enum ls8 extends ps8 {
-    public ls8() {
-        super("ALWAYS_TRUE", 0);
+public final class ls8 implements ks8, Serializable {
+    public final List a;
+
+    public ls8(List list) {
+        this.a = list;
     }
 
-    @Override // js8
+    @Override // ks8
     public final boolean apply(Object obj) {
-        return true;
+        int i = 0;
+        while (true) {
+            List list = this.a;
+            if (i >= list.size()) {
+                return true;
+            }
+            if (!((ks8) list.get(i)).apply(obj)) {
+                return false;
+            }
+            i++;
+        }
     }
 
-    @Override // java.lang.Enum
+    public final boolean equals(Object obj) {
+        if (obj instanceof ls8) {
+            return this.a.equals(((ls8) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + 306654252;
+    }
+
     public final String toString() {
-        return "Predicates.alwaysTrue()";
+        StringBuilder sb = new StringBuilder("Predicates.and(");
+        boolean z = true;
+        for (Object obj : this.a) {
+            if (!z) {
+                sb.append(',');
+            }
+            sb.append(obj);
+            z = false;
+        }
+        sb.append(')');
+        return sb.toString();
     }
 }

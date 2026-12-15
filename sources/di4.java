@@ -1,43 +1,41 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class di4 implements TextView.OnEditorActionListener {
+public final /* synthetic */ class di4 implements vd {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ AlertDialog$Builder b;
+    public final /* synthetic */ EditTextBoldCursor b;
 
-    public /* synthetic */ di4(AlertDialog$Builder alertDialog$Builder, byte b) {
+    public /* synthetic */ di4(EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = alertDialog$Builder;
+        this.b = editTextBoldCursor;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    @Override // vd
+    public final void o(de deVar, int i) {
         byte b = this.a;
-        AlertDialog$Builder alertDialog$Builder = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                bm.w1(textView);
-                alertDialog$Builder.a.d(-1).callOnClick();
-                return false;
+                bm.w1(editTextBoldCursor);
+                break;
             case 1:
-                bm.w1(textView);
-                alertDialog$Builder.a.d(-1).callOnClick();
-                return false;
+                bm.w1(editTextBoldCursor);
+                break;
             case 2:
-                bm.w1(textView);
-                alertDialog$Builder.a.d(-1).callOnClick();
-                return false;
+                bm.w1(editTextBoldCursor);
+                break;
+            case 3:
+                bm.w1(editTextBoldCursor);
+                break;
+            case 4:
+                bm.w1(editTextBoldCursor);
+                break;
             default:
-                if (i != 5) {
-                    return false;
-                }
-                alertDialog$Builder.a.d(-1).callOnClick();
-                return true;
+                bm.w1(editTextBoldCursor);
+                break;
         }
     }
 }

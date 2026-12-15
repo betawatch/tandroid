@@ -1,31 +1,20 @@
 // default package
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class qja {
-    public static final String b;
-    public static final String c;
-    public final rja a;
+    public final String a;
 
-    static {
-        lz6.a("media3.session");
-        String str = nmc.a;
-        b = "0";
-        c = "1";
-    }
-
-    public qja(int i, String str, w57 w57Var, Bundle bundle, MediaSession.Token token) {
-        this.a = new rja(i, str, w57Var, bundle, token);
+    public qja(String str) {
+        str.getClass();
+        this.a = str;
     }
 
     public final boolean equals(Object obj) {
-        if (obj instanceof qja) {
-            return this.a.equals(((qja) obj).a);
+        if (this == obj) {
+            return true;
         }
-        return false;
+        return (obj instanceof qja) && ey5.a(this.a, ((qja) obj).a);
     }
 
     public final int hashCode() {
@@ -33,6 +22,6 @@ public final class qja {
     }
 
     public final String toString() {
-        return this.a.toString();
+        return "SessionDetails(sessionId=" + this.a + ')';
     }
 }

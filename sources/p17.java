@@ -1,130 +1,122 @@
 // default package
 
 import android.content.Context;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.view.ContextThemeWrapper;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.ImageButton;
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Collections;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class p17 extends dq {
-    public m27 E;
-    public final long F;
-    public long G;
-    public final d1 H;
-    public final o27 f;
-    public final q07 h;
-    public final Context n;
-    public g27 r;
-    public ArrayList s;
-    public o17 w;
-    public RecyclerView x;
-    public boolean y;
+public final class p17 extends jg9 {
+    public final ArrayList c = new ArrayList();
+    public final LayoutInflater d;
+    public final Drawable e;
+    public final Drawable f;
+    public final Drawable h;
+    public final Drawable n;
+    public final /* synthetic */ q17 r;
 
-    /* JADX WARN: Illegal instructions before constructor call */
+    public p17(q17 q17Var) {
+        this.r = q17Var;
+        Context context = q17Var.n;
+        this.d = LayoutInflater.from(context);
+        this.e = v4f.d(context, R.attr.mediaRouteDefaultIconDrawable);
+        this.f = v4f.d(context, R.attr.mediaRouteTvIconDrawable);
+        this.h = v4f.d(context, R.attr.mediaRouteSpeakerIconDrawable);
+        this.n = v4f.d(context, R.attr.mediaRouteSpeakerGroupIconDrawable);
+        D();
+    }
+
+    public final void D() {
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        q17 q17Var = this.r;
+        arrayList.add(new n17(q17Var.n.getString(R.string.mr_chooser_title)));
+        ArrayList arrayList2 = q17Var.s;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            arrayList.add(new n17((n27) obj));
+        }
+        f();
+    }
+
+    @Override // jg9
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override // jg9
+    public final int d(int i) {
+        return ((n17) this.c.get(i)).b;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0054, code lost:
+    
+        if (r1 != null) goto L25;
+     */
+    @Override // jg9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public p17(Context context) {
-        super(r3, r0 == 0 ? t4f.e(r3) : r0);
-        ContextThemeWrapper a = t4f.a(context, false);
-        int g = t4f.g(a, R.attr.mediaRouteTheme);
-        this.r = g27.c;
-        this.H = new d1(this, (byte) 8);
-        Context context2 = getContext();
-        this.f = o27.d(context2);
-        this.h = new q07(this, (byte) 2);
-        this.n = context2;
-        this.F = context2.getResources().getInteger(R.integer.mr_update_routes_delay_ms);
-    }
-
-    public final void e() {
-        if (this.E == null && this.y) {
-            this.f.getClass();
-            o27.b();
-            ArrayList arrayList = new ArrayList(o27.c().j);
-            int size = arrayList.size();
-            while (true) {
-                int i = size - 1;
-                if (size <= 0) {
-                    break;
-                }
-                m27 m27Var = (m27) arrayList.get(i);
-                if (m27Var.d() || !m27Var.g || !m27Var.h(this.r)) {
-                    arrayList.remove(i);
-                }
-                size = i;
-            }
-            Collections.sort(arrayList, s07.c);
-            long uptimeMillis = SystemClock.uptimeMillis() - this.G;
-            long j = this.F;
-            if (uptimeMillis < j) {
-                d1 d1Var = this.H;
-                d1Var.removeMessages(1);
-                d1Var.sendMessageAtTime(d1Var.obtainMessage(1, arrayList), this.G + j);
-            } else {
-                this.G = SystemClock.uptimeMillis();
-                this.s.clear();
-                this.s.addAll(arrayList);
-                this.w.D();
-            }
-        }
-    }
-
-    public final void f(g27 g27Var) {
-        if (g27Var == null) {
-            gi6.j("selector must not be null");
+    public final void t(fh9 fh9Var, int i) {
+        Drawable createFromStream;
+        int d = d(i);
+        n17 n17Var = (n17) this.c.get(i);
+        byte b = 1;
+        if (d == 1) {
+            ((m17) fh9Var).v.setText(n17Var.a.toString());
             return;
         }
-        if (this.r.equals(g27Var)) {
+        if (d != 2) {
+            Log.w("RecyclerAdapter", "Cannot bind item to ViewHolder because of wrong view type");
             return;
         }
-        this.r = g27Var;
-        if (this.y) {
-            o27 o27Var = this.f;
-            q07 q07Var = this.h;
-            o27Var.h(q07Var);
-            o27Var.a(g27Var, q07Var, 1);
+        o17 o17Var = (o17) fh9Var;
+        n27 n27Var = (n27) n17Var.a;
+        View view = o17Var.v;
+        view.setVisibility(0);
+        o17Var.x.setVisibility(4);
+        view.setOnClickListener(new tf3(o17Var, n27Var, b));
+        o17Var.y.setText(n27Var.d);
+        ImageView imageView = o17Var.w;
+        p17 p17Var = o17Var.z;
+        Uri uri = n27Var.f;
+        if (uri != null) {
+            try {
+                createFromStream = Drawable.createFromStream(p17Var.r.n.getContentResolver().openInputStream(uri), null);
+            } catch (IOException e) {
+                Log.w("RecyclerAdapter", "Failed to load " + uri, e);
+            }
         }
-        e();
+        int i2 = n27Var.n;
+        createFromStream = i2 != 1 ? i2 != 2 ? n27Var.e() ? p17Var.n : p17Var.e : p17Var.h : p17Var.f;
+        imageView.setImageDrawable(createFromStream);
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.y = true;
-        this.f.a(this.r, this.h, 1);
-        e();
-    }
-
-    @Override // dq, ct2, android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        setContentView(R.layout.mr_picker_dialog);
-        View decorView = getWindow().getDecorView();
-        Context context = this.n;
-        decorView.setBackgroundColor(context.getColor(t4f.h(context) ? R.color.mr_dynamic_dialog_background_light : R.color.mr_dynamic_dialog_background_dark));
-        this.s = new ArrayList();
-        ((ImageButton) findViewById(R.id.mr_picker_close_button)).setOnClickListener(new h6(this, (byte) 9));
-        this.w = new o17(this);
-        RecyclerView recyclerView = (RecyclerView) findViewById(R.id.mr_picker_list);
-        this.x = recyclerView;
-        recyclerView.setAdapter(this.w);
-        this.x.setLayoutManager(new nb6());
-        getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : s4f.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
-    }
-
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.y = false;
-        this.f.h(this.h);
-        this.H.removeMessages(1);
+    @Override // jg9
+    public final fh9 x(ViewGroup viewGroup, int i) {
+        LayoutInflater layoutInflater = this.d;
+        if (i != 1) {
+            if (i == 2) {
+                return new o17(this, layoutInflater.inflate(R.layout.mr_picker_route_item, viewGroup, false));
+            }
+            trb.a();
+            return null;
+        }
+        View inflate = layoutInflater.inflate(R.layout.mr_picker_header_item, viewGroup, false);
+        m17 m17Var = new m17(inflate);
+        m17Var.v = (TextView) inflate.findViewById(R.id.mr_picker_header_name);
+        return m17Var;
     }
 }

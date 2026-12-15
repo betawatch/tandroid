@@ -1,56 +1,30 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
 public final class msb {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public float[] f;
-    public boolean g;
+    public static final msb a;
+    public static final msb b;
+    public static final msb c;
+    public static final /* synthetic */ msb[] d;
 
-    public final int a(int i) {
-        if (i <= 0) {
-            return ConnectionsManager.DEFAULT_DATACENTER_ID;
-        }
-        int i2 = 0;
-        for (float f : this.f) {
-            i2 = f <= i ? i2 + 1 : i2 + ((int) Math.ceil((r3 * 1.12f) / r4));
-        }
-        return Math.max(1, i2);
+    static {
+        msb msbVar = new msb("LEFT", 0);
+        a = msbVar;
+        msb msbVar2 = new msb("CENTER", 1);
+        b = msbVar2;
+        msb msbVar3 = new msb("RIGHT", 2);
+        c = msbVar3;
+        d = new msb[]{msbVar, msbVar2, msbVar3};
     }
 
-    public final int b(int i) {
-        int i2;
-        int i3;
-        if (!this.g && i > 1 && this.f != null) {
-            int i4 = this.d;
-            int i5 = this.e;
-            if (i4 < i5) {
-                if (a(i5) > i) {
-                    i2 = this.c;
-                    i3 = this.e;
-                    return i2 + i3;
-                }
-                int i6 = this.d;
-                int i7 = this.e;
-                while (i6 < i7) {
-                    int i8 = (i6 + i7) >>> 1;
-                    if (a(i8) <= i) {
-                        i7 = i8;
-                    } else {
-                        i6 = i8 + 1;
-                    }
-                }
-                return this.c + i6;
-            }
-        }
-        i2 = this.c;
-        i3 = this.e;
-        return i2 + i3;
+    public static msb valueOf(String str) {
+        return (msb) Enum.valueOf(msb.class, str);
+    }
+
+    public static msb[] values() {
+        return (msb[]) d.clone();
     }
 }

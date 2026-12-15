@@ -1,153 +1,72 @@
 // default package
 
-import android.view.TextureView;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class oz8 implements um8, jm0 {
-    public final /* synthetic */ ProfileActivity a;
+public final class oz8 extends ym8 {
+    public final /* synthetic */ ProfileActivity T;
 
-    public /* synthetic */ oz8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oz8(ProfileActivity profileActivity, ViewGroup viewGroup, ViewGroup viewGroup2) {
+        super(viewGroup, viewGroup2);
+        this.T = profileActivity;
     }
 
-    @Override // jm0
-    public final int A0() {
-        bva bvaVar;
-        bva bvaVar2;
-        jm0 a = a();
-        if (a == null) {
-            return 0;
+    @Override // ym8
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        if (f > 0.0f) {
+            RectF rectF = bm.P;
+            ProfileActivity profileActivity = this.T;
+            rectF.set(0.0f, 0.0f, profileActivity.o0.getMeasuredWidth(), bm.M(30.0f) + profileActivity.o0.getMeasuredHeight());
+            canvas.saveLayerAlpha(rectF, (int) (255.0f * f), 31);
+            profileActivity.Z.draw(canvas);
+            canvas.save();
+            aVar = ((e) profileActivity).actionBar;
+            float x = aVar.getX();
+            aVar2 = ((e) profileActivity).actionBar;
+            canvas.translate(x, aVar2.getY());
+            aVar3 = ((e) profileActivity).actionBar;
+            aVar3.draw(canvas);
+            canvas.restore();
+            hb9 hb9Var = profileActivity.s;
+            if (hb9Var != null && hb9Var.getVisibility() == 0 && profileActivity.s.getAlpha() > 0.0f) {
+                canvas.save();
+                float f6 = (f * 0.5f) + 0.5f;
+                canvas.scale(f6, f6, (profileActivity.s.getMeasuredWidth() / 2.0f) + profileActivity.s.getX(), (profileActivity.s.getMeasuredHeight() / 2.0f) + profileActivity.s.getY());
+                canvas.translate(profileActivity.s.getX(), profileActivity.s.getY());
+                profileActivity.s.draw(canvas);
+                canvas.restore();
+            }
+            canvas.restore();
         }
-        ProfileActivity profileActivity = this.a;
-        bvaVar = ((e) profileActivity).simpleActionBar;
-        if (bvaVar == null) {
-            return 0;
-        }
-        bvaVar2 = ((e) profileActivity).simpleActionBar;
-        if (bvaVar2.A0) {
-            return a.A0();
-        }
-        return 0;
     }
 
-    @Override // jm0
-    public final float J0() {
-        jm0 a = a();
-        if (a != null) {
-            return a.J0();
+    @Override // ym8
+    public final void f() {
+        super.f();
+        ProfileActivity profileActivity = this.T;
+        profileActivity.fragmentView.invalidate();
+        for (int i = 0; i < profileActivity.o0.getChildCount(); i++) {
+            profileActivity.o0.getChildAt(i).invalidate();
         }
-        return -1.0f;
+        hb9 hb9Var = profileActivity.s;
+        if (hb9Var != null) {
+            hb9Var.invalidate();
+        }
     }
 
-    @Override // jm0
-    public final float K0() {
-        jm0 a = a();
-        if (a != null) {
-            return a.K0();
-        }
-        return -1.0f;
-    }
-
-    @Override // jm0
-    public final int K1() {
-        jm0 a = a();
-        return a != null ? a.K1() : cyb.u0(cyb.A8, this.a.A0);
-    }
-
-    @Override // jm0
-    public final int M() {
-        bva bvaVar;
-        bva bvaVar2;
-        jm0 a = a();
-        if (a == null) {
-            return 0;
-        }
-        ProfileActivity profileActivity = this.a;
-        bvaVar = ((e) profileActivity).simpleActionBar;
-        if (bvaVar == null) {
-            return 0;
-        }
-        bvaVar2 = ((e) profileActivity).simpleActionBar;
-        if (bvaVar2.A0) {
-            return a.M();
-        }
-        return 0;
-    }
-
-    public final jm0 a() {
-        bva bvaVar;
-        bva bvaVar2;
-        ProfileActivity profileActivity = this.a;
-        bvaVar = ((e) profileActivity).simpleActionBar;
-        if (bvaVar == null) {
-            return null;
-        }
-        bvaVar2 = ((e) profileActivity).simpleActionBar;
-        return bvaVar2.getMenuGlassColorProvider();
-    }
-
-    @Override // jm0
-    public final float c1() {
-        jm0 a = a();
-        if (a != null) {
-            return a.c1();
-        }
-        return 0.0f;
-    }
-
-    @Override // jm0
-    public final int g1() {
-        jm0 a = a();
-        if (a != null) {
-            return a.g1();
-        }
-        return 0;
-    }
-
-    @Override // um8
-    public final void h(ab7 ab7Var) {
-        ProfileActivity profileActivity = this.a;
-        profileActivity.a.O0(true);
-        wy8 wy8Var = profileActivity.O;
-        if (wy8Var != null && wy8Var.getCurrentListView() != null) {
-            profileActivity.O.getCurrentListView().O0(true);
-        }
-        profileActivity.d1.setBackgroundColor(hp2.f(0.1f, profileActivity.f2(profileActivity.Z4.f), cyb.u0(cyb.U6, profileActivity.A0)));
-    }
-
-    @Override // jm0
-    public final int h1() {
-        jm0 a = a();
-        if (a != null) {
-            return a.h1();
-        }
-        return 0;
-    }
-
-    @Override // jm0
-    public final int j0() {
-        jm0 a = a();
-        if (a != null) {
-            return a.j0();
-        }
-        return 0;
-    }
-
-    @Override // um8
-    public final TextureView m0() {
-        return null;
-    }
-
-    @Override // um8
-    public final void w0(ab7 ab7Var) {
-        b29 b29Var = this.a.n0;
-        if (b29Var == null || !b29Var.a) {
-            return;
-        }
-        b29Var.L.e(true, 0.0f);
-        b29Var.invalidate();
+    @Override // ym8
+    public final boolean j(ViewGroup viewGroup, ImageReceiver imageReceiver) {
+        return super.j(viewGroup, imageReceiver) && this.T.a.getScrollState() != 1;
     }
 }

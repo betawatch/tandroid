@@ -1,73 +1,110 @@
 // default package
 
-import android.graphics.Color;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class h15 implements jm0 {
-    public float a;
-    public final Object b;
+public final class h15 extends FrameLayout {
+    public final /* synthetic */ byte a = 0;
+    public float b;
+    public final KeyEvent.Callback c;
 
-    public h15(xm0 xm0Var) {
-        this.a = 1.0f;
-        this.b = xm0Var;
+    public h15(Context context, LinearLayout linearLayout) {
+        super(context);
+        this.b = 1.0f;
+        this.c = linearLayout;
+        addView(linearLayout);
     }
 
-    @Override // jm0
-    public final int A0() {
-        xm0 xm0Var = (xm0) this.b;
-        return xm0Var.a(xm0Var.d);
+    public final void a(float f) {
+        this.b = f;
+        setAlpha(Math.max(0.0f, Math.min(1.0f, (Math.max(0.0f, Math.min(1.0f, f)) - 0.15f) / 0.7f)));
+        requestLayout();
+        invalidate();
     }
 
-    @Override // jm0
-    public final float J0() {
-        return ((xm0) this.b).r;
-    }
-
-    @Override // jm0
-    public final float K0() {
-        return ((xm0) this.b).n;
-    }
-
-    @Override // jm0
-    public final int K1() {
-        xm0 xm0Var = (xm0) this.b;
-        return xm0Var.a(xm0Var.e);
-    }
-
-    @Override // jm0
-    public final int M() {
-        xm0 xm0Var = (xm0) this.b;
-        return xm0Var.a(xm0Var.c);
-    }
-
-    @Override // jm0
-    public final float c1() {
-        return 0.0f;
-    }
-
-    @Override // jm0
-    public final int g1() {
-        return 0;
-    }
-
-    @Override // jm0
-    public final int h1() {
-        xm0 xm0Var = (xm0) this.b;
-        int a = xm0Var.a(xm0Var.b);
-        if (this.a >= 1.0f) {
-            return a;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 0:
+                float f = this.b;
+                if (f >= 1.0f) {
+                    return super.drawChild(canvas, view, j);
+                }
+                float max = Math.max(0.01f, f);
+                canvas.save();
+                canvas.scale(max, max, view.getLeft(), getHeight() / 2.0f);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
         }
-        return hp2.o(a, Math.round(Math.max(0.0f, this.a) * Color.alpha(a)));
     }
 
-    @Override // jm0
-    public final int j0() {
-        return 0;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 1:
+                super.onAttachedToWindow();
+                e41.a(((ccb) this.c).c, new dz(this, (byte) 21));
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
+        }
     }
 
-    public h15(jq5 jq5Var, float f) {
-        this.b = jq5Var;
-        this.a = f;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 1:
+                super.onDetachedFromWindow();
+                e41.h(((ccb) this.c).c);
+                break;
+            default:
+                super.onDetachedFromWindow();
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                int round = Math.round(bm.M(4.0f) * this.b);
+                LinearLayout linearLayout = (LinearLayout) this.c;
+                linearLayout.layout(round, 0, linearLayout.getMeasuredWidth() + round, linearLayout.getMeasuredHeight());
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                ((LinearLayout) this.c).measure(0, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+                setMeasuredDimension(Math.round((bm.M(4.0f) + r3.getMeasuredWidth()) * this.b), View.MeasureSpec.getSize(i2));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h15(ccb ccbVar, Context context, float f) {
+        super(context);
+        this.c = ccbVar;
+        this.b = f;
     }
 }

@@ -2,7 +2,7 @@
 
 import com.google.android.gms.tasks.OnFailureListener;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class sc1 implements OnFailureListener {
     public final /* synthetic */ byte a;
@@ -20,7 +20,7 @@ public final /* synthetic */ class sc1 implements OnFailureListener {
         uc1 uc1Var = this.b;
         switch (b) {
             case 0:
-                bg4.e("CaptchaController: getTasksClient failure", exc);
+                cg4.e("CaptchaController: getTasksClient failure", exc);
                 StringBuilder sb = new StringBuilder("RECAPTCHA_FAILED_GETCLIENT_EXCEPTION_");
                 if (exc == null) {
                     str = "NULL";
@@ -31,7 +31,7 @@ public final /* synthetic */ class sc1 implements OnFailureListener {
                 uc1Var.a(sb.toString());
                 break;
             default:
-                bg4.e("CaptchaController: executeTask failure", exc);
+                cg4.e("CaptchaController: executeTask failure", exc);
                 StringBuilder sb2 = new StringBuilder("RECAPTCHA_FAILED_TASK_EXCEPTION_");
                 if (exc == null) {
                     str = "NULL";

@@ -1,127 +1,77 @@
 // default package
 
-import android.content.Context;
-import android.content.ContextWrapper;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.WindowManager;
-import android.widget.AdapterView;
-import androidx.appcompat.view.menu.ExpandedMenuView;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class ce6 implements e97, AdapterView.OnItemClickListener {
-    public Context a;
-    public LayoutInflater b;
-    public k87 c;
-    public ExpandedMenuView d;
-    public d97 e;
-    public be6 f;
+public final class ce6 extends BaseAdapter {
+    public int a = -1;
+    public final /* synthetic */ de6 b;
 
-    public ce6(ContextWrapper contextWrapper) {
-        this.a = contextWrapper;
-        this.b = LayoutInflater.from(contextWrapper);
+    public ce6(de6 de6Var) {
+        this.b = de6Var;
+        a();
     }
 
-    @Override // e97
-    public final boolean b(bob bobVar) {
-        boolean hasVisibleItems = bobVar.hasVisibleItems();
-        Context context = bobVar.a;
-        if (!hasVisibleItems) {
-            return false;
-        }
-        l87 l87Var = new l87();
-        l87Var.a = bobVar;
-        qd qdVar = new qd(context, (byte) 0);
-        bd bdVar = (bd) qdVar.c;
-        ce6 ce6Var = new ce6(bdVar.a);
-        l87Var.c = ce6Var;
-        ce6Var.e = l87Var;
-        bobVar.b(ce6Var, context);
-        ce6 ce6Var2 = l87Var.c;
-        be6 be6Var = ce6Var2.f;
-        if (be6Var == null) {
-            be6Var = new be6(ce6Var2);
-            ce6Var2.f = be6Var;
-        }
-        bdVar.i = be6Var;
-        bdVar.j = l87Var;
-        View view = bobVar.o;
-        if (view != null) {
-            bdVar.e = view;
-        } else {
-            bdVar.c = bobVar.n;
-            bdVar.d = bobVar.m;
-        }
-        bdVar.h = l87Var;
-        ee Z = qdVar.Z();
-        l87Var.b = Z;
-        Z.setOnDismissListener(l87Var);
-        WindowManager.LayoutParams attributes = l87Var.b.getWindow().getAttributes();
-        attributes.type = 1003;
-        attributes.flags |= 131072;
-        l87Var.b.show();
-        d97 d97Var = this.e;
-        if (d97Var == null) {
-            return true;
-        }
-        d97Var.I(bobVar);
-        return true;
-    }
-
-    @Override // e97
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // e97
-    public final void e(k87 k87Var, boolean z) {
-        d97 d97Var = this.e;
-        if (d97Var != null) {
-            d97Var.e(k87Var, z);
-        }
-    }
-
-    @Override // e97
-    public final boolean g(o87 o87Var) {
-        return false;
-    }
-
-    @Override // e97
-    public final void h(d97 d97Var) {
-        throw null;
-    }
-
-    @Override // e97
-    public final boolean i(o87 o87Var) {
-        return false;
-    }
-
-    @Override // e97
-    public final void j() {
-        be6 be6Var = this.f;
-        if (be6Var != null) {
-            be6Var.notifyDataSetChanged();
-        }
-    }
-
-    @Override // e97
-    public final void k(Context context, k87 k87Var) {
-        if (this.a != null) {
-            this.a = context;
-            if (this.b == null) {
-                this.b = LayoutInflater.from(context);
+    public final void a() {
+        l87 l87Var = this.b.c;
+        p87 p87Var = l87Var.v;
+        if (p87Var != null) {
+            l87Var.i();
+            ArrayList arrayList = l87Var.j;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                if (((p87) arrayList.get(i)) == p87Var) {
+                    this.a = i;
+                    return;
+                }
             }
         }
-        this.c = k87Var;
-        be6 be6Var = this.f;
-        if (be6Var != null) {
-            be6Var.notifyDataSetChanged();
-        }
+        this.a = -1;
     }
 
-    @Override // android.widget.AdapterView.OnItemClickListener
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        this.c.q(this.f.getItem(i), this, 0);
+    @Override // android.widget.Adapter
+    /* renamed from: b, reason: merged with bridge method [inline-methods] */
+    public final p87 getItem(int i) {
+        l87 l87Var = this.b.c;
+        l87Var.i();
+        ArrayList arrayList = l87Var.j;
+        int i2 = this.a;
+        if (i2 >= 0 && i >= i2) {
+            i++;
+        }
+        return (p87) arrayList.get(i);
+    }
+
+    @Override // android.widget.Adapter
+    public final int getCount() {
+        l87 l87Var = this.b.c;
+        l87Var.i();
+        int size = l87Var.j.size();
+        return this.a < 0 ? size : size - 1;
+    }
+
+    @Override // android.widget.Adapter
+    public final long getItemId(int i) {
+        return i;
+    }
+
+    @Override // android.widget.Adapter
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        if (view == null) {
+            view = this.b.b.inflate(R.layout.abc_list_menu_item_layout, viewGroup, false);
+        }
+        ((h97) view).a(getItem(i));
+        return view;
+    }
+
+    @Override // android.widget.BaseAdapter
+    public final void notifyDataSetChanged() {
+        a();
+        super.notifyDataSetChanged();
     }
 }

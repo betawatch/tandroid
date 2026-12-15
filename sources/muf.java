@@ -1,210 +1,64 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.RandomAccess;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class muf extends btf implements RandomAccess, ouf, fwf {
-    public static final muf d = new muf(new int[0], 0, false);
-    public int[] b;
-    public int c;
+public abstract class muf implements Cloneable {
+    public final nuf a;
+    public nuf b;
 
-    public muf(int[] iArr, int i, boolean z) {
-        super(z);
-        this.b = iArr;
-        this.c = i;
+    public muf(nuf nufVar) {
+        this.a = nufVar;
+        if (nufVar.g()) {
+            hi6.j("Default instance must be immutable.");
+            throw null;
+        }
+        this.b = (nuf) nufVar.h(4, null);
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        int i2;
-        int intValue = ((Integer) obj).intValue();
-        h();
-        if (i < 0 || i > (i2 = this.c)) {
-            vu3.g(o40.i(i, this.c, "Index:", ", Size:"));
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0029, code lost:
+    
+        if (r2 != false) goto L10;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final nuf a() {
+        nuf b = b();
+        byte byteValue = ((Byte) b.h(1, null)).byteValue();
+        if (byteValue != 1) {
+            if (byteValue != 0) {
+                boolean f = iwf.c.a(b.getClass()).f(b);
+                b.h(2, true == f ? b : null);
+            }
+            throw new ks2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+        }
+        return b;
+    }
+
+    public final nuf b() {
+        boolean g = this.b.g();
+        nuf nufVar = this.b;
+        if (!g) {
+            return nufVar;
+        }
+        nufVar.getClass();
+        iwf.c.a(nufVar.getClass()).a(nufVar);
+        nufVar.d();
+        return this.b;
+    }
+
+    public final void c() {
+        if (this.b.g()) {
             return;
         }
-        int i3 = i + 1;
-        int[] iArr = this.b;
-        if (i2 < iArr.length) {
-            System.arraycopy(iArr, i, iArr, i3, i2 - i);
-        } else {
-            int[] iArr2 = new int[d37.y(i2, 3, 2, 1)];
-            System.arraycopy(iArr, 0, iArr2, 0, i);
-            System.arraycopy(this.b, i, iArr2, i3, this.c - i);
-            this.b = iArr2;
-        }
-        this.b[i] = intValue;
-        this.c++;
-        ((AbstractList) this).modCount++;
+        nuf nufVar = (nuf) this.a.h(4, null);
+        iwf.c.a(nufVar.getClass()).c(nufVar, this.b);
+        this.b = nufVar;
     }
 
-    @Override // btf, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean addAll(Collection collection) {
-        h();
-        Charset charset = uuf.a;
-        collection.getClass();
-        if (!(collection instanceof muf)) {
-            return super.addAll(collection);
-        }
-        muf mufVar = (muf) collection;
-        int i = mufVar.c;
-        if (i == 0) {
-            return false;
-        }
-        int i2 = this.c;
-        if (ConnectionsManager.DEFAULT_DATACENTER_ID - i2 < i) {
-            throw new OutOfMemoryError();
-        }
-        int i3 = i2 + i;
-        int[] iArr = this.b;
-        if (i3 > iArr.length) {
-            iArr = Arrays.copyOf(iArr, i3);
-            this.b = iArr;
-        }
-        System.arraycopy(mufVar.b, 0, iArr, this.c, mufVar.c);
-        this.c = i3;
-        ((AbstractList) this).modCount++;
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) != -1;
-    }
-
-    @Override // btf, java.util.AbstractList, java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof muf)) {
-            return super.equals(obj);
-        }
-        muf mufVar = (muf) obj;
-        if (this.c != mufVar.c) {
-            return false;
-        }
-        int[] iArr = mufVar.b;
-        for (int i = 0; i < this.c; i++) {
-            if (this.b[i] != iArr[i]) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ Object get(int i) {
-        i(i);
-        return Integer.valueOf(this.b[i]);
-    }
-
-    @Override // btf, java.util.AbstractList, java.util.Collection, java.util.List
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.c; i2++) {
-            i = (i * 31) + this.b[i2];
-        }
-        return i;
-    }
-
-    public final void i(int i) {
-        if (i < 0 || i >= this.c) {
-            vu3.g(o40.i(i, this.c, "Index:", ", Size:"));
-        }
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final int indexOf(Object obj) {
-        if (!(obj instanceof Integer)) {
-            return -1;
-        }
-        int intValue = ((Integer) obj).intValue();
-        int i = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (this.b[i2] == intValue) {
-                return i2;
-            }
-        }
-        return -1;
-    }
-
-    @Override // btf, java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object remove(int i) {
-        h();
-        i(i);
-        int[] iArr = this.b;
-        int i2 = iArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(iArr, i + 1, iArr, i, (r2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return Integer.valueOf(i2);
-    }
-
-    @Override // java.util.AbstractList
-    public final void removeRange(int i, int i2) {
-        h();
-        if (i2 < i) {
-            vu3.g("toIndex < fromIndex");
-            return;
-        }
-        int[] iArr = this.b;
-        System.arraycopy(iArr, i2, iArr, i, this.c - i2);
-        this.c -= i2 - i;
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object set(int i, Object obj) {
-        int intValue = ((Integer) obj).intValue();
-        h();
-        i(i);
-        int[] iArr = this.b;
-        int i2 = iArr[i];
-        iArr[i] = intValue;
-        return Integer.valueOf(i2);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c;
-    }
-
-    @Override // tuf
-    public final tuf zzg(int i) {
-        if (i >= this.c) {
-            return new muf(Arrays.copyOf(this.b, i), this.c, true);
-        }
-        id8.h();
-        return null;
-    }
-
-    public final void zzh(int i) {
-        h();
-        int i2 = this.c;
-        int[] iArr = this.b;
-        if (i2 == iArr.length) {
-            int[] iArr2 = new int[d37.y(i2, 3, 2, 1)];
-            System.arraycopy(iArr, 0, iArr2, 0, i2);
-            this.b = iArr2;
-            iArr = iArr2;
-        }
-        int i3 = this.c;
-        this.c = i3 + 1;
-        iArr[i3] = i;
-    }
-
-    @Override // btf, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
-        zzh(((Integer) obj).intValue());
-        return true;
+    public final Object clone() {
+        muf mufVar = (muf) this.a.h(5, null);
+        mufVar.b = b();
+        return mufVar;
     }
 }

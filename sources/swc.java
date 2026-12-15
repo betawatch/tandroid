@@ -1,32 +1,26 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class swc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ twc b;
+public final class swc extends hxb {
+    public final /* synthetic */ twc M;
 
-    public /* synthetic */ swc(twc twcVar, byte b) {
-        this.a = b;
-        this.b = twcVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public swc(twc twcVar, Context context) {
+        super(context);
+        this.M = twcVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        twc twcVar = this.b;
-        switch (b) {
-            case 0:
-                twcVar.getClass();
-                twcVar.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                twcVar.a(twcVar.S, twcVar.T);
-                break;
-            default:
-                twcVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                twcVar.invalidate();
-                break;
-        }
+    @Override // hxb, org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        super.onFirstFrameRendered();
+        this.M.b();
+    }
+
+    @Override // android.view.TextureView, android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
     }
 }

@@ -1,187 +1,220 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.PorterDuff;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class e4d extends e {
-    public final ArrayList a;
-    public ScrollView b;
-    public ImageView c;
-    public LinearLayout d;
-    public o61 e;
-    public Runnable f;
-    public boolean h;
+public final class e4d extends FrameLayout {
+    public boolean E;
+    public boolean F;
+    public final View a;
+    public final EditTextBoldCursor b;
+    public final View c;
+    public final ayb d;
+    public final vzc e;
+    public final vzc f;
+    public final Paint h;
+    public final TextPaint n;
+    public final RectF r;
+    public ValueAnimator s;
+    public float w;
+    public float x;
+    public rm0 y;
 
-    public e4d() {
-        super(null);
-        this.a = new ArrayList();
+    public e4d(Context context, View view, ayb aybVar, vzc vzcVar, vzc vzcVar2, vzc vzcVar3) {
+        super(context);
+        byte b = 1;
+        this.h = new Paint(1);
+        this.n = new TextPaint(1);
+        this.r = new RectF();
+        this.x = 1.0f;
+        this.a = view;
+        this.d = aybVar;
+        this.e = vzcVar;
+        this.f = vzcVar3;
+        setWillNotDraw(false);
+        addView(view, j3f.e(-2, 40, 51));
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.b = editTextBoldCursor;
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setTextSize(15.0f);
+        int i = eyb.A6;
+        gzb.X(editTextBoldCursor, i, aybVar);
+        gzb.D(editTextBoldCursor, eyb.B6, aybVar);
+        gzb.l(editTextBoldCursor, 30, i, aybVar);
+        editTextBoldCursor.setHint(ii6.M0(2131742559, null));
+        editTextBoldCursor.setBackground(null);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setGravity(16);
+        editTextBoldCursor.setImeOptions(3);
+        editTextBoldCursor.setVisibility(4);
+        editTextBoldCursor.setEnabled(false);
+        editTextBoldCursor.setOnEditorActionListener(new emc(this, b));
+        editTextBoldCursor.addTextChangedListener(new qm6(vzcVar2, (byte) 27));
+        addView(editTextBoldCursor, j3f.d(-1, 40.0f, 48, 40.0f, 0.0f, 44.0f, 0.0f));
+        View view2 = new View(context);
+        this.c = view2;
+        view2.setContentDescription(ii6.M0(2131745476, null));
+        int i2 = eyb.c6;
+        Drawable c0 = eyb.c0(eyb.u0(i2, aybVar), 1, -1);
+        czb M = gzb.M(i2);
+        view2.setBackground(c0);
+        gzb.j(view2, c0, null, M, aybVar);
+        view2.setOnClickListener(new n2d(this, b));
+        addView(view2, j3f.e(40, 40, 53));
     }
 
-    public final void a0() {
-        ArrayList arrayList = this.a;
-        if (arrayList.size() == 12 || arrayList.size() == 24) {
-            p5d p5dVar = new p5d(arrayList, new z2d(this, (byte) 2));
-            p5dVar.setCurrentAccount(this.currentAccount);
-            presentFragment(p5dVar);
+    public static float c(float f, float f2, float f3) {
+        float max = Math.max(0.0f, Math.min(1.0f, (f3 - f) / (f2 - f)));
+        return l4c.z(max, 2.0f, 3.0f, max * max);
+    }
+
+    public final void a() {
+        if (this.E) {
+            this.F = true;
+            EditTextBoldCursor editTextBoldCursor = this.b;
+            bm.w1(editTextBoldCursor);
+            editTextBoldCursor.clearFocus();
         }
     }
 
-    public final void b0() {
-        LinearLayout linearLayout = this.d;
-        if (linearLayout != null) {
-            linearLayout.removeAllViews();
-            Context context = this.d.getContext();
-            ArrayList arrayList = this.a;
-            boolean z = true;
-            int size = (arrayList.size() + 1) / 2;
-            this.d.addView(x3d.k0(0, size, this.resourceProvider, context, arrayList), h3f.p(0, -2, 1.0f, 48));
-            this.d.addView(new View(context), h3f.o(10, 0));
-            this.d.addView(x3d.k0(size, arrayList.size(), this.resourceProvider, context, arrayList), h3f.p(0, -2, 1.0f, 48));
-            o61 o61Var = this.e;
-            if (o61Var != null) {
-                if (arrayList.size() != 12 && arrayList.size() != 24) {
-                    z = false;
-                }
-                o61Var.setEnabled(z);
+    public final void b(boolean z) {
+        if (this.E == z) {
+            return;
+        }
+        this.E = z;
+        this.F = false;
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            this.s = null;
+            valueAnimator.cancel();
+        }
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        editTextBoldCursor.setEnabled(z);
+        editTextBoldCursor.setVisibility(0);
+        this.c.setContentDescription(ii6.M0(z ? 2131752000 : 2131745476, null));
+        if (!z) {
+            bm.w1(editTextBoldCursor);
+            editTextBoldCursor.clearFocus();
+            editTextBoldCursor.setText("");
+        }
+        this.e.a(Boolean.valueOf(z));
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.w, z ? 1.0f : 0.0f);
+        this.s = ofFloat;
+        ofFloat.setDuration(z ? 380L : 300L);
+        this.s.setInterpolator(f73.h);
+        this.a.setVisibility(0);
+        this.s.addUpdateListener(new wjb(this, (byte) 29));
+        this.s.addListener(new cxc(this, (byte) 8));
+        this.s.start();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            this.s = null;
+            valueAnimator.cancel();
+        }
+        float f = this.E ? 1.0f : 0.0f;
+        this.w = f;
+        this.f.a(Float.valueOf(f));
+        float f2 = this.E ? 0.0f : 1.0f;
+        View view = this.a;
+        view.setAlpha(f2);
+        view.setScaleX(this.E ? 0.94f : 1.0f);
+        view.setVisibility(this.E ? 4 : 0);
+        float f3 = this.E ? 1.0f : 0.0f;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        editTextBoldCursor.setAlpha(f3);
+        editTextBoldCursor.setTranslationX(0.0f);
+        editTextBoldCursor.setVisibility(this.E ? 0 : 4);
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float max = Math.max(this.x, this.w);
+        if (max > 0.0f) {
+            if (max < 1.0f) {
+                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), Math.round(max * 255.0f));
+                float f = (max * 0.2f) + 0.8f;
+                float M = bm.M(40.0f) / 2.0f;
+                canvas.scale(f, f, getWidth() - M, M);
+            }
+            float M2 = bm.M(40.0f);
+            float f2 = M2 / 2.0f;
+            float width = getWidth() - f2;
+            float width2 = (1.0f - this.w) * (getWidth() - M2);
+            float width3 = getWidth();
+            RectF rectF = this.r;
+            rectF.set(width2, 0.0f, width3, M2);
+            rm0 rm0Var = this.y;
+            ayb aybVar = this.d;
+            Paint paint = this.h;
+            if (rm0Var != null) {
+                rm0Var.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+                this.y.draw(canvas);
+            } else {
+                paint.setStyle(Paint.Style.FILL);
+                paint.setColor(eyb.u0(eyb.X5, aybVar));
+                canvas.drawRoundRect(rectF, f2, f2, paint);
+            }
+            paint.setColor(eyb.u0(eyb.A6, aybVar));
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(bm.M(1.9f));
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            float c = c(0.08f, 0.85f, this.w);
+            float f3 = 1.0f - c;
+            float M3 = bm.M(6.0f) * f3;
+            if (M3 > 0.3f) {
+                canvas.drawCircle(width - (bm.M(1.5f) * f3), f2 - (bm.M(1.5f) * f3), M3, paint);
+            }
+            float M4 = (bm.M(2.6f) * f3) - (bm.M(5.0f) * c);
+            float M5 = (bm.M(5.0f) * c) + (bm.M(6.5f) * f3);
+            canvas.drawLine(width + M4, M4 + f2, width + M5, M5 + f2, paint);
+            float M6 = bm.M(5.0f) * c;
+            if (M6 > 0.3f) {
+                canvas.drawLine(width + M6, f2 - M6, width - M6, f2 + M6, paint);
+            }
+            paint.setAlpha(Math.round(c(0.3f, 0.9f, this.w) * 255.0f));
+            float d = ((1.0f - this.w) * o40.d(80.0f, getWidth(), 0)) + bm.M(22.0f);
+            canvas.drawCircle(d - bm.M(1.0f), f2 - bm.M(1.0f), bm.M(5.0f), paint);
+            canvas.drawLine(bm.M(3.0f) + d, bm.M(3.0f) + f2, d + bm.M(7.0f), f2 + bm.M(7.0f), paint);
+            paint.setAlpha(sv7.d4);
+            if (max < 1.0f) {
+                canvas.restore();
             }
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        final byte b = 0;
-        this.actionBar.setAddToContainer(false);
-        this.actionBar.setOccupyStatusBar(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        ezb.h(cyb.X5, this.resourceProvider, frameLayout);
-        this.fragmentView = frameLayout;
-        ScrollView scrollView = new ScrollView(context);
-        this.b = scrollView;
-        final byte b2 = 1;
-        scrollView.setFillViewport(true);
-        this.b.setVerticalScrollBarEnabled(false);
-        this.b.setClipToPadding(false);
-        this.b.setPadding(0, bm.M(96.0f), 0, 0);
-        frameLayout.addView(this.b, h3f.c(-1.0f, -1));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(bm.M(36.0f), 0, bm.M(36.0f), bm.M(24.0f));
-        linearLayout.setClipToPadding(false);
-        this.b.addView(linearLayout, new FrameLayout.LayoutParams(-1, -2));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        ImageView imageView2 = this.c;
-        int i = cyb.A6;
-        ezb.s(imageView2, i, this.resourceProvider, PorterDuff.Mode.SRC_IN);
-        this.c.setImageResource(R.drawable.ic_ab_close);
-        ImageView imageView3 = this.c;
-        int i2 = cyb.c6;
-        ezb.R(imageView3, cyb.c0(cyb.u0(i2, this.resourceProvider), 3, -1), null, ezb.M(i2), this.resourceProvider);
-        this.c.setOnClickListener(new View.OnClickListener(this) { // from class: d4d
-            public final /* synthetic */ e4d b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                e4d e4dVar = this.b;
-                switch (b3) {
-                    case 0:
-                        e4dVar.finishFragment();
-                        break;
-                    default:
-                        e4dVar.a0();
-                        break;
-                }
-            }
-        });
-        frameLayout.addView(this.c, h3f.d(48, 48.0f, 51, 4.0f, 12.0f, 0.0f, 0.0f));
-        mf0 mf0Var = new mf0(context);
-        mf0Var.setAspectFit(true);
-        mf0Var.getImageReceiver().d = bm.u0();
-        py6.d0(bm.u0()).f2(mf0Var, "RestrictedEmoji", "📝", "100_100");
-        mf0Var.getImageReceiver().N(1);
-        linearLayout.addView(mf0Var, h3f.t(100, 100, 1, 0, 0, 0, 12));
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 20.0f);
-        textView.setTypeface(bm.o());
-        textView.setGravity(1);
-        ezb.X(textView, i, this.resourceProvider);
-        textView.setText(hi6.M0(this.h ? 2131742699 : 2131742622, null));
-        TextView m = ct8.m(linearLayout, textView, h3f.t(-1, -2, 1, 32, 0, 32, 10), context);
-        m.setTextSize(1, 14.0f);
-        m.setGravity(1);
-        ezb.X(m, cyb.t6, this.resourceProvider);
-        m.setText(hi6.M0(this.h ? 2131742698 : 2131742621, null));
-        linearLayout.addView(m, h3f.t(-1, -2, 1, 32, 0, 32, 8));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        this.d = linearLayout2;
-        linearLayout2.setOrientation(0);
-        this.d.setGravity(1);
-        linearLayout.addView(this.d, h3f.t(-1, -2, 1, 4, 24, 4, 0));
-        linearLayout.addView(new View(context), h3f.l(1.0f, -1, 0));
-        o61 o61Var = new o61(this.resourceProvider, context, true);
-        this.e = o61Var;
-        o61Var.f();
-        this.e.setText(hi6.M0(2131742707, null));
-        this.e.setOnClickListener(new View.OnClickListener(this) { // from class: d4d
-            public final /* synthetic */ e4d b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                e4d e4dVar = this.b;
-                switch (b3) {
-                    case 0:
-                        e4dVar.finishFragment();
-                        break;
-                    default:
-                        e4dVar.a0();
-                        break;
-                }
-            }
-        });
-        linearLayout.addView(this.e, h3f.t(-1, 48, 1, 0, 24, 0, 0));
-        b0();
-        return this.fragmentView;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        float M = bm.M(14.0f);
+        TextPaint textPaint = this.n;
+        textPaint.setTextSize(M);
+        textPaint.setTypeface(bm.o());
+        int M2 = bm.M(62.0f) + ((int) Math.ceil(textPaint.measureText(ii6.M0(2131742453, null)))) + ((int) Math.ceil(textPaint.measureText(ii6.M0(2131742723, null))));
+        int size = View.MeasureSpec.getSize(i);
+        int min = Math.min(M2, Math.max(0, size - bm.M(48.0f)));
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.a.getLayoutParams();
+        layoutParams.width = min;
+        layoutParams.leftMargin = Math.max(0, Math.min((size - min) / 2, (size - bm.M(48.0f)) - min));
+        super.onMeasure(i, i2);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onInsets(int i, int i2, int i3, int i4) {
-        ScrollView scrollView = this.b;
-        if (scrollView != null) {
-            scrollView.setPadding(i, bm.M(96.0f) + i2, i3, i4);
-        }
-        ImageView imageView = this.c;
-        if (imageView != null) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) imageView.getLayoutParams();
-            layoutParams.leftMargin = bm.M(4.0f) + i;
-            layoutParams.topMargin = bm.M(12.0f) + i2;
-            this.c.setLayoutParams(layoutParams);
-        }
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.y || super.verifyDrawable(drawable);
     }
 }

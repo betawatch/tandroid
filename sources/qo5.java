@@ -1,56 +1,25 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Map;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class qo5 extends so5 {
-    public final qo5 e;
-    public ArrayList f;
+public final class qo5 extends gw5 {
+    public static final Pattern e = Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>]|<!---->|<!--(?:-?[^>-])(?:-?[^-])*-->|[<][?].*?[?][>]|<![A-Z]+\\s+[^>]*>|<!\\[CDATA\\[[\\s\\S]*?\\]\\]>)", 2);
 
-    public qo5(String str, int i, Map map, qo5 qo5Var) {
-        super(i, str, map);
-        this.e = qo5Var;
-    }
-
-    @Override // so5
-    public final Map a() {
-        return this.c;
-    }
-
-    public final void b(int i) {
-        if (this.d > -1) {
-            return;
+    @Override // gw5
+    public final sp6 b() {
+        String a = a(e);
+        if (a == null) {
+            return null;
         }
-        this.d = i;
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                ((qo5) obj).b(i);
-            }
-        }
+        im2 im2Var = new im2((byte) 1);
+        im2Var.h = a;
+        return im2Var;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("BlockImpl{name='");
-        sb.append(this.a);
-        sb.append("', start=");
-        sb.append(this.b);
-        sb.append(", end=");
-        sb.append(this.d);
-        sb.append(", attributes=");
-        sb.append(this.c);
-        sb.append(", parent=");
-        qo5 qo5Var = this.e;
-        sb.append(qo5Var != null ? qo5Var.a : null);
-        sb.append(", children=");
-        sb.append(this.f);
-        sb.append('}');
-        return sb.toString();
+    @Override // gw5
+    public final char c() {
+        return '<';
     }
 }

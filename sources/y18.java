@@ -1,42 +1,62 @@
 // default package
 
+import android.view.View;
+import android.widget.TextView;
 import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y18 implements Runnable {
+public final /* synthetic */ class y18 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ a28 b;
+    public final /* synthetic */ b28 b;
 
-    public /* synthetic */ y18(a28 a28Var, byte b) {
+    public /* synthetic */ y18(b28 b28Var, byte b) {
         this.a = b;
-        this.b = a28Var;
+        this.b = b28Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        a28 a28Var = this.b;
+        b28 b28Var = this.b;
         switch (b) {
             case 0:
-                EditTextBoldCursor editTextBoldCursor = a28Var.n1;
-                editTextBoldCursor.requestFocus();
-                bm.H3(editTextBoldCursor);
+                TextView textView = b28Var.q1;
+                t06 I = t06.I(b28Var.c, b28Var.H0, textView);
+                int[] iArr = b28.v1;
+                for (int i = 0; i < 6; i++) {
+                    int i2 = iArr[i];
+                    I.h(new ki7((Object) b28Var, i2, (byte) 8), ii6.G(i2 / 3600, "GiftOfferHours", new Object[0]), i2 == b28Var.t1);
+                }
+                I.Y(5);
+                b28Var.w0(textView, I, true);
                 break;
             case 1:
-                a1b a1bVar = a28Var.j1;
-                if (a1bVar != null) {
-                    a1bVar.run();
+                b28 b28Var2 = this.b;
+                o61 o61Var = b28Var2.r1;
+                if (o61Var.e0 && !o61Var.R) {
+                    if (mj7.s1(b28Var2.a).x2()) {
+                        i5.b(b28Var2.a);
+                        break;
+                    } else {
+                        bm.w1(b28Var2.n1);
+                        long j = b28Var2.s1;
+                        int i3 = b28Var2.t1;
+                        o61Var.setLoading(true);
+                        int i4 = b28Var2.a;
+                        String str = b28Var2.h1.slug;
+                        rt7 rt7Var = new rt7(b28Var2, j, i3, (byte) 1);
+                        HashMap hashMap = e18.a;
+                        rga.B(i4);
+                        long D = rga.D();
+                        am7 a0 = am7.a0(i4);
+                        a0.a.b(new le2(a0, D, str, j, i3, rt7Var));
+                        break;
+                    }
                 }
-                a28Var.dismiss();
                 break;
             default:
-                int i = a28Var.a;
-                String str = a28Var.h1.slug;
-                HashMap hashMap = d18.a;
-                zl7 a0 = zl7.a0(i);
-                a0.a.b(new fl7(a0, str, (byte) 1));
+                k1d.P0(b28Var.a, b28Var.H0, b28Var.getContext());
                 break;
         }
     }

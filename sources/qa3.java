@@ -2,17 +2,17 @@
 
 import android.util.Log;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class qa3 extends zpb implements gw4 {
+public final class qa3 extends dqb implements hw4 {
     public final /* synthetic */ byte a;
     public /* synthetic */ Object b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qa3(qia qiaVar, qz2 qz2Var) {
+    public qa3(ria riaVar, qz2 qz2Var) {
         super(2, qz2Var);
         this.a = (byte) 2;
-        this.b = qiaVar;
+        this.b = riaVar;
     }
 
     @Override // yg0
@@ -27,22 +27,22 @@ public final class qa3 extends zpb implements gw4 {
                 qa3Var2.b = obj;
                 return qa3Var2;
             default:
-                return new qa3((qia) this.b, qz2Var);
+                return new qa3((ria) this.b, qz2Var);
         }
     }
 
-    @Override // gw4
+    @Override // hw4
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        mjc mjcVar = mjc.a;
+        ojc ojcVar = ojc.a;
         switch (b) {
             case 0:
-                return ((qa3) create((eab) obj, (qz2) obj2)).invokeSuspend(mjcVar);
+                return ((qa3) create((fab) obj, (qz2) obj2)).invokeSuspend(ojcVar);
             case 1:
-                ((qa3) create((String) obj, (qz2) obj2)).invokeSuspend(mjcVar);
-                return mjcVar;
+                ((qa3) create((String) obj, (qz2) obj2)).invokeSuspend(ojcVar);
+                return ojcVar;
             default:
-                return ((qa3) create((qia) obj, (qz2) obj2)).invokeSuspend(mjcVar);
+                return ((qa3) create((ria) obj, (qz2) obj2)).invokeSuspend(ojcVar);
         }
     }
 
@@ -50,15 +50,15 @@ public final class qa3 extends zpb implements gw4 {
     public final Object invokeSuspend(Object obj) {
         switch (this.a) {
             case 0:
-                a9f.b(obj);
-                return Boolean.valueOf(!(((eab) this.b) instanceof sl4));
+                c9f.b(obj);
+                return Boolean.valueOf(!(((fab) this.b) instanceof tl4));
             case 1:
-                a9f.b(obj);
+                c9f.b(obj);
                 Log.e("FirebaseSessions", "Error failed to fetch the remote configs: " + ((String) this.b));
-                return mjc.a;
+                return ojc.a;
             default:
-                a9f.b(obj);
-                return (qia) this.b;
+                c9f.b(obj);
+                return (ria) this.b;
         }
     }
 

@@ -1,14 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.os.Bundle;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class zia {
-    public final fja a;
-    public final rs b;
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final String b;
+    public final Bundle c;
 
-    public zia(fja fjaVar, rs rsVar) {
-        this.a = fjaVar;
-        this.b = rsVar;
+    static {
+        String str = pmc.a;
+        d = "0";
+        e = "1";
+        f = "2";
+    }
+
+    public zia(String str, int i, Bundle bundle) {
+        boolean z = true;
+        if (i >= 0 && i != 1) {
+            z = false;
+        }
+        m7f.f(z);
+        this.a = i;
+        this.b = str;
+        this.c = bundle;
+    }
+
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(d, this.a);
+        bundle.putString(e, this.b);
+        Bundle bundle2 = this.c;
+        if (!bundle2.isEmpty()) {
+            bundle.putBundle(f, bundle2);
+        }
+        return bundle;
     }
 
     public final boolean equals(Object obj) {
@@ -19,14 +50,14 @@ public final class zia {
             return false;
         }
         zia ziaVar = (zia) obj;
-        return this.a.equals(ziaVar.a) && this.b.equals(ziaVar.b);
+        return this.a == ziaVar.a && Objects.equals(this.b, ziaVar.b);
     }
 
     public final int hashCode() {
-        return this.b.hashCode() + ((this.a.hashCode() + (h84.b.hashCode() * 31)) * 31);
+        return Objects.hash(Integer.valueOf(this.a), this.b);
     }
 
-    public final String toString() {
-        return "SessionEvent(eventType=" + h84.b + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
+    public zia(int i) {
+        this("no error message provided", i, Bundle.EMPTY);
     }
 }

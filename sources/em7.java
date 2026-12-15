@@ -1,11 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class em7 {
-    public final dm7 a;
+    public final long a;
+    public final String b;
+    public final String c;
+    public final cm7 d;
+    public final String e;
+    public final String f;
+    public final byte g;
+    public final int h;
+    public final String i;
+    public final String j;
+    public final String k;
 
-    public em7(dm7 dm7Var) {
-        this.a = dm7Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public em7(long j, String str, String str2, cm7 cm7Var, String str3, String str4, int i, int i2, String str5, String str6, String str7) {
+        this.a = j;
+        this.b = str;
+        this.c = str2;
+        this.d = cm7Var;
+        this.e = str3;
+        this.f = str4;
+        this.g = i;
+        this.h = i2;
+        this.i = str5;
+        this.j = str6;
+        this.k = str7;
     }
 }

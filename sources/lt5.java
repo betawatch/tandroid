@@ -1,38 +1,39 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class lt5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mt5 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ nt5 b;
+    public final /* synthetic */ Boolean c;
 
-    public /* synthetic */ lt5(mt5 mt5Var, long j, long j2, byte b) {
+    public /* synthetic */ lt5(nt5 nt5Var, Boolean bool, byte b) {
         this.a = b;
-        this.b = mt5Var;
-        this.c = j;
-        this.d = j2;
+        this.b = nt5Var;
+        this.c = bool;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        Boolean bool = this.c;
+        nt5 nt5Var = this.b;
+        byte b2 = 1;
+        switch (b) {
             case 0:
-                mt5 mt5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = mt5Var.h.u;
-                String str = mt5Var.a.e;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                bm.f3(new lt5(mt5Var, j, j2, (byte) 1));
+                nt5Var.h.u.remove(nt5Var.a.e);
+                bm.f3(new lt5(nt5Var, bool, b2));
                 break;
             default:
-                ft5 ft5Var = this.b.a;
-                rv7.f(ft5Var.o).k(rv7.Z1, ft5Var.e, Long.valueOf(this.c), Long.valueOf(this.d));
-                break;
+                boolean booleanValue = bool.booleanValue();
+                gt5 gt5Var = nt5Var.a;
+                if (!booleanValue) {
+                    sv7.f(gt5Var.o).k(sv7.b2, gt5Var.e, 2);
+                    break;
+                } else {
+                    sv7.f(gt5Var.o).k(sv7.a2, gt5Var.e, gt5Var.p);
+                    break;
+                }
         }
     }
 }

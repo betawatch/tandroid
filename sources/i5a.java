@@ -1,18 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class i5a {
-    public xd9 a;
-    public int b;
-    public String c;
-    public int d;
+public final class i5a extends due {
+    public final /* synthetic */ m5a a;
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof i5a)) {
-            return false;
-        }
-        i5a i5aVar = (i5a) obj;
-        return this.b == i5aVar.b && this.a.h == i5aVar.a.h && this.d == i5aVar.d;
+    public i5a(m5a m5aVar) {
+        this.a = m5aVar;
+    }
+
+    @Override // due
+    public final boolean a(int i, int i2) {
+        m5a m5aVar = this.a;
+        return ((j5a) m5aVar.n.get(i)).equals(m5aVar.r.get(i2));
+    }
+
+    @Override // due
+    public final boolean b(int i, int i2) {
+        m5a m5aVar = this.a;
+        return ((j5a) m5aVar.n.get(i)).a.h == ((j5a) m5aVar.r.get(i2)).a.h;
+    }
+
+    @Override // due
+    public final int c() {
+        return this.a.r.size();
+    }
+
+    @Override // due
+    public final int d() {
+        return this.a.n.size();
     }
 }

@@ -1,31 +1,14 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class tp5 implements vp5, IInterface {
-    public final IBinder a;
+public final class tp5 {
+    public int a;
+    public int b;
+    public byte c;
+    public boolean d;
 
-    public tp5(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    public final void a(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.a.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    public final String toString() {
+        return String.format("%s[version=%s, totalTagSize=%d]", tp5.class.getSimpleName(), Integer.valueOf(this.a), Integer.valueOf(this.b));
     }
 }

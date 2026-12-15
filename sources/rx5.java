@@ -2,56 +2,51 @@
 
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class rx5 implements Iterable {
-    public static final rx5 d = new rx5(1, 0, 1);
+public final class rx5 implements Iterator {
     public final int a;
     public final int b;
-    public final int c;
+    public boolean c;
+    public int d;
 
     public rx5(int i, int i2, int i3) {
-        if (i3 == 0) {
-            gi6.j("Step must be non-zero.");
-            throw null;
+        this.a = i3;
+        this.b = i2;
+        boolean z = false;
+        if (i3 <= 0 ? i >= i2 : i <= i2) {
+            z = true;
         }
-        if (i3 == Integer.MIN_VALUE) {
-            gi6.j("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
-            throw null;
-        }
-        this.a = i;
-        this.b = a8f.a(i, i2, i3);
-        this.c = i3;
+        this.c = z;
+        this.d = z ? i : i2;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof rx5)) {
-            return false;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.c;
+    }
+
+    @Override // java.util.Iterator
+    public final /* bridge */ /* synthetic */ Object next() {
+        return Integer.valueOf(nextInt());
+    }
+
+    public final int nextInt() {
+        int i = this.d;
+        if (i != this.b) {
+            this.d = this.a + i;
+            return i;
         }
-        if (isEmpty() && ((rx5) obj).isEmpty()) {
-            return true;
+        if (this.c) {
+            this.c = false;
+            return i;
         }
-        rx5 rx5Var = (rx5) obj;
-        return this.a == rx5Var.a && this.b == rx5Var.b;
+        h95.p();
+        return 0;
     }
 
-    public final int hashCode() {
-        if (isEmpty()) {
-            return -1;
-        }
-        return (this.a * 31) + this.b;
-    }
-
-    public final boolean isEmpty() {
-        return this.a > this.b;
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return new qx5(this.a, this.b, this.c);
-    }
-
-    public final String toString() {
-        return this.a + ".." + this.b;
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

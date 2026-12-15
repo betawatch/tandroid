@@ -1,38 +1,116 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public enum tx8 {
-    d(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "MESSAGE"),
-    e(R.drawable.filled_profile_mute_24, R.drawable.outline_profile_mute_24, "NOTIFICATION_MUTE"),
-    f(R.drawable.filled_profile_unmute_24, R.drawable.outline_profile_unmute_24, "NOTIFICATION_UNMUTE"),
-    h(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "DISCUSS"),
-    n(R.drawable.gift, R.drawable.input_gift_s, "GIFT"),
-    r(R.drawable.action_share, R.drawable.msg_share, "SHARE"),
-    s(R.drawable.filled_profile_call_24, R.drawable.outline_profile_call_24, "CALL"),
-    w(R.drawable.filled_profile_video_24, R.drawable.outline_profile_video_24, "VIDEO"),
-    x(R.drawable.filled_profile_member_24, R.drawable.outline_profile_member_24, "JOIN"),
-    y(R.drawable.report, R.drawable.msg_report, "REPORT"),
-    E(R.drawable.leave, R.drawable.leave, "LEAVE"),
-    F(R.drawable.live_stream, R.drawable.live_stream, "VOICE_CHAT"),
-    G(R.drawable.live_stream, R.drawable.live_stream, "STREAM"),
-    H(R.drawable.filled_profile_story, R.drawable.outline_profile_story, "STORY"),
-    I(R.drawable.filled_profile_stop_24, R.drawable.outline_profile_stop_24, "STOP"),
-    J(R.drawable.filled_profile_photo, R.drawable.outline_profile_photo, "SET_PHOTO"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF16(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_USERNAME"),
-    K(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_INFO"),
-    L(R.drawable.filled_profile_settings, R.drawable.outline_profile_settings, "SETTINGS");
+public final class tx8 {
+    public byte a;
+    public final e61 b;
+    public final gn e;
+    public Drawable i;
+    public Drawable j;
+    public eb9 k;
+    public vub l;
+    public oh6 r;
+    public boolean s;
+    public boolean t;
+    public int u;
+    public long w;
+    public short x;
+    public final /* synthetic */ wx8 y;
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public final RectF f = new RectF();
+    public final RectF g = new RectF();
+    public final Rect h = new Rect();
+    public float m = 1.0f;
+    public boolean n = false;
+    public boolean o = false;
+    public boolean p = false;
+    public final float q = 1.0f;
+    public short v = 0;
 
-    public final int a;
-    public final int b;
-    public final int c;
+    public tx8(wx8 wx8Var, ux8 ux8Var) {
+        this.y = wx8Var;
+        this.b = new e61(wx8Var);
+        this.e = new gn(wx8Var, 0L, 250L, f73.f);
+        d(0, ux8Var.b, ux8Var.c);
+        c(ii6.M0(ux8Var.a, null));
+    }
 
-    tx8(int i, int i2, String str) {
-        this.a = r2;
-        this.b = i;
-        this.c = i2;
+    public final void a() {
+        float e = this.e.e(false, 1.0f);
+        if (e == 1.0f) {
+            this.n = false;
+            if (this.o) {
+                this.p = true;
+                return;
+            }
+            return;
+        }
+        RectF rectF = this.g;
+        float f = rectF.left;
+        RectF rectF2 = this.f;
+        float U1 = bm.U1(f, rectF2.left, e);
+        RectF rectF3 = this.d;
+        rectF3.left = U1;
+        rectF3.right = bm.U1(rectF.right, rectF2.right, e);
+    }
+
+    public final float b() {
+        boolean z = this.o;
+        gn gnVar = this.e;
+        if (z) {
+            return 1.0f - gnVar.e(false, 1.0f);
+        }
+        if (this.n) {
+            return gnVar.e(false, 1.0f);
+        }
+        return 1.0f;
+    }
+
+    public final void c(String str) {
+        vub vubVar = new vub(str, 11.0f, bm.o());
+        vubVar.l(3);
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
+        vubVar.a();
+        this.l = vubVar;
+    }
+
+    public final void d(int i, int i2, int i3) {
+        wx8 wx8Var = this.y;
+        if (i != 0) {
+            eb9 eb9Var = new eb9(i, bm.M(56.0f), bm.M(56.0f), false, null);
+            eb9Var.N(wx8Var);
+            eb9Var.start();
+            this.k = eb9Var;
+        } else {
+            this.k = null;
+        }
+        this.i = i2 != 0 ? wx8Var.getResources().getDrawable(i2).mutate() : null;
+        this.j = i3 != 0 ? wx8Var.getResources().getDrawable(i3).mutate() : null;
+        eb9 eb9Var2 = this.k;
+        Rect rect = this.h;
+        if (eb9Var2 != null) {
+            eb9Var2.setBounds(rect);
+        }
+        Drawable drawable = this.i;
+        if (drawable != null) {
+            drawable.setBounds(rect);
+        }
+        Drawable drawable2 = this.j;
+        if (drawable2 != null) {
+            drawable2.setBounds(rect);
+        }
+    }
+
+    public tx8(wx8 wx8Var) {
+        this.y = wx8Var;
+        this.b = new e61(wx8Var);
+        this.e = new gn(wx8Var, 0L, 250L, f73.f);
     }
 }

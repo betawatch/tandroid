@@ -3,7 +3,7 @@
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public final class vx0 extends AnimatorListenerAdapter {
     public final /* synthetic */ int a;
@@ -30,7 +30,7 @@ public final class vx0 extends AnimatorListenerAdapter {
         cy0Var.setBackgroundColor(fy0Var.S);
         ax0 ax0Var = this.c;
         ax0Var.b(cy0Var, 1.0f);
-        fy0Var.a = ax0Var.a(cyb.rj);
+        fy0Var.a = ax0Var.a(eyb.rj);
         ey0Var.invalidate();
     }
 }

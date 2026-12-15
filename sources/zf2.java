@@ -8,10 +8,10 @@ import android.widget.LinearLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public abstract class zf2 extends LinearLayout {
-    public jd9 a;
+    public kd9 a;
     public ActionBarPopupWindow$ActionBarPopupWindowLayout b;
     public FrameLayout c;
     public int d;
@@ -49,7 +49,7 @@ public abstract class zf2 extends LinearLayout {
     */
     public final void onMeasure(int i, int i2) {
         boolean z;
-        jd9 jd9Var;
+        kd9 kd9Var;
         float f;
         float f2;
         int i3 = i;
@@ -60,11 +60,11 @@ public abstract class zf2 extends LinearLayout {
             LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) this.b.getLayoutParams();
             if (this.b.getMeasuredWidth() + layoutParams.leftMargin + layoutParams.rightMargin > View.MeasureSpec.getSize(i3)) {
                 z = true;
-                jd9Var = this.a;
-                if (jd9Var != null || this.b == null) {
+                kd9Var = this.a;
+                if (kd9Var != null || this.b == null) {
                     super.onMeasure(i3, makeMeasureSpec);
                 } else {
-                    jd9Var.getLayoutParams().width = -2;
+                    kd9Var.getLayoutParams().width = -2;
                     ((LinearLayout.LayoutParams) this.a.getLayoutParams()).rightMargin = 0;
                     this.e = 0.0f;
                     super.onMeasure(i3, makeMeasureSpec);
@@ -80,50 +80,50 @@ public abstract class zf2 extends LinearLayout {
                     if (this.a.n()) {
                         i3 = View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30);
                     }
-                    jd9 jd9Var2 = this.a;
+                    kd9 kd9Var2 = this.a;
                     float f3 = 16.0f;
-                    if (jd9Var2.g1 || !jd9Var2.R0 || jd9Var2.getMeasuredWidth() <= 0) {
+                    if (kd9Var2.g1 || !kd9Var2.R0 || kd9Var2.getMeasuredWidth() <= 0) {
                         f = 16.0f;
                         f2 = 24.0f;
                     } else {
-                        int z2 = o40.z(16.0f, jd9Var2.getMeasuredWidth(), bm.M(320.0f));
-                        StaticLayout staticLayout = new StaticLayout(jd9Var2.S0.getText(), jd9Var2.S0.getPaint(), z2, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                        jd9Var2.U0 = staticLayout.getHeight();
-                        jd9Var2.T0 = 0;
+                        int z2 = o40.z(16.0f, kd9Var2.getMeasuredWidth(), bm.M(320.0f));
+                        StaticLayout staticLayout = new StaticLayout(kd9Var2.S0.getText(), kd9Var2.S0.getPaint(), z2, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                        kd9Var2.U0 = staticLayout.getHeight();
+                        kd9Var2.T0 = 0;
                         int i5 = 0;
                         while (i5 < staticLayout.getLineCount()) {
-                            jd9Var2.T0 = Math.max(jd9Var2.T0, (int) Math.ceil(staticLayout.getLineWidth(i5)));
+                            kd9Var2.T0 = Math.max(kd9Var2.T0, (int) Math.ceil(staticLayout.getLineWidth(i5)));
                             i5++;
                             f3 = f3;
                         }
                         f = f3;
                         f2 = 24.0f;
-                        if (staticLayout.getLineCount() <= 1 || jd9Var2.S0.getText().toString().contains("\n")) {
-                            jd9Var2.S0.setWidth(bm.M(f) + z2);
+                        if (staticLayout.getLineCount() <= 1 || kd9Var2.S0.getText().toString().contains("\n")) {
+                            kd9Var2.S0.setWidth(bm.M(f) + z2);
                         } else {
-                            int a = um5.a(jd9Var2.S0.getText(), jd9Var2.S0.getPaint());
-                            StaticLayout staticLayout2 = new StaticLayout(jd9Var2.S0.getText(), jd9Var2.S0.getPaint(), a, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                            jd9Var2.U0 = staticLayout2.getHeight();
-                            jd9Var2.T0 = 0;
+                            int a = vm5.a(kd9Var2.S0.getText(), kd9Var2.S0.getPaint());
+                            StaticLayout staticLayout2 = new StaticLayout(kd9Var2.S0.getText(), kd9Var2.S0.getPaint(), a, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                            kd9Var2.U0 = staticLayout2.getHeight();
+                            kd9Var2.T0 = 0;
                             for (int i6 = 0; i6 < staticLayout2.getLineCount(); i6++) {
-                                jd9Var2.T0 = Math.max(jd9Var2.T0, (int) Math.ceil(staticLayout2.getLineWidth(i6)));
+                                kd9Var2.T0 = Math.max(kd9Var2.T0, (int) Math.ceil(staticLayout2.getLineWidth(i6)));
                             }
-                            jd9Var2.S0.setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
-                            jd9Var2.S0.setWidth(bm.M(48.0f) + a);
+                            kd9Var2.S0.setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
+                            kd9Var2.S0.setWidth(bm.M(48.0f) + a);
                         }
-                        int max = Math.max(bm.M(20.0f), bm.M(7.0f) + jd9Var2.U0);
-                        byte b = jd9Var2.N0;
+                        int max = Math.max(bm.M(20.0f), bm.M(7.0f) + kd9Var2.U0);
+                        byte b = kd9Var2.N0;
                         if (b == 1 || b == 2) {
                             max = bm.M(20.0f);
                         } else {
-                            jd9Var2.getLayoutParams().height = bm.M(22.0f) + bm.M(52.0f) + max;
+                            kd9Var2.getLayoutParams().height = bm.M(22.0f) + bm.M(52.0f) + max;
                         }
-                        ((FrameLayout.LayoutParams) jd9Var2.A0.getLayoutParams()).topMargin = max;
-                        ((FrameLayout.LayoutParams) jd9Var2.b.getLayoutParams()).topMargin = max;
-                        jd9Var2.g1 = true;
+                        ((FrameLayout.LayoutParams) kd9Var2.A0.getLayoutParams()).topMargin = max;
+                        ((FrameLayout.LayoutParams) kd9Var2.b.getLayoutParams()).topMargin = max;
+                        kd9Var2.g1 = true;
                     }
                     int totalWidth = this.a.getTotalWidth();
-                    as8 swipeBack = this.b.getSwipeBack();
+                    bs8 swipeBack = this.b.getSwipeBack();
                     ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
                     View childAt = swipeBack != null ? actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().getChildAt(0) : actionBarPopupWindow$ActionBarPopupWindowLayout.getChildAt(0);
                     int M = bm.M(36.0f) + bm.M(f) + bm.M(f) + childAt.getMeasuredWidth();
@@ -179,7 +179,7 @@ public abstract class zf2 extends LinearLayout {
                         } else {
                             frameLayout.getLayoutParams().width = -1;
                         }
-                        as8 swipeBack2 = this.b.getSwipeBack();
+                        bs8 swipeBack2 = this.b.getSwipeBack();
                         FrameLayout frameLayout2 = this.c;
                         if (swipeBack2 != null) {
                             ((LinearLayout.LayoutParams) frameLayout2.getLayoutParams()).rightMargin = bm.M(36.0f) + r6;
@@ -196,8 +196,8 @@ public abstract class zf2 extends LinearLayout {
             }
         }
         z = false;
-        jd9Var = this.a;
-        if (jd9Var != null) {
+        kd9Var = this.a;
+        if (kd9Var != null) {
         }
         super.onMeasure(i3, makeMeasureSpec);
         if (z) {
@@ -227,15 +227,15 @@ public abstract class zf2 extends LinearLayout {
         this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
         actionBarPopupWindow$ActionBarPopupWindowLayout.setOnSizeChangedListener(new l92((Object) this, (Object) actionBarPopupWindow$ActionBarPopupWindowLayout, (byte) 6));
         if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-            as8 swipeBack = actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack();
+            bs8 swipeBack = actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack();
             swipeBack.y.add(new yf2(this, (byte) 0));
         }
     }
 
-    public void setReactionsLayout(jd9 jd9Var) {
-        this.a = jd9Var;
-        if (jd9Var != null) {
-            jd9Var.setChatScrimView(this);
+    public void setReactionsLayout(kd9 kd9Var) {
+        this.a = kd9Var;
+        if (kd9Var != null) {
+            kd9Var.setChatScrimView(this);
         }
     }
 

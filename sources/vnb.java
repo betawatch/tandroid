@@ -1,10 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.io.IOException;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class vnb extends x9f {
-    public static final vnb b = new vnb();
-    public static final vnb c = new vnb();
-    public static final vnb d = new vnb();
-    public static final vnb e = new vnb();
+public abstract class vnb extends Exception {
+    public final String a;
+
+    public vnb(String str, String str2) {
+        super(str, null);
+        this.a = str2;
+    }
+
+    @Override // java.lang.Throwable
+    public final String toString() {
+        String str = this.a;
+        return o40.l(new StringBuilder(), super.toString(), str != null ? o40.j("; request-id: ", str) : "");
+    }
+
+    public vnb(String str, String str2, IOException iOException) {
+        super(str, iOException);
+        this.a = str2;
+    }
 }

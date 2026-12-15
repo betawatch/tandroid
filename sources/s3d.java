@@ -1,40 +1,51 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class s3d implements xmc {
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class s3d implements zmc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ x3d b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ s3d(x3d x3dVar, byte b) {
+    public /* synthetic */ s3d(Object obj, byte b) {
         this.a = b;
-        this.b = x3dVar;
+        this.b = obj;
     }
 
-    @Override // xmc
+    @Override // zmc
     public final void a(Object obj) {
-        byte b = this.a;
-        x3d x3dVar = this.b;
-        switch (b) {
+        tjc tjcVar;
+        byte b;
+        byte b2 = this.a;
+        Object obj2 = this.b;
+        switch (b2) {
             case 0:
-                x3dVar.i0((xmc) obj);
-                break;
-            case 1:
-                String str = (String) obj;
-                if (str == null) {
-                    e41 I = m41.b0(x3dVar).I(R.raw.contact_check, hi6.M0(2131742741, null), hi6.M0(2131742739, null));
-                    I.j = 5000;
-                    I.j();
-                    x3dVar.a.h3.O(true);
-                    break;
-                } else {
-                    m41.b0(x3dVar).f0(str, false);
+                t3d t3dVar = (t3d) obj2;
+                byte b3 = ((Integer) obj).intValue() == 0 ? (byte) 12 : (byte) 24;
+                if (t3dVar.a != b3) {
+                    t3dVar.a = b3;
+                    t3dVar.a0(t3dVar.getParentActivity());
+                    t3dVar.e0();
+                    t3dVar.h.setText(t3dVar.s != null ? ii6.V(null, null, 2131742645, Integer.valueOf(b3)) : ii6.V(null, null, 2131742643, Integer.valueOf(b3)));
                     break;
                 }
+                break;
+            case 1:
+                m8d m8dVar = (m8d) obj2;
+                m8dVar.r = ((ArrayList) obj).size();
+                za zaVar = m8dVar.a;
+                if (zaVar != null && (tjcVar = zaVar.h3) != null && zaVar.H) {
+                    tjcVar.O(true);
+                    break;
+                }
+                break;
             default:
-                x3dVar.f0((Boolean) obj);
+                xdd xddVar = (xdd) obj2;
+                if (((f46) obj) == f46.d && ((b = xddVar.s) == 2 || b == 3)) {
+                    xddVar.s = (byte) 1;
+                }
+                xddVar.h.run();
                 break;
         }
     }

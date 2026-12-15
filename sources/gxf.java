@@ -1,141 +1,51 @@
 // default package
 
-import android.content.ContentResolver;
-import android.database.Cursor;
-import android.net.Uri;
-import java.util.HashMap;
-import java.util.TreeMap;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.regex.Pattern;
+import java.util.Map;
+import java.util.Set;
 
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class gxf {
-    public static HashMap f;
-    public static Object k;
-    public static boolean l;
-    public static final Uri a = Uri.parse("content://com.google.android.gsf.gservices");
-    public static final Uri b = Uri.parse("content://com.google.android.gsf.gservices/prefix");
-    public static final Pattern c = Pattern.compile("^(1|true|t|on|yes|y)$", 2);
-    public static final Pattern d = Pattern.compile("^(0|false|f|off|no|n)$", 2);
-    public static final AtomicBoolean e = new AtomicBoolean();
-    public static final HashMap g = new HashMap();
-    public static final HashMap h = new HashMap();
-    public static final HashMap i = new HashMap();
-    public static final HashMap j = new HashMap();
-    public static final String[] m = new String[0];
+public abstract class gxf implements btd {
+    public transient pff a;
+    public transient e3 b;
 
-    public static Object a(HashMap hashMap, String str, Object obj) {
-        synchronized (gxf.class) {
-            if (!hashMap.containsKey(str)) {
-                return null;
-            }
-            Object obj2 = hashMap.get(str);
-            if (obj2 != null) {
-                obj = obj2;
-            }
-            return obj;
+    public final Map a() {
+        e3 e3Var = this.b;
+        if (e3Var != null) {
+            return e3Var;
         }
+        nxf nxfVar = (nxf) this;
+        e3 e3Var2 = new e3(nxfVar, nxfVar.c, (byte) 1);
+        this.b = e3Var2;
+        return e3Var2;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x00b5, code lost:
-    
-        if (r14 != null) goto L54;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static String b(ContentResolver contentResolver, String str) {
-        Cursor query;
-        String str2;
-        synchronized (gxf.class) {
-            c(contentResolver);
-            Object obj = k;
-            if (f.containsKey(str)) {
-                String str3 = (String) f.get(str);
-                return str3 != null ? str3 : null;
-            }
-            for (String str4 : m) {
-                if (str.startsWith(str4)) {
-                    if (!l || f.isEmpty()) {
-                        String[] strArr = m;
-                        HashMap hashMap = f;
-                        query = contentResolver.query(b, null, null, strArr, null);
-                        TreeMap treeMap = new TreeMap();
-                        if (query != null) {
-                            while (query.moveToNext()) {
-                                try {
-                                    treeMap.put(query.getString(0), query.getString(1));
-                                } finally {
-                                    query.close();
-                                }
-                            }
-                        }
-                        hashMap.putAll(treeMap);
-                        l = true;
-                        if (f.containsKey(str) && (str2 = (String) f.get(str)) != null) {
-                            r3 = str2;
-                        }
-                    }
-                    return r3;
-                }
-            }
-            query = contentResolver.query(a, null, null, new String[]{str}, null);
-            if (query != null) {
-                try {
-                    if (query.moveToFirst()) {
-                        String string = query.getString(1);
-                        if (string != null && string.equals(null)) {
-                            string = null;
-                        }
-                        d(obj, str, string);
-                        if (string != null) {
-                            r3 = string;
-                        }
-                        return r3;
-                    }
-                } finally {
-                }
-            }
-            d(obj, str, null);
+    public final Set b() {
+        pff pffVar = this.a;
+        if (pffVar != null) {
+            return pffVar;
         }
+        nxf nxfVar = (nxf) this;
+        pff pffVar2 = new pff(nxfVar, nxfVar.c);
+        this.a = pffVar2;
+        return pffVar2;
     }
 
-    public static void c(ContentResolver contentResolver) {
-        HashMap hashMap = f;
-        AtomicBoolean atomicBoolean = e;
-        if (hashMap == null) {
-            atomicBoolean.set(false);
-            f = new HashMap();
-            k = new Object();
-            l = false;
-            contentResolver.registerContentObserver(a, true, new df1(null, (byte) 1));
-            return;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        if (atomicBoolean.getAndSet(false)) {
-            f.clear();
-            g.clear();
-            h.clear();
-            i.clear();
-            j.clear();
-            k = new Object();
-            l = false;
+        if (obj instanceof btd) {
+            return a().equals(((gxf) ((btd) obj)).a());
         }
+        return false;
     }
 
-    public static void d(Object obj, String str, String str2) {
-        synchronized (gxf.class) {
-            if (obj == k) {
-                f.put(str, str2);
-            }
-        }
+    public final int hashCode() {
+        return ((wr2) ((e3) a()).d).hashCode();
     }
 
-    public static void e(Object obj, HashMap hashMap, String str, Object obj2) {
-        synchronized (gxf.class) {
-            if (obj == k) {
-                hashMap.put(str, obj2);
-                f.remove(str);
-            }
-        }
+    public final String toString() {
+        return ((wr2) ((e3) a()).d).toString();
     }
 }

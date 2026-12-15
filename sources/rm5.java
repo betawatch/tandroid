@@ -1,35 +1,51 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class rm5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vm5 b;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class rm5 extends View implements oo4 {
+    public final io a;
 
-    public /* synthetic */ rm5(vm5 vm5Var, byte b) {
-        this.a = b;
-        this.b = vm5Var;
+    public rm5(Activity activity) {
+        super(activity);
+        io ioVar = new io(true, true, true);
+        this.a = ioVar;
+        ioVar.n(0.35f, 300L, f73.h);
+        ioVar.u(-1);
+        ioVar.w(bm.M(14.0f));
+        ioVar.s(bm.M(1.4f), bm.M(0.4f), 1275068416);
+        ioVar.b = 1;
+        ioVar.setCallback(this);
+        ioVar.N = bm.q.x;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        vm5 vm5Var = this.b;
-        switch (b) {
-            case 0:
-                vm5Var.d = null;
-                wb5 wb5Var = new wb5(this, (byte) 13);
-                vm5Var.e = wb5Var;
-                bm.g3(wb5Var, vm5Var.w);
-                break;
-            default:
-                vm5Var.setVisibility(4);
-                vm5Var.c = null;
-                vm5Var.d = null;
-                break;
-        }
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        int width = getWidth();
+        int height = getHeight();
+        io ioVar = this.a;
+        ioVar.setBounds(0, 0, width, height);
+        ioVar.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.N = getMeasuredWidth();
+    }
+
+    @Override // oo4
+    public void setInvert(float f) {
+        this.a.u(hp2.f(f, -1, -16777216));
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

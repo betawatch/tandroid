@@ -1,59 +1,51 @@
 // default package
 
-import java.util.HashSet;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class kxf {
-    public final /* synthetic */ af1 a;
+public final class kxf extends bvf {
+    public static final kxf r = new kxf(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-    public kxf(af1 af1Var) {
-        this.a = af1Var;
+    public kxf(int i, Object[] objArr) {
+        super((byte) 3);
+        this.h = objArr;
+        this.n = i;
     }
 
-    public final void a() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((kxf) it.next()).a();
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        ljf.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
     }
 
-    public final void b(int i) {
-        af1 af1Var = this.a;
-        af1.g(af1Var, i);
-        af1Var.d(i);
-        Iterator it = new HashSet(af1Var.d).iterator();
-        while (it.hasNext()) {
-            ((kxf) it.next()).b(i);
-        }
+    @Override // bvf, tod
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 
-    public final void c() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((kxf) it.next()).c();
-        }
+    @Override // tod
+    public final int i() {
+        return this.n;
     }
 
-    public final void d() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((kxf) it.next()).d();
-        }
+    @Override // tod
+    public final int j() {
+        return 0;
     }
 
-    public final void e() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((kxf) it.next()).e();
-        }
+    @Override // tod
+    public final Object[] k() {
+        return this.h;
     }
 
-    public final void f() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((kxf) it.next()).f();
-        }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

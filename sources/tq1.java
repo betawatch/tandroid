@@ -6,9 +6,9 @@ import android.widget.LinearLayout;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class tq1 implements lsc {
+public final class tq1 implements nsc {
     public final /* synthetic */ AtomicBoolean a;
     public final /* synthetic */ LinearLayout b;
     public final /* synthetic */ int c;
@@ -27,12 +27,12 @@ public final class tq1 implements lsc {
         this.g = iArr;
     }
 
-    @Override // lsc
+    @Override // nsc
     public final void a(int i) {
         this.f.getSwipeBack().f(this.g[0], this.e.get(i), true);
     }
 
-    @Override // lsc
+    @Override // nsc
     public final void b(float f, int i, int i2) {
         HorizontalScrollView horizontalScrollView;
         if (this.a.get()) {
@@ -48,24 +48,24 @@ public final class tq1 implements lsc {
             if (i3 >= childCount) {
                 break;
             }
-            sc9 sc9Var = (sc9) linearLayout.getChildAt(i3);
-            sc9Var.setOutlineProgress(i3 == i ? 1.0f - f : i3 == (i + 1) % this.c ? f : 0.0f);
+            tc9 tc9Var = (tc9) linearLayout.getChildAt(i3);
+            tc9Var.setOutlineProgress(i3 == i ? 1.0f - f : i3 == (i + 1) % this.c ? f : 0.0f);
             if (i3 == i) {
-                f2 = sc9Var.getX() - ((horizontalScrollView.getWidth() - sc9Var.getWidth()) / 2.0f);
+                f2 = tc9Var.getX() - ((horizontalScrollView.getWidth() - tc9Var.getWidth()) / 2.0f);
             }
             if (i3 == i + 1) {
-                f3 = sc9Var.getX() - ((horizontalScrollView.getWidth() - sc9Var.getWidth()) / 2.0f);
+                f3 = tc9Var.getX() - ((horizontalScrollView.getWidth() - tc9Var.getWidth()) / 2.0f);
             }
             i3++;
         }
         if (f2 != -1.0f && f3 != -1.0f) {
-            horizontalScrollView.setScrollX((int) io4.z(f3, f2, f, f2));
+            horizontalScrollView.setScrollX((int) jo4.z(f3, f2, f, f2));
         }
         SparseIntArray sparseIntArray = this.e;
         this.f.getSwipeBack().f(this.g[0], (int) ((sparseIntArray.get(i + 1, 0) * f) + ((1.0f - f) * sparseIntArray.get(i, 0))), false);
     }
 
-    @Override // lsc
+    @Override // nsc
     public final void c(int i) {
         if (i == 0) {
             this.a.set(false);

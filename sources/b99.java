@@ -1,57 +1,76 @@
 // default package
 
-import android.text.TextUtils;
+import android.graphics.Bitmap;
+import android.graphics.BlurMaskFilter;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b99 implements xmc {
+public final /* synthetic */ class b99 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ j99 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ k99 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ b99(j99 j99Var, String str, byte b) {
+    public /* synthetic */ b99(k99 k99Var, int i, byte b) {
         this.a = b;
-        this.b = j99Var;
-        this.c = str;
+        this.b = k99Var;
+        this.c = i;
     }
 
-    @Override // xmc
-    public final void a(Object obj) {
-        byte b = this.a;
-        String str = this.c;
-        j99 j99Var = this.b;
-        u79 u79Var = (u79) obj;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte[] bArr;
+        switch (this.a) {
             case 0:
-                if (TextUtils.equals(j99Var.d, str)) {
-                    boolean z = j99Var.u0 == null;
-                    j99Var.u0 = u79Var;
-                    if (!j99Var.w0) {
-                        if (!z) {
-                            j99Var.i1(u79Var);
-                            break;
-                        } else {
-                            j99Var.t0.a(u79Var);
-                            j99Var.invalidate();
-                            break;
+                k99 k99Var = this.b;
+                int i = this.c;
+                synchronized (k99.class) {
+                    if (k99.N9 != null) {
+                        bArr = k99.N9;
+                    } else {
+                        float M = bm.M(30.0f) / 4.0f;
+                        int ceil = (int) Math.ceil(3.0f * r0);
+                        int ceil2 = ((int) Math.ceil(M)) + ceil + 1;
+                        int i2 = (ceil2 << 1) + 2;
+                        Bitmap createBitmap = Bitmap.createBitmap(i2, i2, Bitmap.Config.ARGB_8888);
+                        Paint paint = new Paint(1);
+                        paint.setMaskFilter(new BlurMaskFilter(zu2.B(((bm.M(24.0f) * 0.57735f) + 0.5f) / 4.0f, 0.5f, 0.57735f, 0.1f), BlurMaskFilter.Blur.NORMAL));
+                        float f = ceil;
+                        float f2 = i2 - ceil;
+                        new Canvas(createBitmap).drawRoundRect(f, f, f2, f2, M, M, paint);
+                        Bitmap extractAlpha = createBitmap.extractAlpha();
+                        createBitmap.recycle();
+                        int rowBytes = extractAlpha.getRowBytes();
+                        byte[] bArr2 = new byte[rowBytes * i2];
+                        byte[] bArr3 = new byte[i2 * i2];
+                        extractAlpha.copyPixelsToBuffer(ByteBuffer.wrap(bArr2));
+                        extractAlpha.recycle();
+                        for (int i3 = 0; i3 < i2; i3++) {
+                            System.arraycopy(bArr2, i3 * rowBytes, bArr3, i3 * i2, i2);
                         }
+                        k99.O9 = i2;
+                        k99.P9 = ceil;
+                        k99.Q9 = ceil2;
+                        k99.N9 = bArr3;
+                        bArr = bArr3;
                     }
                 }
-                break;
+                int i4 = k99.O9;
+                Bitmap createBitmap2 = Bitmap.createBitmap(i4, i4, Bitmap.Config.ARGB_8888);
+                int[] iArr = new int[i4 * i4];
+                k99.s(iArr, bArr, i);
+                createBitmap2.setPixels(iArr, 0, i4, 0, 0, i4, i4);
+                createBitmap2.prepareToDraw();
+                bm.f3(new oa6((Object) k99Var, (Object) createBitmap2, (Object) iArr, i, (byte) 25));
+                return;
+            case 1:
+                this.b.F0(this.c);
+                return;
             default:
-                if (TextUtils.equals(j99Var.e, str)) {
-                    j99Var.v0 = u79Var;
-                    if (j99Var.w0 && j99Var.x0 && j99Var.B0) {
-                        j99Var.B0 = false;
-                        j99Var.A0 = System.currentTimeMillis() + 60000;
-                        j99Var.C2 = -1;
-                    }
-                    if (j99Var.w0) {
-                        j99Var.i1(u79Var);
-                        break;
-                    }
-                }
-                break;
+                this.b.F0(this.c);
+                return;
         }
     }
 }

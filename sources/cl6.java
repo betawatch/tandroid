@@ -1,42 +1,53 @@
 // default package
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.os.Build;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cl6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ko6 b;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class cl6 {
+    public final String a;
+    public final boolean b;
+    public final String c;
 
-    public /* synthetic */ cl6(ko6 ko6Var, byte b) {
-        this.a = b;
-        this.b = ko6Var;
+    public cl6(String str, String str2) {
+        l7f.g(str, "The log tag cannot be null or empty.");
+        this.a = str;
+        this.b = str.length() <= 23;
+        this.c = TextUtils.isEmpty(str2) ? null : jo4.x("[", str2, "] ");
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ko6 ko6Var = this.b;
-        switch (b) {
-            case 0:
-                ko6Var.d0 = false;
-                break;
-            case 1:
-                ko6Var.A0 = false;
-                ko6Var.P1(true, true);
-                break;
-            default:
-                if (ko6Var.getParentActivity() != null && !ko6Var.getParentActivity().isFinishing() && ko6Var.getParentActivity() != null) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ko6Var.getParentActivity());
-                    String M0 = hi6.M0(2131745710, null);
-                    de deVar = alertDialog$Builder.a;
-                    deVar.S = M0;
-                    deVar.U = hi6.M0(2131745589, null);
-                    alertDialog$Builder.j(hi6.M0(2131747473, null), new el6(ko6Var, (byte) 1));
-                    alertDialog$Builder.o();
-                    break;
-                }
-                break;
+    public final void a(Exception exc, String str, Object... objArr) {
+        if (Build.TYPE.equals("user") || !this.b) {
+            return;
         }
+        String str2 = this.a;
+        if (Log.isLoggable(str2, 3)) {
+            Log.d(str2, d(str, objArr), exc);
+        }
+    }
+
+    public final void b(String str, Object... objArr) {
+        if (Build.TYPE.equals("user") || !this.b) {
+            return;
+        }
+        String str2 = this.a;
+        if (Log.isLoggable(str2, 3)) {
+            Log.d(str2, d(str, objArr));
+        }
+    }
+
+    public final void c(Object... objArr) {
+        Log.e(this.a, d("Bundle is null", objArr));
+    }
+
+    public final String d(String str, Object... objArr) {
+        if (objArr.length != 0) {
+            str = String.format(Locale.ROOT, str, objArr);
+        }
+        String str2 = this.c;
+        return !TextUtils.isEmpty(str2) ? String.valueOf(str2).concat(str) : str;
     }
 }

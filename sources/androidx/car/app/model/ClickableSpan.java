@@ -2,18 +2,18 @@ package androidx.car.app.model;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class ClickableSpan extends CarSpan {
-    private final g08 mOnClickDelegate;
+    private final h08 mOnClickDelegate;
 
-    private ClickableSpan(h08 h08Var) {
-        this.mOnClickDelegate = OnClickDelegateImpl.create(h08Var);
+    private ClickableSpan(i08 i08Var) {
+        this.mOnClickDelegate = OnClickDelegateImpl.create(i08Var);
     }
 
-    public static ClickableSpan create(h08 h08Var) {
-        Objects.requireNonNull(h08Var);
-        return new ClickableSpan(h08Var);
+    public static ClickableSpan create(i08 i08Var) {
+        Objects.requireNonNull(i08Var);
+        return new ClickableSpan(i08Var);
     }
 
     public boolean equals(Object obj) {
@@ -26,10 +26,10 @@ public final class ClickableSpan extends CarSpan {
         return Boolean.valueOf(this.mOnClickDelegate == null).equals(Boolean.valueOf(((ClickableSpan) obj).mOnClickDelegate == null));
     }
 
-    public g08 getOnClickDelegate() {
-        g08 g08Var = this.mOnClickDelegate;
-        Objects.requireNonNull(g08Var);
-        return g08Var;
+    public h08 getOnClickDelegate() {
+        h08 h08Var = this.mOnClickDelegate;
+        Objects.requireNonNull(h08Var);
+        return h08Var;
     }
 
     public int hashCode() {

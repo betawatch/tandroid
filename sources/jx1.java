@@ -5,9 +5,9 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class jx1 implements smc {
+public final /* synthetic */ class jx1 implements umc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -22,7 +22,7 @@ public final /* synthetic */ class jx1 implements smc {
         this.e = obj4;
     }
 
-    @Override // smc
+    @Override // umc
     public final void a(Object obj, Object obj2, Object obj3) {
         byte b = this.a;
         Object obj4 = this.e;
@@ -33,7 +33,7 @@ public final /* synthetic */ class jx1 implements smc {
             case 0:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj7;
                 boolean[] zArr = (boolean[]) obj6;
-                wxc wxcVar = (wxc) obj5;
+                zxc zxcVar = (zxc) obj5;
                 String str = (String) obj4;
                 Boolean bool = (Boolean) obj;
                 Integer num = (Integer) obj2;
@@ -43,7 +43,7 @@ public final /* synthetic */ class jx1 implements smc {
                 if (!zArr[0]) {
                     zArr[0] = true;
                     chatActivityEnterView.N0 = System.currentTimeMillis();
-                    wxcVar.run();
+                    zxcVar.run();
                     long K2 = chatActivityEnterView.K2(str, new kp1(chatActivityEnterView, bool, num, num2, (byte) 4));
                     chatActivityEnterView.n6 = num.intValue() == 0;
                     bm.r(vw1Var);
@@ -53,15 +53,15 @@ public final /* synthetic */ class jx1 implements smc {
                 break;
             case 1:
                 c cVar = (c) obj7;
-                xmc xmcVar = (xmc) obj6;
+                zmc zmcVar = (zmc) obj6;
                 byte[] bArr = (byte[]) obj5;
-                y85 y85Var = (y85) obj4;
+                z85 z85Var = (z85) obj4;
                 TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 int i2 = cVar.a;
                 if (tL_error == null) {
                     cVar.D0(walletState);
-                    new p95(i2, c.C(), cVar.y()).q(dlc.h(i2).e(), bArr, y85Var, xmcVar);
+                    new q95(i2, c.C(), cVar.y()).q(glc.h(i2).e(), bArr, z85Var, zmcVar);
                     cVar.c0();
                     break;
                 } else if (!"WALLET_PROOF_EXPIRED".equalsIgnoreCase(tL_error.text)) {
@@ -69,22 +69,22 @@ public final /* synthetic */ class jx1 implements smc {
                     if (str2 == null) {
                         str2 = "NULL_ERROR";
                     }
-                    xmcVar.a(str2);
+                    zmcVar.a(str2);
                     break;
                 }
                 break;
             default:
-                b5d b5dVar = (b5d) obj7;
+                d5d d5dVar = (d5d) obj7;
                 c cVar2 = (c) obj6;
                 TLRPC.User user = (TLRPC.User) obj5;
                 String str3 = (String) obj4;
                 String str4 = (String) obj;
-                xmc xmcVar2 = (xmc) obj3;
-                if (!c.b(b5dVar.f, cVar2.y())) {
-                    xmcVar2.a("WALLET_CHANGED");
+                zmc zmcVar2 = (zmc) obj3;
+                if (!c.b(d5dVar.f, cVar2.y())) {
+                    zmcVar2.a("WALLET_CHANGED");
                     break;
                 } else {
-                    cVar2.r0(user, str3, 0L, str4, null, b5dVar.e, null, new to9(b5dVar, xmcVar2, (byte) 27), null);
+                    cVar2.r0(user, str3, 0L, str4, null, d5dVar.e, null, new uo9(d5dVar, zmcVar2, (byte) 27), null);
                     break;
                 }
         }

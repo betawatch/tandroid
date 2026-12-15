@@ -1,92 +1,57 @@
 // default package
 
-import java.util.Arrays;
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public enum zqd {
-    b(-999),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF18(-3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF27(-2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF36(-1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF44(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF52(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF60(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF70(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF83(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF96(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF109(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF122(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF133(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF148(11),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF163(12);
-
-    public static final iyd c;
-    public final int a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v4, types: [int] */
-    /* JADX WARN: Type inference failed for: r2v8 */
-    /* JADX WARN: Type inference failed for: r2v9 */
-    static {
-        boolean z = false;
-        kq kqVar = new kq((byte) 19, z);
-        kqVar.c = new Object[8];
-        kqVar.b = 0;
-        zqd[] values = values();
-        int length = values.length;
-        for (?? r2 = z; r2 < length; r2++) {
-            zqd zqdVar = values[r2];
-            Integer valueOf = Integer.valueOf(zqdVar.a);
-            int i = kqVar.b + 1;
-            Object[] objArr = (Object[]) kqVar.c;
-            int length2 = objArr.length;
-            int i2 = i << 1;
-            if (i2 > length2) {
-                if (i2 > length2) {
-                    length2 = length2 + (length2 >> 1) + 1;
-                    length2 = length2 < i2 ? Integer.highestOneBit(i2 - 1) << 1 : length2;
-                    if (length2 < 0) {
-                        length2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                    }
-                }
-                objArr = Arrays.copyOf(objArr, length2);
-                kqVar.c = objArr;
-            }
-            int i3 = kqVar.b;
-            int i4 = i3 << 1;
-            objArr[i4] = valueOf;
-            objArr[i4 + 1] = zqdVar;
-            kqVar.b = i3 + 1;
+public abstract class zqd extends Binder implements IInterface {
+    @Override // android.os.Binder
+    public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i <= 16777215) {
+            parcel.enforceInterface(getInterfaceDescriptor());
+        } else if (super.onTransact(i, parcel, parcel2, i2)) {
+            return true;
         }
-        avd avdVar = (avd) kqVar.d;
-        if (avdVar != null) {
-            throw avdVar.a();
+        j3e j3eVar = (j3e) this;
+        if (i == 1) {
+            j3eVar.init(iz7.T(parcel.readStrongBinder()));
+            parcel2.writeNoException();
+            return true;
         }
-        iyd c2 = iyd.c(kqVar.b, (Object[]) kqVar.c, kqVar);
-        avd avdVar2 = (avd) kqVar.d;
-        if (avdVar2 != null) {
-            throw avdVar2.a();
+        if (i == 2) {
+            String readString = parcel.readString();
+            int i3 = hwd.a;
+            boolean booleanFlagValue = j3eVar.getBooleanFlagValue(readString, parcel.readInt() != 0, parcel.readInt());
+            parcel2.writeNoException();
+            parcel2.writeInt(booleanFlagValue ? 1 : 0);
+            return true;
         }
-        c = c2;
+        if (i == 3) {
+            int intFlagValue = j3eVar.getIntFlagValue(parcel.readString(), parcel.readInt(), parcel.readInt());
+            parcel2.writeNoException();
+            parcel2.writeInt(intFlagValue);
+            return true;
+        }
+        if (i == 4) {
+            long longFlagValue = j3eVar.getLongFlagValue(parcel.readString(), parcel.readLong(), parcel.readInt());
+            parcel2.writeNoException();
+            parcel2.writeLong(longFlagValue);
+            return true;
+        }
+        if (i != 5) {
+            return false;
+        }
+        String stringFlagValue = j3eVar.getStringFlagValue(parcel.readString(), parcel.readString(), parcel.readInt());
+        parcel2.writeNoException();
+        parcel2.writeString(stringFlagValue);
+        return true;
     }
 
-    zqd(int i) {
-        this.a = i;
+    @Override // android.os.IInterface
+    public IBinder asBinder() {
+        return this;
     }
 }

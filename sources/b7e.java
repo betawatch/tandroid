@@ -1,43 +1,19 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class b7e implements gz7 {
+    public static final b7e a = new b7e();
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public abstract class b7e {
-    public static ab7 a(View view) {
-        if (view instanceof yd2) {
-            return ((yd2) view).getMessageObject();
-        }
-        if (view instanceof lm1) {
-            return ((lm1) view).getMessageObject();
-        }
-        return null;
+    static {
+        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static ab7 b(View view) {
-        if (view instanceof yd2) {
-            return ((yd2) view).getPrimaryMessageObject();
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (view instanceof lm1) {
-            return ((lm1) view).getMessageObject();
-        }
-        return null;
-    }
-
-    public static boolean c(View view) {
-        return (view instanceof yd2) || (view instanceof lm1);
-    }
-
-    public static boolean d(View view) {
-        return view instanceof yd2 ? ((yd2) view).getCurrentMessagesGroup() == null : view instanceof lm1;
-    }
-
-    public static void e(View view, boolean z) {
-        if (view instanceof yd2) {
-            ((yd2) view).setShowTopic(z);
-        } else if (view instanceof lm1) {
-            ((lm1) view).setShowTopic(z);
-        }
+        throw null;
     }
 }

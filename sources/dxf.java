@@ -1,57 +1,88 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Locale;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.os.RemoteException;
+import com.google.android.gms.cast.CastDevice;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class dxf extends c4 {
-    public static final Parcelable.Creator<dxf> CREATOR = new nvf((byte) 14);
-    public final lxe a;
-    public final long b;
-    public final int c;
-    public final String d;
-    public final mle e;
-    public final boolean f;
-    public final int h;
-    public final int n;
-    public final String r;
+public final class dxf extends z55 {
+    public static final cl6 I = new cl6("CastClientImplCxless", null);
+    public final CastDevice F;
+    public final Bundle G;
+    public final String H;
 
-    public dxf(lxe lxeVar, long j, int i, String str, mle mleVar, boolean z, int i2, int i3, String str2) {
-        this.a = lxeVar;
-        this.b = j;
-        this.c = i;
-        this.d = str;
-        this.e = mleVar;
-        this.f = z;
-        this.h = i2;
-        this.n = i3;
-        this.r = str2;
+    public dxf(Context context, Looper looper, hh4 hh4Var, CastDevice castDevice, Bundle bundle, String str, g65 g65Var, h65 h65Var) {
+        super(10, hh4Var, g65Var, h65Var, context, looper);
+        this.F = castDevice;
+        this.G = bundle;
+        this.H = str;
     }
 
-    public final String toString() {
-        Locale locale = Locale.US;
-        return "UsageInfo[documentId=" + this.a + ", timestamp=" + this.b + ", usageType=" + this.c + ", status=" + this.n + "]";
+    @Override // rh0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastDeviceController");
+        return queryLocalInterface instanceof smd ? (smd) queryLocalInterface : new smd(iBinder);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.k(parcel, 1, this.a, i);
-        m9f.q(parcel, 2, 8);
-        parcel.writeLong(this.b);
-        m9f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        m9f.l(parcel, 4, this.d);
-        m9f.k(parcel, 5, this.e, i);
-        m9f.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        m9f.q(parcel, 7, 4);
-        parcel.writeInt(this.h);
-        m9f.q(parcel, 8, 4);
-        parcel.writeInt(this.n);
-        m9f.l(parcel, 9, this.r);
-        m9f.s(parcel, r);
+    @Override // rh0
+    public final void c() {
+        try {
+            try {
+                ((smd) k()).Z();
+            } finally {
+                super.c();
+            }
+        } catch (RemoteException | IllegalStateException e) {
+            I.a(e, "Error while disconnecting the controller interface", new Object[0]);
+        }
+    }
+
+    @Override // rh0
+    public final yb4[] f() {
+        return fud.e;
+    }
+
+    @Override // rh0
+    public final Bundle h() {
+        Bundle bundle = new Bundle();
+        I.b("getRemoteService()", new Object[0]);
+        CastDevice castDevice = this.F;
+        castDevice.getClass();
+        bundle.putParcelable("com.google.android.gms.cast.EXTRA_CAST_DEVICE", castDevice);
+        bundle.putLong("com.google.android.gms.cast.EXTRA_CAST_FLAGS", 0L);
+        bundle.putString("connectionless_client_record_id", this.H);
+        Bundle bundle2 = this.G;
+        if (bundle2 != null) {
+            bundle.putAll(bundle2);
+        }
+        return bundle;
+    }
+
+    @Override // rh0
+    public final int i() {
+        return 19390000;
+    }
+
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.cast.internal.ICastDeviceController";
+    }
+
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
+    }
+
+    @Override // rh0
+    public final boolean x() {
+        return true;
     }
 }

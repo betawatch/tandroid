@@ -1,187 +1,29 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.WindowManager;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class qp4 extends jz4 {
-    public float a;
-    public float b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ tp4 d;
+public final class qp4 implements qv3 {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ h63 b;
 
-    public qp4(tp4 tp4Var, int i) {
-        this.d = tp4Var;
-        this.c = i;
+    public qp4(h63 h63Var, ArrayList arrayList) {
+        this.b = h63Var;
+        this.a = arrayList;
     }
 
-    @Override // jz4
-    public final boolean a() {
-        tp4 tp4Var = this.d;
-        return (tp4Var.d || tp4Var.N || tp4Var.K || !tp4Var.c()) ? false : true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
-    public final boolean onDoubleTap(MotionEvent motionEvent) {
-        tp4 tp4Var = this.d;
-        apc apcVar = tp4Var.I;
-        dn8 dn8Var = tp4Var.b;
-        if (tp4Var.b() && tp4Var.c()) {
-            boolean z = motionEvent.getX() >= ((float) tp4Var.A) * 0.5f;
-            long duration = dn8Var.getDuration();
-            long n = dn8Var.n();
-            long j = (z ? 10000 : -10000) + n;
-            if (j > duration) {
-                j = duration;
-            } else if (j < 0) {
-                if (j >= -9000) {
-                    j = 0;
-                }
-                return true;
-            }
-            if (n != j) {
-                apcVar.c(true);
-                apcVar.b(!z);
-                long j2 = apcVar.o + 10000;
-                apcVar.o = j2;
-                apcVar.p = hi6.G((int) (j2 / 1000), "Seconds", new Object[0]);
-                dn8Var.g(j);
-                apcVar.e(0L);
-                tp4Var.L = j / duration;
-                ls1 ls1Var = tp4Var.q;
-                if (ls1Var != null) {
-                    ls1Var.invalidate();
-                }
-                mp4 mp4Var = tp4Var.o;
-                if (mp4Var != null) {
-                    mp4Var.invalidate();
-                }
-                if (!tp4Var.x) {
-                    tp4Var.x = true;
-                    tp4Var.q(true);
-                    if (!tp4Var.z) {
-                        tp4Var.z = true;
-                        bm.g3(tp4Var.V, 2500L);
-                    }
-                }
-                return true;
-            }
+    @Override // qv3
+    public final void a(nza nzaVar, boolean z, float f, float f2) {
+        ArrayList arrayList = nzaVar.k;
+        int indexOf = arrayList.indexOf(this);
+        if (indexOf >= 0) {
+            arrayList.set(indexOf, null);
         }
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        tp4 tp4Var = this.d;
-        if (tp4Var.x) {
-            for (int i = 1; i < tp4Var.k.getChildCount(); i++) {
-                View childAt = tp4Var.k.getChildAt(i);
-                if (childAt.dispatchTouchEvent(motionEvent)) {
-                    tp4Var.w = childAt;
-                    return true;
-                }
-            }
+        ArrayList arrayList2 = this.a;
+        arrayList2.add(nzaVar);
+        if (arrayList2.size() == 2) {
+            this.b.b();
         }
-        this.a = tp4Var.E;
-        this.b = tp4Var.F;
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        tp4 tp4Var = this.d;
-        if (tp4Var.d && tp4Var.u && tp4Var.h() > 0.0f && Math.abs(f) > bm.M(800.0f)) {
-            if ((f < 0.0f) == ((((float) tp4Var.A) / 2.0f) + tp4Var.E < ((float) bm.q.x) / 2.0f)) {
-                tp4Var.o();
-                return true;
-            }
-        }
-        if (!tp4Var.u || tp4Var.v) {
-            return false;
-        }
-        mza mzaVar = tp4Var.G;
-        mzaVar.a = f;
-        mzaVar.b = tp4Var.E;
-        mzaVar.c = true;
-        mzaVar.m.i = tp4.p((f / 7.0f) + r6, tp4Var.A);
-        tp4Var.G.h();
-        mza mzaVar2 = tp4Var.H;
-        mzaVar2.a = f2;
-        mzaVar2.b = tp4Var.F;
-        mzaVar2.c = true;
-        mzaVar2.m.i = tp4.e((f2 / 10.0f) + r6, tp4Var.B);
-        tp4Var.H.h();
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        tp4 tp4Var = this.d;
-        WindowManager.LayoutParams layoutParams = tp4Var.f;
-        if (!tp4Var.u && tp4Var.y == null && !tp4Var.v) {
-            float abs = Math.abs(f);
-            float f3 = this.c;
-            if (abs >= f3 || Math.abs(f2) >= f3) {
-                tp4Var.u = true;
-                tp4Var.G.d();
-                tp4Var.H.d();
-                tp4Var.R = false;
-                tp4Var.b.P0();
-                bm.r(tp4Var.T);
-            }
-        }
-        if (tp4Var.u && motionEvent != null) {
-            float rawX = (motionEvent2.getRawX() + this.a) - motionEvent.getRawX();
-            float rawY = (motionEvent2.getRawY() + this.b) - motionEvent.getRawY();
-            tp4Var.F = rawY;
-            mza mzaVar = tp4Var.G;
-            if (mzaVar.f) {
-                mzaVar.m.i = rawX;
-            } else {
-                tp4Var.E = rawX;
-                layoutParams.x = (int) rawX;
-            }
-            layoutParams.y = (int) rawY;
-            tp4Var.v();
-            if (tp4Var.d) {
-                tp4Var.j.setAlpha(1.0f - (m4f.a(tp4Var.h() / (tp4Var.A / 2.0f), 0.0f, 1.0f) * 0.5f));
-            }
-        }
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
-    public final boolean onSingleTapConfirmed(MotionEvent motionEvent) {
-        tp4 tp4Var = this.d;
-        np4 np4Var = tp4Var.V;
-        if (tp4Var.d) {
-            tp4Var.r();
-            return true;
-        }
-        if (tp4Var.y == null) {
-            if (tp4Var.z) {
-                bm.r(np4Var);
-                tp4Var.z = false;
-            }
-            boolean z = !tp4Var.x;
-            tp4Var.x = z;
-            tp4Var.q(z);
-            if (tp4Var.x) {
-                bm.g3(np4Var, 2500L);
-                tp4Var.z = true;
-            }
-        }
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        if (a()) {
-            return super.onSingleTapUp(motionEvent);
-        }
-        onSingleTapConfirmed(motionEvent);
-        return true;
     }
 }

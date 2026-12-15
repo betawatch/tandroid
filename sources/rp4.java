@@ -1,53 +1,187 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.SystemClock;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.WindowManager;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class rp4 extends View {
-    public final RectF a;
-    public final kl4 b;
-    public long c;
-    public final /* synthetic */ tp4 d;
+public final class rp4 extends kz4 {
+    public float a;
+    public float b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ up4 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rp4(tp4 tp4Var, Activity activity) {
-        super(activity);
-        this.d = tp4Var;
-        this.a = new RectF();
-        this.b = new kl4(this, (byte) 5);
+    public rp4(up4 up4Var, int i) {
+        this.d = up4Var;
+        this.c = i;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        tp4 tp4Var = this.d;
-        dn8 dn8Var = tp4Var.b;
-        long duration = dn8Var.getDuration();
-        if (duration > 0 && cyb.e2 != null) {
-            float a = m4f.a(dn8Var.n() / duration, 0.0f, 1.0f);
-            float O = bm.O(1.5f);
-            RectF rectF = this.a;
-            rectF.set(O, O, getWidth() - O, getHeight() - O);
-            canvas.drawArc(rectF, -90.0f, a * 360.0f, false, cyb.e2);
+    @Override // kz4
+    public final boolean a() {
+        up4 up4Var = this.d;
+        return (up4Var.d || up4Var.N || up4Var.K || !up4Var.c()) ? false : true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+    public final boolean onDoubleTap(MotionEvent motionEvent) {
+        up4 up4Var = this.d;
+        cpc cpcVar = up4Var.I;
+        en8 en8Var = up4Var.b;
+        if (up4Var.b() && up4Var.c()) {
+            boolean z = motionEvent.getX() >= ((float) up4Var.A) * 0.5f;
+            long duration = en8Var.getDuration();
+            long n = en8Var.n();
+            long j = (z ? 10000 : -10000) + n;
+            if (j > duration) {
+                j = duration;
+            } else if (j < 0) {
+                if (j >= -9000) {
+                    j = 0;
+                }
+                return true;
+            }
+            if (n != j) {
+                cpcVar.c(true);
+                cpcVar.b(!z);
+                long j2 = cpcVar.o + 10000;
+                cpcVar.o = j2;
+                cpcVar.p = ii6.G((int) (j2 / 1000), "Seconds", new Object[0]);
+                en8Var.g(j);
+                cpcVar.e(0L);
+                up4Var.L = j / duration;
+                ls1 ls1Var = up4Var.q;
+                if (ls1Var != null) {
+                    ls1Var.invalidate();
+                }
+                np4 np4Var = up4Var.o;
+                if (np4Var != null) {
+                    np4Var.invalidate();
+                }
+                if (!up4Var.x) {
+                    up4Var.x = true;
+                    up4Var.q(true);
+                    if (!up4Var.z) {
+                        up4Var.z = true;
+                        bm.g3(up4Var.V, 2500L);
+                    }
+                }
+                return true;
+            }
         }
-        kl4 kl4Var = this.b;
-        removeCallbacks(kl4Var);
-        if (tp4Var.N) {
-            return;
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        up4 up4Var = this.d;
+        if (up4Var.x) {
+            for (int i = 1; i < up4Var.k.getChildCount(); i++) {
+                View childAt = up4Var.k.getChildAt(i);
+                if (childAt.dispatchTouchEvent(motionEvent)) {
+                    up4Var.w = childAt;
+                    return true;
+                }
+            }
         }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (elapsedRealtime - this.c > 500) {
-            this.c = elapsedRealtime;
-            tp4Var.u();
+        this.a = up4Var.E;
+        this.b = up4Var.F;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        up4 up4Var = this.d;
+        if (up4Var.d && up4Var.u && up4Var.h() > 0.0f && Math.abs(f) > bm.M(800.0f)) {
+            if ((f < 0.0f) == ((((float) up4Var.A) / 2.0f) + up4Var.E < ((float) bm.q.x) / 2.0f)) {
+                up4Var.o();
+                return true;
+            }
         }
-        if (dn8Var.k()) {
-            postInvalidateOnAnimation();
-        } else {
-            postDelayed(kl4Var, 250L);
+        if (!up4Var.u || up4Var.v) {
+            return false;
         }
+        nza nzaVar = up4Var.G;
+        nzaVar.a = f;
+        nzaVar.b = up4Var.E;
+        nzaVar.c = true;
+        nzaVar.m.i = up4.p((f / 7.0f) + r6, up4Var.A);
+        up4Var.G.h();
+        nza nzaVar2 = up4Var.H;
+        nzaVar2.a = f2;
+        nzaVar2.b = up4Var.F;
+        nzaVar2.c = true;
+        nzaVar2.m.i = up4.e((f2 / 10.0f) + r6, up4Var.B);
+        up4Var.H.h();
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        up4 up4Var = this.d;
+        WindowManager.LayoutParams layoutParams = up4Var.f;
+        if (!up4Var.u && up4Var.y == null && !up4Var.v) {
+            float abs = Math.abs(f);
+            float f3 = this.c;
+            if (abs >= f3 || Math.abs(f2) >= f3) {
+                up4Var.u = true;
+                up4Var.G.d();
+                up4Var.H.d();
+                up4Var.R = false;
+                up4Var.b.P0();
+                bm.r(up4Var.T);
+            }
+        }
+        if (up4Var.u && motionEvent != null) {
+            float rawX = (motionEvent2.getRawX() + this.a) - motionEvent.getRawX();
+            float rawY = (motionEvent2.getRawY() + this.b) - motionEvent.getRawY();
+            up4Var.F = rawY;
+            nza nzaVar = up4Var.G;
+            if (nzaVar.f) {
+                nzaVar.m.i = rawX;
+            } else {
+                up4Var.E = rawX;
+                layoutParams.x = (int) rawX;
+            }
+            layoutParams.y = (int) rawY;
+            up4Var.v();
+            if (up4Var.d) {
+                up4Var.j.setAlpha(1.0f - (o4f.a(up4Var.h() / (up4Var.A / 2.0f), 0.0f, 1.0f) * 0.5f));
+            }
+        }
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+    public final boolean onSingleTapConfirmed(MotionEvent motionEvent) {
+        up4 up4Var = this.d;
+        op4 op4Var = up4Var.V;
+        if (up4Var.d) {
+            up4Var.r();
+            return true;
+        }
+        if (up4Var.y == null) {
+            if (up4Var.z) {
+                bm.r(op4Var);
+                up4Var.z = false;
+            }
+            boolean z = !up4Var.x;
+            up4Var.x = z;
+            up4Var.q(z);
+            if (up4Var.x) {
+                bm.g3(op4Var, 2500L);
+                up4Var.z = true;
+            }
+        }
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        if (a()) {
+            return super.onSingleTapUp(motionEvent);
+        }
+        onSingleTapConfirmed(motionEvent);
+        return true;
     }
 }

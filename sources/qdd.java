@@ -2,73 +2,81 @@
 
 import android.view.View;
 import android.view.Window;
-import android.view.WindowInsetsController;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public class qdd extends oef {
-    public final WindowInsetsController a;
-    public final Window b;
+public class qdd extends qef {
+    public final Window a;
+    public final lx8 b;
 
-    public qdd(Window window, kx8 kx8Var) {
-        this.a = window.getInsetsController();
-        this.b = window;
+    public qdd(Window window, lx8 lx8Var) {
+        this.a = window;
+        this.b = lx8Var;
     }
 
-    @Override // oef
+    @Override // qef
     public final void a() {
-        this.a.hide(519);
-    }
-
-    @Override // oef
-    public boolean b() {
-        this.a.setSystemBarsAppearance(0, 0);
-        return (this.a.getSystemBarsAppearance() & 16) != 0;
-    }
-
-    @Override // oef
-    public boolean c() {
-        this.a.setSystemBarsAppearance(0, 0);
-        return (this.a.getSystemBarsAppearance() & 8) != 0;
-    }
-
-    @Override // oef
-    public final void d() {
-        i(16);
-        this.a.setSystemBarsAppearance(0, 16);
-    }
-
-    @Override // oef
-    public final void e(boolean z) {
-        if (z) {
-            h(TLObject.FLAG_13);
-            this.a.setSystemBarsAppearance(8, 8);
-        } else {
-            i(TLObject.FLAG_13);
-            this.a.setSystemBarsAppearance(0, 8);
+        for (int i = 1; i <= 512; i <<= 1) {
+            if ((519 & i) != 0) {
+                if (i == 1) {
+                    h(4);
+                } else if (i == 2) {
+                    h(2);
+                } else if (i == 8) {
+                    ((jv8) this.b.b).v2();
+                }
+            }
         }
     }
 
-    @Override // oef
-    public void f() {
-        this.b.getDecorView().setTag(356039078, 2);
+    @Override // qef
+    public final boolean c() {
+        return (this.a.getDecorView().getSystemUiVisibility() & TLObject.FLAG_13) != 0;
+    }
+
+    @Override // qef
+    public final void e(boolean z) {
+        if (!z) {
+            i(TLObject.FLAG_13);
+            return;
+        }
+        Window window = this.a;
+        window.clearFlags(67108864);
+        window.addFlags(TLObject.FLAG_31);
+        h(TLObject.FLAG_13);
+    }
+
+    @Override // qef
+    public final void f() {
+        this.a.getDecorView().setTag(356039078, 2);
         i(2048);
         h(TLObject.FLAG_12);
     }
 
-    @Override // oef
+    @Override // qef
     public final void g() {
-        this.a.show(519);
+        for (int i = 1; i <= 512; i <<= 1) {
+            if ((519 & i) != 0) {
+                if (i == 1) {
+                    i(4);
+                    this.a.clearFlags(1024);
+                } else if (i == 2) {
+                    i(2);
+                } else if (i == 8) {
+                    ((jv8) this.b.b).P2();
+                }
+            }
+        }
     }
 
     public final void h(int i) {
-        View decorView = this.b.getDecorView();
+        View decorView = this.a.getDecorView();
         decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
     }
 
     public final void i(int i) {
-        View decorView = this.b.getDecorView();
+        View decorView = this.a.getDecorView();
         decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

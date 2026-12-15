@@ -1,64 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class de8 extends tna {
-    public final /* synthetic */ ef8 Q2;
+public final class de8 implements x42 {
+    public final /* synthetic */ ff8 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public de8(ef8 ef8Var, Context context, String str, String str2, boolean z, yv0 yv0Var) {
-        super(context, null, null, str, null, false, str2, null, false, false, z, null, yv0Var);
-        this.Q2 = ef8Var;
+    public de8(ff8 ff8Var) {
+        this.a = ff8Var;
     }
 
-    @Override // tna, vy0
-    public final void F() {
-        super.F();
-        this.Q2.A2 = null;
-    }
-
-    @Override // tna
-    public final void G0(to6 to6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            ef8 ef8Var = this.Q2;
-            m41 m41Var = new m41(ef8Var.D0, this.H0);
-            if (to6Var.m() == 1) {
-                long j = to6Var.j(0);
-                if (j == dlc.h(this.a).n) {
-                    e41 G = m41Var.G(R.raw.saved_messages, 5000, bm.V2(hi6.a0(null, null, 2131744020, new Object[0])));
-                    G.s = false;
-                    G.j();
-                } else {
-                    int i2 = this.a;
-                    if (j < 0) {
-                        e41 G2 = m41Var.G(R.raw.forward, 5000, bm.V2(hi6.a0(null, null, 2131744033, tL_forumTopic != null ? tL_forumTopic.title : lj7.s1(i2).M0(Long.valueOf(-j)).title)));
-                        G2.s = false;
-                        G2.j();
-                    } else {
-                        e41 G3 = m41Var.G(R.raw.forward, 5000, bm.V2(hi6.a0(null, null, 2131744033, lj7.s1(i2).X1(Long.valueOf(j)).first_name)));
-                        G3.s = false;
-                        G3.j();
-                    }
-                }
-            } else {
-                e41 Q = m41Var.Q(R.raw.forward, 36, bm.V2(hi6.G(to6Var.m(), "StorySharedToManyChats", Integer.valueOf(to6Var.m()))));
-                Q.s = false;
-                Q.j();
+    @Override // x42
+    public final void A() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
+            intent.setType("*/*");
+            e eVar = this.a.k0.f;
+            if (eVar.getParentActivity() == null) {
+                return;
             }
-            try {
-                ef8Var.performHapticFeedback(3);
-            } catch (Exception unused) {
-            }
+            eVar.getParentActivity().startActivityForResult(intent, 21);
+        } catch (Exception e) {
+            cg4.g(e, true);
         }
     }
 
-    @Override // tna
-    public final void H0(View view) {
-        this.Q2.V0();
+    @Override // x42
+    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        k5 accountInstance;
+        ff8 ff8Var = this.a;
+        TL_stories.StoryItem storyItem = ff8Var.p1.a;
+        if (storyItem == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
+            return;
+        }
+        accountInstance = ff8Var.getAccountInstance();
+        rga.U(i, ff8Var.c1, 0L, j2, 0L, accountInstance, null, null, null, null, null, null, null, null, str, null, arrayList, arrayList, null, null, null, null, storyItem, z, false);
+        ff8Var.U(j2 <= 0);
+    }
+
+    @Override // x42
+    public final void T() {
+    }
+
+    @Override // x42
+    public final void n(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

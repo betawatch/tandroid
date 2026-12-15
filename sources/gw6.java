@@ -1,214 +1,110 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLitePreparedStatement;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gw6 implements RequestDelegate {
+public final /* synthetic */ class gw6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ py6 b;
+    public final /* synthetic */ qy6 b;
     public final /* synthetic */ String c;
 
-    public /* synthetic */ gw6(py6 py6Var, String str, byte b) {
+    public /* synthetic */ gw6(qy6 qy6Var, String str, byte b) {
         this.a = b;
-        this.b = py6Var;
+        this.b = qy6Var;
         this.c = str;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00b8  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00c0  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int i;
+        int i2;
+        TLRPC.TL_messages_getEmojiKeywordsDifference tL_messages_getEmojiKeywordsDifference;
         byte b = this.a;
-        final String str = this.c;
-        final py6 py6Var = this.b;
+        String str = this.c;
+        qy6 qy6Var = this.b;
         switch (b) {
             case 0:
-                final byte b2 = 0;
-                bm.f3(new Runnable() { // from class: gx6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        char c;
-                        ArrayList arrayList;
-                        switch (b2) {
-                            case 0:
-                                py6 py6Var2 = py6Var;
-                                String str2 = str;
-                                TLObject tLObject2 = tLObject;
-                                ArrayList arrayList2 = (ArrayList) py6Var2.b0.get(str2);
-                                if (tLObject2 != null) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-                                    if (stickerSet != null) {
-                                        py6Var2.J.k(stickerSet.id, tL_messages_stickerSet);
-                                        String str3 = tL_messages_stickerSet.set.short_name;
-                                        if (str3 != null) {
-                                            py6Var2.O.put(str3.toLowerCase(), tL_messages_stickerSet);
-                                        }
-                                    }
-                                    int size = arrayList2.size();
-                                    int i = 0;
-                                    while (i < size) {
-                                        TLRPC.Message message = (TLRPC.Message) arrayList2.get(i);
-                                        TLRPC.Document G0 = ab7.G0(message);
-                                        int size2 = tL_messages_stickerSet.documents.size();
-                                        int i2 = 0;
-                                        while (true) {
-                                            if (i2 < size2) {
-                                                TLRPC.Document document = tL_messages_stickerSet.documents.get(i2);
-                                                arrayList = arrayList2;
-                                                if (document.id == G0.id && document.dc_id == G0.dc_id) {
-                                                    message.stickerVerified = 1;
-                                                } else {
-                                                    i2++;
-                                                    arrayList2 = arrayList;
-                                                }
-                                            } else {
-                                                arrayList = arrayList2;
-                                            }
-                                        }
-                                        if (message.stickerVerified == 0) {
-                                            message.stickerVerified = 2;
-                                        }
-                                        i++;
-                                        arrayList2 = arrayList;
-                                    }
-                                    c = 0;
-                                } else {
-                                    c = 0;
-                                    int size3 = arrayList2.size();
-                                    int i3 = 0;
-                                    while (true) {
-                                        arrayList2 = arrayList2;
-                                        if (i3 < size3) {
-                                            ((TLRPC.Message) arrayList2.get(i3)).stickerVerified = 2;
-                                            i3++;
-                                        }
-                                    }
-                                }
-                                rv7 notificationCenter = py6Var2.getNotificationCenter();
-                                Object[] objArr = new Object[1];
-                                objArr[c] = arrayList2;
-                                notificationCenter.k(rv7.s1, objArr);
-                                zl7 messagesStorage = py6Var2.getMessagesStorage();
-                                messagesStorage.getClass();
-                                Utilities.d.b(new z51(messagesStorage, arrayList2, (byte) 15));
-                                break;
-                            default:
-                                py6 py6Var3 = py6Var;
-                                String str4 = str;
-                                TLObject tLObject3 = tLObject;
-                                HashMap hashMap = py6Var3.L0;
-                                ArrayList arrayList3 = (ArrayList) hashMap.get(str4);
-                                if (arrayList3 != null) {
-                                    for (int i4 = 0; i4 < arrayList3.size(); i4++) {
-                                        if (tLObject3 != null) {
-                                            ((qmc) arrayList3.get(i4)).a(Boolean.TRUE, (TLRPC.TL_messages_stickerSet) tLObject3);
-                                        } else {
-                                            ((qmc) arrayList3.get(i4)).a(Boolean.FALSE, null);
-                                        }
-                                    }
-                                }
-                                hashMap.remove(str4);
-                                break;
+                qy6 qy6Var2 = this.b;
+                String str2 = this.c;
+                String str3 = null;
+                try {
+                    SQLiteCursor queryFinalized = qy6Var2.getMessagesStorage().b.queryFinalized("SELECT alias, version, date FROM emoji_keywords_info_v2 WHERE lang = ?", str2);
+                    if (queryFinalized.next()) {
+                        str3 = queryFinalized.stringValue(0);
+                        i = queryFinalized.intValue(1);
+                        try {
+                            queryFinalized.longValue(2);
+                        } catch (Exception e) {
+                            e = e;
+                            cg4.g(e, true);
+                            String str4 = str3;
+                            i2 = i;
+                            boolean z = o21.a;
+                            if (i2 != -1) {
+                            }
+                            qy6Var2.getConnectionsManager().sendRequest(tL_messages_getEmojiKeywordsDifference, new fi((Object) qy6Var2, i2, (Object) str4, (Object) str2, (byte) 5));
+                            return;
                         }
+                    } else {
+                        i = -1;
                     }
-                });
+                    queryFinalized.dispose();
+                } catch (Exception e2) {
+                    e = e2;
+                    i = -1;
+                }
+                String str42 = str3;
+                i2 = i;
+                boolean z2 = o21.a;
+                if (i2 != -1) {
+                    TLRPC.TL_messages_getEmojiKeywords tL_messages_getEmojiKeywords = new TLRPC.TL_messages_getEmojiKeywords();
+                    tL_messages_getEmojiKeywords.lang_code = str2;
+                    tL_messages_getEmojiKeywordsDifference = tL_messages_getEmojiKeywords;
+                } else {
+                    TLRPC.TL_messages_getEmojiKeywordsDifference tL_messages_getEmojiKeywordsDifference2 = new TLRPC.TL_messages_getEmojiKeywordsDifference();
+                    tL_messages_getEmojiKeywordsDifference2.lang_code = str2;
+                    tL_messages_getEmojiKeywordsDifference2.from_version = i2;
+                    tL_messages_getEmojiKeywordsDifference = tL_messages_getEmojiKeywordsDifference2;
+                }
+                qy6Var2.getConnectionsManager().sendRequest(tL_messages_getEmojiKeywordsDifference, new fi((Object) qy6Var2, i2, (Object) str42, (Object) str2, (byte) 5));
+            case 1:
+                try {
+                    SQLitePreparedStatement executeFast = qy6Var.getMessagesStorage().b.executeFast("DELETE FROM emoji_keywords_info_v2 WHERE lang = ?");
+                    executeFast.bindString(1, str);
+                    executeFast.step();
+                    executeFast.dispose();
+                    bm.f3(new gw6(qy6Var, str, (byte) 3));
+                    break;
+                } catch (Exception e3) {
+                    cg4.g(e3, true);
+                    return;
+                }
+            case 2:
+                qy6Var.C1.remove(str);
+                qy6Var.D1.add(str);
+                qy6Var.getNotificationCenter().k(sv7.o3, new Object[0]);
+                break;
+            case 3:
+                qy6Var.C1.remove(str);
+                qy6Var.D1.add(str);
+                qy6Var.O(new String[]{str}, false);
+                qy6Var.getNotificationCenter().k(sv7.o3, new Object[0]);
+                break;
+            case 4:
+                qy6Var.C1.remove(str);
+                qy6Var.getNotificationCenter().k(sv7.M2, str);
                 break;
             default:
-                final byte b3 = 1;
-                bm.f3(new Runnable() { // from class: gx6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        char c;
-                        ArrayList arrayList;
-                        switch (b3) {
-                            case 0:
-                                py6 py6Var2 = py6Var;
-                                String str2 = str;
-                                TLObject tLObject2 = tLObject;
-                                ArrayList arrayList2 = (ArrayList) py6Var2.b0.get(str2);
-                                if (tLObject2 != null) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-                                    if (stickerSet != null) {
-                                        py6Var2.J.k(stickerSet.id, tL_messages_stickerSet);
-                                        String str3 = tL_messages_stickerSet.set.short_name;
-                                        if (str3 != null) {
-                                            py6Var2.O.put(str3.toLowerCase(), tL_messages_stickerSet);
-                                        }
-                                    }
-                                    int size = arrayList2.size();
-                                    int i = 0;
-                                    while (i < size) {
-                                        TLRPC.Message message = (TLRPC.Message) arrayList2.get(i);
-                                        TLRPC.Document G0 = ab7.G0(message);
-                                        int size2 = tL_messages_stickerSet.documents.size();
-                                        int i2 = 0;
-                                        while (true) {
-                                            if (i2 < size2) {
-                                                TLRPC.Document document = tL_messages_stickerSet.documents.get(i2);
-                                                arrayList = arrayList2;
-                                                if (document.id == G0.id && document.dc_id == G0.dc_id) {
-                                                    message.stickerVerified = 1;
-                                                } else {
-                                                    i2++;
-                                                    arrayList2 = arrayList;
-                                                }
-                                            } else {
-                                                arrayList = arrayList2;
-                                            }
-                                        }
-                                        if (message.stickerVerified == 0) {
-                                            message.stickerVerified = 2;
-                                        }
-                                        i++;
-                                        arrayList2 = arrayList;
-                                    }
-                                    c = 0;
-                                } else {
-                                    c = 0;
-                                    int size3 = arrayList2.size();
-                                    int i3 = 0;
-                                    while (true) {
-                                        arrayList2 = arrayList2;
-                                        if (i3 < size3) {
-                                            ((TLRPC.Message) arrayList2.get(i3)).stickerVerified = 2;
-                                            i3++;
-                                        }
-                                    }
-                                }
-                                rv7 notificationCenter = py6Var2.getNotificationCenter();
-                                Object[] objArr = new Object[1];
-                                objArr[c] = arrayList2;
-                                notificationCenter.k(rv7.s1, objArr);
-                                zl7 messagesStorage = py6Var2.getMessagesStorage();
-                                messagesStorage.getClass();
-                                Utilities.d.b(new z51(messagesStorage, arrayList2, (byte) 15));
-                                break;
-                            default:
-                                py6 py6Var3 = py6Var;
-                                String str4 = str;
-                                TLObject tLObject3 = tLObject;
-                                HashMap hashMap = py6Var3.L0;
-                                ArrayList arrayList3 = (ArrayList) hashMap.get(str4);
-                                if (arrayList3 != null) {
-                                    for (int i4 = 0; i4 < arrayList3.size(); i4++) {
-                                        if (tLObject3 != null) {
-                                            ((qmc) arrayList3.get(i4)).a(Boolean.TRUE, (TLRPC.TL_messages_stickerSet) tLObject3);
-                                        } else {
-                                            ((qmc) arrayList3.get(i4)).a(Boolean.FALSE, null);
-                                        }
-                                    }
-                                }
-                                hashMap.remove(str4);
-                                break;
-                        }
-                    }
-                });
+                qy6Var.T.remove(str);
                 break;
         }
     }

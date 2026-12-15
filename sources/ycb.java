@@ -1,71 +1,95 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ContextThemeWrapper;
-import android.view.View;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public abstract class ycb extends View {
-    public final Paint a;
-    private final Path b;
+public final class ycb extends mf0 implements ov7 {
+    public final int H;
+    public int I;
+    public String J;
 
-    public ycb(ContextThemeWrapper contextThemeWrapper) {
-        super(contextThemeWrapper);
-        Paint paint = new Paint();
-        this.a = paint;
-        this.b = new Path();
-        paint.setColor(-1);
-        paint.setAlpha(40);
-        setLayerType(2, null);
+    public ycb(Context context, int i) {
+        super(context);
+        this.J = "tg_placeholders_android";
+        this.H = i;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float M = bm.M(10.0f);
-        float f = M * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        canvas.save();
-        RectF rectF = bm.P;
-        float f2 = M + measuredWidth;
-        rectF.set(M, M, f2, f2);
-        rectF.offset(0.0f, (measuredHeight - rectF.height()) / 2.0f);
-        float f3 = measuredWidth / 7.0f;
-        this.b.rewind();
-        this.b.addRoundRect(rectF, f3, f3, Path.Direction.CW);
-        canvas.clipPath(this.b);
-        int M2 = bm.M(10.0f);
-        canvas.save();
-        canvas.translate(rectF.left, rectF.top);
-        float f4 = M2;
-        int width = ((int) (rectF.width() / f4)) + 1;
-        int height = ((int) (rectF.height() / f4)) + 1;
-        for (int i = 0; i < height; i++) {
-            canvas.save();
-            int i2 = 0;
-            while (i2 < width) {
-                int i3 = i2 % 2;
-                if (!(i3 == 0 && i % 2 == 0) && (i3 == 0 || i % 2 == 0)) {
-                    canvas2 = canvas;
-                } else {
-                    canvas2 = canvas;
-                    canvas2.drawRect(0.0f, 0.0f, f4, f4, this.a);
-                }
-                canvas2.translate(f4, 0.0f);
-                i2++;
-                canvas = canvas2;
+    @Override // ov7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == sv7.A0) {
+            if (this.J.equals((String) objArr[0])) {
+                v();
             }
-            Canvas canvas3 = canvas;
-            canvas3.restore();
-            canvas3.translate(0.0f, f4);
         }
-        Canvas canvas4 = canvas;
-        canvas4.restore();
-        canvas4.restore();
+    }
+
+    @Override // mf0, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        v();
+        sv7.f(this.H).b(this, sv7.A0);
+    }
+
+    @Override // mf0, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        sv7.f(this.H).n(this, sv7.A0);
+    }
+
+    public void setStickerNum(int i) {
+        if (this.I != i) {
+            this.I = i;
+            v();
+        }
+    }
+
+    public void setStickerPackName(String str) {
+        this.J = str;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0033  */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0041  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0056  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void v() {
+        TLRPC.Document document;
+        lqb d;
+        int i = this.H;
+        TLRPC.TL_messages_stickerSet q0 = qy6.d0(i).q0(this.J);
+        if (q0 == null) {
+            q0 = qy6.d0(i).o0(this.J);
+        }
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
+        if (tL_messages_stickerSet != null) {
+            int size = tL_messages_stickerSet.documents.size();
+            int i2 = this.I;
+            if (size > i2) {
+                document = tL_messages_stickerSet.documents.get(i2);
+                d = document != null ? ls3.d(document.thumbs, eyb.W6, 0.2f, false) : null;
+                if (d != null) {
+                    d.e = 512;
+                    d.f = 512;
+                }
+                if (document == null) {
+                    o(tt5.b(document), "130_130", "tgs", d, tL_messages_stickerSet);
+                    return;
+                } else {
+                    this.a.f();
+                    qy6.d0(i).e1(this.J, false, tL_messages_stickerSet == null);
+                    return;
+                }
+            }
+        }
+        document = null;
+        d = document != null ? ls3.d(document.thumbs, eyb.W6, 0.2f, false) : null;
+        if (d != null) {
+        }
+        if (document == null) {
+        }
     }
 }

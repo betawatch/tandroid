@@ -11,10 +11,10 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class g02 extends View {
-    public db9 E;
+    public eb9 E;
     public final float[] F;
     public boolean G;
     public long H;
@@ -24,7 +24,7 @@ public final class g02 extends View {
     public float a;
     public boolean b;
     public boolean c;
-    public final db9 d;
+    public final eb9 d;
     public boolean e;
     public boolean f;
     public long h;
@@ -43,9 +43,9 @@ public final class g02 extends View {
         this.F = new float[3];
         this.H = -1L;
         this.I = new Paint(1);
-        db9 db9Var = new db9(R.raw.chat_audio_record_delete_2, bm.M(28.0f), bm.M(28.0f), false, null);
-        this.d = db9Var;
-        db9Var.p0 = true;
+        eb9 eb9Var = new eb9(R.raw.chat_audio_record_delete_2, bm.M(28.0f), bm.M(28.0f), false, null);
+        this.d = eb9Var;
+        eb9Var.p0 = true;
         f();
     }
 
@@ -56,16 +56,16 @@ public final class g02 extends View {
     public final void b() {
         this.c = true;
         this.J = SystemClock.uptimeMillis();
-        db9 db9Var = this.d;
-        db9Var.P(true, 0.0f);
+        eb9 eb9Var = this.d;
+        eb9Var.P(true, 0.0f);
         if (this.b) {
-            db9Var.start();
+            eb9Var.start();
         }
     }
 
     public final void c() {
         ChatActivityEnterView chatActivityEnterView = this.K;
-        chatActivityEnterView.l4.setColor(chatActivityEnterView.I0(cyb.Uf));
+        chatActivityEnterView.l4.setColor(chatActivityEnterView.I0(eyb.Uf));
         this.a = 1.0f;
         System.currentTimeMillis();
         this.H = -1L;
@@ -92,48 +92,48 @@ public final class g02 extends View {
 
     public final float e() {
         float i = (1.0f - Utilities.i(this.x / 0.8f, 1.0f, 0.0f)) * this.w;
-        return j4c.z(i, 2.0f, 3.0f, 12.0f * i * i);
+        return l4c.z(i, 2.0f, 3.0f, 12.0f * i * i);
     }
 
     public final void f() {
-        int i = cyb.Uf;
+        int i = eyb.Uf;
         int i2 = ChatActivityEnterView.U7;
         ChatActivityEnterView chatActivityEnterView = this.K;
         int I0 = chatActivityEnterView.I0(i);
-        int I02 = chatActivityEnterView.I0(cyb.De);
-        int I03 = chatActivityEnterView.I0(cyb.Pf);
+        int I02 = chatActivityEnterView.I0(eyb.De);
+        int I03 = chatActivityEnterView.I0(eyb.Pf);
         chatActivityEnterView.l4.setColor(I0);
-        db9 db9Var = this.d;
-        db9Var.a0 = true;
-        db9Var.M(I03, "Cup Red");
-        db9Var.M(I03, "Box Red");
-        db9Var.M(I03, "Cup Grey");
-        db9Var.M(I03, "Box Grey");
-        db9Var.M(I03, "Box_Grey 2");
-        db9Var.M(I03, "Line 1");
-        db9Var.M(I03, "Line 2");
-        db9Var.M(I03, "Line 3");
-        db9Var.M(I02, "Line 1 Dup");
-        db9Var.M(I02, "Line 2 Dup");
-        db9Var.M(I02, "Line 3 Dup");
-        db9Var.j();
+        eb9 eb9Var = this.d;
+        eb9Var.a0 = true;
+        eb9Var.M(I03, "Cup Red");
+        eb9Var.M(I03, "Box Red");
+        eb9Var.M(I03, "Cup Grey");
+        eb9Var.M(I03, "Box Grey");
+        eb9Var.M(I03, "Box_Grey 2");
+        eb9Var.M(I03, "Line 1");
+        eb9Var.M(I03, "Line 2");
+        eb9Var.M(I03, "Line 3");
+        eb9Var.M(I02, "Line 1 Dup");
+        eb9Var.M(I02, "Line 2 Dup");
+        eb9Var.M(I02, "Line 3 Dup");
+        eb9Var.j();
         ColorMatrix colorMatrix = new ColorMatrix();
         colorMatrix.setSaturation(0.0f);
-        db9Var.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+        eb9Var.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
     }
 
-    public final db9 g() {
+    public final eb9 g() {
         if (this.E == null) {
-            db9 db9Var = new db9(R.raw.chat_audio_record_delete_outline, bm.M(28.0f), bm.M(28.0f), false, null);
-            this.E = db9Var;
-            db9Var.F(true);
+            eb9 eb9Var = new eb9(R.raw.chat_audio_record_delete_outline, bm.M(28.0f), bm.M(28.0f), false, null);
+            this.E = eb9Var;
+            eb9Var.F(true);
             this.E.p0 = false;
-            int i = cyb.Pf;
+            int i = eyb.Pf;
             int i2 = ChatActivityEnterView.U7;
             int I0 = this.K.I0(i);
-            db9 db9Var2 = this.E;
-            db9Var2.a0 = true;
-            db9Var2.M(I0, "Cup Grey");
+            eb9 eb9Var2 = this.E;
+            eb9Var2.a0 = true;
+            eb9Var2.M(I0, "Cup Grey");
             this.E.M(I0, "Box_Grey 2");
             this.E.M(I0, "Box Grey");
             this.E.j();
@@ -148,20 +148,20 @@ public final class g02 extends View {
         super.onAttachedToWindow();
         this.b = true;
         boolean z = this.c;
-        db9 db9Var = this.d;
+        eb9 eb9Var = this.d;
         if (z) {
-            db9Var.start();
+            eb9Var.start();
         }
-        db9Var.N(this);
+        eb9Var.N(this);
     }
 
     @Override // android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         this.b = false;
-        db9 db9Var = this.d;
-        db9Var.stop();
-        db9Var.N(null);
+        eb9 eb9Var = this.d;
+        eb9Var.stop();
+        eb9Var.N(null);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:33:0x0198, code lost:
@@ -191,7 +191,7 @@ public final class g02 extends View {
             fArr[2] = interpolation * 20.0f;
             float measuredWidth = getMeasuredWidth() / 2.0f;
             float measuredHeight = getMeasuredHeight() / 2.0f;
-            db9 g = g();
+            eb9 g = g();
             float f4 = this.x;
             g.P(true, (f4 > 0.0f ? (Math.min(1.0f, f4) * 14.0f) + 30.0f : this.w * 8.0f) / 52.0f);
             g.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
@@ -205,7 +205,7 @@ public final class g02 extends View {
             float interpolation2 = f73.g.getInterpolation(min);
             if (T22 > 0.0f) {
                 c = 0;
-                paint.setColor(hp2.f(min2, chatActivityEnterView.I0(cyb.Uf), chatActivityEnterView.I0(cyb.Pf)));
+                paint.setColor(hp2.f(min2, chatActivityEnterView.I0(eyb.Uf), chatActivityEnterView.I0(eyb.Pf)));
                 paint.setAlpha((int) (T22 * 255.0f * fArr[0]));
                 canvas.drawCircle(measuredWidth, (bm.M(2.0f) * interpolation2) + measuredHeight, bm.U1(this.s, bm.M(1.5f), interpolation2), paint);
             } else {
@@ -229,9 +229,9 @@ public final class g02 extends View {
             return;
         }
         if (this.G) {
-            db9 g2 = g();
+            eb9 g2 = g();
             g2.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            g2.setAlpha(rv7.d4);
+            g2.setAlpha(sv7.d4);
             g2.draw(canvas);
             return;
         }
@@ -253,18 +253,18 @@ public final class g02 extends View {
             f2 = 0.0f;
         }
         boolean z2 = this.c;
-        db9 db9Var = this.d;
+        eb9 eb9Var = this.d;
         if (z2) {
-            db9Var.setAlpha((int) (f2 * 255.0f));
-            db9Var.draw(canvas);
+            eb9Var.setAlpha((int) (f2 * 255.0f));
+            eb9Var.draw(canvas);
             if (f2 < f) {
                 invalidate();
             }
         }
-        if (!this.c || f2 < f || !db9Var.q()) {
+        if (!this.c || f2 < f || !eb9Var.q()) {
             boolean z3 = this.c;
             float f6 = z3 ? 1.0f : this.a;
-            float f7 = (z3 && db9Var.q()) ? 1.0f - f2 : 1.0f;
+            float f7 = (z3 && eb9Var.q()) ? 1.0f - f2 : 1.0f;
             if (f7 <= 0.0f) {
                 if (this.f) {
                     return;
@@ -279,7 +279,7 @@ public final class g02 extends View {
             float measuredHeight2 = getMeasuredHeight() / 2.0f;
             float U13 = bm.U1(0.85f, 1.0f, f6) * bm.M(5.0f);
             if (this.c) {
-                paint.setColor(hp2.f(Math.min(1.0f, f2 * 2.5f), chatActivityEnterView.I0(cyb.Uf), chatActivityEnterView.I0(cyb.Pf)));
+                paint.setColor(hp2.f(Math.min(1.0f, f2 * 2.5f), chatActivityEnterView.I0(eyb.Uf), chatActivityEnterView.I0(eyb.Pf)));
             }
             int color = paint.getColor();
             Paint paint2 = this.I;

@@ -6,19 +6,19 @@ import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class q {
-    public ut4 b;
-    public ut4 c;
-    public ut4 d;
+    public vt4 b;
+    public vt4 c;
+    public vt4 d;
     public float e;
     public float f;
     public float g;
     public float h;
     public float i;
     public long j;
-    public final ut4[] a = new ut4[4];
+    public final vt4[] a = new vt4[4];
     public float k = 1.0f;
     public final ArrayList l = new ArrayList();
     public final Paint m = new Paint(1);
@@ -26,7 +26,7 @@ public final class q {
 
     public q() {
         for (int i = 0; i < 4; i++) {
-            this.a[i] = new ut4(i);
+            this.a[i] = new vt4(i);
         }
     }
 
@@ -38,16 +38,16 @@ public final class q {
     }
 
     public final void b(int i, boolean z) {
-        ut4 ut4Var = this.b;
-        if (ut4Var == null || ut4Var.i != i) {
+        vt4 vt4Var = this.b;
+        if (vt4Var == null || vt4Var.i != i) {
             if (VoIPService.getSharedInstance() == null && this.b == null) {
                 this.b = this.d;
                 return;
             }
-            ut4 ut4Var2 = z ? this.b : null;
-            this.c = ut4Var2;
+            vt4 vt4Var2 = z ? this.b : null;
+            this.c = vt4Var2;
             this.b = this.a[i];
-            if (ut4Var2 != null) {
+            if (vt4Var2 != null) {
                 this.k = 0.0f;
             } else {
                 this.k = 1.0f;

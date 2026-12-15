@@ -1,13 +1,21 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.graphics.drawable.ShapeDrawable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class occ extends TL_wallet.walletTransaction {
-    public final TL_wallet.walletTransaction a;
+public final class occ extends ShapeDrawable.ShaderFactory {
+    public final /* synthetic */ zr5 a;
 
-    public occ(TL_wallet.walletTransaction wallettransaction) {
-        this.a = wallettransaction;
+    public occ(zr5 zr5Var) {
+        this.a = zr5Var;
+    }
+
+    @Override // android.graphics.drawable.ShapeDrawable.ShaderFactory
+    public final Shader resize(int i, int i2) {
+        zr5 zr5Var = this.a;
+        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, zr5Var.a, zr5Var.b, Shader.TileMode.CLAMP);
     }
 }

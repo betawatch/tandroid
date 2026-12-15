@@ -1,42 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class mjb extends vjb {
-    public final /* synthetic */ sjb N;
+public final /* synthetic */ class mjb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vjb b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mjb(sjb sjbVar, Context context, yxb yxbVar, jjb jjbVar) {
-        super(context, yxbVar, jjbVar);
-        this.N = sjbVar;
+    public /* synthetic */ mjb(vjb vjbVar, byte b) {
+        this.a = b;
+        this.b = vjbVar;
     }
 
-    @Override // vjb
-    public final void setContainerHeight(float f) {
-        super.setContainerHeight(f);
-        sjb sjbVar = this.N;
-        ub5 ub5Var = sjbVar.E;
-        float y = getY();
-        FrameLayout frameLayout = sjbVar.e;
-        ub5Var.setTranslationY((Math.min(bm.M(150.0f), this.K) + (y - (frameLayout == null ? 0 : frameLayout.getPaddingTop()))) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        sjb sjbVar = this.N;
-        ub5 ub5Var = sjbVar.E;
-        float y = getY();
-        FrameLayout frameLayout = sjbVar.e;
-        ub5Var.setTranslationY((Math.min(bm.M(150.0f), this.K) + (y - (frameLayout == null ? 0 : frameLayout.getPaddingTop()))) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vjb vjbVar = this.b;
+        switch (b) {
+            case 0:
+                vjbVar.V = false;
+                break;
+            case 1:
+                bkb bkbVar = vjbVar.a0;
+                e41.h(bkbVar.c);
+                super/*vy0*/.dismiss();
+                break;
+            case 2:
+                vjbVar.w.setLoading(false);
+                bkb bkbVar2 = vjbVar.a0;
+                bkbVar2.A0();
+                bkbVar2.h1.E(0);
+                break;
+            case 3:
+                bkb bkbVar3 = vjbVar.a0;
+                bkbVar3.C1 = 6;
+                bkbVar3.h1.E(1);
+                break;
+            case 4:
+                vjbVar.n.g(2);
+                vjbVar.f.forceLayout();
+                vjbVar.k();
+                break;
+            default:
+                int i = vjbVar.a;
+                bkb bkbVar4 = vjbVar.a0;
+                if (i != 0) {
+                    bkbVar4.onBackPressed();
+                    break;
+                } else {
+                    bkbVar4.dismiss();
+                    break;
+                }
         }
     }
 }

@@ -1,24 +1,96 @@
 // default package
 
-import android.R;
+import android.content.Context;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class gpb {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public final ImageView d;
-    public final ImageView e;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class gpb extends e implements ov7 {
+    public final long a;
+    public yjc b;
 
-    public gpb(View view) {
-        this.a = (TextView) view.findViewById(R.id.text1);
-        this.b = (TextView) view.findViewById(R.id.text2);
-        this.c = (ImageView) view.findViewById(R.id.icon1);
-        this.d = (ImageView) view.findViewById(R.id.icon2);
-        this.e = (ImageView) view.findViewById(org.telegram.messenger.beta.R.id.edit_query);
+    public gpb(long j) {
+        super(null);
+        this.a = j;
+    }
+
+    public final void a0(ArrayList arrayList, tjc tjcVar) {
+        ru0 e = tu0.g(this.currentAccount).e(this.a);
+        ArrayList arrayList2 = e.e;
+        for (int i = 0; i < arrayList2.size(); i++) {
+            Object obj = arrayList2.get(i);
+            int i2 = vh1.b;
+            iic M = iic.M(vh1.class);
+            M.H = obj;
+            M.s = false;
+            arrayList.add(M);
+        }
+        if (e.h) {
+            arrayList.add(iic.p(29));
+            arrayList.add(iic.p(29));
+            arrayList.add(iic.p(29));
+        }
+    }
+
+    public final void b0(iic iicVar) {
+        Object obj = iicVar.H;
+        if (obj instanceof TL_payments.starRefProgram) {
+            zh1.K0(getParentActivity(), this.currentAccount, (TL_payments.starRefProgram) obj, this.a, this.resourceProvider, false);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(ii6.M0(2131752440, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new pw8(this, (byte) 18));
+        nwa nwaVar = new nwa(context, null);
+        gzb.h(eyb.U6, this.resourceProvider, nwaVar);
+        yjc yjcVar = new yjc(this, new g9b(this, (byte) 4), new npa(this, (byte) 24), null);
+        this.b = yjcVar;
+        nwaVar.addView(yjcVar, j3f.e(-1, -1, sv7.D1));
+        this.b.y1();
+        this.fragmentView = nwaVar;
+        return nwaVar;
+    }
+
+    @Override // ov7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        yjc yjcVar;
+        if (i == sv7.O3 && ((Long) objArr[0]).longValue() == this.a && (yjcVar = this.b) != null && (yjcVar.getAdapter() instanceof tjc)) {
+            ((tjc) this.b.getAdapter()).O(true);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final eg9 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        sv7.f(this.currentAccount).b(this, sv7.O3);
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        sv7.f(this.currentAccount).n(this, sv7.O3);
+        super.onFragmentDestroy();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

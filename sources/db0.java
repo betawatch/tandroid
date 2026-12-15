@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class db0 extends za4 {
+public final class db0 extends ab4 {
     public final Integer a;
 
     public db0(Integer num) {
@@ -13,11 +13,11 @@ public final class db0 extends za4 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof za4)) {
+        if (!(obj instanceof ab4)) {
             return false;
         }
         Integer num = this.a;
-        db0 db0Var = (db0) ((za4) obj);
+        db0 db0Var = (db0) ((ab4) obj);
         return num == null ? db0Var.a == null : num.equals(db0Var.a);
     }
 

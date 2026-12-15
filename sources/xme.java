@@ -1,17 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public enum xme {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4);
+public final class xme implements gz7 {
+    public static final xme a = new xme();
 
-    public final byte a;
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)));
+    }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    xme(int i) {
-        this.a = i;
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

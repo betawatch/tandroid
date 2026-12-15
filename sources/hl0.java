@@ -6,9 +6,9 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class hl0 extends pva {
+public final class hl0 extends qva {
     public final Context r;
     public final int s;
 
@@ -18,7 +18,7 @@ public final class hl0 extends pva {
         this.s = -1;
     }
 
-    @Override // pva
+    @Override // qva
     public final pc3 g() {
         return new fl0(this);
     }
@@ -28,28 +28,28 @@ public final class hl0 extends pva {
         return "BitmapFactoryImageDecoder";
     }
 
-    @Override // pva
+    @Override // qva
     public final lc3 i(nc3 nc3Var, pc3 pc3Var, boolean z) {
         fl0 fl0Var = (fl0) pc3Var;
         ByteBuffer byteBuffer = nc3Var.c;
         byteBuffer.getClass();
-        k7f.p(byteBuffer.hasArray());
-        k7f.f(byteBuffer.arrayOffset() == 0);
+        m7f.p(byteBuffer.hasArray());
+        m7f.f(byteBuffer.arrayOffset() == 0);
         try {
             int i = this.s;
             if (i == -1) {
                 Context context = this.r;
                 if (context != null) {
-                    Point y = nmc.y(context);
+                    Point y = pmc.y(context);
                     int i2 = y.x;
                     int i3 = y.y;
-                    hs4 hs4Var = nc3Var.a;
-                    if (hs4Var != null) {
-                        int i4 = hs4Var.V;
+                    is4 is4Var = nc3Var.a;
+                    if (is4Var != null) {
+                        int i4 = is4Var.V;
                         if (i4 != -1) {
                             i2 *= i4;
                         }
-                        int i5 = hs4Var.W;
+                        int i5 = is4Var.W;
                         if (i5 != -1) {
                             i3 *= i5;
                         }
@@ -62,10 +62,10 @@ public final class hl0 extends pva {
             fl0Var.a = fz.h(byteBuffer.remaining(), i, byteBuffer.array());
             fl0Var.timeUs = nc3Var.e;
             return null;
-        } catch (v68 e) {
-            return new os5("Could not decode image data with BitmapFactory.", e);
+        } catch (w68 e) {
+            return new ps5("Could not decode image data with BitmapFactory.", e);
         } catch (IOException e2) {
-            return new os5(e2);
+            return new ps5(e2);
         }
     }
 }

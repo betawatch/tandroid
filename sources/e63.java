@@ -4,7 +4,7 @@ import android.graphics.drawable.Drawable;
 import android.widget.FrameLayout;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class e63 implements n63 {
     public final /* synthetic */ byte a;
@@ -29,11 +29,11 @@ public final class e63 implements n63 {
                 l63Var.e.invalidate();
                 return l63Var.h.j();
             default:
-                zg8 zg8Var = ((ah8) frameLayout).a;
-                if (zg8Var == null) {
+                ah8 ah8Var = ((bh8) frameLayout).a;
+                if (ah8Var == null) {
                     return false;
                 }
-                PhotoViewer photoViewer = ((kj8) zg8Var).a;
+                PhotoViewer photoViewer = ((lj8) ah8Var).a;
                 Drawable[] drawableArr = PhotoViewer.f9;
                 return photoViewer.K();
         }
@@ -51,7 +51,7 @@ public final class e63 implements n63 {
                 ((l63) frameLayout).h.o();
                 break;
             default:
-                ((ah8) frameLayout).b.o();
+                ((bh8) frameLayout).b.o();
                 break;
         }
     }
@@ -68,7 +68,7 @@ public final class e63 implements n63 {
                 ((l63) frameLayout).h.a.g(1, true);
                 break;
             default:
-                ((ah8) frameLayout).b.a.g(1, true);
+                ((bh8) frameLayout).b.a.g(1, true);
                 break;
         }
     }
@@ -93,11 +93,11 @@ public final class e63 implements n63 {
                 l63Var.e.invalidate();
                 return m2;
             default:
-                zg8 zg8Var = ((ah8) frameLayout).a;
-                if (zg8Var == null) {
+                ah8 ah8Var = ((bh8) frameLayout).a;
+                if (ah8Var == null) {
                     return false;
                 }
-                PhotoViewer photoViewer = ((kj8) zg8Var).a;
+                PhotoViewer photoViewer = ((lj8) ah8Var).a;
                 Drawable[] drawableArr = PhotoViewer.f9;
                 return photoViewer.L(-90.0f, false, null);
         }
@@ -115,7 +115,7 @@ public final class e63 implements n63 {
                 ((l63) frameLayout).h.k();
                 break;
             default:
-                ((ah8) frameLayout).b.k();
+                ((bh8) frameLayout).b.k();
                 break;
         }
     }
@@ -132,11 +132,11 @@ public final class e63 implements n63 {
                 ((l63) frameLayout).h.setRotation(f);
                 break;
             default:
-                ah8 ah8Var = (ah8) frameLayout;
-                ah8Var.b.setRotation(f);
-                zg8 zg8Var = ah8Var.a;
-                if (zg8Var != null) {
-                    ((kj8) zg8Var).b(false);
+                bh8 bh8Var = (bh8) frameLayout;
+                bh8Var.b.setRotation(f);
+                ah8 ah8Var = bh8Var.a;
+                if (ah8Var != null) {
+                    ((lj8) ah8Var).b(false);
                     break;
                 }
                 break;

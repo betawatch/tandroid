@@ -1,41 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public enum p6c extends a7c {
+public enum p6c extends c7c {
     public p6c() {
-        super("AfterDoctypeSystemKeyword", 60);
+        super("Rawtext", 4);
     }
 
-    @Override // a7c
-    public final void c(k4c k4cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            k4cVar.c = a7c.z0;
-            return;
-        }
-        if (d == '\"') {
-            k4cVar.m(this);
-            k4cVar.c = a7c.A0;
-            return;
-        }
-        if (d == '\'') {
-            k4cVar.m(this);
-            k4cVar.c = a7c.B0;
-            return;
-        }
-        v4c v4cVar = a7c.a;
-        if (d == '>') {
-            k4cVar.m(this);
-            k4cVar.j();
-            k4cVar.c = v4cVar;
-        } else if (d != 65535) {
-            k4cVar.m(this);
-            k4cVar.j();
-        } else {
-            k4cVar.l(this);
-            k4cVar.j();
-            k4cVar.c = v4cVar;
-        }
+    @Override // c7c
+    public final void c(m4c m4cVar, ul1 ul1Var) {
+        c7c.d(m4cVar, ul1Var, this, c7c.y);
     }
 }

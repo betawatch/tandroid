@@ -1,77 +1,91 @@
 // default package
 
-import android.webkit.WebResourceResponse;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.beta.R;
+import android.net.Uri;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Locale;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final class o8d extends WebViewClient {
-    public boolean a = true;
-    public boolean b;
-    public final /* synthetic */ InputStream c;
-    public final /* synthetic */ u8d d;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class o8d extends c4 {
+    public static final Parcelable.Creator<o8d> CREATOR = new tgd((byte) 9);
+    public final int a;
+    public final Uri b;
+    public final int c;
+    public final int d;
 
-    public o8d(u8d u8dVar, InputStream inputStream) {
-        this.d = u8dVar;
-        this.c = inputStream;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public o8d(JSONObject jSONObject) {
+        this(r0, jSONObject.optInt("width", 0), jSONObject.optInt("height", 0));
+        Uri uri = Uri.EMPTY;
+        if (jSONObject.has("url")) {
+            try {
+                uri = Uri.parse(jSONObject.getString("url"));
+            } catch (JSONException unused) {
+            }
+        }
     }
 
-    @Override // android.webkit.WebViewClient
-    public final WebResourceResponse shouldInterceptRequest(WebView webView, String str) {
-        InputStream a;
-        String str2;
-        if (this.a) {
-            this.a = false;
-            String y2 = bm.y2(null, R.raw.instant);
-            boolean z = o21.a;
-            return new WebResourceResponse("text/html", "UTF-8", new ByteArrayInputStream(io4.x("<script>\n", y2.replace("$DEBUG$", "true"), "\n</script>").getBytes(StandardCharsets.UTF_8)));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        u8d u8dVar = this.d;
-        if (str == null || !str.endsWith("/index.html")) {
-            zha zhaVar = u8dVar.b;
-            hp6 hp6Var = zhaVar != null ? (hp6) ((HashMap) zhaVar.d).get(str) : null;
-            if (hp6Var == null) {
-                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
-            }
-            ip6 ip6Var = (ip6) hp6Var.a.get("content-type");
-            String str3 = ip6Var == null ? null : ip6Var.a;
-            if (!"text/html".equalsIgnoreCase(str3) && !"text/css".equalsIgnoreCase(str3)) {
-                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
-            }
-            try {
-                a = hp6Var.a();
-                str2 = str3;
-            } catch (IOException e) {
-                bg4.g(e, true);
-                return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
-            }
-        } else {
-            str2 = "application/octet-stream";
-            if (this.b) {
-                zha zhaVar2 = u8dVar.b;
-                hp6 hp6Var2 = zhaVar2 != null ? (hp6) ((ArrayList) zhaVar2.c).get(0) : null;
-                if (hp6Var2 == null) {
-                    return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
-                }
-                try {
-                    a = hp6Var2.a();
-                } catch (IOException e2) {
-                    bg4.g(e2, true);
-                    return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
-                }
-            } else {
-                this.b = true;
-                a = this.c;
+        if (obj != null && (obj instanceof o8d)) {
+            o8d o8dVar = (o8d) obj;
+            if (j6f.a(this.b, o8dVar.b) && this.c == o8dVar.c && this.d == o8dVar.d) {
+                return true;
             }
         }
-        return new WebResourceResponse(str2, null, a);
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.b, Integer.valueOf(this.c), Integer.valueOf(this.d)});
+    }
+
+    public final String toString() {
+        Locale locale = Locale.US;
+        String uri = this.b.toString();
+        StringBuilder n = zu2.n("Image ", this.c, "x", this.d, " ");
+        n.append(uri);
+        return n.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        o9f.k(parcel, 2, this.b, i);
+        o9f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        o9f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        o9f.s(parcel, r);
+    }
+
+    public o8d(Uri uri, int i, int i2) {
+        this(1, uri, i, i2);
+        if (uri == null) {
+            hi6.j("url cannot be null");
+            throw null;
+        }
+        if (i < 0 || i2 < 0) {
+            hi6.j("width and height must not be negative");
+            throw null;
+        }
+    }
+
+    public o8d(int i, Uri uri, int i2, int i3) {
+        this.a = i;
+        this.b = uri;
+        this.c = i2;
+        this.d = i3;
     }
 }

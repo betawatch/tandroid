@@ -1,52 +1,56 @@
 // default package
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import java.util.HashSet;
+import android.text.TextUtils;
+import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class yka extends LinearLayout implements vxb {
-    public final yxb a;
-    public final fd6 b;
-    public final fd6 c;
-    public final o61 d;
-    public final o61 e;
-
-    public yka(Context context, yxb yxbVar) {
-        super(context);
-        this.a = yxbVar;
-        setOrientation(1);
-        int i = cyb.A6;
-        fd6 a = kbf.a(context, 15.0f, i, true, yxbVar);
-        this.b = a;
-        a.setGravity(17);
-        addView(a, h3f.t(-1, -2, 55, 32, 20, 32, 0));
-        fd6 a2 = kbf.a(context, 13.0f, i, false, yxbVar);
-        this.c = a2;
-        a2.setGravity(17);
-        addView(a2, h3f.s(-1, -2, 55, 32.0f, 9.33f, 32.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        o61 i2 = j4c.i(24, yxbVar, context, true);
-        this.d = i2;
-        o61 i3 = j4c.i(24, yxbVar, context, true);
-        this.e = i3;
-        linearLayout.addView(i2, h3f.q(0, 42, 1.0f, rv7.w1, 0, 0, 12, 0));
-        linearLayout.addView(i3, h3f.q(0, 42, 1.0f, rv7.w1, 0, 0, 0, 0));
-        addView(linearLayout, h3f.t(-1, -2, 55, 24, 18, 24, 16));
+public final class yka extends hic {
+    static {
+        hic.h(new yka());
     }
 
-    @Override // vxb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(cyb.A6));
+    public static iic i(String str, CharSequence charSequence, String str2, View.OnClickListener onClickListener, CharSequence charSequence2, View.OnClickListener onClickListener2) {
+        iic M = iic.M(yka.class);
+        M.m = str;
+        M.n = charSequence;
+        M.o = str2;
+        M.E = onClickListener;
+        M.p = charSequence2;
+        M.F = onClickListener2;
+        return M;
     }
 
-    @Override // vxb
-    public final void updateColors() {
-        int i = cyb.A6;
-        yxb yxbVar = this.a;
-        this.b.setTextColor(cyb.u0(i, yxbVar));
-        this.c.setTextColor(cyb.u0(i, yxbVar));
+    @Override // hic
+    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+        zka zkaVar = (zka) view;
+        CharSequence charSequence = iicVar.m;
+        CharSequence charSequence2 = iicVar.n;
+        CharSequence charSequence3 = iicVar.o;
+        View.OnClickListener onClickListener = iicVar.E;
+        CharSequence charSequence4 = iicVar.p;
+        View.OnClickListener onClickListener2 = iicVar.F;
+        o61 o61Var = zkaVar.e;
+        gd6 gd6Var = zkaVar.b;
+        gd6Var.setText(ry3.m(charSequence, gd6Var.getPaint().getFontMetricsInt(), false, null, 0));
+        gd6 gd6Var2 = zkaVar.c;
+        gd6Var2.setText(ry3.m(charSequence2, gd6Var2.getPaint().getFontMetricsInt(), false, null, 0));
+        o61 o61Var2 = zkaVar.d;
+        o61Var2.setVisibility(TextUtils.isEmpty(charSequence3) ? 8 : 0);
+        o61Var2.setText(charSequence3);
+        o61Var2.setOnClickListener(onClickListener);
+        o61Var.setText(charSequence4);
+        o61Var.setOnClickListener(onClickListener2);
+    }
+
+    @Override // hic
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        return new zka(context, aybVar);
+    }
+
+    @Override // hic
+    public final boolean f() {
+        return false;
     }
 }

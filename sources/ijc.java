@@ -1,21 +1,38 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.Components.UndoView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ijc implements View.OnTouchListener {
-    public final /* synthetic */ byte a;
+public final class ijc {
+    public hjc a;
+    public final HashMap b = new HashMap();
+    public final ArrayList c = new ArrayList();
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                int i = UndoView.j0;
-                break;
+    public final boolean a() {
+        return !this.c.isEmpty();
+    }
+
+    public final void b(UUID uuid, Runnable runnable) {
+        this.b.put(uuid, runnable);
+        this.c.add(uuid);
+        bm.f3(new fub(this, (byte) 25));
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.c;
+        if (arrayList.size() == 0) {
+            return;
         }
-        return true;
+        int size = arrayList.size() - 1;
+        UUID uuid = (UUID) arrayList.get(size);
+        HashMap hashMap = this.b;
+        Runnable runnable = (Runnable) hashMap.get(uuid);
+        hashMap.remove(uuid);
+        arrayList.remove(size);
+        runnable.run();
+        bm.f3(new fub(this, (byte) 25));
     }
 }

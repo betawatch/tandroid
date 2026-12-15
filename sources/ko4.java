@@ -1,51 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.view.View;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class ko4 extends View {
+public final /* synthetic */ class ko4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ oo4 b;
+    public final /* synthetic */ po4 b;
+    public final /* synthetic */ ip9 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ko4(oo4 oo4Var, Context context, byte b) {
-        super(context);
+    public /* synthetic */ ko4(po4 po4Var, ip9 ip9Var, byte b) {
         this.a = b;
-        this.b = oo4Var;
+        this.b = po4Var;
+        this.c = ip9Var;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        oo4 oo4Var = this.b;
+        ip9 ip9Var = this.c;
+        po4 po4Var = this.b;
+        po4Var.getClass();
         switch (b) {
             case 0:
-                oo4Var.q.reset();
-                oo4Var.b(canvas, true);
+                bm.g3(new ko4(po4Var, ip9Var, (byte) 1), 320L);
                 break;
             default:
-                Matrix matrix = oo4Var.q;
-                matrix.reset();
-                matrix.postTranslate(-getX(), (-getY()) + bm.m);
-                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
-                oo4Var.b(canvas, false);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                this.b.g();
-                break;
-            default:
-                super.onMeasure(i, i2);
+                ip9Var.a(new bi3(po4Var, (byte) 10));
                 break;
         }
     }

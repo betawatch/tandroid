@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import android.webkit.WebView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzir extends zpb implements gw4 {
+final class zzir extends dqb implements hw4 {
     final /* synthetic */ String[] zza;
     final /* synthetic */ zzis zzb;
     final /* synthetic */ String zzc;
@@ -23,15 +23,15 @@ final class zzir extends zpb implements gw4 {
         return new zzir(this.zza, this.zzb, this.zzc, qz2Var);
     }
 
-    @Override // gw4
+    @Override // hw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzir) create((l03) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((zzir) create((l03) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
         WebView webView;
-        a9f.b(obj);
+        c9f.b(obj);
         String[] strArr = this.zza;
         ArrayList arrayList = new ArrayList(strArr.length);
         for (String str : strArr) {
@@ -41,6 +41,6 @@ final class zzir extends zpb implements gw4 {
         String str2 = this.zzc;
         webView = zzisVar.zza;
         webView.evaluateJavascript(str2 + "(" + eo2.f(arrayList, ",", null, null, null, 62) + ")", null);
-        return mjc.a;
+        return ojc.a;
     }
 }

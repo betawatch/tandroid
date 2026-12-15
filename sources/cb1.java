@@ -10,12 +10,12 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.LaunchActivity;
 import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class cb1 extends ViewGroup {
     public final bb1 E;
     public final FrameLayout a;
-    public final qwc b;
+    public final twc b;
     public final int c;
     public final int d;
     public boolean e;
@@ -41,19 +41,19 @@ public final class cb1 extends ViewGroup {
         frameLayout.setOutlineProvider(new lm0(this, (byte) 2));
         frameLayout.setClipToOutline(true);
         frameLayout.setElevation(bm.M(2.0f));
-        qwc qwcVar = new qwc(launchActivity, false, true, false, false);
-        this.b = qwcVar;
+        twc twcVar = new twc(launchActivity, false, true, false, false);
+        this.b = twcVar;
         RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
-        pwc pwcVar = qwcVar.d;
-        pwcVar.setScalingType(scalingType);
-        pwcVar.setEnableHardwareScaler(true);
-        pwcVar.setMirror(true);
-        qwcVar.b0 = (byte) 0;
-        View view = qwcVar.h;
+        swc swcVar = twcVar.d;
+        swcVar.setScalingType(scalingType);
+        swcVar.setEnableHardwareScaler(true);
+        swcVar.setMirror(true);
+        twcVar.b0 = (byte) 0;
+        View view = twcVar.h;
         if (view != null) {
             view.setVisibility(8);
         }
-        frameLayout.addView(qwcVar);
+        frameLayout.addView(twcVar);
         frameLayout.setAlpha(0.0f);
         frameLayout.setScaleX(0.6f);
         frameLayout.setScaleY(0.6f);

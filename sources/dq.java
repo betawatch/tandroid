@@ -13,7 +13,7 @@ import androidx.appcompat.widget.ActionBarOverlayLayout;
 import androidx.appcompat.widget.Toolbar;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public abstract class dq extends ct2 {
     public bq d;
@@ -34,8 +34,8 @@ public abstract class dq extends ct2 {
         } else {
             i2 = i;
         }
-        this.e = new b46() { // from class: cq
-            @Override // b46
+        this.e = new c46() { // from class: cq
+            @Override // c46
             public final boolean i(KeyEvent keyEvent) {
                 return dq.this.d(keyEvent);
             }
@@ -98,7 +98,7 @@ public abstract class dq extends ct2 {
 
     @Override // android.app.Dialog, android.view.Window.Callback
     public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        return s2f.a(this.e, getWindow().getDecorView(), this, keyEvent);
+        return u2f.a(this.e, getWindow().getDecorView(), this, keyEvent);
     }
 
     @Override // android.app.Dialog
@@ -132,13 +132,13 @@ public abstract class dq extends ct2 {
 
     @Override // ct2, android.app.Dialog
     public final void onStop() {
-        jtc jtcVar;
+        ltc ltcVar;
         super.onStop();
-        rcd p = ((bq) c()).p();
-        if (p == null || (jtcVar = p.s) == null) {
+        tcd p = ((bq) c()).p();
+        if (p == null || (ltcVar = p.s) == null) {
             return;
         }
-        jtcVar.a();
+        ltcVar.a();
     }
 
     @Override // ct2, android.app.Dialog
@@ -163,8 +163,8 @@ public abstract class dq extends ct2 {
             actionBarOverlayLayout.setWindowTitle(string);
             return;
         }
-        rcd rcdVar = bqVar.n;
-        if (rcdVar == null) {
+        tcd tcdVar = bqVar.n;
+        if (tcdVar == null) {
             TextView textView = bqVar.L;
             if (textView != null) {
                 textView.setText(string);
@@ -172,16 +172,16 @@ public abstract class dq extends ct2 {
             }
             return;
         }
-        s7c s7cVar = (s7c) rcdVar.e;
-        if (s7cVar.g) {
+        u7c u7cVar = (u7c) tcdVar.e;
+        if (u7cVar.g) {
             return;
         }
-        Toolbar toolbar = s7cVar.a;
-        s7cVar.h = string;
-        if ((s7cVar.b & 8) != 0) {
+        Toolbar toolbar = u7cVar.a;
+        u7cVar.h = string;
+        if ((u7cVar.b & 8) != 0) {
             toolbar.setTitle(string);
-            if (s7cVar.g) {
-                rrc.m(toolbar.getRootView(), string);
+            if (u7cVar.g) {
+                trc.m(toolbar.getRootView(), string);
             }
         }
     }
@@ -216,18 +216,18 @@ public abstract class dq extends ct2 {
             actionBarOverlayLayout.setWindowTitle(charSequence);
             return;
         }
-        rcd rcdVar = bqVar.n;
-        if (rcdVar != null) {
-            s7c s7cVar = (s7c) rcdVar.e;
-            if (s7cVar.g) {
+        tcd tcdVar = bqVar.n;
+        if (tcdVar != null) {
+            u7c u7cVar = (u7c) tcdVar.e;
+            if (u7cVar.g) {
                 return;
             }
-            Toolbar toolbar = s7cVar.a;
-            s7cVar.h = charSequence;
-            if ((s7cVar.b & 8) != 0) {
+            Toolbar toolbar = u7cVar.a;
+            u7cVar.h = charSequence;
+            if ((u7cVar.b & 8) != 0) {
                 toolbar.setTitle(charSequence);
-                if (s7cVar.g) {
-                    rrc.m(toolbar.getRootView(), charSequence);
+                if (u7cVar.g) {
+                    trc.m(toolbar.getRootView(), charSequence);
                     return;
                 }
                 return;

@@ -1,69 +1,45 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class j2a {
-    public long a;
-    public boolean b;
-    public int c;
-    public ab7 d;
-    public int e;
-    public long f;
-    public long g;
-    public long h;
-    public boolean i;
-    public int j;
-    public int k;
+public final /* synthetic */ class j2a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l2a b;
 
-    public static j2a a(int i, TLRPC.Message message) {
-        j2a j2aVar = new j2a();
-        j2aVar.a = ab7.R1(dlc.h(i).e(), message);
-        j2aVar.b = false;
-        j2aVar.c = message.id;
-        j2aVar.d = new ab7(i, message, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        return j2aVar;
+    public /* synthetic */ j2a(l2a l2aVar, byte b) {
+        this.a = b;
+        this.b = l2aVar;
     }
 
-    public static j2a b(int i, TLRPC.savedDialog saveddialog, ArrayList arrayList) {
-        TLRPC.Message message;
-        j2a j2aVar = new j2a();
-        j2aVar.a = si3.n(saveddialog.peer);
-        j2aVar.b = saveddialog.pinned;
-        j2aVar.c = saveddialog.top_message;
-        j2aVar.f = saveddialog.unread_count;
-        j2aVar.g = saveddialog.read_inbox_max_id;
-        j2aVar.h = saveddialog.read_outbox_max_id;
-        int i2 = 0;
-        while (true) {
-            if (i2 >= arrayList.size()) {
-                message = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        l2a l2aVar = this.b;
+        switch (b) {
+            case 0:
+                l2aVar.o = false;
+                l2aVar.l = false;
                 break;
-            }
-            message = (TLRPC.Message) arrayList.get(i2);
-            if (j2aVar.c == message.id) {
+            case 1:
+                l2aVar.o = false;
                 break;
-            }
-            i2++;
+            case 2:
+                l2aVar.k();
+                break;
+            case 3:
+                l2aVar.g(false);
+                break;
+            default:
+                if (!l2aVar.o) {
+                    l2aVar.o = true;
+                    ArrayList arrayList = new ArrayList(l2aVar.j);
+                    am7 a0 = am7.a0(l2aVar.a);
+                    a0.a.b(new fq9((Object) l2aVar, (Object) a0, (Object) arrayList, (byte) 11));
+                    break;
+                }
+                break;
         }
-        TLRPC.Message message2 = message;
-        if (message2 != null) {
-            j2aVar.d = new ab7(i, message2, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        }
-        return j2aVar;
-    }
-
-    public final int c() {
-        TLRPC.Message message;
-        ab7 ab7Var = this.d;
-        return (ab7Var == null || (message = ab7Var.k) == null) ? this.j : (message.flags & 32768) != 0 ? message.edit_date : message.date;
-    }
-
-    public final boolean d() {
-        TLRPC.Message message;
-        ab7 ab7Var = this.d;
-        return (ab7Var == null || (message = ab7Var.k) == null || !(message.action instanceof TLRPC.TL_messageActionHistoryClear)) ? false : true;
     }
 }

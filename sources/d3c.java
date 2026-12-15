@@ -1,449 +1,130 @@
 // default package
 
-import android.content.Intent;
-import android.content.res.AssetManager;
-import android.database.sqlite.SQLiteDatabase;
-import android.graphics.Color;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.os.Parcel;
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import android.webkit.WebView;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import j$.util.Objects;
-import java.io.FileNotFoundException;
-import java.io.InputStream;
-import java.io.Serializable;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import java.security.SecureRandom;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ScheduledFuture;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipFile;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.utils.twidget.WidgetEngineService;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoTrack;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d3c implements vmc, n8, tf9, r56, vd, owa, tqb, sj9, o4a, Continuation, ohb, xt5, NativeLifecycleLock.NativeDisposer, vz7, OnCompleteListener, t1d, aad, ri9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class d3c {
+    public long a;
+    public boolean b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final byte e;
+    public boolean f;
+    public float g;
+    public float h;
 
-    public /* synthetic */ d3c(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // o4a
-    public final to6 S0() {
-        return null;
-    }
-
-    @Override // o4a
-    public final boolean T1(int i) {
-        return true;
-    }
-
-    @Override // r56
-    public final void a(String str) {
-        hec hecVar = (hec) this.b;
-        hecVar.V1 = str;
-        hecVar.a2.O(true);
-    }
-
-    @Override // ri9
-    public final void accept(Object obj, Object obj2) {
-        egd egdVar = (egd) this.b;
-        agd agdVar = (agd) obj;
-        agdVar.getClass();
-        ngd ngdVar = new ngd((TaskCompletionSource) obj2);
-        lgd lgdVar = (lgd) agdVar.k();
-        ip ipVar = new ip(new ns2(-1, -1, 0, true), false);
-        ipVar.c = false;
-        hgd hgdVar = (hgd) lgdVar;
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken("com.google.firebase.pnv.internal.IFpnvService");
-        int i = ifd.a;
-        obtain.writeStrongBinder(ngdVar);
-        obtain.writeInt(1);
-        egdVar.writeToParcel(obtain, 0);
-        obtain.writeInt(1);
-        ipVar.writeToParcel(obtain, 0);
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            hgdVar.a.transact(3, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain.recycle();
-            obtain2.recycle();
+    /* JADX WARN: Multi-variable type inference failed */
+    public d3c(int i) {
+        this.c = new ArrayList();
+        this.d = new ArrayList();
+        this.e = i;
+        for (int i2 = 0; i2 < i; i2++) {
+            this.d.add(new c3c());
         }
     }
 
-    @Override // n8
-    public final void b() {
-        ((s3c) this.b).e();
-    }
-
-    @Override // tf9
-    public final boolean c(int i, View view) {
-        ((j7c) this.b).K.c(i, view);
-        return true;
-    }
-
-    @Override // t1d
-    public final void d(float f, float f2, int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 16:
-                ((u1d) obj).J.setShadowLayer(f * 2.0f, f2, -0.0f, hp2.o(i, Math.round(Color.alpha(i) * 0.5f)));
-                break;
-            default:
-                ((io) obj).s(f, f2, i);
-                break;
+    public final void a(float f, float f2, Canvas canvas, Paint paint, RectF rectF) {
+        c3c c3cVar;
+        ArrayList arrayList = this.c;
+        int size = arrayList.size();
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            c3c c3cVar2 = (c3c) arrayList.get(i2);
+            paint.setAlpha((int) (c3cVar2.f * 255.0f * f2));
+            canvas.drawPoint(c3cVar2.a, c3cVar2.b, paint);
         }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
-    public final void dispose(long j) {
-        ((VideoTrack) this.b).lambda$dispose$2(j);
-    }
-
-    @Override // ohb
-    public final long get() {
-        tpc tpcVar = ((kj8) this.b).a.G2;
-        if (tpcVar != null) {
-            return tpcVar.S();
-        }
-        return 0L;
-    }
-
-    @Override // aad
-    public final void i(WebView webView, oy oyVar, Uri uri, boolean z, p16 p16Var) {
-        p16 p16Var2;
-        s9d s9dVar = (s9d) this.b;
-        if (webView == s9dVar.o && z && uri != null && s9dVar.f.equals(uri.toString()) && s9dVar.j(webView)) {
-            boolean z2 = oyVar.b;
-            if (z2) {
-                if (z2) {
-                    synchronized (s9dVar.a) {
-                        if (s9dVar.u || (p16Var2 = s9dVar.p) == null || p16Var2 != p16Var) {
-                            return;
-                        }
-                        oyVar.b(1);
-                        byte[] bArr = (byte[]) oyVar.d;
-                        Objects.requireNonNull(bArr);
-                        s9dVar.k.execute(new r8d(s9dVar, bArr, (byte) 5));
-                        return;
-                    }
-                }
-                return;
+        double d = (f - 90.0f) * 0.017453292519943295d;
+        double sin = Math.sin(d);
+        double d2 = -Math.cos(d);
+        double width = rectF.width() / 2.0f;
+        float centerX = (float) (((-d2) * width) + rectF.centerX());
+        float centerY = (float) ((width * sin) + rectF.centerY());
+        ArrayList arrayList2 = this.d;
+        boolean z = true;
+        int j = Utilities.j(arrayList2.size() / 12, 3, 1);
+        int i3 = 0;
+        while (i3 < j) {
+            if (arrayList2.isEmpty()) {
+                c3cVar = new c3c();
+            } else {
+                c3cVar = (c3c) arrayList2.get(i);
+                arrayList2.remove(i);
             }
-            oyVar.b(0);
-            String str = (String) oyVar.c;
-            if (s9dVar.q || str == null || !str.startsWith("tproxy-base64:")) {
-                s9dVar.i(str, p16Var);
-                return;
+            if (this.b && this.f) {
+                float f3 = (i3 + 1) / j;
+                c3cVar.a = bm.U1(this.g, centerX, f3);
+                c3cVar.b = bm.U1(this.h, centerY, f3);
+            } else {
+                c3cVar.a = centerX;
+                c3cVar.b = centerY;
             }
-            synchronized (s9dVar.a) {
-                if (!s9dVar.u && s9dVar.r && s9dVar.p == p16Var) {
-                    if (str.length() - 14 > 1398112) {
-                        s9dVar.h();
-                    } else {
-                        s9dVar.k.execute(new r8d(s9dVar, str, (byte) 4));
-                    }
-                }
+            SecureRandom secureRandom = Utilities.b;
+            double d3 = sin;
+            double nextInt = (secureRandom.nextInt(sv7.V1) - 70) * 0.017453292519943295d;
+            if (nextInt < 0.0d) {
+                nextInt += 6.283185307179586d;
             }
-        }
-    }
-
-    @Override // vmc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        ((e3c) this.b).b0((gic) obj, (View) obj2);
-    }
-
-    @Override // owa
-    public final void k(int i) {
-        xmc xmcVar = ((gic) this.b).D;
-        if (xmcVar != null) {
-            xmcVar.a(Integer.valueOf(i));
-        }
-    }
-
-    public final InputStream l(String str) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 22:
-                ZipFile zipFile = (ZipFile) obj;
-                String str2 = WidgetEngineService.b;
-                ZipEntry entry = zipFile.getEntry("assets/WidgetSandbox/".concat(str));
-                if (entry != null) {
-                    return zipFile.getInputStream(entry);
-                }
-                throw new FileNotFoundException(str);
-            default:
-                String str3 = WidgetEngineService.b;
-                return ((AssetManager) obj).open("WidgetSandbox/".concat(str));
-        }
-    }
-
-    @Override // tqb
-    public final Object m() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 6:
-                a1a a1aVar = (a1a) ((kb0) obj).i;
-                SQLiteDatabase a = a1aVar.a();
-                a.beginTransaction();
-                try {
-                    a.compileStatement("DELETE FROM log_event_dropped").execute();
-                    a.compileStatement("UPDATE global_log_event_state SET last_metrics_upload_ms=" + a1aVar.b.c()).execute();
-                    a.setTransactionSuccessful();
-                    return null;
-                } finally {
-                    a.endTransaction();
-                }
-            default:
-                o9d o9dVar = (o9d) obj;
-                Iterator it = ((Iterable) ((a1a) o9dVar.b).c(new gy9((byte) 18))).iterator();
-                while (it.hasNext()) {
-                    ((lp3) o9dVar.c).C((cc0) it.next(), 1, false);
-                }
-                return null;
-        }
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 4:
-                ((rhc) obj).a.F0(true);
-                break;
-            default:
-                ((x3d) obj).e0();
-                break;
-        }
-    }
-
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 15:
-                htd.b((Intent) obj);
-                break;
-            case 26:
-                ((ded) obj).b.trySetResult(null);
-                break;
-            default:
-                ((ScheduledFuture) obj).cancel(false);
-                break;
-        }
-    }
-
-    @Override // xt5
-    public final void q(ImageReceiver imageReceiver) {
-        byte b = this.a;
-    }
-
-    @Override // vz7
-    public final ndd r1(View view, ndd nddVar) {
-        View fragmentView;
-        yp6 yp6Var = (yp6) ((qsc) this.b);
-        uw5 I0 = bm.I0(nddVar, false);
-        int i = I0.a;
-        yp6Var.Q = i;
-        int i2 = I0.c;
-        yp6Var.R = i2;
-        yp6Var.P = I0.d;
-        boolean a = yp6Var.H.a();
-        int M = a ? bm.M(44.0f) : 0;
-        yp6Var.H.setPadding(0, 0, 0, yp6Var.P);
-        int M2 = bm.M(72.0f) + yp6Var.P + M;
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) yp6Var.L.getLayoutParams();
-        if (marginLayoutParams.height != M2) {
-            marginLayoutParams.height = M2;
-            yp6Var.L.setLayoutParams(marginLayoutParams);
-        }
-        int i3 = a ? yp6Var.P + M : 0;
-        ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) yp6Var.c.getLayoutParams();
-        if (marginLayoutParams2.bottomMargin != i3 || marginLayoutParams2.leftMargin != i || marginLayoutParams2.rightMargin != i2) {
-            marginLayoutParams2.leftMargin = i;
-            marginLayoutParams2.rightMargin = i2;
-            marginLayoutParams2.bottomMargin = i3;
-            yp6Var.c.setLayoutParams(marginLayoutParams2);
-        }
-        yp6Var.I.setPadding(i, 0, i2, yp6Var.P);
-        if (a) {
-            nddVar = nddVar.a.m(0, 0, 0, yp6Var.P);
-        }
-        yp6Var.m0();
-        yp6Var.k0();
-        SparseArray sparseArray = yp6Var.a;
-        int size = sparseArray.size();
-        for (int i4 = 0; i4 < size; i4++) {
-            osc oscVar = (osc) sparseArray.valueAt(i4);
-            if (oscVar != null && (fragmentView = oscVar.a.getFragmentView()) != null) {
-                rrc.b(fragmentView, nddVar);
+            c3cVar.c = (float) ((Math.cos(nextInt) * d3) - (Math.sin(nextInt) * d2));
+            double sin2 = Math.sin(nextInt) * d3;
+            double d4 = nextInt;
+            c3c c3cVar3 = c3cVar;
+            c3cVar3.d = (float) dt8.d(d4, d2, sin2);
+            c3cVar3.f = 1.0f;
+            c3cVar3.h = 0.0f;
+            if (this.b) {
+                c3cVar3.g = secureRandom.nextInt(sv7.d3) + 600;
+                c3cVar3.e = (secureRandom.nextFloat() * 20.0f) + 30.0f;
+            } else {
+                c3cVar3.g = secureRandom.nextInt(100) + 400;
+                c3cVar3.e = (secureRandom.nextFloat() * 4.0f) + 20.0f;
             }
+            arrayList.add(c3cVar3);
+            i3++;
+            sin = d3;
+            i = 0;
+            z = true;
         }
-        return ndd.b;
-    }
-
-    @Override // o4a
-    public final void s(int i) {
-        imc imcVar = (imc) this.b;
-        if (imcVar.h == null && !imcVar.f.e()) {
-            imcVar.w.f.e(false, true);
-        }
-        imcVar.f();
-    }
-
-    @Override // xt5
-    public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        boolean z4;
-        lqc lqcVar;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 12:
-                mqc mqcVar = (mqc) obj;
-                ImageReceiver imageReceiver2 = mqcVar.R;
-                if (z) {
-                    if (mqcVar.O != null || mqcVar.e0 != null) {
-                        int M = bm.M(150.0f);
-                        fl8 fl8Var = mqcVar.O;
-                        if (fl8Var != null) {
-                            int i5 = (int) mqcVar.P;
-                            ArrayList arrayList = fl8Var.w;
-                            int indexOf = arrayList.indexOf(fl8Var.b(i5));
-                            if (indexOf == -1) {
-                                z4 = true;
-                                i4 = 0;
-                            } else if (indexOf == arrayList.size() - 1) {
-                                int videoDuration = fl8Var.getVideoDuration() / 1000;
-                                z4 = true;
-                                i4 = Math.min(25, (((int) (videoDuration <= 100 ? Math.ceil(videoDuration) : videoDuration <= 250 ? Math.ceil(videoDuration / 2.0f) : videoDuration <= 500 ? Math.ceil(videoDuration / 4.0f) : videoDuration <= 1000 ? Math.ceil(videoDuration / 5.0f) : Math.ceil(videoDuration / 10.0f))) - ((arrayList.size() - 1) * 25)) + 1);
-                            } else {
-                                z4 = true;
-                                i4 = 25;
-                            }
-                            float q = imageReceiver2.q() / Math.min(i4, 5);
-                            float o = imageReceiver2.o() / ((int) Math.ceil(i4 / 5.0f));
-                            fl8 fl8Var2 = mqcVar.O;
-                            int i6 = (int) mqcVar.P;
-                            int videoDuration2 = fl8Var2.getVideoDuration() / 1000;
-                            int min = Math.min(videoDuration2 <= 100 ? ((int) Math.ceil(i6)) % 25 : videoDuration2 <= 250 ? ((int) Math.ceil(i6 / 2.0f)) % 25 : videoDuration2 <= 500 ? ((int) Math.ceil(i6 / 4.0f)) % 25 : videoDuration2 <= 1000 ? ((int) Math.ceil(i6 / 5.0f)) % 25 : ((int) Math.ceil(i6 / 10.0f)) % 25, i4 - 1);
-                            mqcVar.S = (int) ((min % 5) * q);
-                            mqcVar.T = (int) ((min / 5) * o);
-                            i = (int) q;
-                            mqcVar.U = i;
-                            i2 = (int) o;
-                            mqcVar.V = i2;
-                        } else {
-                            z4 = true;
-                            int i7 = 0;
-                            while (true) {
-                                if (i7 < mqcVar.e0.size()) {
-                                    lqcVar = (lqc) mqcVar.e0.get(i7);
-                                    double d = i7 == 0 ? 0.0d : lqcVar.a;
-                                    double d2 = i7 == mqcVar.e0.size() + (-1) ? 9.9999999E7d : ((lqc) mqcVar.e0.get(i7 + 1)).a;
-                                    double d3 = mqcVar.P;
-                                    if (d3 < d || d3 > d2) {
-                                        i7++;
-                                    }
-                                } else {
-                                    lqcVar = null;
-                                }
-                            }
-                            if (lqcVar != null) {
-                                mqcVar.S = lqcVar.b;
-                                mqcVar.T = lqcVar.c;
-                                i = mqcVar.c0;
-                                mqcVar.U = i;
-                                i2 = mqcVar.d0;
-                                mqcVar.V = i2;
-                            }
-                        }
-                        mqcVar.Q = z4;
-                        float f = i / i2;
-                        if (f > 1.0f) {
-                            i3 = (int) (M / f);
-                        } else {
-                            M = (int) (M * f);
-                            i3 = M;
-                        }
-                        ViewGroup.LayoutParams layoutParams = mqcVar.getLayoutParams();
-                        if (mqcVar.getVisibility() != 0 || layoutParams.width != M || layoutParams.height != i3) {
-                            layoutParams.width = M;
-                            layoutParams.height = i3;
-                            mqcVar.setVisibility(0);
-                            mqcVar.requestLayout();
-                            break;
-                        }
-                    }
+        this.f = z;
+        this.g = centerX;
+        this.h = centerY;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long min = Math.min(20L, elapsedRealtime - this.a);
+        int size2 = arrayList.size();
+        int i4 = 0;
+        while (i4 < size2) {
+            c3c c3cVar4 = (c3c) arrayList.get(i4);
+            float f4 = c3cVar4.h;
+            float f5 = c3cVar4.g;
+            if (f4 >= f5) {
+                if (arrayList2.size() < this.e) {
+                    arrayList2.add(c3cVar4);
                 }
-                break;
-            default:
-                ((m3d) obj).d0.h0();
-                break;
+                arrayList.remove(i4);
+                i4--;
+                size2--;
+            } else {
+                c3cVar4.f = 1.0f - bm.F.getInterpolation(f4 / f5);
+                float f6 = c3cVar4.a;
+                float f7 = c3cVar4.c;
+                float f8 = c3cVar4.e;
+                float f9 = min;
+                c3cVar4.a = jo4.A(f7 * f8, f9, 200.0f, f6);
+                c3cVar4.b = (((c3cVar4.d * f8) * f9) / 200.0f) + c3cVar4.b;
+                c3cVar4.h += f9;
+            }
+            i4++;
         }
+        this.a = elapsedRealtime;
     }
 
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        ((CountDownLatch) this.b).countDown();
-        return null;
-    }
-
-    @Override // sj9
-    public final void u(long j, s68 s68Var) {
-        o6e.b(j, s68Var, ((m8a) this.b).c);
-    }
-
-    @Override // o4a
-    public final to6 u1() {
-        return null;
-    }
-
-    @Override // xt5
-    public final void x(int i, Drawable drawable) {
-        byte b = this.a;
-    }
-
-    private final void g(ImageReceiver imageReceiver) {
-    }
-
-    private final void h(ImageReceiver imageReceiver) {
-    }
-
-    @Override // o4a
-    public final void l2(ArrayList arrayList) {
-    }
-
-    @Override // owa
-    public final void p() {
-    }
-
-    private final void e(int i, Drawable drawable) {
-    }
-
-    private final void f(int i, Drawable drawable) {
+    public d3c() {
+        this(40);
     }
 }

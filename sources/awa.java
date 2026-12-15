@@ -1,18 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class awa extends zpb implements gw4 {
-    @Override // yg0
-    public final qz2 create(Object obj, qz2 qz2Var) {
-        return new awa(2, qz2Var);
+public final class awa extends rz2 {
+    public kq7 a;
+    public boolean b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ cwa d;
+    public int e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public awa(cwa cwaVar, qz2 qz2Var) {
+        super(qz2Var);
+        this.d = cwaVar;
     }
 
-    @Override // gw4
-    public final Object invoke(Object obj, Object obj2) {
-        awa awaVar = (awa) create((kq4) obj, (qz2) obj2);
-        mjc mjcVar = mjc.a;
-        awaVar.invokeSuspend(mjcVar);
-        return mjcVar;
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.e(null, this);
     }
 }

@@ -6,7 +6,7 @@ import java.util.HashSet;
 import java.util.Set;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public final class bv2 extends ou2 {
     public final Set d;
@@ -60,7 +60,7 @@ public final class bv2 extends ou2 {
             Set<String> stringSet = sharedPreferences.getStringSet(e(), null);
             this.f = stringSet == null ? this.d : DesugarCollections.unmodifiableSet(new HashSet(stringSet));
         } catch (ClassCastException e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
             this.f = this.d;
         }
     }

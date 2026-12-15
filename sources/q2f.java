@@ -1,26 +1,16 @@
 // default package
 
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class q2f extends ted implements w7f {
-    public q2f() {
-        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
+public final class q2f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ q2f(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // ted
-    public final boolean e(Parcel parcel, int i) {
-        if (i != 1) {
-            if (i != 2) {
-                return false;
-            }
-            zze();
-            return true;
-        }
-        nle nleVar = (nle) iwd.a(parcel, nle.CREATOR);
-        iwd.b(parcel);
-        t(nleVar);
-        return true;
+    private final void a(int i) {
     }
 }

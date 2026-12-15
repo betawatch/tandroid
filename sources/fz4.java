@@ -1,6 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public interface fz4 {
+import j$.util.Objects;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class fz4 extends hs5 {
+    public final String b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
+
+    public fz4(String str, byte[] bArr, String str2, String str3) {
+        super("GEOB");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = bArr;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || fz4.class != obj.getClass()) {
+            return false;
+        }
+        fz4 fz4Var = (fz4) obj;
+        return Objects.equals(this.b, fz4Var.b) && this.c.equals(fz4Var.c) && this.d.equals(fz4Var.d) && Arrays.equals(this.e, fz4Var.e);
+    }
+
+    public final int hashCode() {
+        String str = this.b;
+        return Arrays.hashCode(this.e) + zu2.h(zu2.h((527 + (str != null ? str.hashCode() : 0)) * 31, 31, this.c), 31, this.d);
+    }
+
+    @Override // hs5
+    public final String toString() {
+        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
+    }
 }

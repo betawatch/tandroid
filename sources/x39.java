@@ -1,9 +1,24 @@
 // default package
 
-import android.view.View;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public abstract class x39 extends View {
-    public static final tr3 a = new tr3("profileBlurQueue", true);
+public final class x39 {
+    public Canvas a;
+    public Bitmap b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+
+    public final void a() {
+        this.c = true;
+        if (this.e) {
+            return;
+        }
+        this.d = true;
+        this.b.recycle();
+    }
 }

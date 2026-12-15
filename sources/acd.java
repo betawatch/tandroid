@@ -1,271 +1,822 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
-import android.text.TextUtils;
-import java.util.HashMap;
-import java.util.Map;
-import org.json.JSONObject;
+import android.view.MotionEvent;
+import org.telegram.messenger.voip.CallAudioDevice;
+import org.telegram.tgnet.TLObject;
+import org.telegram.utils.twidget.p;
 import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class acd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z b;
+public final class acd {
+    public boolean A;
+    public boolean B;
+    public boolean C;
+    public boolean D;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public byte H;
+    public int I;
+    public float J;
+    public float K;
+    public int L;
+    public long M;
+    public float N;
+    public float O;
+    public float P;
+    public float Q;
+    public int R;
+    public final zbd a;
+    public final float b;
+    public final Handler c = new Handler(Looper.getMainLooper());
+    public final Paint d;
+    public final Matrix e;
+    public final float[] f;
+    public final float[] g;
+    private final Path h;
+    public final RectF i;
+    public final float[] j;
+    public final ybd k;
+    public final ybd l;
+    public final p m;
+    public final ybd n;
+    public ecd o;
+    public vbd p;
+    public boolean q;
+    public boolean r;
+    public long s;
+    public long t;
+    public float u;
+    public float v;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+    public boolean z;
 
-    public /* synthetic */ acd(z zVar, byte b) {
-        this.a = b;
-        this.b = zVar;
+    /* JADX WARN: Type inference failed for: r1v3, types: [ybd] */
+    /* JADX WARN: Type inference failed for: r2v10, types: [ybd] */
+    /* JADX WARN: Type inference failed for: r2v9, types: [ybd] */
+    public acd(zbd zbdVar, float f) {
+        final byte b = 1;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.e = new Matrix();
+        this.f = new float[9];
+        this.g = new float[7];
+        this.h = new Path();
+        this.i = new RectF();
+        this.j = new float[8];
+        final byte b2 = 0;
+        this.k = new Runnable(this) { // from class: ybd
+            public final /* synthetic */ acd b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                vbd vbdVar;
+                byte b3 = b2;
+                acd acdVar = this.b;
+                switch (b3) {
+                    case 0:
+                        acdVar.l(false, false, false);
+                        break;
+                    case 1:
+                        if (acdVar.w && acdVar.x) {
+                            acdVar.a(acdVar.m.f(SystemClock.uptimeMillis()));
+                            acdVar.p();
+                            break;
+                        }
+                        break;
+                    default:
+                        if (acdVar.o != null && (vbdVar = acdVar.p) != null) {
+                            ecd d = vbdVar.d();
+                            ecd ecdVar = acdVar.o;
+                            if (d == ecdVar) {
+                                ecdVar.a.f();
+                                acdVar.a.h();
+                                break;
+                            }
+                        }
+                        break;
+                }
+            }
+        };
+        this.l = new Runnable(this) { // from class: ybd
+            public final /* synthetic */ acd b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                vbd vbdVar;
+                byte b3 = b;
+                acd acdVar = this.b;
+                switch (b3) {
+                    case 0:
+                        acdVar.l(false, false, false);
+                        break;
+                    case 1:
+                        if (acdVar.w && acdVar.x) {
+                            acdVar.a(acdVar.m.f(SystemClock.uptimeMillis()));
+                            acdVar.p();
+                            break;
+                        }
+                        break;
+                    default:
+                        if (acdVar.o != null && (vbdVar = acdVar.p) != null) {
+                            ecd d = vbdVar.d();
+                            ecd ecdVar = acdVar.o;
+                            if (d == ecdVar) {
+                                ecdVar.a.f();
+                                acdVar.a.h();
+                                break;
+                            }
+                        }
+                        break;
+                }
+            }
+        };
+        this.m = new p();
+        final byte b3 = 2;
+        this.n = new Runnable(this) { // from class: ybd
+            public final /* synthetic */ acd b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                vbd vbdVar;
+                byte b32 = b3;
+                acd acdVar = this.b;
+                switch (b32) {
+                    case 0:
+                        acdVar.l(false, false, false);
+                        break;
+                    case 1:
+                        if (acdVar.w && acdVar.x) {
+                            acdVar.a(acdVar.m.f(SystemClock.uptimeMillis()));
+                            acdVar.p();
+                            break;
+                        }
+                        break;
+                    default:
+                        if (acdVar.o != null && (vbdVar = acdVar.p) != null) {
+                            ecd d = vbdVar.d();
+                            ecd ecdVar = acdVar.o;
+                            if (d == ecdVar) {
+                                ecdVar.a.f();
+                                acdVar.a.h();
+                                break;
+                            }
+                        }
+                        break;
+                }
+            }
+        };
+        this.L = -1;
+        this.a = zbdVar;
+        this.b = f;
+        paint.setTextSize(f * 14.0f);
+        paint.setColor(-8355712);
     }
 
-    private final void a() {
-        ccd ccdVar;
-        JSONObject jSONObject;
-        tbd tbdVar;
-        tbd tbdVar2;
-        ybd ybdVar;
+    public static int k(MotionEvent motionEvent) {
+        int metaState = motionEvent.getMetaState();
+        return ((metaState & 2) != 0 ? 1 : 0) | ((metaState & TLObject.FLAG_12) != 0 ? 2 : 0) | ((65536 & metaState) != 0 ? 4 : 0) | ((metaState & 1) != 0 ? 8 : 0);
+    }
+
+    public final void a(int i) {
+        if (i != -1) {
+            this.L = i;
+            if ((i & 32) != 0 && !this.A) {
+                this.A = true;
+                vbd vbdVar = this.p;
+                float f = this.P;
+                float f2 = this.Q;
+                boolean z = this.E;
+                int i2 = this.I;
+                byte b = this.H;
+                z zVar = vbdVar.e;
+                if (zVar != null) {
+                    zVar.i(3, f, f2, 0, true, z, i2, b);
+                }
+            }
+            int i3 = i & 3;
+            zbd zbdVar = this.a;
+            if (i3 == 2) {
+                h();
+                if (((i >> 6) & 7) != 1 || this.D) {
+                    return;
+                }
+                this.D = true;
+                zbdVar.d();
+                return;
+            }
+            if (i3 == 1 && o() && !this.C) {
+                if (this.B) {
+                    zbdVar.b(true);
+                } else {
+                    i();
+                }
+            }
+        }
+    }
+
+    public final void b(vbd vbdVar) {
+        if (this.p != vbdVar) {
+            r();
+            this.p = vbdVar;
+            if (vbdVar == null) {
+                return;
+            }
+            vbdVar.g = this;
+            vbdVar.l(this.q);
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:89:0x01e7  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean c(Canvas canvas, int i) {
         z zVar;
         boolean z;
-        String str;
-        kbd g;
-        int i;
-        double d;
+        boolean z2;
+        boolean z3;
         int i2;
+        boolean z4;
         int i3;
-        z zVar2 = this.b;
-        synchronized (zVar2.s) {
-            ccdVar = zVar2.O;
-            zVar2.O = null;
-            jSONObject = zVar2.P;
-            zVar2.P = null;
-            zVar2.Q = false;
-        }
-        if (zVar2.A) {
-            if (ccdVar != null) {
-                ccdVar.a.b();
-                return;
-            }
-            return;
-        }
-        if (ccdVar != null && (i3 = zVar2.M) != 0 && Math.abs(ccdVar.d - i3) > 1) {
-            ccdVar.a.b();
-            zVar2.K = false;
-            ccdVar = null;
-        }
-        if (ccdVar != null) {
-            zVar2.N = ccdVar;
-            zVar2.K = false;
-            tbd tbdVar3 = zVar2.R;
-            if (tbdVar3 != null) {
-                tbdVar3.h(zVar2);
-            }
-        }
-        if (jSONObject == null || (tbdVar = zVar2.R) == null) {
-            return;
-        }
-        String str2 = tbdVar.a;
-        if (tbdVar.d != null) {
-            kbd g2 = nbd.g(tbdVar);
-            if (!o21.a || g2 == null) {
-                tbdVar2 = tbdVar;
-                z = true;
-                str = str2;
-            } else {
-                int optInt = jSONObject.optInt("throttled");
-                double optDouble = jSONObject.optDouble("jsMs", 0.0d);
-                double optDouble2 = jSONObject.optDouble("validatorMs", 0.0d);
-                z = true;
-                str = str2;
-                double optDouble3 = jSONObject.optDouble("queryMs", 0.0d);
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                int i4 = g2.F;
-                int i5 = tbdVar.p;
-                if (i4 != i5 || optInt < (i2 = g2.G)) {
-                    g2.F = i5;
-                    i = 0;
-                    g2.G = 0;
-                    tbdVar2 = tbdVar;
-                    d = optDouble3;
-                    g2.J = 0.0d;
-                    g2.I = 0.0d;
-                    g2.H = 0.0d;
-                    g2.K = elapsedRealtime;
-                } else {
-                    d = optDouble3;
-                    i = i2;
-                    tbdVar2 = tbdVar;
+        double d;
+        int i4;
+        float[] fArr;
+        char c;
+        float[] fArr2;
+        this.R = i;
+        vbd vbdVar = this.p;
+        ecd d2 = vbdVar == null ? null : vbdVar.d();
+        float f = this.b;
+        if (d2 != null) {
+            fcd[] fcdVarArr = d2.b;
+            ibd ibdVar = d2.a;
+            int i5 = d2.d;
+            if (i5 > 0) {
+                if (!d2.a()) {
+                    this.p.c();
                 }
-                if (optInt > i) {
-                    if (elapsedRealtime - g2.K >= 5000) {
-                        StringBuilder p = ct8.p("widget ", str, " held by the CPU quota: ");
-                        p.append(optInt - g2.G);
-                        p.append(" tasks deferred in ");
-                        p.append(elapsedRealtime - g2.K);
-                        p.append(" ms (JavaScript ");
-                        p.append(Math.round(optDouble - g2.H));
-                        p.append(" ms, validator ");
-                        p.append(Math.round(optDouble2 - g2.I));
-                        p.append(" ms, layout queries ");
-                        p.append(Math.round(d - g2.J));
-                        p.append(" ms; ");
-                        p.append(optInt);
-                        p.append(" deferred in all); last: ");
-                        p.append(jSONObject.optString("throttle"));
-                        bg4.b(p.toString());
-                        g2.G = optInt;
+                ecd ecdVar = this.o;
+                boolean z5 = true;
+                if (d2 != ecdVar) {
+                    boolean z6 = ecdVar == null;
+                    this.o = d2;
+                    Handler handler = this.c;
+                    ybd ybdVar = this.n;
+                    handler.removeCallbacks(ybdVar);
+                    if (hoa.G0) {
+                        if (z6) {
+                            ibdVar.f();
+                        } else {
+                            handler.postDelayed(ybdVar, 333L);
+                        }
                     }
                 }
-                g2.H = optDouble;
-                g2.I = optDouble2;
-                g2.J = d;
-                g2.K = elapsedRealtime;
+                boolean z7 = Math.abs(i5 - i) > 1;
+                if (z7) {
+                    canvas.save();
+                    float f2 = i / i5;
+                    canvas.scale(f2, f2);
+                }
+                ibdVar.c(canvas, 1.0f);
+                if (fcdVarArr.length > 0) {
+                    double nanoTime = (System.nanoTime() / 1.0E9d) + d2.c;
+                    int length = fcdVarArr.length;
+                    int i6 = 0;
+                    boolean z8 = false;
+                    while (i6 < length) {
+                        fcd fcdVar = fcdVarArr[i6];
+                        float[] fArr3 = fcdVar.g;
+                        float[] fArr4 = fcdVar.c;
+                        ibd ibdVar2 = fcdVar.a;
+                        boolean z9 = z5;
+                        int length2 = fArr3.length / 8;
+                        if (length2 == 0 || !ibdVar2.e()) {
+                            i2 = length;
+                            z4 = z7;
+                            i3 = i6;
+                        } else {
+                            i3 = i6;
+                            i2 = length;
+                            double max = Math.max(0.0d, nanoTime - fcdVar.d);
+                            double d3 = fcdVar.e;
+                            if (d3 <= 0.0d) {
+                                d = 1.0d;
+                            } else if (fcdVar.f) {
+                                d = (max % d3) / d3;
+                                z8 = z9 ? 1 : 0;
+                            } else {
+                                double min = Math.min(1.0d, max / d3);
+                                z8 |= min < 1.0d ? z9 ? 1 : 0 : false;
+                                d = min;
+                            }
+                            float[] fArr5 = fcdVar.g;
+                            float f3 = (float) d;
+                            int i7 = 0;
+                            while (true) {
+                                i4 = i7 + 1;
+                                if (i4 >= length2 || fArr5[i4 << 3] > f3) {
+                                    break;
+                                }
+                                i7 = i4;
+                            }
+                            int min2 = Math.min(i4, length2 - 1);
+                            int i8 = i7 << 3;
+                            float f4 = fArr5[i8];
+                            int i9 = min2 << 3;
+                            float f5 = fArr5[i9];
+                            float max2 = Math.max(0.0f, Math.min(1.0f, (min2 == i7 || f5 <= f4) ? 0.0f : (f3 - f4) / (f5 - f4)));
+                            int i10 = 0;
+                            while (true) {
+                                z4 = z7;
+                                fArr = this.g;
+                                if (i10 >= 7) {
+                                    break;
+                                }
+                                float f6 = fArr5[i8 + 1 + i10];
+                                fArr[i10] = jo4.z(fArr5[i9 + 1 + i10], f6, max2, f6);
+                                i10++;
+                                z7 = z4;
+                            }
+                            canvas.save();
+                            float[] fArr6 = fcdVar.b;
+                            if (fArr6 != null) {
+                                float f7 = fArr6[0];
+                                float f8 = f7 * f;
+                                float f9 = fArr6[z9 ? 1 : 0];
+                                char c2 = 7;
+                                float f10 = f9 * f;
+                                float f11 = (f7 + fArr6[2]) * f;
+                                float f12 = (f9 + fArr6[3]) * f;
+                                RectF rectF = this.i;
+                                rectF.set(f8, f10, f11, f12);
+                                if (fArr4 == null) {
+                                    canvas.clipRect(rectF);
+                                    c = c2;
+                                } else {
+                                    int i11 = 0;
+                                    while (true) {
+                                        fArr2 = this.j;
+                                        if (i11 >= 8) {
+                                            break;
+                                        }
+                                        fArr2[i11] = fArr4[i11] * f;
+                                        i11++;
+                                    }
+                                    this.h.rewind();
+                                    this.h.addRoundRect(rectF, fArr2, Path.Direction.CW);
+                                    canvas.clipPath(this.h);
+                                    c = c2;
+                                }
+                            } else {
+                                c = 7;
+                            }
+                            float f13 = fArr[0];
+                            float[] fArr7 = this.f;
+                            fArr7[0] = f13;
+                            fArr7[z9 ? 1 : 0] = fArr[2];
+                            fArr7[2] = fArr[4] * f;
+                            fArr7[3] = fArr[z9 ? 1 : 0];
+                            fArr7[4] = fArr[3];
+                            fArr7[5] = fArr[5] * f;
+                            fArr7[6] = 0.0f;
+                            fArr7[c] = 0.0f;
+                            fArr7[8] = 1.0f;
+                            Matrix matrix = this.e;
+                            matrix.setValues(fArr7);
+                            canvas.concat(matrix);
+                            ibdVar2.c(canvas, Math.max(0.0f, Math.min(1.0f, fArr[6])));
+                            canvas.restore();
+                        }
+                        i6 = i3 + 1;
+                        z5 = z9 ? 1 : 0;
+                        length = i2;
+                        z7 = z4;
+                    }
+                    z = z7;
+                    boolean z10 = z5;
+                    z2 = false;
+                    if (z8 && this.q) {
+                        z3 = z10;
+                        if (z) {
+                            canvas.restore();
+                        }
+                        return z3;
+                    }
+                } else {
+                    z = z7;
+                    z2 = false;
+                }
+                z3 = z2;
+                if (z) {
+                }
+                return z3;
             }
-            String optString = jSONObject.optString("dead");
-            if (!TextUtils.isEmpty(optString) && (g = nbd.g(tbdVar2)) != null) {
-                int i6 = g.E;
-                int i7 = tbdVar2.p;
-                if (i6 != i7) {
-                    g.E = i7;
-                    g.D++;
-                    g.L = z;
-                    StringBuilder p2 = ct8.p("widget ", str, " stopped (");
-                    p2.append(g.D);
-                    p2.append("): ");
-                    p2.append(optString);
-                    bg4.b(p2.toString());
-                    nbd.s(g);
-                    nbd.b();
+        }
+        if (this.r) {
+            return false;
+        }
+        vbd vbdVar2 = this.p;
+        if (vbdVar2 != null) {
+            vbdVar2.c();
+        }
+        vbd vbdVar3 = this.p;
+        canvas.drawText(ii6.M0(((vbdVar3 == null || (zVar = vbdVar3.e) == null) ? null : zVar.U) == null ? 2131742332 : 2131742333, null), 12.0f * f, f * 28.0f, this.d);
+        return false;
+    }
+
+    public final void d() {
+        if (this.F) {
+            this.F = false;
+            vbd vbdVar = this.p;
+            if (vbdVar != null && !this.r) {
+                float f = this.J;
+                float f2 = this.K;
+                z zVar = vbdVar.e;
+                if (zVar != null) {
+                    long j = zVar.v;
+                    if (!zVar.A && j != 0) {
+                        zVar.c.e(j, 1, f, f2, 0);
+                    }
                 }
             }
-        } else {
-            tbdVar2 = tbdVar;
-        }
-        if (jSONObject.optBoolean("loaded") && tbdVar2.f != null && (zVar = tbdVar2.e) != null) {
-            tbdVar2.h(zVar);
-        } else {
-            if (!tbdVar2.f() || (ybdVar = tbdVar2.g) == null) {
-                return;
-            }
-            xbd xbdVar = ybdVar.a;
-            xbdVar.j();
-            xbdVar.h();
+            this.a.setCursor(CallAudioDevice.NAME_AUTO);
         }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        HashMap hashMap;
-        kbd g;
-        String str;
-        switch (this.a) {
-            case 0:
-                a();
+    public final void e() {
+        ybd ybdVar = this.k;
+        Handler handler = this.c;
+        handler.removeCallbacks(ybdVar);
+        handler.removeCallbacks(this.l);
+        this.w = false;
+        this.x = false;
+    }
+
+    public final void f() {
+        vbd vbdVar;
+        if (this.G) {
+            this.G = false;
+            this.A = true;
+        }
+        if (!this.w || this.A || (vbdVar = this.p) == null) {
+            return;
+        }
+        this.A = true;
+        float f = this.P;
+        float f2 = this.Q;
+        boolean z = this.E;
+        int i = this.I;
+        byte b = this.H;
+        z zVar = vbdVar.e;
+        if (zVar != null) {
+            zVar.i(3, f, f2, 0, true, z, i, b);
+        }
+    }
+
+    public final void g() {
+        if (this.G) {
+            this.G = false;
+            vbd vbdVar = this.p;
+            if (vbdVar != null) {
+                float f = this.N;
+                float f2 = this.O;
+                boolean z = this.E;
+                int i = this.I;
+                byte b = this.H;
+                z zVar = vbdVar.e;
+                if (zVar != null) {
+                    zVar.i(0, f, f2, 0, true, z, i, b);
+                }
+            }
+        }
+    }
+
+    public final void h() {
+        if (this.C) {
+            return;
+        }
+        this.C = true;
+        if (this.B) {
+            this.a.b(false);
+        }
+    }
+
+    public final void i() {
+        if (this.B || this.C) {
+            return;
+        }
+        this.B = true;
+        this.a.b(true);
+    }
+
+    public final float j(float f) {
+        int i;
+        return (!ii6.a0 || (i = this.R) <= 0) ? f : (i / this.b) - f;
+    }
+
+    public final void l(boolean z, boolean z2, boolean z3) {
+        if (!this.w || this.x) {
+            return;
+        }
+        this.c.removeCallbacks(this.k);
+        this.x = true;
+        int b = this.m.b(this.M, j(this.N), this.O, z, z2, z3, this.E, this.H);
+        boolean z4 = false;
+        boolean z5 = (b & 2048) != 0;
+        this.y = z && !z5;
+        if (z3 && !z5) {
+            z4 = true;
+        }
+        this.z = z4;
+        a(b);
+        if (this.P != this.N || this.Q != this.O) {
+            a(this.m.d(SystemClock.uptimeMillis(), j(this.P), this.Q));
+        }
+        if (this.y || this.z || this.E) {
+            i();
+            if ((this.y || this.E) && !this.C) {
+                this.a.b(true);
+            }
+        } else {
+            h();
+        }
+        p();
+    }
+
+    public final void m(MotionEvent motionEvent, boolean z) {
+        vbd vbdVar;
+        z zVar;
+        float f = this.b;
+        int actionMasked = motionEvent.getActionMasked();
+        if (!z || actionMasked == 10 || (vbdVar = this.p) == null || this.r || (zVar = vbdVar.e) == null || !zVar.I) {
+            d();
+            return;
+        }
+        this.F = true;
+        this.J = motionEvent.getX() / f;
+        float y = motionEvent.getY() / f;
+        this.K = y;
+        vbd vbdVar2 = this.p;
+        float f2 = this.J;
+        int k = k(motionEvent);
+        z zVar2 = vbdVar2.e;
+        if (zVar2 != null) {
+            long j = zVar2.v;
+            if (zVar2.A || j == 0) {
                 return;
-            case 1:
-                this.b.e();
-                return;
-            case 2:
-                z zVar = this.b;
-                zVar.r.set(true);
-                zVar.e();
-                return;
-            case 3:
-                z zVar2 = this.b;
-                zVar2.a0 = false;
-                long j = zVar2.v;
-                if (zVar2.A || j == 0 || !zVar2.o.get()) {
-                    return;
-                }
-                if (zVar2.L && SystemClock.uptimeMillis() - zVar2.Z > 15000) {
-                    zVar2.c.f(j);
-                    return;
-                } else {
-                    zVar2.a0 = true;
-                    zVar2.a.postDelayed(zVar2.b0, 5000L);
-                    return;
-                }
-            case 4:
-                z zVar3 = this.b;
-                long j2 = zVar3.v;
-                long nanoTime = System.nanoTime();
-                long max = (long) (1.0E9d / Math.max(30.0f, bm.r));
-                if (zVar3.A || j2 == 0 || !zVar3.L || !zVar3.p.get() || nanoTime - zVar3.c0 < (max * 9) / 10 || !zVar3.o.compareAndSet(false, true)) {
-                    zVar3.e();
-                    return;
-                }
-                zVar3.p.set(false);
-                zVar3.c0 = nanoTime;
-                zVar3.Z = SystemClock.uptimeMillis();
-                if (!zVar3.a0) {
-                    zVar3.a0 = true;
-                    zVar3.a.postDelayed(zVar3.b0, 5000L);
-                }
-                zVar3.c.j(j2, (nanoTime - zVar3.m) / 1000000.0f, true, false, false);
-                return;
-            case 5:
-                z zVar4 = this.b;
-                zVar4.y.set(false);
-                float f = zVar4.x;
-                if (zVar4.A) {
-                    return;
-                }
-                zVar4.a.removeCallbacks(zVar4.X);
-                if (f > 0.0f) {
-                    zVar4.a.postDelayed(zVar4.X, (long) Math.ceil(Math.min(f, 3600000.0f)));
-                    return;
-                } else {
-                    if (f == 0.0f) {
-                        zVar4.e();
-                        return;
+            }
+            zVar2.c.e(j, 0, f2, y, k);
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x003d, code lost:
+    
+        if (r3 != 6) goto L140;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:111:0x01cd  */
+    /* JADX WARN: Removed duplicated region for block: B:131:0x0133  */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0050  */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x0153  */
+    /* JADX WARN: Removed duplicated region for block: B:69:0x015a  */
+    /* JADX WARN: Removed duplicated region for block: B:80:0x0177  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean n(MotionEvent motionEvent) {
+        z zVar;
+        int i;
+        int actionMasked;
+        int actionIndex;
+        int pointerCount;
+        float f;
+        int actionMasked2 = motionEvent.getActionMasked();
+        boolean z = this.w;
+        boolean z2 = z && (actionMasked2 == 1 || actionMasked2 == 3);
+        vbd vbdVar = this.p;
+        if (vbdVar != null && !this.r && ((((zVar = vbdVar.e) != null && zVar.I) || z2) && (actionMasked2 != 3 || z))) {
+            int actionMasked3 = motionEvent.getActionMasked();
+            if (actionMasked3 != 0) {
+                if (actionMasked3 != 1) {
+                    if (actionMasked3 == 2) {
+                        i = 1;
+                    } else if (actionMasked3 == 3) {
+                        i = 3;
+                    } else if (actionMasked3 != 5) {
                     }
-                    return;
-                }
-            default:
-                z zVar5 = this.b;
-                synchronized (zVar5.w) {
-                    hashMap = new HashMap(zVar5.w);
-                    zVar5.w.clear();
-                }
-                if (zVar5.T != null) {
-                    for (Map.Entry entry : hashMap.entrySet()) {
-                        tbd tbdVar = zVar5.T;
-                        String str2 = (String) entry.getKey();
-                        JSONObject jSONObject = (JSONObject) entry.getValue();
-                        if (tbdVar.d != null && (g = nbd.g(tbdVar)) != null) {
-                            String a = g.a();
-                            JSONObject jSONObject2 = (JSONObject) nbd.c.get(a);
-                            if (jSONObject2 == null) {
-                                jSONObject2 = new JSONObject();
+                    actionMasked = motionEvent.getActionMasked();
+                    float f2 = this.b;
+                    if (actionMasked == 0) {
+                        long uptimeMillis = SystemClock.uptimeMillis();
+                        if (uptimeMillis - this.s < 100 && Math.abs(motionEvent.getX() - this.u) < 1.0f && Math.abs(motionEvent.getY() - this.v) < 1.0f) {
+                            if (motionEvent.getDownTime() != 0) {
+                                this.t = motionEvent.getDownTime();
                             }
-                            try {
-                                jSONObject2.put(str2, jSONObject);
-                            } catch (Exception unused) {
+                            if (!this.E && motionEvent.getToolType(0) == 3 && !this.x) {
+                                this.E = true;
+                                this.H = (motionEvent.getButtonState() & 2) != 0 ? (byte) 2 : (byte) 0;
+                                this.I = k(motionEvent);
+                                d();
                             }
-                            nbd.c.put(a, jSONObject2);
-                            for (kbd kbdVar : nbd.a.values()) {
-                                if (kbdVar.v != null && a.equals(kbdVar.a())) {
-                                    tbd tbdVar2 = kbdVar.v;
-                                    try {
-                                        str = hi6.D0().y.toLanguageTag();
-                                    } catch (Exception unused2) {
-                                        str = null;
-                                    }
-                                    String jSONObject3 = jSONObject2.toString();
-                                    tbdVar2.s = str;
-                                    tbdVar2.t = jSONObject3;
+                            g();
+                            return true;
+                        }
+                        f();
+                        this.s = uptimeMillis;
+                        this.t = motionEvent.getDownTime();
+                        this.u = motionEvent.getX();
+                        this.v = motionEvent.getY();
+                        e();
+                        this.w = true;
+                        boolean z3 = motionEvent.getToolType(0) == 3;
+                        this.E = z3;
+                        this.H = (!z3 || (motionEvent.getButtonState() & 2) == 0) ? (byte) 0 : (byte) 2;
+                        this.I = k(motionEvent);
+                        if (this.E) {
+                            d();
+                        }
+                        this.G = motionEvent.getDownTime() == 0 && motionEvent.getToolType(0) == 0;
+                        this.A = false;
+                        this.D = false;
+                        this.B = false;
+                        this.C = false;
+                        this.L = -1;
+                        this.M = uptimeMillis;
+                        float x = motionEvent.getX() / f2;
+                        this.P = x;
+                        this.N = x;
+                        float y = motionEvent.getY() / f2;
+                        this.Q = y;
+                        this.O = y;
+                        this.c.postDelayed(this.k, 150L);
+                    } else if (this.w && motionEvent.getActionMasked() != 5 && motionEvent.getActionMasked() != 6) {
+                        this.P = motionEvent.getX() / f2;
+                        this.Q = motionEvent.getY() / f2;
+                    }
+                    if (actionMasked2 != 0) {
+                        g();
+                    }
+                    if (!this.G && (!this.A || actionMasked2 == 0)) {
+                        actionIndex = (i != 1 || i == 3) ? 0 : motionEvent.getActionIndex();
+                        pointerCount = (i != 1 || i == 3) ? motionEvent.getPointerCount() : actionIndex + 1;
+                        while (actionIndex < pointerCount) {
+                            boolean z4 = (actionIndex == 0 && this.w) ? this.E : motionEvent.getToolType(actionIndex) == 3;
+                            vbd vbdVar2 = this.p;
+                            float x2 = motionEvent.getX(actionIndex) / f2;
+                            float y2 = motionEvent.getY(actionIndex) / f2;
+                            int pointerId = motionEvent.getPointerId(actionIndex);
+                            boolean z5 = actionIndex == 0;
+                            int k = k(motionEvent);
+                            byte b = (z4 && actionIndex == 0 && this.w) ? this.H : (byte) 0;
+                            z zVar2 = vbdVar2.e;
+                            if (zVar2 != null) {
+                                f = f2;
+                                zVar2.i(i, x2, y2, pointerId, z5, z4, k, b);
+                            } else {
+                                f = f2;
+                            }
+                            actionIndex++;
+                            f2 = f;
+                        }
+                    }
+                    if (this.w) {
+                        long uptimeMillis2 = SystemClock.uptimeMillis();
+                        int actionMasked4 = motionEvent.getActionMasked();
+                        if (actionMasked4 == 1) {
+                            if (!this.x) {
+                                l(false, false, false);
+                            }
+                            a(this.m.g(uptimeMillis2, j(this.P), this.Q));
+                            e();
+                            h();
+                        } else {
+                            if (actionMasked4 == 2) {
+                                if (this.x) {
+                                    a(this.m.d(uptimeMillis2, j(this.P), this.Q));
+                                    return true;
                                 }
+                                i();
+                                return true;
                             }
-                            if ("local".equals(str2)) {
-                                nbd.d.put(a, g);
-                                gxa gxaVar = nbd.e;
-                                bm.r(gxaVar);
-                                bm.g3(gxaVar, 1000L);
+                            if (actionMasked4 == 3) {
+                                this.m.a();
+                                e();
+                                h();
+                                return true;
                             }
                         }
                     }
-                    return;
+                    return true;
                 }
-                return;
+                i = 2;
+                actionMasked = motionEvent.getActionMasked();
+                float f22 = this.b;
+                if (actionMasked == 0) {
+                }
+                if (actionMasked2 != 0) {
+                }
+                if (!this.G) {
+                    if (i != 1) {
+                    }
+                    if (i != 1) {
+                    }
+                    while (actionIndex < pointerCount) {
+                    }
+                }
+                if (this.w) {
+                }
+                return true;
+            }
+            i = 0;
+            actionMasked = motionEvent.getActionMasked();
+            float f222 = this.b;
+            if (actionMasked == 0) {
+            }
+            if (actionMasked2 != 0) {
+            }
+            if (!this.G) {
+            }
+            if (this.w) {
+            }
+            return true;
         }
+        return false;
+    }
+
+    public final boolean o() {
+        int i = this.L;
+        int i2 = (i >> 2) & 7;
+        if ((i & 3) == 1) {
+            return i2 == 4 || i2 == 5 || i2 == 3;
+        }
+        return false;
+    }
+
+    public final void p() {
+        Handler handler = this.c;
+        ybd ybdVar = this.l;
+        handler.removeCallbacks(ybdVar);
+        double c = this.m.c();
+        if (!this.w || c < 0.0d) {
+            return;
+        }
+        handler.postDelayed(ybdVar, Math.max(0L, ((long) Math.ceil(c)) - SystemClock.uptimeMillis()));
+    }
+
+    public final void q(boolean z) {
+        if (this.q != z) {
+            this.q = z;
+            vbd vbdVar = this.p;
+            if (vbdVar == null || this.r) {
+                return;
+            }
+            vbdVar.l(z);
+        }
+    }
+
+    public final void r() {
+        if (this.p == null) {
+            return;
+        }
+        if (this.r) {
+            this.r = false;
+            this.p = null;
+            return;
+        }
+        f();
+        d();
+        this.p.l(false);
+        vbd vbdVar = this.p;
+        if (vbdVar.g == this) {
+            vbdVar.g = null;
+        }
+        this.p = null;
+        this.c.removeCallbacks(this.n);
+        this.o = null;
+        e();
+        this.m.e();
     }
 }

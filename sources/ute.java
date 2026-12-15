@@ -1,69 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.content.res.Configuration;
-import android.content.res.Resources;
-import android.os.Build;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class ute {
-    public static Boolean a;
-    public static Boolean b;
-    public static Boolean c;
-    public static Boolean d;
-    public static Boolean e;
-    public static Boolean f;
-    public static Boolean g;
+public final class ute extends kve {
+    public final boolean a;
 
-    public static boolean a(Context context) {
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = f;
-        if (bool == null) {
-            bool = Boolean.valueOf(Build.VERSION.SDK_INT >= 26 && packageManager.hasSystemFeature("android.hardware.type.automotive"));
-            f = bool;
-        }
-        return bool.booleanValue();
+    public ute(boolean z) {
+        this.a = z;
     }
 
-    public static boolean b(Resources resources) {
-        boolean z = false;
-        if (resources == null) {
-            return false;
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        kve kveVar = (kve) obj;
+        int zza = kveVar.zza();
+        int c = kve.c((byte) -32);
+        if (c != zza) {
+            return c - kveVar.zza();
         }
-        Boolean bool = d;
-        if (bool == null) {
-            Configuration configuration = resources.getConfiguration();
-            if ((configuration.screenLayout & 15) <= 3 && configuration.smallestScreenWidthDp >= 600) {
-                z = true;
-            }
-            bool = Boolean.valueOf(z);
-            d = bool;
-        }
-        return bool.booleanValue();
+        return (true != this.a ? 20 : 21) - (true != ((ute) kveVar).a ? 20 : 21);
     }
 
-    public static boolean c(Context context) {
-        Resources resources = context.getResources();
-        if (resources == null) {
-            return false;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        Boolean bool = b;
-        if (bool == null) {
-            bool = Boolean.valueOf((resources.getConfiguration().screenLayout & 15) > 3 || b(resources));
-            b = bool;
-        }
-        return bool.booleanValue();
+        return obj != null && ute.class == obj.getClass() && this.a == ((ute) obj).a;
     }
 
-    public static boolean d(Context context) {
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = g;
-        if (bool == null) {
-            bool = Boolean.valueOf(packageManager.hasSystemFeature("com.google.android.tv") || packageManager.hasSystemFeature("android.hardware.type.television") || packageManager.hasSystemFeature("android.software.leanback"));
-            g = bool;
-        }
-        return bool.booleanValue();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(kve.c((byte) -32)), Boolean.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Boolean.toString(this.a);
+    }
+
+    @Override // kve
+    public final int zza() {
+        return kve.c((byte) -32);
     }
 }

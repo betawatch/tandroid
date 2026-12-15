@@ -1,24 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RectF;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class yz8 extends bva {
-    public final /* synthetic */ ProfileActivity Q0;
+public final class yz8 extends una {
+    public final /* synthetic */ ProfileActivity Q2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yz8(ProfileActivity profileActivity, Context context, yxb yxbVar) {
-        super(context, yxbVar);
-        this.Q0 = profileActivity;
+    public yz8(ProfileActivity profileActivity, Activity activity, String str, String str2) {
+        super(activity, null, str, false, str2, false, null);
+        this.Q2 = profileActivity;
     }
 
-    @Override // bva, pb4
-    public final void u(int i, float f, float f2, qb4 qb4Var) {
-        super.u(i, f, f2, qb4Var);
-        RectF rectF = ProfileActivity.s7;
-        this.Q0.d4();
+    @Override // una
+    public final void G0(uo6 uo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            bm.g3(new xz8(this, uo6Var, i), 250L);
+        }
     }
 }

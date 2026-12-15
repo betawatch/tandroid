@@ -28,7 +28,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class bh1 implements sd2 {
     public final /* synthetic */ fh1 a;
@@ -38,8 +38,8 @@ public final class bh1 implements sd2 {
     }
 
     @Override // sd2
-    public final /* synthetic */ boolean A1(ab7 ab7Var) {
-        return ds1.a(ab7Var);
+    public final /* synthetic */ boolean A1(bb7 bb7Var) {
+        return ds1.a(bb7Var);
     }
 
     @Override // sd2
@@ -55,7 +55,7 @@ public final class bh1 implements sd2 {
     }
 
     @Override // sd2
-    public final gwb B2() {
+    public final iwb B2() {
         return null;
     }
 
@@ -71,13 +71,13 @@ public final class bh1 implements sd2 {
         int i;
         File file;
         ih1 ih1Var = this.a.n;
-        ab7 messageObject = yd2Var.getMessageObject();
-        if (ab7.k1(messageObject.k) != null) {
-            ih1Var.showDialog(new peb(ih1Var.getParentActivity(), ih1Var, ab7.k1(messageObject.k), null, null, null));
+        bb7 messageObject = yd2Var.getMessageObject();
+        if (bb7.k1(messageObject.k) != null) {
+            ih1Var.showDialog(new qeb(ih1Var.getParentActivity(), ih1Var, bb7.k1(messageObject.k), null, null, null));
             return;
         }
         File file2 = null;
-        if (ab7.N4(messageObject.k) || (i = messageObject.D) == 1 || ((i == 0 && !messageObject.c5()) || ab7.v3(messageObject.k))) {
+        if (bb7.N4(messageObject.k) || (i = messageObject.D) == 1 || ((i == 0 && !messageObject.c5()) || bb7.v3(messageObject.k))) {
             PhotoViewer.r0().T1(null, ih1Var, null);
             PhotoViewer.r0().l1(messageObject, null, 0L, 0L, 0L, ih1Var.D0);
             return;
@@ -90,10 +90,10 @@ public final class bh1 implements sd2 {
                     file2 = new File(messageObject.k.attachPath);
                 }
                 if (file2 == null || !file2.exists()) {
-                    wf4 fileLoader = ih1Var.getFileLoader();
+                    xf4 fileLoader = ih1Var.getFileLoader();
                     TLRPC.Message message = messageObject.k;
                     fileLoader.getClass();
-                    file2 = wf4.O(message, false, true);
+                    file2 = xf4.O(message, false, true);
                 }
                 Intent intent = new Intent("android.intent.action.VIEW");
                 if (Build.VERSION.SDK_INT >= 24) {
@@ -114,9 +114,9 @@ public final class bh1 implements sd2 {
         }
         if (i2 == 4) {
             if (bm.K1(ih1Var)) {
-                nj6 nj6Var = new nj6(0);
-                nj6Var.H0(messageObject);
-                ih1Var.presentFragment(nj6Var);
+                oj6 oj6Var = new oj6(0);
+                oj6Var.H0(messageObject);
+                ih1Var.presentFragment(oj6Var);
                 return;
             }
             return;
@@ -129,10 +129,10 @@ public final class bh1 implements sd2 {
                 }
                 file = null;
                 if (file == null) {
-                    wf4 fileLoader2 = ih1Var.getFileLoader();
+                    xf4 fileLoader2 = ih1Var.getFileLoader();
                     TLRPC.Message message2 = messageObject.k;
                     fileLoader2.getClass();
-                    File O = wf4.O(message2, false, true);
+                    File O = xf4.O(message2, false, true);
                     if (O.exists()) {
                         file = O;
                     }
@@ -141,9 +141,9 @@ public final class bh1 implements sd2 {
                 if (ysVar != null) {
                     if (ysVar.M0() < ih1Var.y.A() - 1) {
                         ih1Var.i0 = ih1Var.y.K0();
-                        nf9 nf9Var = (nf9) ih1Var.w.M(ih1Var.i0);
-                        if (nf9Var != null) {
-                            ih1Var.j0 = nf9Var.a.getTop();
+                        of9 of9Var = (of9) ih1Var.w.M(ih1Var.i0);
+                        if (of9Var != null) {
+                            ih1Var.j0 = of9Var.a.getTop();
                         } else {
                             ih1Var.i0 = -1;
                         }
@@ -151,9 +151,9 @@ public final class bh1 implements sd2 {
                         ih1Var.i0 = -1;
                     }
                 }
-                byb r = cyb.r(file, messageObject.J0(), null, true);
+                dyb r = eyb.r(file, messageObject.J0(), null, true);
                 if (r != null) {
-                    ih1Var.presentFragment(new w0c(r));
+                    ih1Var.presentFragment(new y0c(r));
                     return;
                 }
                 ih1Var.i0 = -1;
@@ -182,17 +182,17 @@ public final class bh1 implements sd2 {
         TLRPC.WebPage webPage;
         int i2;
         ih1 ih1Var = this.a.n;
-        ab7 messageObject = yd2Var.getMessageObject();
+        bb7 messageObject = yd2Var.getMessageObject();
         TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = messageObject.L1;
         if (tL_channelAdminLogEvent != null && (tL_channelAdminLogEvent.action instanceof TLRPC.TL_channelAdminLogEventActionEditMessage)) {
             Bundle bundle = new Bundle();
-            bundle.putLong("chat_id", -ab7.B0(messageObject.k));
+            bundle.putLong("chat_id", -bb7.B0(messageObject.k));
             bundle.putInt("message_id", messageObject.M1());
             gw1 gw1Var = new gw1(bundle);
             if (bf2.c0(ih1Var.f)) {
-                long B0 = ab7.B0(messageObject.k);
+                long B0 = bb7.B0(messageObject.k);
                 i2 = ((e) ih1Var).currentAccount;
-                os4.a(gw1Var, yl7.a(B0, ab7.c2(i2, messageObject.k, true, false)));
+                ps4.a(gw1Var, zl7.a(B0, bb7.c2(i2, messageObject.k, true, false)));
             }
             ih1Var.presentFragment(gw1Var);
             return;
@@ -229,9 +229,9 @@ public final class bh1 implements sd2 {
             BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file));
             bufferedWriter.write(str);
             bufferedWriter.close();
-            ih1Var.showDialog(new hg8(ih1Var, null, X1, null, file, null, str2, str3, null));
+            ih1Var.showDialog(new ig8(ih1Var, null, X1, null, file, null, str2, str3, null));
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 
@@ -246,9 +246,9 @@ public final class bh1 implements sd2 {
     }
 
     @Override // sd2
-    public final void I1(ab7 ab7Var, String str, String str2, String str3, String str4, int i, int i2) {
+    public final void I1(bb7 bb7Var, String str, String str2, String str3, String str4, int i, int i2) {
         ih1 ih1Var = this.a.n;
-        jy3.D0(ih1Var, ab7Var, ih1Var.D0, str2, str3, str4, str, i, i2, -1, false);
+        ky3.D0(ih1Var, bb7Var, ih1Var.D0, str2, str3, str4, str, i, i2, -1, false);
     }
 
     @Override // sd2
@@ -263,21 +263,21 @@ public final class bh1 implements sd2 {
 
     @Override // sd2
     public final void N(yd2 yd2Var, int i, float f, float f2, boolean z) {
-        ab7 ab7Var = yd2Var.getMessageObject().C;
-        long B0 = ab7.B0(ab7Var.k);
+        bb7 bb7Var = yd2Var.getMessageObject().C;
+        long B0 = bb7.B0(bb7Var.k);
         ih1 ih1Var = this.a.n;
         if (B0 == (-ih1Var.f.id)) {
             for (int i2 = 0; i2 < ih1Var.q0.size(); i2++) {
-                ab7 ab7Var2 = (ab7) ih1Var.q0.get(i2);
-                if (ab7Var2 != null && ab7Var2.U != bc2.b && ab7Var2.M1() == ab7Var.M1()) {
-                    ih1Var.d1(ab7Var2);
+                bb7 bb7Var2 = (bb7) ih1Var.q0.get(i2);
+                if (bb7Var2 != null && bb7Var2.U != bc2.b && bb7Var2.M1() == bb7Var.M1()) {
+                    ih1Var.d1(bb7Var2);
                     return;
                 }
             }
         }
         Bundle bundle = new Bundle();
         bundle.putLong("chat_id", ih1Var.f.id);
-        bundle.putInt("message_id", ab7Var.M1());
+        bundle.putInt("message_id", bb7Var.M1());
         ih1Var.presentFragment(new gw1(bundle));
     }
 
@@ -301,42 +301,42 @@ public final class bh1 implements sd2 {
         int i5;
         ih1 ih1Var = this.a.n;
         if (characterStyle != null) {
-            ab7 messageObject = yd2Var.getMessageObject();
-            if (characterStyle instanceof jic) {
-                ((jic) characterStyle).a();
+            bb7 messageObject = yd2Var.getMessageObject();
+            if (characterStyle instanceof lic) {
+                ((lic) characterStyle).a();
                 if (bm.F3()) {
-                    Toast.makeText(ih1Var.getParentActivity(), hi6.M0(2131743750, null), 0).show();
+                    Toast.makeText(ih1Var.getParentActivity(), ii6.M0(2131743750, null), 0).show();
                     return;
                 }
                 return;
             }
-            if (characterStyle instanceof nic) {
-                Long A = Utilities.A(((nic) characterStyle).getURL());
+            if (characterStyle instanceof pic) {
+                Long A = Utilities.A(((pic) characterStyle).getURL());
                 long longValue = A.longValue();
                 if (longValue > 0) {
                     i4 = ((e) ih1Var).currentAccount;
-                    TLRPC.User X1 = lj7.s1(i4).X1(A);
+                    TLRPC.User X1 = mj7.s1(i4).X1(A);
                     if (X1 != null) {
                         i5 = ((e) ih1Var).currentAccount;
-                        lj7.s1(i5).J3(X1, null, ih1Var, 0);
+                        mj7.s1(i5).J3(X1, null, ih1Var, 0);
                         return;
                     }
                     return;
                 }
                 i2 = ((e) ih1Var).currentAccount;
-                TLRPC.Chat M0 = lj7.s1(i2).M0(Long.valueOf(-longValue));
+                TLRPC.Chat M0 = mj7.s1(i2).M0(Long.valueOf(-longValue));
                 if (M0 != null) {
                     i3 = ((e) ih1Var).currentAccount;
-                    lj7.s1(i3).J3(null, M0, ih1Var, 0);
+                    mj7.s1(i3).J3(null, M0, ih1Var, 0);
                     return;
                 }
                 return;
             }
-            if (characterStyle instanceof kic) {
-                String url = ((kic) characterStyle).getURL();
+            if (characterStyle instanceof mic) {
+                String url = ((mic) characterStyle).getURL();
                 if (url.startsWith("@")) {
                     i = ((e) ih1Var).currentAccount;
-                    lj7.s1(i).I3(url.substring(1), ih1Var, 0, null);
+                    mj7.s1(i).I3(url.substring(1), ih1Var, 0, null);
                     return;
                 } else {
                     if (url.startsWith("#")) {
@@ -350,29 +350,29 @@ public final class bh1 implements sd2 {
             }
             String url2 = ((URLSpan) characterStyle).getURL();
             if (z) {
-                vy0 i6 = ct8.i(ih1Var.getParentActivity(), false, 1, null);
+                vy0 i6 = dt8.i(ih1Var.getParentActivity(), false, 1, null);
                 i6.O = url2;
                 i6.P = false;
-                CharSequence[] charSequenceArr = {hi6.M0(2131747459, null), hi6.M0(2131751726, null)};
+                CharSequence[] charSequenceArr = {ii6.M0(2131747459, null), ii6.M0(2131751726, null)};
                 ii iiVar = new ii((Object) this, (Object) url2, (byte) 2);
                 i6.L = charSequenceArr;
                 i6.K = iiVar;
                 ih1Var.showDialog(i6);
                 return;
             }
-            if (characterStyle instanceof mic) {
-                String url3 = ((mic) characterStyle).getURL();
+            if (characterStyle instanceof oic) {
+                String url3 = ((oic) characterStyle).getURL();
                 if (v11.h(url3)) {
                     v11.q(ih1Var.getParentActivity(), url3, true);
                     return;
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ih1Var.getParentActivity());
-                String M02 = hi6.M0(2131747421, null);
+                String M02 = ii6.M0(2131747421, null);
                 de deVar = alertDialog$Builder.a;
                 deVar.S = M02;
-                deVar.U = hi6.a0(null, null, 2131747424, url3);
-                alertDialog$Builder.j(hi6.M0(2131747459, null), new q11((Object) ih1Var, (Object) url3, (byte) 6));
-                alertDialog$Builder.g(hi6.M0(2131752564, null), null);
+                deVar.U = ii6.a0(null, null, 2131747424, url3);
+                alertDialog$Builder.j(ii6.M0(2131747459, null), new q11((Object) ih1Var, (Object) url3, (byte) 6));
+                alertDialog$Builder.g(ii6.M0(2131752564, null), null);
                 ih1Var.showDialog(deVar);
                 return;
             }
@@ -419,13 +419,13 @@ public final class bh1 implements sd2 {
     }
 
     @Override // sd2
-    public final xm8 Y1() {
+    public final ym8 Y1() {
         return null;
     }
 
     @Override // sd2
     public final void Z0(yd2 yd2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        ab7 messageObject = yd2Var.getMessageObject();
+        bb7 messageObject = yd2Var.getMessageObject();
         ih1 ih1Var = this.a.n;
         if (ih1Var.r0.contains(Long.valueOf(messageObject.T))) {
             ih1Var.r0.remove(Long.valueOf(messageObject.T));
@@ -470,7 +470,7 @@ public final class bh1 implements sd2 {
         if (user != null) {
             long j = user.id;
             i = ((e) this.a.n).currentAccount;
-            if (j != dlc.h(i).e()) {
+            if (j != glc.h(i).e()) {
                 a(user);
             }
         }
@@ -487,7 +487,7 @@ public final class bh1 implements sd2 {
     }
 
     @Override // sd2
-    public final boolean f2(ab7 ab7Var) {
+    public final boolean f2(bb7 bb7Var) {
         return true;
     }
 
@@ -509,7 +509,7 @@ public final class bh1 implements sd2 {
             bundle.putInt("message_id", i);
         }
         i2 = ((e) ih1Var).currentAccount;
-        if (lj7.s1(i2).C(bundle, ih1Var, null, null)) {
+        if (mj7.s1(i2).C(bundle, ih1Var, null, null)) {
             ih1Var.presentFragment(new gw1(bundle), true);
         }
     }
@@ -528,7 +528,7 @@ public final class bh1 implements sd2 {
         if (user != null) {
             long j = user.id;
             i = ((e) ih1Var).currentAccount;
-            if (j != dlc.h(i).e()) {
+            if (j != glc.h(i).e()) {
                 nd0[] nd0VarArr = {nd0.d, nd0.h};
                 TLRPC.UserFull Y1 = ih1Var.getMessagesController().Y1(user.id);
                 if (Y1 != null) {
@@ -537,8 +537,8 @@ public final class bh1 implements sd2 {
                     i2 = ((e) ih1Var).classGuid;
                     b = hd0.b(user, i2, nd0VarArr);
                 }
-                if (vl4.k(b)) {
-                    vl4.t().J((ViewGroup) ih1Var.fragmentView, ih1Var.getResourceProvider(), b, new q11(this, yd2Var, user));
+                if (wl4.k(b)) {
+                    wl4.t().J((ViewGroup) ih1Var.fragmentView, ih1Var.getResourceProvider(), b, new q11(this, yd2Var, user));
                     return true;
                 }
             }
@@ -583,7 +583,7 @@ public final class bh1 implements sd2 {
         if (ih1Var.getParentActivity() == null) {
             return;
         }
-        ih1Var.showDialog(tna.B0(fh1Var.c, yd2Var.getMessageObject(), null, bf2.T(ih1Var.f) && !ih1Var.f.megagroup, null));
+        ih1Var.showDialog(una.B0(fh1Var.c, yd2Var.getMessageObject(), null, bf2.T(ih1Var.f) && !ih1Var.f.megagroup, null));
     }
 
     @Override // sd2
@@ -602,14 +602,14 @@ public final class bh1 implements sd2 {
     }
 
     @Override // sd2
-    public final boolean y2(yd2 yd2Var, ab7 ab7Var) {
-        if (ab7.T4(ab7Var.k) || ab7Var.i4()) {
-            boolean Q = MediaController.y().Q(ab7Var);
+    public final boolean y2(yd2 yd2Var, bb7 bb7Var) {
+        if (bb7.T4(bb7Var.k) || bb7Var.i4()) {
+            boolean Q = MediaController.y().Q(bb7Var);
             MediaController.y().q0(null, false);
             return Q;
         }
-        if (ab7Var.K3()) {
-            return MediaController.y().m0(this.a.n.q0, ab7Var, 0L, true, null, 0L);
+        if (bb7Var.K3()) {
+            return MediaController.y().m0(this.a.n.q0, bb7Var, 0L, true, null, 0L);
         }
         return false;
     }
@@ -633,7 +633,7 @@ public final class bh1 implements sd2 {
     }
 
     @Override // sd2
-    public final void E1(xa7 xa7Var) {
+    public final void E1(ya7 ya7Var) {
     }
 
     @Override // sd2
@@ -677,7 +677,7 @@ public final class bh1 implements sd2 {
     }
 
     @Override // sd2
-    public final void b0(ab7 ab7Var) {
+    public final void b0(bb7 bb7Var) {
     }
 
     @Override // sd2
@@ -697,7 +697,7 @@ public final class bh1 implements sd2 {
     }
 
     @Override // sd2
-    public final void l0(ab7 ab7Var) {
+    public final void l0(bb7 bb7Var) {
     }
 
     @Override // sd2
@@ -765,7 +765,7 @@ public final class bh1 implements sd2 {
     }
 
     @Override // sd2
-    public final void c2(yd2 yd2Var, hc8 hc8Var) {
+    public final void c2(yd2 yd2Var, ic8 ic8Var) {
     }
 
     @Override // sd2

@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class iue implements fz7 {
-    public static final iue a = new iue();
-
-    static {
-        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class iue {
+    public static final void a(jc1 jc1Var, qz2 qz2Var, boolean z) {
+        Object r = jc1Var.r();
+        Throwable f = jc1Var.f(r);
+        Object bn9Var = f != null ? new bn9(f) : jc1Var.g(r);
+        if (!z) {
+            qz2Var.resumeWith(bn9Var);
+            return;
         }
-        throw null;
+        qz2Var.getClass();
+        yr3 yr3Var = (yr3) qz2Var;
+        rz2 rz2Var = yr3Var.e;
+        Object obj = yr3Var.h;
+        d03 context = rz2Var.getContext();
+        Object c = gtd.c(context, obj);
+        fjc c2 = c != gtd.a ? fpe.c(rz2Var, context, c) : null;
+        try {
+            rz2Var.resumeWith(bn9Var);
+            if (c2 == null || c2.S()) {
+                gtd.a(context, c);
+            }
+        } catch (Throwable th) {
+            if (c2 == null || c2.S()) {
+                gtd.a(context, c);
+            }
+            throw th;
+        }
     }
 }

@@ -1,104 +1,207 @@
 // default package
 
+import android.animation.ObjectAnimator;
 import android.content.Context;
+import android.os.Build;
+import android.text.TextUtils;
+import android.util.Property;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class wl5 extends tjc {
-    public boolean e;
+public class wl5 extends FrameLayout {
+    public int a;
+    public final byte b;
+    public final byte c;
+    public final TextView d;
+    public final jo e;
+    public final wva f;
+    public int h;
+    public final boolean n;
 
-    @Override // tjc
-    public final void a0(ArrayList arrayList, rjc rjcVar) {
-        dva dvaVar = (dva) ssd.h.a();
-        cva cvaVar = (cva) ssd.i.a();
-        arrayList.add(gic.v(hi6.M0(2131749061, null)));
-        gic y = gic.y(11, hi6.M0(2131749060, null));
-        y.N(dvaVar == dva.b);
-        arrayList.add(y);
-        gic y2 = gic.y(10, hi6.M0(2131749059, null));
-        y2.N(dvaVar == dva.a);
-        arrayList.add(y2);
-        arrayList.add(gic.E(hi6.M0(2131749058, null)));
-        arrayList.add(gic.v(hi6.M0(2131749054, null)));
-        gic y3 = gic.y(20, hi6.M0(2131749053, null));
-        y3.N(cvaVar == cva.a);
-        arrayList.add(y3);
-        gic y4 = gic.y(21, hi6.M0(2131749052, null));
-        y4.N(cvaVar == cva.b);
-        arrayList.add(y4);
-        arrayList.add(gic.E(null));
-        arrayList.add(gic.v(hi6.M0(2131749057, null)));
-        gic i = gic.i(30, hi6.M0(2131749056, null));
-        i.N(this.e);
-        arrayList.add(i);
-        arrayList.add(gic.E(hi6.M0(2131749055, null)));
-    }
-
-    @Override // tjc
-    public final CharSequence b0() {
-        return hi6.M0(2131749051, null);
-    }
-
-    @Override // tjc
-    public final void c0(gic gicVar, View view) {
-        int i = gicVar.d;
-        if (i == 10 || i == 11) {
-            ssd.h.b(i == 10 ? dva.a : dva.b);
-            e0();
-        } else if (i == 20 || i == 21) {
-            ssd.i.b(i == 21 ? cva.b : cva.a);
-            e0();
+    /* JADX WARN: Multi-variable type inference failed */
+    public wl5(Context context, int i, int i2, int i3, int i4, boolean z, boolean z2, ayb aybVar) {
+        super(context);
+        this.h = 40;
+        this.b = i2;
+        this.c = i4;
+        this.n = z2;
+        if (z2) {
+            jo joVar = new jo(getContext(), false, false, false);
+            this.e = joVar;
+            joVar.setTextSize(bm.M(14.0f));
+            joVar.setTypeface(bm.o());
+            joVar.setGravity((ii6.a0 ? 5 : 3) | 16);
+            gzb.U(joVar, i, aybVar);
+            joVar.setTag(Integer.valueOf(i));
+            joVar.getDrawable().r(true, false);
+            float f = i2;
+            addView(joVar, j3f.d(-1, this.h - i3, (ii6.a0 ? 5 : 3) | 48, f, i3, f, z ? 0.0f : i4));
         } else {
-            if (i != 30) {
-                return;
+            TextView textView = new TextView(getContext());
+            this.d = textView;
+            zu2.r(textView, 1, 14.0f);
+            textView.setEllipsize(TextUtils.TruncateAt.END);
+            textView.setGravity((ii6.a0 ? 5 : 3) | 16);
+            textView.setMinHeight(bm.M(this.h - i3));
+            gzb.X(textView, i, aybVar);
+            textView.setTag(Integer.valueOf(i));
+            float f2 = i2;
+            addView(textView, j3f.d(-1, -1.0f, (ii6.a0 ? 5 : 3) | 48, f2, i3, f2, z ? 0.0f : i4));
+        }
+        if (z) {
+            wva wvaVar = new wva(getContext());
+            this.f = wvaVar;
+            wvaVar.setTextSize(13);
+            wvaVar.setGravity((ii6.a0 ? 3 : 5) | 48);
+            float f3 = i2;
+            addView(wvaVar, j3f.d(-1, -1.0f, (ii6.a0 ? 3 : 5) | 48, f3, 21.0f, f3, i4));
+        }
+        WeakHashMap weakHashMap = trc.a;
+        new hrc(R.id.tag_accessibility_heading, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
+    }
+
+    public final void a(ArrayList arrayList, boolean z) {
+        TextView textView = this.d;
+        if (arrayList != null) {
+            arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) View.ALPHA, z ? 1.0f : 0.5f));
+        } else {
+            textView.setAlpha(z ? 1.0f : 0.5f);
+        }
+    }
+
+    public final void b(boolean z) {
+        super.setEnabled(z);
+        this.d.animate().alpha(z ? 1.0f : 0.5f).start();
+    }
+
+    public final void c(CharSequence charSequence, boolean z) {
+        int i;
+        boolean z2 = ii6.a0;
+        if (this.n) {
+            i = z2 ? 5 : 3;
+            jo joVar = this.e;
+            joVar.setGravity(i | 16);
+            joVar.c(charSequence, z, true);
+            return;
+        }
+        i = z2 ? 5 : 3;
+        TextView textView = this.d;
+        textView.setGravity(i | 16);
+        textView.setText(charSequence);
+    }
+
+    public float getAnimatedWidth() {
+        return this.e.getDrawable().c();
+    }
+
+    public TextView getTextView() {
+        return this.d;
+    }
+
+    public wva getTextView2() {
+        return this.f;
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (Build.VERSION.SDK_INT >= 28) {
+            accessibilityNodeInfo.setHeading(true);
+        } else {
+            AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
+            if (collectionItemInfo != null) {
+                accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo.getRowIndex(), collectionItemInfo.getRowSpan(), collectionItemInfo.getColumnIndex(), collectionItemInfo.getColumnSpan(), true));
             }
-            this.e = !this.e;
-            this.simpleActionBar.getDoneButton().a(this.e, true);
         }
-        this.a.h3.O(true);
+        accessibilityNodeInfo.setEnabled(true);
     }
 
-    @Override // tjc, org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.fragmentView = super.createView(context);
-        this.a.y1();
-        this.a.setSectionsDrawBackground(true);
-        e0();
-        return this.fragmentView;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
     }
 
-    @Override // tjc
-    public final boolean d0(gic gicVar, View view) {
-        return false;
-    }
-
-    public final void e0() {
-        bva bvaVar = this.simpleActionBar;
-        eva evaVar = bvaVar.n;
-        if (evaVar != null) {
-            bvaVar.removeView(evaVar);
-            bvaVar.n = null;
-            bvaVar.r();
-            bvaVar.requestLayout();
+    public void setBottomMargin(int i) {
+        float f = i;
+        ((FrameLayout.LayoutParams) this.d.getLayoutParams()).bottomMargin = bm.M(f);
+        wva wvaVar = this.f;
+        if (wvaVar != null) {
+            ((FrameLayout.LayoutParams) wvaVar.getLayoutParams()).bottomMargin = bm.M(f);
         }
-        this.simpleActionBar.C(1, hi6.M0(2131745586, null), null, null).a(this.e, false);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final dg9 getListViewForSimpleGlass() {
-        return this.a;
+    public void setHeight(int i) {
+        this.h = i;
+        int M = bm.M(i);
+        TextView textView = this.d;
+        int i2 = M - ((FrameLayout.LayoutParams) textView.getLayoutParams()).topMargin;
+        if (textView.getMinHeight() != i2) {
+            textView.setMinHeight(i2);
+            requestLayout();
+        }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
+    public void setOnWidthUpdateListener(Runnable runnable) {
+        this.e.setOnWidthUpdatedListener(runnable);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    public void setText(CharSequence charSequence) {
+        c(charSequence, false);
+    }
+
+    public void setText2(CharSequence charSequence) {
+        wva wvaVar = this.f;
+        if (wvaVar == null) {
+            return;
+        }
+        wvaVar.l(charSequence, false);
+    }
+
+    public void setTextColor(int i) {
+        TextView textView = this.d;
+        if (textView != null) {
+            textView.setTextColor(i);
+        }
+        jo joVar = this.e;
+        if (joVar != null) {
+            joVar.setTextColor(i);
+        }
+    }
+
+    public void setTextSize(float f) {
+        if (!this.n) {
+            this.d.setTextSize(1, f);
+        } else {
+            this.e.setTextSize(bm.M(f));
+        }
+    }
+
+    public void setTopMargin(int i) {
+        ((FrameLayout.LayoutParams) this.d.getLayoutParams()).topMargin = bm.M(i);
+        setHeight(this.h);
+    }
+
+    public wl5(Context context, ayb aybVar) {
+        this(context, eyb.F6, 20, 7, false, aybVar);
+    }
+
+    public wl5(Context context, int i) {
+        this(context, eyb.F6, i, 7, false, null);
+    }
+
+    public wl5(Context context, int i, int i2, int i3, boolean z, ayb aybVar) {
+        this(context, i, i2, i3, 0, z, false, aybVar);
+    }
+
+    public wl5(Context context) {
+        this(context, eyb.F6, 20, 7, false, null);
     }
 }

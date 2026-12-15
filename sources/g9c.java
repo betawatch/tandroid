@@ -1,25 +1,52 @@
 // default package
 
-import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class g9c implements View.OnClickListener {
-    public final /* synthetic */ z9c a;
+public final class g9c extends vg9 {
+    public int a;
+    public int b;
+    public final /* synthetic */ bac c;
 
-    public g9c(z9c z9cVar) {
-        this.a = z9cVar;
+    public g9c(bac bacVar) {
+        this.c = bacVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        z9c z9cVar = this.a;
-        if (z9cVar.N) {
-            dk.g0(z9cVar, -z9cVar.a, null, z9cVar.f(), null, false, z9cVar.K, new mg1(this, (byte) 7), z9cVar.getResourceProvider());
-            return;
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0038  */
+    @Override // vg9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        boolean z;
+        boolean z2;
+        bac bacVar = this.c;
+        int K0 = bacVar.G.K0();
+        if (K0 != -1) {
+            fh9 M = recyclerView.M(K0);
+            int top = M != null ? M.a.getTop() : 0;
+            int i3 = this.a;
+            if (i3 == K0) {
+                int i4 = this.b;
+                int i5 = i4 - top;
+                z = top < i4;
+                if (Math.abs(i5) <= 1) {
+                    z2 = false;
+                    if (z2) {
+                        bacVar.I0(z || !bacVar.L, true);
+                    }
+                    this.a = K0;
+                    this.b = top;
+                }
+            } else {
+                z = K0 > i3;
+            }
+            z2 = true;
+            if (z2) {
+            }
+            this.a = K0;
+            this.b = top;
         }
-        z9cVar.getMessagesController().k(z9cVar.a, z9cVar.getUserConfig().f(), null, z9cVar, false, new ms4(z9cVar, (byte) 3), new b9c(z9cVar));
-        rv7.e().k(rv7.N4, new Object[0]);
-        z9cVar.T0(false);
     }
 }

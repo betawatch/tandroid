@@ -1,337 +1,207 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final class fc5 {
-    public final x20 a;
-    public final akd b;
-    public final gc5 d;
-    public int f;
-    public int g;
-    public boolean h;
-    public float i;
-    public int j;
-    public ValueAnimator k;
-    public ig9 n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
-    public Object t;
-    public byte e = 0;
-    public final float[] l = new float[2];
-    public final int[] m = new int[2];
-    public int s = TLObject.FLAG_31;
-    public final int[] u = new int[2];
-    public final ec5 v = new ec5(this, 0);
-    public final wb5 w = new wb5(this, 1);
-    public final hc5 c = new hc5();
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class fc5 extends lg9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public fc5(x20 x20Var, akd akdVar) {
-        this.a = x20Var;
-        this.b = akdVar;
-        this.d = new gc5(x20Var, this);
+    public /* synthetic */ fc5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a(float f, float f2, int i, int i2) {
-        this.r = true;
-        try {
-            this.b.F2(f, f2, i, i2);
-        } finally {
-            this.r = false;
-        }
-    }
-
-    public final void b() {
-        if (this.e != 0) {
-            e();
-            if (this.e == 3) {
-                this.e = (byte) 0;
-                this.h = false;
-                i();
-                int i = this.j;
-                this.b.L2(i, i != this.f);
-            }
-        }
-    }
-
-    public final void c() {
-        hc5 hc5Var = this.c;
-        float f = hc5Var.z;
-        int i = hc5Var.r;
-        if (f > 0.0f) {
-            i++;
-        }
-        if (i > this.g) {
-            this.g = i;
-            g();
-            return;
-        }
-        if (this.h) {
-            return;
-        }
-        x20 x20Var = this.a;
-        float height = x20Var.getHeight();
-        int[] iArr = this.m;
-        if (hc5Var.f(height, iArr)) {
-            int childCount = x20Var.getChildCount();
-            int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            int i3 = TLObject.FLAG_31;
-            for (int i4 = 0; i4 < childCount; i4++) {
-                View childAt = x20Var.getChildAt(i4);
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.b.a;
-                boolean z = ChatAttachAlertPhotoLayout.W1;
-                int c1 = chatAttachAlertPhotoLayout.c1(childAt);
-                if (c1 >= 0) {
-                    i2 = Math.min(i2, c1);
-                    i3 = Math.max(i3, c1);
+    @Override // lg9
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((gc5) obj).f();
+                break;
+            case 1:
+                ((g38) obj).f();
+                break;
+            case 2:
+                eg9 eg9Var = (eg9) obj;
+                eg9Var.Q0(true);
+                if (eg9Var.r2) {
+                    eg9Var.r1 = -1;
+                    if (eg9Var.U1 == null) {
+                        eg9Var.F1.setEmpty();
+                    }
                 }
-            }
-            if (i2 > iArr[0] || i3 < iArr[1]) {
-                g();
-            }
+                eg9Var.invalidate();
+                break;
+            default:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.m(null);
+                recyclerView.v0.f = true;
+                boolean z = o21.a;
+                recyclerView.d.h("notifyDataSetChanged()");
+                recyclerView.r0(true);
+                if (!recyclerView.d.g()) {
+                    recyclerView.requestLayout();
+                    break;
+                }
+                break;
         }
     }
 
-    public final void d() {
-        int i = this.j;
-        hc5 hc5Var = this.c;
-        k(false, hc5Var.a[i]);
-        this.e = (byte) 3;
-        this.g = this.j;
-        int i2 = hc5Var.c(0) == this.j ? 0 : 1;
-        float a = hc5Var.a(i2);
-        x20 x20Var = this.a;
-        float height = x20Var.getHeight();
-        int[] iArr = this.m;
-        if (hc5Var.f(height, iArr)) {
-            int i3 = iArr[0];
-            float[] fArr = this.l;
-            hc5Var.k(i2, i3, fArr);
-            a(a, fArr[1], this.j, i3);
-        } else {
-            a(a, 0.0f, this.j, TLObject.FLAG_31);
-        }
-        x20Var.invalidate();
-    }
-
-    public final void e() {
-        byte b = this.e;
-        if (b == 1) {
-            gc5 gc5Var = this.d;
-            if (gc5Var.e == 2) {
-                gc5Var.e = (byte) 3;
-                gc5Var.g = -1;
-                gc5Var.f = -1;
-            }
-            hc5 hc5Var = this.c;
-            this.j = hc5Var.h(hc5Var.w);
-            this.e = (byte) 2;
-            b = 2;
-        }
-        if (b == 2) {
-            ValueAnimator valueAnimator = this.k;
-            if (valueAnimator != null) {
-                this.k = null;
-                valueAnimator.cancel();
-            }
-            d();
+    @Override // lg9
+    public final void b(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                ((g38) this.b).m(i + 1, i2);
+                break;
         }
     }
 
-    public final void f() {
-        if (this.r || this.e == 0) {
-            return;
+    @Override // lg9
+    public final void c(int i, int i2, Object obj) {
+        switch (this.a) {
+            case 3:
+                RecyclerView recyclerView = (RecyclerView) this.b;
+                recyclerView.m(null);
+                la laVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) laVar.d;
+                if (i2 >= 1) {
+                    boolean z = o21.a;
+                    StringBuilder n = zu2.n("onItemRangeChanged(", i, ", ", i2, ", ");
+                    n.append(obj);
+                    n.append(")");
+                    laVar.h(n.toString());
+                    arrayList.add(laVar.i(obj, 4, i, i2));
+                    laVar.b |= 4;
+                    if (arrayList.size() == 1) {
+                        g();
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.c(i, i2, obj);
+                break;
         }
-        this.o = true;
-        boolean z = this.p;
-        x20 x20Var = this.a;
-        if (!z) {
-            this.p = true;
-            x20Var.postOnAnimation(this.w);
+    }
+
+    @Override // lg9
+    public final void d(int i, int i2) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((gc5) obj).f();
+                break;
+            case 1:
+                ((g38) obj).p(i + 1, i2);
+                break;
+            case 2:
+                eg9 eg9Var = (eg9) obj;
+                eg9Var.Q0(true);
+                View view = eg9Var.q1;
+                if (view != null && view.getAlpha() == 0.0f) {
+                    eg9Var.r1 = -1;
+                    eg9Var.m1();
+                    break;
+                }
+                break;
+            default:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.m(null);
+                la laVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) laVar.d;
+                if (i2 >= 1) {
+                    boolean z = o21.a;
+                    laVar.h("onItemRangeInserted(" + i + ", " + i2 + ")");
+                    arrayList.add(laVar.i(null, 1, i, i2));
+                    laVar.b = laVar.b | 1;
+                    if (arrayList.size() == 1) {
+                        g();
+                        break;
+                    }
+                }
+                break;
         }
-        x20Var.invalidate();
+    }
+
+    @Override // lg9
+    public final void e(int i, int i2) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((gc5) obj).f();
+                break;
+            case 1:
+                ((g38) obj).m(i + 1, i2 + 2);
+                break;
+            case 3:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.m(null);
+                la laVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) laVar.d;
+                if (i != i2) {
+                    boolean z = o21.a;
+                    laVar.h("onItemRangeMoved(" + i + ", " + i2 + ", 1)");
+                    arrayList.add(laVar.i(null, 8, i, i2));
+                    laVar.b = laVar.b | 8;
+                    if (arrayList.size() == 1) {
+                        g();
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // lg9
+    public final void f(int i, int i2) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((gc5) obj).f();
+                break;
+            case 1:
+                ((g38) obj).q(i + 1, i2);
+                break;
+            case 2:
+                ((eg9) obj).Q0(true);
+                break;
+            default:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.m(null);
+                la laVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) laVar.d;
+                if (i2 >= 1) {
+                    boolean z = o21.a;
+                    laVar.h("onItemRangeRemoved(" + i + ", " + i2 + ")");
+                    arrayList.add(laVar.i(null, 2, i, i2));
+                    laVar.b = laVar.b | 2;
+                    if (arrayList.size() == 1) {
+                        g();
+                        break;
+                    }
+                }
+                break;
+        }
     }
 
     public final void g() {
-        this.h = true;
-        float height = this.a.getHeight();
-        hc5 hc5Var = this.c;
-        int[] iArr = this.m;
-        if (!hc5Var.f(height, iArr)) {
-            a(hc5.g(hc5Var.a(0), hc5Var.a(1), hc5Var.z), 0.0f, this.g, TLObject.FLAG_31);
+        int[] iArr = RecyclerView.R0;
+        RecyclerView recyclerView = (RecyclerView) this.b;
+        if (!recyclerView.I || !recyclerView.H) {
+            recyclerView.requestLayout();
             return;
         }
-        int i = (iArr[0] + iArr[1]) / 2;
-        int i2 = hc5Var.z > 0.0f ? 1 : 0;
-        float[] fArr = this.l;
-        hc5Var.k(i2, i, fArr);
-        a(hc5Var.a(i2), fArr[1], this.g, i);
-    }
-
-    /* JADX WARN: Type inference failed for: r6v16, types: [boolean] */
-    public final void h() {
-        if (this.o) {
-            return;
-        }
-        hc5 hc5Var = this.c;
-        int i = hc5Var.r;
-        int i2 = TLObject.FLAG_31;
-        if (i >= 0) {
-            int i3 = hc5Var.z < 0.5f ? 0 : 1;
-            int c = hc5Var.c(i3);
-            int i4 = hc5Var.i(c, (Math.max(0, (int) Math.floor((hc5Var.o - hc5Var.a(i3)) / hc5Var.y)) * c) + Math.max(0, Math.min(c - 1, ((int) Math.floor((hc5Var.n - hc5Var.A) / hc5Var.y)) - (i3 == 0 ? hc5Var.v : 0))));
-            if (hc5Var.f) {
-                if (i4 == 0) {
-                    i2 = -1;
-                } else {
-                    i4--;
-                }
-            }
-            ?? r6 = hc5Var.g;
-            if (i4 < r6) {
-                i2 = (-3) - i4;
-            } else {
-                int i5 = i4 - (r6 == true ? 1 : 0);
-                if (i5 >= 0 && i5 < hc5Var.h) {
-                    i2 = i5;
-                }
-            }
-        }
-        this.s = i2;
-        Object obj = null;
-        if (i2 >= 0 && i2 >= 0) {
-            ArrayList arrayList = ChatAttachAlertPhotoLayout.X1;
-            int size = arrayList.size();
-            if (i2 < size) {
-                obj = arrayList.get(i2);
-            } else {
-                int i6 = i2 - size;
-                hx4 hx4Var = ((ChatAttachAlertPhotoLayout) this.b.a).r1;
-                if (hx4Var != null) {
-                    Object[] objArr = hx4Var.e;
-                    if (i6 < objArr.length) {
-                        obj = objArr[i6];
-                    }
-                }
-            }
-        }
-        this.t = obj;
-        int i7 = this.s;
-        for (int i8 = 0; i8 <= 1; i8++) {
-            int c2 = hc5Var.c(i8);
-            int l = hc5Var.r < 0 ? -1 : hc5Var.l(c2, i7);
-            this.u[i8] = l < 0 ? -1 : l / c2;
-        }
-    }
-
-    public final void i() {
-        ig9 ig9Var = this.n;
-        if (ig9Var != null) {
-            ig9Var.a.unregisterObserver(this.v);
-            this.n = null;
-        }
-        this.a.removeCallbacks(this.w);
-        this.q = false;
-        this.p = false;
-        this.o = false;
-        this.s = TLObject.FLAG_31;
-        this.t = null;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x0062, code lost:
-    
-        if (r2 < 0) goto L33;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void j() {
-        if (!this.o || this.e == 0) {
-            return;
-        }
-        this.o = false;
-        hc5 hc5Var = this.c;
-        boolean z = hc5Var.f;
-        boolean z2 = hc5Var.g;
-        int i = hc5Var.i;
-        akd akdVar = this.b;
-        akdVar.H2(hc5Var);
-        if (hc5Var.h <= 0 || hc5Var.f != z || hc5Var.g != z2 || hc5Var.i != i) {
-            this.q = true;
-            return;
-        }
-        int i2 = this.s;
-        if (i2 >= 0) {
-            Object obj = this.t;
-            if (obj != null) {
-                if (obj instanceof kx4) {
-                    hx4 hx4Var = ((ChatAttachAlertPhotoLayout) akdVar.a).r1;
-                    if (hx4Var != null) {
-                        kx4 kx4Var = (kx4) obj;
-                        kx4[] kx4VarArr = hx4Var.e;
-                        for (int i3 = 0; i3 < kx4VarArr.length; i3++) {
-                            kx4 kx4Var2 = kx4VarArr[i3];
-                            if (kx4Var2 == kx4Var || kx4Var2.d(kx4Var)) {
-                                i2 = ChatAttachAlertPhotoLayout.X1.size() + i3;
-                                break;
-                            }
-                        }
-                    }
-                } else {
-                    i2 = ChatAttachAlertPhotoLayout.X1.indexOf(obj);
-                }
-            }
-            i2 = Integer.MIN_VALUE;
-            if (i2 == Integer.MIN_VALUE) {
-                i2 = Math.min(this.s, hc5Var.h - 1);
-            }
-        }
-        int i4 = hc5Var.r;
-        if (i4 >= 0) {
-            int i5 = i4 + 1;
-            if (!hc5Var.k) {
-                int[] iArr = this.u;
-                int l = (iArr[0] < 0 || iArr[1] < 0) ? -1 : hc5Var.l(i4, i2);
-                if (l >= 0) {
-                    int i6 = (l / i4) - iArr[0];
-                    int l2 = (hc5Var.l(i5, i2) / i5) - iArr[1];
-                    hc5Var.s -= hc5Var.j(i4) * i6;
-                    hc5Var.t -= hc5Var.j(i5) * l2;
-                    hc5Var.u -= i6 - l2;
-                }
-                float b = hc5Var.b(hc5Var.s, i4);
-                float b2 = hc5Var.b(hc5Var.t, i5);
-                if (b != hc5Var.s || b2 != hc5Var.t) {
-                    hc5Var.s = b;
-                    hc5Var.t = b2;
-                    hc5Var.u = Math.round(((b - b2) * 2.0f) / (hc5Var.j(i5) + hc5Var.j(i4)));
-                }
-                hc5Var.q = hc5Var.p == i4 ? hc5Var.s : hc5Var.t;
-            }
-            hc5Var.m(hc5Var.w);
-        }
-        h();
-    }
-
-    public final void k(boolean z, float f) {
-        j();
-        this.c.m(f);
-        h();
-        if (z) {
-            c();
-        }
-        this.a.invalidate();
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.b.a;
-        boolean z2 = ChatAttachAlertPhotoLayout.W1;
-        chatAttachAlertPhotoLayout.X0();
-        chatAttachAlertPhotoLayout.o();
+        ig9 ig9Var = recyclerView.n;
+        WeakHashMap weakHashMap = trc.a;
+        recyclerView.postOnAnimation(ig9Var);
     }
 }

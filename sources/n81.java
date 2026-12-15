@@ -5,7 +5,7 @@ import java.util.HashMap;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public abstract class n81 {
     public final long a;
@@ -32,20 +32,20 @@ public abstract class n81 {
         return false;
     }
 
-    public final void c(int i, Object obj, xmc xmcVar) {
+    public final void c(int i, Object obj, zmc zmcVar) {
         Pair pair = new Pair(Integer.valueOf(i), obj);
         HashMap hashMap = this.c;
         byte b = 9;
         if (hashMap != null && hashMap.get(pair) != null) {
-            bm.f3(new xw0(this, pair, xmcVar, b));
+            bm.f3(new xw0(this, pair, zmcVar, b));
             return;
         }
         HashMap hashMap2 = this.b;
         Object obj2 = hashMap2 == null ? null : hashMap2.get(pair);
         if (obj2 != null && !i(pair)) {
-            xmcVar.a(obj2);
+            zmcVar.a(obj2);
         } else {
-            bm.f3(new xw0(this, pair, xmcVar, b));
+            bm.f3(new xw0(this, pair, zmcVar, b));
             e(i, obj, new f((Object) this, (Object) pair, obj, i, (byte) 4));
         }
     }
@@ -54,29 +54,29 @@ public abstract class n81 {
         if (this.d != null) {
             Pair pair = new Pair(Integer.valueOf(i), num);
             this.d.remove(pair);
-            if (this instanceof ii7) {
+            if (this instanceof ji7) {
                 h(pair.hashCode(), 0L);
             }
         }
     }
 
-    public void e(int i, Object obj, qmc qmcVar) {
-        ((f) qmcVar).a(0L, null);
+    public void e(int i, Object obj, smc smcVar) {
+        ((f) smcVar).a(0L, null);
     }
 
     public void f(int i, Object obj, long j, m81 m81Var) {
         TLRPC.TL_messages_searchCustomEmoji tL_messages_searchCustomEmoji = new TLRPC.TL_messages_searchCustomEmoji();
         tL_messages_searchCustomEmoji.emoticon = (String) obj;
         tL_messages_searchCustomEmoji.hash = j;
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_searchCustomEmoji, new fi7(m81Var, (byte) 3));
+        ConnectionsManager.getInstance(i).sendRequest(tL_messages_searchCustomEmoji, new gi7(m81Var, (byte) 3));
     }
 
     public final boolean i(Pair pair) {
         HashMap hashMap = this.d;
         Long l = hashMap != null ? (Long) hashMap.get(pair) : null;
-        if ((this instanceof ii7) && l == null) {
+        if ((this instanceof ji7) && l == null) {
             int hashCode = pair.hashCode();
-            l = Long.valueOf(((ii7) this).e.a4.getLong("effects_last_" + hashCode, 0L));
+            l = Long.valueOf(((ji7) this).e.a4.getLong("effects_last_" + hashCode, 0L));
         }
         return l == null || System.currentTimeMillis() - l.longValue() >= this.a;
     }

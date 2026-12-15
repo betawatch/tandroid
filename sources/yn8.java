@@ -1,57 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import android.os.Build;
+import android.view.Surface;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class yn8 extends ep6 {
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+public final class yn8 extends Surface {
+    public static int d;
+    public static boolean e;
+    public final boolean a;
+    public final xn8 b;
+    public boolean c;
 
-    public yn8(int i, int i2, int i3, int i4, int i5, int i6) {
-        super(i5, i6);
-        if (i5 + i3 > i || i6 + i4 > i2) {
-            gi6.j("Crop rectangle does not fit within image data.");
-            throw null;
-        }
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
+    public yn8(xn8 xn8Var, SurfaceTexture surfaceTexture, boolean z) {
+        super(surfaceTexture);
+        this.b = xn8Var;
+        this.a = z;
     }
 
-    @Override // ep6
-    public final byte[] a() {
-        int i = this.a;
-        int i2 = this.b;
-        int i3 = this.c;
-        if (i == i3 && i2 == this.d) {
-            return null;
+    public static int a(Context context) {
+        try {
+            int i = Build.VERSION.SDK_INT;
+            if ((i < 24 || (i < 26 && ("samsung".equals(Build.MANUFACTURER) || "XT1650".equals(Build.MODEL) || !context.getPackageManager().hasSystemFeature("android.hardware.vr.high_performance")))) ? false : cze.b("EGL_EXT_protected_content")) {
+                return cze.b("EGL_KHR_surfaceless_context") ? 1 : 2;
+            }
+            return 0;
+        } catch (y35 e2) {
+            lqd.c("PlaceholderSurface", "Failed to determine secure mode due to GL error: " + e2.getMessage());
+            return 0;
         }
-        int i4 = i * i2;
-        byte[] bArr = new byte[i4];
-        int i5 = (this.f * i3) + this.e;
-        if (i == i3) {
-            System.arraycopy(null, i5, bArr, 0, i4);
-            throw null;
-        }
-        if (i2 <= 0) {
-            return bArr;
-        }
-        System.arraycopy(null, i5, bArr, 0, i);
-        throw null;
     }
 
-    @Override // ep6
-    public final byte[] b(int i, byte[] bArr) {
-        if (i < 0 || i >= this.b) {
-            throw new IllegalArgumentException(ps9.j(i, "Requested row is outside the image: "));
+    public static synchronized boolean b(Context context) {
+        boolean z;
+        synchronized (yn8.class) {
+            if (!e) {
+                d = a(context);
+                e = true;
+            }
+            z = d != 0;
         }
-        int i2 = this.a;
-        if (bArr == null || bArr.length < i2) {
-            bArr = new byte[i2];
+        return z;
+    }
+
+    @Override // android.view.Surface
+    public final void release() {
+        super.release();
+        synchronized (this.b) {
+            if (!this.c) {
+                xn8 xn8Var = this.b;
+                xn8Var.b.getClass();
+                xn8Var.b.sendEmptyMessage(2);
+                this.c = true;
+            }
         }
-        System.arraycopy(null, ((i + this.f) * this.c) + this.e, bArr, 0, i2);
-        throw null;
     }
 }

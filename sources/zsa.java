@@ -1,91 +1,103 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.content.SharedPreferences;
 import java.util.Iterator;
-import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class zsa extends zpb implements iw4 {
-    public /* synthetic */ cta a;
-    public /* synthetic */ dq7 b;
+public final class zsa {
+    public final ra3 a;
+    public final ata b;
+    public final Context c;
+    public final String d;
+    public final yqb e;
+    public final LinkedHashSet f;
 
-    @Override // iw4
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        zsa zsaVar = new zsa(3, (qz2) obj3);
-        zsaVar.a = (cta) obj;
-        zsaVar.b = (dq7) obj2;
-        return zsaVar.invokeSuspend(mjc.a);
+    public zsa(Context context, String str, Set set, ra3 ra3Var, ata ataVar) {
+        set.getClass();
+        ts8 ts8Var = new ts8((byte) 1, context, str);
+        this.a = ra3Var;
+        this.b = ataVar;
+        this.c = context;
+        this.d = str;
+        this.e = new yqb(ts8Var);
+        this.f = set == cta.a ? null : new LinkedHashSet(set);
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        a9f.b(obj);
-        cta ctaVar = this.a;
-        dq7 dq7Var = this.b;
-        Set keySet = dq7Var.a().keySet();
-        ArrayList arrayList = new ArrayList(go2.c(keySet, 10));
-        Iterator it = keySet.iterator();
-        while (it.hasNext()) {
-            arrayList.add(((ts8) it.next()).a);
-        }
-        Map<String, ?> all = ctaVar.a.getAll();
-        all.getClass();
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        Iterator<Map.Entry<String, ?>> it2 = all.entrySet().iterator();
-        while (true) {
-            if (!it2.hasNext()) {
-                break;
-            }
-            Map.Entry<String, ?> next = it2.next();
-            String key = next.getKey();
-            LinkedHashSet linkedHashSet = ctaVar.b;
-            if (linkedHashSet != null ? linkedHashSet.contains(key) : true) {
-                linkedHashMap.put(next.getKey(), next.getValue());
-            }
-        }
-        LinkedHashMap linkedHashMap2 = new LinkedHashMap(nr6.b(linkedHashMap.size()));
-        for (Map.Entry entry : linkedHashMap.entrySet()) {
-            Object key2 = entry.getKey();
-            Object value = entry.getValue();
-            if (value instanceof Set) {
-                value = eo2.m((Iterable) value);
-            }
-            linkedHashMap2.put(key2, value);
-        }
-        LinkedHashMap linkedHashMap3 = new LinkedHashMap();
-        for (Map.Entry entry2 : linkedHashMap2.entrySet()) {
-            if (!arrayList.contains((String) entry2.getKey())) {
-                linkedHashMap3.put(entry2.getKey(), entry2.getValue());
-            }
-        }
-        dq7 dq7Var2 = new dq7(new LinkedHashMap(dq7Var.a()), false);
-        for (Map.Entry entry3 : linkedHashMap3.entrySet()) {
-            String str = (String) entry3.getKey();
-            Object value2 = entry3.getValue();
-            if (value2 instanceof Boolean) {
-                str.getClass();
-                dq7Var2.d(new ts8(str), value2);
-            } else if (value2 instanceof Float) {
-                str.getClass();
-                dq7Var2.d(new ts8(str), value2);
-            } else if (value2 instanceof Integer) {
-                str.getClass();
-                dq7Var2.d(new ts8(str), value2);
-            } else if (value2 instanceof Long) {
-                str.getClass();
-                dq7Var2.d(new ts8(str), value2);
-            } else if (value2 instanceof String) {
-                str.getClass();
-                dq7Var2.d(new ts8(str), value2);
-            } else if (value2 instanceof Set) {
-                str.getClass();
-                dq7Var2.d(new ts8(str), (Set) value2);
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0063, code lost:
+    
+        if (r4.isEmpty() == false) goto L35;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0048  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x004b  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x002e  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object a(Object obj, rz2 rz2Var) {
+        ysa ysaVar;
+        Object obj2;
+        int i;
+        if (rz2Var instanceof ysa) {
+            ysaVar = (ysa) rz2Var;
+            int i2 = ysaVar.d;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                ysaVar.d = i2 - TLObject.FLAG_31;
+                obj2 = ysaVar.b;
+                i = ysaVar.d;
+                boolean z = true;
+                if (i != 0) {
+                    c9f.b(obj2);
+                    ysaVar.a = this;
+                    ysaVar.d = 1;
+                    obj2 = this.a.invoke(obj, ysaVar);
+                    m03 m03Var = m03.a;
+                    if (obj2 == m03Var) {
+                        return m03Var;
+                    }
+                } else {
+                    if (i != 1) {
+                        trb.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    this = ysaVar.a;
+                    c9f.b(obj2);
+                }
+                if (((Boolean) obj2).booleanValue()) {
+                    return Boolean.FALSE;
+                }
+                LinkedHashSet linkedHashSet = this.f;
+                yqb yqbVar = this.e;
+                if (linkedHashSet != null) {
+                    SharedPreferences sharedPreferences = (SharedPreferences) yqbVar.getValue();
+                    if (!linkedHashSet.isEmpty()) {
+                        Iterator it = linkedHashSet.iterator();
+                        while (it.hasNext()) {
+                            if (sharedPreferences.contains((String) it.next())) {
+                                break;
+                            }
+                        }
+                    }
+                    z = false;
+                    return Boolean.valueOf(z);
+                }
+                Map<String, ?> all = ((SharedPreferences) yqbVar.getValue()).getAll();
+                all.getClass();
             }
         }
-        return new dq7(new LinkedHashMap(dq7Var2.a()), true);
+        ysaVar = new ysa(this, rz2Var);
+        obj2 = ysaVar.b;
+        i = ysaVar.d;
+        boolean z2 = true;
+        if (i != 0) {
+        }
+        if (((Boolean) obj2).booleanValue()) {
+        }
     }
 }

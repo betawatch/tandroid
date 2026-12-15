@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 final class zzon implements Iterator {
     final /* synthetic */ zzoo zza;
@@ -25,7 +25,7 @@ final class zzon implements Iterator {
         int i = this.zzb;
         zzoo zzooVar = this.zza;
         if (i >= zzooVar.zza() - zzooVar.zzb()) {
-            g95.p();
+            h95.p();
             return null;
         }
         objArr = zzooVar.zzb.zzb;

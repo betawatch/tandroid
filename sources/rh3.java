@@ -1,21 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class rh3 {
-    public static final rh3 c = new rh3(new hn7(18));
+    public static final rh3 c = new rh3(new in7(18));
     public static final String d;
     public static final String e;
     public final int a = 0;
     public final int b = 0;
 
     static {
-        String str = nmc.a;
+        String str = pmc.a;
         d = "1";
         e = "2";
     }
 
-    public rh3(hn7 hn7Var) {
+    public rh3(in7 in7Var) {
     }
 
     public final boolean equals(Object obj) {

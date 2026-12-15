@@ -4,7 +4,7 @@ import android.content.Context;
 import android.text.TextUtils;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class lb2 extends d6 {
     public final /* synthetic */ Context a;
@@ -23,20 +23,20 @@ public final class lb2 extends d6 {
             return;
         }
         if (i == 1) {
-            eva evaVar = ub2Var.r;
-            if (evaVar == null || !evaVar.y.f) {
+            fva fvaVar = ub2Var.r;
+            if (fvaVar == null || !fvaVar.y.f) {
                 String K = bf2.K(ub2Var.Y, false);
                 if (!ub2Var.W || TextUtils.isEmpty(K)) {
                     ub2Var.f0();
                     return;
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ub2Var.getResourceProvider(), this.a);
-                String M0 = hi6.M0(ub2Var.b0 ? 2131748420 : 2131748418, null);
+                String M0 = ii6.M0(ub2Var.b0 ? 2131748420 : 2131748418, null);
                 de deVar = alertDialog$Builder.a;
                 deVar.S = M0;
-                deVar.U = bm.V2(hi6.a0(null, null, ub2Var.b0 ? 2131748421 : 2131748419, d37.o(ub2Var.getMessagesController().P2, "/", K, new StringBuilder())));
-                alertDialog$Builder.j(hi6.M0(2131751730, null), new ff1(this, (byte) 21));
-                alertDialog$Builder.g(hi6.M0(2131752564, null), null);
+                deVar.U = bm.V2(ii6.a0(null, null, ub2Var.b0 ? 2131748421 : 2131748419, e37.o(ub2Var.getMessagesController().P2, "/", K, new StringBuilder())));
+                alertDialog$Builder.j(ii6.M0(2131751730, null), new ff1(this, (byte) 21));
+                alertDialog$Builder.g(ii6.M0(2131752564, null), null);
                 ub2Var.showDialog(deVar);
             }
         }

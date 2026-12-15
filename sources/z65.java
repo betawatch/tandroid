@@ -1,31 +1,19 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.accounts.Account;
+import java.util.HashMap;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class z65 extends c4 {
-    public static final Parcelable.Creator<z65> CREATOR = new q37((byte) 27);
-    public final int a;
-    public final int b;
-    public final Bundle c;
-
-    public z65(int i, int i2, Bundle bundle) {
-        this.a = i;
-        this.b = i2;
-        this.c = bundle;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        m9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        m9f.b(parcel, 3, this.c);
-        m9f.s(parcel, r);
-    }
+public final class z65 {
+    public HashSet a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public String e;
+    public Account f;
+    public String g;
+    public HashMap h;
+    public String i;
 }

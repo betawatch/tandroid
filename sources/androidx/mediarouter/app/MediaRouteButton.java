@@ -25,7 +25,7 @@ import android.view.ContextThemeWrapper;
 import android.view.View;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public class MediaRouteButton extends View {
     private static final String CHOOSER_FRAGMENT_TAG = "android.support.v7.mediarouter:MediaRouteChooserDialogFragment";
@@ -39,7 +39,7 @@ public class MediaRouteButton extends View {
     private final a mCallback;
     private boolean mCheatSheetEnabled;
     private int mConnectionState;
-    private j17 mDialogFactory;
+    private k17 mDialogFactory;
     boolean mIsFixedIcon;
     private int mLastConnectionState;
     private int mMinHeight;
@@ -47,8 +47,8 @@ public class MediaRouteButton extends View {
     private Drawable mRemoteIndicator;
     b mRemoteIndicatorLoader;
     private int mRemoteIndicatorResIdToLoad;
-    private final o27 mRouter;
-    private g27 mSelector;
+    private final p27 mRouter;
+    private h27 mSelector;
     static final SparseArray<Drawable.ConstantState> sRemoteIndicatorCache = new SparseArray<>(2);
     private static final int[] CHECKED_STATE_SET = {R.attr.state_checked};
     private static final int[] CHECKABLE_STATE_SET = {R.attr.state_checkable};
@@ -60,23 +60,23 @@ public class MediaRouteButton extends View {
     public MediaRouteButton(Context context, AttributeSet attributeSet, int i) {
         super(r7 != 0 ? new ContextThemeWrapper(r0, r7) : r0, attributeSet, i);
         Drawable.ConstantState constantState;
-        ContextThemeWrapper contextThemeWrapper = new ContextThemeWrapper(context, t4f.e(context));
-        int g = t4f.g(contextThemeWrapper, org.telegram.messenger.beta.R.attr.mediaRouteTheme);
-        this.mSelector = g27.c;
-        this.mDialogFactory = j17.a;
+        ContextThemeWrapper contextThemeWrapper = new ContextThemeWrapper(context, v4f.e(context));
+        int g = v4f.g(contextThemeWrapper, org.telegram.messenger.beta.R.attr.mediaRouteTheme);
+        this.mSelector = h27.c;
+        this.mDialogFactory = k17.a;
         Context context2 = getContext();
-        int[] iArr = xa9.a;
+        int[] iArr = ya9.a;
         TypedArray obtainStyledAttributes = context2.obtainStyledAttributes(attributeSet, iArr, i, 0);
-        rrc.k(this, context2, iArr, attributeSet, obtainStyledAttributes, i);
+        trc.k(this, context2, iArr, attributeSet, obtainStyledAttributes, i);
         if (isInEditMode()) {
             this.mRouter = null;
             this.mCallback = null;
-            this.mRemoteIndicator = e2e.a(context2, obtainStyledAttributes.getResourceId(3, 0));
+            this.mRemoteIndicator = g2e.a(context2, obtainStyledAttributes.getResourceId(3, 0));
             return;
         }
-        this.mRouter = o27.d(context2);
+        this.mRouter = p27.d(context2);
         this.mCallback = new a(this);
-        m27 f = o27.f();
+        n27 f = p27.f();
         int i2 = !f.d() ? f.i : 0;
         this.mConnectionState = i2;
         this.mLastConnectionState = i2;
@@ -117,10 +117,10 @@ public class MediaRouteButton extends View {
         return null;
     }
 
-    private hu4 getFragmentManager() {
+    private iu4 getFragmentManager() {
         Activity activity = getActivity();
-        if (activity instanceof gt4) {
-            return ((gt4) activity).t();
+        if (activity instanceof ht4) {
+            return ((ht4) activity).t();
         }
         return null;
     }
@@ -139,51 +139,51 @@ public class MediaRouteButton extends View {
     }
 
     private boolean showDialogForType(int i) {
-        hu4 fragmentManager = getFragmentManager();
+        iu4 fragmentManager = getFragmentManager();
         if (fragmentManager == null) {
-            prb.b("The activity must be a subclass of FragmentActivity");
+            trb.b("The activity must be a subclass of FragmentActivity");
             return false;
         }
         this.mRouter.getClass();
-        if (o27.f().d()) {
+        if (p27.f().d()) {
             if (fragmentManager.D(CHOOSER_FRAGMENT_TAG) != null) {
                 Log.w(TAG, "showDialog(): Route chooser dialog already showing!");
                 return false;
             }
             this.mDialogFactory.getClass();
-            u07 u07Var = new u07();
-            g27 g27Var = this.mSelector;
-            if (g27Var == null) {
-                gi6.j("selector must not be null");
+            v07 v07Var = new v07();
+            h27 h27Var = this.mSelector;
+            if (h27Var == null) {
+                hi6.j("selector must not be null");
                 return false;
             }
-            u07Var.Q();
-            if (!u07Var.D0.equals(g27Var)) {
-                u07Var.D0 = g27Var;
-                Bundle bundle = u07Var.f;
+            v07Var.Q();
+            if (!v07Var.D0.equals(h27Var)) {
+                v07Var.D0 = h27Var;
+                Bundle bundle = v07Var.f;
                 if (bundle == null) {
                     bundle = new Bundle();
                 }
-                bundle.putBundle("selector", g27Var.a);
-                u07Var.N(bundle);
-                dq dqVar = u07Var.C0;
+                bundle.putBundle("selector", h27Var.a);
+                v07Var.N(bundle);
+                dq dqVar = v07Var.C0;
                 if (dqVar != null) {
-                    if (u07Var.B0) {
-                        ((p17) dqVar).f(g27Var);
+                    if (v07Var.B0) {
+                        ((q17) dqVar).f(h27Var);
                     } else {
-                        ((t07) dqVar).h(g27Var);
+                        ((u07) dqVar).h(h27Var);
                     }
                 }
             }
             if (i == 2) {
-                if (u07Var.C0 != null) {
-                    prb.b("This must be called before creating dialog");
+                if (v07Var.C0 != null) {
+                    trb.b("This must be called before creating dialog");
                     return false;
                 }
-                u07Var.B0 = true;
+                v07Var.B0 = true;
             }
             te0 te0Var = new te0(fragmentManager);
-            te0Var.f(0, u07Var, CHOOSER_FRAGMENT_TAG);
+            te0Var.f(0, v07Var, CHOOSER_FRAGMENT_TAG);
             te0Var.e(true, true);
             return true;
         }
@@ -192,49 +192,49 @@ public class MediaRouteButton extends View {
             return false;
         }
         this.mDialogFactory.getClass();
-        g17 g17Var = new g17();
-        g27 g27Var2 = this.mSelector;
-        if (g27Var2 == null) {
-            gi6.j("selector must not be null");
+        h17 h17Var = new h17();
+        h27 h27Var2 = this.mSelector;
+        if (h27Var2 == null) {
+            hi6.j("selector must not be null");
             return false;
         }
-        g27 g27Var3 = g17Var.D0;
-        if (g27Var3 == null) {
-            Bundle bundle2 = g17Var.f;
+        h27 h27Var3 = h17Var.D0;
+        if (h27Var3 == null) {
+            Bundle bundle2 = h17Var.f;
             if (bundle2 != null) {
-                g27Var3 = g27.b(bundle2.getBundle("selector"));
-                g17Var.D0 = g27Var3;
+                h27Var3 = h27.b(bundle2.getBundle("selector"));
+                h17Var.D0 = h27Var3;
             }
-            g27 g27Var4 = g27Var3;
-            if (g27Var3 == null) {
-                g27Var3 = g27.c;
-                g17Var.D0 = g27Var3;
+            h27 h27Var4 = h27Var3;
+            if (h27Var3 == null) {
+                h27Var3 = h27.c;
+                h17Var.D0 = h27Var3;
             } else {
-                g27Var3 = g27Var4;
+                h27Var3 = h27Var4;
             }
         }
-        if (!g27Var3.equals(g27Var2)) {
-            g17Var.D0 = g27Var2;
-            Bundle bundle3 = g17Var.f;
+        if (!h27Var3.equals(h27Var2)) {
+            h17Var.D0 = h27Var2;
+            Bundle bundle3 = h17Var.f;
             if (bundle3 == null) {
                 bundle3 = new Bundle();
             }
-            bundle3.putBundle("selector", g27Var2.a);
-            g17Var.N(bundle3);
-            dq dqVar2 = g17Var.C0;
-            if (dqVar2 != null && g17Var.B0) {
-                ((a27) dqVar2).i(g27Var2);
+            bundle3.putBundle("selector", h27Var2.a);
+            h17Var.N(bundle3);
+            dq dqVar2 = h17Var.C0;
+            if (dqVar2 != null && h17Var.B0) {
+                ((b27) dqVar2).i(h27Var2);
             }
         }
         if (i == 2) {
-            if (g17Var.C0 != null) {
-                prb.b("This must be called before creating dialog");
+            if (h17Var.C0 != null) {
+                trb.b("This must be called before creating dialog");
                 return false;
             }
-            g17Var.B0 = true;
+            h17Var.B0 = true;
         }
         te0 te0Var2 = new te0(fragmentManager);
-        te0Var2.f(0, g17Var, CONTROLLER_FRAGMENT_TAG);
+        te0Var2.f(0, h17Var, CONTROLLER_FRAGMENT_TAG);
         te0Var2.e(true, true);
         return true;
     }
@@ -246,7 +246,7 @@ public class MediaRouteButton extends View {
         if (!this.mCheatSheetEnabled || TextUtils.isEmpty(string)) {
             string = null;
         }
-        qcf.a(this, string);
+        scf.a(this, string);
     }
 
     @Override // android.view.View
@@ -272,34 +272,34 @@ public class MediaRouteButton extends View {
 
     @Deprecated
     public void enableDynamicGroup() {
-        p27 p27Var;
+        q27 q27Var;
         this.mRouter.getClass();
-        o27.b();
-        q27 q27Var = o27.c().u;
-        if (q27Var == null) {
-            p27Var = new p27();
+        p27.b();
+        r27 r27Var = p27.c().u;
+        if (r27Var == null) {
+            q27Var = new q27();
         } else {
-            p27 p27Var2 = new p27();
-            Bundle bundle = q27Var.e;
-            p27Var2.a = q27Var.a;
-            p27Var2.c = q27Var.c;
-            p27Var2.d = q27Var.d;
-            p27Var2.b = q27Var.b;
-            p27Var2.e = bundle == null ? null : new Bundle(bundle);
-            p27Var = p27Var2;
+            q27 q27Var2 = new q27();
+            Bundle bundle = r27Var.e;
+            q27Var2.a = r27Var.a;
+            q27Var2.c = r27Var.c;
+            q27Var2.d = r27Var.d;
+            q27Var2.b = r27Var.b;
+            q27Var2.e = bundle == null ? null : new Bundle(bundle);
+            q27Var = q27Var2;
         }
-        p27Var.a = (byte) 2;
-        o27 o27Var = this.mRouter;
-        q27 q27Var2 = new q27(p27Var);
-        o27Var.getClass();
-        o27.i(q27Var2);
+        q27Var.a = (byte) 2;
+        p27 p27Var = this.mRouter;
+        r27 r27Var2 = new r27(q27Var);
+        p27Var.getClass();
+        p27.i(r27Var2);
     }
 
-    public j17 getDialogFactory() {
+    public k17 getDialogFactory() {
         return this.mDialogFactory;
     }
 
-    public g27 getRouteSelector() {
+    public h27 getRouteSelector() {
         return this.mSelector;
     }
 
@@ -417,7 +417,7 @@ public class MediaRouteButton extends View {
 
     public void refreshRoute() {
         this.mRouter.getClass();
-        m27 f = o27.f();
+        n27 f = p27.f();
         int i = !f.d() ? f.i : 0;
         if (this.mConnectionState != i) {
             this.mConnectionState = i;
@@ -436,11 +436,11 @@ public class MediaRouteButton extends View {
         }
     }
 
-    public void setDialogFactory(j17 j17Var) {
-        if (j17Var != null) {
-            this.mDialogFactory = j17Var;
+    public void setDialogFactory(k17 k17Var) {
+        if (k17Var != null) {
+            this.mDialogFactory = k17Var;
         } else {
-            gi6.j("factory must not be null");
+            hi6.j("factory must not be null");
         }
     }
 
@@ -472,23 +472,23 @@ public class MediaRouteButton extends View {
         refreshDrawableState();
     }
 
-    public void setRouteSelector(g27 g27Var) {
-        if (g27Var == null) {
-            gi6.j("selector must not be null");
+    public void setRouteSelector(h27 h27Var) {
+        if (h27Var == null) {
+            hi6.j("selector must not be null");
             return;
         }
-        if (this.mSelector.equals(g27Var)) {
+        if (this.mSelector.equals(h27Var)) {
             return;
         }
         if (this.mAttachedToWindow) {
             if (!this.mSelector.d()) {
                 this.mRouter.h(this.mCallback);
             }
-            if (!g27Var.d()) {
-                this.mRouter.a(g27Var, this.mCallback, 0);
+            if (!h27Var.d()) {
+                this.mRouter.a(h27Var, this.mCallback, 0);
             }
         }
-        this.mSelector = g27Var;
+        this.mSelector = h27Var;
         refreshRoute();
     }
 
@@ -503,7 +503,7 @@ public class MediaRouteButton extends View {
 
     /* JADX WARN: Code restructure failed: missing block: B:65:0x0091, code lost:
     
-        if (yaf.a(r3) != false) goto L34;
+        if (abf.a(r3) != false) goto L34;
      */
     /* JADX WARN: Removed duplicated region for block: B:20:0x009f A[RETURN] */
     /* JADX WARN: Removed duplicated region for block: B:21:0x00a0  */
@@ -518,20 +518,20 @@ public class MediaRouteButton extends View {
             return false;
         }
         this.mRouter.getClass();
-        o27.b();
-        q27 q27Var = o27.c().u;
-        if (q27Var == null) {
+        p27.b();
+        r27 r27Var = p27.c().u;
+        if (r27Var == null) {
             return showDialogForType(1);
         }
-        if (q27Var.c) {
-            if (o27.c == null ? false : o27.c().f()) {
+        if (r27Var.c) {
+            if (p27.c == null ? false : p27.c().f()) {
                 Context context = getContext();
                 int i = Build.VERSION.SDK_INT;
                 if (i >= 34) {
                     if (i >= 30) {
-                        MediaRouter2 a2 = arb.a(context);
+                        MediaRouter2 a2 = erb.a(context);
                         if (i >= 34) {
-                            a = brb.a(a2);
+                            a = frb.a(a2);
                             if (a) {
                                 return true;
                             }
@@ -540,7 +540,7 @@ public class MediaRouteButton extends View {
                                 Iterator<ResolveInfo> it = context.getPackageManager().queryIntentActivities(putExtra, 0).iterator();
                                 while (it.hasNext()) {
                                     ActivityInfo activityInfo = it.next().activityInfo;
-                                    if (activityInfo != null && (applicationInfo2 = activityInfo.applicationInfo) != null && (applicationInfo2.flags & rv7.M1) != 0) {
+                                    if (activityInfo != null && (applicationInfo2 = activityInfo.applicationInfo) != null && (applicationInfo2.flags & sv7.M1) != 0) {
                                         context.startActivity(putExtra);
                                         return true;
                                     }
@@ -557,7 +557,7 @@ public class MediaRouteButton extends View {
                     while (true) {
                         if (it2.hasNext()) {
                             ActivityInfo activityInfo2 = it2.next().activityInfo;
-                            if (activityInfo2 != null && (applicationInfo = activityInfo2.applicationInfo) != null && (applicationInfo.flags & rv7.M1) != 0) {
+                            if (activityInfo2 != null && (applicationInfo = activityInfo2.applicationInfo) != null && (applicationInfo.flags & sv7.M1) != 0) {
                                 context.sendBroadcast(putExtra2);
                                 break;
                             }
@@ -568,7 +568,7 @@ public class MediaRouteButton extends View {
                     }
                 } else {
                     if (i == 30) {
-                        a = yaf.a(context);
+                        a = abf.a(context);
                         if (a) {
                         }
                     }
@@ -578,7 +578,7 @@ public class MediaRouteButton extends View {
                 }
             }
         }
-        return showDialogForType(q27Var.a);
+        return showDialogForType(r27Var.a);
     }
 
     @Override // android.view.View

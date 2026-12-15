@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzen extends zpb implements gw4 {
+final class zzen extends dqb implements hw4 {
     int zza;
     final /* synthetic */ zzeq zzb;
     final /* synthetic */ RecaptchaAction zzc;
@@ -23,18 +23,18 @@ final class zzen extends zpb implements gw4 {
         return new zzen(this.zzb, this.zzc, this.zzd, qz2Var);
     }
 
-    @Override // gw4
+    @Override // hw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzen) create((l03) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((zzen) create((l03) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
         Object zze;
         int i = this.zza;
-        a9f.b(obj);
+        c9f.b(obj);
         if (i != 0) {
-            zze = ((cn9) obj).a;
+            zze = ((dn9) obj).a;
         } else {
             zzeq zzeqVar = this.zzb;
             RecaptchaAction recaptchaAction = this.zzc;
@@ -46,7 +46,7 @@ final class zzen extends zpb implements gw4 {
                 return m03Var;
             }
         }
-        a9f.b(zze);
+        c9f.b(zze);
         return zze;
     }
 }

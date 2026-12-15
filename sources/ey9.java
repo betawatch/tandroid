@@ -1,24 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class ey9 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public final char d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public enum ey9 {
+    b(480),
+    c(360);
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [char, int] */
-    public ey9(int i, long j, long j2, long j3, boolean z, boolean z2, boolean z3) {
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    ey9(int i) {
         this.a = i;
-        this.b = j;
-        this.c = j2;
-        this.d = (int) j3;
-        this.e = z;
-        this.f = z2;
-        this.g = z3;
     }
 }

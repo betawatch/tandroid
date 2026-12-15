@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class c7f implements fz7 {
-    public static final c7f a = new c7f();
+import j$.util.Objects;
 
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public abstract class c7f {
+    public static boolean a(sf8 sf8Var, sf8 sf8Var2) {
+        if (sf8Var == null) {
+            if (sf8Var2 == null) {
+                return true;
+            }
+        } else if (sf8Var2 != null) {
+            String str = sf8Var.d;
+            String str2 = sf8Var2.d;
+            return (str == null && str2 == null) ? Objects.equals(Objects.toString(sf8Var.a), Objects.toString(sf8Var2.a)) && Objects.equals(sf8Var.c, sf8Var2.c) && Boolean.valueOf(sf8Var.e).equals(Boolean.valueOf(sf8Var2.e)) && Boolean.valueOf(sf8Var.f).equals(Boolean.valueOf(sf8Var2.f)) : Objects.equals(str, str2);
+        }
+        return false;
     }
 
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static int b(sf8 sf8Var) {
+        if (sf8Var == null) {
+            return 0;
         }
-        throw null;
+        String str = sf8Var.d;
+        return str != null ? str.hashCode() : Objects.hash(sf8Var.a, sf8Var.c, Boolean.valueOf(sf8Var.e), Boolean.valueOf(sf8Var.f));
     }
 }

@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzd extends zpb implements gw4 {
+final class zzd extends dqb implements hw4 {
     int zza;
     final /* synthetic */ zzg zzb;
     final /* synthetic */ long zzc;
@@ -24,9 +24,9 @@ final class zzd extends zpb implements gw4 {
         return zzdVar;
     }
 
-    @Override // gw4
+    @Override // hw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzd) create((zzgr) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((zzd) create((zzgr) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:23:0x003e, code lost:
@@ -43,7 +43,7 @@ final class zzd extends zpb implements gw4 {
     */
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        mjc mjcVar = mjc.a;
+        ojc ojcVar = ojc.a;
         m03 m03Var = m03.a;
         try {
         } catch (Exception e) {
@@ -53,24 +53,24 @@ final class zzd extends zpb implements gw4 {
             obj = zzgVar.zzf(e, this);
         }
         if (i == 0) {
-            a9f.b(obj);
+            c9f.b(obj);
             zzgr zzgrVar = (zzgr) this.zze;
             zzg zzgVar2 = this.zzb;
             if (zzgVar2.zzi()) {
-                return mjcVar;
+                return ojcVar;
             }
             long j = this.zzc;
             zzc zzcVar = new zzc(zzgrVar, zzgVar2, this.zzd, null);
             this.zza = 1;
-            obj = qbf.a(j, zzcVar, this);
+            obj = sbf.a(j, zzcVar, this);
         } else {
             if (i != 1) {
                 if (i != 2) {
                     zzcg zzcgVar = (zzcg) this.zze;
-                    a9f.b(obj);
+                    c9f.b(obj);
                     throw zzcgVar;
                 }
-                a9f.b(obj);
+                c9f.b(obj);
                 zzg zzgVar3 = this.zzb;
                 zzcg zzcgVar2 = (zzcg) obj;
                 this.zze = zzcgVar2;
@@ -80,10 +80,10 @@ final class zzd extends zpb implements gw4 {
                 }
                 return m03Var;
             }
-            a9f.b(obj);
+            c9f.b(obj);
         }
-        a9f.b(((cn9) obj).a);
+        c9f.b(((dn9) obj).a);
         this.zzb.zza = true;
-        return mjcVar;
+        return ojcVar;
     }
 }

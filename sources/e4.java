@@ -3,31 +3,31 @@
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class e4 extends cr4 implements Runnable {
-    public ne6 n;
+public final class e4 extends dr4 implements Runnable {
+    public oe6 n;
     public Object r;
 
-    public static e4 o(ne6 ne6Var, cw4 cw4Var) {
+    public static e4 o(oe6 oe6Var, dw4 dw4Var) {
         e4 e4Var = new e4();
-        ne6Var.getClass();
-        e4Var.n = ne6Var;
-        e4Var.r = cw4Var;
-        ne6Var.b(e4Var, lr3.a);
+        oe6Var.getClass();
+        e4Var.n = oe6Var;
+        e4Var.r = dw4Var;
+        oe6Var.b(e4Var, mr3.a);
         return e4Var;
     }
 
     @Override // u2
     public final void d() {
-        ne6 ne6Var = this.n;
+        oe6 oe6Var = this.n;
         boolean z = false;
-        if ((ne6Var != null) & (this.a instanceof i2)) {
+        if ((oe6Var != null) & (this.a instanceof i2)) {
             Object obj = this.a;
             if ((obj instanceof i2) && ((i2) obj).a) {
                 z = true;
             }
-            ne6Var.cancel(z);
+            oe6Var.cancel(z);
         }
         this.n = null;
         this.r = null;
@@ -36,11 +36,11 @@ public final class e4 extends cr4 implements Runnable {
     @Override // u2
     public final String j() {
         String str;
-        ne6 ne6Var = this.n;
+        oe6 oe6Var = this.n;
         Object obj = this.r;
         String j = super.j();
-        if (ne6Var != null) {
-            str = "inputFuture=[" + ne6Var + "], ";
+        if (oe6Var != null) {
+            str = "inputFuture=[" + oe6Var + "], ";
         } else {
             str = "";
         }
@@ -55,19 +55,19 @@ public final class e4 extends cr4 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        ne6 ne6Var = this.n;
+        oe6 oe6Var = this.n;
         Object obj = this.r;
-        if (((this.a instanceof i2) | (ne6Var == null)) || (obj == null)) {
+        if (((this.a instanceof i2) | (oe6Var == null)) || (obj == null)) {
             return;
         }
         this.n = null;
-        if (ne6Var.isCancelled()) {
-            n(ne6Var);
+        if (oe6Var.isCancelled()) {
+            n(oe6Var);
             return;
         }
         try {
             try {
-                Object apply = ((cw4) obj).apply(nye.a(ne6Var));
+                Object apply = ((dw4) obj).apply(pye.a(oe6Var));
                 this.r = null;
                 l(apply);
             } catch (Throwable th) {

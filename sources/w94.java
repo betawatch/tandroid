@@ -1,17 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class w94 {
-    public final int a;
-    public final int b;
+    public final ArrayList a;
+    public final aua b;
     public final int c;
-    public final zta d;
+    public final long d;
 
-    public w94(int i, int i2, int i3, zta ztaVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = ztaVar;
+    public w94(ArrayList arrayList, aua auaVar, int i, long j) {
+        this.a = arrayList;
+        this.b = auaVar;
+        this.c = i;
+        this.d = j;
     }
 }

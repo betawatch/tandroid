@@ -22,9 +22,9 @@ import java.util.ArrayList;
 import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.OnDismissListener {
+public final class te1 extends v87 implements View.OnKeyListener, PopupWindow.OnDismissListener {
     public View E;
     public View F;
     public int G;
@@ -33,9 +33,9 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
     public int J;
     public int K;
     public boolean M;
-    public d97 N;
+    public e97 N;
     public ViewTreeObserver O;
-    public v87 P;
+    public w87 P;
     public boolean Q;
     public final Context b;
     public final int c;
@@ -46,7 +46,7 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
     public final ArrayList n = new ArrayList();
     public final uq r = new uq(this, 2);
     public final id s = new id(this, 5);
-    public final yv9 w = new yv9((Object) this, (byte) 16);
+    public final zv9 w = new zv9((Object) this, (byte) 16);
     public int x = 0;
     public int y = 0;
     public boolean L = false;
@@ -56,21 +56,21 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
         this.E = view;
         this.d = i;
         this.e = z;
-        WeakHashMap weakHashMap = rrc.a;
+        WeakHashMap weakHashMap = trc.a;
         this.G = view.getLayoutDirection() != 1 ? 1 : 0;
         Resources resources = context.getResources();
         this.c = Math.max(resources.getDisplayMetrics().widthPixels / 2, resources.getDimensionPixelSize(R.dimen.abc_config_prefDialogWidth));
         this.f = new Handler();
     }
 
-    @Override // yta
+    @Override // zta
     public final boolean a() {
         ArrayList arrayList = this.n;
         return arrayList.size() > 0 && ((se1) arrayList.get(0)).a.P.isShowing();
     }
 
-    @Override // e97
-    public final boolean b(bob bobVar) {
+    @Override // f97
+    public final boolean b(eob eobVar) {
         ArrayList arrayList = this.n;
         int size = arrayList.size();
         int i = 0;
@@ -78,29 +78,29 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
             Object obj = arrayList.get(i);
             i++;
             se1 se1Var = (se1) obj;
-            if (bobVar == se1Var.b) {
+            if (eobVar == se1Var.b) {
                 se1Var.a.c.requestFocus();
                 return true;
             }
         }
-        if (!bobVar.hasVisibleItems()) {
+        if (!eobVar.hasVisibleItems()) {
             return false;
         }
-        l(bobVar);
-        d97 d97Var = this.N;
-        if (d97Var != null) {
-            d97Var.I(bobVar);
+        l(eobVar);
+        e97 e97Var = this.N;
+        if (e97Var != null) {
+            e97Var.I(eobVar);
         }
         return true;
     }
 
-    @Override // e97
+    @Override // f97
     public final boolean c() {
         return false;
     }
 
-    @Override // yta
-    public final uu3 d() {
+    @Override // zta
+    public final vu3 d() {
         ArrayList arrayList = this.n;
         if (arrayList.isEmpty()) {
             return null;
@@ -108,7 +108,7 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
         return ((se1) o40.h(1, arrayList)).a.c;
     }
 
-    @Override // yta
+    @Override // zta
     public final void dismiss() {
         ArrayList arrayList = this.n;
         int size = arrayList.size();
@@ -123,8 +123,8 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
         }
     }
 
-    @Override // e97
-    public final void e(k87 k87Var, boolean z) {
+    @Override // f97
+    public final void e(l87 l87Var, boolean z) {
         ArrayList arrayList = this.n;
         int size = arrayList.size();
         int i = 0;
@@ -132,7 +132,7 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
             if (i >= size) {
                 i = -1;
                 break;
-            } else if (k87Var == ((se1) arrayList.get(i)).b) {
+            } else if (l87Var == ((se1) arrayList.get(i)).b) {
                 break;
             } else {
                 i++;
@@ -144,21 +144,21 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
                 ((se1) arrayList.get(i2)).b.c(false);
             }
             se1 se1Var = (se1) arrayList.remove(i);
-            k87 k87Var2 = se1Var.b;
-            c97 c97Var = se1Var.a;
-            nq nqVar = c97Var.P;
-            k87Var2.r(this);
+            l87 l87Var2 = se1Var.b;
+            d97 d97Var = se1Var.a;
+            nq nqVar = d97Var.P;
+            l87Var2.r(this);
             if (this.Q) {
-                y87.b(nqVar, null);
+                z87.b(nqVar, null);
                 nqVar.setAnimationStyle(0);
             }
-            c97Var.dismiss();
+            d97Var.dismiss();
             int size2 = arrayList.size();
             if (size2 > 0) {
                 this.G = ((se1) arrayList.get(size2 - 1)).c;
             } else {
                 View view = this.E;
-                WeakHashMap weakHashMap = rrc.a;
+                WeakHashMap weakHashMap = trc.a;
                 this.G = view.getLayoutDirection() == 1 ? 0 : 1;
             }
             if (size2 != 0) {
@@ -169,9 +169,9 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
                 return;
             }
             dismiss();
-            d97 d97Var = this.N;
-            if (d97Var != null) {
-                d97Var.e(k87Var, true);
+            e97 e97Var = this.N;
+            if (e97Var != null) {
+                e97Var.e(l87Var, true);
             }
             ViewTreeObserver viewTreeObserver = this.O;
             if (viewTreeObserver != null) {
@@ -185,7 +185,7 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
         }
     }
 
-    @Override // yta
+    @Override // zta
     public final void f() {
         if (a()) {
             return;
@@ -196,7 +196,7 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            u((k87) obj);
+            u((l87) obj);
         }
         arrayList.clear();
         View view = this.E;
@@ -212,12 +212,12 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
         }
     }
 
-    @Override // e97
-    public final void h(d97 d97Var) {
-        this.N = d97Var;
+    @Override // f97
+    public final void h(e97 e97Var) {
+        this.N = e97Var;
     }
 
-    @Override // e97
+    @Override // f97
     public final void j() {
         ArrayList arrayList = this.n;
         int size = arrayList.size();
@@ -229,31 +229,31 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
             if (adapter instanceof HeaderViewListAdapter) {
                 adapter = ((HeaderViewListAdapter) adapter).getWrappedAdapter();
             }
-            ((h87) adapter).notifyDataSetChanged();
+            ((i87) adapter).notifyDataSetChanged();
         }
     }
 
-    @Override // u87
-    public final void l(k87 k87Var) {
-        k87Var.b(this, this.b);
+    @Override // v87
+    public final void l(l87 l87Var) {
+        l87Var.b(this, this.b);
         if (a()) {
-            u(k87Var);
+            u(l87Var);
         } else {
-            this.h.add(k87Var);
+            this.h.add(l87Var);
         }
     }
 
-    @Override // u87
+    @Override // v87
     public final void n(View view) {
         if (this.E != view) {
             this.E = view;
             int i = this.x;
-            WeakHashMap weakHashMap = rrc.a;
+            WeakHashMap weakHashMap = trc.a;
             this.y = Gravity.getAbsoluteGravity(i, view.getLayoutDirection());
         }
     }
 
-    @Override // u87
+    @Override // v87
     public final void o(boolean z) {
         this.L = z;
     }
@@ -290,33 +290,33 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
         return true;
     }
 
-    @Override // u87
+    @Override // v87
     public final void p(int i) {
         if (this.x != i) {
             this.x = i;
             View view = this.E;
-            WeakHashMap weakHashMap = rrc.a;
+            WeakHashMap weakHashMap = trc.a;
             this.y = Gravity.getAbsoluteGravity(i, view.getLayoutDirection());
         }
     }
 
-    @Override // u87
+    @Override // v87
     public final void q(int i) {
         this.H = true;
         this.J = i;
     }
 
-    @Override // u87
+    @Override // v87
     public final void r(PopupWindow.OnDismissListener onDismissListener) {
-        this.P = (v87) onDismissListener;
+        this.P = (w87) onDismissListener;
     }
 
-    @Override // u87
+    @Override // v87
     public final void s(boolean z) {
         this.M = z;
     }
 
-    @Override // u87
+    @Override // v87
     public final void t(int i) {
         this.I = true;
         this.K = i;
@@ -338,7 +338,7 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void u(k87 k87Var) {
+    public final void u(l87 l87Var) {
         boolean z;
         boolean z2;
         View view;
@@ -348,58 +348,58 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
         int i3;
         int width;
         MenuItem menuItem;
-        h87 h87Var;
+        i87 i87Var;
         int i4;
         int firstVisiblePosition;
         Context context = this.b;
         ?? from = LayoutInflater.from(context);
-        h87 h87Var2 = new h87(k87Var, from, this.e, R.layout.abc_cascading_menu_item_layout);
+        i87 i87Var2 = new i87(l87Var, from, this.e, R.layout.abc_cascading_menu_item_layout);
         if (!a() && this.L) {
-            h87Var2.c = true;
+            i87Var2.c = true;
         } else if (a()) {
-            int size = k87Var.f.size();
+            int size = l87Var.f.size();
             int i5 = 0;
             while (true) {
                 if (i5 >= size) {
                     z = false;
                     break;
                 }
-                MenuItem item = k87Var.getItem(i5);
+                MenuItem item = l87Var.getItem(i5);
                 if (item.isVisible() && item.getIcon() != null) {
                     z = true;
                     break;
                 }
                 i5++;
             }
-            h87Var2.c = z;
+            i87Var2.c = z;
         }
-        int m = u87.m(h87Var2, context, this.c);
-        c97 c97Var = new c97(context, null, this.d);
-        c97Var.T = this.w;
-        c97Var.G = this;
-        nq nqVar = c97Var.P;
+        int m = v87.m(i87Var2, context, this.c);
+        d97 d97Var = new d97(context, null, this.d);
+        d97Var.T = this.w;
+        d97Var.G = this;
+        nq nqVar = d97Var.P;
         nqVar.setOnDismissListener(this);
-        c97Var.F = this.E;
-        c97Var.x = this.y;
-        c97Var.O = true;
+        d97Var.F = this.E;
+        d97Var.x = this.y;
+        d97Var.O = true;
         nqVar.setFocusable(true);
         nqVar.setInputMethodMode(2);
-        c97Var.o(h87Var2);
-        c97Var.q(m);
-        c97Var.x = this.y;
+        d97Var.o(i87Var2);
+        d97Var.q(m);
+        d97Var.x = this.y;
         ArrayList arrayList = this.n;
         if (arrayList.size() > 0) {
             se1Var = (se1) o40.h(1, arrayList);
-            k87 k87Var2 = se1Var.b;
-            int size2 = k87Var2.f.size();
+            l87 l87Var2 = se1Var.b;
+            int size2 = l87Var2.f.size();
             int i6 = 0;
             while (true) {
                 if (i6 >= size2) {
                     menuItem = null;
                     break;
                 }
-                menuItem = k87Var2.getItem(i6);
-                if (menuItem.hasSubMenu() && k87Var == menuItem.getSubMenu()) {
+                menuItem = l87Var2.getItem(i6);
+                if (menuItem.hasSubMenu() && l87Var == menuItem.getSubMenu()) {
                     break;
                 } else {
                     i6++;
@@ -409,17 +409,17 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
                 view = null;
                 z2 = 0;
             } else {
-                uu3 uu3Var = se1Var.a.c;
-                ListAdapter adapter = uu3Var.getAdapter();
+                vu3 vu3Var = se1Var.a.c;
+                ListAdapter adapter = vu3Var.getAdapter();
                 if (adapter instanceof HeaderViewListAdapter) {
                     HeaderViewListAdapter headerViewListAdapter = (HeaderViewListAdapter) adapter;
                     i4 = headerViewListAdapter.getHeadersCount();
-                    h87Var = (h87) headerViewListAdapter.getWrappedAdapter();
+                    i87Var = (i87) headerViewListAdapter.getWrappedAdapter();
                 } else {
-                    h87Var = (h87) adapter;
+                    i87Var = (i87) adapter;
                     i4 = 0;
                 }
-                int count = h87Var.getCount();
+                int count = i87Var.getCount();
                 int i7 = 0;
                 z2 = 0;
                 z2 = 0;
@@ -427,13 +427,13 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
                     if (i7 >= count) {
                         i7 = -1;
                         break;
-                    } else if (menuItem == h87Var.getItem(i7)) {
+                    } else if (menuItem == i87Var.getItem(i7)) {
                         break;
                     } else {
                         i7++;
                     }
                 }
-                view = (i7 == -1 || (firstVisiblePosition = (i7 + i4) - uu3Var.getFirstVisiblePosition()) < 0 || firstVisiblePosition >= uu3Var.getChildCount()) ? null : uu3Var.getChildAt(firstVisiblePosition);
+                view = (i7 == -1 || (firstVisiblePosition = (i7 + i4) - vu3Var.getFirstVisiblePosition()) < 0 || firstVisiblePosition >= vu3Var.getChildCount()) ? null : vu3Var.getChildAt(firstVisiblePosition);
             }
         } else {
             z2 = 0;
@@ -442,7 +442,7 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
         }
         if (view != null) {
             if (Build.VERSION.SDK_INT <= 28) {
-                Method method = c97.U;
+                Method method = d97.U;
                 if (method != null) {
                     try {
                         Object[] objArr = new Object[1];
@@ -453,21 +453,21 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
                     }
                 }
             } else {
-                z87.a(nqVar, z2);
+                a97.a(nqVar, z2);
             }
-            y87.a(nqVar, null);
-            uu3 uu3Var2 = ((se1) arrayList.get(arrayList.size() - 1)).a.c;
+            z87.a(nqVar, null);
+            vu3 vu3Var2 = ((se1) arrayList.get(arrayList.size() - 1)).a.c;
             int[] iArr = new int[2];
-            uu3Var2.getLocationOnScreen(iArr);
+            vu3Var2.getLocationOnScreen(iArr);
             Rect rect = new Rect();
             this.F.getWindowVisibleDisplayFrame(rect);
             if (this.G == 1) {
-                if (uu3Var2.getWidth() + iArr[0] + m > rect.right) {
+                if (vu3Var2.getWidth() + iArr[0] + m > rect.right) {
                     i = 0;
                     boolean z3 = i != 1;
                     this.G = i;
                     if (Build.VERSION.SDK_INT < 26) {
-                        c97Var.F = view;
+                        d97Var.F = view;
                         i2 = 0;
                         i3 = 0;
                     } else {
@@ -486,29 +486,29 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
                     if ((this.y & 5) == 5) {
                         if (z3) {
                             width = i3 + view.getWidth();
-                            c97Var.f = width;
-                            c97Var.w = true;
-                            c97Var.s = true;
-                            c97Var.k(i2);
+                            d97Var.f = width;
+                            d97Var.w = true;
+                            d97Var.s = true;
+                            d97Var.k(i2);
                         }
                         width = i3 - m;
-                        c97Var.f = width;
-                        c97Var.w = true;
-                        c97Var.s = true;
-                        c97Var.k(i2);
+                        d97Var.f = width;
+                        d97Var.w = true;
+                        d97Var.s = true;
+                        d97Var.k(i2);
                     } else if (z3) {
                         width = i3 + m;
-                        c97Var.f = width;
-                        c97Var.w = true;
-                        c97Var.s = true;
-                        c97Var.k(i2);
+                        d97Var.f = width;
+                        d97Var.w = true;
+                        d97Var.s = true;
+                        d97Var.k(i2);
                     } else {
                         m = view.getWidth();
                         width = i3 - m;
-                        c97Var.f = width;
-                        c97Var.w = true;
-                        c97Var.s = true;
-                        c97Var.k(i2);
+                        d97Var.f = width;
+                        d97Var.w = true;
+                        d97Var.s = true;
+                        d97Var.k(i2);
                     }
                 }
                 i = 1;
@@ -541,25 +541,25 @@ public final class te1 extends u87 implements View.OnKeyListener, PopupWindow.On
             }
         } else {
             if (this.H) {
-                c97Var.f = this.J;
+                d97Var.f = this.J;
             }
             if (this.I) {
-                c97Var.k(this.K);
+                d97Var.k(this.K);
             }
             Rect rect2 = this.a;
-            c97Var.N = rect2 != null ? new Rect(rect2) : null;
+            d97Var.N = rect2 != null ? new Rect(rect2) : null;
         }
-        arrayList.add(new se1(c97Var, k87Var, this.G));
-        c97Var.f();
-        uu3 uu3Var3 = c97Var.c;
-        uu3Var3.setOnKeyListener(this);
-        if (se1Var == null && this.M && k87Var.m != null) {
-            FrameLayout frameLayout = (FrameLayout) from.inflate(R.layout.abc_popup_menu_header_item_layout, uu3Var3, false);
+        arrayList.add(new se1(d97Var, l87Var, this.G));
+        d97Var.f();
+        vu3 vu3Var3 = d97Var.c;
+        vu3Var3.setOnKeyListener(this);
+        if (se1Var == null && this.M && l87Var.m != null) {
+            FrameLayout frameLayout = (FrameLayout) from.inflate(R.layout.abc_popup_menu_header_item_layout, vu3Var3, false);
             TextView textView = (TextView) frameLayout.findViewById(android.R.id.title);
             frameLayout.setEnabled(false);
-            textView.setText(k87Var.m);
-            uu3Var3.addHeaderView(frameLayout, null, false);
-            c97Var.f();
+            textView.setText(l87Var.m);
+            vu3Var3.addHeaderView(frameLayout, null, false);
+            d97Var.f();
         }
     }
 }

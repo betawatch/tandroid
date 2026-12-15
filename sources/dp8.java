@@ -1,28 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.media.metrics.LogSessionId;
+import android.os.Build;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class dp8 {
-    public static final String a;
-    public static final String b;
+    public static final dp8 c;
+    public final String a;
+    public final cp8 b;
 
     static {
-        String str = nmc.a;
-        a = "0";
-        b = "1";
+        new dp8("");
+        c = new dp8("preload");
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof dp8) {
-            throw null;
-        }
-        return false;
+    public dp8(String str) {
+        this.a = str;
+        this.b = Build.VERSION.SDK_INT >= 31 ? new cp8() : null;
     }
 
-    public final int hashCode() {
-        throw null;
+    public final synchronized LogSessionId a() {
+        cp8 cp8Var;
+        cp8Var = this.b;
+        cp8Var.getClass();
+        return cp8Var.a;
     }
 }

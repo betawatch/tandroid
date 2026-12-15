@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class y60 implements fz7 {
+public final class y60 implements gz7 {
     public static final y60 a = new y60();
-    public static final re4 b = re4.c("networkType");
-    public static final re4 c = re4.c("mobileSubtype");
+    public static final se4 b = se4.c("networkType");
+    public static final se4 c = se4.c("mobileSubtype");
 
-    @Override // l64
+    @Override // m64
     public final void a(Object obj, Object obj2) {
-        ur7 ur7Var = (ur7) obj;
-        gz7 gz7Var = (gz7) obj2;
-        gz7Var.a(b, ((ob0) ur7Var).a);
-        gz7Var.a(c, ((ob0) ur7Var).b);
+        vr7 vr7Var = (vr7) obj;
+        hz7 hz7Var = (hz7) obj2;
+        hz7Var.a(b, ((ob0) vr7Var).a);
+        hz7Var.a(c, ((ob0) vr7Var).b);
     }
 }

@@ -1,51 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.util.ListIterator;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class vjd extends wjd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ wjd w;
+public final class vjd extends dkc implements ListIterator {
+    public final int b;
+    public int c;
+    public final yjd d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vjd(wjd wjdVar, int i, int i2) {
-        super((byte) 1);
-        this.w = wjdVar;
-        this.r = i;
-        this.s = i2;
+    public vjd(yjd yjdVar, int i) {
+        super((byte) 2);
+        int size = yjdVar.size();
+        if (i < 0 || i > size) {
+            wu3.g(fff.c(i, size, "index"));
+            throw null;
+        }
+        this.b = size;
+        this.c = i;
+        this.d = yjdVar;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        dff.a(i, this.s);
-        return this.w.get(i + this.r);
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
-    @Override // afd
-    public final int m() {
-        return this.w.n() + this.r + this.s;
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // afd
-    public final int n() {
-        return this.w.n() + this.r;
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
     }
 
-    @Override // afd
-    public final Object[] o() {
-        return this.w.o();
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            h95.p();
+            return null;
+        }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
     }
 
-    @Override // wjd, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final wjd subList(int i, int i2) {
-        dff.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            h95.p();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

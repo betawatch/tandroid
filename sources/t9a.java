@@ -1,25 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class t9a extends wt8 {
-    public final /* synthetic */ u9a N;
+public final class t9a extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v9a b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t9a(u9a u9aVar, Context context) {
-        super(2, null, context);
-        this.N = u9aVar;
+    public /* synthetic */ t9a(v9a v9aVar, byte b) {
+        this.a = b;
+        this.b = v9aVar;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        u9a u9aVar = this.N;
-        if (u9aVar.getParent() instanceof View) {
-            ((View) u9aVar.getParent()).invalidate();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        v9a v9aVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                v9aVar.J = null;
+                break;
+            case 1:
+                super.onAnimationEnd(animator);
+                v9aVar.J = null;
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                v9aVar.O = 0.0f;
+                v9aVar.J = null;
+                v9aVar.N = false;
+                v9aVar.d(true, false);
+                break;
         }
     }
 }

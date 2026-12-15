@@ -15,19 +15,19 @@ import java.nio.channels.FileChannel;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public class HttpGetFileTask extends AsyncTask<String, Void, File> {
-    private xmc doneCallback;
+    private zmc doneCallback;
     private Exception exception;
     private File file;
     private long max_size = -1;
     private String overrideExt;
-    private xmc progressCallback;
+    private zmc progressCallback;
 
-    public HttpGetFileTask(xmc xmcVar, xmc xmcVar2) {
-        this.doneCallback = xmcVar;
-        this.progressCallback = xmcVar2;
+    public HttpGetFileTask(zmc zmcVar, zmc zmcVar2) {
+        this.doneCallback = zmcVar;
+        this.progressCallback = zmcVar2;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -119,7 +119,7 @@ public class HttpGetFileTask extends AsyncTask<String, Void, File> {
                 if (i3 != 0) {
                     r0 = i3;
                     if (responseCode2 != 206) {
-                        bg4.b("failed to resume, server doesn't support partial content. downloading from the beginning");
+                        cg4.b("failed to resume, server doesn't support partial content. downloading from the beginning");
                         try {
                             File file = this.file;
                             if (file != null) {
@@ -138,10 +138,10 @@ public class HttpGetFileTask extends AsyncTask<String, Void, File> {
                             j = 0;
                             if (e instanceof ProtocolException) {
                                 this.exception = e;
-                                bg4.g(e, true);
+                                cg4.g(e, true);
                                 return r19;
                             }
-                            bg4.b("got unexpected end of stream, lets try to resume");
+                            cg4.b("got unexpected end of stream, lets try to resume");
                             i2++;
                             str = r17;
                             i = 0;
@@ -164,7 +164,7 @@ public class HttpGetFileTask extends AsyncTask<String, Void, File> {
                     if (str2 == null) {
                         str2 = MimeTypeMap.getSingleton().getExtensionFromMimeType(httpURLConnection.getContentType());
                     }
-                    this.file = dib.w(dlc.t0, str2);
+                    this.file = gib.w(glc.t0, str2);
                 }
                 try {
                     bufferedInputStream = new BufferedInputStream(errorStream, TLObject.FLAG_14);
@@ -181,7 +181,7 @@ public class HttpGetFileTask extends AsyncTask<String, Void, File> {
                                             r19 = obj;
                                             if (read == -1) {
                                                 if (this.progressCallback != null) {
-                                                    bm.f3(new wb5(this, (byte) 16));
+                                                    bm.f3(new xb5(this, (byte) 16));
                                                 }
                                                 if (channel != null) {
                                                     channel.close();
@@ -203,7 +203,7 @@ public class HttpGetFileTask extends AsyncTask<String, Void, File> {
                                                     try {
                                                         break;
                                                     } catch (Exception e2) {
-                                                        bg4.g(e2, true);
+                                                        cg4.g(e2, true);
                                                     }
                                                 } else {
                                                     if (contentLengthLong > 0) {
@@ -284,7 +284,7 @@ public class HttpGetFileTask extends AsyncTask<String, Void, File> {
                 r17 = str;
                 r19 = 0;
             }
-            bg4.b("got unexpected end of stream, lets try to resume");
+            cg4.b("got unexpected end of stream, lets try to resume");
             i2++;
             str = r17;
             i = 0;
@@ -298,12 +298,12 @@ public class HttpGetFileTask extends AsyncTask<String, Void, File> {
 
     @Override // android.os.AsyncTask
     public void onPostExecute(File file) {
-        xmc xmcVar = this.doneCallback;
-        if (xmcVar != null) {
+        zmc zmcVar = this.doneCallback;
+        if (zmcVar != null) {
             if (this.exception == null) {
-                xmcVar.a(file);
+                zmcVar.a(file);
             } else {
-                xmcVar.a(null);
+                zmcVar.a(null);
             }
         }
     }

@@ -1,58 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public enum l5c extends a7c {
+public enum l5c extends c7c {
     public l5c() {
-        super("BeforeAttributeName", 33);
+        super("ScriptDataDoubleEscapedLessthanSign", 31);
     }
 
-    @Override // a7c
-    public final void c(k4c k4cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        m5c m5cVar = a7c.Y;
-        if (d == 0) {
-            k4cVar.m(this);
-            k4cVar.i.A();
-            ul1Var.q();
-            k4cVar.c = m5cVar;
+    @Override // c7c
+    public final void c(m4c m4cVar, ul1 ul1Var) {
+        if (!ul1Var.m('/')) {
+            m4cVar.c = c7c.S;
             return;
         }
-        if (d != ' ') {
-            if (d != '\"' && d != '\'') {
-                if (d == '/') {
-                    k4cVar.c = a7c.f0;
-                    return;
-                }
-                v4c v4cVar = a7c.a;
-                if (d == 65535) {
-                    k4cVar.l(this);
-                    k4cVar.c = v4cVar;
-                    return;
-                }
-                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                    return;
-                }
-                switch (d) {
-                    case rv7.w0 /* 60 */:
-                    case rv7.x0 /* 61 */:
-                        break;
-                    case rv7.y0 /* 62 */:
-                        k4cVar.k();
-                        k4cVar.c = v4cVar;
-                        break;
-                    default:
-                        k4cVar.i.A();
-                        ul1Var.q();
-                        k4cVar.c = m5cVar;
-                        break;
-                }
-                return;
-            }
-            k4cVar.m(this);
-            k4cVar.i.A();
-            k4cVar.i.u(d);
-            k4cVar.c = m5cVar;
-        }
+        m4cVar.f('/');
+        m4cVar.e();
+        m4cVar.a(c7c.W);
     }
 }

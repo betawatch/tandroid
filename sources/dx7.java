@@ -1,299 +1,263 @@
 // default package
 
-import android.media.SoundPool;
-import android.os.PowerManager;
-import android.os.SystemClock;
-import android.util.Pair;
-import android.util.SparseArray;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class dx7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ px7 b;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public class dx7 extends FrameLayout {
+    public final TextView a;
+    public final jo b;
+    public final TextView c;
+    public final ImageView d;
+    public final cx7 e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public final byte r;
+    public boolean s;
 
-    public /* synthetic */ dx7(px7 px7Var, byte b) {
-        this.a = b;
-        this.b = px7Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public dx7(Context context, int i, int i2, boolean z, ayb aybVar) {
+        super(context);
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        this.h = true;
+        setWillNotDraw(false);
+        this.r = i2;
+        if (z) {
+            ImageView imageView = new ImageView(context);
+            this.d = imageView;
+            imageView.setFocusable(false);
+            imageView.setScaleType(ImageView.ScaleType.CENTER);
+            addView(imageView, j3f.d(48, 48.0f, (ii6.a0 ? 5 : 3) | 16, 8.0f, 0.0f, 8.0f, 0.0f));
+        }
+        TextView textView = new TextView(context);
+        this.a = textView;
+        gzb.X(textView, eyb.A6, aybVar);
+        dt8.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((ii6.a0 ? 5 : 3) | 16);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        boolean z2 = ii6.a0;
+        int i3 = (z2 ? 5 : 3) | 48;
+        if (z2) {
+            f = 80.0f;
+        } else {
+            f = z ? 64 : i;
+        }
+        int i4 = (i2 - 70) / 2;
+        float f7 = i4 + 13;
+        if (z2) {
+            f2 = z ? 64 : i;
+        } else {
+            f2 = 80.0f;
+        }
+        addView(textView, j3f.d(-1, -2.0f, i3, f, f7, f2, 0.0f));
+        jo joVar = new jo(context, false, false, false);
+        this.b = joVar;
+        joVar.b(0.55f, 320L, f73.h);
+        int i5 = eyb.t6;
+        gzb.U(joVar, i5, aybVar);
+        joVar.setTextSize(bm.M(13.0f));
+        joVar.setGravity(ii6.a0 ? 5 : 3);
+        joVar.setPadding(0, 0, 0, 0);
+        joVar.setEllipsizeByGradient(true);
+        boolean z3 = ii6.a0;
+        int i6 = (z3 ? 5 : 3) | 48;
+        if (z3) {
+            f3 = 80.0f;
+        } else {
+            f3 = z ? 64 : i;
+        }
+        float f8 = (29 - (z ? 2 : 0)) + i4;
+        if (z3) {
+            f4 = z ? 64 : i;
+        } else {
+            f4 = 80.0f;
+        }
+        addView(joVar, j3f.d(-1, -2.0f, i6, f3, f8, f4, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        gzb.X(textView2, i5, aybVar);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setGravity(ii6.a0 ? 5 : 3);
+        textView2.setLines(0);
+        textView2.setMaxLines(0);
+        textView2.setSingleLine(false);
+        textView2.setEllipsize(null);
+        textView2.setPadding(0, 0, 0, 0);
+        textView2.setVisibility(8);
+        boolean z4 = ii6.a0;
+        int i7 = (z4 ? 5 : 3) | 48;
+        if (z4) {
+            f5 = 80.0f;
+        } else {
+            f5 = z ? 64 : i;
+        }
+        float f9 = (38 - (z ? 2 : 0)) + i4;
+        if (z4) {
+            f6 = z ? 64 : i;
+        } else {
+            f6 = 80.0f;
+        }
+        addView(textView2, j3f.d(-2, -2.0f, i7, f5, f9, f6, 0.0f));
+        cx7 cx7Var = new cx7(this, context, aybVar);
+        this.e = cx7Var;
+        int i8 = eyb.G6;
+        int i9 = eyb.H6;
+        int i10 = eyb.X5;
+        cx7Var.d(i8, i9, i10, i10);
+        addView(cx7Var, j3f.d(37, 40.0f, (ii6.a0 ? 3 : 5) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
+        cx7Var.setFocusable(false);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = false;
-        boolean z2 = false;
-        final byte b2 = 1;
-        px7 px7Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = px7Var.a;
-                ArrayList arrayList2 = new ArrayList();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ab7 ab7Var = (ab7) arrayList.get(i);
-                    long B0 = ab7.B0(ab7Var.k);
-                    TLRPC.Message message = ab7Var.k;
-                    if ((!message.mentioned || !(message.action instanceof TLRPC.TL_messageActionPinMessage)) && !si3.B(B0) && (ab7Var.k.peer_id.channel_id == 0 || ab7Var.B4())) {
-                        arrayList2.add(0, ab7Var);
-                    }
-                }
-                if (!arrayList2.isEmpty() && !bm.q2(false) && !goa.B) {
-                    bm.f3(new fx7(px7Var, arrayList2, z2 ? 1 : 0));
-                    break;
-                }
-                break;
-            case 1:
-                int i2 = Calendar.getInstance().get(11);
-                if (i2 < 11 || i2 > 22) {
-                    px7Var.R();
-                    break;
-                } else {
-                    px7.m0.b(px7Var.e0, null);
-                    px7Var.Z(true);
-                    break;
-                }
-                break;
-            case 2:
-                px7Var.z();
-                break;
-            case 3:
-                try {
-                    if (Math.abs(SystemClock.elapsedRealtime() - px7Var.X) > 100) {
-                        px7Var.X = SystemClock.elapsedRealtime();
-                        if (px7Var.Y == null) {
-                            SoundPool soundPool = new SoundPool(3, 1, 0);
-                            px7Var.Y = soundPool;
-                            final boolean z3 = z ? 1 : 0;
-                            soundPool.setOnLoadCompleteListener(new SoundPool.OnLoadCompleteListener() { // from class: lx7
-                                @Override // android.media.SoundPool.OnLoadCompleteListener
-                                public final void onLoadComplete(SoundPool soundPool2, int i3, int i4) {
-                                    switch (z3) {
-                                        case 0:
-                                            if (i4 == 0) {
-                                                try {
-                                                    soundPool2.play(i3, 1.0f, 1.0f, 1, 0, 1.0f);
-                                                    break;
-                                                } catch (Exception e) {
-                                                    bg4.g(e, true);
-                                                    return;
-                                                }
-                                            }
-                                            break;
-                                        default:
-                                            if (i4 == 0) {
-                                                try {
-                                                    soundPool2.play(i3, 1.0f, 1.0f, 1, 0, 1.0f);
-                                                    break;
-                                                } catch (Exception e2) {
-                                                    bg4.g(e2, true);
-                                                }
-                                            }
-                                            break;
-                                    }
-                                }
-                            });
-                        }
-                        int i3 = px7Var.a0;
-                        if (i3 == 0 && !px7Var.c0) {
-                            px7Var.c0 = true;
-                            i3 = px7Var.Y.load(a.b, R.raw.sound_out, 1);
-                            px7Var.a0 = i3;
-                        }
-                        int i4 = i3;
-                        if (i4 != 0) {
-                            try {
-                                px7Var.Y.play(i4, 1.0f, 1.0f, 1, 0, 1.0f);
-                                break;
-                            } catch (Exception e) {
-                                bg4.g(e, true);
-                                return;
-                            }
-                        }
-                    }
-                } catch (Exception e2) {
-                    bg4.g(e2, true);
-                    return;
-                }
-                break;
-            case 4:
-                px7Var.Z(false);
-                break;
-            case 5:
-                px7Var.getClass();
-                if (Math.abs(SystemClock.elapsedRealtime()) > 500) {
-                    try {
-                        if (px7Var.Y == null) {
-                            SoundPool soundPool2 = new SoundPool(3, 1, 0);
-                            px7Var.Y = soundPool2;
-                            soundPool2.setOnLoadCompleteListener(new SoundPool.OnLoadCompleteListener() { // from class: lx7
-                                @Override // android.media.SoundPool.OnLoadCompleteListener
-                                public final void onLoadComplete(SoundPool soundPool22, int i32, int i42) {
-                                    switch (b2) {
-                                        case 0:
-                                            if (i42 == 0) {
-                                                try {
-                                                    soundPool22.play(i32, 1.0f, 1.0f, 1, 0, 1.0f);
-                                                    break;
-                                                } catch (Exception e3) {
-                                                    bg4.g(e3, true);
-                                                    return;
-                                                }
-                                            }
-                                            break;
-                                        default:
-                                            if (i42 == 0) {
-                                                try {
-                                                    soundPool22.play(i32, 1.0f, 1.0f, 1, 0, 1.0f);
-                                                    break;
-                                                } catch (Exception e22) {
-                                                    bg4.g(e22, true);
-                                                }
-                                            }
-                                            break;
-                                    }
-                                }
-                            });
-                        }
-                        int i5 = px7Var.Z;
-                        if (i5 == 0 && !px7Var.b0) {
-                            px7Var.b0 = true;
-                            i5 = px7Var.Y.load(a.b, R.raw.sound_in, 1);
-                            px7Var.Z = i5;
-                        }
-                        int i6 = i5;
-                        if (i6 != 0) {
-                            try {
-                                px7Var.Y.play(i6, 1.0f, 1.0f, 1, 0, 1.0f);
-                                break;
-                            } catch (Exception e3) {
-                                bg4.g(e3, true);
-                                return;
-                            }
-                        }
-                    } catch (Exception e4) {
-                        bg4.g(e4, true);
-                        return;
-                    }
-                }
-                break;
-            case 6:
-                to6 to6Var = px7Var.c;
-                ArrayList arrayList3 = px7Var.a;
-                int i7 = 0;
-                boolean z4 = false;
-                while (i7 < arrayList3.size()) {
-                    ab7 ab7Var2 = (ab7) arrayList3.get(i7);
-                    if (ab7Var2 != null && ab7Var2.J) {
-                        arrayList3.remove(i7);
-                        i7--;
-                        SparseArray sparseArray = (SparseArray) to6Var.f(ab7.B0(ab7Var2.k));
-                        if (sparseArray != null) {
-                            sparseArray.remove(ab7Var2.f1());
-                            if (sparseArray.size() <= 0) {
-                                to6Var.l(ab7.B0(ab7Var2.k));
-                            }
-                        }
-                        z4 = true;
-                    }
-                    i7++;
-                    z4 = z4;
-                }
-                zl7 messagesStorage = px7Var.getMessagesStorage();
-                messagesStorage.a.b(new xj7(messagesStorage, (byte) 18));
-                if (z4) {
-                    px7Var.Z(false);
-                    break;
-                }
-                break;
-            case 7:
-                px7Var.A();
-                break;
-            case 8:
-                ArrayList arrayList4 = px7Var.E;
-                boolean isEmpty = arrayList4.isEmpty();
-                arrayList4.clear();
-                px7Var.F.b();
-                zl7 messagesStorage2 = px7Var.getMessagesStorage();
-                messagesStorage2.a.b(new xj7(messagesStorage2, (byte) 17));
-                if (!isEmpty) {
-                    px7Var.Z(false);
-                    break;
-                }
-                break;
-            case 9:
-                to6 to6Var2 = px7Var.h;
-                px7.m0.b(px7Var.e0, null);
-                px7Var.n.b();
-                for (int i8 = 0; i8 < to6Var2.m(); i8++) {
-                    px7.m0.b(((Integer) to6Var2.n(i8)).intValue(), null);
-                }
-                to6Var2.b();
-                break;
-            case 10:
-                px7Var.S(px7Var.t());
-                break;
-            case 11:
-                ArrayList arrayList5 = px7Var.E;
-                long currentTimeMillis = System.currentTimeMillis();
-                int i9 = 0;
-                boolean z5 = false;
-                while (i9 < arrayList5.size()) {
-                    ox7 ox7Var = (ox7) arrayList5.get(i9);
-                    Iterator it = ox7Var.c.entrySet().iterator();
-                    while (it.hasNext()) {
-                        if (currentTimeMillis >= ((Long) ((Pair) ((Map.Entry) it.next()).getValue()).second).longValue()) {
-                            it.remove();
-                            z5 = true;
-                        }
-                    }
-                    if (z5) {
-                        if (ox7Var.c.isEmpty()) {
-                            zl7 messagesStorage3 = px7Var.getMessagesStorage();
-                            messagesStorage3.a.b(new bl7(messagesStorage3, ox7Var.a, b2));
-                            arrayList5.remove(i9);
-                            i9--;
-                        } else {
-                            zl7 messagesStorage4 = px7Var.getMessagesStorage();
-                            messagesStorage4.a.b(new fl7(messagesStorage4, ox7Var, (byte) 2));
-                        }
-                    }
-                    i9++;
-                    z5 = z5;
-                }
-                if (z5) {
-                    px7Var.Z(false);
-                }
-                px7Var.d0();
-                break;
-            case 12:
-                PowerManager.WakeLock wakeLock = px7Var.W;
-                ArrayList arrayList6 = px7Var.b;
-                if (o21.a) {
-                    bg4.b("delay reached");
-                }
-                if (!arrayList6.isEmpty()) {
-                    px7Var.Z(true);
-                    arrayList6.clear();
-                }
-                try {
-                    if (wakeLock.isHeld()) {
-                        wakeLock.release();
-                        break;
-                    }
-                } catch (Exception e5) {
-                    bg4.g(e5, true);
-                    return;
-                }
-                break;
-            default:
-                px7Var.getNotificationCenter().a(px7Var, rv7.a2);
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void b(CharSequence charSequence, CharSequence charSequence2, int i, boolean z, int i2, boolean z2, boolean z3, boolean z4) {
+        this.a.setText(charSequence);
+        ImageView imageView = this.d;
+        if (imageView != null) {
+            imageView.setImageResource(i);
+            gzb.s(imageView, eyb.D5, null, PorterDuff.Mode.MULTIPLY);
         }
+        boolean z5 = this.s;
+        cx7 cx7Var = this.e;
+        cx7Var.b(i2, z, z5);
+        setMultiline(z2);
+        boolean z6 = this.n;
+        jo joVar = this.b;
+        TextView textView = this.c;
+        if (z6) {
+            textView.setText(charSequence2);
+        } else {
+            joVar.c(charSequence2, z4, true);
+        }
+        if (this.n) {
+            joVar = textView;
+        }
+        joVar.setVisibility(0);
+        cx7Var.setContentDescription(charSequence);
+        this.f = z3;
+    }
+
+    public Switch getCheckBox() {
+        return this.e;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.f) {
+            boolean z = ii6.a0;
+            ImageView imageView = this.d;
+            if (z) {
+                M = 0.0f;
+            } else {
+                M = bm.M(imageView != null ? 64.0f : 20.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (ii6.a0) {
+                i = bm.M(imageView != null ? 64.0f : 20.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, eyb.h0);
+        }
+        if (this.h) {
+            int M2 = ii6.a0 ? bm.M(76.0f) : e37.x(76.0f, getMeasuredWidth(), 1);
+            canvas.drawRect(M2, dt8.E(22.0f, getMeasuredHeight(), 2), M2 + 2, bm.M(22.0f) + r0, eyb.h0);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Switch");
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a.getText());
+        if (this.n) {
+            TextView textView = this.c;
+            if (textView != null && !TextUtils.isEmpty(textView.getText())) {
+                sb.append("\n");
+                sb.append(textView.getText());
+            }
+        } else {
+            jo joVar = this.b;
+            if (joVar != null && !TextUtils.isEmpty(joVar.getText())) {
+                sb.append("\n");
+                sb.append(joVar.getText());
+            }
+        }
+        accessibilityNodeInfo.setContentDescription(sb);
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.e.h);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.n) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
+        } else {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(this.r), TLObject.FLAG_30));
+        }
+    }
+
+    public void setAnimationsEnabled(boolean z) {
+        this.s = z;
+    }
+
+    public void setChecked(boolean z) {
+        this.e.c(z, true);
+    }
+
+    public void setDrawLine(boolean z) {
+        this.h = z;
+    }
+
+    public void setMultiline(boolean z) {
+        this.n = z;
+        jo joVar = this.b;
+        TextView textView = this.c;
+        if (z) {
+            textView.setVisibility(0);
+            joVar.setVisibility(8);
+            textView.setPadding(0, 0, 0, bm.M(14.0f));
+        } else {
+            textView.setVisibility(8);
+            joVar.setVisibility(0);
+            joVar.setPadding(0, 0, 0, 0);
+        }
+    }
+
+    public void setValue(CharSequence charSequence) {
+        if (this.n) {
+            this.c.setText(charSequence);
+        } else {
+            this.b.c(charSequence, true, true);
+        }
+    }
+
+    public int a(int i) {
+        return i;
+    }
+
+    public dx7(Context context) {
+        this(context, 21, 70, false, null);
     }
 }

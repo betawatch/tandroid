@@ -7,9 +7,9 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ht2 implements a69 {
+public final /* synthetic */ class ht2 implements b69 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -20,7 +20,7 @@ public final /* synthetic */ class ht2 implements a69 {
         this.c = obj2;
     }
 
-    @Override // a69
+    @Override // b69
     public final Object get() {
         ApplicationInfo applicationInfo;
         Bundle bundle;
@@ -32,11 +32,11 @@ public final /* synthetic */ class ht2 implements a69 {
                 qs2 qs2Var = (qs2) obj;
                 return qs2Var.f.H(new mo2(qs2Var, (it2) obj2));
             case 1:
-                return new dm5((Context) obj2, (String) obj);
+                return new em5((Context) obj2, (String) obj);
             default:
-                im4 im4Var = (im4) obj2;
+                jm4 jm4Var = (jm4) obj2;
                 Context context = (Context) obj;
-                String d = im4Var.d();
+                String d = jm4Var.d();
                 l93 l93Var = new l93();
                 int i = Build.VERSION.SDK_INT;
                 if (i >= 24) {

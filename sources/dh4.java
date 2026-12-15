@@ -2,27 +2,26 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class dh4 extends rz2 {
-    public eh4 a;
-    public Object b;
-    public Object c;
-    public ph4 d;
-    public /* synthetic */ Object e;
-    public final /* synthetic */ eh4 f;
-    public int h;
+    public fh4 a;
+    public mg4 b;
+    public boolean c;
+    public /* synthetic */ Object d;
+    public final /* synthetic */ fh4 e;
+    public int f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dh4(eh4 eh4Var, rz2 rz2Var) {
+    public dh4(fh4 fh4Var, rz2 rz2Var) {
         super(rz2Var);
-        this.f = eh4Var;
+        this.e = fh4Var;
     }
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.h |= TLObject.FLAG_31;
-        return this.f.b(null, this);
+        this.d = obj;
+        this.f |= TLObject.FLAG_31;
+        return this.e.a(null, this);
     }
 }

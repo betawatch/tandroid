@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ty1 implements qv3 {
+public final class ty1 implements rv3 {
     public boolean a = false;
     public final /* synthetic */ float b;
-    public final /* synthetic */ mva c;
+    public final /* synthetic */ nva c;
 
-    public ty1(float f, mva mvaVar) {
+    public ty1(float f, nva nvaVar) {
         this.b = f;
-        this.c = mvaVar;
+        this.c = nvaVar;
     }
 
-    @Override // qv3
-    public final void a(mza mzaVar, float f, float f2) {
+    @Override // rv3
+    public final void a(nza nzaVar, float f, float f2) {
         if (this.a || f < this.b) {
             return;
         }

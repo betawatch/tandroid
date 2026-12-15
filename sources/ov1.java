@@ -4,7 +4,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class ov1 implements gz2 {
     public final /* synthetic */ TLRPC.TL_messageMediaPoll a;
@@ -40,7 +40,7 @@ public final class ov1 implements gz2 {
     }
 
     @Override // gz2
-    public final s06 G(ViewGroup viewGroup) {
+    public final t06 G(ViewGroup viewGroup) {
         return null;
     }
 
@@ -53,7 +53,7 @@ public final class ov1 implements gz2 {
     public final void M() {
         ArrayList arrayList = new ArrayList(1);
         arrayList.add(this.b);
-        qga sendMessagesHelper = this.d.a.getSendMessagesHelper();
+        rga sendMessagesHelper = this.d.a.getSendMessagesHelper();
         yd2 yd2Var = this.c;
         sendMessagesHelper.v0(yd2Var.getMessageObject(), arrayList, null);
         yd2Var.Z(true);
@@ -68,12 +68,12 @@ public final class ov1 implements gz2 {
         TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
         tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
         tL_inputStickerSetID.id = inputStickerSet.id;
-        peb pebVar = new peb(gw1Var.getParentActivity(), gw1Var, tL_inputStickerSetID, null, gw1Var.a0, gw1Var.Ga);
+        qeb qebVar = new qeb(gw1Var.getParentActivity(), gw1Var, tL_inputStickerSetID, null, gw1Var.a0, gw1Var.Ga);
         boolean U7 = gw1Var.U7();
-        pebVar.g0 = U7;
-        pebVar.h = U7;
-        pebVar.Y1 = z;
-        gw1Var.showDialog(pebVar);
+        qebVar.g0 = U7;
+        qebVar.h = U7;
+        qebVar.Y1 = z;
+        gw1Var.showDialog(qebVar);
     }
 
     @Override // gz2
@@ -148,7 +148,7 @@ public final class ov1 implements gz2 {
 
     @Override // gz2
     public final void q() {
-        qga sendMessagesHelper = this.d.a.getSendMessagesHelper();
+        rga sendMessagesHelper = this.d.a.getSendMessagesHelper();
         yd2 yd2Var = this.c;
         sendMessagesHelper.v0(yd2Var.getMessageObject(), null, null);
         yd2Var.Z(true);
@@ -160,7 +160,7 @@ public final class ov1 implements gz2 {
     }
 
     @Override // gz2
-    public final ab7 x() {
+    public final bb7 x() {
         return this.c.getMessageObject();
     }
 
@@ -178,7 +178,7 @@ public final class ov1 implements gz2 {
     }
 
     @Override // gz2
-    public final void J(jga jgaVar) {
+    public final void J(kga kgaVar) {
     }
 
     @Override // gz2

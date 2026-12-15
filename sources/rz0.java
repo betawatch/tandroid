@@ -9,9 +9,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class rz0 extends mwa {
+public final class rz0 extends nwa {
     public final /* synthetic */ byte U;
     public boolean V;
     public final /* synthetic */ Object W;
@@ -83,7 +83,7 @@ public final class rz0 extends mwa {
     /* JADX WARN: Removed duplicated region for block: B:77:0x016a  */
     /* JADX WARN: Removed duplicated region for block: B:79:0x0174  */
     /* JADX WARN: Removed duplicated region for block: B:86:0x014d  */
-    @Override // mwa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // nwa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -111,7 +111,7 @@ public final class rz0 extends mwa {
         int i20;
         int i21;
         int i22;
-        lx3 lx3Var;
+        mx3 mx3Var;
         int measuredHeight5;
         int measuredHeight6;
         int i23;
@@ -126,7 +126,7 @@ public final class rz0 extends mwa {
         int i29;
         int i30;
         int i31;
-        o54 o54Var;
+        p54 p54Var;
         int measuredHeight9;
         int measuredHeight10;
         byte b = this.U;
@@ -157,7 +157,7 @@ public final class rz0 extends mwa {
                             if (i37 == -1) {
                                 i37 = 51;
                             }
-                            int i38 = i37 & rv7.w1;
+                            int i38 = i37 & sv7.w1;
                             int i39 = i37 & 7;
                             if (i39 == 1) {
                                 i5 = (((i3 - i) - measuredWidth) / 2) + layoutParams.leftMargin;
@@ -173,7 +173,7 @@ public final class rz0 extends mwa {
                                         i8 = ((i4 - paddingBottom) - i2) - measuredHeight11;
                                         i9 = layoutParams.bottomMargin;
                                     }
-                                    if (childAt instanceof o54) {
+                                    if (childAt instanceof p54) {
                                         if (bm.R1()) {
                                             measuredHeight = getMeasuredHeight();
                                             measuredHeight2 = childAt.getMeasuredHeight();
@@ -189,7 +189,7 @@ public final class rz0 extends mwa {
                                     i9 = layoutParams.bottomMargin;
                                 }
                                 i10 = i8 - i9;
-                                if (childAt instanceof o54) {
+                                if (childAt instanceof p54) {
                                 }
                                 childAt.layout(i7, i10, measuredWidth + i7, measuredHeight11 + i10);
                             } else {
@@ -200,7 +200,7 @@ public final class rz0 extends mwa {
                             if (i38 == 16) {
                             }
                             i10 = i8 - i9;
-                            if (childAt instanceof o54) {
+                            if (childAt instanceof p54) {
                             }
                             childAt.layout(i7, i10, measuredWidth + i7, measuredHeight11 + i10);
                         }
@@ -229,7 +229,7 @@ public final class rz0 extends mwa {
                         if (i40 == -1) {
                             i40 = 51;
                         }
-                        int i41 = i40 & rv7.w1;
+                        int i41 = i40 & sv7.w1;
                         int i42 = i40 & 7;
                         if (i42 == 1) {
                             i11 = (((i3 - i) - measuredWidth2) / 2) + layoutParams2.leftMargin;
@@ -302,7 +302,7 @@ public final class rz0 extends mwa {
                         if (i43 == -1) {
                             i43 = 51;
                         }
-                        int i44 = i43 & rv7.w1;
+                        int i44 = i43 & sv7.w1;
                         int i45 = i43 & 7;
                         if (i45 == 1) {
                             i17 = (((i3 - i) - measuredWidth3) / 2) + layoutParams3.leftMargin;
@@ -318,8 +318,8 @@ public final class rz0 extends mwa {
                                     i20 = ((i4 - emojiPadding2) - i2) - measuredHeight13;
                                     i21 = layoutParams3.bottomMargin;
                                 }
-                                lx3Var = fb2Var.w;
-                                if (lx3Var != null && lx3Var.n(childAt3)) {
+                                mx3Var = fb2Var.w;
+                                if (mx3Var != null && mx3Var.n(childAt3)) {
                                     if (bm.R1()) {
                                         measuredHeight5 = getMeasuredHeight() + J3;
                                         measuredHeight6 = childAt3.getMeasuredHeight();
@@ -335,8 +335,8 @@ public final class rz0 extends mwa {
                                 i21 = layoutParams3.bottomMargin;
                             }
                             i22 = i20 - i21;
-                            lx3Var = fb2Var.w;
-                            if (lx3Var != null) {
+                            mx3Var = fb2Var.w;
+                            if (mx3Var != null) {
                                 if (bm.R1()) {
                                 }
                                 i22 = measuredHeight5 - measuredHeight6;
@@ -350,8 +350,8 @@ public final class rz0 extends mwa {
                         if (i44 == 16) {
                         }
                         i22 = i20 - i21;
-                        lx3Var = fb2Var.w;
-                        if (lx3Var != null) {
+                        mx3Var = fb2Var.w;
+                        if (mx3Var != null) {
                         }
                         childAt3.layout(i19, i22, measuredWidth3 + i19, measuredHeight13 + i22);
                     }
@@ -360,10 +360,10 @@ public final class rz0 extends mwa {
                 K();
                 break;
             case 3:
-                gj5 gj5Var = (gj5) obj;
+                hj5 hj5Var = (hj5) obj;
                 int childCount4 = getChildCount();
                 int J4 = J();
-                int emojiPadding3 = (J4 > bm.M(20.0f) || bm.E || bm.R1()) ? 0 : gj5Var.c.getEmojiPadding();
+                int emojiPadding3 = (J4 > bm.M(20.0f) || bm.E || bm.R1()) ? 0 : hj5Var.c.getEmojiPadding();
                 setBottomClip(emojiPadding3);
                 while (i35 < childCount4) {
                     View childAt4 = getChildAt(i35);
@@ -375,7 +375,7 @@ public final class rz0 extends mwa {
                         if (i46 == -1) {
                             i46 = 51;
                         }
-                        int i47 = i46 & rv7.w1;
+                        int i47 = i46 & sv7.w1;
                         int i48 = i46 & 7;
                         if (i48 == i36) {
                             i23 = (((i3 - i) - measuredWidth4) / 2) + layoutParams4.leftMargin;
@@ -391,7 +391,7 @@ public final class rz0 extends mwa {
                                     i26 = ((i4 - emojiPadding3) - i2) - measuredHeight14;
                                     i27 = layoutParams4.bottomMargin;
                                 }
-                                qj1Var2 = gj5Var.c;
+                                qj1Var2 = hj5Var.c;
                                 if (qj1Var2 != null && qj1Var2.n(childAt4)) {
                                     if (bm.R1()) {
                                         measuredHeight7 = getMeasuredHeight() + J4;
@@ -408,7 +408,7 @@ public final class rz0 extends mwa {
                                 i27 = layoutParams4.bottomMargin;
                             }
                             i28 = i26 - i27;
-                            qj1Var2 = gj5Var.c;
+                            qj1Var2 = hj5Var.c;
                             if (qj1Var2 != null) {
                                 if (bm.R1()) {
                                 }
@@ -423,7 +423,7 @@ public final class rz0 extends mwa {
                         if (i47 == 16) {
                         }
                         i28 = i26 - i27;
-                        qj1Var2 = gj5Var.c;
+                        qj1Var2 = hj5Var.c;
                         if (qj1Var2 != null) {
                         }
                         childAt4.layout(i25, i28, measuredWidth4 + i25, measuredHeight14 + i28);
@@ -435,10 +435,10 @@ public final class rz0 extends mwa {
                 K();
                 break;
             default:
-                qq8 qq8Var = (qq8) obj;
+                rq8 rq8Var = (rq8) obj;
                 int childCount5 = getChildCount();
                 int J5 = J();
-                int i49 = (J5 > bm.M(20.0f) || bm.E || bm.R1()) ? 0 : qq8Var.W;
+                int i49 = (J5 > bm.M(20.0f) || bm.E || bm.R1()) ? 0 : rq8Var.W;
                 setBottomClip(i49);
                 while (i35 < childCount5) {
                     View childAt5 = getChildAt(i35);
@@ -450,7 +450,7 @@ public final class rz0 extends mwa {
                         if (i50 == i33) {
                             i50 = 51;
                         }
-                        int i51 = i50 & rv7.w1;
+                        int i51 = i50 & sv7.w1;
                         int i52 = i50 & 7;
                         int i53 = i52 != 1 ? i52 != i32 ? layoutParams5.leftMargin : (i3 - measuredWidth5) - layoutParams5.rightMargin : ((((i3 - i) - measuredWidth5) / 2) + layoutParams5.leftMargin) - layoutParams5.rightMargin;
                         if (i51 != 16) {
@@ -462,8 +462,8 @@ public final class rz0 extends mwa {
                                 i29 = ((i4 - i49) - i2) - measuredHeight15;
                                 i30 = layoutParams5.bottomMargin;
                             }
-                            o54Var = qq8Var.S;
-                            if (o54Var != null && o54Var == childAt5) {
+                            p54Var = rq8Var.S;
+                            if (p54Var != null && p54Var == childAt5) {
                                 if (bm.R1()) {
                                     measuredHeight9 = getMeasuredHeight() + J5;
                                     measuredHeight10 = childAt5.getMeasuredHeight();
@@ -479,8 +479,8 @@ public final class rz0 extends mwa {
                             i30 = layoutParams5.bottomMargin;
                         }
                         i31 = i29 - i30;
-                        o54Var = qq8Var.S;
-                        if (o54Var != null) {
+                        p54Var = rq8Var.S;
+                        if (p54Var != null) {
                             if (bm.R1()) {
                             }
                             i31 = measuredHeight9 - measuredHeight10;
@@ -498,13 +498,13 @@ public final class rz0 extends mwa {
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        lw3 lw3Var;
-        bva bvaVar;
-        bva bvaVar2;
-        bva bvaVar3;
-        bva bvaVar4;
-        bva bvaVar5;
-        bva bvaVar6;
+        mw3 mw3Var;
+        cva cvaVar;
+        cva cvaVar2;
+        cva cvaVar3;
+        cva cvaVar4;
+        cva cvaVar5;
+        cva cvaVar6;
         a aVar;
         a aVar2;
         byte b = this.U;
@@ -523,15 +523,15 @@ public final class rz0 extends mwa {
                     int size = View.MeasureSpec.getSize(i);
                     int size2 = View.MeasureSpec.getSize(makeMeasureSpec);
                     setMeasuredDimension(size, size2);
-                    lw3 lw3Var2 = wz0Var.G1;
-                    if (lw3Var2 != null && !lw3Var2.N && bm.M(20.0f) >= 0) {
-                        lw3 lw3Var3 = wz0Var.G1;
-                        if (!lw3Var3.e && !lw3Var3.O) {
-                            lw3Var3.k();
+                    mw3 mw3Var2 = wz0Var.G1;
+                    if (mw3Var2 != null && !mw3Var2.N && bm.M(20.0f) >= 0) {
+                        mw3 mw3Var3 = wz0Var.G1;
+                        if (!mw3Var3.e && !mw3Var3.O) {
+                            mw3Var3.k();
                         }
                     }
                     if (bm.M(20.0f) >= 0) {
-                        int emojiPadding = (wz0Var.d || (lw3Var = wz0Var.G1) == null) ? 0 : lw3Var.getEmojiPadding();
+                        int emojiPadding = (wz0Var.d || (mw3Var = wz0Var.G1) == null) ? 0 : mw3Var.getEmojiPadding();
                         if (!bm.E) {
                             size2 -= emojiPadding;
                             makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30);
@@ -543,8 +543,8 @@ public final class rz0 extends mwa {
                     while (i3 < childCount) {
                         View childAt = getChildAt(i3);
                         if (childAt != null && childAt.getVisibility() != 8) {
-                            lw3 lw3Var4 = wz0Var.G1;
-                            if (lw3Var4 == null || !lw3Var4.n(childAt)) {
+                            mw3 mw3Var4 = wz0Var.G1;
+                            if (mw3Var4 == null || !mw3Var4.n(childAt)) {
                                 measureChildWithMargins(childAt, i, 0, i4, 0);
                             } else if (!bm.E && !bm.R1()) {
                                 childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, TLObject.FLAG_30));
@@ -565,8 +565,8 @@ public final class rz0 extends mwa {
                 setMeasuredDimension(size3, size4);
                 int paddingTop = size4 - getPaddingTop();
                 sj1 sj1Var = (sj1) obj;
-                bvaVar = ((e) sj1Var).simpleActionBar;
-                measureChildWithMargins(bvaVar, i, 0, i2, 0);
+                cvaVar = ((e) sj1Var).simpleActionBar;
+                measureChildWithMargins(cvaVar, i, 0, i2, 0);
                 if (J() > bm.M(20.0f)) {
                     this.V = true;
                     sj1Var.c.k();
@@ -576,8 +576,8 @@ public final class rz0 extends mwa {
                 while (i3 < childCount2) {
                     View childAt2 = getChildAt(i3);
                     if (childAt2 != null && childAt2.getVisibility() != 8) {
-                        bvaVar2 = ((e) sj1Var).simpleActionBar;
-                        if (childAt2 != bvaVar2) {
+                        cvaVar2 = ((e) sj1Var).simpleActionBar;
+                        if (childAt2 != cvaVar2) {
                             qj1 qj1Var = sj1Var.c;
                             if (qj1Var == null || !qj1Var.n(childAt2)) {
                                 measureChildWithMargins(childAt2, i, 0, i2, 0);
@@ -599,8 +599,8 @@ public final class rz0 extends mwa {
                 setMeasuredDimension(size5, size6);
                 int paddingTop2 = size6 - getPaddingTop();
                 fb2 fb2Var = (fb2) obj;
-                bvaVar3 = ((e) fb2Var).simpleActionBar;
-                measureChildWithMargins(bvaVar3, i, 0, i2, 0);
+                cvaVar3 = ((e) fb2Var).simpleActionBar;
+                measureChildWithMargins(cvaVar3, i, 0, i2, 0);
                 if (J() > bm.M(20.0f)) {
                     this.V = true;
                     fb2Var.w.k();
@@ -610,10 +610,10 @@ public final class rz0 extends mwa {
                 while (i3 < childCount3) {
                     View childAt3 = getChildAt(i3);
                     if (childAt3 != null && childAt3.getVisibility() != 8) {
-                        bvaVar4 = ((e) fb2Var).simpleActionBar;
-                        if (childAt3 != bvaVar4) {
-                            lx3 lx3Var = fb2Var.w;
-                            if (lx3Var == null || !lx3Var.n(childAt3)) {
+                        cvaVar4 = ((e) fb2Var).simpleActionBar;
+                        if (childAt3 != cvaVar4) {
+                            mx3 mx3Var = fb2Var.w;
+                            if (mx3Var == null || !mx3Var.n(childAt3)) {
                                 measureChildWithMargins(childAt3, i, 0, i2, 0);
                             } else if (!bm.E && !bm.R1()) {
                                 childAt3.measure(View.MeasureSpec.makeMeasureSpec(size5, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt3.getLayoutParams().height, TLObject.FLAG_30));
@@ -632,11 +632,11 @@ public final class rz0 extends mwa {
                 int size8 = View.MeasureSpec.getSize(i2);
                 setMeasuredDimension(size7, size8);
                 int paddingTop3 = size8 - getPaddingTop();
-                gj5 gj5Var = (gj5) obj;
-                bvaVar5 = ((e) gj5Var).simpleActionBar;
-                measureChildWithMargins(bvaVar5, i, 0, i2, 0);
+                hj5 hj5Var = (hj5) obj;
+                cvaVar5 = ((e) hj5Var).simpleActionBar;
+                measureChildWithMargins(cvaVar5, i, 0, i2, 0);
                 if (J() > bm.M(20.0f)) {
-                    qj1 qj1Var2 = gj5Var.c;
+                    qj1 qj1Var2 = hj5Var.c;
                     if (!qj1Var2.e) {
                         this.V = true;
                         qj1Var2.k();
@@ -647,9 +647,9 @@ public final class rz0 extends mwa {
                 while (i3 < childCount4) {
                     View childAt4 = getChildAt(i3);
                     if (childAt4 != null && childAt4.getVisibility() != 8) {
-                        bvaVar6 = ((e) gj5Var).simpleActionBar;
-                        if (childAt4 != bvaVar6) {
-                            qj1 qj1Var3 = gj5Var.c;
+                        cvaVar6 = ((e) hj5Var).simpleActionBar;
+                        if (childAt4 != cvaVar6) {
+                            qj1 qj1Var3 = hj5Var.c;
                             if (qj1Var3 == null || !qj1Var3.n(childAt4)) {
                                 measureChildWithMargins(childAt4, i, 0, i2, 0);
                             } else if (!bm.E && !bm.R1()) {
@@ -669,18 +669,18 @@ public final class rz0 extends mwa {
                 int size10 = View.MeasureSpec.getSize(i2);
                 setMeasuredDimension(size9, size10);
                 int paddingTop4 = size10 - getPaddingTop();
-                qq8 qq8Var = (qq8) obj;
-                aVar = ((e) qq8Var).actionBar;
+                rq8 rq8Var = (rq8) obj;
+                aVar = ((e) rq8Var).actionBar;
                 int i6 = i;
                 measureChildWithMargins(aVar, i6, 0, i2, 0);
                 int J = J();
-                if (J > bm.M(20.0f) && !qq8Var.Q && !qq8Var.C0) {
+                if (J > bm.M(20.0f) && !rq8Var.Q && !rq8Var.C0) {
                     this.V = true;
-                    qq8Var.o0();
+                    rq8Var.o0();
                     this.V = false;
                 }
-                int i7 = (J > bm.M(20.0f) || bm.E || bm.R1()) ? 0 : qq8Var.W;
-                if (J > bm.M(20.0f) && qq8Var.C0) {
+                int i7 = (J > bm.M(20.0f) || bm.E || bm.R1()) ? 0 : rq8Var.W;
+                if (J > bm.M(20.0f) && rq8Var.C0) {
                     i7 = bm.M(120.0f);
                 }
                 int i8 = i7;
@@ -688,11 +688,11 @@ public final class rz0 extends mwa {
                 while (i3 < childCount5) {
                     View childAt5 = getChildAt(i3);
                     if (childAt5 != null && childAt5.getVisibility() != 8) {
-                        aVar2 = ((e) qq8Var).actionBar;
+                        aVar2 = ((e) rq8Var).actionBar;
                         if (childAt5 != aVar2) {
-                            o54 o54Var = qq8Var.S;
-                            if (o54Var == null || o54Var != childAt5) {
-                                if (qq8Var.c == childAt5) {
+                            p54 p54Var = rq8Var.S;
+                            if (p54Var == null || p54Var != childAt5) {
+                                if (rq8Var.c == childAt5) {
                                     childAt5.measure(i6, View.MeasureSpec.makeMeasureSpec(paddingTop4 - i8, TLObject.FLAG_30));
                                 } else {
                                     measureChildWithMargins(childAt5, i6, 0, i2, 0);

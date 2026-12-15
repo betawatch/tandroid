@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class yd6 {
-    public static final xd6 a;
-    public static final xd6 b;
-
-    static {
-        t59 t59Var = t59.c;
-        xd6 xd6Var = null;
-        try {
-            xd6Var = (xd6) Class.forName("androidx.datastore.preferences.protobuf.ListFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+public final class yd6 {
+    public static yx5 a(long j, Object obj) {
+        yx5 yx5Var = (yx5) lkc.h(j, obj);
+        if (((t3) yx5Var).a) {
+            return yx5Var;
         }
-        a = xd6Var;
-        b = new xd6();
+        int size = yx5Var.size();
+        v59 j2 = ((v59) yx5Var).j(size == 0 ? 10 : size << 1);
+        lkc.o(j, obj, j2);
+        return j2;
     }
 }

@@ -1,51 +1,82 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.text.TextPaint;
+import android.util.TypedValue;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final class qm5 extends View implements no4 {
-    public final io a;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public class qm5 extends EditTextBoldCursor {
+    public final TextPaint N1;
+    public String O1;
+    public final Rect P1;
 
-    public qm5(Activity activity) {
-        super(activity);
-        io ioVar = new io(true, true, true);
-        this.a = ioVar;
-        ioVar.n(0.35f, 300L, f73.h);
-        ioVar.u(-1);
-        ioVar.w(bm.M(14.0f));
-        ioVar.s(bm.M(1.4f), bm.M(0.4f), 1275068416);
-        ioVar.b = 1;
-        ioVar.setCallback(this);
-        ioVar.N = bm.q.x;
+    public qm5(Context context) {
+        super(context);
+        TextPaint textPaint = new TextPaint(1);
+        this.N1 = textPaint;
+        this.P1 = new Rect();
+        textPaint.setColor(eyb.v0(null, eyb.B6, false));
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        int width = getWidth();
-        int height = getHeight();
-        io ioVar = this.a;
-        ioVar.setBounds(0, 0, width, height);
-        ioVar.draw(canvas);
+    public String getHintText() {
+        return this.O1;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.N = getMeasuredWidth();
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, cx3, android.widget.TextView, android.view.View
+    public void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.O1 != null && length() < this.O1.length()) {
+            int i = 0;
+            float f = 0.0f;
+            while (i < this.O1.length()) {
+                int length = length();
+                TextPaint textPaint = this.N1;
+                float measureText = i < length ? getPaint().measureText(getText(), i, i + 1) : textPaint.measureText(this.O1, i, i + 1);
+                if (i < length()) {
+                    f += measureText;
+                    canvas2 = canvas;
+                } else {
+                    int color = textPaint.getColor();
+                    canvas.save();
+                    String str = this.O1;
+                    textPaint.getTextBounds(str, 0, str.length(), this.P1);
+                    B(i);
+                    canvas2 = canvas;
+                    canvas2.drawText(this.O1, i, i + 1, f, (r5.height() + getHeight()) / 2.0f, (Paint) textPaint);
+                    f += measureText;
+                    canvas2.restore();
+                    textPaint.setColor(color);
+                }
+                i++;
+                canvas = canvas2;
+            }
+        }
+        super.onDraw(canvas);
     }
 
-    @Override // no4
-    public void setInvert(float f) {
-        this.a.u(hp2.f(f, -1, -16777216));
+    @Override // cx3, android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        invalidate();
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.a || super.verifyDrawable(drawable);
+    public void setHintText(String str) {
+        this.O1 = str;
+        invalidate();
+        setText(getText());
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView
+    public void setTextSize(int i, float f) {
+        super.setTextSize(i, f);
+        this.N1.setTextSize(TypedValue.applyDimension(i, f, getResources().getDisplayMetrics()));
+    }
+
+    public void B(int i) {
     }
 }

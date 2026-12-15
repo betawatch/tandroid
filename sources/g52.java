@@ -17,10 +17,10 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class g52 extends yf9 {
-    public pl4 E;
+public final class g52 extends zf9 {
+    public ql4 E;
     public long F;
     public long G;
     public int H;
@@ -36,7 +36,7 @@ public final class g52 extends yf9 {
     public kz1 x;
     public long y;
     public ArrayList s = new ArrayList();
-    public final qk4 I = new qk4(0, 0);
+    public final rk4 I = new rk4(0, 0);
     public final ArrayList M = new ArrayList();
     public final ArrayList N = new ArrayList();
     public final ArrayList O = new ArrayList();
@@ -52,18 +52,18 @@ public final class g52 extends yf9 {
         this.r = context;
     }
 
-    @Override // lf9
+    @Override // mf9
     public final String F(int i) {
         return null;
     }
 
-    @Override // lf9
-    public final void G(dg9 dg9Var, float f, int[] iArr) {
+    @Override // mf9
+    public final void G(eg9 eg9Var, float f, int[] iArr) {
         iArr[0] = 0;
         iArr[1] = 0;
     }
 
-    @Override // yf9
+    @Override // zf9
     public final int M(int i) {
         if (i == 0) {
             return this.s.size();
@@ -85,7 +85,7 @@ public final class g52 extends yf9 {
         return size + i3;
     }
 
-    @Override // yf9
+    @Override // zf9
     public final Object O(int i, int i2) {
         ArrayList arrayList;
         if (i == 0) {
@@ -106,7 +106,7 @@ public final class g52 extends yf9 {
         return arrayList.get(i4);
     }
 
-    @Override // yf9
+    @Override // zf9
     public final int P(int i, int i2) {
         if (i == 0) {
             return 1;
@@ -121,7 +121,7 @@ public final class g52 extends yf9 {
         return 2;
     }
 
-    @Override // yf9
+    @Override // zf9
     public final int R() {
         ArrayList arrayList = this.Q;
         if (arrayList.isEmpty()) {
@@ -130,34 +130,34 @@ public final class g52 extends yf9 {
         return arrayList.size() + (!this.W ? 1 : 0) + 2;
     }
 
-    @Override // yf9
+    @Override // zf9
     public final View T(int i, View view) {
-        yxb yxbVar = this.Y.c;
-        ub5 ub5Var = (ub5) view;
-        if (ub5Var == null) {
-            ub5Var = new ub5(this.r, yxbVar);
-            ub5Var.setBackgroundColor(cyb.u0(cyb.Y6, yxbVar) & (-218103809));
+        ayb aybVar = this.Y.c;
+        vb5 vb5Var = (vb5) view;
+        if (vb5Var == null) {
+            vb5Var = new vb5(this.r, aybVar);
+            vb5Var.setBackgroundColor(eyb.u0(eyb.Y6, aybVar) & (-218103809));
         }
         if (i == 0 || (i == 1 && this.s.isEmpty())) {
-            ub5Var.setAlpha(0.0f);
-            return ub5Var;
+            vb5Var.setAlpha(0.0f);
+            return vb5Var;
         }
         int i2 = i - 1;
         ArrayList arrayList = this.Q;
         if (i2 < arrayList.size()) {
-            ub5Var.setAlpha(1.0f);
+            vb5Var.setAlpha(1.0f);
             if (((ArrayList) this.R.get((String) arrayList.get(i2))) != null) {
-                ub5Var.setText((i2 != 0 || this.s.isEmpty()) ? hi6.e0(((ab7) r0.get(0)).k.date, false) : hi6.M0(2131749273, null));
+                vb5Var.setText((i2 != 0 || this.s.isEmpty()) ? ii6.e0(((bb7) r0.get(0)).k.date, false) : ii6.M0(2131749273, null));
             }
         }
         return view;
     }
 
-    @Override // yf9
-    public final void W(int i, int i2, eh9 eh9Var) {
+    @Override // zf9
+    public final void W(int i, int i2, fh9 fh9Var) {
         int i3 = i2;
-        int i4 = eh9Var.f;
-        View view = eh9Var.a;
+        int i4 = fh9Var.f;
+        View view = fh9Var.a;
         if (i4 == 2 || i4 == 3) {
             return;
         }
@@ -167,28 +167,28 @@ public final class g52 extends yf9 {
         if (i4 == 0) {
             int i5 = i - 1;
             if (((ArrayList) hashMap.get((String) arrayList.get(i5))) != null) {
-                ((ub5) view).setText((i5 != 0 || this.s.isEmpty()) ? hi6.e0(((ab7) r3.get(0)).k.date, false) : hi6.M0(2131749273, null));
+                ((vb5) view).setText((i5 != 0 || this.s.isEmpty()) ? ii6.e0(((bb7) r3.get(0)).k.date, false) : ii6.M0(2131749273, null));
                 return;
             }
             return;
         }
         if (i4 == 1 || i4 == 4) {
-            ioa ioaVar = (ioa) view;
+            joa joaVar = (joa) view;
             if (i == 0) {
                 a52 a52Var = (a52) O(S(i3), Q(i3));
                 int i6 = a52Var.a;
                 if (i6 != 0) {
-                    ioaVar.d(a52Var.b, a52Var.c, null, null, i6, false);
+                    joaVar.d(a52Var.b, a52Var.c, null, null, i6, false);
                 } else {
-                    ioaVar.d(a52Var.b, a52Var.c, a52Var.d.toUpperCase().substring(0, Math.min(a52Var.d.length(), 4)), a52Var.e, 0, false);
+                    joaVar.d(a52Var.b, a52Var.c, a52Var.d.toUpperCase().substring(0, Math.min(a52Var.d.length(), 4)), a52Var.e, 0, false);
                 }
                 File file = a52Var.f;
                 h52 h52Var = this.Y;
                 if (file != null) {
-                    ioaVar.b(h52Var.g0.containsKey(file.toString()), !h52Var.j0);
+                    joaVar.b(h52Var.g0.containsKey(file.toString()), !h52Var.j0);
                     return;
                 } else {
-                    ioaVar.b(false, !h52Var.j0);
+                    joaVar.b(false, !h52Var.j0);
                     return;
                 }
             }
@@ -198,13 +198,13 @@ public final class g52 extends yf9 {
             }
             ArrayList arrayList2 = (ArrayList) hashMap.get((String) arrayList.get(i7));
             if (arrayList2 != null) {
-                ab7 ab7Var = (ab7) arrayList2.get(i3);
-                boolean z2 = ioaVar.getMessage() != null && ioaVar.getMessage().f1() == ab7Var.f1();
+                bb7 bb7Var = (bb7) arrayList2.get(i3);
+                boolean z2 = joaVar.getMessage() != null && joaVar.getMessage().f1() == bb7Var.f1();
                 if (i3 != arrayList2.size() - 1 || (i7 == arrayList.size() - 1 && this.T)) {
                     z = true;
                 }
-                ioaVar.c(ab7Var, z);
-                ioaVar.getViewTreeObserver().addOnPreDrawListener(new f52(this, ioaVar, ab7Var, z2, (byte) 0));
+                joaVar.c(bb7Var, z);
+                joaVar.getViewTreeObserver().addOnPreDrawListener(new f52(this, joaVar, bb7Var, z2, (byte) 0));
             }
         }
     }
@@ -242,13 +242,13 @@ public final class g52 extends yf9 {
         while (true) {
             ArrayList arrayList = this.S;
             if (i >= arrayList.size()) {
-                Z(j2, j3, j4, rl4.l3[2], str, z);
+                Z(j2, j3, j4, sl4.l3[2], str, z);
                 return;
             }
-            pl4 pl4Var = (pl4) arrayList.get(i);
-            byte b = pl4Var.d;
+            ql4 ql4Var = (ql4) arrayList.get(i);
+            byte b = ql4Var.d;
             if (b == 4) {
-                TLObject tLObject = pl4Var.f;
+                TLObject tLObject = ql4Var.f;
                 if (tLObject instanceof TLRPC.User) {
                     j = ((TLRPC.User) tLObject).id;
                 } else if (tLObject instanceof TLRPC.Chat) {
@@ -256,25 +256,25 @@ public final class g52 extends yf9 {
                 }
                 j2 = j;
             } else if (b == 6) {
-                nl4 nl4Var = pl4Var.g;
-                j3 = nl4Var.b;
-                j4 = nl4Var.c;
+                ol4 ol4Var = ql4Var.g;
+                j3 = ol4Var.b;
+                j4 = ol4Var.c;
             }
             i++;
         }
     }
 
     /* JADX WARN: Type inference failed for: r0v6, types: [b52, java.lang.Runnable] */
-    public final void Z(final long j, final long j2, final long j3, pl4 pl4Var, final String str, boolean z) {
+    public final void Z(final long j, final long j2, final long j3, ql4 ql4Var, final String str, boolean z) {
         h52 h52Var = this.Y;
         v42 v42Var = h52Var.K;
         u42 u42Var = h52Var.a0;
         Locale locale = Locale.ENGLISH;
-        final String str2 = j + j2 + j3 + ((int) pl4Var.d) + str;
+        final String str2 = j + j2 + j3 + ((int) ql4Var.d) + str;
         String str3 = this.J;
         final boolean z2 = str3 != null && str3.equals(str2);
         boolean z3 = !z2 && z;
-        this.E = pl4Var;
+        this.E = ql4Var;
         this.y = j;
         this.F = j2;
         this.G = j3;
@@ -318,7 +318,7 @@ public final class g52 extends yf9 {
         }
         final int i = 1 + this.U;
         this.U = i;
-        final k5 a = k5.a(dlc.t0);
+        final k5 a = k5.a(glc.t0);
         ?? r0 = new Runnable() { // from class: b52
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.lang.Runnable
@@ -343,7 +343,7 @@ public final class g52 extends yf9 {
                     tL_messages_search.q = str4;
                     tL_messages_search.limit = 20;
                     tL_messages_search.filter = g52Var.E.e;
-                    tL_messages_search.peer = lj7.s1(i3).j1(j6);
+                    tL_messages_search.peer = mj7.s1(i3).j1(j6);
                     if (j7 > 0) {
                         tL_messages_search.min_date = (int) (j7 / 1000);
                     }
@@ -351,7 +351,7 @@ public final class g52 extends yf9 {
                         tL_messages_search.max_date = (int) (j8 / 1000);
                     }
                     if (z4 && str4.equals(g52Var.K) && !arrayList5.isEmpty()) {
-                        tL_messages_search.offset_id = ((ab7) o40.h(1, arrayList5)).f1();
+                        tL_messages_search.offset_id = ((bb7) o40.h(1, arrayList5)).f1();
                     } else {
                         tL_messages_search.offset_id = 0;
                     }
@@ -369,7 +369,7 @@ public final class g52 extends yf9 {
                         j4 = j8;
                         k5Var = k5Var2;
                         i2 = 20;
-                        zl7.a0(i3).P0(0, str4, arrayList6, new ArrayList(), new ArrayList(), null, -1);
+                        am7.a0(i3).P0(0, str4, arrayList6, new ArrayList(), new ArrayList(), null, -1);
                         arrayList4 = arrayList6;
                     }
                     TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal2 = new TLRPC.TL_messages_searchGlobal();
@@ -383,21 +383,21 @@ public final class g52 extends yf9 {
                         tL_messages_searchGlobal2.max_date = (int) (j4 / 1000);
                     }
                     if (z4 && str4.equals(g52Var.K) && !arrayList5.isEmpty()) {
-                        ab7 ab7Var = (ab7) o40.h(1, arrayList5);
-                        tL_messages_searchGlobal2.offset_id = ab7Var.f1();
+                        bb7 bb7Var = (bb7) o40.h(1, arrayList5);
+                        tL_messages_searchGlobal2.offset_id = bb7Var.f1();
                         tL_messages_searchGlobal2.offset_rate = g52Var.H;
-                        TLRPC.Peer peer = ab7Var.k.peer_id;
+                        TLRPC.Peer peer = bb7Var.k.peer_id;
                         long j9 = peer.channel_id;
                         if (j9 == 0) {
                             j9 = peer.chat_id;
                             if (j9 == 0) {
                                 j5 = peer.user_id;
-                                tL_messages_searchGlobal2.offset_peer = lj7.s1(i3).j1(j5);
+                                tL_messages_searchGlobal2.offset_peer = mj7.s1(i3).j1(j5);
                                 tL_messages_searchGlobal = tL_messages_searchGlobal2;
                             }
                         }
                         j5 = -j9;
-                        tL_messages_searchGlobal2.offset_peer = lj7.s1(i3).j1(j5);
+                        tL_messages_searchGlobal2.offset_peer = mj7.s1(i3).j1(j5);
                         tL_messages_searchGlobal = tL_messages_searchGlobal2;
                     } else {
                         tL_messages_searchGlobal2.offset_rate = 0;
@@ -409,7 +409,7 @@ public final class g52 extends yf9 {
                 g52Var.K = str4;
                 g52Var.J = str2;
                 final ArrayList arrayList7 = new ArrayList();
-                rl4.I1(g52Var.K, arrayList7);
+                sl4.I1(g52Var.K, arrayList7);
                 ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i3);
                 final int i4 = i;
                 final k5 k5Var3 = k5Var;
@@ -423,9 +423,9 @@ public final class g52 extends yf9 {
                             TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
                             int size = messages_messages.messages.size();
                             for (int i5 = 0; i5 < size; i5++) {
-                                ab7 ab7Var2 = new ab7(k5Var4.a, messages_messages.messages.get(i5), false, true);
-                                ab7Var2.O5(str5, true);
-                                arrayList8.add(ab7Var2);
+                                bb7 bb7Var2 = new bb7(k5Var4.a, messages_messages.messages.get(i5), false, true);
+                                bb7Var2.O5(str5, true);
+                                arrayList8.add(bb7Var2);
                             }
                         }
                         bm.f3(new qh1(g52.this, i4, tL_error, tLObject, k5Var4, z4, str5, arrayList8, j6, j7, arrayList4, arrayList7));
@@ -458,7 +458,7 @@ public final class g52 extends yf9 {
         boolean z2;
         AnimatorSet animatorSet;
         h52 h52Var = this.Y;
-        rl4 rl4Var = h52Var.T;
+        sl4 sl4Var = h52Var.T;
         int i = 0;
         boolean z3 = false;
         boolean z4 = false;
@@ -468,11 +468,11 @@ public final class g52 extends yf9 {
             if (i >= arrayList3.size()) {
                 break;
             }
-            if (((pl4) arrayList3.get(i)).a()) {
+            if (((ql4) arrayList3.get(i)).a()) {
                 z3 = true;
-            } else if (((pl4) arrayList3.get(i)).d == 4) {
+            } else if (((ql4) arrayList3.get(i)).d == 4) {
                 z4 = true;
-            } else if (((pl4) arrayList3.get(i)).d == 6) {
+            } else if (((ql4) arrayList3.get(i)).d == 6) {
                 z5 = true;
             }
             i++;
@@ -486,13 +486,13 @@ public final class g52 extends yf9 {
                 arrayList2 = null;
             }
             if (arrayList != null || arrayList2 != null) {
-                rl4Var.K1(arrayList, arrayList2, false);
+                sl4Var.K1(arrayList, arrayList2, false);
                 z2 = true;
                 if (!z2) {
-                    rl4Var.K1(null, null, false);
+                    sl4Var.K1(null, null, false);
                 }
-                rl4Var.setEnabled(z2);
-                Object tag = rl4Var.getTag();
+                sl4Var.setEnabled(z2);
+                Object tag = sl4Var.getTag();
                 if (z2) {
                     if (tag == null) {
                         return;
@@ -500,19 +500,19 @@ public final class g52 extends yf9 {
                 } else if (tag != null) {
                     return;
                 }
-                rl4Var.setTag(z2 ? 1 : null);
+                sl4Var.setTag(z2 ? 1 : null);
                 animatorSet = h52Var.U;
                 if (animatorSet != null) {
                     animatorSet.cancel();
                 }
                 if (z2) {
-                    rl4Var.setVisibility(0);
+                    sl4Var.setVisibility(0);
                 }
                 AnimatorSet animatorSet2 = new AnimatorSet();
                 h52Var.U = animatorSet2;
                 v42 v42Var = h52Var.K;
                 Property property = View.TRANSLATION_Y;
-                animatorSet2.playTogether(ObjectAnimator.ofFloat(v42Var, (Property<v42, Float>) property, !z2 ? bm.M(44.0f) : 0.0f), ObjectAnimator.ofFloat(rl4Var, (Property<rl4, Float>) property, !z2 ? 0.0f : -bm.M(44.0f)), ObjectAnimator.ofFloat(h52Var.V, (Property<qo4, Float>) property, !z2 ? bm.M(44.0f) : 0.0f), ObjectAnimator.ofFloat(h52Var.a0, (Property<u42, Float>) property, z2 ? bm.M(44.0f) : 0.0f));
+                animatorSet2.playTogether(ObjectAnimator.ofFloat(v42Var, (Property<v42, Float>) property, !z2 ? bm.M(44.0f) : 0.0f), ObjectAnimator.ofFloat(sl4Var, (Property<sl4, Float>) property, !z2 ? 0.0f : -bm.M(44.0f)), ObjectAnimator.ofFloat(h52Var.V, (Property<ro4, Float>) property, !z2 ? bm.M(44.0f) : 0.0f), ObjectAnimator.ofFloat(h52Var.a0, (Property<u42, Float>) property, z2 ? bm.M(44.0f) : 0.0f));
                 h52Var.U.addListener(new o91((Object) this, (byte) 17));
                 h52Var.U.setInterpolator(f73.g);
                 h52Var.U.setDuration(180L);
@@ -522,11 +522,11 @@ public final class g52 extends yf9 {
         z2 = false;
         if (!z2) {
         }
-        rl4Var.setEnabled(z2);
-        Object tag2 = rl4Var.getTag();
+        sl4Var.setEnabled(z2);
+        Object tag2 = sl4Var.getTag();
         if (z2) {
         }
-        rl4Var.setTag(z2 ? 1 : null);
+        sl4Var.setTag(z2 ? 1 : null);
         animatorSet = h52Var.U;
         if (animatorSet != null) {
         }
@@ -536,46 +536,46 @@ public final class g52 extends yf9 {
         h52Var.U = animatorSet22;
         v42 v42Var2 = h52Var.K;
         Property property2 = View.TRANSLATION_Y;
-        animatorSet22.playTogether(ObjectAnimator.ofFloat(v42Var2, (Property<v42, Float>) property2, !z2 ? bm.M(44.0f) : 0.0f), ObjectAnimator.ofFloat(rl4Var, (Property<rl4, Float>) property2, !z2 ? 0.0f : -bm.M(44.0f)), ObjectAnimator.ofFloat(h52Var.V, (Property<qo4, Float>) property2, !z2 ? bm.M(44.0f) : 0.0f), ObjectAnimator.ofFloat(h52Var.a0, (Property<u42, Float>) property2, z2 ? bm.M(44.0f) : 0.0f));
+        animatorSet22.playTogether(ObjectAnimator.ofFloat(v42Var2, (Property<v42, Float>) property2, !z2 ? bm.M(44.0f) : 0.0f), ObjectAnimator.ofFloat(sl4Var, (Property<sl4, Float>) property2, !z2 ? 0.0f : -bm.M(44.0f)), ObjectAnimator.ofFloat(h52Var.V, (Property<ro4, Float>) property2, !z2 ? bm.M(44.0f) : 0.0f), ObjectAnimator.ofFloat(h52Var.a0, (Property<u42, Float>) property2, z2 ? bm.M(44.0f) : 0.0f));
         h52Var.U.addListener(new o91((Object) this, (byte) 17));
         h52Var.U.setInterpolator(f73.g);
         h52Var.U.setDuration(180L);
         h52Var.U.start();
     }
 
-    @Override // yf9, ig9
+    @Override // zf9, jg9
     public final void f() {
         X(false);
         this.Y.m0();
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // ig9
-    public final eh9 x(ViewGroup viewGroup, int i) {
-        ub5 ub5Var;
+    @Override // jg9
+    public final fh9 x(ViewGroup viewGroup, int i) {
+        vb5 vb5Var;
         View view;
-        yxb yxbVar = this.Y.c;
+        ayb aybVar = this.Y.c;
         Context context = this.r;
         if (i != 0) {
             if (i != 1) {
                 if (i == 2) {
-                    qo4 qo4Var = new qo4(context, yxbVar);
-                    qo4Var.setViewType(3);
-                    qo4Var.setIsSingleCell(true);
-                    ub5Var = qo4Var;
+                    ro4 ro4Var = new ro4(context, aybVar);
+                    ro4Var.setViewType(3);
+                    ro4Var.setIsSingleCell(true);
+                    vb5Var = ro4Var;
                 } else if (i != 4) {
                     view = new View(context);
                     view.setTag(-33024);
-                    return d37.h(view, view, -1, -2);
+                    return e37.h(view, view, -1, -2);
                 }
             }
-            ioa ioaVar = new ioa(i == 1 ? 1 : 2, yxbVar, context);
-            ioaVar.setDrawDownloadIcon(false);
-            view = ioaVar;
-            return d37.h(view, view, -1, -2);
+            joa joaVar = new joa(i == 1 ? 1 : 2, aybVar, context);
+            joaVar.setDrawDownloadIcon(false);
+            view = joaVar;
+            return e37.h(view, view, -1, -2);
         }
-        ub5Var = new ub5(context, yxbVar);
-        view = ub5Var;
-        return d37.h(view, view, -1, -2);
+        vb5Var = new vb5(context, aybVar);
+        view = vb5Var;
+        return e37.h(view, view, -1, -2);
     }
 }

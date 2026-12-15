@@ -4,7 +4,7 @@ import android.graphics.PointF;
 import android.view.animation.Interpolator;
 import android.view.animation.PathInterpolator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class f73 implements Interpolator {
     public static final f73 f = new f73(0.25d, 0.1d, 0.25d, 1.0d);
@@ -21,7 +21,7 @@ public final class f73 implements Interpolator {
     public final PointF e;
 
     static {
-        new PathInterpolator(v6f.d("M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1"));
+        new PathInterpolator(x6f.d("M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1"));
         new PathInterpolator(0.05f, 0.7f, 0.1f, 1.0f);
         new PathInterpolator(0.3f, 0.0f, 0.8f, 0.15f);
         l = new PathInterpolator(0.0f, 0.0f, 0.0f, 1.0f);
@@ -35,12 +35,12 @@ public final class f73 implements Interpolator {
         this.e = new PointF();
         float f6 = pointF.x;
         if (f6 < 0.0f || f6 > 1.0f) {
-            gi6.j("startX value must be in the range [0, 1]");
+            hi6.j("startX value must be in the range [0, 1]");
             throw null;
         }
         float f7 = pointF2.x;
         if (f7 < 0.0f || f7 > 1.0f) {
-            gi6.j("endX value must be in the range [0, 1]");
+            hi6.j("endX value must be in the range [0, 1]");
             throw null;
         }
         this.a = pointF;

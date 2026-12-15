@@ -7,13 +7,13 @@ import androidx.car.app.messaging.model.IConversationCallback;
 import androidx.car.app.utils.e;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 class ConversationCallbackDelegateImpl implements tz2 {
     private final IConversationCallback mConversationCallbackBinder;
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+    /* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
     static class ConversationCallbackStub extends IConversationCallback.Stub {
         private final sz2 mConversationCallback;
 
@@ -35,8 +35,8 @@ class ConversationCallbackDelegateImpl implements tz2 {
 
         @Override // androidx.car.app.messaging.model.IConversationCallback
         public void onMarkAsRead(IOnDoneCallback iOnDoneCallback) {
-            e.c(iOnDoneCallback, "onMarkAsRead", new cj9() { // from class: androidx.car.app.messaging.model.b
-                @Override // cj9
+            e.c(iOnDoneCallback, "onMarkAsRead", new dj9() { // from class: androidx.car.app.messaging.model.b
+                @Override // dj9
                 public final Object a() {
                     Object lambda$onMarkAsRead$0;
                     lambda$onMarkAsRead$0 = ConversationCallbackDelegateImpl.ConversationCallbackStub.this.lambda$onMarkAsRead$0();
@@ -47,8 +47,8 @@ class ConversationCallbackDelegateImpl implements tz2 {
 
         @Override // androidx.car.app.messaging.model.IConversationCallback
         public void onTextReply(IOnDoneCallback iOnDoneCallback, final String str) {
-            e.c(iOnDoneCallback, "onReply", new cj9() { // from class: androidx.car.app.messaging.model.a
-                @Override // cj9
+            e.c(iOnDoneCallback, "onReply", new dj9() { // from class: androidx.car.app.messaging.model.a
+                @Override // dj9
                 public final Object a() {
                     Object lambda$onTextReply$1;
                     lambda$onTextReply$1 = ConversationCallbackDelegateImpl.ConversationCallbackStub.this.lambda$onTextReply$1(str);
@@ -62,23 +62,23 @@ class ConversationCallbackDelegateImpl implements tz2 {
         this.mConversationCallbackBinder = new ConversationCallbackStub(sz2Var);
     }
 
-    public void sendMarkAsRead(k08 k08Var) {
+    public void sendMarkAsRead(l08 l08Var) {
         try {
             IConversationCallback iConversationCallback = this.mConversationCallbackBinder;
             Objects.requireNonNull(iConversationCallback);
             iConversationCallback.onMarkAsRead(e.a());
         } catch (RemoteException e) {
-            prb.c(e);
+            trb.c(e);
         }
     }
 
-    public void sendTextReply(String str, k08 k08Var) {
+    public void sendTextReply(String str, l08 l08Var) {
         try {
             IConversationCallback iConversationCallback = this.mConversationCallbackBinder;
             Objects.requireNonNull(iConversationCallback);
             iConversationCallback.onTextReply(e.a(), str);
         } catch (RemoteException e) {
-            prb.c(e);
+            trb.c(e);
         }
     }
 

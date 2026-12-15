@@ -1,53 +1,146 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class bwb extends FrameLayout {
-    public final ImageView a;
-    public final vva b;
-    public final yxb c;
+    public TextView a;
+    public TextView b;
+    public RadioButton c;
     public boolean d;
+    public int e;
+    public float f;
+    public boolean h;
+    public byte n;
 
-    public bwb(Context context, yxb yxbVar) {
-        super(context);
-        this.c = yxbVar;
-        vva vvaVar = new vva(context);
-        this.b = vvaVar;
-        ezb.W(vvaVar, cyb.d5, yxbVar);
-        vvaVar.setTextSize(16);
-        vvaVar.setGravity(19);
-        addView(vvaVar, h3f.d(-1, 48.0f, 16, 22.0f, 0.0f, 56.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        ezb.s(imageView, cyb.w6, yxbVar, PorterDuff.Mode.SRC_IN);
-        addView(imageView, h3f.d(24, 24.0f, 8388629, 0.0f, 0.0f, 16.0f, 0.0f));
-        int i = cyb.b5;
-        int i2 = uxb.a;
-        int v0 = cyb.v0(null, i, false);
-        setBackground(uxb.d(v0, uxb.b(v0), new float[0]));
+    static {
+        new pn("animationProgress", (byte) 19);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
+    /* JADX INFO: Access modifiers changed from: private */
+    public void setAnimationProgress(float f) {
+        this.f = f;
+        getMeasuredWidth();
+        bm.M(40.0f);
+        getMeasuredHeight();
+    }
+
+    public final void b(String str, String str2, boolean z) {
+        TextView textView = this.a;
+        textView.setText(str);
+        TextView textView2 = this.b;
+        textView2.setText(str2);
+        this.c.a(false, false);
+        this.d = z;
+        textView2.setVisibility(0);
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(TextUtils.TruncateAt.END);
+        textView2.setPadding(0, 0, 0, 0);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        layoutParams.height = -2;
+        layoutParams.topMargin = bm.M(10.0f);
+        textView.setLayoutParams(layoutParams);
+        setWillNotDraw(!z);
+    }
+
+    public final void c() {
+        RadioButton radioButton = this.c;
+        TextView textView = this.b;
+        TextView textView2 = this.a;
+        byte b = this.n;
+        boolean z = this.h;
+        boolean z2 = ii6.a0;
+        if (z == z2) {
+            return;
+        }
+        this.h = z2;
+        textView2.setGravity((z2 ? 5 : 3) | 16);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+        boolean z3 = ii6.a0;
+        layoutParams.gravity = (z3 ? 5 : 3) | 48;
+        layoutParams.leftMargin = bm.M(z3 ? b : 64.0f);
+        layoutParams.rightMargin = bm.M(ii6.a0 ? 64.0f : b);
+        textView2.setLayoutParams(layoutParams);
+        textView.setGravity(ii6.a0 ? 5 : 3);
+        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        boolean z4 = ii6.a0;
+        layoutParams2.gravity = (z4 ? 5 : 3) | 48;
+        layoutParams2.leftMargin = bm.M(z4 ? b : 64.0f);
+        layoutParams2.rightMargin = bm.M(ii6.a0 ? 64.0f : b);
+        textView.setLayoutParams(layoutParams2);
+        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) radioButton.getLayoutParams();
+        layoutParams3.gravity = (ii6.a0 ? 5 : 3) | 16;
+        radioButton.setLayoutParams(layoutParams3);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
         if (this.d) {
-            yxb yxbVar = this.c;
-            Paint c = yxbVar != null ? yxbVar.c("paintDivider") : null;
-            if (c == null) {
-                c = cyb.h0;
-            }
-            canvas.drawLine(bm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, c);
+            canvas.drawLine(ii6.a0 ? 0.0f : bm.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ii6.a0 ? bm.M(64.0f) : 0), getMeasuredHeight() - 1, eyb.h0);
         }
     }
 
-    public void setDivider(boolean z) {
-        this.d = z;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        TextView textView = this.b;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setCheckable(true);
+        RadioButton radioButton = this.c;
+        accessibilityNodeInfo.setChecked(radioButton.f);
+        accessibilityNodeInfo.setContentDescription(ii6.M0(radioButton.f ? 2131747534 : 2131747536, null));
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a.getText());
+        if (!TextUtils.isEmpty(textView.getText())) {
+            sb.append("\n");
+            sb.append(textView.getText());
+        }
+        accessibilityNodeInfo.setContentDescription(sb);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(this.b.getVisibility() == 0 ? 64.0f : this.e) + (this.d ? 1 : 0), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        motionEvent.getX();
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View
+    public void setBackgroundColor(int i) {
+        clearAnimation();
+        super.setBackgroundColor(i);
+    }
+
+    public void setChecked(boolean z) {
+        this.c.a(z, true);
+    }
+
+    public void setHeight(int i) {
+        this.e = i;
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+    }
+
+    public void setTypeface(Typeface typeface) {
+        this.a.setTypeface(typeface);
     }
 }

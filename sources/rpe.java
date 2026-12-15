@@ -1,19 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class rpe implements fz7 {
-    public static final rpe a = new rpe();
+public final class rpe extends iqe {
+    public final int d;
+    public final int e;
 
-    static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)), 5)));
+    public rpe(byte[] bArr, int i, int i2) {
+        super(bArr);
+        iqe.n(i, i + i2, bArr.length);
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // iqe
+    public final byte h(int i) {
+        int i2 = this.e;
+        if (((i2 - (i + 1)) | i) >= 0) {
+            return this.b[this.d + i];
         }
-        throw null;
+        if (i < 0) {
+            throw new ArrayIndexOutOfBoundsException(qs9.j(i, "Index < 0: "));
+        }
+        throw new ArrayIndexOutOfBoundsException(o40.i(i, i2, "Index > length: ", ", "));
+    }
+
+    @Override // iqe
+    public final byte i(int i) {
+        return this.b[this.d + i];
+    }
+
+    @Override // iqe
+    public final int j() {
+        return this.d;
+    }
+
+    @Override // iqe
+    public final int k() {
+        return this.e;
+    }
+
+    @Override // iqe
+    public final void l(int i, byte[] bArr) {
+        System.arraycopy(this.b, this.d, bArr, 0, i);
     }
 }

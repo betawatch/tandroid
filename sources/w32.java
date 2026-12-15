@@ -15,9 +15,9 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class w32 extends p22 implements nv7 {
+public final class w32 extends p22 implements ov7 {
     public final xx0 J;
     public boolean K;
     public long L;
@@ -30,7 +30,7 @@ public final class w32 extends p22 implements nv7 {
     public boolean S;
     public final q32 T;
     public final wx0 U;
-    public final iva V;
+    public final jva V;
     public final c8 W;
     public final c8 a0;
     public int b0;
@@ -46,44 +46,44 @@ public final class w32 extends p22 implements nv7 {
     public boolean l0;
     public int m0;
 
-    public w32(b32 b32Var, yxb yxbVar, Context context) {
-        super(b32Var, yxbVar, context);
+    public w32(b32 b32Var, ayb aybVar, Context context) {
+        super(b32Var, aybVar, context);
         this.h0 = new m32(this, (byte) 2);
         this.k0 = new Paint();
         this.m0 = -1;
-        iva a = this.d.h2.D().a(0, R.drawable.ic_ab_other);
+        jva a = this.d.h2.D().a(0, R.drawable.ic_ab_other);
         this.V = a;
         a.setVisibility(8);
-        a.e(R.id.menu_open_bot, R.drawable.msg_bot, hi6.M0(2131752887, null));
-        c8 e = a.e(R.id.menu_settings, R.drawable.msg_settings, hi6.M0(2131752872, null));
+        a.e(R.id.menu_open_bot, R.drawable.msg_bot, ii6.M0(2131752887, null));
+        c8 e = a.e(R.id.menu_settings, R.drawable.msg_settings, ii6.M0(2131752872, null));
         this.W = e;
         e.setVisibility(8);
-        a.e(R.id.menu_reload_page, R.drawable.msg_retry, hi6.M0(2131752886, null));
-        c8 e2 = a.e(R.id.menu_add_to_home_screen_bot, R.drawable.msg_home, hi6.M0(2131754383, null));
+        a.e(R.id.menu_reload_page, R.drawable.msg_retry, ii6.M0(2131752886, null));
+        c8 e2 = a.e(R.id.menu_add_to_home_screen_bot, R.drawable.msg_home, ii6.M0(2131754383, null));
         this.a0 = e2;
         e2.setVisibility(8);
-        a.e(R.id.menu_tos_bot, R.drawable.menu_intro, hi6.M0(2131752869, null));
-        a.e(R.id.menu_report_bot, R.drawable.msg_report, hi6.M0(2131752885, null));
-        a.e(R.id.menu_delete_bot, R.drawable.msg_delete, hi6.M0(2131752890, null));
-        xx0 xx0Var = new xx0(this, context, yxbVar, cyb.u0(cyb.b5, this.c), (byte) 1);
+        a.e(R.id.menu_tos_bot, R.drawable.menu_intro, ii6.M0(2131752869, null));
+        a.e(R.id.menu_report_bot, R.drawable.msg_report, ii6.M0(2131752885, null));
+        a.e(R.id.menu_delete_bot, R.drawable.msg_delete, ii6.M0(2131752890, null));
+        xx0 xx0Var = new xx0(this, context, aybVar, eyb.u0(eyb.b5, this.c), (byte) 1);
         this.J = xx0Var;
         wx0 wx0Var = new wx0((byte) 1, context, this);
         this.U = wx0Var;
-        wx0Var.addView(xx0Var, h3f.c(-1.0f, -1));
+        wx0Var.addView(xx0Var, j3f.c(-1.0f, -1));
         wx0Var.setScrollListener(new m32(this, (byte) 3));
         wx0Var.setScrollEndListener(new m32(this, (byte) 4));
         wx0Var.setDelegate(new n32(this));
         wx0Var.setIsKeyboardVisible(new n32(this));
-        addView(wx0Var, h3f.c(-1.0f, -1));
-        q32 q32Var = new q32(context, yxbVar);
+        addView(wx0Var, j3f.c(-1.0f, -1));
+        q32 q32Var = new q32(context, aybVar);
         this.T = q32Var;
-        addView(q32Var, h3f.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 84.0f));
+        addView(q32Var, j3f.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 84.0f));
         xx0Var.setWebViewProgressListener(new dx(this, (byte) 5));
-        rv7.e().b(this, rv7.s4);
+        sv7.e().b(this, sv7.s4);
     }
 
     private int getCaptureColor() {
-        return this.d0 ? this.e0 : cyb.u0(cyb.b5, this.c);
+        return this.d0 ? this.e0 : eyb.u0(eyb.b5, this.c);
     }
 
     @Override // p22
@@ -157,20 +157,20 @@ public final class w32 extends p22 implements nv7 {
             q32Var.setLoadProgress(0.0f);
             q32Var.setAlpha(1.0f);
             q32Var.setVisibility(0);
-            xx0Var.setBotUser(lj7.s1(this.Q).X1(Long.valueOf(this.L)));
+            xx0Var.setBotUser(mj7.s1(this.Q).X1(Long.valueOf(this.L)));
             xx0Var.p(this.Q, this.L);
-            rv7.f(xx0Var.N).d(new kv0(xx0Var, (byte) 1));
+            sv7.f(xx0Var.N).d(new kv0(xx0Var, (byte) 1));
             return;
         }
         if (i == R.id.menu_delete_bot) {
-            ArrayList<TLRPC.TL_attachMenuBot> arrayList = py6.d0(this.Q).b.bots;
+            ArrayList<TLRPC.TL_attachMenuBot> arrayList = qy6.d0(this.Q).b.bots;
             int size = arrayList.size();
             while (i2 < size) {
                 TLRPC.TL_attachMenuBot tL_attachMenuBot = arrayList.get(i2);
                 i2++;
                 TLRPC.TL_attachMenuBot tL_attachMenuBot2 = tL_attachMenuBot;
                 if (tL_attachMenuBot2.bot_id == this.L) {
-                    b32Var.E0(tL_attachMenuBot2, lj7.s1(this.Q).X1(Long.valueOf(this.L)));
+                    b32Var.E0(tL_attachMenuBot2, mj7.s1(this.Q).X1(Long.valueOf(this.L)));
                     return;
                 }
             }
@@ -181,11 +181,11 @@ public final class w32 extends p22 implements nv7 {
             xx0Var.Q = System.currentTimeMillis();
             xx0Var.v("settings_button_pressed", null);
         } else if (i == R.id.menu_add_to_home_screen_bot) {
-            py6.d0(this.Q).z0(this.L, py6.f2 ? 1 : 0, null);
+            qy6.d0(this.Q).z0(this.L, qy6.f2 ? 1 : 0, null);
         } else if (i == R.id.menu_tos_bot) {
-            v11.u(getContext(), hi6.M0(2131752868, null));
+            v11.u(getContext(), ii6.M0(2131752868, null));
         } else if (i == R.id.menu_report_bot) {
-            ok9.z0(this.Q, getContext(), new m41(x21.a(getContext()), this.c), this.L);
+            pk9.z0(this.Q, getContext(), new m41(x21.a(getContext()), this.c), this.L);
         }
     }
 
@@ -210,11 +210,11 @@ public final class w32 extends p22 implements nv7 {
 
     @Override // p22
     public final void U(p22 p22Var) {
-        CharSequence r = rlc.r(lj7.s1(this.Q).X1(Long.valueOf(this.L)));
+        CharSequence r = tlc.r(mj7.s1(this.Q).X1(Long.valueOf(this.L)));
         try {
             TextPaint textPaint = new TextPaint();
             textPaint.setTextSize(bm.M(20.0f));
-            r = qy3.m(r, textPaint.getFontMetricsInt(), false, null, 0);
+            r = ry3.m(r, textPaint.getFontMetricsInt(), false, null, 0);
         } catch (Exception unused) {
         }
         setHeaderTitle(r);
@@ -262,26 +262,26 @@ public final class w32 extends p22 implements nv7 {
             this.d.dismiss();
             return true;
         }
-        TLRPC.User X1 = lj7.s1(this.Q).X1(Long.valueOf(this.L));
+        TLRPC.User X1 = mj7.s1(this.Q).X1(Long.valueOf(this.L));
         String m = X1 != null ? by2.m(0, X1.first_name, X1.last_name) : null;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
         de deVar = alertDialog$Builder.a;
         deVar.S = m;
-        deVar.U = hi6.M0(2131752892, null);
-        alertDialog$Builder.j(hi6.M0(2131752891, null), new n32(this));
-        alertDialog$Builder.g(hi6.M0(2131752564, null), null);
+        deVar.U = ii6.M0(2131752892, null);
+        alertDialog$Builder.j(ii6.M0(2131752891, null), new n32(this));
+        alertDialog$Builder.g(ii6.M0(2131752564, null), null);
         deVar.show();
-        ezb.X((TextView) deVar.d(-1), cyb.k7, this.c);
+        gzb.X((TextView) deVar.d(-1), eyb.k7, this.c);
         return false;
     }
 
-    @Override // nv7
+    @Override // ov7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = rv7.B1;
+        int i3 = sv7.B1;
         xx0 xx0Var = this.J;
         if (i != i3) {
-            if (i == rv7.s4) {
-                xx0Var.n.b(cyb.u0(cyb.b5, this.c), rv7.i2);
+            if (i == sv7.s4) {
+                xx0Var.n.b(eyb.u0(eyb.b5, this.c), sv7.i2);
                 return;
             }
             return;
@@ -453,15 +453,15 @@ public final class w32 extends p22 implements nv7 {
 
     @Override // p22
     public final void x() {
-        rv7.f(this.Q).n(this, rv7.B1);
-        rv7.e().n(this, rv7.s4);
-        hva D = this.d.h2.D();
-        iva ivaVar = this.V;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = ivaVar.b;
+        sv7.f(this.Q).n(this, sv7.B1);
+        sv7.e().n(this, sv7.s4);
+        iva D = this.d.h2.D();
+        jva jvaVar = this.V;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = jvaVar.b;
         if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
             actionBarPopupWindow$ActionBarPopupWindowLayout.d();
         }
-        D.removeView(ivaVar);
+        D.removeView(jvaVar);
         this.J.f();
         this.g0 = true;
         bm.r(this.h0);

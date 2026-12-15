@@ -1,145 +1,64 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.DataSettingsActivity;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vec implements xmc {
+public final /* synthetic */ class vec implements smc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ jfc b;
+    public final /* synthetic */ wmc c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ String f;
+    public final /* synthetic */ long g;
 
-    public /* synthetic */ vec(Object obj, long j, TLObject tLObject, byte b) {
+    public /* synthetic */ vec(jfc jfcVar, wmc wmcVar, boolean z, int i, String str, long j, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = j;
-        this.d = tLObject;
+        this.b = jfcVar;
+        this.c = wmcVar;
+        this.d = z;
+        this.e = i;
+        this.f = str;
+        this.g = j;
     }
 
-    /* JADX WARN: Type inference failed for: r0v10, types: [boolean] */
-    @Override // xmc
-    public final void a(Object obj) {
-        ?? r0;
+    @Override // smc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        boolean z = true;
-        long j = this.b;
-        Object obj2 = this.d;
-        Object obj3 = this.c;
+        long j = this.g;
+        String str = this.f;
+        int i = this.e;
+        boolean z = this.d;
+        wmc wmcVar = this.c;
+        jfc jfcVar = this.b;
         switch (b) {
             case 0:
-                hfc hfcVar = (hfc) obj3;
-                ab7 ab7Var = (ab7) obj2;
-                TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
-                TLRPC.Message message = ab7Var.k;
-                message.summaryText = tL_textWithEntities;
-                if (tL_textWithEntities == null) {
-                    message.summarizedOpen = false;
-                }
-                hfcVar.getMessagesStorage().c2(j, ab7Var.k);
-                rv7.f(hfcVar.currentAccount).k(rv7.O1, ab7Var, Boolean.TRUE);
-                break;
-            case 1:
-                DataSettingsActivity dataSettingsActivity = (DataSettingsActivity) obj3;
-                Long l = (Long) obj;
-                bm.r((w93) obj2);
-                if (!dataSettingsActivity.W && System.currentTimeMillis() - j <= 120) {
-                    z = false;
-                }
-                dataSettingsActivity.W = z;
-                dataSettingsActivity.Y = l.longValue();
-                dataSettingsActivity.X = false;
-                if (dataSettingsActivity.a != null && (r0 = dataSettingsActivity.s) >= 0) {
-                    dataSettingsActivity.t0(r0 == true ? 1 : 0);
-                    break;
-                }
-                break;
-            case 2:
-                Runnable runnable = (Runnable) obj;
-                ((de) obj2).r(150L);
-                om3 om3Var = ((ll3) obj3).b;
-                Boolean bool = om3Var.H.bot_participant;
-                if (bool != null && bool.booleanValue()) {
-                    om3Var.getMessagesController().k(this.b, om3Var.getMessagesController().X1(Long.valueOf(om3Var.I)), null, om3Var, false, runnable, new oe(runnable, (byte) 12));
+                String str2 = (String) obj;
+                Boolean bool = (Boolean) obj2;
+                if (str2 == null) {
+                    jfcVar.L(j, false);
+                    sv7.e().k(sv7.U4, 1, ii6.M0(bool.booleanValue() ? 2131743505 : 2131743504, null));
                     break;
                 } else {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 3:
-                e05 e05Var = (e05) obj3;
-                e05Var.d(j).c = (ArrayList) obj;
-                e05Var.f(j, (TL_payments.TL_StarGiftAuctionState) obj2);
-                break;
-            case 4:
-                ((xmc) obj2).a(j == ((p95) obj3).l() ? (y85) obj : null);
-                break;
-            case 5:
-                TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = (TLRPC.TL_messageActionStarGiftOnchainOffer) obj2;
-                ((fj7) obj3).run();
-                if (!((Boolean) obj).booleanValue()) {
-                    d18.g(j);
-                    d18.s(2131749479, tL_messageActionStarGiftOnchainOffer.gift);
-                    break;
-                }
-                break;
-            case 6:
-                String str = (String) obj2;
-                v18.x((TL_stars.TL_starGiftUnique) obj3, ((Boolean) obj).booleanValue() ? hi6.a0(null, null, 2131749471, str, v18.n(j)) : hi6.a0(null, null, 2131749551, str), null);
-                break;
-            case 7:
-                RectF rectF = ProfileActivity.s7;
-                ((ProfileActivity) obj3).G2((Context) obj2, j, (TL_payments.connectedBotStarRef) obj);
-                break;
-            case 8:
-                s4b s4bVar = (s4b) obj3;
-                lj7 lj7Var = (lj7) obj2;
-                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
-                if (tL_premium_boostsStatus != null && tL_premium_boostsStatus.level < lj7Var.n4.g2.f()) {
-                    ji1 G0 = lj7Var.G0();
-                    long j2 = this.b;
-                    G0.b(j2, tL_premium_boostsStatus, new xec((Object) s4bVar, (Object) tL_premium_boostsStatus, j2, (Object) lj7Var, (byte) 8));
-                    break;
-                } else {
-                    s4bVar.b2.setLoading(false);
-                    s4bVar.x2(true);
+                    TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+                    tL_textWithEntities.text = str2;
+                    wmcVar.a(Boolean.valueOf(z), Integer.valueOf(i), tL_textWithEntities, str);
                     break;
                 }
             default:
-                shb shbVar = (shb) obj3;
-                upc upcVar = (upc) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                if (!shbVar.h && shbVar.o == upcVar) {
-                    StringBuilder sb = new StringBuilder("Dictation: captions: ");
-                    sb.append(arrayList.size());
-                    sb.append(" chunks kept, read in ");
-                    sb.append(SystemClock.elapsedRealtime() - j);
-                    ps9.r(" ms", sb);
-                    shbVar.p = arrayList;
-                    shbVar.q = true;
-                    shbVar.a();
-                    shbVar.j();
+                String str3 = (String) obj;
+                Boolean bool2 = (Boolean) obj2;
+                if (str3 == null) {
+                    jfcVar.L(j, false);
+                    sv7.e().k(sv7.U4, 1, ii6.M0(bool2.booleanValue() ? 2131743505 : 2131743504, null));
+                    break;
+                } else {
+                    TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
+                    tL_textWithEntities2.text = str3;
+                    wmcVar.a(Boolean.valueOf(z), Integer.valueOf(i), tL_textWithEntities2, str);
                     break;
                 }
-                break;
         }
-    }
-
-    public /* synthetic */ vec(Object obj, Object obj2, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = j;
     }
 }

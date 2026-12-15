@@ -5,7 +5,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kb2 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -24,17 +24,17 @@ public final /* synthetic */ class kb2 implements View.OnClickListener {
             case 0:
                 TLRPC.Chat currentChannel = ((nb) view.getParent()).getCurrentChannel();
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ub2Var.getParentActivity());
-                String M0 = hi6.M0(R.string.AppName, null);
+                String M0 = ii6.M0(R.string.AppName, null);
                 de deVar = alertDialog$Builder.a;
                 deVar.S = M0;
                 byte b2 = 2;
                 if (ub2Var.b0) {
-                    deVar.U = bm.V2(hi6.a0("RevokeLinkAlertChannel", null, 2131745660, ub2Var.getMessagesController().P2 + "/" + bf2.K(currentChannel, false), currentChannel.title));
+                    deVar.U = bm.V2(ii6.a0("RevokeLinkAlertChannel", null, 2131745660, ub2Var.getMessagesController().P2 + "/" + bf2.K(currentChannel, false), currentChannel.title));
                 } else {
-                    deVar.U = bm.V2(hi6.a0("RevokeLinkAlert", null, 2131745661, ub2Var.getMessagesController().P2 + "/" + bf2.K(currentChannel, false), currentChannel.title));
+                    deVar.U = bm.V2(ii6.a0("RevokeLinkAlert", null, 2131745661, ub2Var.getMessagesController().P2 + "/" + bf2.K(currentChannel, false), currentChannel.title));
                 }
-                alertDialog$Builder.g(hi6.M0(2131752564, null), null);
-                alertDialog$Builder.j(hi6.M0(2131745663, null), new l92(ub2Var, currentChannel, b2));
+                alertDialog$Builder.g(ii6.M0(2131752564, null), null);
+                alertDialog$Builder.j(ii6.M0(2131745663, null), new l92(ub2Var, currentChannel, b2));
                 ub2Var.showDialog(deVar);
                 break;
             case 1:
@@ -57,14 +57,14 @@ public final /* synthetic */ class kb2 implements View.OnClickListener {
                 }
                 break;
             case 3:
-                vq6 vq6Var = new vq6(ub2Var.a0, 0, 0L);
-                vq6Var.n0(ub2Var.Z, ub2Var.m0);
-                ub2Var.presentFragment(vq6Var);
+                wq6 wq6Var = new wq6(ub2Var.a0, 0, 0L);
+                wq6Var.n0(ub2Var.Z, ub2Var.m0);
+                ub2Var.presentFragment(wq6Var);
                 break;
             default:
                 boolean z = !ub2Var.c0;
                 ub2Var.c0 = z;
-                ((avb) view).setChecked(z);
+                ((cvb) view).setChecked(z);
                 break;
         }
     }

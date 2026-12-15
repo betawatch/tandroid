@@ -1,27 +1,35 @@
 // default package
 
+import android.content.Context;
 import android.text.TextPaint;
-import android.text.style.ClickableSpan;
 import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class w2b extends ClickableSpan {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ s4b b;
+public final class w2b extends TextView {
+    public final /* synthetic */ float a;
 
-    public w2b(s4b s4bVar, long j) {
-        this.b = s4bVar;
-        this.a = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w2b(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.b.V1(this.a);
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (View.MeasureSpec.getMode(i) != 0) {
+            int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+            TextPaint textPaint = new TextPaint(getPaint());
+            float f = this.a;
+            textPaint.setTextSize(f);
+            if (textPaint.measureText("0000 0000 0000 0000") > size && size > 0) {
+                f = (float) Math.floor((f * r3) / r1);
+            }
+            if (getTextSize() != f) {
+                setTextSize(0, f);
+            }
+        }
+        super.onMeasure(i, i2);
     }
 }

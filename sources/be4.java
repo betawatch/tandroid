@@ -1,11 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class be4 {
-    public final String a;
+import java.util.ArrayList;
 
-    public be4(String str) {
-        this.a = str;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class be4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wf b;
+
+    public /* synthetic */ be4(wf wfVar, byte b) {
+        this.a = b;
+        this.b = wfVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wf wfVar = this.b;
+        switch (b) {
+            case 0:
+                ((je4) wfVar.c).a(wfVar.b, -4, (ArrayList) wfVar.d);
+                break;
+            case 1:
+                ((je4) wfVar.c).a(wfVar.b, -3, (ArrayList) wfVar.d);
+                break;
+            default:
+                ((je4) wfVar.c).a(wfVar.b, -4, (ArrayList) wfVar.d);
+                break;
+        }
     }
 }

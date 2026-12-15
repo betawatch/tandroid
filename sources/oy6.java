@@ -1,10 +1,32 @@
 // default package
 
-import java.util.ArrayList;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
 public final class oy6 {
-    public final ArrayList a = new ArrayList();
-    public Integer b;
+    public final boolean a;
+    public final String b;
+    public final String c;
+
+    public oy6(String str, String str2, boolean z) {
+        this.a = z;
+        this.b = str;
+        this.c = str2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || oy6.class != obj.getClass()) {
+            return false;
+        }
+        oy6 oy6Var = (oy6) obj;
+        return this.a == oy6Var.a && Objects.equals(this.b, oy6Var.b) && Objects.equals(this.c, oy6Var.c);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), this.b, this.c);
+    }
 }

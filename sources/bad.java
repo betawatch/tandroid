@@ -1,48 +1,58 @@
 // default package
 
-import android.content.pm.PackageInfo;
-import android.net.Uri;
-import android.webkit.WebView;
-import java.util.Set;
-import java.util.WeakHashMap;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class bad {
-    public static final boolean a;
-    public static final WeakHashMap b;
+public abstract class bad extends Thread {
+    public final v9d a;
 
-    static {
-        Uri.parse("*");
-        Uri.parse("");
-        a = true;
-        b = new WeakHashMap();
+    public bad(String str, v9d v9dVar, int i) {
+        super(str);
+        this.a = v9dVar;
     }
 
-    public static void a(WebView webView, String str, Set set, aad aadVar) {
-        if (!ead.c.b()) {
-            nfc.g("This method is not supported by the current version of the framework and the current WebView APK");
-            return;
-        }
-        gad c = c(webView);
-        c.a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new xz0(new zz8(aadVar, (byte) 23)));
-    }
+    public abstract void a();
 
-    public static PackageInfo b() {
-        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
-    }
-
-    public static gad c(WebView webView) {
-        if (!ead.e.b() || !a) {
-            return new gad(fad.a.createWebView(webView));
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        wl4 wl4Var = this.a.d;
+        int i = 0;
+        if (wl4Var != null) {
+            ArrayList arrayList = (ArrayList) wl4Var.u();
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                y95 y95Var = (y95) obj;
+                try {
+                    try {
+                        y95Var.getClass();
+                    } catch (Throwable unused) {
+                        y95Var.getClass();
+                    }
+                } catch (Throwable unused2) {
+                }
+            }
         }
-        WeakHashMap weakHashMap = b;
-        gad gadVar = (gad) weakHashMap.get(webView);
-        if (gadVar != null) {
-            return gadVar;
+        a();
+        if (wl4Var != null) {
+            ArrayList arrayList2 = (ArrayList) wl4Var.u();
+            int size2 = arrayList2.size();
+            while (i < size2) {
+                Object obj2 = arrayList2.get(i);
+                i++;
+                y95 y95Var2 = (y95) obj2;
+                try {
+                    try {
+                        y95Var2.getClass();
+                    } catch (Throwable unused3) {
+                        y95Var2.getClass();
+                    }
+                } catch (Throwable unused4) {
+                }
+            }
         }
-        gad gadVar2 = new gad(fad.a.createWebView(webView));
-        weakHashMap.put(webView, gadVar2);
-        return gadVar2;
     }
 }

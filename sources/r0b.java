@@ -1,95 +1,12 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
+import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class r0b extends o4b {
-    public final float[] I0;
-    Path J0;
-    public final float[] K0;
-    public final /* synthetic */ x0b L0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r0b(x0b x0bVar, Context context, yxb yxbVar, zea zeaVar, f20 f20Var, f20 f20Var2, f20 f20Var3, f20 f20Var4, f20 f20Var5, f20 f20Var6) {
-        super(context, yxbVar, zeaVar, f20Var, null, f20Var2, f20Var3, f20Var4, f20Var5, f20Var6);
-        this.L0 = x0bVar;
-        this.I0 = new float[3];
-        this.J0 = new Path();
-        this.K0 = new float[8];
-    }
-
-    @Override // o4b
-    public final void d(t3b t3bVar) {
-        super.d(t3bVar);
-        this.L0.X0(true);
-    }
-
-    @Override // o4b, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.J0);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // o4b
-    public final int getFinalHeight() {
-        return bm.M(315.0f);
-    }
-
-    @Override // o4b
-    public final float getRealHeight() {
-        return bm.M(315.0f);
-    }
-
-    @Override // o4b
-    public final void k(int i) {
-        x0b x0bVar = this.L0;
-        ImageView imageView = x0bVar.e2;
-        ImageView imageView2 = x0bVar.d2;
-        if (imageView2 != null && cyb.F1(imageView2.getBackground(), i, false)) {
-            imageView2.invalidate();
-        }
-        if (imageView != null && cyb.F1(imageView.getBackground(), i, false)) {
-            imageView.invalidate();
-        }
-        for (p91 p91Var : x0bVar.Q1) {
-            Drawable background = p91Var.getBackground();
-            jo joVar = (jo) p91Var.d;
-            if (cyb.F1(background, i, false)) {
-                p91Var.invalidate();
-            }
-            int f = hp2.f(0.33f, i, -1);
-            float[] fArr = this.I0;
-            Color.colorToHSV(f, fArr);
-            fArr[1] = Math.min(1.0f, fArr[1] * 1.1f);
-            fArr[2] = Math.min(1.0f, fArr[2] * 1.1f);
-            int HSVToColor = Color.HSVToColor(fArr);
-            if (joVar.getSizeableBackground() instanceof e4b) {
-                ((e4b) joVar.getSizeableBackground()).b.setColor(HSVToColor);
-                joVar.invalidate();
-            } else if (cyb.F1(joVar.getSizeableBackground(), HSVToColor, false)) {
-                joVar.invalidate();
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        float M = bm.M(12.0f);
-        float[] fArr = this.K0;
-        fArr[3] = M;
-        fArr[2] = M;
-        fArr[1] = M;
-        fArr[0] = M;
-        this.J0.rewind();
-        this.J0.addRoundRect(0.0f, 0.0f, i, i2, this.K0, Path.Direction.CW);
+public final class r0b extends ve3 {
+    @Override // ve3
+    public final float A(View view) {
+        return 0.3f;
     }
 }

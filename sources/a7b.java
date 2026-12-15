@@ -1,28 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class a7b implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b7b b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ c7b b;
 
-    public /* synthetic */ a7b(b7b b7bVar, long j, byte b) {
+    public /* synthetic */ a7b(c7b c7bVar, byte b) {
         this.a = b;
-        this.b = b7bVar;
-        this.c = j;
+        this.b = c7bVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        b7b b7bVar = this.b;
+        c7b c7bVar = this.b;
         switch (b) {
             case 0:
-                b7bVar.q.c0(b7bVar.b, b7bVar.c, this.c, true, true, b7bVar.n);
+                c7bVar.b();
+                break;
+            case 1:
+                c7bVar.a();
                 break;
             default:
-                b7bVar.q.c0(b7bVar.b, b7bVar.c, this.c, true, true, b7bVar.n);
+                e41 e41Var = c7bVar.d;
+                e7b e7bVar = c7bVar.q;
+                a7b a7bVar = c7bVar.p;
+                bb7 bb7Var = c7bVar.b;
+                if (!c7bVar.l) {
+                    c7bVar.l = true;
+                    bb7Var.f((int) c7bVar.k, c7bVar.c(), true);
+                    long j = e7bVar.g;
+                    int i = e7bVar.a;
+                    e7bVar.g = j + c7bVar.k;
+                    sv7.f(i).k(sv7.B3, new Object[0]);
+                    c7bVar.k = 0L;
+                    sv7.f(i).k(sv7.q1, Long.valueOf(bb7.B0(bb7Var.k)), Integer.valueOf(bb7Var.f1()), bb7Var.k.reactions);
+                }
+                if (!c7bVar.m) {
+                    c7bVar.m = true;
+                    c7bVar.f.b = 5000L;
+                    bm.r(a7bVar);
+                    bm.g3(a7bVar, 5000L);
+                    e41Var.k(true);
+                    e41Var.w = a7bVar;
+                }
+                c7bVar.e.b.setText(c7bVar.d());
                 break;
         }
     }

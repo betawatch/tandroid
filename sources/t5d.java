@@ -3,95 +3,55 @@
 import android.content.Context;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
+import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class t5d extends FrameLayout {
-    public final TextView a;
-    public final ImageView b;
-    public o2d c;
-    public float d;
-    public float e;
-    public boolean f;
+public final class t5d extends FrameLayout implements xxb {
+    public final ayb a;
+    public final mf0 b;
+    public final TextView c;
+    public final TextView d;
 
-    public t5d(Context context) {
+    public t5d(Context context, ayb aybVar) {
         super(context);
-        setClipChildren(false);
-        setClipToPadding(false);
+        this.a = aybVar;
+        mf0 mf0Var = new mf0(context);
+        this.b = mf0Var;
+        mf0Var.setRoundRadius(bm.M(10.0f));
+        addView(mf0Var, j3f.d(28, 28.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, j3f.d(-1, -2.0f, 23, 62.0f, 0.0f, 20.0f, 0.0f));
         TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setSingleLine(true);
-        textView.setIncludeFontPadding(false);
-        textView.setGravity(21);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(bm.q1("fonts/rmedium.ttf"));
-        addView(textView);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        imageView.setImportantForAccessibility(2);
-        addView(imageView, h3f.c(16.0f, 16));
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView m = dt8.m(linearLayout, textView, j3f.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
+        this.d = m;
+        m.setTextSize(1, 14.0f);
+        linearLayout.addView(m, j3f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        updateColors();
     }
 
-    public final void a() {
-        float height = (((getHeight() * 0.5f) - bm.M(19.0f)) * this.d) + bm.M(19.0f);
-        float width = getWidth() - (c() * 0.5f);
-        TextView textView = this.a;
-        textView.setPivotX(textView.getWidth());
-        textView.setPivotY(textView.getHeight() * 0.5f);
-        textView.setScaleX((this.d * 0.42857146f) + 1.0f);
-        textView.setScaleY((this.d * 0.42857146f) + 1.0f);
-        textView.setTranslationX(((getWidth() - c()) - b()) - textView.getWidth());
-        textView.setTranslationY(height - (textView.getHeight() * 0.5f));
-        ImageView imageView = this.b;
-        imageView.setTranslationX(width - bm.M(8.0f));
-        imageView.setTranslationY(height - bm.M(8.0f));
-        imageView.setAlpha(1.0f - this.d);
-        o2d o2dVar = this.c;
-        if (o2dVar != null) {
-            o2dVar.setTranslationX(width - bm.M(20.0f));
-            this.c.setTranslationY(height - bm.M(20.0f));
-            this.c.setPivotX(bm.M(20.0f));
-            this.c.setPivotY(bm.M(20.0f));
-            this.c.setScaleX(((this.d * 0.4f) + 0.6f) * ((this.e * 0.12f) + 1.0f));
-            this.c.setScaleY(((this.d * 0.4f) + 0.6f) * (1.0f - (this.e * 0.18f)));
-            this.c.setAlpha(this.f ? 0.0f : this.d);
-        }
-    }
-
-    public final float b() {
-        return ((bm.M(7.0f) - bm.M(2.0f)) * this.d) + bm.M(2.0f);
-    }
-
-    public final float c() {
-        return ((bm.M(23.0f) - bm.M(16.0f)) * this.d) + bm.M(16.0f);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextView textView = this.a;
-        textView.layout(0, 0, textView.getMeasuredWidth(), textView.getMeasuredHeight());
-        this.b.layout(0, 0, bm.M(16.0f), bm.M(16.0f));
-        o2d o2dVar = this.c;
-        if (o2dVar != null) {
-            o2dVar.layout(0, 0, bm.M(40.0f), bm.M(40.0f));
-        }
-        a();
+    @Override // xxb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(eyb.A6));
+        hashSet.add(Integer.valueOf(eyb.t6));
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((int) (Math.max(0, View.MeasureSpec.getSize(i) - Math.round(b() + c())) / ((this.d * 0.42857146f) + 1.0f)), TLObject.FLAG_31);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(bm.M(16.0f), TLObject.FLAG_30);
-        this.a.measure(makeMeasureSpec, makeMeasureSpec2);
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(bm.M(16.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(16.0f), TLObject.FLAG_30));
-        o2d o2dVar = this.c;
-        if (o2dVar != null) {
-            o2dVar.measure(View.MeasureSpec.makeMeasureSpec(bm.M(40.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(40.0f), TLObject.FLAG_30));
-        }
-        setMeasuredDimension(View.resolveSize((int) Math.ceil(c() + b() + j4c.f(this.d, 0.42857146f, 1.0f, r6.getMeasuredWidth())), i), View.resolveSize(bm.M(40.0f), i2));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(58.0f), TLObject.FLAG_30));
+    }
+
+    @Override // xxb
+    public final void updateColors() {
+        int i = eyb.A6;
+        ayb aybVar = this.a;
+        this.c.setTextColor(eyb.u0(i, aybVar));
+        this.d.setTextColor(eyb.u0(eyb.t6, aybVar));
     }
 }

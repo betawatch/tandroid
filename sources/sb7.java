@@ -1,60 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class sb7 extends cd2 {
-    public int W;
-    public Runnable X;
-    public final /* synthetic */ wb7 Y;
+public final /* synthetic */ class sb7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tb7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sb7(wb7 wb7Var, cv cvVar, yxb yxbVar) {
-        super(null, cvVar, yxbVar);
-        this.Y = wb7Var;
-        this.W = -1;
+    public /* synthetic */ sb7(tb7 tb7Var, byte b) {
+        this.a = b;
+        this.b = tb7Var;
     }
 
-    @Override // cd2, ve3
-    public final void N() {
-        super.N();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            bm.r(runnable);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        tb7 tb7Var = this.b;
+        switch (b) {
+            case 0:
+                if (tb7Var.W != -1) {
+                    sv7.f(tb7Var.Y.d0.x).j(tb7Var.W);
+                    tb7Var.W = -1;
+                    break;
+                }
+                break;
+            case 1:
+                tb7Var.Y.i();
+                break;
+            default:
+                if (tb7Var.W != -1) {
+                    sv7.f(tb7Var.Y.d0.x).j(tb7Var.W);
+                    tb7Var.W = -1;
+                    break;
+                }
+                break;
         }
-        rb7 rb7Var = new rb7(this, (byte) 0);
-        this.X = rb7Var;
-        bm.f3(rb7Var);
-        wb7 wb7Var = this.Y;
-        if (wb7Var.W) {
-            wb7Var.W = false;
-            bm.f3(new rb7(this, (byte) 1));
-        }
-    }
-
-    @Override // cd2
-    public final void V() {
-        cc7 cc7Var = this.Y.d0;
-        bm.r(cc7Var.E);
-        cc7Var.E.run();
-        if (this.W == -1) {
-            this.W = rv7.f(cc7Var.x).p(null, this.W, false);
-        }
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            bm.r(runnable);
-            this.X = null;
-        }
-    }
-
-    @Override // cd2, ve3, ng9
-    public final void g() {
-        super.g();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            bm.r(runnable);
-        }
-        rb7 rb7Var = new rb7(this, (byte) 2);
-        this.X = rb7Var;
-        bm.f3(rb7Var);
     }
 }

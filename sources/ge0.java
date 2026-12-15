@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class ge0 implements fc1 {
     public final fe0[] a;
@@ -16,12 +16,12 @@ public final class ge0 implements fc1 {
 
     public final void b() {
         for (fe0 fe0Var : this.a) {
-            ds3 ds3Var = fe0Var.f;
-            if (ds3Var == null) {
-                dy5.e("handle");
+            es3 es3Var = fe0Var.f;
+            if (es3Var == null) {
+                ey5.e("handle");
                 throw null;
             }
-            ds3Var.dispose();
+            es3Var.dispose();
         }
     }
 

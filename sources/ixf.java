@@ -1,51 +1,141 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.content.ContentResolver;
+import android.database.Cursor;
+import android.net.Uri;
+import java.util.HashMap;
+import java.util.TreeMap;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.regex.Pattern;
+
 /* loaded from: classes.dex */
-public final class ixf extends zuf {
-    public static final ixf r = new ixf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public abstract class ixf {
+    public static HashMap f;
+    public static Object k;
+    public static boolean l;
+    public static final Uri a = Uri.parse("content://com.google.android.gsf.gservices");
+    public static final Uri b = Uri.parse("content://com.google.android.gsf.gservices/prefix");
+    public static final Pattern c = Pattern.compile("^(1|true|t|on|yes|y)$", 2);
+    public static final Pattern d = Pattern.compile("^(0|false|f|off|no|n)$", 2);
+    public static final AtomicBoolean e = new AtomicBoolean();
+    public static final HashMap g = new HashMap();
+    public static final HashMap h = new HashMap();
+    public static final HashMap i = new HashMap();
+    public static final HashMap j = new HashMap();
+    public static final String[] m = new String[0];
 
-    public ixf(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
+    public static Object a(HashMap hashMap, String str, Object obj) {
+        synchronized (ixf.class) {
+            if (!hashMap.containsKey(str)) {
+                return null;
+            }
+            Object obj2 = hashMap.get(str);
+            if (obj2 != null) {
+                obj = obj2;
+            }
+            return obj;
+        }
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        jjf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
+    /* JADX WARN: Code restructure failed: missing block: B:48:0x00b5, code lost:
+    
+        if (r14 != null) goto L54;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static String b(ContentResolver contentResolver, String str) {
+        Cursor query;
+        String str2;
+        synchronized (ixf.class) {
+            c(contentResolver);
+            Object obj = k;
+            if (f.containsKey(str)) {
+                String str3 = (String) f.get(str);
+                return str3 != null ? str3 : null;
+            }
+            for (String str4 : m) {
+                if (str.startsWith(str4)) {
+                    if (!l || f.isEmpty()) {
+                        String[] strArr = m;
+                        HashMap hashMap = f;
+                        query = contentResolver.query(b, null, null, strArr, null);
+                        TreeMap treeMap = new TreeMap();
+                        if (query != null) {
+                            while (query.moveToNext()) {
+                                try {
+                                    treeMap.put(query.getString(0), query.getString(1));
+                                } finally {
+                                    query.close();
+                                }
+                            }
+                        }
+                        hashMap.putAll(treeMap);
+                        l = true;
+                        if (f.containsKey(str) && (str2 = (String) f.get(str)) != null) {
+                            r3 = str2;
+                        }
+                    }
+                    return r3;
+                }
+            }
+            query = contentResolver.query(a, null, null, new String[]{str}, null);
+            if (query != null) {
+                try {
+                    if (query.moveToFirst()) {
+                        String string = query.getString(1);
+                        if (string != null && string.equals(null)) {
+                            string = null;
+                        }
+                        d(obj, str, string);
+                        if (string != null) {
+                            r3 = string;
+                        }
+                        return r3;
+                    }
+                } finally {
+                }
+            }
+            d(obj, str, null);
+        }
     }
 
-    @Override // zuf, rod
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public static void c(ContentResolver contentResolver) {
+        HashMap hashMap = f;
+        AtomicBoolean atomicBoolean = e;
+        if (hashMap == null) {
+            atomicBoolean.set(false);
+            f = new HashMap();
+            k = new Object();
+            l = false;
+            contentResolver.registerContentObserver(a, true, new df1(null, (byte) 1));
+            return;
+        }
+        if (atomicBoolean.getAndSet(false)) {
+            f.clear();
+            g.clear();
+            h.clear();
+            i.clear();
+            j.clear();
+            k = new Object();
+            l = false;
+        }
     }
 
-    @Override // rod
-    public final int i() {
-        return this.n;
+    public static void d(Object obj, String str, String str2) {
+        synchronized (ixf.class) {
+            if (obj == k) {
+                f.put(str, str2);
+            }
+        }
     }
 
-    @Override // rod
-    public final int j() {
-        return 0;
-    }
-
-    @Override // rod
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    public static void e(Object obj, HashMap hashMap, String str, Object obj2) {
+        synchronized (ixf.class) {
+            if (obj == k) {
+                hashMap.put(str, obj2);
+                f.remove(str);
+            }
+        }
     }
 }

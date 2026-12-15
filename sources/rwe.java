@@ -1,112 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public enum rwe implements qnd {
-    b(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF11(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF14(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(9),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(100),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(101),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(rv7.m1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(rv7.n1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF13(rv7.o1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(rv7.p1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(rv7.q1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(rv7.r1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(rv7.s1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(rv7.t1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(rv7.u1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(rv7.v1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(rv7.w1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(rv7.x1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(rv7.y1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(rv7.z1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(rv7.A1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(rv7.e3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(rv7.f3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(203),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(rv7.h3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(rv7.i3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(rv7.j3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(rv7.k3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(rv7.X4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(rv7.Y4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(rv7.Z4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(rv7.a5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(rv7.b5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(400),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(401),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(402),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(403),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(404),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(405),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(406),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(407),
-    c(9999);
+public final class rwe extends kye {
+    public final int e;
+    public final int f;
 
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    rwe(int i) {
-        this.a = i;
+    public rwe(byte[] bArr, int i, int i2) {
+        super(bArr);
+        kye.l(i, i + i2, bArr.length);
+        this.e = i;
+        this.f = i2;
     }
 
-    @Override // qnd
-    public final int zza() {
-        return this.a;
+    @Override // kye
+    public final byte h(int i) {
+        int i2 = this.f;
+        if (((i2 - (i + 1)) | i) >= 0) {
+            return this.b[this.e + i];
+        }
+        if (i < 0) {
+            StringBuilder sb = new StringBuilder(22);
+            sb.append("Index < 0: ");
+            sb.append(i);
+            throw new ArrayIndexOutOfBoundsException(sb.toString());
+        }
+        StringBuilder sb2 = new StringBuilder(40);
+        sb2.append("Index > length: ");
+        sb2.append(i);
+        sb2.append(", ");
+        sb2.append(i2);
+        throw new ArrayIndexOutOfBoundsException(sb2.toString());
+    }
+
+    @Override // kye
+    public final int i() {
+        return this.f;
+    }
+
+    @Override // kye
+    public final byte k(int i) {
+        return this.b[this.e + i];
+    }
+
+    @Override // kye
+    public final int m() {
+        return this.e;
     }
 }

@@ -1,45 +1,45 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class km9 {
-    private volatile AtomicReferenceArray<Object> array;
+public enum km9 implements Parcelable {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0("discouraged"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1("preferred"),
+    b("required");
 
-    public km9(int i) {
-        this.array = new AtomicReferenceArray<>(i);
+    public static final Parcelable.Creator<km9> CREATOR = new fpd((byte) 5);
+    public final String a;
+
+    km9(String str) {
+        this.a = str;
     }
 
-    public final int a() {
-        return this.array.length();
+    public static km9 a(String str) {
+        for (km9 km9Var : values()) {
+            if (str.equals(km9Var.a)) {
+                return km9Var;
+            }
+        }
+        throw new jm9(jo4.x("Resident key requirement ", str, " not supported"));
     }
 
-    public final Object b(int i) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        if (i < atomicReferenceArray.length()) {
-            return atomicReferenceArray.get(i);
-        }
-        return null;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    public final void c(int i, i03 i03Var) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        int length = atomicReferenceArray.length();
-        if (i < length) {
-            atomicReferenceArray.set(i, i03Var);
-            return;
-        }
-        int i2 = i + 1;
-        int i3 = length << 1;
-        if (i2 < i3) {
-            i2 = i3;
-        }
-        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
-        for (int i4 = 0; i4 < length; i4++) {
-            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
-        }
-        atomicReferenceArray2.set(i, i03Var);
-        this.array = atomicReferenceArray2;
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

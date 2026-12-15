@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public class zv2 implements x7a {
+public class zv2 implements y7a {
     public final long a;
     public final long b;
     public final int c;
@@ -29,23 +29,23 @@ public class zv2 implements x7a {
         }
     }
 
-    @Override // x7a
+    @Override // y7a
     public final boolean d() {
         return this.d != -1 || this.g;
     }
 
-    @Override // x7a
+    @Override // y7a
     public final boolean e() {
         return this.h;
     }
 
-    @Override // x7a
-    public w7a f(long j) {
+    @Override // y7a
+    public x7a f(long j) {
         long j2 = this.d;
         long j3 = this.b;
         if (j2 == -1 && !this.g) {
-            z7a z7aVar = new z7a(0L, j3);
-            return new w7a(z7aVar, z7aVar);
+            a8a a8aVar = new a8a(0L, j3);
+            return new x7a(a8aVar, a8aVar);
         }
         int i = this.e;
         long j4 = this.c;
@@ -55,17 +55,17 @@ public class zv2 implements x7a {
         }
         long max = Math.max(j5, 0L) + j3;
         long max2 = ((Math.max(0L, max - j3) << 3) * 1000000) / i;
-        z7a z7aVar2 = new z7a(max2, max);
+        a8a a8aVar2 = new a8a(max2, max);
         if (j2 != -1 && max2 < j) {
             long j6 = max + j4;
             if (j6 < this.a) {
-                return new w7a(z7aVar2, new z7a(((Math.max(0L, j6 - j3) << 3) * 1000000) / i, j6));
+                return new x7a(a8aVar2, new a8a(((Math.max(0L, j6 - j3) << 3) * 1000000) / i, j6));
             }
         }
-        return new w7a(z7aVar2, z7aVar2);
+        return new x7a(a8aVar2, a8aVar2);
     }
 
-    @Override // x7a
+    @Override // y7a
     public long h() {
         return this.f;
     }

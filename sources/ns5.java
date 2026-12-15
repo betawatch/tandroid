@@ -1,40 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class ns5 extends rp6 {
-    public final /* synthetic */ byte g;
-    public final String h;
-    public final String i;
+public final class ns5 {
+    public static final us8 c = new us8("|S||P|");
+    public static final us8 d = new us8("|S|id");
+    public static final String[] e = {"*", "FCM", "GCM", ""};
+    public final o16 a;
+    public final String b;
 
-    public /* synthetic */ ns5(String str, String str2, byte b) {
-        this.g = b;
-        this.h = str;
-        this.i = str2;
-    }
-
-    @Override // rp6
-    public final void a(j1e j1eVar) {
-        switch (this.g) {
-            case 0:
-                j1eVar.i(this);
-                break;
-            default:
-                j1eVar.s(this);
-                break;
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0041, code lost:
+    
+        if (r1.isEmpty() != false) goto L12;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public ns5(jm4 jm4Var) {
+        jm4Var.a();
+        this.a = new o16(jm4Var.a, "com.google.android.gms.appid");
+        jm4Var.a();
+        ym4 ym4Var = jm4Var.c;
+        String str = ym4Var.e;
+        if (str == null) {
+            jm4Var.a();
+            str = ym4Var.b;
+            if (str.startsWith("1:") || str.startsWith("2:")) {
+                String[] split = str.split(":");
+                if (split.length == 4) {
+                    str = split[1];
+                }
+                str = null;
+            }
         }
-    }
-
-    @Override // rp6
-    public final String f() {
-        byte b = this.g;
-        String str = this.i;
-        String str2 = this.h;
-        switch (b) {
-            case 0:
-                return "destination=" + str2 + ", title=" + str;
-            default:
-                return "destination=" + str2 + ", title=" + str;
-        }
+        this.b = str;
     }
 }

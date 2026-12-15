@@ -5,15 +5,15 @@ import android.content.Context;
 import java.util.WeakHashMap;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class o51 extends b32 {
     public final /* synthetic */ byte N4;
     public final /* synthetic */ Object O4;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o51(Context context, e eVar, yxb yxbVar, hp1 hp1Var) {
-        super(context, eVar, false, false, true, yxbVar);
+    public o51(Context context, e eVar, ayb aybVar, hp1 hp1Var) {
+        super(context, eVar, false, false, true, aybVar);
         this.N4 = (byte) 2;
         this.O4 = hp1Var;
     }
@@ -47,8 +47,8 @@ public final class o51 extends b32 {
                 gw1Var.fa(false, true);
                 uu1 uu1Var = gw1Var.m1;
                 if (uu1Var != null) {
-                    WeakHashMap weakHashMap = rrc.a;
-                    hrc.c(uu1Var);
+                    WeakHashMap weakHashMap = trc.a;
+                    jrc.c(uu1Var);
                     break;
                 }
                 break;
@@ -121,21 +121,21 @@ public final class o51 extends b32 {
                     gw1Var.fa(false, false);
                     uu1 uu1Var = gw1Var.m1;
                     if (uu1Var != null) {
-                        WeakHashMap weakHashMap = rrc.a;
-                        hrc.c(uu1Var);
+                        WeakHashMap weakHashMap = trc.a;
+                        jrc.c(uu1Var);
                         break;
                     }
                 }
                 break;
             case 3:
-                ef8 ef8Var = (ef8) obj;
-                o51 o51Var5 = ef8Var.j2;
+                ff8 ff8Var = (ff8) obj;
+                o51 o51Var5 = ff8Var.j2;
                 if (o51Var5 != null) {
                     o51Var5.v(false, false);
                 }
-                xd8 xd8Var = ef8Var.C1;
-                if (xd8Var != null && xd8Var.getEditField() != null) {
-                    ef8Var.C1.getEditField().requestFocus();
+                yd8 yd8Var = ff8Var.C1;
+                if (yd8Var != null && yd8Var.getEditField() != null) {
+                    ff8Var.C1.getEditField().requestFocus();
                     break;
                 }
                 break;
@@ -143,16 +143,16 @@ public final class o51 extends b32 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ o51(e eVar, Activity activity, e eVar2, yxb yxbVar, byte b) {
-        super(activity, eVar2, false, false, true, yxbVar);
+    public /* synthetic */ o51(e eVar, Activity activity, e eVar2, ayb aybVar, byte b) {
+        super(activity, eVar2, false, false, true, aybVar);
         this.N4 = b;
         this.O4 = eVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o51(ef8 ef8Var, Context context, s83 s83Var) {
+    public o51(ff8 ff8Var, Context context, s83 s83Var) {
         super(context, null, false, false, true, s83Var);
         this.N4 = (byte) 3;
-        this.O4 = ef8Var;
+        this.O4 = ff8Var;
     }
 }

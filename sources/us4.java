@@ -1,61 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class us4 extends h2c {
-    public final h2c e;
+public abstract class us4 implements y7a {
+    public final y7a a;
 
-    public us4(h2c h2cVar) {
-        this.e = h2cVar;
+    public us4(y7a y7aVar) {
+        this.a = y7aVar;
     }
 
-    @Override // h2c
-    public final int a(boolean z) {
-        return this.e.a(z);
+    @Override // y7a
+    public final boolean d() {
+        return this.a.d();
     }
 
-    @Override // h2c
-    public int b(Object obj) {
-        return this.e.b(obj);
+    @Override // y7a
+    public final boolean e() {
+        return this.a.e();
     }
 
-    @Override // h2c
-    public final int c(boolean z) {
-        return this.e.c(z);
+    @Override // y7a
+    public x7a f(long j) {
+        return this.a.f(j);
     }
 
-    @Override // h2c
-    public int e(int i, int i2, boolean z) {
-        return this.e.e(i, i2, z);
-    }
-
-    @Override // h2c
-    public e2c f(int i, e2c e2cVar, boolean z) {
-        return this.e.f(i, e2cVar, z);
-    }
-
-    @Override // h2c
-    public final int h() {
-        return this.e.h();
-    }
-
-    @Override // h2c
-    public int k(int i, int i2, boolean z) {
-        return this.e.k(i, i2, z);
-    }
-
-    @Override // h2c
-    public Object l(int i) {
-        return this.e.l(i);
-    }
-
-    @Override // h2c
-    public g2c m(int i, g2c g2cVar, long j) {
-        return this.e.m(i, g2cVar, j);
-    }
-
-    @Override // h2c
-    public final int o() {
-        return this.e.o();
+    @Override // y7a
+    public long h() {
+        return this.a.h();
     }
 }

@@ -7,11 +7,11 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.ui.Components.Crop.CropAreaView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public abstract class g63 extends FrameLayout {
     public boolean E;
-    public final jlb a;
+    public final mlb a;
     public final gn b;
     public final gn c;
     public final f63 d;
@@ -23,16 +23,16 @@ public abstract class g63 extends FrameLayout {
     public final int[] s;
     public final int[] w;
     public final p63 x;
-    public dib y;
+    public gib y;
 
-    public g63(Context context, jlb jlbVar) {
+    public g63(Context context, mlb mlbVar) {
         super(context);
         this.r = 0.0f;
         final byte b = 2;
         this.s = new int[2];
         this.w = new int[2];
         this.x = new p63();
-        this.a = jlbVar;
+        this.a = mlbVar;
         f63 f63Var = new f63(this, context);
         this.d = f63Var;
         f73 f73Var = f73.h;
@@ -41,26 +41,26 @@ public abstract class g63 extends FrameLayout {
         final byte b2 = 0;
         d63 d63Var = new d63(this, context, b2);
         this.f = d63Var;
-        d63Var.setListener(new xi9(this));
+        d63Var.setListener(new yi9(this));
         addView(d63Var);
         FrameLayout frameLayout = new FrameLayout(context);
         this.e = frameLayout;
-        addView(frameLayout, h3f.e(-1, -1, rv7.D1));
+        addView(frameLayout, j3f.e(-1, -1, sv7.D1));
         o63 o63Var = new o63(context);
         this.h = o63Var;
         o63Var.setListener(new e63(this, b2));
-        frameLayout.addView(o63Var, h3f.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 52.0f));
+        frameLayout.addView(o63Var, j3f.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 52.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.n = frameLayout2;
-        frameLayout.addView(frameLayout2, h3f.d(-1, 52.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(frameLayout2, j3f.d(-1, 52.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         final byte b3 = 1;
         zu2.r(textView, 1, 14.0f);
-        textView.setBackground(cyb.c0(-12763843, 0, -1));
+        textView.setBackground(eyb.c0(-12763843, 0, -1));
         textView.setTextColor(-1);
-        textView.setText(hi6.M0(2131752564, null));
+        textView.setText(ii6.M0(2131752564, null));
         textView.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
-        frameLayout2.addView(textView, h3f.e(-2, -1, rv7.z1));
+        frameLayout2.addView(textView, j3f.e(-2, -1, sv7.z1));
         textView.setOnClickListener(new View.OnClickListener(this) { // from class: c63
             public final /* synthetic */ g63 b;
 
@@ -74,7 +74,7 @@ public abstract class g63 extends FrameLayout {
                 g63 g63Var = this.b;
                 switch (b4) {
                     case 0:
-                        ((flb) g63Var).F.l0(-1, false, true);
+                        ((ilb) g63Var).F.l0(-1, false, true);
                         break;
                     case 1:
                         g63Var.f.l(true);
@@ -85,14 +85,14 @@ public abstract class g63 extends FrameLayout {
                         g63Var.d.invalidate();
                         break;
                     default:
-                        dib dibVar = g63Var.y;
-                        if (dibVar != null) {
-                            dibVar.m0 = new ku6();
+                        gib gibVar = g63Var.y;
+                        if (gibVar != null) {
+                            gibVar.m0 = new lu6();
                             g63Var.f.a(g63Var.y.m0);
-                            dib dibVar2 = g63Var.y;
-                            dibVar2.m0.z = dibVar2.Q;
+                            gib gibVar2 = g63Var.y;
+                            gibVar2.m0.z = gibVar2.Q;
                         }
-                        ((flb) g63Var).F.l0(-1, false, true);
+                        ((ilb) g63Var).F.l0(-1, false, true);
                         break;
                 }
             }
@@ -100,11 +100,11 @@ public abstract class g63 extends FrameLayout {
         TextView textView2 = new TextView(context);
         textView2.setTextSize(1, 14.0f);
         textView2.setTypeface(bm.o());
-        textView2.setBackground(cyb.c0(-12763843, 0, -1));
+        textView2.setBackground(eyb.c0(-12763843, 0, -1));
         textView2.setTextColor(-1);
-        textView2.setText(hi6.M0(2131751655, null));
+        textView2.setText(ii6.M0(2131751655, null));
         textView2.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
-        frameLayout2.addView(textView2, h3f.e(-2, -1, rv7.x1));
+        frameLayout2.addView(textView2, j3f.e(-2, -1, sv7.x1));
         textView2.setOnClickListener(new View.OnClickListener(this) { // from class: c63
             public final /* synthetic */ g63 b;
 
@@ -118,7 +118,7 @@ public abstract class g63 extends FrameLayout {
                 g63 g63Var = this.b;
                 switch (b4) {
                     case 0:
-                        ((flb) g63Var).F.l0(-1, false, true);
+                        ((ilb) g63Var).F.l0(-1, false, true);
                         break;
                     case 1:
                         g63Var.f.l(true);
@@ -129,14 +129,14 @@ public abstract class g63 extends FrameLayout {
                         g63Var.d.invalidate();
                         break;
                     default:
-                        dib dibVar = g63Var.y;
-                        if (dibVar != null) {
-                            dibVar.m0 = new ku6();
+                        gib gibVar = g63Var.y;
+                        if (gibVar != null) {
+                            gibVar.m0 = new lu6();
                             g63Var.f.a(g63Var.y.m0);
-                            dib dibVar2 = g63Var.y;
-                            dibVar2.m0.z = dibVar2.Q;
+                            gib gibVar2 = g63Var.y;
+                            gibVar2.m0.z = gibVar2.Q;
                         }
-                        ((flb) g63Var).F.l0(-1, false, true);
+                        ((ilb) g63Var).F.l0(-1, false, true);
                         break;
                 }
             }
@@ -144,11 +144,11 @@ public abstract class g63 extends FrameLayout {
         TextView textView3 = new TextView(context);
         textView3.setTextSize(1, 14.0f);
         textView3.setTypeface(bm.o());
-        textView3.setBackground(cyb.c0(-12763843, 0, -1));
+        textView3.setBackground(eyb.c0(-12763843, 0, -1));
         textView3.setTextColor(-15098625);
-        textView3.setText(hi6.M0(2131744245, null));
+        textView3.setText(ii6.M0(2131744245, null));
         textView3.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
-        frameLayout2.addView(textView3, h3f.e(-2, -1, rv7.B1));
+        frameLayout2.addView(textView3, j3f.e(-2, -1, sv7.B1));
         textView3.setOnClickListener(new View.OnClickListener(this) { // from class: c63
             public final /* synthetic */ g63 b;
 
@@ -162,7 +162,7 @@ public abstract class g63 extends FrameLayout {
                 g63 g63Var = this.b;
                 switch (b4) {
                     case 0:
-                        ((flb) g63Var).F.l0(-1, false, true);
+                        ((ilb) g63Var).F.l0(-1, false, true);
                         break;
                     case 1:
                         g63Var.f.l(true);
@@ -173,14 +173,14 @@ public abstract class g63 extends FrameLayout {
                         g63Var.d.invalidate();
                         break;
                     default:
-                        dib dibVar = g63Var.y;
-                        if (dibVar != null) {
-                            dibVar.m0 = new ku6();
+                        gib gibVar = g63Var.y;
+                        if (gibVar != null) {
+                            gibVar.m0 = new lu6();
                             g63Var.f.a(g63Var.y.m0);
-                            dib dibVar2 = g63Var.y;
-                            dibVar2.m0.z = dibVar2.Q;
+                            gib gibVar2 = g63Var.y;
+                            gibVar2.m0.z = gibVar2.Q;
                         }
-                        ((flb) g63Var).F.l0(-1, false, true);
+                        ((ilb) g63Var).F.l0(-1, false, true);
                         break;
                 }
             }
@@ -189,24 +189,24 @@ public abstract class g63 extends FrameLayout {
 
     /* JADX INFO: Access modifiers changed from: private */
     public int getCurrentHeight() {
-        dib dibVar = this.y;
-        if (dibVar == null) {
+        gib gibVar = this.y;
+        if (gibVar == null) {
             return 1;
         }
-        int i = dibVar.Q;
-        jlb jlbVar = this.a;
-        return (i == 90 || i == 270) ? jlbVar.getContentWidth() : jlbVar.getContentHeight();
+        int i = gibVar.Q;
+        mlb mlbVar = this.a;
+        return (i == 90 || i == 270) ? mlbVar.getContentWidth() : mlbVar.getContentHeight();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public int getCurrentWidth() {
-        dib dibVar = this.y;
-        if (dibVar == null) {
+        gib gibVar = this.y;
+        if (gibVar == null) {
             return 1;
         }
-        int i = dibVar.Q;
-        jlb jlbVar = this.a;
-        return (i == 90 || i == 270) ? jlbVar.getContentHeight() : jlbVar.getContentWidth();
+        int i = gibVar.Q;
+        mlb mlbVar = this.a;
+        return (i == 90 || i == 270) ? mlbVar.getContentHeight() : mlbVar.getContentWidth();
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -241,32 +241,32 @@ public abstract class g63 extends FrameLayout {
         this.a.invalidate();
     }
 
-    public void setEntry(dib dibVar) {
-        if (dibVar == null) {
+    public void setEntry(gib gibVar) {
+        if (gibVar == null) {
             return;
         }
-        this.y = dibVar;
+        this.y = gibVar;
         this.E = false;
         d63 d63Var = this.f;
         d63Var.K = true;
         getLocationOnScreen(this.s);
         int[] iArr = this.w;
-        jlb jlbVar = this.a;
-        jlbVar.getLocationOnScreen(iArr);
-        ku6 ku6Var = dibVar.m0;
-        if (ku6Var == null) {
-            ku6Var = null;
+        mlb mlbVar = this.a;
+        mlbVar.getLocationOnScreen(iArr);
+        lu6 lu6Var = gibVar.m0;
+        if (lu6Var == null) {
+            lu6Var = null;
         }
-        d63Var.p(dibVar.Q, this.x, ku6Var);
+        d63Var.p(gibVar.Q, this.x, lu6Var);
         float rotation = d63Var.getRotation();
         o63 o63Var = this.h;
         o63Var.setRotation(rotation);
         gn gnVar = this.b;
-        if (ku6Var != null) {
-            o63Var.b(ku6Var.d);
-            o63Var.setRotated(ku6Var.k != 0);
-            o63Var.setMirrored(ku6Var.l);
-            gnVar.f(ku6Var.l, false);
+        if (lu6Var != null) {
+            o63Var.b(lu6Var.d);
+            o63Var.setRotated(lu6Var.k != 0);
+            o63Var.setMirrored(lu6Var.l);
+            gnVar.f(lu6Var.l, false);
         } else {
             o63Var.b(0.0f);
             o63Var.setRotated(false);
@@ -279,6 +279,6 @@ public abstract class g63 extends FrameLayout {
         f63 f63Var = this.d;
         f63Var.setVisibility(0);
         f63Var.invalidate();
-        jlbVar.setCropEditorDrawing(this);
+        mlbVar.setCropEditorDrawing(this);
     }
 }

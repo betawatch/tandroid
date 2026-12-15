@@ -1,43 +1,52 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class bl5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dl5 b;
+public final class bl5 extends rsa {
+    public final /* synthetic */ el5 C2;
 
-    public /* synthetic */ bl5(dl5 dl5Var, byte b) {
-        this.a = b;
-        this.b = dl5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bl5(el5 el5Var, Context context, jsa jsaVar, el5 el5Var2, al5 al5Var, ayb aybVar) {
+        super(context, 0L, jsaVar, 0, null, null, null, 8, 0, el5Var2, al5Var, 0, aybVar, null);
+        this.C2 = el5Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        ow1 ow1Var;
-        cv cvVar;
-        byte b = this.a;
-        dl5 dl5Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dl5Var.x = floatValue;
-                dl5Var.e.setTranslationY(floatValue * bm.M(48.0f));
-                dl5Var.e.setPadding(0, 0, 0, (int) (dl5Var.x * bm.M(48.0f)));
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dl5Var.F = floatValue2;
-                dl5Var.n.setScaleX(bm.U1(0.95f, 1.0f, floatValue2));
-                dl5Var.n.setScaleY(bm.U1(0.95f, 1.0f, dl5Var.F));
-                ss1 ss1Var = dl5Var.f;
-                if (ss1Var != null && (ow1Var = ss1Var.a) != null && (cvVar = ow1Var.a4) != null) {
-                    cvVar.setScaleX(bm.U1(1.0f, 0.95f, dl5Var.F));
-                    dl5Var.f.a.a4.setScaleY(bm.U1(1.0f, 0.95f, dl5Var.F));
-                }
-                dl5Var.h.setAlpha(dl5Var.F);
-                break;
-        }
+    @Override // rsa
+    public final int getInitialTab() {
+        return 8;
+    }
+
+    @Override // rsa
+    public final String getStoriesHashtag() {
+        return this.C2.b;
+    }
+
+    @Override // rsa
+    public final String getStoriesHashtagUsername() {
+        return this.C2.c;
+    }
+
+    @Override // rsa
+    public final boolean u0() {
+        return true;
+    }
+
+    @Override // rsa
+    public final void N0(SparseArray sparseArray) {
+    }
+
+    @Override // rsa
+    public final void V0(boolean z) {
+    }
+
+    @Override // rsa
+    public final void X0(float f) {
+    }
+
+    @Override // rsa
+    public final void p1(boolean z) {
     }
 }

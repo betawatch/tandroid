@@ -2,22 +2,19 @@
 
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
 /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
 public final class zx9 {
     public static final zx9 a;
     public static final zx9 b;
-    public static final zx9 c;
-    public static final /* synthetic */ zx9[] d;
+    public static final /* synthetic */ zx9[] c;
 
     static {
-        zx9 zx9Var = new zx9("HIGH", 0);
+        zx9 zx9Var = new zx9("FRONT", 0);
         a = zx9Var;
-        zx9 zx9Var2 = new zx9("MEDIUM", 1);
+        zx9 zx9Var2 = new zx9("BACK", 1);
         b = zx9Var2;
-        zx9 zx9Var3 = new zx9("LOW", 2);
-        c = zx9Var3;
-        d = new zx9[]{zx9Var, zx9Var2, zx9Var3};
+        c = new zx9[]{zx9Var, zx9Var2};
     }
 
     public static zx9 valueOf(String str) {
@@ -25,6 +22,6 @@ public final class zx9 {
     }
 
     public static zx9[] values() {
-        return (zx9[]) d.clone();
+        return (zx9[]) c.clone();
     }
 }

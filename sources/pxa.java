@@ -1,66 +1,80 @@
 // default package
 
-import java.net.Inet4Address;
-import java.net.Inet6Address;
-import java.net.InetAddress;
+import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.Socket;
-import java.util.ArrayList;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import javax.net.SocketFactory;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class pxa {
-    public final SocketFactory a;
-    public final ua b;
-    public final short c;
-    public final int d;
-    public final short e;
+public final class pxa extends Thread {
+    public final q9d a;
+    public final SocketFactory b;
+    public final InetSocketAddress c;
+    public final short d;
+    public final qd e;
+    public final qd f;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public pxa(SocketFactory socketFactory, ua uaVar, int i, int i2, int i3) {
-        this.a = socketFactory;
-        this.b = uaVar;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
+    public pxa(q9d q9dVar, SocketFactory socketFactory, InetSocketAddress inetSocketAddress, int i, qd qdVar, qd qdVar2) {
+        this.a = q9dVar;
+        this.b = socketFactory;
+        this.c = inetSocketAddress;
+        this.d = i;
+        this.e = qdVar;
+        this.f = qdVar2;
     }
 
-    public final Socket a(InetAddress[] inetAddressArr) {
-        o9d o9dVar = new o9d();
-        ArrayList arrayList = new ArrayList(inetAddressArr.length);
-        int i = 0;
-        qd qdVar = null;
-        int i2 = 0;
-        for (InetAddress inetAddress : inetAddressArr) {
-            int i3 = this.d;
-            if ((i3 != 2 || (inetAddress instanceof Inet4Address)) && (i3 != 3 || (inetAddress instanceof Inet6Address))) {
-                int i4 = i2 + this.e;
-                qd qdVar2 = new qd(i4, (byte) 16);
-                arrayList.add(new oxa(o9dVar, this.a, new InetSocketAddress(inetAddress, this.b.b), this.c, qdVar, qdVar2));
-                qdVar = qdVar2;
-                i2 = i4;
+    public final void a(Exception exc) {
+        synchronized (this.a) {
+            if (((CountDownLatch) this.f.c).getCount() == 0) {
+                return;
+            }
+            this.a.s(exc);
+            ((CountDownLatch) this.f.c).countDown();
+        }
+    }
+
+    public final void b(Socket socket) {
+        synchronized (this.a) {
+            if (((CountDownLatch) this.f.c).getCount() == 0) {
+                return;
+            }
+            this.a.t(this, socket);
+            ((CountDownLatch) this.f.c).countDown();
+        }
+    }
+
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        boolean z;
+        Socket socket = null;
+        try {
+            qd qdVar = this.e;
+            if (qdVar != null) {
+                ((CountDownLatch) qdVar.c).await(qdVar.b, TimeUnit.MILLISECONDS);
+            }
+            q9d q9dVar = this.a;
+            synchronized (q9dVar) {
+                z = ((Socket) q9dVar.c) != null;
+            }
+            if (z) {
+                return;
+            }
+            Socket createSocket = this.b.createSocket();
+            int i = x0a.a;
+            createSocket.connect(this.c, this.d);
+            b(createSocket);
+        } catch (Exception e) {
+            a(e);
+            if (0 != 0) {
+                try {
+                    socket.close();
+                } catch (IOException unused) {
+                }
             }
         }
-        o9dVar.b = arrayList;
-        o9dVar.a = new CountDownLatch(((ArrayList) o9dVar.b).size());
-        ArrayList arrayList2 = (ArrayList) o9dVar.b;
-        int size = arrayList2.size();
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            ((oxa) obj).start();
-        }
-        ((CountDownLatch) o9dVar.a).await();
-        Socket socket = (Socket) o9dVar.c;
-        if (socket != null) {
-            return socket;
-        }
-        Exception exc = (Exception) o9dVar.d;
-        if (exc != null) {
-            throw exc;
-        }
-        throw new u9d(44, "No viable interface to connect");
     }
 }

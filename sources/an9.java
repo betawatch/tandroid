@@ -1,29 +1,37 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class an9 implements Serializable {
-    public final Throwable a;
+public abstract class an9 extends yg0 implements rw4 {
+    public final byte a;
 
-    public an9(Throwable th) {
-        th.getClass();
-        this.a = th;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof an9) {
-            return dy5.a(this.a, ((an9) obj).a);
+    /* JADX WARN: Multi-variable type inference failed */
+    public an9(int i, qz2 qz2Var) {
+        super(qz2Var);
+        if (qz2Var == null || qz2Var.getContext() == v54.a) {
+            this.a = i;
+        } else {
+            hi6.j("Coroutines with restricted suspension must have EmptyCoroutineContext");
+            throw null;
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override // rw4
+    public final int getArity() {
+        return this.a;
     }
 
+    @Override // qz2
+    public final d03 getContext() {
+        return v54.a;
+    }
+
+    @Override // yg0
     public final String toString() {
-        return "Failure(" + this.a + ')';
+        if (getCompletion() != null) {
+            return super.toString();
+        }
+        sh9.a.getClass();
+        return th9.a(this);
     }
 }

@@ -1,12 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class fg5 extends eh9 {
-    public final gg5 v;
+import android.graphics.Path;
+import android.graphics.PointF;
+import android.graphics.RectF;
 
-    public fg5(gg5 gg5Var) {
-        super(gg5Var);
-        this.v = gg5Var;
-    }
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class fg5 {
+    public int a;
+    public int b;
+    public final RectF c = new RectF();
+    public final Path d = new Path();
+    public final RectF e = new RectF();
+    public final RectF f = new RectF();
+    public final PointF g = new PointF();
 }

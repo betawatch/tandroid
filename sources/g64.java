@@ -1,200 +1,27 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.io.Serializable;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class g64 extends LinearLayout implements vxb {
-    public final yxb a;
-    public final FrameLayout[] b;
-    public final mf0[] c;
-    public final FrameLayout[] d;
-    public final FrameLayout[] e;
-    public final float[] f;
-    public final int[] h;
-    public xmc n;
-    public gic r;
-    public int s;
-    public ValueAnimator w;
-    public int x;
-    public static final int[] y = {R.raw.topics_tabs, R.raw.topics_list, R.raw.topics_sidebar};
-    public static final int[] E = {2131743543, 2131743544, 2131743540};
+public final class g64 extends hic {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v0 */
-    /* JADX WARN: Type inference failed for: r5v1, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r5v5 */
-    public g64(Context context, yxb yxbVar) {
-        super(context);
-        int i = 3;
-        this.b = new FrameLayout[3];
-        this.c = new mf0[3];
-        this.d = new FrameLayout[3];
-        this.e = new FrameLayout[3];
-        this.f = new float[3];
-        this.h = new int[3];
-        int i2 = -1;
-        this.s = -1;
-        this.a = yxbVar;
-        ?? r5 = 0;
-        setOrientation(0);
-        setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-        setClipChildren(false);
-        int i3 = 0;
-        while (i3 < i) {
-            FrameLayout frameLayout = new FrameLayout(context);
-            frameLayout.setClipChildren(r5);
-            r9f.b(frameLayout, 0.05f, 1.25f);
-            frameLayout.setOnClickListener(new w0(this, i3, (byte) 6));
-            addView(frameLayout, h3f.p(r5, i2, 1.0f, rv7.D1));
-            this.b[i3] = frameLayout;
-            mf0 mf0Var = new mf0(context);
-            mf0Var.setImageDrawable(new db9(y[i3], bm.M(160.0f), bm.M(160.0f)));
-            frameLayout.addView(mf0Var, h3f.d(rv7.p2, 160.0f, 49, 0.0f, 12.0f, 0.0f, 0.0f));
-            this.c[i3] = mf0Var;
-            FrameLayout frameLayout2 = new FrameLayout(context);
-            TextView b = kbf.b(context, 14.0f, cyb.t6, true, null);
-            int[] iArr = E;
-            b.setText(hi6.M0(iArr[i3], null));
-            b.setSingleLine();
-            b.setPadding(bm.M(10.0f), r5, bm.M(10.0f), r5);
-            frameLayout2.addView(b, h3f.e(-2, -2, 17));
-            FrameLayout frameLayout3 = new FrameLayout(context);
-            frameLayout3.setPadding(bm.M(10.0f), r5, bm.M(10.0f), r5);
-            int M = bm.M(13.0f);
-            int i4 = cyb.xi;
-            ShapeDrawable Y = cyb.Y(M, cyb.u0(i4, yxbVar));
-            azb M2 = ezb.M(i4);
-            frameLayout3.setBackground(Y);
-            ezb.j(frameLayout3, Y, M2, null, yxbVar);
-            frameLayout2.addView(frameLayout3, h3f.e(-2, 26, 17));
-            TextView b2 = kbf.b(context, 14.0f, cyb.a6, true, null);
-            b2.setText(hi6.M0(iArr[i3], null));
-            b2.setSingleLine();
-            frameLayout3.addView(b2, h3f.e(-2, -2, 17));
-            frameLayout.addView(frameLayout2, h3f.e(-2, 26, 49));
-            this.d[i3] = frameLayout2;
-            this.e[i3] = frameLayout3;
-            i3++;
-            i = 3;
-            i2 = -1;
-            r5 = 0;
-        }
-        boolean z = r5;
-        b(z ? 1 : 0, z);
+    static {
+        hic.h(new g64());
     }
 
-    public final void a() {
-        for (int i = 0; i < 3; i++) {
-            int i2 = cyb.w6;
-            yxb yxbVar = this.a;
-            int f = hp2.f(this.f[i], cyb.u0(i2, yxbVar), cyb.u0(cyb.xi, yxbVar));
-            int[] iArr = this.h;
-            if (f != iArr[i]) {
-                iArr[i] = f;
-                mf0[] mf0VarArr = this.c;
-                mf0VarArr[i].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
-                mf0VarArr[i].invalidate();
-            }
-        }
+    @Override // hic
+    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+        h64 h64Var = (h64) view;
+        h64Var.n = (zmc) iicVar.H;
+        h64Var.r = iicVar;
+        h64Var.b(iicVar.A, false);
     }
 
-    @Override // vxb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(cyb.w6));
-    }
-
-    /* JADX WARN: Type inference failed for: r9v6, types: [float[], java.io.Serializable] */
-    public final void b(int i, boolean z) {
-        if (this.s != i) {
-            this.s = i;
-            ValueAnimator valueAnimator = this.w;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.w = null;
-            }
-            int i2 = 0;
-            while (true) {
-                if (i2 >= 3) {
-                    break;
-                }
-                float f = i2 != i ? 0.0f : 1.0f;
-                FrameLayout[] frameLayoutArr = this.e;
-                if (z) {
-                    ct8.u(frameLayoutArr[i2].animate().scaleX(f).scaleY(f).alpha(f), f73.h, 320L);
-                } else {
-                    frameLayoutArr[i2].animate().cancel();
-                    frameLayoutArr[i2].setScaleX(f);
-                    frameLayoutArr[i2].setScaleY(f);
-                    frameLayoutArr[i2].setAlpha(f);
-                }
-                i2++;
-            }
-            float[] fArr = this.f;
-            if (z) {
-                ?? r9 = (float[]) fArr.clone();
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.w = ofFloat;
-                ofFloat.addUpdateListener(new e64(this, (Serializable) r9, i, (byte) 0));
-                this.w.addListener(new zi2(this, (byte) 21));
-                this.w.setInterpolator(f73.h);
-                this.w.setDuration(320L);
-                this.w.start();
-            } else {
-                int i3 = 0;
-                while (i3 < 3) {
-                    fArr[i3] = i3 == i ? 1.0f : 0.0f;
-                    i3++;
-                }
-                a();
-            }
-            db9 y2 = this.c[i].getImageReceiver().y();
-            if (y2 != null) {
-                if (y2.p() > 0.8f) {
-                    y2.P(false, 0.0f);
-                }
-                y2.D(true);
-            }
-        }
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int max = Math.max(bm.M(48.0f), Math.min(bm.M(160.0f), (int) (((((size - getPaddingLeft()) - getPaddingRight()) / 3) - bm.M(8.0f)) / 0.61f)));
-        if (max != this.x) {
-            this.x = max;
-            for (int i3 = 0; i3 < 3; i3++) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.c[i3].getLayoutParams();
-                layoutParams.height = max;
-                layoutParams.width = max;
-                ((FrameLayout.LayoutParams) this.d[i3].getLayoutParams()).topMargin = bm.M(22.0f) + max;
-            }
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(66.0f) + max, TLObject.FLAG_30));
-    }
-
-    @Override // vxb
-    public final void updateColors() {
-        try {
-            ValueAnimator valueAnimator = this.w;
-            if (valueAnimator == null || !valueAnimator.isRunning()) {
-                a();
-            }
-        } catch (Exception e) {
-            bg4.g(e, true);
-        }
+    @Override // hic
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        return new h64(context, aybVar);
     }
 }

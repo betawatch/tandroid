@@ -6,15 +6,15 @@ import java.nio.ByteBuffer;
 import java.util.ArrayDeque;
 import java.util.List;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class ExperimentalFfmpegVideoDecoder extends pva {
+final class ExperimentalFfmpegVideoDecoder extends qva {
     public final String r;
     public long s;
     public volatile int t;
     public final ArrayDeque u;
 
-    /* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+    /* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
     private static final class PendingInput {
         public final ByteBuffer a;
         public final long b;
@@ -25,15 +25,15 @@ final class ExperimentalFfmpegVideoDecoder extends pva {
         }
     }
 
-    public ExperimentalFfmpegVideoDecoder(int i, int i2, int i3, int i4, hs4 hs4Var) {
+    public ExperimentalFfmpegVideoDecoder(int i, int i2, int i3, int i4, is4 is4Var) {
         super(new nc3[i], new VideoDecoderOutputBuffer[i2]);
         byte[] bArr;
         this.u = new ArrayDeque();
         String str = FfmpegLibrary.a;
-        String a = FfmpegLibrary.a(hs4Var.t);
+        String a = FfmpegLibrary.a(is4Var.t);
         a.getClass();
         this.r = a;
-        List list = hs4Var.w;
+        List list = is4Var.w;
         int i5 = 0;
         for (int i6 = 0; i6 < list.size(); i6++) {
             i5 += ((byte[]) list.get(i6)).length;
@@ -47,7 +47,7 @@ final class ExperimentalFfmpegVideoDecoder extends pva {
         } else {
             bArr = null;
         }
-        long ffmpegInitialize = ffmpegInitialize(this.r, bArr, i4, hs4Var.G, hs4Var.A, hs4Var.B);
+        long ffmpegInitialize = ffmpegInitialize(this.r, bArr, i4, is4Var.G, is4Var.A, is4Var.B);
         this.s = ffmpegInitialize;
         if (ffmpegInitialize == 0) {
             throw new FfmpegDecoderException("Failed to initialize decoder.");
@@ -67,12 +67,12 @@ final class ExperimentalFfmpegVideoDecoder extends pva {
 
     private native int ffmpegSendPacket(long j, ByteBuffer byteBuffer, int i, long j2);
 
-    @Override // pva
+    @Override // qva
     public final nc3 f() {
         return new nc3(2, FfmpegLibrary.b());
     }
 
-    @Override // pva
+    @Override // qva
     public final pc3 g() {
         return new VideoDecoderOutputBuffer(new oc3() { // from class: androidx.media3.decoder.ffmpeg.a
             @Override // oc3
@@ -87,12 +87,12 @@ final class ExperimentalFfmpegVideoDecoder extends pva {
         return "ffmpeg" + FfmpegLibrary.c() + "-" + this.r;
     }
 
-    @Override // pva
+    @Override // qva
     public final lc3 h(Throwable th) {
         return new FfmpegDecoderException("Unexpected decode error", th);
     }
 
-    @Override // pva
+    @Override // qva
     public final lc3 i(nc3 nc3Var, pc3 pc3Var, boolean z) {
         VideoDecoderOutputBuffer videoDecoderOutputBuffer = (VideoDecoderOutputBuffer) pc3Var;
         if (z) {
@@ -104,7 +104,7 @@ final class ExperimentalFfmpegVideoDecoder extends pva {
             this.u.clear();
         }
         ByteBuffer byteBuffer = nc3Var.c;
-        String str = nmc.a;
+        String str = pmc.a;
         boolean l = l(nc3Var.e);
         boolean z2 = !l;
         while (!this.u.isEmpty()) {
@@ -175,11 +175,11 @@ final class ExperimentalFfmpegVideoDecoder extends pva {
         }
         int ffmpegRenderFrame = ffmpegRenderFrame(this.s, surface, videoDecoderOutputBuffer, videoDecoderOutputBuffer.width, videoDecoderOutputBuffer.height);
         if (ffmpegRenderFrame == -2 || ffmpegRenderFrame == -4) {
-            throw new FfmpegDecoderException(ps9.j(ffmpegRenderFrame, "Buffer render error: "));
+            throw new FfmpegDecoderException(qs9.j(ffmpegRenderFrame, "Buffer render error: "));
         }
     }
 
-    @Override // pva, ic3
+    @Override // qva, ic3
     public final void release() {
         super.release();
         ffmpegRelease(this.s);

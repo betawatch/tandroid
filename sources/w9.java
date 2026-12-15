@@ -4,7 +4,7 @@ import android.content.Intent;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class w9 {
     public final /* synthetic */ byte a;
@@ -30,7 +30,7 @@ public final class w9 {
                         Iterator it2 = arrayList.iterator();
                         ArrayList arrayList3 = new ArrayList(Math.min(go2.c(arrayList2, 10), go2.c(arrayList, 10)));
                         while (it.hasNext() && it2.hasNext()) {
-                            arrayList3.add(new f68(it.next(), it2.next()));
+                            arrayList3.add(new g68(it.next(), it2.next()));
                         }
                         break;
                     }

@@ -1,37 +1,15 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class ytd extends pqd {
-    public final transient eud h;
-    public final transient bud n;
+public abstract class ytd {
+    public static final yb4 a;
+    public static final yb4[] b;
 
-    public ytd(eud eudVar, bud budVar) {
-        super((byte) 0);
-        this.h = eudVar;
-        this.n = budVar;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
-    }
-
-    @Override // rod
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    static {
+        yb4 yb4Var = new yb4("auth_api_credentials_begin_sign_in", 9L);
+        yb4 yb4Var2 = new yb4("auth_api_credentials_sign_out", 2L);
+        a = yb4Var2;
+        b = new yb4[]{yb4Var, yb4Var2, new yb4("auth_api_credentials_authorize", 1L), new yb4("auth_api_credentials_revoke_access", 1L), new yb4("auth_api_credentials_save_password", 4L), new yb4("auth_api_credentials_get_sign_in_intent", 6L), new yb4("auth_api_credentials_save_account_linking_token", 3L), new yb4("auth_api_credentials_get_phone_number_hint_intent", 3L)};
     }
 }

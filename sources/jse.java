@@ -1,258 +1,32 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.Arrays;
-
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class jse extends cke implements Cloneable {
-    public boolean E;
-    public long a;
-    public long b;
-    public int c;
-    public ose[] d;
-    public byte[] e;
-    public byte[] f;
-    public String h;
-    public String n;
-    public String r;
-    public long s;
-    public byte[] w;
-    public String x;
-    public int[] y;
+public enum jse implements t3f {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4),
+    h(5),
+    n(6),
+    r(7),
+    s(8),
+    w(9),
+    x(10),
+    y(11),
+    E(12),
+    F(13);
 
-    @Override // cke
-    public final void a(m1e m1eVar) {
-        String str = this.x;
-        String str2 = this.r;
-        String str3 = this.n;
-        String str4 = this.h;
-        byte[] bArr = this.e;
-        long j = this.a;
-        if (j != 0) {
-            m1eVar.i(1, 0);
-            m1eVar.k(j);
-        }
-        ose[] oseVarArr = this.d;
-        if (oseVarArr != null && oseVarArr.length > 0) {
-            int i = 0;
-            while (true) {
-                ose[] oseVarArr2 = this.d;
-                if (i >= oseVarArr2.length) {
-                    break;
-                }
-                ose oseVar = oseVarArr2[i];
-                i++;
-            }
-        }
-        byte[] bArr2 = fxd.b;
-        if (!Arrays.equals(bArr, bArr2)) {
-            m1eVar.c(4, bArr);
-        }
-        if (!Arrays.equals(this.f, bArr2)) {
-            m1eVar.c(6, this.f);
-        }
-        if (str4 != null && !str4.equals("")) {
-            m1eVar.b(8, str4);
-        }
-        int i2 = this.c;
-        if (i2 != 0) {
-            m1eVar.i(11, 0);
-            if (i2 >= 0) {
-                m1eVar.e(i2);
-            } else {
-                m1eVar.k(i2);
-            }
-        }
-        if (str3 != null && !str3.equals("")) {
-            m1eVar.b(13, str3);
-        }
-        if (str2 != null && !str2.equals("")) {
-            m1eVar.b(14, str2);
-        }
-        long j2 = this.s;
-        if (j2 != 180000) {
-            m1eVar.i(15, 0);
-            m1eVar.k((j2 << 1) ^ (j2 >> 63));
-        }
-        long j3 = this.b;
-        if (j3 != 0) {
-            m1eVar.i(17, 0);
-            m1eVar.k(j3);
-        }
-        if (!Arrays.equals(this.w, bArr2)) {
-            m1eVar.c(18, this.w);
-        }
-        int[] iArr = this.y;
-        if (iArr != null && iArr.length > 0) {
-            int i3 = 0;
-            while (true) {
-                int[] iArr2 = this.y;
-                if (i3 >= iArr2.length) {
-                    break;
-                }
-                int i4 = iArr2[i3];
-                m1eVar.i(20, 0);
-                if (i4 >= 0) {
-                    m1eVar.e(i4);
-                } else {
-                    m1eVar.k(i4);
-                }
-                i3++;
-            }
-        }
-        if (str != null && !str.equals("")) {
-            m1eVar.b(24, str);
-        }
-        boolean z = this.E;
-        if (z) {
-            m1eVar.i(25, 0);
-            byte b = z ? (byte) 1 : (byte) 0;
-            ByteBuffer byteBuffer = (ByteBuffer) m1eVar.a;
-            if (!byteBuffer.hasRemaining()) {
-                throw new in2(byteBuffer.position(), byteBuffer.limit());
-            }
-            byteBuffer.put(b);
-        }
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    jse(int i) {
+        this.a = i;
     }
 
-    public final Object clone() {
-        try {
-            jse jseVar = (jse) d();
-            ose[] oseVarArr = this.d;
-            if (oseVarArr != null && oseVarArr.length > 0) {
-                jseVar.d = new ose[oseVarArr.length];
-                int i = 0;
-                while (true) {
-                    ose[] oseVarArr2 = this.d;
-                    if (i >= oseVarArr2.length) {
-                        break;
-                    }
-                    ose oseVar = oseVarArr2[i];
-                    i++;
-                }
-            }
-            int[] iArr = this.y;
-            if (iArr != null && iArr.length > 0) {
-                jseVar.y = (int[]) iArr.clone();
-            }
-            return jseVar;
-        } catch (CloneNotSupportedException e) {
-            i57.a(e);
-            return null;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof jse)) {
-            return false;
-        }
-        jse jseVar = (jse) obj;
-        if (this.a != jseVar.a || this.b != jseVar.b || this.c != jseVar.c) {
-            return false;
-        }
-        ose[] oseVarArr = this.d;
-        ose[] oseVarArr2 = jseVar.d;
-        Object obj2 = ale.a;
-        int length = oseVarArr == null ? 0 : oseVarArr.length;
-        int length2 = oseVarArr2 == null ? 0 : oseVarArr2.length;
-        int i = 0;
-        while (i < length) {
-            ose oseVar = oseVarArr[i];
-            i++;
-        }
-        int i2 = 0;
-        while (i2 < length2) {
-            ose oseVar2 = oseVarArr2[i2];
-            i2++;
-        }
-        boolean z = i >= length;
-        boolean z2 = i2 >= length2;
-        if (!z || !z2) {
-            if (z != z2) {
-                return false;
-            }
-            ose oseVar3 = oseVarArr[i];
-            ose oseVar4 = oseVarArr2[i2];
-            throw null;
-        }
-        if (!Arrays.equals(this.e, jseVar.e) || !Arrays.equals(this.f, jseVar.f)) {
-            return false;
-        }
-        String str = this.h;
-        String str2 = jseVar.h;
-        if (str == null) {
-            if (str2 != null) {
-                return false;
-            }
-        } else if (!str.equals(str2)) {
-            return false;
-        }
-        String str3 = this.n;
-        String str4 = jseVar.n;
-        if (str3 == null) {
-            if (str4 != null) {
-                return false;
-            }
-        } else if (!str3.equals(str4)) {
-            return false;
-        }
-        String str5 = this.r;
-        String str6 = jseVar.r;
-        if (str5 == null) {
-            if (str6 != null) {
-                return false;
-            }
-        } else if (!str5.equals(str6)) {
-            return false;
-        }
-        if (this.s != jseVar.s || !Arrays.equals(this.w, jseVar.w)) {
-            return false;
-        }
-        String str7 = this.x;
-        String str8 = jseVar.x;
-        if (str7 == null) {
-            if (str8 != null) {
-                return false;
-            }
-        } else if (!str7.equals(str8)) {
-            return false;
-        }
-        int[] iArr = this.y;
-        int[] iArr2 = jseVar.y;
-        return ((iArr == null || iArr.length == 0) ? iArr2 == null || iArr2.length == 0 : Arrays.equals(iArr, iArr2)) && this.E == jseVar.E;
-    }
-
-    public final int hashCode() {
-        int hashCode = (jse.class.getName().hashCode() + 527) * 31;
-        long j = this.a;
-        int i = (hashCode + ((int) (j ^ (j >>> 32)))) * 31;
-        long j2 = this.b;
-        int i2 = ((((i + ((int) (j2 ^ (j2 >>> 32)))) * 29791) + this.c) * 29791) + 1237;
-        ose[] oseVarArr = this.d;
-        Object obj = ale.a;
-        int i3 = 0;
-        int length = oseVarArr == null ? 0 : oseVarArr.length;
-        for (int i4 = 0; i4 < length; i4++) {
-            ose oseVar = oseVarArr[i4];
-        }
-        int hashCode2 = (Arrays.hashCode(this.f) + ((Arrays.hashCode(this.e) + (i2 * 961)) * 961)) * 31;
-        String str = this.h;
-        int hashCode3 = (hashCode2 + (str == null ? 0 : str.hashCode())) * 31;
-        String str2 = this.n;
-        int hashCode4 = (hashCode3 + (str2 == null ? 0 : str2.hashCode())) * 961;
-        String str3 = this.r;
-        int hashCode5 = str3 == null ? 0 : str3.hashCode();
-        long j3 = this.s;
-        int hashCode6 = (Arrays.hashCode(this.w) + ((((hashCode4 + hashCode5) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 961)) * 31;
-        String str4 = this.x;
-        int hashCode7 = (hashCode6 + (str4 == null ? 0 : str4.hashCode())) * 961;
-        int[] iArr = this.y;
-        if (iArr != null && iArr.length != 0) {
-            i3 = Arrays.hashCode(iArr);
-        }
-        return (((hashCode7 + i3) * 29791) + (this.E ? 1231 : 1237)) * 31;
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "<" + jse.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

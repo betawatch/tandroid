@@ -1,48 +1,74 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class f8d {
-    public dj2 a;
-    public de b;
-    public TextView c;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public abstract class f8d extends Drawable {
+    private final Path a = new Path();
+    public final Paint b;
+    public final gn c;
 
-    public static void a(Context context, xmc xmcVar, Runnable runnable) {
-        f8d f8dVar = new f8d();
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-        String M0 = hi6.M0(2131743751, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M0;
-        LinearLayout i = ps9.i(context, 1);
-        TextView textView = new TextView(context);
-        textView.setLetterSpacing(0.025f);
-        ezb.X(textView, cyb.d5, null);
-        textView.setTextSize(1, 14.0f);
-        i.addView(textView, h3f.t(-1, -2, 0, 24, 0, 24, 0));
-        dj2 dj2Var = new dj2(1, null, context);
-        f8dVar.a = dj2Var;
-        dj2Var.getTextView().getLayoutParams().width = -1;
-        f8dVar.a.getTextView().setTextSize(1, 14.0f);
-        i.addView(f8dVar.a, h3f.t(-1, 48, 3, 8, 0, 8, 0));
-        boolean[] zArr = new boolean[1];
-        textView.setText(bm.V2(hi6.M0(2131752894, null)));
-        f8dVar.a.e(bm.Q2(hi6.M0(2131752895, null), -1, 0, new jh1(context, (byte) 28), null), "", false, false, false);
-        alertDialog$Builder.n(i);
-        alertDialog$Builder.j(hi6.M0(2131751730, null), new ye((byte) 1, xmcVar, zArr));
-        alertDialog$Builder.g(hi6.M0(2131752564, null), new nfc((byte) 19));
-        f8dVar.b = deVar;
-        deVar.show();
-        TextView textView2 = (TextView) f8dVar.b.d(-1);
-        f8dVar.c = textView2;
-        textView2.setEnabled(false);
-        f8dVar.c.setAlpha(0.5f);
-        f8dVar.a.setOnClickListener(new l2d(f8dVar, (byte) 4));
-        f8dVar.a.setBackground(cyb.c0(cyb.v0(null, cyb.c6, false), 7, -1));
-        f8dVar.b.setOnDismissListener(new qg(zArr, runnable));
+    public f8d() {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        this.c = new gn(new b3d(this, (byte) 7), 350L, f73.h, 0);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float d = this.c.d(true);
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float width = getBounds().width();
+        float f = 0.57f * width;
+        this.a.rewind();
+        float f2 = f / 2.0f;
+        this.a.moveTo(centerX - bm.U1(f2, (-f) / 2.0f, d), centerY);
+        float f3 = f2 + centerX;
+        this.a.lineTo(f3, centerY);
+        float f4 = f3 - (0.27f * width);
+        float f5 = (0.54f * width) / 2.0f;
+        this.a.moveTo(f4, centerY - f5);
+        this.a.lineTo(f3, centerY);
+        this.a.lineTo(f4, f5 + centerY);
+        canvas.save();
+        float M = bm.M(2.0f);
+        Paint paint = this.b;
+        paint.setStrokeWidth(M);
+        canvas.translate(0.0f, (-width) * 0.1f * d);
+        canvas.rotate(d * 90.0f, centerX, centerY);
+        canvas.drawPath(this.a, paint);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return bm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return bm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -3,9 +3,9 @@
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class et implements neb {
+public final class et implements oeb {
     public final /* synthetic */ View a;
     public final /* synthetic */ TLRPC.StickerSetCovered b;
     public final /* synthetic */ gt c;
@@ -16,14 +16,14 @@ public final class et implements neb {
         this.b = stickerSetCovered;
     }
 
-    @Override // neb
+    @Override // oeb
     public final void a() {
-        z49 z49Var = ((dt) this.a).f;
-        if (z49Var != null) {
-            z49Var.a(true, true);
+        a59 a59Var = ((dt) this.a).f;
+        if (a59Var != null) {
+            a59Var.a(true, true);
         }
-        to6 to6Var = this.c.a;
+        uo6 uo6Var = this.c.a;
         TLRPC.StickerSetCovered stickerSetCovered = this.b;
-        to6Var.k(stickerSetCovered.set.id, stickerSetCovered);
+        uo6Var.k(stickerSetCovered.set.id, stickerSetCovered);
     }
 }

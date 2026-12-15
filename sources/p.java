@@ -33,19 +33,19 @@ import org.telegram.ui.Wallet.b;
 import org.telegram.ui.Wallet.c;
 import org.telegram.ui.web.BotWebViewContainer$BotWebViewProxy;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class p implements qmc {
+public final /* synthetic */ class p implements smc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
 
-    public /* synthetic */ p(bu7 bu7Var, String str, fj7 fj7Var, Activity activity) {
+    public /* synthetic */ p(cu7 cu7Var, String str, gj7 gj7Var, Activity activity) {
         this.a = (byte) 22;
-        this.b = bu7Var;
+        this.b = cu7Var;
         this.c = str;
-        this.d = fj7Var;
+        this.d = gj7Var;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -54,7 +54,7 @@ public final /* synthetic */ class p implements qmc {
     /* JADX WARN: Removed duplicated region for block: B:391:0x0bdd  */
     /* JADX WARN: Removed duplicated region for block: B:64:0x0254  */
     /* JADX WARN: Removed duplicated region for block: B:66:0x025d  */
-    @Override // qmc
+    @Override // smc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -63,7 +63,7 @@ public final /* synthetic */ class p implements qmc {
         e S;
         l61 l61Var;
         long j;
-        w85 w85Var;
+        x85 x85Var;
         byte[] bArr;
         l61 l61Var2;
         String str2;
@@ -81,7 +81,7 @@ public final /* synthetic */ class p implements qmc {
                 u11 u11Var = (u11) this.c;
                 TL_aicompose.TL_aiComposeTone tL_aiComposeTone = (TL_aicompose.TL_aiComposeTone) this.d;
                 u11Var.c(false);
-                uc Q1 = lj7.s1(b1Var.a).Q1();
+                uc Q1 = mj7.s1(b1Var.a).Q1();
                 Q1.b.remove(tL_aiComposeTone);
                 Q1.d();
                 Q1.c();
@@ -89,7 +89,7 @@ public final /* synthetic */ class p implements qmc {
                 break;
             case 1:
                 f0 f0Var = (f0) this.b;
-                yxb yxbVar = (yxb) this.c;
+                ayb aybVar = (ayb) this.c;
                 TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) this.d;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 f0Var.W1.setLoading(false);
@@ -97,14 +97,14 @@ public final /* synthetic */ class p implements qmc {
                     boolean equalsIgnoreCase = "TONES_SAVED_TOO_MANY".equalsIgnoreCase(tL_error.text);
                     FrameLayout frameLayout = f0Var.V1;
                     if (equalsIgnoreCase) {
-                        b1.m1(new m41(frameLayout, yxbVar), f0Var.a);
+                        b1.m1(new m41(frameLayout, aybVar), f0Var.a);
                         break;
                     } else {
-                        ct8.v(frameLayout, yxbVar, tL_error, false);
+                        dt8.v(frameLayout, aybVar, tL_error, false);
                         break;
                     }
                 } else {
-                    uc Q12 = lj7.s1(f0Var.a).Q1();
+                    uc Q12 = mj7.s1(f0Var.a).Q1();
                     ArrayList arrayList = Q12.b;
                     if (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) {
                         long j2 = ((TL_aicompose.TL_aiComposeTone) aiComposeTone).id;
@@ -113,7 +113,7 @@ public final /* synthetic */ class p implements qmc {
                                 f0Var.dismiss();
                                 S = LaunchActivity.S();
                                 if (S == null) {
-                                    m41.b0(S).p(aiComposeTone.emoji_id, hi6.M0(2131754955, null), hi6.a0(null, null, 2131754956, aiComposeTone.title)).j();
+                                    m41.b0(S).p(aiComposeTone.emoji_id, ii6.M0(2131754955, null), ii6.a0(null, null, 2131754956, aiComposeTone.title)).j();
                                     break;
                                 }
                             }
@@ -135,20 +135,20 @@ public final /* synthetic */ class p implements qmc {
                 u11Var2.c(false);
                 deVar.dismiss();
                 s0Var.dismiss();
-                uc Q13 = lj7.s1(s0Var.a).Q1();
+                uc Q13 = mj7.s1(s0Var.a).Q1();
                 Q13.b.remove(s0Var.a2);
                 Q13.d();
                 Q13.c();
                 break;
             case 3:
                 p00 p00Var = (p00) this.b;
-                um5[] um5VarArr = (um5[]) this.c;
+                vm5[] vm5VarArr = (vm5[]) this.c;
                 FrameLayout frameLayout2 = (FrameLayout) this.d;
                 View view = (View) obj;
                 CharSequence charSequence = (CharSequence) obj2;
-                um5 um5Var = um5VarArr[0];
-                if (um5Var != null) {
-                    um5Var.f(true);
+                vm5 vm5Var = vm5VarArr[0];
+                if (vm5Var != null) {
+                    vm5Var.f(true);
                 }
                 SpannableStringBuilder U2 = bm.U2(charSequence);
                 float x = ((View) ((View) view.getParent()).getParent()).getX() + ((View) view.getParent()).getX() + view.getX();
@@ -165,19 +165,19 @@ public final /* synthetic */ class p implements qmc {
                         }
                     }
                 }
-                um5 um5Var2 = new um5(p00Var.getContext(), 3);
-                um5VarArr[0] = um5Var2;
-                um5Var2.q(true);
-                um5Var2.n(11.0f, 8.0f, 11.0f, 7.0f);
-                um5Var2.r(10.0f);
-                um5Var2.u(U2);
-                um5Var2.r0 = new oh(um5Var2, r2 ? (byte) 1 : (byte) 0);
-                um5Var2.setTranslationY((-bm.M(100.0f)) + y);
-                um5Var2.h = bm.M(300.0f);
-                um5Var2.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
-                um5Var2.p(0.0f, x - bm.M(4.0f));
-                frameLayout2.addView(um5Var2, h3f.e(-1, 100, 55));
-                um5Var2.w();
+                vm5 vm5Var2 = new vm5(p00Var.getContext(), 3);
+                vm5VarArr[0] = vm5Var2;
+                vm5Var2.q(true);
+                vm5Var2.n(11.0f, 8.0f, 11.0f, 7.0f);
+                vm5Var2.r(10.0f);
+                vm5Var2.u(U2);
+                vm5Var2.r0 = new oh(vm5Var2, r2 ? (byte) 1 : (byte) 0);
+                vm5Var2.setTranslationY((-bm.M(100.0f)) + y);
+                vm5Var2.h = bm.M(300.0f);
+                vm5Var2.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
+                vm5Var2.p(0.0f, x - bm.M(4.0f));
+                frameLayout2.addView(vm5Var2, j3f.e(-1, 100, 55));
+                vm5Var2.w();
                 break;
             case 4:
                 zw0 zw0Var = (zw0) this.b;
@@ -200,11 +200,11 @@ public final /* synthetic */ class p implements qmc {
             case 5:
                 float[] fArr = (float[]) this.b;
                 boolean[] zArr = (boolean[]) this.c;
-                bg7 bg7Var = (bg7) this.d;
+                cg7 cg7Var = (cg7) this.d;
                 fArr[0] = ((Float) obj).floatValue();
                 zArr[0] = ((Boolean) obj2).booleanValue();
-                bm.r(bg7Var);
-                bm.f3(bg7Var);
+                bm.r(cg7Var);
+                bm.f3(cg7Var);
                 break;
             case 6:
                 gw1 gw1Var = (gw1) this.b;
@@ -224,7 +224,7 @@ public final /* synthetic */ class p implements qmc {
                 yo1Var.a(bool, webPage);
                 break;
             case 7:
-                ((ConnectionsManager) this.b).lambda$sendRequestTypedAndProcessUpdates$5((Executor) this.c, (qmc) this.d, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
+                ((ConnectionsManager) this.b).lambda$sendRequestTypedAndProcessUpdates$5((Executor) this.c, (smc) this.d, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
                 break;
             case 8:
                 final om3 om3Var = (om3) this.b;
@@ -235,8 +235,8 @@ public final /* synthetic */ class p implements qmc {
                 tv0 tv0Var = new tv0((Object) om3Var, (Object) l, (Object) sj1Var, (Object) eVar, (byte) 7);
                 rd rdVar = new rd(om3Var, deVar2, l, (byte) 15);
                 final byte b3 = 0;
-                xmc xmcVar = new xmc() { // from class: fk3
-                    @Override // xmc
+                zmc zmcVar = new zmc() { // from class: fk3
+                    @Override // zmc
                     public final void a(Object obj3) {
                         byte b4 = b3;
                         Long l2 = l;
@@ -249,7 +249,7 @@ public final /* synthetic */ class p implements qmc {
                                     break;
                                 } else {
                                     TLRPC.User X1 = om3Var2.getMessagesController().X1(Long.valueOf(om3Var2.I));
-                                    lj7 messagesController = om3Var2.getMessagesController();
+                                    mj7 messagesController = om3Var2.getMessagesController();
                                     long longValue = l2.longValue();
                                     TLRPC.RequestPeerType requestPeerType = om3Var2.H;
                                     TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.bot_admin_rights;
@@ -264,15 +264,15 @@ public final /* synthetic */ class p implements qmc {
                                     runnable2.run();
                                     break;
                                 } else {
-                                    om3Var3.getMessagesController().e5(l2.longValue(), dlc.h(om3Var3.getAccountInstance().a).f(), xf2.q0(om3Var3.getMessagesController().M0(l2).admin_rights, om3Var3.H.user_admin_rights), null, true, om3Var3, false, true, null, runnable2, new oe(runnable2, (byte) 9));
+                                    om3Var3.getMessagesController().e5(l2.longValue(), glc.h(om3Var3.getAccountInstance().a).f(), xf2.q0(om3Var3.getMessagesController().M0(l2).admin_rights, om3Var3.H.user_admin_rights), null, true, om3Var3, false, true, null, runnable2, new oe(runnable2, (byte) 9));
                                     break;
                                 }
                         }
                     }
                 };
                 final byte b4 = r2 ? (byte) 1 : (byte) 0;
-                Utilities.u(0, tv0Var, rdVar, xmcVar, new xmc() { // from class: fk3
-                    @Override // xmc
+                Utilities.u(0, tv0Var, rdVar, zmcVar, new zmc() { // from class: fk3
+                    @Override // zmc
                     public final void a(Object obj3) {
                         byte b42 = b4;
                         Long l2 = l;
@@ -285,7 +285,7 @@ public final /* synthetic */ class p implements qmc {
                                     break;
                                 } else {
                                     TLRPC.User X1 = om3Var2.getMessagesController().X1(Long.valueOf(om3Var2.I));
-                                    lj7 messagesController = om3Var2.getMessagesController();
+                                    mj7 messagesController = om3Var2.getMessagesController();
                                     long longValue = l2.longValue();
                                     TLRPC.RequestPeerType requestPeerType = om3Var2.H;
                                     TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.bot_admin_rights;
@@ -300,7 +300,7 @@ public final /* synthetic */ class p implements qmc {
                                     runnable2.run();
                                     break;
                                 } else {
-                                    om3Var3.getMessagesController().e5(l2.longValue(), dlc.h(om3Var3.getAccountInstance().a).f(), xf2.q0(om3Var3.getMessagesController().M0(l2).admin_rights, om3Var3.H.user_admin_rights), null, true, om3Var3, false, true, null, runnable2, new oe(runnable2, (byte) 9));
+                                    om3Var3.getMessagesController().e5(l2.longValue(), glc.h(om3Var3.getAccountInstance().a).f(), xf2.q0(om3Var3.getMessagesController().M0(l2).admin_rights, om3Var3.H.user_admin_rights), null, true, om3Var3, false, true, null, runnable2, new oe(runnable2, (byte) 9));
                                     break;
                                 }
                         }
@@ -308,30 +308,30 @@ public final /* synthetic */ class p implements qmc {
                 }, new qv0(om3Var, deVar2, l, sj1Var, eVar, (byte) 5));
                 break;
             case 9:
-                e05 e05Var = (e05) this.b;
-                xmc xmcVar2 = (xmc) this.c;
-                b05 b05Var = (b05) this.d;
+                f05 f05Var = (f05) this.b;
+                zmc zmcVar2 = (zmc) this.c;
+                c05 c05Var = (c05) this.d;
                 TL_payments.TL_StarGiftAuctionAcquiredGifts tL_StarGiftAuctionAcquiredGifts = (TL_payments.TL_StarGiftAuctionAcquiredGifts) obj;
                 if (tL_StarGiftAuctionAcquiredGifts == null) {
-                    xmcVar2.a(null);
+                    zmcVar2.a(null);
                     break;
                 } else {
-                    e05Var.getMessagesController().k4(tL_StarGiftAuctionAcquiredGifts.users, false);
-                    e05Var.getMessagesController().d4(tL_StarGiftAuctionAcquiredGifts.chats, false);
+                    f05Var.getMessagesController().k4(tL_StarGiftAuctionAcquiredGifts.users, false);
+                    f05Var.getMessagesController().d4(tL_StarGiftAuctionAcquiredGifts.chats, false);
                     ArrayList<TL_stars.TL_StarGiftAuctionAcquiredGift> arrayList3 = tL_StarGiftAuctionAcquiredGifts.gifts;
-                    b05Var.g = arrayList3;
-                    xmcVar2.a(arrayList3);
+                    c05Var.g = arrayList3;
+                    zmcVar2.a(arrayList3);
                     break;
                 }
             case 10:
-                e05 e05Var2 = (e05) this.b;
-                b05 b05Var2 = (b05) this.c;
+                f05 f05Var2 = (f05) this.b;
+                c05 c05Var2 = (c05) this.c;
                 tz tzVar = (tz) this.d;
                 TLRPC.payments_PaymentResult payments_paymentresult = (TLRPC.payments_PaymentResult) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                b05Var2.f = false;
+                c05Var2.f = false;
                 if (payments_paymentresult instanceof TLRPC.TL_payments_paymentResult) {
-                    Utilities.d.b(new ch2(e05Var2, (TLRPC.TL_payments_paymentResult) payments_paymentresult, (byte) 4));
+                    Utilities.d.b(new ch2(f05Var2, (TLRPC.TL_payments_paymentResult) payments_paymentresult, (byte) 4));
                     tzVar.a(Boolean.TRUE, null);
                     break;
                 } else {
@@ -345,50 +345,50 @@ public final /* synthetic */ class p implements qmc {
                     }
                 }
             case 11:
-                g25 g25Var = (g25) this.b;
+                h25 h25Var = (h25) this.b;
                 u11 u11Var3 = (u11) this.c;
                 de deVar3 = (de) this.d;
                 TLRPC.Updates updates = (TLRPC.Updates) obj;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
                 if (updates != null && tL_error3 == null) {
-                    lj7.s1(g25Var.a).Z3(updates, false);
+                    mj7.s1(h25Var.a).Z3(updates, false);
                 }
-                bm.f3(new vg7((byte) 29, (Object) g25Var, (Object) u11Var3, (Object) deVar3, (Object) updates, tL_error3));
+                bm.f3(new wg7((byte) 29, (Object) h25Var, (Object) u11Var3, (Object) deVar3, (Object) updates, tL_error3));
                 break;
             case 12:
                 c cVar = (c) this.b;
                 String str5 = (String) this.c;
-                qmc qmcVar = (qmc) this.d;
+                smc smcVar = (smc) this.d;
                 TL_wallet.userAddresses useraddresses = (TL_wallet.userAddresses) obj;
                 TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
                 int i3 = cVar.a;
                 if (useraddresses == null || useraddresses.addresses.size() <= 0) {
-                    cVar.o0(new rd(cVar, qmcVar, str5, (byte) 19), str5);
+                    cVar.o0(new rd(cVar, smcVar, str5, (byte) 19), str5);
                     break;
                 } else {
-                    lj7.s1(i3).k4(useraddresses.users, false);
-                    zl7.a0(i3).q1(useraddresses.users, null, true, true);
+                    mj7.s1(i3).k4(useraddresses.users, false);
+                    am7.a0(i3).q1(useraddresses.users, null, true, true);
                     TL_wallet.walletUserAddress walletuseraddress = useraddresses.addresses.get(0);
                     long j3 = walletuseraddress.user_id;
                     if (j3 != 0) {
                         cVar.P.put(Long.valueOf(j3), walletuseraddress);
                     }
                     cVar.Q.put(walletuseraddress.address, walletuseraddress);
-                    qmcVar.a(walletuseraddress, tL_error4 != null ? tL_error4.text : null);
+                    smcVar.a(walletuseraddress, tL_error4 != null ? tL_error4.text : null);
                     break;
                 }
                 break;
             case 13:
                 c cVar2 = (c) this.b;
-                qmc qmcVar2 = (qmc) this.c;
+                smc smcVar2 = (smc) this.c;
                 TLRPC.User user = (TLRPC.User) this.d;
                 TL_wallet.userAddresses useraddresses2 = (TL_wallet.userAddresses) obj;
                 TLRPC.TL_error tL_error5 = (TLRPC.TL_error) obj2;
                 if (useraddresses2 == null || useraddresses2.addresses.size() <= 0) {
-                    qmcVar2.a(null, tL_error5 == null ? null : tL_error5.text);
+                    smcVar2.a(null, tL_error5 == null ? null : tL_error5.text);
                     break;
                 } else {
-                    lj7.s1(cVar2.a).k4(useraddresses2.users, false);
+                    mj7.s1(cVar2.a).k4(useraddresses2.users, false);
                     TL_wallet.walletUserAddress walletuseraddress2 = useraddresses2.addresses.get(0);
                     long j4 = walletuseraddress2.user_id;
                     if (j4 != 0) {
@@ -396,51 +396,51 @@ public final /* synthetic */ class p implements qmc {
                         if (j4 == j5) {
                             cVar2.P.put(Long.valueOf(j5), walletuseraddress2);
                             cVar2.Q.put(walletuseraddress2.address, walletuseraddress2);
-                            qmcVar2.a(walletuseraddress2, null);
+                            smcVar2.a(walletuseraddress2, null);
                             break;
                         }
                     }
-                    qmcVar2.a(null, tL_error5 == null ? null : tL_error5.text);
+                    smcVar2.a(null, tL_error5 == null ? null : tL_error5.text);
                     break;
                 }
                 break;
             case 14:
                 c cVar3 = (c) this.b;
-                xmc xmcVar3 = (xmc) this.c;
+                zmc zmcVar3 = (zmc) this.c;
                 TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) this.d;
-                y85 y85Var = (y85) obj;
+                z85 z85Var = (z85) obj;
                 String str6 = (String) obj2;
                 if (str6 == null) {
-                    if (y85Var != null) {
-                        p95 p95Var = cVar3.c;
-                        if (p95Var == null) {
-                            xmcVar3.a("STORAGE_NULL");
+                    if (z85Var != null) {
+                        q95 q95Var = cVar3.c;
+                        if (q95Var == null) {
+                            zmcVar3.a("STORAGE_NULL");
                             break;
-                        } else if (TextUtils.equals(p95Var.c, tL_walletState.address)) {
-                            cVar3.c.q(dlc.h(cVar3.a).e(), tL_walletState.public_key, y85Var, new ux1((Object) y85Var.b(), (Object) xmcVar3, (byte) 26));
+                        } else if (TextUtils.equals(q95Var.c, tL_walletState.address)) {
+                            cVar3.c.q(glc.h(cVar3.a).e(), tL_walletState.public_key, z85Var, new ux1((Object) z85Var.b(), (Object) zmcVar3, (byte) 26));
                             break;
                         } else {
-                            xmcVar3.a("STORAGE_CHANGED");
+                            zmcVar3.a("STORAGE_CHANGED");
                             break;
                         }
                     } else {
                         str6 = "LOCAL_STORAGE_ERROR";
                     }
                 }
-                xmcVar3.a(str6);
+                zmcVar3.a(str6);
                 break;
             case 15:
                 c cVar4 = (c) this.b;
-                xt7 xt7Var = (xt7) this.c;
+                yt7 yt7Var = (yt7) this.c;
                 String str7 = (String) this.d;
                 TL_wallet.walletTransactions wallettransactions = (TL_wallet.walletTransactions) obj;
                 if (wallettransactions != null && !wallettransactions.transactions.isEmpty()) {
                     TL_wallet.walletTransaction wallettransaction = wallettransactions.transactions.get(0);
                     cVar4.O.put(str7, wallettransaction);
-                    xt7Var.a(wallettransaction);
+                    yt7Var.a(wallettransaction);
                     break;
                 } else {
-                    xt7Var.a(null);
+                    yt7Var.a(null);
                     break;
                 }
                 break;
@@ -448,9 +448,9 @@ public final /* synthetic */ class p implements qmc {
                 wv0 wv0Var = (wv0) this.b;
                 String str8 = (String) this.c;
                 String str9 = (String) this.d;
-                y85 y85Var2 = (y85) obj;
+                z85 z85Var2 = (z85) obj;
                 String str10 = (String) obj2;
-                if (y85Var2 == null) {
+                if (z85Var2 == null) {
                     c.m("decrypting transaction comment, failed to get secret phrase");
                     if (str10 == null) {
                         str10 = "NULL_ERROR";
@@ -459,7 +459,7 @@ public final /* synthetic */ class p implements qmc {
                     break;
                 } else {
                     try {
-                        wv0Var.a(WalletEngine2.decryptComment(y85Var2, str8, str9), null);
+                        wv0Var.a(WalletEngine2.decryptComment(z85Var2, str8, str9), null);
                         break;
                     } catch (Exception e) {
                         c.n("failed to decrypt comment", e);
@@ -489,38 +489,38 @@ public final /* synthetic */ class p implements qmc {
                 }
             case 18:
                 c cVar6 = (c) this.b;
-                u3d u3dVar = (u3d) this.c;
-                v85 v85Var = (v85) this.d;
-                y85 y85Var3 = (y85) obj;
+                w3d w3dVar = (w3d) this.c;
+                w85 w85Var = (w85) this.d;
+                z85 z85Var3 = (z85) obj;
                 String str12 = (String) obj2;
                 int i4 = cVar6.a;
-                if (y85Var3 == null) {
+                if (z85Var3 == null) {
                     c.m("disable backup: no current phrase ".concat(str12 == null ? "NULL_ERROR" : str12));
                     if (str12 == null) {
                         str12 = "NULL_ERROR";
                     }
-                    u3dVar.a(str12);
+                    w3dVar.a(str12);
                     break;
                 } else {
                     c.S("disable backup: ready!");
                     if (cVar6.b == null) {
                         c.m("disable backup: no engine");
-                        u3dVar.a("NULL_ENGINE");
+                        w3dVar.a("NULL_ENGINE");
                         break;
                     } else {
                         String y2 = cVar6.y();
                         byte[] E = cVar6.E();
                         if (TextUtils.isEmpty(y2)) {
                             c.m("disable backup: empty address");
-                            u3dVar.a("NULL_ADDRESS");
+                            w3dVar.a("NULL_ADDRESS");
                             break;
                         } else if (E == null || E.length <= 0) {
                             c.m("disable backup: no public key");
-                            u3dVar.a("NULL_PUBLIC_KEY");
+                            w3dVar.a("NULL_PUBLIC_KEY");
                             break;
                         } else {
                             try {
-                                y85 b5 = v85Var.b.b();
+                                z85 b5 = w85Var.b.b();
                                 b H = cVar6.H();
                                 TL_wallet.walletTransaction wallettransaction2 = new TL_wallet.walletTransaction();
                                 wallettransaction2.key_change = true;
@@ -534,7 +534,7 @@ public final /* synthetic */ class p implements qmc {
                                 wallettransactionpeeraddress.address = y2;
                                 wallettransaction2.peer = wallettransactionpeeraddress;
                                 kp1 kp1Var = new kp1(cVar6, b5, wallettransaction2, H, (byte) 24);
-                                TL_wallet.sendTransfer sendtransfer = v85Var.a;
+                                TL_wallet.sendTransfer sendtransfer = w85Var.a;
                                 wallettransaction2.gasless = sendtransfer.data_gasless != null;
                                 wallettransaction2.random_id = sendtransfer.random_id;
                                 wallettransaction2.gaslessMessageBodyHash = sendtransfer.gaslessMessageBodyHash;
@@ -543,12 +543,12 @@ public final /* synthetic */ class p implements qmc {
                                 H.l();
                                 H.j();
                                 cVar6.d0();
-                                u3dVar.a(null);
+                                w3dVar.a(null);
                                 c.S("disable backup: prepared sendTransfer, sending");
-                                ConnectionsManager.getInstance(i4).sendRequestTyped(v85Var.a, new tc((byte) 0), new xn1(cVar6, kp1Var, v85Var, b5, wallettransaction2, (byte) 3));
+                                ConnectionsManager.getInstance(i4).sendRequestTyped(w85Var.a, new tc((byte) 0), new xn1(cVar6, kp1Var, w85Var, b5, wallettransaction2, (byte) 3));
                                 break;
                             } catch (IllegalStateException unused) {
-                                u3dVar.a("CANCELLED");
+                                w3dVar.a("CANCELLED");
                                 return;
                             }
                         }
@@ -556,100 +556,100 @@ public final /* synthetic */ class p implements qmc {
                 }
                 break;
             case 19:
-                bm.f3(new l25(this.b, obj, this.c, this.d, obj2, (byte) 1));
+                bm.f3(new m25(this.b, obj, this.c, this.d, obj2, (byte) 1));
                 break;
             case 20:
-                eb5 eb5Var = (eb5) this.b;
-                bb5 bb5Var = (bb5) this.c;
-                l85 l85Var = (l85) this.d;
+                fb5 fb5Var = (fb5) this.b;
+                cb5 cb5Var = (cb5) this.c;
+                m85 m85Var = (m85) this.d;
                 TLRPC.Bool bool3 = (TLRPC.Bool) obj;
                 TLRPC.TL_error tL_error6 = (TLRPC.TL_error) obj2;
-                eb5Var.getClass();
-                Arrays.fill(bb5Var.b, (byte) 0);
-                l85Var.a((tL_error6 == null && (bool3 instanceof TLRPC.TL_boolTrue)) ? null : eb5.z(tL_error6, "submitConnectResult"));
-                if (eb5Var.e < 0) {
-                    eb5Var.e = eb5Var.f.sendRequestTyped(new TL_wallet.tonConnectGetSessions(), new tc((byte) 0), new gy4(eb5Var, b2));
+                fb5Var.getClass();
+                Arrays.fill(cb5Var.b, (byte) 0);
+                m85Var.a((tL_error6 == null && (bool3 instanceof TLRPC.TL_boolTrue)) ? null : fb5.z(tL_error6, "submitConnectResult"));
+                if (fb5Var.e < 0) {
+                    fb5Var.e = fb5Var.f.sendRequestTyped(new TL_wallet.tonConnectGetSessions(), new tc((byte) 0), new hy4(fb5Var, b2));
                     break;
                 }
                 break;
             case 21:
-                eb5 eb5Var2 = (eb5) this.b;
-                ab5 ab5Var = (ab5) this.c;
+                fb5 fb5Var2 = (fb5) this.b;
+                bb5 bb5Var = (bb5) this.c;
                 f92 f92Var = (f92) this.d;
                 TL_wallet.walletTransaction wallettransaction3 = (TL_wallet.walletTransaction) obj;
                 Object obj3 = (String) obj2;
-                eb5Var2.getClass();
-                ab5Var.p = (ab5Var.n || eb5Var2.i(ab5Var) || !eb5Var2.A(ab5Var) || wallettransaction3 == null || !wallettransaction3.traceSucceeded || wallettransaction3.traceIncomplete) ? false : true;
+                fb5Var2.getClass();
+                bb5Var.p = (bb5Var.n || fb5Var2.i(bb5Var) || !fb5Var2.A(bb5Var) || wallettransaction3 == null || !wallettransaction3.traceSucceeded || wallettransaction3.traceIncomplete) ? false : true;
                 f92Var.a(wallettransaction3, obj3);
                 break;
             case 22:
-                bu7 bu7Var = (bu7) this.b;
+                cu7 cu7Var = (cu7) this.b;
                 String str13 = (String) this.c;
-                fj7 fj7Var = (fj7) this.d;
+                gj7 gj7Var = (gj7) this.d;
                 Boolean bool4 = (Boolean) obj2;
                 if (((Boolean) obj).booleanValue()) {
                     if (bool4.booleanValue()) {
-                        bu7Var.a().m(str13, false);
+                        cu7Var.a().m(str13, false);
                     }
-                    fj7Var.run();
+                    gj7Var.run();
                     v11.p(str13);
                     break;
                 }
                 break;
             case 23:
                 boolean[] zArr2 = (boolean[]) this.b;
-                fj7 fj7Var2 = (fj7) this.c;
-                wy7 wy7Var = (wy7) this.d;
+                gj7 gj7Var2 = (gj7) this.c;
+                xy7 xy7Var = (xy7) this.d;
                 TL_wallet.walletTransaction wallettransaction4 = (TL_wallet.walletTransaction) obj;
                 if (!zArr2[0]) {
                     zArr2[0] = true;
-                    bm.r(fj7Var2);
+                    bm.r(gj7Var2);
                     if (wallettransaction4 != null) {
                         long j6 = wallettransaction4.fee;
                         if (j6 > 0) {
                             j = j6;
-                            wy7Var.a(Long.valueOf(j));
+                            xy7Var.a(Long.valueOf(j));
                             break;
                         }
                     }
                     j = 0;
-                    wy7Var.a(Long.valueOf(j));
+                    xy7Var.a(Long.valueOf(j));
                 }
                 break;
             case 24:
-                n1b n1bVar = (n1b) this.b;
-                qmc qmcVar3 = (qmc) this.c;
+                o1b o1bVar = (o1b) this.b;
+                smc smcVar3 = (smc) this.c;
                 TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.d;
                 TL_stars.StarGiftOnchainSalePayload starGiftOnchainSalePayload = (TL_stars.StarGiftOnchainSalePayload) obj;
                 TLRPC.TL_error tL_error7 = (TLRPC.TL_error) obj2;
-                if (n1bVar != null) {
-                    n1bVar.a(Boolean.FALSE);
+                if (o1bVar != null) {
+                    o1bVar.a(Boolean.FALSE);
                 }
                 if (starGiftOnchainSalePayload instanceof TL_stars.TL_payments_starGiftOnchainSalePayload) {
                     TL_stars.TL_payments_starGiftOnchainSalePayload tL_payments_starGiftOnchainSalePayload = (TL_stars.TL_payments_starGiftOnchainSalePayload) starGiftOnchainSalePayload;
                     if (!TextUtils.isEmpty(tL_payments_starGiftOnchainSalePayload.nft_address)) {
                         long j7 = tL_payments_starGiftOnchainSalePayload.amount;
                         if (j7 > 0 && (bArr = tL_payments_starGiftOnchainSalePayload.payload) != null && bArr.length > 0 && !tL_payments_starGiftOnchainSalePayload.gasless_available) {
-                            w85Var = new w85(tL_payments_starGiftOnchainSalePayload.nft_address, j7, bArr, null, 3);
-                            if (w85Var != null) {
+                            x85Var = new x85(tL_payments_starGiftOnchainSalePayload.nft_address, j7, bArr, null, 3);
+                            if (x85Var != null) {
                                 if (tL_error7 == null) {
                                     tL_error7 = new TLRPC.TL_error();
                                     tL_error7.text = "WALLET_UNSUPPORTED_SEND_MODE";
                                 }
-                                qmcVar3.a(null, tL_error7);
+                                smcVar3.a(null, tL_error7);
                                 break;
                             } else {
-                                w85Var.h = new TL_wallet.walletOnchainGiftActionBuy();
-                                w85Var.i = tL_starGiftUnique;
-                                w85Var.j = true;
-                                qmcVar3.a(w85Var, null);
+                                x85Var.h = new TL_wallet.walletOnchainGiftActionBuy();
+                                x85Var.i = tL_starGiftUnique;
+                                x85Var.j = true;
+                                smcVar3.a(x85Var, null);
                                 break;
                             }
                         }
                     }
                 }
-                w85Var = null;
-                if (w85Var != null) {
+                x85Var = null;
+                if (x85Var != null) {
                 }
                 break;
             case 25:
@@ -672,7 +672,7 @@ public final /* synthetic */ class p implements qmc {
                     if (S2 != null) {
                         PasskeysActivity passkeysActivity = new PasskeysActivity(passkeys.passkeys);
                         S2.presentFragment(passkeysActivity);
-                        bm.g3(new g28(passkeysActivity, passkey, b), 150L);
+                        bm.g3(new h28(passkeysActivity, passkey, b), 150L);
                         break;
                     }
                 } else if (tL_error8 != null) {
@@ -681,29 +681,29 @@ public final /* synthetic */ class p implements qmc {
                 }
                 break;
             case 26:
-                gm9 gm9Var = (gm9) this.b;
+                hm9 hm9Var = (hm9) this.b;
                 u11 u11Var4 = (u11) this.c;
                 TL_stars.TL_starGiftUnique tL_starGiftUnique2 = (TL_stars.TL_starGiftUnique) this.d;
                 u11Var4.b();
                 if (((Boolean) obj).booleanValue()) {
-                    gm9Var.P1.c.s(tL_starGiftUnique2);
-                    g82 g82Var = gm9Var.Z1;
+                    hm9Var.P1.c.s(tL_starGiftUnique2);
+                    g82 g82Var = hm9Var.Z1;
                     if (g82Var != null) {
                         g82Var.a(tL_starGiftUnique2);
                     }
-                    gm9Var.dismiss();
+                    hm9Var.dismiss();
                     break;
                 }
                 break;
             case 27:
-                s4b s4bVar = (s4b) this.b;
-                um5[] um5VarArr2 = (um5[]) this.c;
+                t4b t4bVar = (t4b) this.b;
+                vm5[] vm5VarArr2 = (vm5[]) this.c;
                 FrameLayout frameLayout3 = (FrameLayout) this.d;
                 View view2 = (View) obj;
                 CharSequence charSequence2 = (CharSequence) obj2;
-                um5 um5Var3 = um5VarArr2[0];
-                if (um5Var3 != null) {
-                    um5Var3.f(true);
+                vm5 vm5Var3 = vm5VarArr2[0];
+                if (vm5Var3 != null) {
+                    vm5Var3.f(true);
                 }
                 SpannableStringBuilder U22 = bm.U2(charSequence2);
                 float x2 = ((View) ((View) view2.getParent()).getParent()).getX() + ((View) view2.getParent()).getX() + view2.getX();
@@ -720,22 +720,22 @@ public final /* synthetic */ class p implements qmc {
                         }
                     }
                 }
-                um5 um5Var4 = new um5(s4bVar.getContext(), 3);
-                um5VarArr2[0] = um5Var4;
-                um5Var4.q(true);
-                um5Var4.n(11.0f, 8.0f, 11.0f, 7.0f);
-                um5Var4.r(10.0f);
-                um5Var4.u(U22);
-                um5Var4.r0 = new oh(um5Var4, (byte) 9);
-                um5Var4.setTranslationY((-bm.M(100.0f)) + y3);
-                um5Var4.h = bm.M(300.0f);
-                um5Var4.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
-                um5Var4.p(0.0f, x2 - bm.M(4.0f));
-                frameLayout3.addView(um5Var4, h3f.e(-1, 100, 55));
-                um5Var4.w();
+                vm5 vm5Var4 = new vm5(t4bVar.getContext(), 3);
+                vm5VarArr2[0] = vm5Var4;
+                vm5Var4.q(true);
+                vm5Var4.n(11.0f, 8.0f, 11.0f, 7.0f);
+                vm5Var4.r(10.0f);
+                vm5Var4.u(U22);
+                vm5Var4.r0 = new oh(vm5Var4, (byte) 9);
+                vm5Var4.setTranslationY((-bm.M(100.0f)) + y3);
+                vm5Var4.h = bm.M(300.0f);
+                vm5Var4.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
+                vm5Var4.p(0.0f, x2 - bm.M(4.0f));
+                frameLayout3.addView(vm5Var4, j3f.e(-1, 100, 55));
+                vm5Var4.w();
                 break;
             case 28:
-                xzc xzcVar = (xzc) this.b;
+                zzc zzcVar = (zzc) this.b;
                 c cVar7 = (c) this.c;
                 ConnectionsManager connectionsManager = (ConnectionsManager) this.d;
                 Vector vector = (Vector) obj;
@@ -744,14 +744,14 @@ public final /* synthetic */ class p implements qmc {
                     if (tL_error9 == null || (str2 = tL_error9.text) == null) {
                         str2 = "NULL_ERROR";
                     }
-                    xzcVar.a(str2);
+                    zzcVar.a(str2);
                     if (tL_error9 != null && (str3 = tL_error9.text) != null) {
                         str = str3;
                     }
                     m41.c0(str);
                     break;
                 } else if (vector.objects.size() <= 0) {
-                    xzcVar.a("NO_PROVIDERS");
+                    zzcVar.a("NO_PROVIDERS");
                     m41.c0("NO_PROVIDERS");
                     break;
                 } else {
@@ -765,7 +765,7 @@ public final /* synthetic */ class p implements qmc {
                         if (onrampproviderinfo2.supports_base_currencies && (onrampproviderinfo2.crypto_currencies.contains("GRAM") || onrampproviderinfo2.crypto_currencies.contains("gram"))) {
                             onrampproviderinfo = onrampproviderinfo2;
                             if (onrampproviderinfo != null) {
-                                xzcVar.a("NO_SUITABLE_PROVIDER");
+                                zzcVar.a("NO_SUITABLE_PROVIDER");
                                 m41.c0("NO_SUITABLE_PROVIDER");
                                 break;
                             } else {
@@ -774,7 +774,7 @@ public final /* synthetic */ class p implements qmc {
                                 createonrampsession.crypto_currency = "gram";
                                 createonrampsession.base_currency = cVar7.h.g();
                                 createonrampsession.provider = onrampproviderinfo.id;
-                                connectionsManager.sendRequestTyped(createonrampsession, new tc((byte) 0), new f9b(xzcVar, (byte) 13));
+                                connectionsManager.sendRequestTyped(createonrampsession, new tc((byte) 0), new g9b(zzcVar, (byte) 13));
                                 break;
                             }
                         }
@@ -784,79 +784,79 @@ public final /* synthetic */ class p implements qmc {
                 }
                 break;
             default:
-                x3d x3dVar = (x3d) this.b;
+                z3d z3dVar = (z3d) this.b;
                 de deVar4 = (de) this.c;
                 c cVar8 = (c) this.d;
                 Long l2 = (Long) obj;
                 String str15 = (String) obj2;
                 deVar4.dismiss();
                 if (l2 == null) {
-                    m41 b0 = m41.b0(x3dVar);
+                    m41 b0 = m41.b0(z3dVar);
                     if (str15 == null) {
                         str15 = "NULL_ERROR";
                     }
                     b0.f0(str15, false);
                     break;
                 } else {
-                    Activity parentActivity = x3dVar.getParentActivity();
+                    Activity parentActivity = z3dVar.getParentActivity();
                     if (parentActivity != null) {
-                        dj2 dj2Var = new dj2(1, x3dVar.getResourceProvider(), parentActivity);
-                        int i7 = cyb.c6;
-                        wv9 c0 = cyb.c0(x3dVar.getThemedColor(i7), 7, bm.M(12.0f));
-                        azb M = ezb.M(i7);
-                        yxb resourceProvider = x3dVar.getResourceProvider();
+                        dj2 dj2Var = new dj2(1, z3dVar.getResourceProvider(), parentActivity);
+                        int i7 = eyb.c6;
+                        xv9 c0 = eyb.c0(z3dVar.getThemedColor(i7), 7, bm.M(12.0f));
+                        czb M = gzb.M(i7);
+                        ayb resourceProvider = z3dVar.getResourceProvider();
                         dj2Var.setBackground(c0);
-                        ezb.j(dj2Var, c0, null, M, resourceProvider);
-                        dj2Var.e(hi6.M0(2131742426, null), "", false, false, false);
+                        gzb.j(dj2Var, c0, null, M, resourceProvider);
+                        dj2Var.e(ii6.M0(2131742426, null), "", false, false, false);
                         dj2Var.setMultiline(true);
                         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) dj2Var.getCheckBoxView().getLayoutParams();
                         layoutParams.topMargin = 0;
-                        layoutParams.gravity = (hi6.a0 ? 5 : 3) | 16;
+                        layoutParams.gravity = (ii6.a0 ? 5 : 3) | 16;
                         dj2Var.getCheckBoxView().setLayoutParams(layoutParams);
-                        dj2Var.setPadding(hi6.a0 ? bm.M(4.0f) : 0, bm.M(12.0f), hi6.a0 ? 0 : bm.M(4.0f), bm.M(12.0f));
+                        dj2Var.setPadding(ii6.a0 ? bm.M(4.0f) : 0, bm.M(12.0f), ii6.a0 ? 0 : bm.M(4.0f), bm.M(12.0f));
                         TextView textView = new TextView(parentActivity);
                         textView.setTextSize(1, 14.0f);
-                        ezb.X(textView, cyb.d5, x3dVar.getResourceProvider());
+                        gzb.X(textView, eyb.d5, z3dVar.getResourceProvider());
                         textView.setGravity(17);
                         int M2 = bm.M(10.0f);
-                        int i8 = cyb.U6;
-                        ShapeDrawable Y = cyb.Y(M2, x3dVar.getThemedColor(i8));
-                        azb M3 = ezb.M(i8);
-                        yxb resourceProvider2 = x3dVar.getResourceProvider();
+                        int i8 = eyb.U6;
+                        ShapeDrawable Y = eyb.Y(M2, z3dVar.getThemedColor(i8));
+                        czb M3 = gzb.M(i8);
+                        ayb resourceProvider2 = z3dVar.getResourceProvider();
                         textView.setBackground(Y);
-                        ezb.j(textView, Y, M3, null, resourceProvider2);
+                        gzb.j(textView, Y, M3, null, resourceProvider2);
                         textView.setPadding(bm.M(16.0f), bm.M(12.0f), bm.M(16.0f), bm.M(12.0f));
                         if (l2.longValue() > 0) {
                             i = 0;
                             activity = parentActivity;
-                            M0 = hi6.V(null, null, 2131742424, c.r(l2.longValue(), false), cVar8.q(l2.longValue(), true));
+                            M0 = ii6.V(null, null, 2131742424, c.r(l2.longValue(), false), cVar8.q(l2.longValue(), true));
                         } else {
                             i = 0;
                             activity = parentActivity;
-                            M0 = hi6.M0(2131742425, null);
+                            M0 = ii6.M0(2131742425, null);
                         }
                         textView.setText(M0);
                         textView.setVisibility(8);
-                        dj2Var.setOnClickListener(new fsb(dj2Var, textView, (byte) 21));
+                        dj2Var.setOnClickListener(new jsb(dj2Var, textView, (byte) 21));
                         Activity activity2 = activity;
                         LinearLayout k = zu2.k(activity2, 1);
-                        k.addView(dj2Var, h3f.t(-1, -2, 83, 8, 0, 8, 0));
-                        k.addView(textView, h3f.k(16.0f, 8.0f, 16.0f, 16.0f, -1, -2));
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(i, x3dVar.getResourceProvider(), activity2);
-                        alertDialog$Builder.a.S = hi6.M0(2131742684, null);
-                        String M02 = hi6.M0(2131742685, null);
+                        k.addView(dj2Var, j3f.t(-1, -2, 83, 8, 0, 8, 0));
+                        k.addView(textView, j3f.k(16.0f, 8.0f, 16.0f, 16.0f, -1, -2));
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(i, z3dVar.getResourceProvider(), activity2);
+                        alertDialog$Builder.a.S = ii6.M0(2131742684, null);
+                        String M02 = ii6.M0(2131742685, null);
                         de deVar5 = alertDialog$Builder.a;
                         deVar5.U = M02;
                         deVar5.H = (byte) 6;
                         alertDialog$Builder.n(k);
                         alertDialog$Builder.a.a = bm.M(312.0f);
-                        alertDialog$Builder.g(hi6.M0(2131752564, null), null);
-                        alertDialog$Builder.j(hi6.M0(2131742689, null), new mu((Object) x3dVar, (Object) dj2Var, (Object) cVar8, (Object) l2, (byte) 27));
+                        alertDialog$Builder.g(ii6.M0(2131752564, null), null);
+                        alertDialog$Builder.j(ii6.M0(2131742689, null), new mu((Object) z3dVar, (Object) dj2Var, (Object) cVar8, (Object) l2, (byte) 27));
                         de deVar6 = alertDialog$Builder.a;
-                        x3dVar.showDialog(deVar6);
+                        z3dVar.showDialog(deVar6);
                         TextView textView2 = (TextView) deVar6.d(-1);
                         if (textView2 != null) {
-                            ezb.X(textView2, cyb.k7, deVar6.j1);
+                            gzb.X(textView2, eyb.k7, deVar6.j1);
                             break;
                         }
                     }

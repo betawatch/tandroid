@@ -1,62 +1,122 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ix9 extends FrameLayout {
-    public final Paint a;
-    public final fz8 b;
-    public final RectF c;
-    public final float d;
+public final class ix9 extends Drawable {
+    public long a;
+    public boolean b;
+    public Paint c;
+    public float d;
     public float e;
+    public float f;
+    public int g;
+    public int h;
+    public int i;
+    public yd2 j;
+    public float k;
+    public int l;
+    public int m;
+    public ayb n;
 
-    public ix9(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        fz8 fz8Var = new fz8(this, (byte) 1);
-        this.b = fz8Var;
-        this.c = new RectF();
-        this.d = (bm.M(3.0f) * 0.5f) + bm.M(5.0f);
-        a(paint, 0.2f);
-        a(fz8Var, 1.0f);
-        setWillNotDraw(false);
-    }
-
-    public static void a(Paint paint, float f) {
-        paint.setColor(-1);
-        paint.setAlpha(Math.round(f * 255.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(3.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float width = getWidth();
-        float f = this.d;
-        RectF rectF = this.c;
-        rectF.set(f, f, width - f, getHeight() - f);
-        canvas.drawOval(rectF, this.a);
-        canvas.drawArc(rectF, -90.0f, this.e * 360.0f, false, this.b);
-    }
-
-    public Paint getPaint() {
-        return this.b;
-    }
-
-    public void setProgress(float f) {
-        float max = Math.max(0.0f, Math.min(1.0f, f));
-        if (this.e == max) {
+    public final void a() {
+        if (this.b) {
             return;
         }
-        this.e = max;
-        invalidate();
+        this.a = System.currentTimeMillis();
+        this.b = true;
+        this.j.invalidate();
+    }
+
+    public final void b() {
+        if (this.b) {
+            this.b = false;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.c;
+        paint.setColor(hp2.f(this.k, eyb.u0(eyb.Tc, this.n), this.l));
+        int i = this.m;
+        if (i != 255) {
+            paint.setAlpha((int) ((paint.getAlpha() / 255.0f) * i));
+        }
+        int i2 = getBounds().left;
+        int i3 = getBounds().top;
+        int i4 = 0;
+        while (i4 < 3) {
+            Canvas canvas2 = canvas;
+            canvas2.drawRect(bm.M(2.0f) + i2, bm.M((this.d * 7.0f) + 2.0f) + i3, bm.M(4.0f) + i2, bm.M(10.0f) + i3, paint);
+            canvas2.drawRect(bm.M(5.0f) + i2, bm.M((this.e * 7.0f) + 2.0f) + i3, bm.M(7.0f) + i2, bm.M(10.0f) + i3, paint);
+            canvas2.drawRect(bm.M(8.0f) + i2, bm.M((this.f * 7.0f) + 2.0f) + i3, bm.M(10.0f) + i2, bm.M(10.0f) + i3, paint);
+            i4++;
+            canvas = canvas2;
+        }
+        if (this.b) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.a;
+            this.a = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            float f = j;
+            float f2 = ((f / 300.0f) * this.g) + this.d;
+            this.d = f2;
+            if (f2 > 1.0f) {
+                this.g = -1;
+                this.d = 1.0f;
+            } else if (f2 < 0.0f) {
+                this.g = 1;
+                this.d = 0.0f;
+            }
+            float f3 = ((f / 310.0f) * this.h) + this.e;
+            this.e = f3;
+            if (f3 > 1.0f) {
+                this.h = -1;
+                this.e = 1.0f;
+            } else if (f3 < 0.0f) {
+                this.h = 1;
+                this.e = 0.0f;
+            }
+            float f4 = ((f / 320.0f) * this.i) + this.f;
+            this.f = f4;
+            if (f4 > 1.0f) {
+                this.i = -1;
+                this.f = 1.0f;
+            } else if (f4 < 0.0f) {
+                this.i = 1;
+                this.f = 0.0f;
+            }
+            this.j.invalidate();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return bm.M(12.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return bm.M(12.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.m = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

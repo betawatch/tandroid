@@ -2,25 +2,21 @@
 
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class hia implements View.OnClickListener {
-    public final /* synthetic */ j02 a;
-    public final /* synthetic */ TLRPC.TL_authorization b;
-    public final /* synthetic */ kia c;
+public final class hia implements View.OnLongClickListener {
+    public final /* synthetic */ TLRPC.TL_authorization a;
+    public final /* synthetic */ lia b;
 
-    public hia(kia kiaVar, j02 j02Var, TLRPC.TL_authorization tL_authorization) {
-        this.c = kiaVar;
-        this.a = j02Var;
-        this.b = tL_authorization;
+    public hia(lia liaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = liaVar;
+        this.a = tL_authorization;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        ((Switch) this.a.f).c(!r3.h, true);
-        this.b.encrypted_requests_disabled = !r3.h;
-        this.c.z0();
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
+        this.b.y0(this.a.country);
+        return true;
     }
 }

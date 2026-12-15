@@ -2,7 +2,7 @@
 
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class pv0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -35,7 +35,7 @@ public final /* synthetic */ class pv0 implements Runnable {
                         zw0.t(i, uw0Var, ww0Var, "phone_requested", jSONObject);
                         break;
                     } catch (Exception e) {
-                        bg4.g(e, true);
+                        cg4.g(e, true);
                     }
                 }
                 break;
@@ -46,7 +46,7 @@ public final /* synthetic */ class pv0 implements Runnable {
                     zw0.t(i, uw0Var, ww0Var, "write_access_requested", jSONObject2);
                     break;
                 } catch (Exception e2) {
-                    bg4.g(e2, true);
+                    cg4.g(e2, true);
                     return;
                 }
         }

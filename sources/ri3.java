@@ -3,7 +3,7 @@
 import android.text.SpannableStringBuilder;
 import android.util.SparseArray;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public abstract class ri3 {
     public static final SparseArray a = new SparseArray(6);
@@ -19,7 +19,7 @@ public abstract class ri3 {
         ip2 ip2Var = (ip2) sparseArray.get(i);
         if (ip2Var == null) {
             ip2Var = new ip2(i, 0);
-            ip2Var.a(cyb.Rl);
+            ip2Var.a(eyb.Rl);
             sparseArray.put(i, ip2Var);
         }
         spannableStringBuilder.setSpan(ip2Var, 0, 1, 33);

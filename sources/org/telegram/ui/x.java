@@ -7,16 +7,16 @@ import android.view.View;
 import android.view.ViewPropertyAnimator;
 import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class x implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ xl8 a;
+    public final /* synthetic */ yl8 a;
     public final /* synthetic */ Integer b;
     public final /* synthetic */ PhotoViewer c;
 
-    public x(PhotoViewer photoViewer, xl8 xl8Var, Integer num) {
+    public x(PhotoViewer photoViewer, yl8 yl8Var, Integer num) {
         this.c = photoViewer;
-        this.a = xl8Var;
+        this.a = yl8Var;
         this.b = num;
     }
 
@@ -51,7 +51,7 @@ public final class x implements ViewTreeObserver.OnPreDrawListener {
         Property property = View.ALPHA;
         ObjectAnimator duration3 = ObjectAnimator.ofFloat(sp0Var2, (Property<sp0, Float>) property, 1.0f).setDuration(220L);
         duration3.setInterpolator(f73Var);
-        animatorSet.playTogether(ObjectAnimator.ofFloat(photoViewer.f0, (Property<tl8, Float>) property, 0.0f, 1.0f).setDuration(220L), ObjectAnimator.ofFloat(photoViewer.k0, (Property<View, Float>) property, 0.0f, 1.0f).setDuration(220L), duration2, duration3);
+        animatorSet.playTogether(ObjectAnimator.ofFloat(photoViewer.f0, (Property<ul8, Float>) property, 0.0f, 1.0f).setDuration(220L), ObjectAnimator.ofFloat(photoViewer.k0, (Property<View, Float>) property, 0.0f, 1.0f).setDuration(220L), duration2, duration3);
         animatorSet.addListener(new w(this));
         animatorSet.start();
         return true;

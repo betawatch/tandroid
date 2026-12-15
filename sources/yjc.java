@@ -1,176 +1,226 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class yjc {
-    public static final yjc f = new yjc(0, new int[0], new Object[0], false);
-    public int a;
-    public int[] b;
-    public Object[] c;
-    public int d = -1;
-    public boolean e;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public class yjc extends eg9 {
+    public ob6 g3;
+    public final tjc h3;
+    public z06 i3;
+    public boolean j3;
+    public boolean k3;
+    public boolean l3;
+    public fh9 m3;
+    public boolean n3;
 
-    public yjc(int i, int[] iArr, Object[] objArr, boolean z) {
-        this.a = i;
-        this.b = iArr;
-        this.c = objArr;
-        this.e = z;
+    public yjc(Context context, int i, int i2, boolean z, smc smcVar, xmc xmcVar, ymc ymcVar, ayb aybVar, int i3, int i4) {
+        super(context, aybVar);
+        byte b = 1;
+        this.n3 = true;
+        byte b2 = 0;
+        if (i3 == -1) {
+            wh2 wh2Var = new wh2(this, i4);
+            this.g3 = wh2Var;
+            setLayoutManager(wh2Var);
+        } else {
+            wjc wjcVar = new wjc(this, i3, b2);
+            wjcVar.O = new kqa(this, wjcVar, b);
+            this.g3 = wjcVar;
+            setLayoutManager(wjcVar);
+        }
+        tjc tjcVar = new tjc(this, context, i, i2, z, smcVar, aybVar);
+        this.h3 = tjcVar;
+        setAdapter(tjcVar);
+        if (xmcVar != null) {
+            setOnItemClickListener(new y0a(this, xmcVar, (byte) 21));
+        }
+        if (ymcVar != null) {
+            setOnItemLongClickListener(new y0a(this, ymcVar, (byte) 22));
+        }
+        xjc xjcVar = new xjc(this);
+        xjcVar.m = false;
+        xjcVar.C = false;
+        xjcVar.o(f73.h);
+        xjcVar.n(350L);
+        setItemAnimator(xjcVar);
     }
 
-    public final void a(int i) {
-        int[] iArr = this.b;
-        if (i > iArr.length) {
-            int i2 = this.a;
-            int i3 = (i2 / 2) + i2;
-            if (i3 >= i) {
-                i = i3;
-            }
-            if (i < 8) {
-                i = 8;
-            }
-            this.b = Arrays.copyOf(iArr, i);
-            this.c = Arrays.copyOf(this.c, i);
-        }
-    }
-
-    public final int b() {
-        int g;
-        int i;
-        int g2;
-        int i2 = this.d;
-        if (i2 != -1) {
-            return i2;
-        }
-        int i3 = 0;
-        for (int i4 = 0; i4 < this.a; i4++) {
-            int i5 = this.b[i4];
-            int i6 = i5 >>> 3;
-            int i7 = i5 & 7;
-            if (i7 != 0) {
-                if (i7 == 1) {
-                    ((Long) this.c[i4]).getClass();
-                    g2 = jn2.g(i6) + 8;
-                } else if (i7 == 2) {
-                    z61 z61Var = (z61) this.c[i4];
-                    int g3 = jn2.g(i6);
-                    int size = z61Var.size();
-                    i3 = d37.f(size, size, g3, i3);
-                } else if (i7 == 3) {
-                    g = jn2.g(i6) << 1;
-                    i = ((yjc) this.c[i4]).b();
-                } else {
-                    if (i7 != 5) {
-                        jja.l(ly5.b());
-                        return 0;
-                    }
-                    ((Integer) this.c[i4]).getClass();
-                    g2 = jn2.g(i6) + 4;
-                }
-                i3 = g2 + i3;
-            } else {
-                long longValue = ((Long) this.c[i4]).longValue();
-                g = jn2.g(i6);
-                i = jn2.i(longValue);
-            }
-            i3 = i + g + i3;
-        }
-        this.d = i3;
-        return i3;
-    }
-
-    public final void c(int i, Object obj) {
-        if (!this.e) {
-            xad.b();
+    public final void G1(boolean z) {
+        if (this.l3 == z) {
             return;
         }
-        a(this.a + 1);
-        int[] iArr = this.b;
-        int i2 = this.a;
-        iArr[i2] = i;
-        this.c[i2] = obj;
-        this.a = i2 + 1;
+        this.l3 = z;
+        this.h3.O = z;
+        bm.e0(this, new ip9(this, (byte) 25));
     }
 
-    public final void d(xi9 xi9Var) {
-        if (this.a != 0) {
-            xi9Var.getClass();
-            jn2 jn2Var = (jn2) xi9Var.a;
-            for (int i = 0; i < this.a; i++) {
-                int i2 = this.b[i];
-                Object obj = this.c[i];
-                int i3 = i2 >>> 3;
-                int i4 = i2 & 7;
-                if (i4 == 0) {
-                    jn2Var.D(i3, ((Long) obj).longValue());
-                } else if (i4 == 1) {
-                    jn2Var.s(i3, ((Long) obj).longValue());
-                } else if (i4 == 2) {
-                    jn2Var.o(i3, (z61) obj);
-                } else if (i4 == 3) {
-                    jn2Var.A(i3, 3);
-                    ((yjc) obj).d(xi9Var);
-                    jn2Var.A(i3, 4);
-                } else {
-                    if (i4 != 5) {
-                        prb.c(ly5.b());
-                        return;
-                    }
-                    jn2Var.q(i3, ((Integer) obj).intValue());
-                }
+    public final int H1(int i) {
+        int i2 = 0;
+        while (true) {
+            tjc tjcVar = this.h3;
+            if (i2 >= tjcVar.E.size()) {
+                return -1;
             }
+            iic G = tjcVar.G(i2);
+            if (G != null && G.d == i) {
+                return i2;
+            }
+            i2++;
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !(obj instanceof yjc)) {
-            return false;
-        }
-        yjc yjcVar = (yjc) obj;
-        int i = this.a;
-        if (i == yjcVar.a) {
-            int[] iArr = this.b;
-            int[] iArr2 = yjcVar.b;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= i) {
-                    Object[] objArr = this.c;
-                    Object[] objArr2 = yjcVar.c;
-                    int i3 = this.a;
-                    for (int i4 = 0; i4 < i3; i4++) {
-                        if (objArr[i4].equals(objArr2[i4])) {
-                        }
-                    }
-                    return true;
-                }
-                if (iArr[i2] != iArr2[i2]) {
-                    break;
-                }
-                i2++;
+    public final View I1(int i) {
+        int i2 = 0;
+        while (true) {
+            tjc tjcVar = this.h3;
+            if (i2 >= tjcVar.E.size()) {
+                i2 = -1;
+                break;
             }
+            iic G = tjcVar.G(i2);
+            if (G != null && G.d == i) {
+                break;
+            }
+            i2++;
         }
+        return a1(i2);
+    }
+
+    public final View J1(Object obj) {
+        int i = 0;
+        while (true) {
+            tjc tjcVar = this.h3;
+            if (i >= tjcVar.E.size()) {
+                i = -1;
+                break;
+            }
+            iic G = tjcVar.G(i);
+            if (G != null && G.H == obj) {
+                break;
+            }
+            i++;
+        }
+        return a1(i);
+    }
+
+    public boolean K1() {
         return false;
     }
 
-    public final int hashCode() {
-        int i = this.a;
-        int i2 = (527 + i) * 31;
-        int[] iArr = this.b;
-        int i3 = 17;
-        int i4 = 17;
-        for (int i5 = 0; i5 < i; i5++) {
-            i4 = (i4 * 31) + iArr[i5];
+    public final void L1(smc smcVar, boolean z) {
+        this.k3 = z;
+        z06 z06Var = new z06(new z20(this, (byte) 8));
+        this.i3 = z06Var;
+        z06Var.h(this);
+        this.h3.N = smcVar;
+    }
+
+    @Override // eg9, android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        if (!g1()) {
+            tjc tjcVar = this.h3;
+            ArrayList arrayList = tjcVar.H;
+            for (int i = 0; i < arrayList.size(); i++) {
+                qjc qjcVar = (qjc) arrayList.get(i);
+                int i2 = qjcVar.b;
+                if (i2 >= 0) {
+                    int i3 = qjcVar.a;
+                    int u0 = eyb.u0(tjcVar.n ? eyb.b5 : eyb.X5, tjcVar.x);
+                    if (i2 >= i3 && i3 >= 0 && i2 >= 0) {
+                        int i4 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                        int i5 = TLObject.FLAG_31;
+                        for (int i6 = 0; i6 < getChildCount(); i6++) {
+                            View childAt = getChildAt(i6);
+                            if (childAt != null) {
+                                int T = RecyclerView.T(childAt);
+                                int top = childAt.getTop();
+                                if (T >= i3 && T <= i2) {
+                                    i4 = Math.min(top, i4);
+                                    i5 = Math.max((int) ((childAt.getAlpha() * childAt.getHeight()) + top), i5);
+                                }
+                            }
+                        }
+                        if (i4 < i5) {
+                            Paint paint = this.t2;
+                            if (paint == null) {
+                                paint = new Paint(1);
+                                this.t2 = paint;
+                            }
+                            paint.setColor(u0);
+                            canvas.drawRect(0.0f, i4, getWidth(), i5, this.t2);
+                        }
+                    }
+                }
+            }
         }
-        int i6 = (i2 + i4) * 31;
-        Object[] objArr = this.c;
-        int i7 = this.a;
-        for (int i8 = 0; i8 < i7; i8++) {
-            i3 = (i3 * 31) + objArr[i8].hashCode();
+        super.dispatchDraw(canvas);
+    }
+
+    public int getSpanCount() {
+        ob6 ob6Var = this.g3;
+        if (ob6Var instanceof pa4) {
+            return ((pa4) ob6Var).J;
         }
-        return i6 + i3;
+        return -1;
+    }
+
+    public void setReorderLongPressEnabled(boolean z) {
+        this.n3 = z;
+    }
+
+    public void setSpanCount(int i) {
+        ob6 ob6Var = this.g3;
+        if (ob6Var instanceof pa4) {
+            ((pa4) ob6Var).x1(i);
+            return;
+        }
+        if (ob6Var == null || i == -1) {
+            return;
+        }
+        getContext();
+        wjc wjcVar = new wjc(this, i, (byte) 1);
+        wjcVar.O = new kqa(this, wjcVar, (byte) 2);
+        this.g3 = wjcVar;
+        setLayoutManager(wjcVar);
+    }
+
+    @Override // eg9
+    public final void z1(int i, float f, boolean z) {
+        A1(new d32(this, (byte) 12), new vb((byte) 13), i, f, z);
+    }
+
+    public void M1() {
+    }
+
+    public void N1() {
+    }
+
+    public void O1(fh9 fh9Var) {
+    }
+
+    public void P1(fh9 fh9Var) {
+    }
+
+    public void Q1(fh9 fh9Var) {
+    }
+
+    public void R1() {
+    }
+
+    public yjc(Context context, int i, int i2, boolean z, smc smcVar, xmc xmcVar, ymc ymcVar, ayb aybVar) {
+        this(context, i, i2, z, smcVar, xmcVar, ymcVar, aybVar, -1, 1);
+    }
+
+    public yjc(e eVar, smc smcVar, xmc xmcVar, ymc ymcVar) {
+        this(eVar.getContext(), eVar.getCurrentAccount(), eVar.getClassGuid(), false, smcVar, xmcVar, ymcVar, eVar.getResourceProvider());
     }
 }

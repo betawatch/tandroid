@@ -1,77 +1,55 @@
 // default package
 
-import android.content.IntentFilter;
-import android.os.Bundle;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.app.Dialog;
+import android.content.res.Configuration;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class h17 {
-    public final Bundle a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final HashSet d;
+public class h17 extends pi3 {
+    public boolean B0 = false;
+    public dq C0;
+    public h27 D0;
 
-    public h17(String str, String str2) {
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = new HashSet();
-        Bundle bundle = new Bundle();
-        this.a = bundle;
-        if (str == null) {
-            xad.f("id must not be null");
-            throw null;
-        }
-        bundle.putString("id", str);
-        if (str2 != null) {
-            bundle.putString("name", str2);
-        } else {
-            xad.f("name must not be null");
-            throw null;
+    public h17() {
+        this.r0 = true;
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            dialog.setCancelable(true);
         }
     }
 
-    public final void a(ArrayList arrayList) {
-        if (arrayList == null) {
-            gi6.j("filters must not be null");
+    @Override // pi3, et4
+    public final void I() {
+        super.I();
+        dq dqVar = this.C0;
+        if (dqVar == null || this.B0) {
             return;
         }
-        if (arrayList.isEmpty()) {
-            return;
+        ((g17) dqVar).i(false);
+    }
+
+    @Override // pi3
+    public final Dialog P() {
+        if (this.B0) {
+            b27 b27Var = new b27(n());
+            this.C0 = b27Var;
+            b27Var.i(this.D0);
+        } else {
+            this.C0 = new g17(n());
         }
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            IntentFilter intentFilter = (IntentFilter) obj;
-            if (intentFilter != null) {
-                ArrayList arrayList2 = this.c;
-                if (!arrayList2.contains(intentFilter)) {
-                    arrayList2.add(intentFilter);
-                }
+        return this.C0;
+    }
+
+    @Override // et4, android.content.ComponentCallbacks
+    public final void onConfigurationChanged(Configuration configuration) {
+        this.V = true;
+        dq dqVar = this.C0;
+        if (dqVar != null) {
+            if (this.B0) {
+                ((b27) dqVar).j();
+            } else {
+                ((g17) dqVar).s();
             }
         }
-    }
-
-    public final i17 b() {
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(this.c);
-        Bundle bundle = this.a;
-        bundle.putParcelableArrayList("controlFilters", arrayList);
-        bundle.putStringArrayList("groupMemberIds", new ArrayList<>(this.b));
-        bundle.putStringArrayList("allowedPackages", new ArrayList<>(this.d));
-        return new i17(bundle);
-    }
-
-    public h17(i17 i17Var) {
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = new HashSet();
-        this.a = new Bundle(i17Var.a);
-        this.b = i17Var.c();
-        this.c = i17Var.b();
-        this.d = i17Var.a();
     }
 }

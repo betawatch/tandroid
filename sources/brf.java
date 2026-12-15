@@ -1,38 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class brf extends luf {
-    private static final brf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private long zzg;
+public final class brf {
+    public final tjf a;
+    public final ijf b;
+    public final gsf c;
+    public final otd d;
+    public final otd e;
 
-    static {
-        brf brfVar = new brf();
-        zzb = brfVar;
-        luf.e(brf.class, brfVar);
-    }
-
-    @Override // luf
-    public final Object h(int i, luf lufVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new iwf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", elf.E, "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new brf();
-        }
-        if (i2 == 4) {
-            return new lof(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    public /* synthetic */ brf(mo2 mo2Var) {
+        this.a = (tjf) mo2Var.b;
+        this.b = (ijf) mo2Var.c;
+        this.c = (gsf) mo2Var.d;
+        this.d = (otd) mo2Var.e;
+        this.e = (otd) mo2Var.f;
     }
 }

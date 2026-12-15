@@ -1,21 +1,36 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class f99 {
-    public final long[] a = new long[TLObject.FLAG_12];
-    public final boolean[] b = new boolean[TLObject.FLAG_12];
-    public final float[] c = new float[TLObject.FLAG_12];
-    public final float[] d = new float[TLObject.FLAG_12];
-    public final float[] e = new float[TLObject.FLAG_12];
-    public final float[] f = new float[TLObject.FLAG_12];
-    public final float[] g = new float[TLObject.FLAG_12];
-    public final float[] h = new float[TLObject.FLAG_12];
-    public final float[] i = new float[TLObject.FLAG_12];
-    public final float[] j = new float[TLObject.FLAG_12];
-    public final int[] k = new int[TLObject.FLAG_12];
-    public final int[] l = new int[TLObject.FLAG_12];
-    public int m;
+public final class f99 implements SensorEventListener {
+    public final /* synthetic */ k99 a;
+
+    public f99(k99 k99Var) {
+        this.a = k99Var;
+    }
+
+    @Override // android.hardware.SensorEventListener
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        float[] fArr = sensorEvent.values;
+        float f = fArr[0];
+        k99 k99Var = this.a;
+        k99Var.I6 = f;
+        float f2 = fArr[1];
+        k99Var.J6 = f2;
+        float f3 = fArr[2];
+        if (k99Var.M6) {
+            return;
+        }
+        k99Var.K6 = f;
+        k99Var.L6 = f2;
+        k99Var.M6 = true;
+    }
+
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
+    }
 }

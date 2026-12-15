@@ -1,93 +1,54 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class qs8 extends zpb implements gw4 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ gw4 d;
+public abstract class qs8 implements ks8 {
+    public static final ms8 a;
+    public static final /* synthetic */ qs8[] b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qs8(gw4 gw4Var, qz2 qz2Var, byte b) {
-        super(2, qz2Var);
-        this.a = b;
-        this.d = gw4Var;
+    static {
+        ms8 ms8Var = new ms8();
+        a = ms8Var;
+        b = new qs8[]{ms8Var, new qs8() { // from class: ns8
+            @Override // ks8
+            public final boolean apply(Object obj) {
+                return false;
+            }
+
+            @Override // java.lang.Enum
+            public final String toString() {
+                return "Predicates.alwaysFalse()";
+            }
+        }, new qs8() { // from class: os8
+            @Override // ks8
+            public final boolean apply(Object obj) {
+                return obj == null;
+            }
+
+            @Override // java.lang.Enum
+            public final String toString() {
+                return "Predicates.isNull()";
+            }
+        }, new qs8() { // from class: ps8
+            @Override // ks8
+            public final boolean apply(Object obj) {
+                return obj != null;
+            }
+
+            @Override // java.lang.Enum
+            public final String toString() {
+                return "Predicates.notNull()";
+            }
+        }};
     }
 
-    @Override // yg0
-    public final qz2 create(Object obj, qz2 qz2Var) {
-        byte b = this.a;
-        gw4 gw4Var = this.d;
-        switch (b) {
-            case 0:
-                qs8 qs8Var = new qs8(gw4Var, qz2Var, (byte) 0);
-                qs8Var.c = obj;
-                return qs8Var;
-            default:
-                qs8 qs8Var2 = new qs8(gw4Var, qz2Var, (byte) 1);
-                qs8Var2.c = obj;
-                return qs8Var2;
-        }
+    public static qs8 valueOf(String str) {
+        return (qs8) Enum.valueOf(qs8.class, str);
     }
 
-    @Override // gw4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        mjc mjcVar = mjc.a;
-        dq7 dq7Var = (dq7) obj;
-        qz2 qz2Var = (qz2) obj2;
-        switch (b) {
-        }
-        return ((qs8) create(dq7Var, qz2Var)).invokeSuspend(mjcVar);
-    }
-
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        gw4 gw4Var = this.d;
-        m03 m03Var = m03.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (!z) {
-                    a9f.b(obj);
-                    dq7 dq7Var = (dq7) this.c;
-                    this.b = true;
-                    obj = gw4Var.invoke(dq7Var, this);
-                    if (obj == m03Var) {
-                        return m03Var;
-                    }
-                } else {
-                    if (!z) {
-                        prb.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    a9f.b(obj);
-                }
-                dq7 dq7Var2 = (dq7) obj;
-                dq7Var2.getClass();
-                ((AtomicBoolean) dq7Var2.b.a).set(true);
-                return dq7Var2;
-            default:
-                boolean z2 = this.b;
-                if (!z2) {
-                    a9f.b(obj);
-                    dq7 dq7Var3 = new dq7(new LinkedHashMap(((dq7) this.c).a()), false);
-                    this.c = dq7Var3;
-                    this.b = true;
-                    return gw4Var.invoke(dq7Var3, this) == m03Var ? m03Var : dq7Var3;
-                }
-                if (!z2) {
-                    prb.b("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                dq7 dq7Var4 = (dq7) this.c;
-                a9f.b(obj);
-                return dq7Var4;
-        }
+    public static qs8[] values() {
+        return (qs8[]) b.clone();
     }
 }

@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import android.webkit.WebView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzlj extends zpb implements gw4 {
+final class zzlj extends dqb implements hw4 {
     int zza;
     final /* synthetic */ zzly zzb;
     final /* synthetic */ String zzc;
@@ -21,15 +21,15 @@ final class zzlj extends zpb implements gw4 {
         return new zzlj(this.zzb, this.zzc, qz2Var);
     }
 
-    @Override // gw4
+    @Override // hw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlj) create((l03) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((zzlj) create((l03) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        a9f.b(obj);
+        c9f.b(obj);
         if (i == 0) {
             zzly zzlyVar = this.zzb;
             this.zza = 1;
@@ -40,6 +40,6 @@ final class zzlj extends zpb implements gw4 {
             }
         }
         ((WebView) obj).evaluateJavascript("recaptcha.m.Main.execute(\"" + this.zzc + "\")", null);
-        return mjc.a;
+        return ojc.a;
     }
 }

@@ -3,25 +3,25 @@
 import android.content.Context;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class fz1 extends bd7 {
-    public final /* synthetic */ vxc E0;
+public final class fz1 extends cd7 {
+    public final /* synthetic */ yxc E0;
     public final /* synthetic */ ChatActivityEnterView F0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fz1(ChatActivityEnterView chatActivityEnterView, Context context, yxb yxbVar, vxc vxcVar) {
-        super(context, yxbVar);
+    public fz1(ChatActivityEnterView chatActivityEnterView, Context context, ayb aybVar, yxc yxcVar) {
+        super(context, aybVar);
         this.F0 = chatActivityEnterView;
-        this.E0 = vxcVar;
+        this.E0 = yxcVar;
     }
 
-    @Override // bd7
+    @Override // cd7
     public final void m(long j) {
         this.F0.setEffectId(j);
-        vxc vxcVar = this.E0;
-        if (vxcVar != null) {
-            vxcVar.invalidate();
+        yxc yxcVar = this.E0;
+        if (yxcVar != null) {
+            yxcVar.invalidate();
         }
     }
 }

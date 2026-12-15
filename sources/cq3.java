@@ -27,7 +27,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.a;
 import org.telegram.ui.Components.d;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class cq3 extends View {
     public boolean A0;
@@ -70,7 +70,7 @@ public final class cq3 extends View {
     public final Paint U0;
     private final Path V;
     public aq3 V0;
-    public db9 W;
+    public eb9 W;
     public rm0 W0;
     private final Path X0;
     public Paint Y0;
@@ -360,7 +360,7 @@ public final class cq3 extends View {
                     paint.setShadowLayer(O, 0.0f, O2, hp2.o(-16777216, (int) (f14 * f10)));
                 } else {
                     f4 = 1.0f;
-                    paint.setShadowLayer(bm.O(1.0f), 0.0f, bm.O(0.33333334f), hp2.o(-16777216, (int) ((this.p0 ? rv7.m1 : 51) * min)));
+                    paint.setShadowLayer(bm.O(1.0f), 0.0f, bm.O(0.33333334f), hp2.o(-16777216, (int) ((this.p0 ? sv7.m1 : 51) * min)));
                 }
                 paint.setColor(16777216);
                 this.X0.rewind();
@@ -395,7 +395,7 @@ public final class cq3 extends View {
                     canvas2 = canvas;
                     int saveLayerAlpha = canvas2.saveLayerAlpha(f18, f20, f22, f24, (int) (((this.l0 || this.p0) ? min : min * min) * 255.0f));
                     this.W0.setBounds(((int) f17) - M2, ((int) f19) - M2, ((int) f21) + M2, ((int) f23) + M2);
-                    this.W0.setAlpha(rv7.d4);
+                    this.W0.setAlpha(sv7.d4);
                     this.W0.draw(canvas2);
                     if (this.Y0 == null) {
                         Paint paint2 = new Paint(1);
@@ -446,7 +446,7 @@ public final class cq3 extends View {
                     canvas2.drawCircle(f3, f13, U14, paint3);
                     paint3.setAlpha(alpha);
                     float f25 = f3;
-                    t45.a(canvas2, f3 - U14, f13 - U14, f3 + U14, f13 + U14, U14, this.p0, this.a1 * min, this.Z0);
+                    u45.a(canvas2, f3 - U14, f13 - U14, f3 + U14, f13 + U14, U14, this.p0, this.a1 * min, this.Z0);
                     float max2 = Math.max(0.0f, Math.min(1.0f, this.a1));
                     if (max2 <= 0.01f || this.V0 == null) {
                         iArr2 = iArr;
@@ -457,8 +457,8 @@ public final class cq3 extends View {
                         getLocationInWindow(iArr2);
                         int a = ((sp3) this.V0).a(iArr2[0] + f25, (iArr2[1] + f13) - U14);
                         int a2 = ((sp3) this.V0).a(iArr2[0] + f25, iArr2[1] + f13 + U14);
-                        i2 = a != 0 ? hp2.f(j4c.f(this.Z0, 0.2f, 0.8f, max2), -1, g(a)) : -1;
-                        i3 = a2 != 0 ? hp2.f(j4c.f(this.Z0, 0.2f, 0.8f, max2), -1, g(a2)) : -1;
+                        i2 = a != 0 ? hp2.f(l4c.f(this.Z0, 0.2f, 0.8f, max2), -1, g(a)) : -1;
+                        i3 = a2 != 0 ? hp2.f(l4c.f(this.Z0, 0.2f, 0.8f, max2), -1, g(a2)) : -1;
                     }
                     f8 = f13;
                     f9 = f25;
@@ -653,7 +653,7 @@ public final class cq3 extends View {
         float f4;
         float f5;
         float f6;
-        db9 db9Var;
+        eb9 eb9Var;
         boolean z2;
         boolean z3;
         int i;
@@ -710,7 +710,7 @@ public final class cq3 extends View {
             return;
         }
         float f33 = this.M;
-        this.M = io4.z(this.N, f33, 0.2f, f33);
+        this.M = jo4.z(this.N, f33, 0.2f, f33);
         long uptimeMillis = SystemClock.uptimeMillis();
         float d5 = this.K.d(this.Q >= 0);
         long uptimeMillis2 = SystemClock.uptimeMillis();
@@ -735,9 +735,9 @@ public final class cq3 extends View {
         if (!z6 || this.L0) {
             z = true;
         } else {
-            float d6 = d37.d(min3 - j4, 170.0f, 1.0f, 0.0f);
+            float d6 = e37.d(min3 - j4, 170.0f, 1.0f, 0.0f);
             z = true;
-            gnVar3.e(true, d6 < 0.5f ? j4c.B(d6, 4.0f, d6, d6) : 1.0f - (((float) Math.pow((d6 * (-2.0f)) + 2.0f, 3.0d)) / 2.0f));
+            gnVar3.e(true, d6 < 0.5f ? l4c.B(d6, 4.0f, d6, d6) : 1.0f - (((float) Math.pow((d6 * (-2.0f)) + 2.0f, 3.0d)) / 2.0f));
         }
         boolean z7 = this.L0;
         gn gnVar4 = this.M0;
@@ -800,30 +800,30 @@ public final class cq3 extends View {
             canvas.save();
             if (this.W == null) {
                 try {
-                    db9 db9Var2 = new db9(R.raw.chat_audio_record_delete_outline, bm.M(28.0f), bm.M(28.0f), false, null);
-                    this.W = db9Var2;
-                    db9Var2.F(true);
+                    eb9 eb9Var2 = new eb9(R.raw.chat_audio_record_delete_outline, bm.M(28.0f), bm.M(28.0f), false, null);
+                    this.W = eb9Var2;
+                    eb9Var2.F(true);
                     this.W.N(this);
                     this.W.J(0, false, false);
                     this.a0 = 0;
                 } catch (Throwable unused) {
-                    db9Var = null;
+                    eb9Var = null;
                 }
             }
-            db9Var = this.W;
-            if (db9Var != null) {
+            eb9Var = this.W;
+            if (eb9Var != null) {
                 canvas.rotate(f4 * 0.25f, f35, f36);
                 canvas.scale(f39, f39, f35, f36);
                 if (this.a0 != paint2.getColor()) {
                     this.a0 = paint2.getColor();
-                    db9Var.setColorFilter(new PorterDuffColorFilter(this.a0 | (-16777216), PorterDuff.Mode.SRC_IN));
+                    eb9Var.setColorFilter(new PorterDuffColorFilter(this.a0 | (-16777216), PorterDuff.Mode.SRC_IN));
                 }
                 int M = bm.M(14.0f);
                 int i6 = (int) f35;
                 int i7 = (int) f36;
-                db9Var.setBounds(i6 - M, i7 - M, i6 + M, i7 + M);
-                db9Var.setAlpha(paint2.getAlpha());
-                db9Var.draw(canvas);
+                eb9Var.setBounds(i6 - M, i7 - M, i6 + M, i7 + M);
+                eb9Var.setAlpha(paint2.getAlpha());
+                eb9Var.draw(canvas);
             } else {
                 canvas.rotate(f4, f35, f36);
                 this.V.rewind();
@@ -891,7 +891,7 @@ public final class cq3 extends View {
                     } else {
                         f7 = O2;
                         float f47 = f2;
-                        float d10 = d37.d(uptimeMillis - j, this.c1, 1.0f, f47);
+                        float d10 = e37.d(uptimeMillis - j, this.c1, 1.0f, f47);
                         if (d10 >= 1.0f) {
                             f8 = width;
                             this.b1 = 0L;
@@ -920,7 +920,7 @@ public final class cq3 extends View {
                     float f48 = f11 * (this.Q != 2 ? f10 - (0.08f * f5) : f10);
                     float f49 = f7 * f48;
                     boolean z10 = z2;
-                    cos = !this.A0 ? (float) (0.5d - (Math.cos(d37.d(this.H0 - this.F0, 340.0f, 1.0f, 0.0f) * 3.141592653589793d) * 0.5d)) : 1.0f;
+                    cos = !this.A0 ? (float) (0.5d - (Math.cos(e37.d(this.H0 - this.F0, 340.0f, 1.0f, 0.0f) * 3.141592653589793d) * 0.5d)) : 1.0f;
                     this.m1 = f8;
                     this.n1 = height;
                     if (cos >= 1.0f) {
@@ -939,13 +939,13 @@ public final class cq3 extends View {
                     min = (!this.A0 || this.L0) ? !this.y ? 1.0f : d4 : Math.min(1.0f, d4 * 1.6f);
                     d = !this.L0 ? gnVar4.d(true) : 0.0f;
                     float f51 = this.O;
-                    z4 = io4.z(0.0f, f51, 0.25f, f51);
+                    z4 = jo4.z(0.0f, f51, 0.25f, f51);
                     this.O = z4;
                     if (z4 <= 0.01f) {
                         f16 = d8;
                         float O3 = (bm.O(0.3f) * ((float) Math.sin(uptimeMillis / 240.0d))) + (bm.O(1.8f) * this.O) + bm.O(0.8f) + f50;
                         j2 = uptimeMillis;
-                        int f52 = (int) j4c.f(this.O, 0.3f, 0.22f, min * f);
+                        int f52 = (int) l4c.f(this.O, 0.3f, 0.22f, min * f);
                         Paint paint3 = this.f;
                         paint3.setAlpha(f52);
                         canvas.drawCircle(f12, f13, O3, paint3);
@@ -1071,7 +1071,7 @@ public final class cq3 extends View {
                                         view = null;
                                     } else {
                                         ?? r2 = this.c;
-                                        if (ct8.B(r2)) {
+                                        if (dt8.B(r2)) {
                                             for (?? r32 = z3; r32 < r2.getChildCount(); r32++) {
                                                 View childAt = r2.getChildAt(r32);
                                                 if ((childAt instanceof p02) && childAt.getWidth() > 0) {
@@ -1106,7 +1106,7 @@ public final class cq3 extends View {
                                         float U15 = bm.U1(0.6f, 1.0f, f29);
                                         int saveLayerAlpha = canvas.saveLayerAlpha(f19 - f50, f20 - f50, f19 + f50, f20 + f50, (int) (f29 * f * f23));
                                         canvas.scale(U15, U15, f19, f20);
-                                        ps9.m(view.getHeight(), f25, f20, f19 - (view.getWidth() / f25), canvas);
+                                        qs9.m(view.getHeight(), f25, f20, f19 - (view.getWidth() / f25), canvas);
                                         view.draw(canvas);
                                         canvas.restoreToCount(saveLayerAlpha);
                                     }
@@ -1122,7 +1122,7 @@ public final class cq3 extends View {
                                             int i18 = r3;
                                             float sin2 = (((float) Math.sin((d12 / 260.0d) + d13)) * 0.05f) + ds1.j((float) Math.sin((1.9d * d13) + (d12 / ((r3 * 37) + 150.0d))), 0.18f, f26, this.M, 0.28f);
                                             float[] fArr3 = this.P;
-                                            fArr3[i18] = io4.z(Math.max(0.2f, Math.min(1.0f, sin2)), fArr3[i18], 0.3f, fArr3[i18]);
+                                            fArr3[i18] = jo4.z(Math.max(0.2f, Math.min(1.0f, sin2)), fArr3[i18], 0.3f, fArr3[i18]);
                                             float max2 = (((float) Math.max(0.0d, Math.sin((d12 / 200.0d) - (0.9d * d13)))) * 0.45f) + 0.55f;
                                             float O4 = bm.O(3.2f) * f48;
                                             float U16 = bm.U1((bm.O(10.0f) * fArr3[i18]) + bm.O(6.5f), bm.O(4.2f), max) * f48;
@@ -1155,10 +1155,10 @@ public final class cq3 extends View {
                                         long j5 = j2 - this.R0;
                                         float f61 = ((j5 % 1400) / 1400.0f) * 2.0f;
                                         float min5 = Math.min(1.0f, f61);
-                                        float z12 = j4c.z(min5, 2.0f, 3.0f, min5 * min5);
+                                        float z12 = l4c.z(min5, 2.0f, 3.0f, min5 * min5);
                                         float max3 = Math.max(0.0f, f61 - 1.0f);
                                         float f62 = ((j5 / 1400) % 18) * 220.0f;
-                                        float z13 = (j4c.z(max3, 2.0f, 3.0f, max3 * max3) * 220.0f) + f62;
+                                        float z13 = (l4c.z(max3, 2.0f, 3.0f, max3 * max3) * 220.0f) + f62;
                                         canvas.drawArc(this.Q0, (((((j5 % 6000) / 6000.0f) * 360.0f) * 5.0f) + z13) % 360.0f, (((z12 * 220.0f) + f62) + 30.0f) - z13, false, paint9);
                                     }
                                     if (f15 > 0.0f) {
@@ -1185,7 +1185,7 @@ public final class cq3 extends View {
                                         if (U110 != f30) {
                                             canvas.scale(U110, U110, (intrinsicWidth3 / 2.0f) + i5, (intrinsicHeight3 / 2.0f) + i4);
                                         }
-                                        drawable2.setAlpha((int) j4c.B(f15, f, f31, f17));
+                                        drawable2.setAlpha((int) l4c.B(f15, f, f31, f17));
                                         drawable2.draw(canvas);
                                         canvas.restore();
                                     }
@@ -1316,7 +1316,7 @@ public final class cq3 extends View {
             if (!this.L0) {
             }
             float f512 = this.O;
-            z4 = io4.z(0.0f, f512, 0.25f, f512);
+            z4 = jo4.z(0.0f, f512, 0.25f, f512);
             this.O = z4;
             if (z4 <= 0.01f) {
             }

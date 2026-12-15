@@ -4,64 +4,70 @@ import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class d29 implements lsc {
-    public final /* synthetic */ iz8 a;
+public final class d29 implements nsc {
+    public final /* synthetic */ l29 a;
 
-    public d29(iz8 iz8Var) {
-        this.a = iz8Var;
+    public d29(l29 l29Var) {
+        this.a = l29Var;
     }
 
-    @Override // lsc
+    @Override // nsc
     public final void a(int i) {
-        iz8 iz8Var = this.a;
-        int i2 = iz8Var.p1;
+        l29 l29Var = this.a;
+        int i2 = l29Var.p1;
         boolean z = i >= i2;
         if (i != i2) {
-            iz8Var.p1 = i;
+            l29Var.p1 = i;
         }
-        ti7 ti7Var = iz8Var.T0;
-        if (ti7Var != null) {
-            j29 j29Var = iz8Var.E0;
-            ti7Var.b(i - (j29Var != null ? j29Var.j() : 0), z);
+        ui7 ui7Var = l29Var.T0;
+        if (ui7Var != null) {
+            k29 k29Var = l29Var.E0;
+            ui7Var.b(i - (k29Var != null ? k29Var.j() : 0), z);
         }
     }
 
-    @Override // lsc
+    @Override // nsc
     public final void b(float f, int i, int i2) {
-        st5 st5Var;
-        iz8 iz8Var = this.a;
-        iz8Var.B(f, i);
+        tt5 tt5Var;
+        l29 l29Var = this.a;
+        l29Var.B(f, i);
         if (i2 == 0) {
-            int k = iz8Var.E0.k(i);
-            iz8Var.getCurrentItemView();
-            int childCount = iz8Var.getChildCount();
+            int k = l29Var.E0.k(i);
+            if (l29Var.j1) {
+                k--;
+            }
+            l29Var.getCurrentItemView();
+            int childCount = l29Var.getChildCount();
             for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = iz8Var.getChildAt(i3);
+                View childAt = l29Var.getChildAt(i3);
                 if (childAt instanceof mf0) {
-                    j29 j29Var = iz8Var.E0;
-                    int k2 = j29Var.k(j29Var.d.indexOf(childAt));
+                    k29 k29Var = l29Var.E0;
+                    int k2 = k29Var.k(k29Var.d.indexOf(childAt));
+                    if (l29Var.j1) {
+                        k2--;
+                    }
                     ImageReceiver imageReceiver = ((mf0) childAt).getImageReceiver();
                     boolean z = imageReceiver.u0;
-                    if (k2 >= 0 && k2 < iz8Var.X0.size()) {
+                    if (k2 >= 0 && k2 < l29Var.X0.size()) {
                         if (k2 == k) {
                             if (!z) {
                                 imageReceiver.u0 = true;
                                 imageReceiver.w0(false);
                             }
-                            st5 st5Var2 = (st5) iz8Var.X0.get(k2);
-                            if (st5Var2 != null) {
-                                wf4 H = wf4.H(iz8Var.M0);
-                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = st5Var2.f;
+                            tt5 tt5Var2 = (tt5) l29Var.X0.get(k2);
+                            if (tt5Var2 != null) {
+                                xf4 H = xf4.H(l29Var.M0);
+                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = tt5Var2.f;
                                 if (tL_fileLocationToBeDeprecated != null) {
-                                    wf4.K.b(new z24(H, tL_fileLocationToBeDeprecated, (byte) 18));
+                                    xf4.K.b(new a34(H, tL_fileLocationToBeDeprecated, (byte) 18));
                                 }
                             }
                         } else if (z) {
                             fn m = imageReceiver.m();
-                            if (m != null && (st5Var = (st5) iz8Var.X0.get(k2)) != null) {
-                                m.y(st5Var.j, false, true);
+                            if (m != null && (tt5Var = (tt5) l29Var.X0.get(k2)) != null) {
+                                m.y(tt5Var.j, false, true);
                             }
                             imageReceiver.u0 = false;
                             imageReceiver.x0();
@@ -72,7 +78,7 @@ public final class d29 implements lsc {
         }
     }
 
-    @Override // lsc
+    @Override // nsc
     public final void c(int i) {
     }
 }

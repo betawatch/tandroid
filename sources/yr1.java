@@ -4,14 +4,14 @@ import android.content.Context;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class yr1 extends aa2 {
     public final /* synthetic */ gw1 B0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yr1(gw1 gw1Var, Context context, gw1 gw1Var2, boolean z, yxb yxbVar) {
-        super(context, gw1Var2, z, yxbVar);
+    public yr1(gw1 gw1Var, Context context, gw1 gw1Var2, boolean z, ayb aybVar) {
+        super(context, gw1Var2, z, aybVar);
         this.B0 = gw1Var;
     }
 
@@ -26,7 +26,7 @@ public final class yr1 extends aa2 {
         if (z || gw1Var.k0 == null || gw1Var.H3) {
             return false;
         }
-        return (!gw1Var.g8() || gw1Var.x4) && !rlc.B(gw1Var.f);
+        return (!gw1Var.g8() || gw1Var.x4) && !tlc.B(gw1Var.f);
     }
 
     @Override // aa2

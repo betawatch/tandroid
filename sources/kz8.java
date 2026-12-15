@@ -1,47 +1,70 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.graphics.RectF;
 import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final class kz8 extends ProfileStoriesView {
-    public final /* synthetic */ Context u0;
-    public final /* synthetic */ ProfileActivity v0;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class kz8 extends em {
+    public final /* synthetic */ ProfileActivity W0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kz8(ProfileActivity profileActivity, Context context, int i, long j, boolean z, s86 s86Var, hz8 hz8Var, yxb yxbVar, Context context2) {
-        super(context, i, j, z, s86Var, hz8Var, yxbVar);
-        this.v0 = profileActivity;
-        this.u0 = context2;
+    public kz8(ProfileActivity profileActivity, Context context) {
+        super(context);
+        this.W0 = profileActivity;
     }
 
-    @Override // org.telegram.ui.Stories.ProfileStoriesView
-    public final void e(iv8 iv8Var) {
-        TL_stories.PeerStories peerStories;
-        TL_stories.PeerStories peerStories2;
-        ProfileActivity profileActivity = this.v0;
-        long a = profileActivity.a();
-        bgb O1 = profileActivity.getMessagesController().O1();
-        boolean J = O1.J(a);
-        Context context = this.u0;
-        if (J || O1.L(a) || O1.P(a)) {
-            profileActivity.getOrCreateStoryViewer().H(context, a, iv8Var);
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        RectF rectF = ProfileActivity.s7;
+        this.W0.O1();
+    }
+
+    @Override // wva
+    public final void setTextColor(int i) {
+        int p1;
+        ProfileActivity profileActivity = this.W0;
+        profileActivity.Y5 = i;
+        float g2 = profileActivity.g2() * profileActivity.K5;
+        if (g2 > 0.0f) {
+            i = hp2.f(g2, i, profileActivity.K0[0] ? -1 : -855638017);
+        }
+        int f = hp2.f(profileActivity.U5, i, profileActivity.j2(eyb.s6));
+        super.setTextColor(f);
+        l19 l19Var = profileActivity.Y6;
+        if (l19Var == null || l19Var.c == (p1 = eyb.p1(1.4f, eyb.a(-0.02f, 0.15f, f)))) {
             return;
         }
-        TLRPC.UserFull userFull = profileActivity.w2;
-        if (userFull != null && (peerStories2 = userFull.stories) != null && !peerStories2.stories.isEmpty() && profileActivity.e1 != profileActivity.getUserConfig().n) {
-            profileActivity.getOrCreateStoryViewer().I(context, profileActivity.w2.stories, iv8Var);
-            return;
+        l19Var.c = p1;
+        l19Var.invalidateSelf();
+    }
+
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        super.setTranslationX(f);
+        RectF rectF = ProfileActivity.s7;
+        ProfileActivity profileActivity = this.W0;
+        profileActivity.v2();
+        f5b f5bVar = profileActivity.T;
+        if (f5bVar != null) {
+            f5bVar.setTranslationX(f - profileActivity.v2());
         }
-        TLRPC.ChatFull chatFull = profileActivity.v2;
-        if (chatFull == null || (peerStories = chatFull.stories) == null || peerStories.stories.isEmpty()) {
-            profileActivity.a2();
-        } else {
-            profileActivity.getOrCreateStoryViewer().I(context, profileActivity.v2.stories, iv8Var);
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        RectF rectF = ProfileActivity.s7;
+        ProfileActivity profileActivity = this.W0;
+        if (profileActivity.T != null) {
+            bm.M(3.0f);
+            profileActivity.T.getVisibilityFactor();
+        }
+        f5b f5bVar = profileActivity.T;
+        if (f5bVar != null) {
+            f5bVar.setTranslationY(f - bm.M(7.0f));
         }
     }
 }

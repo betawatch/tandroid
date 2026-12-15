@@ -1,38 +1,31 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class yc5 extends og9 {
-    public final /* synthetic */ uf5 a;
+public final class yc5 extends yp {
+    public final /* synthetic */ vf5 c;
 
-    public yc5(uf5 uf5Var) {
-        this.a = uf5Var;
+    public yc5(vf5 vf5Var) {
+        this.c = vf5Var;
     }
 
-    @Override // og9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, bh9 bh9Var) {
-        int T = RecyclerView.T(view);
-        if (T >= 0) {
-            rect.setEmpty();
-            pf5 pf5Var = this.a.E1;
-            int i = pf5Var.H;
-            if (T < i || T >= pf5Var.I) {
-                return;
-            }
-            int i2 = T - i;
-            int i3 = uf5.q5 ? 6 : 2;
-            int i4 = i2 % i3;
-            if (i4 == 0) {
-                rect.right = bm.M(2.0f);
-            } else if (i4 == i3 - 1) {
-                rect.left = bm.M(2.0f);
-            } else {
-                rect.left = bm.M(1.0f);
-            }
+    @Override // yp
+    public final int i(int i) {
+        qf5 qf5Var;
+        int i2;
+        int i3;
+        int i4 = vf5.q5 ? 6 : 2;
+        if (vf5.r5 || i < (i2 = (qf5Var = this.c.E1).H) || i >= (i3 = qf5Var.I)) {
+            return i4;
         }
+        int i5 = i3 - i2;
+        int i6 = (i != i3 - 1 || (!vf5.q5 && i5 % 2 == 0)) ? 1 : 2;
+        if (!vf5.q5) {
+            return i6;
+        }
+        if (i5 == 1) {
+            return 6;
+        }
+        return i5 == 2 ? 3 : 2;
     }
 }

@@ -1,17 +1,8 @@
 // default package
 
-/* loaded from: classes.dex */
-public abstract class m8e {
-    public static final f8e a;
-    public static final f8e b;
+import java.util.RandomAccess;
 
-    static {
-        f8e f8eVar = null;
-        try {
-            f8eVar = (f8e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = f8eVar;
-        b = new f8e();
-    }
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public abstract class m8e extends v7e implements RandomAccess {
 }

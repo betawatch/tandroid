@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class mx2 implements RequestDelegate {
     public final /* synthetic */ byte a = 0;
@@ -66,7 +66,7 @@ public final /* synthetic */ class mx2 implements RequestDelegate {
                 by2Var.n0++;
                 if (tL_error == null) {
                     if (o21.a) {
-                        bg4.b("contacts imported");
+                        cg4.b("contacts imported");
                     }
                     TLRPC.TL_contacts_importedContacts tL_contacts_importedContacts = (TLRPC.TL_contacts_importedContacts) tLObject;
                     if (tL_contacts_importedContacts.retry_contacts.isEmpty()) {
@@ -84,7 +84,7 @@ public final /* synthetic */ class mx2 implements RequestDelegate {
                         z = false;
                         zArr[0] = z2;
                         if (o21.a) {
-                            bg4.b("result has retry contacts");
+                            cg4.b("result has retry contacts");
                         }
                     }
                     for (int i3 = z ? 1 : 0; i3 < tL_contacts_importedContacts.popular_invites.size(); i3++) {
@@ -117,7 +117,7 @@ public final /* synthetic */ class mx2 implements RequestDelegate {
                     z = z6;
                     zArr[z ? 1 : 0] = true;
                     if (o21.a) {
-                        ps9.r(tL_error.text, new StringBuilder("import contacts error "));
+                        qs9.r(tL_error.text, new StringBuilder("import contacts error "));
                     }
                 }
                 if (by2Var.n0 == i) {
@@ -125,13 +125,13 @@ public final /* synthetic */ class mx2 implements RequestDelegate {
                         boolean z7 = z;
                         by2Var.getMessagesStorage().d1(hashMap, z7, z7);
                     }
-                    Utilities.d.b(new tw6(by2Var, hashMap3, hashMap2, z3, hashMap4, arrayList, hashMap5, zArr));
+                    Utilities.d.b(new uw6(by2Var, hashMap3, hashMap2, z3, hashMap4, arrayList, hashMap5, zArr));
                     break;
                 }
                 break;
             default:
                 LaunchActivity launchActivity = (LaunchActivity) this.d;
-                z76 z76Var = (z76) this.e;
+                a86 a86Var = (a86) this.e;
                 boolean z8 = this.b;
                 Long l = (Long) this.f;
                 u11 u11Var = (u11) this.g;
@@ -143,14 +143,14 @@ public final /* synthetic */ class mx2 implements RequestDelegate {
                 int i6 = this.c;
                 Bundle bundle = (Bundle) this.m;
                 String str = LaunchActivity.D1;
-                bm.f3(new q66(launchActivity, z76Var, tLObject, z8, l, u11Var, l2, num, num2, bArr, eVar, i6, bundle));
+                bm.f3(new r66(launchActivity, a86Var, tLObject, z8, l, u11Var, l2, num, num2, bArr, eVar, i6, bundle));
                 break;
         }
     }
 
-    public /* synthetic */ mx2(LaunchActivity launchActivity, z76 z76Var, boolean z, Long l, u11 u11Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
+    public /* synthetic */ mx2(LaunchActivity launchActivity, a86 a86Var, boolean z, Long l, u11 u11Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
         this.d = launchActivity;
-        this.e = z76Var;
+        this.e = a86Var;
         this.b = z;
         this.f = l;
         this.g = u11Var;

@@ -6,20 +6,20 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ae extends Drawable implements vxb {
-    public final gb9 a;
+public final class ae extends Drawable implements xxb {
+    public final hb9 a;
     public final GradientDrawable b;
     public final int c;
     public final int d;
-    public final yxb e;
+    public final ayb e;
 
-    public ae(gb9 gb9Var, int i, int i2, int i3, yxb yxbVar) {
-        this.a = gb9Var;
+    public ae(hb9 hb9Var, int i, int i2, int i3, ayb aybVar) {
+        this.a = hb9Var;
         this.c = i2;
         this.d = i3;
-        this.e = yxbVar;
+        this.e = aybVar;
         GradientDrawable gradientDrawable = new GradientDrawable();
         this.b = gradientDrawable;
         gradientDrawable.setColor(i);
@@ -50,16 +50,16 @@ public final class ae extends Drawable implements vxb {
         this.b.setColorFilter(colorFilter);
     }
 
-    @Override // vxb
+    @Override // xxb
     public final void updateColors() {
         int i = this.d;
         if (i >= 0) {
-            this.b.setColor(cyb.u0(i, this.e));
+            this.b.setColor(eyb.u0(i, this.e));
             invalidateSelf();
         }
     }
 
-    @Override // vxb
+    @Override // xxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

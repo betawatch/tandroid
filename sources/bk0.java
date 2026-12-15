@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class bk0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -24,12 +24,12 @@ public final class bk0 implements Runnable {
         switch (b) {
             case 0:
                 wk0 wk0Var = lk0Var.m0;
-                e4e e4eVar = wk0Var.c;
-                if (e4eVar == null) {
-                    e4eVar = new tk0();
-                    wk0Var.c = e4eVar;
+                g4e g4eVar = wk0Var.c;
+                if (g4eVar == null) {
+                    g4eVar = new tk0();
+                    wk0Var.c = g4eVar;
                 }
-                e4eVar.a(i, charSequence);
+                g4eVar.a(i, charSequence);
                 break;
             default:
                 lk0Var.U(i, charSequence);

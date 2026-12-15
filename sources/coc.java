@@ -1,11 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class coc {
-    public final float[] a = new float[20];
-    public final long[] b = new long[20];
-    public float c = 0.0f;
-    public int d = 0;
-    public int e = 0;
+public abstract class coc extends vm9 {
+    public static final /* synthetic */ int a = 0;
 }

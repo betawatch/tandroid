@@ -1,25 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class y74 extends a84 {
-    public final jc1 c;
-    public final /* synthetic */ c84 d;
+public abstract class y74 extends g03 {
+    public static final /* synthetic */ int f = 0;
+    public long c;
+    public boolean d;
+    public kt e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y74(c84 c84Var, long j, jc1 jc1Var) {
-        super(j);
-        this.d = c84Var;
-        this.c = jc1Var;
+    public final void f(boolean z) {
+        long j = this.c - (z ? 4294967296L : 1L);
+        this.c = j;
+        if (j > 0 || !this.d) {
+            return;
+        }
+        shutdown();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.c.C(this.d);
+    public final void g(boolean z) {
+        this.c = (z ? 4294967296L : 1L) + this.c;
+        if (z) {
+            return;
+        }
+        this.d = true;
     }
 
-    @Override // a84
-    public final String toString() {
-        return super.toString() + this.c;
+    public abstract long h();
+
+    public final boolean i() {
+        kt ktVar = this.e;
+        if (ktVar == null) {
+            return false;
+        }
+        as3 as3Var = (as3) (ktVar.isEmpty() ? null : ktVar.removeFirst());
+        if (as3Var == null) {
+            return false;
+        }
+        as3Var.run();
+        return true;
     }
+
+    public abstract void shutdown();
 }

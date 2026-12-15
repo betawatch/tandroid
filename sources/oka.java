@@ -1,30 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class oka implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zka b;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class oka {
+    public final p40 a;
+    public final r10 b;
+    public final long c;
+    public final double d;
+    public final double e;
+    public final int f;
 
-    public /* synthetic */ oka(zka zkaVar, byte b) {
-        this.a = b;
-        this.b = zkaVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zka zkaVar = this.b;
-        switch (b) {
-            case 0:
-                zkaVar.d0();
-                break;
-            case 1:
-                v11.u(zkaVar.getParentActivity(), hi6.M0(2131752113, null));
-                break;
-            default:
-                zkaVar.c.h3.O(true);
-                break;
-        }
+    public oka(long j, p40 p40Var, r10 r10Var, double d, double d2, int i) {
+        this.c = j;
+        this.a = p40Var;
+        this.b = r10Var;
+        this.d = d;
+        this.e = d2;
+        this.f = i;
     }
 }

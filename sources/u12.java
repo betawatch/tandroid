@@ -6,7 +6,7 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class u12 extends FrameLayout {
     private final Path a;
@@ -28,7 +28,7 @@ public final class u12 extends FrameLayout {
         canvas.save();
         canvas.clipRect(0.0f, 0.0f, getWidth(), getAlpha() * getHeight());
         canvas.clipPath(this.a);
-        canvas.saveLayerAlpha(rectF, rv7.d4, 31);
+        canvas.saveLayerAlpha(rectF, sv7.d4, 31);
         super.dispatchDraw(canvas);
         rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), bm.M(6.0f) + getPaddingTop());
         lp3 lp3Var = this.b;

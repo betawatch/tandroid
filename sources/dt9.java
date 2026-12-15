@@ -1,364 +1,201 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
 import android.graphics.Rect;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextUtils;
 import android.view.MotionEvent;
-import android.view.View;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class dt9 extends ys9 {
-    public static Paint e0;
-    public final boolean Z;
-    public final ArrayList a0;
-    public final int[] b0;
-    public final int c0;
-    public ss9 d0;
+public final class dt9 extends zs9 {
+    public final cu9 Z;
+    public final cu9 a0;
+    public final boolean b0;
+    public final rwb[] c0;
 
-    public dt9(cu9 cu9Var, Rect rect, int i, TL_iv.pageBlockCollage pageblockcollage, boolean z) {
-        super(cu9Var, rect, i);
-        float f;
-        int round;
-        float f2;
-        int i2;
-        this.a0 = new ArrayList();
-        this.Z = z;
-        int i3 = 0;
-        for (int i4 = 0; i4 < pageblockcollage.items.size(); i4++) {
-            TL_iv.PageBlock pageBlock = pageblockcollage.items.get(i4);
-            ss9 ss9Var = pageBlock instanceof TL_iv.pageBlockPhoto ? new ss9(cu9Var, (TL_iv.pageBlockPhoto) pageBlock) : pageBlock instanceof TL_iv.pageBlockVideo ? new ss9(cu9Var, (TL_iv.pageBlockVideo) pageBlock) : null;
-            if (ss9Var != null) {
-                this.a0.add(ss9Var);
-            }
+    public dt9(du9 du9Var, Rect rect, int i, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2) {
+        super(du9Var, rect, i);
+        cu9 cu9Var = !TextUtils.isEmpty(spannableStringBuilder) ? new cu9(du9Var, spannableStringBuilder, this.c) : null;
+        this.Z = cu9Var;
+        cu9 cu9Var2 = TextUtils.isEmpty(spannableStringBuilder2) ? null : new cu9(du9Var, spannableStringBuilder2, this.c);
+        this.a0 = cu9Var2;
+        this.b0 = du9Var.H();
+        ArrayList arrayList = new ArrayList(2);
+        if (cu9Var != null) {
+            arrayList.add(cu9Var);
         }
-        int i5 = this.c;
-        ArrayList arrayList = this.a0;
-        this.b0 = new int[arrayList.size()];
-        if (arrayList.isEmpty()) {
-            this.c0 = 0;
-            return;
+        if (cu9Var2 != null) {
+            arrayList.add(cu9Var2);
         }
-        int i6 = 1;
-        if (arrayList.size() == 1) {
-            ss9 ss9Var2 = (ss9) arrayList.get(0);
-            float f3 = ss9Var2.F;
-            f3 = f3 <= 0.0f ? 1.0f : f3;
-            int i7 = (int) (i5 / f3);
-            Point point = bm.q;
-            int max = (int) (Math.max(point.x, point.y) * 0.55f);
-            if (i7 > max) {
-                i5 = (int) (max * f3);
-                i7 = max;
-            }
-            ss9Var2.l(0, 0, i5, i7);
-            this.b0[0] = 15;
-            this.c0 = i7;
-            return;
-        }
-        float[] fArr = new float[arrayList.size()];
-        for (int i8 = 0; i8 < arrayList.size(); i8++) {
-            fArr[i8] = ((ss9) arrayList.get(i8)).F;
-        }
-        sa7[] e = cu9.e(fArr);
-        int i9 = 0;
-        for (sa7 sa7Var : e) {
-            i9 = Math.max(i9, (int) sa7Var.d);
-        }
-        int i10 = i9 + 1;
-        float[] fArr2 = new float[i10];
-        for (sa7 sa7Var2 : e) {
-            byte b = sa7Var2.c;
-            if (b == sa7Var2.d) {
-                fArr2[b] = Math.max(fArr2[b], sa7Var2.f);
-            }
-        }
-        int length = e.length;
-        int i11 = 0;
-        while (i11 < length) {
-            sa7 sa7Var3 = e[i11];
-            int i12 = sa7Var3.c;
-            byte b2 = sa7Var3.d;
-            if (i12 != b2) {
-                int i13 = (b2 - i12) + i6;
-                float[] fArr3 = sa7Var3.m;
-                if (fArr3 == null || fArr3.length != i13) {
-                    i2 = i6;
-                    float f4 = sa7Var3.f / i13;
-                    while (i12 <= sa7Var3.d) {
-                        fArr2[i12] = Math.max(fArr2[i12], f4);
-                        i12++;
-                    }
-                    i11++;
-                    i6 = i2;
-                } else {
-                    int i14 = 0;
-                    while (i14 < i13) {
-                        int i15 = sa7Var3.c + i14;
-                        fArr2[i15] = Math.max(fArr2[i15], sa7Var3.m[i14]);
-                        i14++;
-                        i6 = i6;
-                    }
-                }
-            }
-            i2 = i6;
-            i11++;
-            i6 = i2;
-        }
-        Point point2 = bm.q;
-        float max2 = Math.max(point2.x, point2.y) * 0.5f;
-        int[] iArr = new int[i9 + 2];
-        float f5 = 0.0f;
-        for (int i16 = 0; i16 <= i9; i16++) {
-            iArr[i16] = Math.round(f5 * max2);
-            f5 += fArr2[i16];
-        }
-        iArr[i10] = Math.round(f5 * max2);
-        int M = bm.M(this.a.C() ? 3.0f : 2.0f);
-        int i17 = 0;
-        while (i17 < e.length) {
-            sa7 sa7Var4 = e[i17];
-            int i18 = iArr[sa7Var4.c];
-            int i19 = iArr[sa7Var4.d + 1] - i18;
-            float f6 = 1000.0f;
-            if (sa7Var4.j > 0) {
-                round = Math.round((r12 * i5) / 1000.0f);
-                f = 1000.0f;
-            } else {
-                int i20 = i3;
-                int i21 = i20;
-                while (i20 < e.length) {
-                    if (i20 == i17) {
-                        f2 = f6;
-                    } else {
-                        sa7 sa7Var5 = e[i20];
-                        f2 = f6;
-                        byte b3 = sa7Var5.c;
-                        byte b4 = sa7Var4.c;
-                        if (b3 <= b4 && sa7Var5.d >= b4 && sa7Var5.a < sa7Var4.a) {
-                            i21 += sa7Var5.e;
-                        }
-                    }
-                    i20++;
-                    f6 = f2;
-                }
-                f = f6;
-                round = Math.round((i21 * i5) / f);
-            }
-            int round2 = (sa7Var4.l & 2) != 0 ? i5 - round : Math.round((sa7Var4.e * i5) / f) - M;
-            if ((sa7Var4.l & 8) == 0) {
-                i19 -= M;
-            }
-            ((ss9) arrayList.get(i17)).l(round, i18, Math.max(0, round2), Math.max(0, i19));
-            this.b0[i17] = sa7Var4.l;
-            i17++;
-            i3 = 0;
-        }
-        this.c0 = iArr[i10];
+        this.c0 = (rwb[]) arrayList.toArray(new rwb[0]);
     }
 
-    @Override // ys9
-    public final void B(int i, Rect rect) {
-        if (i >= 0) {
-            ArrayList arrayList = this.a0;
-            if (i < arrayList.size()) {
-                ss9 ss9Var = (ss9) arrayList.get(i);
-                Rect rect2 = this.b;
-                int i2 = rect2.left + ss9Var.G;
-                int i3 = ((int) this.P) + rect2.top + ss9Var.H;
-                rect.set(i2, i3, ss9Var.I + i2, ss9Var.J + i3);
-            }
-        }
-    }
-
-    @Override // ys9
-    public final int D() {
-        return this.a0.size();
-    }
-
-    @Override // ys9
-    public final CharSequence F(int i) {
-        if (i < 0) {
-            return null;
-        }
-        ArrayList arrayList = this.a0;
-        if (i < arrayList.size()) {
-            return ((ss9) arrayList.get(i)).f();
-        }
-        return null;
-    }
-
-    @Override // ys9
+    @Override // zs9
     public final int J() {
+        Rect rect = this.b;
+        int i = rect.top;
+        cu9 cu9Var = this.Z;
+        int k0 = k0() + (cu9Var != null ? cu9Var.b.getHeight() : 0) + i;
+        cu9 cu9Var2 = this.a0;
+        return k0 + (cu9Var2 != null ? cu9Var2.b.getHeight() : 0) + rect.bottom;
+    }
+
+    @Override // zs9
+    public final int K() {
+        int i;
+        int i2;
+        Rect rect = this.b;
+        cu9 cu9Var = this.a0;
+        if (cu9Var != null) {
+            i = cu9Var.q() + rect.left;
+            i2 = rect.right;
+        } else {
+            i = rect.left;
+            cu9 cu9Var2 = this.Z;
+            if (cu9Var2 != null) {
+                return cu9Var2.q() + i + rect.right;
+            }
+            i2 = rect.right;
+        }
+        return i + i2;
+    }
+
+    @Override // zs9
+    public final int L() {
+        cu9 cu9Var = this.Z;
+        int max = cu9Var != null ? Math.max(0, cu9Var.r()) : 0;
+        cu9 cu9Var2 = this.a0;
+        if (cu9Var2 != null) {
+            max = Math.max(max, cu9Var2.r());
+        }
+        Rect rect = this.b;
+        return rect.left + max + rect.right;
+    }
+
+    @Override // zs9
+    public final rwb[] M() {
         return this.c0;
     }
 
-    @Override // ys9
-    public final int K() {
-        return L();
-    }
-
-    @Override // ys9
-    public final int L() {
-        Rect rect = this.b;
-        return rect.left + this.c + rect.right;
-    }
-
-    @Override // ys9
+    @Override // zs9
     public final void U() {
-        ArrayList arrayList = this.a0;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ss9 ss9Var = (ss9) obj;
-            View view = this.Y;
-            ss9Var.T = view;
-            ImageReceiver imageReceiver = ss9Var.c;
-            imageReceiver.p0(view);
-            imageReceiver.I();
-            ImageReceiver imageReceiver2 = ss9Var.d;
-            imageReceiver2.p0(view);
-            imageReceiver2.I();
-            ss9Var.d(view);
-            ss9Var.n(view, false);
+        cu9 cu9Var = this.Z;
+        if (cu9Var != null) {
+            cu9Var.k(this.Y);
+        }
+        cu9 cu9Var2 = this.a0;
+        if (cu9Var2 != null) {
+            cu9Var2.k(this.Y);
         }
     }
 
-    @Override // ys9
-    public final boolean V(int i, View view) {
-        if (i < 0) {
-            return false;
-        }
-        ArrayList arrayList = this.a0;
-        if (i < arrayList.size()) {
-            return ((ss9) arrayList.get(i)).j(view);
-        }
-        return false;
-    }
-
-    @Override // ys9
+    @Override // zs9
     public final void W() {
-        ArrayList arrayList = this.a0;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ss9 ss9Var = (ss9) obj;
-            ss9Var.c.K();
-            ss9Var.d.K();
-            ss9Var.e = null;
-            kt3.q(ss9Var.a.a).v(ss9Var);
+        cu9 cu9Var = this.Z;
+        if (cu9Var != null) {
+            cu9Var.h(this.Y);
+        }
+        cu9 cu9Var2 = this.a0;
+        if (cu9Var2 != null) {
+            cu9Var2.h(this.Y);
         }
     }
 
-    @Override // ys9
+    @Override // zs9
     public final void X(Canvas canvas) {
-        float f;
-        dt9 dt9Var = this;
-        boolean z = true;
-        if (e0 == null) {
-            Paint paint = new Paint(1);
-            e0 = paint;
-            paint.setColor(251658240);
+        cu9 cu9Var = this.Z;
+        if (cu9Var != null) {
+            cu9Var.d(canvas, cu9Var.T);
         }
-        boolean S = dt9Var.S();
-        int M = bm.M(2.0f);
-        cu9 cu9Var = dt9Var.a;
-        int i = (S || cu9Var.C()) ? 0 : cu9Var.S - M;
-        int i2 = (S || cu9Var.C()) ? 0 : cu9Var.T - M;
-        int i3 = dt9Var.c;
-        float f2 = (i3 <= 0 || (i <= 0 && i2 <= 0)) ? 1.0f : ((i3 + i) + i2) / i3;
-        int i4 = 0;
-        while (true) {
-            ArrayList arrayList = dt9Var.a0;
-            if (i4 >= arrayList.size()) {
-                return;
-            }
-            ss9 ss9Var = (ss9) arrayList.get(i4);
-            int i5 = ss9Var.G;
-            ImageReceiver imageReceiver = ss9Var.c;
-            int round = Math.round(i5 * f2) - i;
-            int round2 = Math.round(ss9Var.I * f2);
-            int[] iArr = dt9Var.b0;
-            int i6 = (iArr == null || i4 >= iArr.length) ? 0 : iArr[i4];
-            boolean z2 = (i6 & 4) != 0 ? z : false;
-            boolean z3 = (i6 & 8) != 0 ? z : false;
-            boolean z4 = (i6 & 1) != 0 ? z : false;
-            boolean z5 = (i6 & 2) != 0 ? z : false;
-            if (S) {
-                int M2 = bm.M(8.0f);
-                imageReceiver.r0((z2 && z4) ? M2 : 0, (z2 && z5) ? M2 : 0, (z3 && z5) ? M2 : 0, (z3 && z4) ? M2 : 0);
-                f = 1.0f;
-            } else {
-                int i7 = goa.U0;
-                f = 1.0f;
-                int M3 = i7 > 2 ? bm.M(i7 - 2) : bm.M(i7);
-                int min = Math.min(bm.M(3.0f), M3);
-                if (cu9Var.C()) {
-                    imageReceiver.q0(bm.M(12.0f));
-                } else {
-                    boolean z6 = dt9Var.Z;
-                    int i8 = (z2 && z4) ? (!z6 || cu9Var.A() || (!cu9Var.D() && cu9Var.F())) ? min : M3 : 0;
-                    if (!z2 || !z5) {
-                        M3 = 0;
-                    } else if (!z6 || cu9Var.A() || (cu9Var.D() && cu9Var.F())) {
-                        M3 = min;
-                    }
-                    int i9 = (z3 && z5) ? min : 0;
-                    if (!z3 || !z4) {
-                        min = 0;
-                    }
-                    imageReceiver.r0(i8, M3, i9, min);
-                }
-            }
-            float f3 = round;
-            imageReceiver.i0(f3, ss9Var.H, round2, ss9Var.J);
-            if (!imageReceiver.B() || imageReceiver.i1 != f) {
-                canvas.drawRect(f3, ss9Var.H, round + round2, r2 + ss9Var.J, e0);
-            }
-            ss9Var.c(canvas);
-            i4++;
-            z = true;
-            dt9Var = this;
+        cu9 cu9Var2 = this.a0;
+        if (cu9Var2 != null) {
+            canvas.save();
+            canvas.translate(j0(), k0() + (cu9Var != null ? cu9Var.b.getHeight() : 0));
+            cu9Var2.d(canvas, cu9Var2.T);
+            canvas.restore();
         }
     }
 
-    @Override // ys9
+    @Override // zs9
     public final boolean Z(MotionEvent motionEvent) {
-        ArrayList arrayList = this.a0;
-        int actionMasked = motionEvent.getActionMasked();
-        Rect rect = this.b;
-        motionEvent.offsetLocation(-rect.left, -rect.top);
-        try {
-            if (actionMasked == 0) {
-                this.d0 = null;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ss9 ss9Var = (ss9) arrayList.get(i);
-                    if (ss9Var.g(motionEvent.getX(), motionEvent.getY()) && ss9Var.k(this.Y, motionEvent)) {
-                        this.d0 = ss9Var;
-                        return true;
-                    }
-                }
-            } else {
-                ss9 ss9Var2 = this.d0;
-                if (ss9Var2 != null) {
-                    boolean k = ss9Var2.k(this.Y, motionEvent);
-                    if (actionMasked == 1 || actionMasked == 3) {
-                        this.d0 = null;
-                    }
-                    return k;
-                }
-            }
-            return false;
-        } finally {
-            motionEvent.offsetLocation(rect.left, rect.top);
+        cu9 cu9Var = this.Z;
+        int height = cu9Var != null ? cu9Var.b.getHeight() : 0;
+        int k0 = k0();
+        float y = motionEvent.getY();
+        int i = this.b.top;
+        float f = y - i;
+        if (cu9Var != null && f >= 0.0f && f < height) {
+            motionEvent.offsetLocation(0.0f, -i);
+            boolean t = cu9Var.t(motionEvent);
+            motionEvent.offsetLocation(0.0f, r5.top);
+            return t;
         }
+        cu9 cu9Var2 = this.a0;
+        if (cu9Var2 == null || f < height + k0) {
+            return false;
+        }
+        int j0 = j0();
+        motionEvent.offsetLocation(-j0, -r6);
+        boolean t2 = cu9Var2.t(motionEvent);
+        motionEvent.offsetLocation(j0, i + height + k0);
+        return t2;
+    }
+
+    @Override // zs9
+    public final void a0(int i, int i2, int i3) {
+        this.V = i;
+        this.W = i2;
+        this.X = i3;
+        cu9 cu9Var = this.Z;
+        if (cu9Var != null) {
+            cu9Var.c = i - cu9Var.f;
+            cu9Var.d = i2;
+            cu9Var.e = i3;
+        }
+        cu9 cu9Var2 = this.a0;
+        if (cu9Var2 != null) {
+            cu9Var2.c = (j0() + i) - cu9Var2.f;
+            cu9Var2.d = k0() + (cu9Var != null ? cu9Var.b.getHeight() : 0) + i2;
+            cu9Var2.e = i3;
+        }
+    }
+
+    public final int j0() {
+        cu9 cu9Var = this.a0;
+        if (cu9Var == null || !this.b0) {
+            return 0;
+        }
+        int i = this.a.C;
+        Rect rect = this.b;
+        return Math.max(0, ((i - rect.left) - rect.right) - cu9Var.r());
+    }
+
+    public final int k0() {
+        if (this.Z == null || this.a0 == null) {
+            return 0;
+        }
+        return bm.M(4.0f);
+    }
+
+    @Override // zs9
+    public final void l(SpannableStringBuilder spannableStringBuilder) {
+        StaticLayout staticLayout;
+        zs9.n(spannableStringBuilder, this.Z, null);
+        cu9 cu9Var = this.a0;
+        if (cu9Var == null || (staticLayout = cu9Var.b) == null || TextUtils.isEmpty(staticLayout.getText())) {
+            return;
+        }
+        if (spannableStringBuilder.length() > 0 && spannableStringBuilder.charAt(spannableStringBuilder.length() - 1) != '\n') {
+            spannableStringBuilder.append('\n');
+        }
+        spannableStringBuilder.append(staticLayout.getText());
+    }
+
+    @Override // zs9
+    public final boolean w() {
+        return false;
     }
 }

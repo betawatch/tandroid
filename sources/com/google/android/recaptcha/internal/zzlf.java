@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import android.webkit.WebView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzlf extends zpb implements gw4 {
+final class zzlf extends dqb implements hw4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzly zzc;
@@ -20,9 +20,9 @@ final class zzlf extends zpb implements gw4 {
         return new zzlf(this.zzc, qz2Var);
     }
 
-    @Override // gw4
+    @Override // hw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlf) create((l03) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((zzlf) create((l03) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:11:0x0069, code lost:
@@ -31,7 +31,7 @@ final class zzlf extends zpb implements gw4 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:12:0x0077, code lost:
     
-        return mjc.a;
+        return ojc.a;
      */
     /* JADX WARN: Code restructure failed: missing block: B:15:0x0053, code lost:
     
@@ -72,16 +72,16 @@ final class zzlf extends zpb implements gw4 {
         int i = this.zzb;
         m03 m03Var = m03.a;
         if (i == 0) {
-            a9f.b(obj);
+            c9f.b(obj);
             zzly zzlyVar = this.zzc;
             this.zzb = 1;
             obj = zzlyVar.zzv(this);
         } else if (i == 1) {
-            a9f.b(obj);
+            c9f.b(obj);
         } else if (i != 2) {
-            a9f.b(obj);
+            c9f.b(obj);
         } else {
-            a9f.b(obj);
+            c9f.b(obj);
             ((WebView) obj).getSettings().setJavaScriptEnabled(true);
             zzly zzlyVar2 = this.zzc;
             this.zza = null;

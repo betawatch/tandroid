@@ -10,11 +10,11 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class k81 extends FrameLayout implements nv7 {
+public final class k81 extends FrameLayout implements ov7 {
     public f81 a;
-    public final yxb b;
+    public final ayb b;
     public final TextView c;
     public final jo d;
     public final mf0 e;
@@ -22,9 +22,9 @@ public final class k81 extends FrameLayout implements nv7 {
     public boolean h;
     public yi2 n;
 
-    public k81(Context context, yxb yxbVar) {
+    public k81(Context context, ayb aybVar) {
         super(context);
-        this.b = yxbVar;
+        this.b = aybVar;
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setSingleLine();
@@ -32,28 +32,28 @@ public final class k81 extends FrameLayout implements nv7 {
         textView.setMaxLines(1);
         textView.setTextSize(1, 16.0f);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity((hi6.a0 ? 5 : 3) | 16);
-        ezb.X(textView, cyb.A6, yxbVar);
-        boolean z = hi6.a0;
-        addView(textView, h3f.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 21.0f : 72.0f, 0.0f, z ? 72.0f : 21.0f, 0.0f));
-        jo joVar = new jo(context, true, true, !hi6.a0);
+        textView.setGravity((ii6.a0 ? 5 : 3) | 16);
+        gzb.X(textView, eyb.A6, aybVar);
+        boolean z = ii6.a0;
+        addView(textView, j3f.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 21.0f : 72.0f, 0.0f, z ? 72.0f : 21.0f, 0.0f));
+        jo joVar = new jo(context, true, true, !ii6.a0);
         this.d = joVar;
         joVar.b(0.55f, 320L, f73.h);
         joVar.setTextSize(bm.M(16.0f));
-        joVar.setGravity((hi6.a0 ? 3 : 5) | 16);
-        ezb.U(joVar, cyb.C6, yxbVar);
-        boolean z2 = hi6.a0;
-        addView(joVar, h3f.d(-2, -1.0f, (z2 ? 3 : 5) | 48, z2 ? 21.0f : 72.0f, 0.0f, z2 ? 72.0f : 21.0f, 0.0f));
+        joVar.setGravity((ii6.a0 ? 3 : 5) | 16);
+        gzb.U(joVar, eyb.C6, aybVar);
+        boolean z2 = ii6.a0;
+        addView(joVar, j3f.d(-2, -1.0f, (z2 ? 3 : 5) | 48, z2 ? 21.0f : 72.0f, 0.0f, z2 ? 72.0f : 21.0f, 0.0f));
         mf0 mf0Var = new mf0(context);
         this.e = mf0Var;
         mf0Var.getAvatarDrawable().p = 0.8f;
-        addView(mf0Var, h3f.d(38, 38.0f, (hi6.a0 ? 5 : 3) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
+        addView(mf0Var, j3f.d(38, 38.0f, (ii6.a0 ? 5 : 3) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
     }
 
-    @Override // nv7
+    @Override // ov7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         TextView textView;
-        if (i != rv7.n4 || (textView = this.c) == null) {
+        if (i != sv7.n4 || (textView = this.c) == null) {
             return;
         }
         textView.invalidate();
@@ -63,7 +63,7 @@ public final class k81 extends FrameLayout implements nv7 {
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
         if (this.f) {
-            canvas.drawLine(hi6.a0 ? 0.0f : bm.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (hi6.a0 ? bm.M(72.0f) : 0), getMeasuredHeight() - 1, cyb.h0);
+            canvas.drawLine(ii6.a0 ? 0.0f : bm.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ii6.a0 ? bm.M(72.0f) : 0), getMeasuredHeight() - 1, eyb.h0);
         }
     }
 
@@ -82,13 +82,13 @@ public final class k81 extends FrameLayout implements nv7 {
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        rv7.e().b(this, rv7.n4);
+        sv7.e().b(this, sv7.n4);
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        rv7.e().n(this, rv7.n4);
+        sv7.e().n(this, sv7.n4);
     }
 
     @Override // android.view.View
@@ -123,7 +123,7 @@ public final class k81 extends FrameLayout implements nv7 {
             measuredWidth = (measuredWidth - joVar.getMeasuredWidth()) - bm.M(8.0f);
         }
         int M = bm.M(12.0f) + joVar.getMeasuredWidth();
-        boolean z = hi6.a0;
+        boolean z = ii6.a0;
         TextView textView = this.c;
         if (z) {
             ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = M;

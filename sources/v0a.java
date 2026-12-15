@@ -1,29 +1,26 @@
 // default package
 
-import java.nio.ByteBuffer;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class v0a extends bh0 {
-    public int d;
+public final class v0a extends rz2 {
+    public aia a;
+    public kq7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ aia d;
+    public int e;
 
-    @Override // bh0
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = g1f.a(byteBuffer.get());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v0a(aia aiaVar, rz2 rz2Var) {
+        super(rz2Var);
+        this.d = aiaVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && v0a.class == obj.getClass() && this.d == ((v0a) obj).d;
-    }
-
-    public final int hashCode() {
-        return this.d;
-    }
-
-    public final String toString() {
-        return "SLConfigDescriptor{predefined=" + this.d + '}';
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.a0(this);
     }
 }

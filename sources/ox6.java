@@ -1,66 +1,31 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ox6 implements RequestDelegate {
+public final /* synthetic */ class ox6 implements zmc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ py6 b;
-    public final /* synthetic */ byte c;
+    public final /* synthetic */ qy6 b;
+    public final /* synthetic */ TLRPC.StickerSet c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ ox6(py6 py6Var, int i, byte b) {
+    public /* synthetic */ ox6(qy6 qy6Var, TLRPC.StickerSet stickerSet, byte b) {
         this.a = b;
-        this.b = py6Var;
-        this.c = i;
+        this.b = qy6Var;
+        this.c = stickerSet;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = 2;
-        byte b2 = 7;
-        switch (this.a) {
+    @Override // zmc
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLRPC.StickerSet stickerSet = this.c;
+        qy6 qy6Var = this.b;
+        switch (b) {
             case 0:
-                py6 py6Var = this.b;
-                Long[] lArr = py6Var.G0;
-                Long valueOf = Long.valueOf(System.currentTimeMillis() / 1000);
-                byte b3 = this.c;
-                lArr[b3] = valueOf;
-                if (!(tLObject instanceof TL_account.TL_emojiStatusesNotModified)) {
-                    if (tLObject instanceof TL_account.TL_emojiStatuses) {
-                        TL_account.TL_emojiStatuses tL_emojiStatuses = (TL_account.TL_emojiStatuses) tLObject;
-                        py6Var.E0[b3] = tL_emojiStatuses.hash;
-                        py6Var.F0[b3] = tL_emojiStatuses.statuses;
-                        py6Var.getMessagesStorage().a.b(new rf4(py6Var, b3, tL_emojiStatuses, b2));
-                        bm.f3(new ov6(py6Var, b));
-                        break;
-                    }
-                } else {
-                    py6Var.I0[b3] = false;
-                    break;
-                }
-                break;
-            case 1:
-                this.b.A1(this.c, tLObject instanceof TLRPC.TL_messages_savedGifs ? ((TLRPC.TL_messages_savedGifs) tLObject).gifs : null, true, 0, true);
+                qy6Var.h1(stickerSet.id, false);
                 break;
             default:
-                byte b4 = this.c;
-                if (b4 == 3 || b4 == 7) {
-                    if (tLObject instanceof TLRPC.TL_messages_stickers) {
-                        r2 = ((TLRPC.TL_messages_stickers) tLObject).stickers;
-                    }
-                } else if (b4 == 2) {
-                    if (tLObject instanceof TLRPC.TL_messages_favedStickers) {
-                        r2 = ((TLRPC.TL_messages_favedStickers) tLObject).stickers;
-                    }
-                } else if (tLObject instanceof TLRPC.TL_messages_recentStickers) {
-                    r2 = ((TLRPC.TL_messages_recentStickers) tLObject).stickers;
-                }
-                this.b.A1(b4, r2, false, 0, true);
+                qy6Var.i1(stickerSet.id, false);
                 break;
         }
     }

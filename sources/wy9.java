@@ -1,62 +1,25 @@
 // default package
 
-import j$.util.Objects;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.a;
+import org.telegram.messenger.voip.NativeInstance;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class wy9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bz9 b;
+public final /* synthetic */ class wy9 implements o11, NativeInstance.BroadcastStateCallback {
+    public final /* synthetic */ cz9 a;
+    public final /* synthetic */ NativeInstance b;
 
-    public /* synthetic */ wy9(bz9 bz9Var, byte b) {
-        this.a = b;
-        this.b = bz9Var;
+    public /* synthetic */ wy9(cz9 cz9Var, NativeInstance nativeInstance) {
+        this.a = cz9Var;
+        this.b = nativeInstance;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        bz9 bz9Var = this.b;
-        switch (b) {
-            case 0:
-                o0a o0aVar = bz9Var.V;
-                if (o0aVar != null && bz9Var.X) {
-                    bz9Var.X = false;
-                    g11 g11Var = o0aVar.e;
-                    Objects.requireNonNull(g11Var);
-                    o0aVar.b.post(new p01(g11Var, (byte) 7));
-                    break;
-                } else if (!bz9Var.w && bz9Var.P != null && o0aVar == null) {
-                    bz9Var.V = new o0a(bz9Var.e, bz9Var.f, bz9Var.k(), new az9(bz9Var));
-                    p0a p0aVar = new p0a();
-                    bz9Var.W = p0aVar;
-                    yy9 yy9Var = bz9Var.Q;
-                    if (yy9Var != null) {
-                        CopyOnWriteArrayList copyOnWriteArrayList = p0aVar.a;
-                        if (!copyOnWriteArrayList.contains(yy9Var)) {
-                            copyOnWriteArrayList.add(yy9Var);
-                        }
-                    }
-                    bz9Var.V.l(bz9Var.W, null);
-                    o0a o0aVar2 = bz9Var.V;
-                    float f = bz9Var.H;
-                    o0aVar2.getClass();
-                    o0aVar2.b.post(new gu(o0aVar2, f, (byte) 5));
-                    bz9Var.V.k(a.o());
-                    o0a o0aVar3 = bz9Var.V;
-                    o0aVar3.getClass();
-                    o0aVar3.b.post(new fz9(o0aVar3, (byte) 3));
-                    break;
-                }
-                break;
-            case 1:
-                bz9Var.C(true);
-                break;
-            default:
-                bz9Var.C(true);
-                break;
-        }
+    @Override // org.telegram.messenger.voip.NativeInstance.BroadcastStateCallback
+    public final void onBroadcastStateChanged(boolean z, boolean z2) {
+        bm.f3(new pb1((Object) this.a, (Object) this.b, z2, z, (byte) 5));
+    }
+
+    @Override // o11
+    public final void onRejoinRequested() {
+        bm.f3(new uy9((Object) this.a, (Object) this.b, (byte) 0));
     }
 }

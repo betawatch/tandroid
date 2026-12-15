@@ -1,39 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ub8 implements xmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xc8 b;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public /* synthetic */ ub8(xc8 xc8Var, byte b) {
-        this.a = b;
-        this.b = xc8Var;
-    }
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class ub8 extends c4 {
+    public static final Parcelable.Creator<ub8> CREATOR = new okd((byte) 15);
+    public int a;
+    public Bundle b;
 
-    @Override // xmc
-    public final void a(Object obj) {
-        byte b = this.a;
-        xc8 xc8Var = this.b;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                rs1 rs1Var = xc8Var.J;
-                if (rs1Var != null) {
-                    rs1Var.E(num.intValue());
-                    break;
-                }
-                break;
-            default:
-                xc8Var.r = false;
-                xc8Var.R.setLoading(false);
-                if (((Boolean) obj).booleanValue()) {
-                    xc8Var.B0();
-                    xc8Var.finishFragment();
-                    xc8Var.J0();
-                    break;
-                }
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        int i2 = this.a;
+        o9f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        o9f.b(parcel, 3, this.b);
+        o9f.s(parcel, r);
     }
 }

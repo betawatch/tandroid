@@ -1,60 +1,33 @@
 // default package
 
-import android.media.MediaRouter2$RouteCallback;
-import java.util.List;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class n07 extends MediaRouter2$RouteCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p07 b;
+public final class n07 extends f27 {
+    public final String a;
+    public final m07 b;
 
-    public /* synthetic */ n07(p07 p07Var, byte b) {
-        this.a = b;
-        this.b = p07Var;
+    public n07(String str, m07 m07Var) {
+        this.a = str;
+        this.b = m07Var;
     }
 
-    public final void onRoutesAdded(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                break;
-            default:
-                super.onRoutesAdded(list);
-                break;
+    @Override // f27
+    public final void f(int i) {
+        m07 m07Var;
+        String str = this.a;
+        if (str == null || (m07Var = this.b) == null) {
+            return;
         }
+        m07Var.q(i, str);
     }
 
-    public final void onRoutesChanged(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                break;
-            default:
-                super.onRoutesChanged(list);
-                break;
+    @Override // f27
+    public final void i(int i) {
+        m07 m07Var;
+        String str = this.a;
+        if (str == null || (m07Var = this.b) == null) {
+            return;
         }
-    }
-
-    public final void onRoutesRemoved(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                break;
-            default:
-                super.onRoutesRemoved(list);
-                break;
-        }
-    }
-
-    public final void onRoutesUpdated(List list) {
-        switch (this.a) {
-            case 1:
-                this.b.q();
-                break;
-            default:
-                super.onRoutesUpdated(list);
-                break;
-        }
+        m07Var.r(i, str);
     }
 }

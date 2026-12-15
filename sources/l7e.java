@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.io.IOException;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class l7e implements fz7 {
-    public static final l7e a = new l7e();
+public abstract class l7e {
+    protected int zza;
 
-    static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final byte[] a() {
+        try {
+            vhe vheVar = (vhe) this;
+            int e = vheVar.e();
+            byte[] bArr = new byte[e];
+            vbe vbeVar = new vbe(e, bArr);
+            tqe a = bqe.c.a(vheVar.getClass());
+            s89 s89Var = vbeVar.a;
+            if (s89Var == null) {
+                s89Var = new s89(vbeVar);
+            }
+            a.f(vheVar, s89Var);
+            if (e - vbeVar.d == 0) {
+                return bArr;
+            }
+            throw new IllegalStateException("Did not write as much data as expected.");
+        } catch (IOException e2) {
+            pfc.h(jo4.x("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
+            return null;
         }
-        throw null;
     }
+
+    public abstract int b(tqe tqeVar);
 }

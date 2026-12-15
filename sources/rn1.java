@@ -5,23 +5,23 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rn1 implements pc9, vd {
+public final /* synthetic */ class rn1 implements qc9, vd {
     public final /* synthetic */ byte a;
     public final /* synthetic */ gw1 b;
-    public final /* synthetic */ ab7 c;
+    public final /* synthetic */ bb7 c;
 
-    public /* synthetic */ rn1(gw1 gw1Var, ab7 ab7Var, byte b) {
+    public /* synthetic */ rn1(gw1 gw1Var, bb7 bb7Var, byte b) {
         this.a = b;
         this.b = gw1Var;
-        this.c = ab7Var;
+        this.c = bb7Var;
     }
 
-    @Override // pc9
+    @Override // qc9
     public final void j(long j, TLRPC.MessagePeerReaction messagePeerReaction) {
         byte b = this.a;
-        ab7 ab7Var = this.c;
+        bb7 bb7Var = this.c;
         gw1 gw1Var = this.b;
         switch (b) {
             case 0:
@@ -33,7 +33,7 @@ public final /* synthetic */ class rn1 implements pc9, vd {
                     bundle.putLong("chat_id", -j);
                 }
                 if (messagePeerReaction != null && messagePeerReaction.reaction != null) {
-                    bundle.putInt("report_reaction_message_id", ab7Var.f1());
+                    bundle.putInt("report_reaction_message_id", bb7Var.f1());
                     bundle.putLong("report_reaction_from_dialog_id", gw1Var.l6);
                 }
                 gw1Var.presentFragment(new ProfileActivity(bundle, null));
@@ -47,7 +47,7 @@ public final /* synthetic */ class rn1 implements pc9, vd {
                     bundle2.putLong("chat_id", -j);
                 }
                 if (messagePeerReaction != null && messagePeerReaction.reaction != null) {
-                    bundle2.putInt("report_reaction_message_id", ab7Var.f1());
+                    bundle2.putInt("report_reaction_message_id", bb7Var.f1());
                     bundle2.putLong("report_reaction_from_dialog_id", gw1Var.l6);
                 }
                 gw1Var.presentFragment(new ProfileActivity(bundle2, null));
@@ -61,8 +61,8 @@ public final /* synthetic */ class rn1 implements pc9, vd {
         gw1 gw1Var = this.b;
         de[] deVarArr = {new de(3, gw1Var.Ga, gw1Var.getParentActivity())};
         TLRPC.TL_messages_editMessage tL_messages_editMessage = new TLRPC.TL_messages_editMessage();
-        ab7 ab7Var = this.c;
-        TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) ab7Var.k.media;
+        bb7 bb7Var = this.c;
+        TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) bb7Var.k.media;
         TLRPC.TL_inputMediaPoll tL_inputMediaPoll = new TLRPC.TL_inputMediaPoll();
         TLRPC.TL_poll tL_poll = new TLRPC.TL_poll();
         tL_inputMediaPoll.poll = tL_poll;
@@ -73,7 +73,7 @@ public final /* synthetic */ class rn1 implements pc9, vd {
         tL_poll.closed = true;
         tL_messages_editMessage.media = tL_inputMediaPoll;
         tL_messages_editMessage.peer = gw1Var.getMessagesController().j1(gw1Var.l6);
-        tL_messages_editMessage.id = ab7Var.f1();
+        tL_messages_editMessage.id = bb7Var.f1();
         tL_messages_editMessage.flags |= TLObject.FLAG_14;
         bm.g3(new go1(gw1Var, deVarArr, gw1Var.getConnectionsManager().sendRequest(tL_messages_editMessage, new oo0((Object) gw1Var, (Object) deVarArr, (Object) tL_messages_editMessage, (byte) 16)), (byte) 2), 500L);
     }

@@ -1,74 +1,72 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j88 implements vd, a13 {
+public final /* synthetic */ class j88 implements View.OnTouchListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ r98 b;
+    public final /* synthetic */ s98 b;
 
-    public /* synthetic */ j88(r98 r98Var, byte b) {
+    public /* synthetic */ j88(s98 s98Var, byte b) {
         this.a = b;
-        this.b = r98Var;
+        this.b = s98Var;
     }
 
-    @Override // a13
-    public final void m(x03 x03Var) {
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
         byte b = this.a;
-        r98 r98Var = this.b;
-        switch (b) {
-            case 2:
-                r98Var.Z[5].setText(x03Var.a);
-                r98Var.s = x03Var.d;
-                break;
-            default:
-                r98Var.Z[0].setText(x03Var.a);
-                if (r98Var.V0.indexOf(x03Var.a) != -1) {
-                    r98Var.a1 = true;
-                    String str = (String) r98Var.W0.get(x03Var.a);
-                    r98Var.Z[1].setText(str);
-                    String str2 = (String) r98Var.Y0.get(str);
-                    r98Var.Z[2].setHintText(str2 != null ? str2.replace('X', (char) 8211) : null);
-                    r98Var.a1 = false;
-                }
-                bm.g3(new g88(r98Var, (byte) 3), 300L);
-                r98Var.Z[2].requestFocus();
-                EditTextBoldCursor editTextBoldCursor = r98Var.Z[2];
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                break;
-        }
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        r98 r98Var = this.b;
+        byte b2 = 2;
+        byte b3 = 3;
+        s98 s98Var = this.b;
         switch (b) {
             case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    r98Var.getParentActivity().startActivity(intent);
+                if (s98Var.getParentActivity() != null) {
+                    if (motionEvent.getAction() == 1) {
+                        b13 b13Var = new b13(null, false);
+                        b13Var.r = new ht6(s98Var, view, (byte) 16);
+                        s98Var.presentFragment(b13Var);
+                    }
                     break;
-                } catch (Exception e) {
-                    bg4.g(e, true);
-                    return;
                 }
+                break;
             case 1:
-                r98Var.finishFragment();
+                if (s98Var.getParentActivity() != null) {
+                    if (motionEvent.getAction() == 1) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(s98Var.getParentActivity());
+                        String M0 = ii6.M0(2131747108, null);
+                        de deVar = alertDialog$Builder.a;
+                        deVar.S = M0;
+                        alertDialog$Builder.e(new CharSequence[]{ii6.M0(2131747150, null), ii6.M0(2131747211, null)}, new y30(s98Var, b3));
+                        alertDialog$Builder.j(ii6.M0(2131752564, null), null);
+                        s98Var.showDialog(deVar);
+                    }
+                    break;
+                }
                 break;
             case 2:
-            case 3:
-            default:
-                r98Var.r1();
+                if (s98Var.getParentActivity() != null) {
+                    if (motionEvent.getAction() == 1) {
+                        b13 b13Var2 = new b13(null, false);
+                        b13Var2.r = new k88(s98Var, b2);
+                        s98Var.presentFragment(b13Var2);
+                    }
+                    break;
+                }
                 break;
-            case 4:
-                r98Var.s1();
+            default:
+                if (s98Var.getParentActivity() != null) {
+                    if (motionEvent.getAction() == 1) {
+                        b13 b13Var3 = new b13(null, false);
+                        b13Var3.r = new k88(s98Var, b3);
+                        s98Var.presentFragment(b13Var3);
+                    }
+                    break;
+                }
                 break;
         }
+        return true;
     }
 }

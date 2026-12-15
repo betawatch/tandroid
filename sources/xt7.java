@@ -1,509 +1,65 @@
 // default package
 
-import android.content.ContentValues;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Parcelable;
-import android.telephony.TelephonyManager;
+import android.net.Uri;
 import android.text.TextUtils;
-import android.view.View;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.Wallet.c;
+import android.widget.FrameLayout;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xt7 implements xmc {
+public final /* synthetic */ class xt7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ cu7 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ xt7(x3d x3dVar, xmc xmcVar, c cVar, p95 p95Var) {
-        this.a = (byte) 16;
-        this.c = x3dVar;
-        this.d = xmcVar;
-        this.b = p95Var;
+    public /* synthetic */ xt7(cu7 cu7Var, String str, byte b) {
+        this.a = b;
+        this.b = cu7Var;
+        this.c = str;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:254:0x0658  */
-    /* JADX WARN: Removed duplicated region for block: B:266:0x068d  */
-    /* JADX WARN: Removed duplicated region for block: B:279:0x068b A[SYNTHETIC] */
-    @Override // xmc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj) {
-        Intent intent;
-        int i;
-        String str;
-        int min;
-        BufferedReader bufferedReader;
-        ofb ofbVar;
-        TLRPC.StickerSet stickerSet;
-        ArrayList<TLRPC.Document> arrayList;
-        TLRPC.StickerSet stickerSet2;
-        byte b = 4;
-        byte b2 = 5;
-        int i2 = 0;
+    @Override // java.lang.Runnable
+    public final void run() {
         switch (this.a) {
             case 0:
-                bu7 bu7Var = (bu7) this.c;
-                TLRPC.User user = (TLRPC.User) this.d;
-                String str2 = (String) this.b;
-                Boolean bool = (Boolean) obj;
-                if (bu7Var.a.getParentActivity() != null) {
-                    if (bool.booleanValue()) {
-                        intent = new Intent("android.intent.action.INSERT");
-                        intent.setType("vnd.android.cursor.dir/raw_contact");
-                    } else {
-                        intent = new Intent("android.intent.action.INSERT_OR_EDIT");
-                        intent.setType("vnd.android.cursor.item/contact");
-                    }
-                    Intent intent2 = intent;
-                    if (user != null) {
-                        intent2.putExtra("name", by2.m(0, user.first_name, user.last_name));
-                    }
-                    ArrayList<? extends Parcelable> arrayList2 = new ArrayList<>();
-                    ContentValues contentValues = new ContentValues();
-                    contentValues.put("mimetype", "vnd.android.cursor.item/phone_v2");
-                    int i3 = 2;
-                    if (str2.startsWith("+")) {
-                        i = 2;
-                    } else {
-                        TLRPC.User f = dlc.h(bu7Var.a.getCurrentAccount()).f();
-                        HashMap hashMap = new HashMap();
-                        try {
-                            bufferedReader = new BufferedReader(new InputStreamReader(a.b.getResources().getAssets().open("countries.txt")));
-                        } catch (Exception e) {
-                            e = e;
-                            i = i3;
-                        }
-                        while (true) {
-                            String readLine = bufferedReader.readLine();
-                            if (readLine != null) {
-                                String[] split = readLine.split(";");
-                                x03 x03Var = new x03();
-                                x03Var.a = split[i3];
-                                String str3 = split[0];
-                                x03Var.c = str3;
-                                i = i3;
-                                try {
-                                    x03Var.d = split[1];
-                                    List list = (List) hashMap.get(str3);
-                                    if (list == null) {
-                                        String str4 = split[0];
-                                        ArrayList arrayList3 = new ArrayList();
-                                        hashMap.put(str4, arrayList3);
-                                        list = arrayList3;
-                                    }
-                                    list.add(x03Var);
-                                    i3 = i;
-                                } catch (Exception e2) {
-                                    e = e2;
-                                }
-                            } else {
-                                i = i3;
-                                bufferedReader.close();
-                                if (f != null || (str = f.phone) == null) {
-                                    str = "";
-                                }
-                                min = Math.min(4, str.length());
-                                while (true) {
-                                    if (min >= 1) {
-                                        List list2 = (List) hashMap.get(str.substring(0, min));
-                                        if (list2 == null || list2.size() <= 0) {
-                                            min--;
-                                        } else {
-                                            String str5 = ((x03) list2.get(0)).c;
-                                            if (str5.endsWith("0") && str2.startsWith("0")) {
-                                                str2 = str2.substring(1);
-                                            }
-                                            str2 = io4.x("+", str5, str2);
-                                            i2 = 1;
-                                        }
-                                    }
-                                }
-                                if (i2 == 0) {
-                                    Context context = a.b;
-                                    String upperCase = context != null ? ((TelephonyManager) context.getSystemService(TelephonyManager.class)).getSimCountryIso().toUpperCase(Locale.US) : Locale.getDefault().getCountry();
-                                    if (upperCase.endsWith("0") && str2.startsWith("0")) {
-                                        str2 = str2.substring(1);
-                                    }
-                                    str2 = io4.x("+", upperCase, str2);
-                                }
-                            }
-                            e = e2;
-                            bg4.g(e, true);
-                            if (f != null) {
-                            }
-                            str = "";
-                            min = Math.min(4, str.length());
-                            while (true) {
-                                if (min >= 1) {
-                                }
-                                min--;
-                            }
-                            if (i2 == 0) {
-                            }
-                        }
-                    }
-                    contentValues.put("data1", str2);
-                    contentValues.put("data2", Integer.valueOf(i));
-                    arrayList2.add(contentValues);
-                    intent2.putExtra("finishActivityOnSaveCompleted", true);
-                    intent2.putParcelableArrayListExtra("data", arrayList2);
-                    bu7Var.a.getParentActivity().startActivity(intent2);
-                    break;
-                }
+                v11.u(this.b.a.getParentActivity(), "tel:".concat(this.c));
                 break;
             case 1:
-                v18.x((TL_stars.TL_starGiftUnique) this.c, hi6.a0(null, null, !((Boolean) obj).booleanValue() ? 2131749551 : ((Boolean) this.d).booleanValue() ? 2131749548 : 2131749549, (String) this.b), null);
+                cu7 cu7Var = this.b;
+                bm.g(this.c);
+                m41.b0(cu7Var.a).i(ii6.M0(2131746937, null)).j();
                 break;
             case 2:
-                oe8 oe8Var = (oe8) this.c;
-                nmb nmbVar = (nmb) this.d;
-                s83 s83Var = (s83) this.b;
-                ArrayList arrayList4 = new ArrayList(1);
-                arrayList4.add((TLRPC.InputStickerSet) obj);
-                l14 l14Var = new l14(nmbVar.f, oe8Var.getContext(), s83Var, arrayList4);
-                af8 af8Var = oe8Var.z0.r1;
-                if (af8Var != null) {
-                    ((emb) af8Var).h(l14Var);
-                    break;
-                }
+                v11.u(this.b.a.getParentActivity(), "tel:".concat(this.c));
                 break;
             case 3:
-                ze8 ze8Var = (ze8) this.c;
-                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) this.d;
-                TL_stories.StoryItem storyItem2 = (TL_stories.StoryItem) this.b;
-                xmc xmcVar = (xmc) obj;
-                ef8 ef8Var = ze8Var.x;
-                if (!(storyItem instanceof nfb) || (ofbVar = ((nfb) storyItem).a) == null) {
-                    TL_stories.TL_stories_getStoriesByID tL_stories_getStoriesByID = new TL_stories.TL_stories_getStoriesByID();
-                    tL_stories_getStoriesByID.peer = lj7.s1(ef8Var.d2).j1(storyItem.dialogId);
-                    tL_stories_getStoriesByID.id.add(Integer.valueOf(storyItem.id));
-                    ConnectionsManager.getInstance(ef8Var.d2).sendRequest(tL_stories_getStoriesByID, new wc5(ze8Var, storyItem, xmcVar, (byte) 28));
-                    break;
-                } else {
-                    ua8 ua8Var = new ua8(ofbVar, storyItem2, xmcVar, b);
-                    if (ofbVar.F != 0) {
-                        ConnectionsManager.getInstance(ofbVar.c).cancelRequest(ofbVar.F, true);
-                        ofbVar.F = 0;
-                    }
-                    ofbVar.C = false;
-                    ofbVar.D = false;
-                    ofbVar.H(ua8Var);
-                    break;
-                }
+                cu7 cu7Var2 = this.b;
+                bm.g(this.c);
+                m41.b0(cu7Var2.a).i(ii6.M0(2131746937, null)).j();
                 break;
             case 4:
-                ze8 ze8Var2 = (ze8) this.c;
-                TL_stories.StoryItem storyItem3 = (TL_stories.StoryItem) this.d;
-                s83 s83Var2 = (s83) this.b;
-                vfb vfbVar = (vfb) obj;
-                ef8 ef8Var2 = ze8Var2.x;
-                ef8Var2.t1.b(vfbVar.a, ef8Var2.c1, storyItem3);
-                o40.w(hi6.a0(null, null, 2131744291, vfbVar.b), new m41(ef8Var2.D0, s83Var2), R.raw.contact_check, 36);
+                this.b.a.presentFragment(new v4d(this.c));
                 break;
             case 5:
-                p19 p19Var = (p19) this.c;
-                HashSet hashSet = (HashSet) this.d;
-                ArrayList arrayList5 = (ArrayList) this.b;
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
-                HashMap hashMap2 = new HashMap();
-                Iterator it = hashSet.iterator();
-                while (it.hasNext()) {
-                    Integer num = (Integer) it.next();
-                    TLRPC.Document j = maa.j(tL_messages_stickerSet, num + "️⃣");
-                    if (j == null) {
-                        j = maa.j(tL_messages_stickerSet, num + "⃣");
-                    }
-                    if (j == null) {
-                        String[] strArr = s19.s;
-                        bg4.d("couldn't find " + num + "️⃣ emoji in FestiveFontEmoji");
-                        break;
-                    } else {
-                        hashMap2.put(num, j);
-                    }
+                cu7 cu7Var3 = this.b;
+                String str = this.c;
+                String str2 = cu7Var3.a().n4.P1.f;
+                if (TextUtils.isEmpty(str2)) {
+                    str2 = "https://tonviewer.com/";
+                } else if (!str2.endsWith("/")) {
+                    str2 = str2.concat("/");
                 }
-                HashMap hashMap3 = new HashMap();
-                for (Map.Entry entry : hashMap2.entrySet()) {
-                    Integer num2 = (Integer) entry.getKey();
-                    num2.getClass();
-                    r19 r19Var = new r19(null);
-                    p19Var.e.add(r19Var);
-                    TLRPC.Document document = (TLRPC.Document) entry.getValue();
-                    r19Var.h1 = new q19(new Runnable[]{new wz8(p19Var, r19Var, b2)});
-                    r19Var.d0(st5.b(document), "80_80", null, null, tL_messages_stickerSet, 0);
-                    r19Var.I();
-                    hashMap3.put(num2, r19Var);
-                }
-                for (int i4 = 0; i4 < arrayList5.size(); i4++) {
-                    Integer num3 = (Integer) arrayList5.get(i4);
-                    num3.getClass();
-                    p19Var.d.add((r19) hashMap3.get(num3));
-                }
-                p19Var.g[0] = true;
-                p19Var.a();
+                v11.w(cu7Var3.a.getParentActivity(), str2 + Uri.encode(str), false);
                 break;
             case 6:
-                w2a w2aVar = (w2a) this.c;
-                lj7 lj7Var = (lj7) this.d;
-                String str6 = (String) this.b;
-                Long l = (Long) obj;
-                if (l == null) {
-                    w2aVar.a(null);
-                    break;
-                } else {
-                    TLObject b22 = lj7Var.b2(l.longValue());
-                    if (b22 instanceof TLRPC.User) {
-                        w2aVar.a(new x2a(str6, (TLRPC.User) b22));
-                        break;
-                    } else if (b22 instanceof TLRPC.Chat) {
-                        w2aVar.a(new y2a(str6, (TLRPC.Chat) b22));
-                        break;
-                    }
-                }
-                break;
-            case 7:
-                maa maaVar = (maa) this.c;
-                String str7 = (String) this.b;
-                ArrayList arrayList6 = (ArrayList) this.d;
-                Runnable runnable = (Runnable) obj;
-                int i5 = maaVar.W;
-                ArrayList t0 = py6.d0(i5).t0(5);
-                HashSet hashSet2 = new HashSet();
-                String L3 = bm.L3(str7);
-                String concat = " ".concat(L3);
-                if (t0 != null) {
-                    for (int i6 = 0; i6 < t0.size(); i6++) {
-                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) t0.get(i6);
-                        if (tL_messages_stickerSet2 != null && (stickerSet2 = tL_messages_stickerSet2.set) != null && stickerSet2.title != null && tL_messages_stickerSet2.documents != null && !hashSet2.contains(Long.valueOf(stickerSet2.id))) {
-                            String L32 = bm.L3(tL_messages_stickerSet2.set.title);
-                            if (L32.startsWith(L3) || L32.contains(concat)) {
-                                arrayList6.add(new jaa(L32));
-                                arrayList6.addAll(tL_messages_stickerSet2.documents);
-                                hashSet2.add(Long.valueOf(tL_messages_stickerSet2.set.id));
-                            }
-                        }
-                    }
-                }
-                ArrayList arrayList7 = py6.d0(i5).t0[1];
-                if (arrayList7 != null) {
-                    while (i2 < arrayList7.size()) {
-                        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList7.get(i2);
-                        if (stickerSetCovered != null && (stickerSet = stickerSetCovered.set) != null && stickerSet.title != null && !hashSet2.contains(Long.valueOf(stickerSet.id))) {
-                            String L33 = bm.L3(stickerSetCovered.set.title);
-                            if (L33.startsWith(L3) || L33.contains(concat)) {
-                                if (stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered) {
-                                    TLRPC.TL_messages_stickerSet m0 = py6.d0(i5).m0(py6.b0(stickerSetCovered.set), Integer.valueOf(stickerSetCovered.set.hash), true, false, null);
-                                    arrayList = m0 != null ? m0.documents : null;
-                                } else {
-                                    arrayList = stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered ? ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents : stickerSetCovered.covers;
-                                }
-                                if (arrayList != null && arrayList.size() != 0) {
-                                    arrayList6.add(new jaa(stickerSetCovered.set.title));
-                                    arrayList6.addAll(arrayList);
-                                    hashSet2.add(Long.valueOf(stickerSetCovered.set.id));
-                                }
-                            }
-                        }
-                        i2++;
-                    }
-                }
-                runnable.run();
-                break;
-            case 8:
-                maa maaVar2 = (maa) this.c;
-                LinkedHashSet linkedHashSet = (LinkedHashSet) this.d;
-                Runnable runnable2 = (Runnable) this.b;
-                ArrayList arrayList8 = (ArrayList) obj;
-                qm.g(maaVar2.W).f(arrayList8);
-                int size = arrayList8.size();
-                while (i2 < size) {
-                    Object obj2 = arrayList8.get(i2);
-                    i2++;
-                    linkedHashSet.add(Long.valueOf(((TLRPC.Document) obj2).id));
-                }
-                runnable2.run();
-                break;
-            case 9:
-                s4b s4bVar = (s4b) this.c;
-                Long l2 = (Long) this.d;
-                t25[] t25VarArr = (t25[]) this.b;
-                u11 u11Var = (u11) obj;
-                u11Var.d();
-                s4bVar.g1(l2.longValue(), new xt7((Object) s4bVar, (Object) u11Var, (Object) t25VarArr, (byte) 10));
-                break;
-            case 10:
-                s4b s4bVar2 = (s4b) this.c;
-                u11 u11Var2 = (u11) this.d;
-                t25[] t25VarArr2 = (t25[]) this.b;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
-                u11Var2.b();
-                t25VarArr2[0].dismiss();
-                if (tL_error != null) {
-                    bm.f3(new ara((Object) s4bVar2, (Object) tL_error, (byte) 15));
-                    break;
-                } else {
-                    s4bVar2.dismiss();
-                    break;
-                }
-            case 11:
-                s4b s4bVar3 = (s4b) this.c;
-                u11 u11Var3 = (u11) this.d;
-                t25 t25Var = (t25) this.b;
-                String str8 = (String) obj;
-                u11Var3.b();
-                if (!c.N(str8)) {
-                    if (str8 != null) {
-                        (t25Var != null ? new m41(t25Var.c, s4bVar3.H0) : s4bVar3.j()).f0(str8, false);
-                        break;
-                    } else {
-                        if (t25Var != null) {
-                            t25Var.dismiss();
-                        }
-                        s4bVar3.dismiss();
-                        e S = LaunchActivity.S();
-                        if (S instanceof i1d) {
-                            ((i1d) S).X0();
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 12:
-                de deVar = (de) this.c;
-                de deVar2 = (de) this.d;
-                teb tebVar = (teb) this.b;
-                deVar.dismiss();
-                if (((Boolean) obj).booleanValue()) {
-                    deVar2.dismiss();
-                    break;
-                } else {
-                    tebVar.setErrorText(".");
-                    bm.D3(-6.0f, tebVar, null);
-                    gy0.E.a();
-                    bm.H3(tebVar);
-                    break;
-                }
-            case 13:
-                de deVar3 = (de) this.c;
-                xmc xmcVar2 = (xmc) this.d;
-                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) this.b;
-                deVar3.dismiss();
-                if (((Boolean) obj).booleanValue()) {
-                    xmcVar2.a(inputPeer);
-                    break;
-                }
-                break;
-            case 14:
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) this.c;
-                lm5 lm5Var = (lm5) this.d;
-                TL_wallet.walletTransaction[] wallettransactionArr = (TL_wallet.walletTransaction[]) this.b;
-                TL_wallet.walletTransaction wallettransaction2 = (TL_wallet.walletTransaction) obj;
-                if (wallettransaction2 != null) {
-                    wallettransaction2.incoming = wallettransaction.incoming;
-                    wallettransaction2.peer = wallettransaction.peer;
-                    wallettransactionArr[0] = wallettransaction2;
-                    lm5Var.a(wallettransaction2);
-                    break;
-                }
-                break;
-            case 15:
-                o61 o61Var = (o61) this.c;
-                xr7[] xr7VarArr = (xr7[]) this.d;
-                yxb yxbVar = (yxb) this.b;
-                String str9 = (String) obj;
-                o61Var.setLoading(false);
-                if (!c.N(str9)) {
-                    if (TextUtils.isEmpty(str9)) {
-                        xr7VarArr[0].dismiss();
-                        break;
-                    } else {
-                        new m41(xr7VarArr[0].E, yxbVar).f0(str9, false);
-                        break;
-                    }
-                }
-                break;
-            case 16:
-                ((x3d) this.c).g0((xmc) this.d, (p95) this.b, (y85) obj);
-                break;
-            case 17:
-                b5d b5dVar = (b5d) this.c;
-                c cVar = (c) this.b;
-                TLRPC.User user2 = (TLRPC.User) this.d;
-                String str10 = (String) obj;
-                if (!b5dVar.r) {
-                    if (TextUtils.isEmpty(str10) || !c.b(b5dVar.f, cVar.y())) {
-                        b5dVar.h = false;
-                        b5dVar.a0.setLoading(false);
-                        m41.b0(b5dVar).f0(TextUtils.isEmpty(str10) ? hi6.M0(2131742572, null) : "WALLET_CHANGED", false);
-                        break;
-                    } else {
-                        q85 q85Var = new q85(cVar, str10, b5dVar.e, null, new wv0(b5dVar, cVar, user2, str10));
-                        cVar.E0(q85Var);
-                        b5dVar.n = new kl4(q85Var, (byte) 27);
-                        break;
-                    }
-                }
-                break;
-            case 18:
-                ((g49) ((View) obj)).z((TLRPC.User) this.d, null, (CharSequence) this.c, (CharSequence) this.b, false, false);
+                v11.u(this.b.a.getParentActivity(), "https://fragment.com/username/".concat(this.c));
                 break;
             default:
-                o61 o61Var2 = (o61) this.c;
-                xr7 xr7Var = (xr7) this.d;
-                yxb yxbVar2 = (yxb) this.b;
-                String str11 = (String) obj;
-                o61Var2.setLoading(false);
-                if (str11 == null) {
-                    xr7Var.dismiss();
-                    break;
-                } else {
-                    m41.d0(str11, xr7Var.E, yxbVar2);
-                    break;
-                }
+                cu7 cu7Var4 = this.b;
+                String str3 = this.c;
+                nt7 nt7Var = cu7Var4.a;
+                o.c(str3, nt7Var.getCurrentAccount(), (FrameLayout) nt7Var.getFragmentView(), null, cu7Var4.b);
+                break;
         }
-    }
-
-    public /* synthetic */ xt7(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = obj3;
-    }
-
-    public /* synthetic */ xt7(Object obj, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-        this.d = obj3;
-    }
-
-    public /* synthetic */ xt7(TLRPC.User user, CharSequence charSequence, CharSequence charSequence2) {
-        this.a = (byte) 18;
-        this.d = user;
-        this.c = charSequence;
-        this.b = charSequence2;
     }
 }

@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public abstract class zzg {
     private boolean zza;
@@ -10,13 +10,13 @@ public abstract class zzg {
     public abstract Object zzb(String str, qz2 qz2Var);
 
     public Object zzc(zzcg zzcgVar, qz2 qz2Var) {
-        return mjc.a;
+        return ojc.a;
     }
 
     public abstract Object zzd(zzxn zzxnVar, qz2 qz2Var);
 
     public Object zze(String str, long j, Exception exc, qz2 qz2Var) {
-        return mjc.a;
+        return ojc.a;
     }
 
     public Object zzf(Exception exc, qz2 qz2Var) {

@@ -1,64 +1,33 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RadialGradient;
 import android.graphics.RectF;
-import android.widget.LinearLayout;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class e8b extends LinearLayout {
-    private final Path a;
-    public final /* synthetic */ Matrix b;
-    public final /* synthetic */ RadialGradient c;
-    public final /* synthetic */ Paint d;
-    public final /* synthetic */ om e;
+public final /* synthetic */ class e8b implements hua {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h75 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e8b(Context context, Matrix matrix, RadialGradient radialGradient, Paint paint, om omVar) {
-        super(context);
-        this.b = matrix;
-        this.c = radialGradient;
-        this.d = paint;
-        this.e = omVar;
-        this.a = new Path();
+    public /* synthetic */ e8b(h75 h75Var, byte b) {
+        this.a = b;
+        this.b = h75Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float M = bm.M(10.0f);
-        RectF rectF = bm.P;
-        rectF.set(0.0f, bm.M(2.0f) + 1, getWidth(), getHeight() + M);
-        this.a.rewind();
-        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.a);
-        Matrix matrix = this.b;
-        matrix.reset();
-        matrix.postTranslate(getWidth() / 2.0f, bm.M(100.0f));
-        this.c.setLocalMatrix(matrix);
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.d);
-        canvas.save();
-        canvas.translate(getWidth() / 2.0f, bm.M(100.0f));
-        o0b.a(canvas, 0, this.e, getWidth(), bm.M(180.0f), 1.0f, 1.0f);
-        canvas.restore();
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e.a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e.b();
+    @Override // hua
+    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
+        byte b = this.a;
+        h75 h75Var = this.b;
+        switch (b) {
+            case 0:
+                eg9 eg9Var = (eg9) recyclerView;
+                em0.a(eg9Var, canvas, rectF, eg9Var, h75Var);
+                break;
+            default:
+                eg9 eg9Var2 = (eg9) recyclerView;
+                em0.a(eg9Var2, canvas, rectF, eg9Var2, h75Var);
+                break;
+        }
     }
 }

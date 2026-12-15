@@ -1,52 +1,28 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class tg5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vg5 b;
+public final class tg5 implements RendererCommon.RendererEvents {
+    public final /* synthetic */ wg5 a;
 
-    public /* synthetic */ tg5(vg5 vg5Var, byte b) {
-        this.a = b;
-        this.b = vg5Var;
+    public tg5(wg5 wg5Var) {
+        this.a = wg5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        vg5 vg5Var = this.b;
-        switch (b) {
-            case 0:
-                vg5Var.F = false;
-                vg5Var.invalidate();
-                break;
-            case 1:
-                ug5 ug5Var = vg5Var.b0;
-                float f = vg5Var.W ? 0.0f : 1.0f;
-                vg5Var.a0 = f;
-                ug5Var.setAlpha(f);
-                ug5Var.setVisibility(vg5Var.W ? 8 : 0);
-                vg5Var.a.invalidate();
-                break;
-            case 2:
-                super.onAnimationEnd(animator);
-                vg5Var.H0 = null;
-                rg5 rg5Var = vg5Var.a;
-                rg5Var.setRotationY(0.0f);
-                if (!vg5Var.I0) {
-                    rg5Var.d.a();
-                    break;
-                }
-                break;
-            case 3:
-                vg5Var.F = false;
-                break;
-            default:
-                vg5Var.F = false;
-                break;
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        ArrayList arrayList = this.a.m0;
+        for (int i = 0; i < arrayList.size(); i++) {
+            bm.r((Runnable) arrayList.get(i));
+            ((Runnable) arrayList.get(i)).run();
         }
+        arrayList.clear();
+    }
+
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

@@ -1,19 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class c3f implements fz7 {
-    public static final c3f a = new c3f();
+import org.telegram.messenger.a;
 
-    static {
-        j4c.y(j4c.p(xxd.class, new svd(1)));
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public abstract class c3f {
+    public static void a(String str, s56 s56Var, r56 r56Var) {
+        b(str, s56Var, r56Var, false);
     }
 
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void b(String str, s56 s56Var, r56 r56Var, boolean z) {
+        if (z) {
+            try {
+                an7.d(a.b);
+            } catch (IllegalStateException e) {
+                if (!z) {
+                    b(str, s56Var, r56Var, true);
+                    return;
+                } else {
+                    r56Var.k(e);
+                    cg4.g(e, false);
+                    return;
+                }
+            } catch (Exception e2) {
+                r56Var.k(e2);
+                cg4.g(e2, true);
+                return;
+            } catch (Throwable th) {
+                r56Var.k(null);
+                cg4.g(th, false);
+                return;
+            }
         }
-        throw null;
+        d3f.a().c(str).addOnSuccessListener(new a65((Object) s56Var, (byte) 20)).addOnFailureListener(new a65((Object) r56Var, (byte) 21));
     }
 }

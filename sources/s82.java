@@ -9,24 +9,24 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class s82 extends tq8 {
+public final class s82 extends uq8 {
     public final /* synthetic */ t82 G;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s82(t82 t82Var, Context context, int i, o82 o82Var, yxb yxbVar) {
-        super(context, i, o82Var, yxbVar);
+    public s82(t82 t82Var, Context context, int i, o82 o82Var, ayb aybVar) {
+        super(context, i, o82Var, aybVar);
         this.G = t82Var;
         ((v82) t82Var.e).L.getChildCount();
     }
 
-    @Override // tq8
+    @Override // uq8
     public final boolean f() {
         v82 v82Var = (v82) this.G.e;
-        syb sybVar = v82Var.L;
-        View H = sybVar.H(this);
-        eh9 V = H == null ? null : sybVar.V(H);
+        uyb uybVar = v82Var.L;
+        View H = uybVar.H(this);
+        fh9 V = H == null ? null : uybVar.V(H);
         if (V != null) {
             int b = V.b();
             int i = v82Var.b0;
@@ -37,20 +37,20 @@ public final class s82 extends tq8 {
         return true;
     }
 
-    @Override // tq8
-    public final boolean g(tq8 tq8Var) {
+    @Override // uq8
+    public final boolean g(uq8 uq8Var) {
         int b;
         v82 v82Var = (v82) this.G.e;
-        syb sybVar = v82Var.L;
-        View H = sybVar.H(tq8Var);
-        eh9 V = H == null ? null : sybVar.V(H);
+        uyb uybVar = v82Var.L;
+        View H = uybVar.H(uq8Var);
+        fh9 V = H == null ? null : uybVar.V(H);
         if (V == null || (b = V.b()) == -1) {
             return false;
         }
         return v82Var.a0[b - v82Var.F0];
     }
 
-    @Override // tq8
+    @Override // uq8
     public final void h(a00 a00Var, ActionMode actionMode) {
         v82 v82Var = (v82) this.G.e;
         if (v82Var.J && a00Var.isFocused() && a00Var.hasSelection()) {
@@ -61,52 +61,52 @@ public final class s82 extends tq8 {
         }
     }
 
-    @Override // tq8
-    public final void i(tq8 tq8Var, boolean z) {
+    @Override // uq8
+    public final void i(uq8 uq8Var, boolean z) {
         int b;
         v82 v82Var = (v82) this.G.e;
         if (z && v82Var.o0 && !v82Var.n0) {
             Arrays.fill(v82Var.a0, false);
             for (int i = v82Var.F0; i < v82Var.F0 + v82Var.b0; i++) {
-                eh9 M = v82Var.L.M(i);
+                fh9 M = v82Var.L.M(i);
                 if (M != null) {
                     View view = M.a;
-                    if (view instanceof tq8) {
-                        ((tq8) view).r.a(false, true);
+                    if (view instanceof uq8) {
+                        ((uq8) view).r.a(false, true);
                     }
                 }
             }
         }
-        super.i(tq8Var, z);
-        syb sybVar = v82Var.L;
-        View H = sybVar.H(tq8Var);
-        eh9 V = H == null ? null : sybVar.V(H);
+        super.i(uq8Var, z);
+        uyb uybVar = v82Var.L;
+        View H = uybVar.H(uq8Var);
+        fh9 V = H == null ? null : uybVar.V(H);
         if (V != null && (b = V.b()) != -1) {
             v82Var.a0[b - v82Var.F0] = z;
         }
         v82Var.i0();
     }
 
-    @Override // tq8
+    @Override // uq8
     public final void j(boolean z) {
         v82 v82Var = (v82) this.G.e;
         f73 f73Var = v82.E1;
         v82Var.q0(this, z);
     }
 
-    @Override // tq8
-    public final void k(tq8 tq8Var) {
+    @Override // uq8
+    public final void k(uq8 uq8Var) {
         v82 v82Var = (v82) this.G.e;
         f73 f73Var = v82.E1;
-        v82Var.r0(tq8Var);
+        v82Var.r0(uq8Var);
     }
 
-    @Override // tq8
+    @Override // uq8
     public final void l(a00 a00Var) {
         ((v82) this.G.e).d.A0(a00Var, true);
     }
 
-    @Override // tq8
+    @Override // uq8
     public final boolean m(ArrayList arrayList) {
         v82 v82Var = (v82) this.G.e;
         if (!arrayList.isEmpty()) {
@@ -135,7 +135,7 @@ public final class s82 extends tq8 {
         return false;
     }
 
-    @Override // tq8
+    @Override // uq8
     public final boolean p() {
         return ((v82) this.G.e).o0;
     }

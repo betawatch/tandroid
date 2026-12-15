@@ -2,9 +2,9 @@
 
 import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k12 implements umc {
+public final /* synthetic */ class k12 implements wmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ KeyEvent.Callback b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class k12 implements umc {
         this.b = callback;
     }
 
-    @Override // umc
+    @Override // wmc
     public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
         KeyEvent.Callback callback = this.b;

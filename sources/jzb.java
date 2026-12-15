@@ -1,62 +1,38 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.ThemeEditorView;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class jzb {
-    public final String a;
-    public final String b;
+public final class jzb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ThemeEditorView b;
 
-    public jzb(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public /* synthetic */ jzb(ThemeEditorView themeEditorView, byte b) {
+        this.a = b;
+        this.b = themeEditorView;
     }
 
-    public static boolean a(jzb jzbVar, jzb jzbVar2) {
-        if (jzbVar == jzbVar2) {
-            return true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ThemeEditorView themeEditorView = this.b;
+        switch (b) {
+            case 0:
+                s sVar = themeEditorView.c;
+                if (sVar != null) {
+                    sVar.setBackground(null);
+                    themeEditorView.j.removeView(themeEditorView.c);
+                    break;
+                }
+                break;
+            default:
+                eyb.v1(themeEditorView.o, true, false, false);
+                themeEditorView.a();
+                break;
         }
-        if (jzbVar == null || jzbVar2 == null) {
-            return false;
-        }
-        return jzbVar.equals(jzbVar2);
-    }
-
-    public static jzb c(TLRPC.ChatTheme chatTheme) {
-        if (chatTheme instanceof TLRPC.TL_chatTheme) {
-            return new jzb(((TLRPC.TL_chatTheme) chatTheme).emoticon, null);
-        }
-        if (chatTheme instanceof TLRPC.TL_chatThemeUniqueGift) {
-            return new jzb(null, ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift.slug);
-        }
-        return null;
-    }
-
-    public static jzb d(String str) {
-        return new jzb(str, null);
-    }
-
-    public final boolean b() {
-        return TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof jzb)) {
-            return false;
-        }
-        jzb jzbVar = (jzb) obj;
-        String str = this.a;
-        String replace = str == null ? null : str.replace("️", "");
-        String str2 = jzbVar.a;
-        return TextUtils.equals(replace, str2 != null ? str2.replace("️", "") : null) && TextUtils.equals(this.b, jzbVar.b);
-    }
-
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = str != null ? str.replace("️", "").hashCode() : 0;
-        String str2 = this.b;
-        return hashCode ^ (str2 != null ? str2.hashCode() : 0);
     }
 }

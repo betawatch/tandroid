@@ -3,7 +3,7 @@
 import android.content.Context;
 import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class jm2 extends zm2 {
     public final /* synthetic */ int i2;
@@ -17,16 +17,16 @@ public final class jm2 extends zm2 {
         this.i2 = i;
         this.j2 = i2;
         this.Q1 = 1.0f;
-        this.R1 = new mza(this, zm2.e2);
-        this.S1 = new mza(this, zm2.f2);
-        this.T1 = new mza(this, zm2.g2);
-        this.U1 = new mza(this, zm2.h2);
+        this.R1 = new nza(this, zm2.e2);
+        this.S1 = new nza(this, zm2.f2);
+        this.T1 = new nza(this, zm2.g2);
+        this.U1 = new nza(this, zm2.h2);
         this.V1 = true;
         this.W1 = 1.0f;
         this.X1 = 1.0f;
         this.d2 = false;
         setBackground(null);
-        ezb.X(this, cyb.A6, null);
+        gzb.X(this, eyb.A6, null);
         setMovementMethod(null);
         addTextChangedListener(new d7(this, (byte) 13));
     }

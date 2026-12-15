@@ -1,30 +1,33 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class xz9 extends tna {
-    public final /* synthetic */ c0a Q2;
+public final class xz9 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d0a b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xz9(c0a c0aVar, Context context, String str, String str2) {
-        super(context, null, str, null, false, str2, null, true);
-        this.Q2 = c0aVar;
+    public /* synthetic */ xz9(d0a d0aVar, byte b) {
+        this.a = b;
+        this.b = d0aVar;
     }
 
-    @Override // tna
-    public final void G0(to6 to6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            int m = to6Var.m();
-            UndoView undoView = this.Q2.J;
-            if (m == 1) {
-                undoView.m(((TLRPC.Dialog) to6Var.n(0)).id, Integer.valueOf(i), 41);
-            } else {
-                undoView.k(0L, 41, Integer.valueOf(i), Integer.valueOf(to6Var.m()), null, null);
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        d0a d0aVar = this.b;
+        switch (b) {
+            case 0:
+                d0aVar.Y = null;
+                break;
+            case 1:
+                d0aVar.V = null;
+                break;
+            default:
+                d0aVar.p0 = null;
+                break;
         }
     }
 }

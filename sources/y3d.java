@@ -1,26 +1,66 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class y3d extends c4 {
-    public static final Parcelable.Creator<y3d> CREATOR = new sff((byte) 9);
-    public String a;
-    public String b;
-    public w1c c;
-    public wkc d;
-    public wkc e;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class y3d extends LinearLayout implements xxb {
+    public final ayb a;
+    public final TextView b;
+    public final TextView c;
+    public final ImageView d;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.l(parcel, 2, this.a);
-        m9f.l(parcel, 3, this.b);
-        m9f.k(parcel, 4, this.c, i);
-        m9f.k(parcel, 5, this.d, i);
-        m9f.k(parcel, 6, this.e, i);
-        m9f.s(parcel, r);
+    public y3d(Context context, ayb aybVar) {
+        super(context);
+        setOrientation(0);
+        this.a = aybVar;
+        setPadding(bm.M(20.0f), 0, bm.M(13.0f), 0);
+        LinearLayout i = qs9.i(context, 1);
+        i.setPadding(0, bm.M(10.0f), 0, bm.M(10.0f));
+        addView(i, j3f.q(0, -2, 1.0f, 19, 0, 0, 0, 0));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(bm.q1("fonts/rmono.ttf"));
+        TextView m = dt8.m(i, textView, j3f.t(-1, -2, 55, 0, 0, 0, 2), context);
+        this.c = m;
+        m.setTextSize(1, 14.0f);
+        i.addView(m, j3f.t(-1, -2, 55, 0, 0, 0, 0));
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.attach_arrow_right);
+        addView(imageView, j3f.t(21, 21, 21, 9, 0, 0, 0));
+        updateColors();
+    }
+
+    @Override // xxb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(eyb.A6));
+        hashSet.add(Integer.valueOf(eyb.t6));
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    @Override // xxb
+    public final void updateColors() {
+        int i = eyb.A6;
+        ayb aybVar = this.a;
+        this.b.setTextColor(eyb.u0(i, aybVar));
+        int i2 = eyb.t6;
+        this.c.setTextColor(eyb.u0(i2, aybVar));
+        this.d.setColorFilter(new PorterDuffColorFilter(eyb.u0(i2, aybVar), PorterDuff.Mode.SRC_IN));
     }
 }

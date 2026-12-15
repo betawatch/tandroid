@@ -1,93 +1,36 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class pca extends FrameLayout {
-    public final LinearLayout a;
-    public final Paint b;
-    public final TextView c;
-    public final TextView d;
-    public final RectF e;
-    public float f;
-    public float h;
-    public final RectF n;
-    public float r;
-    public boolean s;
-    public final xj9 w;
-    public ValueAnimator x;
-    public final /* synthetic */ xca y;
+public final class pca extends i9 {
+    public final /* synthetic */ qca c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pca(xca xcaVar, Context context) {
-        super(context);
-        this.y = xcaVar;
+    public pca(qca qcaVar, Context context, s83 s83Var) {
+        super(context, s83Var, false);
+        this.c = qcaVar;
+    }
+
+    @Override // i9
+    public final void j(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
         final byte b = 1;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.e = new RectF();
-        this.n = new RectF();
-        this.r = 1.0f;
-        int i = cyb.c6;
-        s83 s83Var = xcaVar.s;
-        paint.setColor(cyb.u0(i, s83Var));
-        LinearLayout linearLayout = new LinearLayout(context);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackgroundColor(hp2.f(0.18f, -16777216, -1));
+        qca qcaVar = this.c;
+        yca ycaVar = qcaVar.y;
+        xca xcaVar = ycaVar.F;
         final byte b2 = 0;
-        linearLayout.setOrientation(0);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setText(hi6.M0(2131754271, null));
-        int i2 = cyb.d5;
-        ezb.X(textView, i2, s83Var);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(bm.o());
-        textView.setPadding(bm.M(12.0f), bm.M(4.0f), bm.M(12.0f), bm.M(4.0f));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setText(hi6.M0(2131751739, null));
-        ezb.X(textView2, i2, s83Var);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(bm.o());
-        textView2.setPadding(bm.M(12.0f), bm.M(4.0f), bm.M(12.0f), bm.M(4.0f));
-        linearLayout.setPadding(0, bm.M(6.0f), 0, bm.M(6.0f));
-        linearLayout.addView(textView, h3f.t(-2, -2, 0, 13, 0, 0, 0));
-        linearLayout.addView(textView2, h3f.t(-2, -2, 0, 0, 0, 0, 0));
-        LinearLayout linearLayout2 = new LinearLayout(getContext());
-        this.a = linearLayout2;
-        linearLayout2.setPadding(bm.M(6.0f), 0, bm.M(6.0f), 0);
-        ShapeDrawable Y = cyb.Y(bm.M(26.0f), cyb.u0(i, s83Var));
-        azb M = ezb.M(i);
-        linearLayout2.setBackground(Y);
-        ezb.j(linearLayout2, Y, M, null, s83Var);
-        linearLayout2.setOrientation(0);
-        xj9 xj9Var = new xj9(getContext());
-        this.w = xj9Var;
-        xj9Var.r = true;
-        xj9Var.a(R.drawable.menu_views_reactions3, false);
-        ImageView imageView = new ImageView(getContext());
-        imageView.setScaleType(ImageView.ScaleType.FIT_XY);
-        imageView.setImageDrawable(xj9Var);
-        imageView.setPadding(bm.M(1.0f), bm.M(1.0f), bm.M(1.0f), bm.M(1.0f));
-        linearLayout2.addView(imageView, h3f.o(26, 26));
-        ImageView imageView2 = new ImageView(getContext());
-        imageView2.setImageResource(R.drawable.arrow_more);
-        linearLayout2.addView(imageView2, h3f.o(16, 26));
-        addView(linearLayout, h3f.c(-2.0f, -2));
-        addView(linearLayout2, h3f.d(-2, -2.0f, 5, 13.0f, 6.0f, 13.0f, 6.0f));
-        textView.setOnClickListener(new View.OnClickListener(this) { // from class: mca
+        boolean z = xcaVar != null && xcaVar.f;
+        c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, z ? R.drawable.menu_views_reposts : ycaVar.P.a ? R.drawable.menu_views_reactions2 : R.drawable.menu_views_reactions, ii6.M0(z ? 2131744923 : 2131744924, null), false, ycaVar.s);
+        if (!ycaVar.P.a) {
+            c.setAlpha(0.5f);
+        }
+        c.setOnClickListener(new View.OnClickListener(this) { // from class: oca
             public final /* synthetic */ pca b;
 
             {
@@ -100,38 +43,55 @@ public final class pca extends FrameLayout {
                 pca pcaVar = this.b;
                 switch (b3) {
                     case 0:
-                        xca xcaVar2 = pcaVar.y;
-                        lca lcaVar = xcaVar2.P;
-                        if (lcaVar.b) {
-                            lcaVar.b = false;
-                            xcaVar2.g(true);
-                            xcaVar2.e();
-                            break;
+                        yca ycaVar2 = pcaVar.c.y;
+                        mca mcaVar = ycaVar2.P;
+                        if (!mcaVar.a) {
+                            mca mcaVar2 = ycaVar2.N;
+                            if (mcaVar2 != null) {
+                                mcaVar.a = true;
+                                mcaVar2.a = true;
+                            } else {
+                                mcaVar.a = true;
+                            }
+                            ycaVar2.g(true);
+                            ycaVar2.e();
+                            ycaVar2.O.a(ycaVar2);
                         }
-                        break;
-                    case 1:
-                        xca xcaVar3 = pcaVar.y;
-                        lca lcaVar2 = xcaVar3.P;
-                        if (!lcaVar2.b) {
-                            lcaVar2.b = true;
-                            xcaVar3.g(true);
-                            xcaVar3.e();
+                        pca pcaVar2 = ycaVar2.f;
+                        if (pcaVar2 != null) {
+                            pcaVar2.a();
                             break;
                         }
                         break;
                     default:
-                        xca xcaVar4 = pcaVar.y;
-                        oca ocaVar = new oca(pcaVar, pcaVar.getContext(), xcaVar4.s);
-                        xcaVar4.f = ocaVar;
-                        LinearLayout linearLayout3 = pcaVar.a;
-                        int M2 = (-linearLayout3.getMeasuredHeight()) - bm.M(8.0f);
-                        ocaVar.a = true;
-                        ((o8) ocaVar.b).showAsDropDown(linearLayout3, 0, M2);
+                        yca ycaVar3 = pcaVar.c.y;
+                        mca mcaVar3 = ycaVar3.P;
+                        if (mcaVar3.a) {
+                            mca mcaVar4 = ycaVar3.N;
+                            if (mcaVar4 != null) {
+                                mcaVar3.a = false;
+                                mcaVar4.a = false;
+                            } else {
+                                mcaVar3.a = false;
+                            }
+                            ycaVar3.g(true);
+                            ycaVar3.e();
+                            ycaVar3.O.a(ycaVar3);
+                        }
+                        pca pcaVar3 = ycaVar3.f;
+                        if (pcaVar3 != null) {
+                            pcaVar3.a();
+                            break;
+                        }
                         break;
                 }
             }
         });
-        textView2.setOnClickListener(new View.OnClickListener(this) { // from class: mca
+        c8 c2 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, !ycaVar.P.a ? R.drawable.menu_views_recent2 : R.drawable.menu_views_recent, ii6.M0(2131744922, null), false, ycaVar.s);
+        if (ycaVar.P.a) {
+            c2.setAlpha(0.5f);
+        }
+        c2.setOnClickListener(new View.OnClickListener(this) { // from class: oca
             public final /* synthetic */ pca b;
 
             {
@@ -144,116 +104,62 @@ public final class pca extends FrameLayout {
                 pca pcaVar = this.b;
                 switch (b3) {
                     case 0:
-                        xca xcaVar2 = pcaVar.y;
-                        lca lcaVar = xcaVar2.P;
-                        if (lcaVar.b) {
-                            lcaVar.b = false;
-                            xcaVar2.g(true);
-                            xcaVar2.e();
-                            break;
+                        yca ycaVar2 = pcaVar.c.y;
+                        mca mcaVar = ycaVar2.P;
+                        if (!mcaVar.a) {
+                            mca mcaVar2 = ycaVar2.N;
+                            if (mcaVar2 != null) {
+                                mcaVar.a = true;
+                                mcaVar2.a = true;
+                            } else {
+                                mcaVar.a = true;
+                            }
+                            ycaVar2.g(true);
+                            ycaVar2.e();
+                            ycaVar2.O.a(ycaVar2);
                         }
-                        break;
-                    case 1:
-                        xca xcaVar3 = pcaVar.y;
-                        lca lcaVar2 = xcaVar3.P;
-                        if (!lcaVar2.b) {
-                            lcaVar2.b = true;
-                            xcaVar3.g(true);
-                            xcaVar3.e();
-                            break;
-                        }
-                        break;
-                    default:
-                        xca xcaVar4 = pcaVar.y;
-                        oca ocaVar = new oca(pcaVar, pcaVar.getContext(), xcaVar4.s);
-                        xcaVar4.f = ocaVar;
-                        LinearLayout linearLayout3 = pcaVar.a;
-                        int M2 = (-linearLayout3.getMeasuredHeight()) - bm.M(8.0f);
-                        ocaVar.a = true;
-                        ((o8) ocaVar.b).showAsDropDown(linearLayout3, 0, M2);
-                        break;
-                }
-            }
-        });
-        final byte b3 = 2;
-        linearLayout2.setOnClickListener(new View.OnClickListener(this) { // from class: mca
-            public final /* synthetic */ pca b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b32 = b3;
-                pca pcaVar = this.b;
-                switch (b32) {
-                    case 0:
-                        xca xcaVar2 = pcaVar.y;
-                        lca lcaVar = xcaVar2.P;
-                        if (lcaVar.b) {
-                            lcaVar.b = false;
-                            xcaVar2.g(true);
-                            xcaVar2.e();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        xca xcaVar3 = pcaVar.y;
-                        lca lcaVar2 = xcaVar3.P;
-                        if (!lcaVar2.b) {
-                            lcaVar2.b = true;
-                            xcaVar3.g(true);
-                            xcaVar3.e();
+                        pca pcaVar2 = ycaVar2.f;
+                        if (pcaVar2 != null) {
+                            pcaVar2.a();
                             break;
                         }
                         break;
                     default:
-                        xca xcaVar4 = pcaVar.y;
-                        oca ocaVar = new oca(pcaVar, pcaVar.getContext(), xcaVar4.s);
-                        xcaVar4.f = ocaVar;
-                        LinearLayout linearLayout3 = pcaVar.a;
-                        int M2 = (-linearLayout3.getMeasuredHeight()) - bm.M(8.0f);
-                        ocaVar.a = true;
-                        ((o8) ocaVar.b).showAsDropDown(linearLayout3, 0, M2);
+                        yca ycaVar3 = pcaVar.c.y;
+                        mca mcaVar3 = ycaVar3.P;
+                        if (mcaVar3.a) {
+                            mca mcaVar4 = ycaVar3.N;
+                            if (mcaVar4 != null) {
+                                mcaVar3.a = false;
+                                mcaVar4.a = false;
+                            } else {
+                                mcaVar3.a = false;
+                            }
+                            ycaVar3.g(true);
+                            ycaVar3.e();
+                            ycaVar3.O.a(ycaVar3);
+                        }
+                        pca pcaVar3 = ycaVar3.f;
+                        if (pcaVar3 != null) {
+                            pcaVar3.a();
+                            break;
+                        }
                         break;
                 }
             }
         });
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Rect rect;
-        float f;
-        if (this.y.U) {
-            boolean z = this.s;
-            TextView textView = this.d;
-            float f2 = 0.5f;
-            TextView textView2 = this.c;
-            if (z) {
-                rect = bm.Q;
-                textView.getHitRect(rect);
-                f = 1.0f;
-            } else {
-                rect = bm.Q;
-                textView2.getHitRect(rect);
-                f = 0.5f;
-                f2 = 1.0f;
-            }
-            RectF rectF = this.n;
-            rectF.set(rect);
-            float f3 = this.r;
-            if (f3 != 1.0f) {
-                f2 = bm.U1(this.f, f2, f3);
-                f = bm.U1(this.h, f, this.r);
-                bm.Y1(this.r, this.e, rectF, rectF);
-            }
-            textView2.setAlpha(f2);
-            textView.setAlpha(f);
-            float height = rectF.height() / 2.0f;
-            canvas.drawRoundRect(rectF, height, height, this.b);
-        }
-        super.dispatchDraw(canvas);
+        View l8Var = new l8(eyb.B8, ycaVar.s, qcaVar.getContext());
+        l8Var.setTag(R.id.fit_width_tag, 1);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var, j3f.o(-1, 8));
+        String M0 = ii6.M0(z ? 2131744059 : 2131744002, null);
+        s83 s83Var = ycaVar.s;
+        TextView textView = new TextView(actionBarPopupWindow$ActionBarPopupWindowLayout.getContext());
+        textView.setTextSize(1, 13.0f);
+        gzb.X(textView, eyb.d5, s83Var);
+        textView.setPadding(bm.M(13.0f), bm.M(8.0f), bm.M(13.0f), bm.M(8.0f));
+        textView.setText(M0);
+        textView.setTag(R.id.fit_width_tag, 1);
+        textView.setMaxWidth(bm.M(200.0f));
+        actionBarPopupWindow$ActionBarPopupWindowLayout.a(textView, j3f.o(-1, -2));
     }
 }

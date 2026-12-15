@@ -3,9 +3,9 @@
 import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class e01 implements vqc {
+public final class e01 implements xqc {
     public int a;
     public boolean b;
     public Object c;
@@ -15,23 +15,23 @@ public final class e01 implements vqc {
         this.d = photoViewer;
     }
 
-    public final jha a(mja mjaVar) {
-        jha jhaVar;
+    public final kha a(nja njaVar) {
+        kha khaVar;
         synchronized (this.c) {
             int d = d();
-            jhaVar = new jha(d, mjaVar);
+            khaVar = new kha(d, njaVar);
             if (this.b) {
-                jhaVar.o();
+                khaVar.o();
             } else {
-                ((pt) this.d).put(Integer.valueOf(d), jhaVar);
+                ((pt) this.d).put(Integer.valueOf(d), khaVar);
             }
         }
-        return jhaVar;
+        return khaVar;
     }
 
     public final void b(int i) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
-        Object obj = wqc.g0;
+        Object obj = yqc.g0;
         if (i == 2) {
             Drawable[] drawableArr = PhotoViewer.f9;
             photoViewer.m();
@@ -40,14 +40,14 @@ public final class e01 implements vqc {
                 photoViewer.k();
                 photoViewer.c8 = -1L;
             }
-            fl8 fl8Var = photoViewer.g0;
-            if (fl8Var == null || !fl8Var.y) {
-                tpc tpcVar = photoViewer.G2;
-                if (tpcVar == null || !tpcVar.c0()) {
+            gl8 gl8Var = photoViewer.g0;
+            if (gl8Var == null || !gl8Var.y) {
+                vpc vpcVar = photoViewer.G2;
+                if (vpcVar == null || !vpcVar.c0()) {
                     z = false;
                 }
             } else {
-                z = fl8Var.H;
+                z = gl8Var.H;
             }
             this.b = z;
             if (z) {
@@ -60,16 +60,16 @@ public final class e01 implements vqc {
 
     public final void c(int i) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
-        i38 i38Var = (i38) this.c;
-        if (i38Var != null) {
-            bm.r(i38Var);
-            ((i38) this.c).run();
+        j38 j38Var = (j38) this.c;
+        if (j38Var != null) {
+            bm.r(j38Var);
+            ((j38) this.c).run();
         }
         Drawable[] drawableArr = PhotoViewer.f9;
         photoViewer.m();
         int i2 = photoViewer.d2;
         if (i2 == 1 && photoViewer.A2 != null) {
-            Object obj = wqc.g0;
+            Object obj = yqc.g0;
             if (i == 2) {
                 photoViewer.k();
                 photoViewer.c8 = photoViewer.C8;
@@ -97,11 +97,11 @@ public final class e01 implements vqc {
 
     public final void e(float f) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
-        tpc tpcVar = photoViewer.G2;
-        if (tpcVar == null) {
+        vpc vpcVar = photoViewer.G2;
+        if (vpcVar == null) {
             return;
         }
-        if (tpcVar.c0()) {
+        if (vpcVar.c0()) {
             photoViewer.H2 = false;
             photoViewer.G2.f0();
             photoViewer.f0.invalidate();
@@ -116,11 +116,11 @@ public final class e01 implements vqc {
     public final void f(float f) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
         this.a = (int) (photoViewer.p8 * f);
-        if (goa.o() != 2) {
-            if (((i38) this.c) == null) {
-                i38 i38Var = new i38(this, (byte) 24);
-                this.c = i38Var;
-                bm.g3(i38Var, 100L);
+        if (hoa.o() != 2) {
+            if (((j38) this.c) == null) {
+                j38 j38Var = new j38(this, (byte) 24);
+                this.c = j38Var;
+                bm.g3(j38Var, 100L);
                 return;
             }
             return;

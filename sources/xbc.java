@@ -1,73 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class xbc {
-    public final boolean a;
-    public final String b;
-    public final ccc c;
-    public final short d;
-    public final byte[] e;
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final long f;
+    public final is4 g;
+    public final boolean h;
+    public final bv5 i;
+    public final bv5 j;
+    public final int k;
+    public final int l;
+    public final boolean m;
+    public final zbc[] n;
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x004d, code lost:
-    
-        if (r6.equals("cbc1") == false) goto L25;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public xbc(boolean z, String str, int i, byte[] bArr, int i2, int i3, byte[] bArr2) {
-        char c = 0;
-        int i4 = 1;
-        k7f.f((i == 0) ^ (bArr2 == null));
-        this.a = z;
-        this.b = str;
-        this.d = i;
-        this.e = bArr2;
-        if (str != null) {
-            switch (str.hashCode()) {
-                case 3046605:
-                    break;
-                case 3046671:
-                    if (str.equals("cbcs")) {
-                        c = 1;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3049879:
-                    if (str.equals("cenc")) {
-                        c = 2;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3049895:
-                    if (str.equals("cens")) {
-                        c = 3;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                default:
-                    c = 65535;
-                    break;
-            }
-            switch (c) {
-                case 0:
-                case 1:
-                    i4 = 2;
-                    break;
-                case 2:
-                case 3:
-                    break;
-                default:
-                    jqd.f("TrackEncryptionBox", "Unsupported protection scheme type '" + str + "'. Assuming AES-CTR crypto mode.");
-                    break;
-            }
-        }
-        this.c = new ccc(i4, i2, i3, bArr);
+    public xbc(wbc wbcVar) {
+        this.a = wbcVar.a;
+        this.b = wbcVar.b;
+        this.c = wbcVar.c;
+        this.d = wbcVar.d;
+        this.e = wbcVar.e;
+        this.f = wbcVar.f;
+        is4 is4Var = wbcVar.g;
+        is4Var.getClass();
+        this.g = is4Var;
+        this.h = wbcVar.h;
+        this.n = wbcVar.i;
+        this.k = wbcVar.j;
+        this.i = wbcVar.k;
+        this.j = wbcVar.l;
+        this.m = wbcVar.m;
+        this.l = wbcVar.n;
+    }
+
+    public final wbc a() {
+        wbc wbcVar = new wbc();
+        wbcVar.a = this.a;
+        wbcVar.b = this.b;
+        wbcVar.c = this.c;
+        wbcVar.d = this.d;
+        wbcVar.e = this.e;
+        wbcVar.f = this.f;
+        wbcVar.g = this.g;
+        wbcVar.h = this.h;
+        wbcVar.i = this.n;
+        wbcVar.j = this.k;
+        wbcVar.k = this.i;
+        wbcVar.l = this.j;
+        wbcVar.m = this.m;
+        wbcVar.n = this.l;
+        return wbcVar;
     }
 }

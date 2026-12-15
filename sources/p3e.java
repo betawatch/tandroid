@@ -1,19 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 /* loaded from: classes.dex */
-public final class p3e implements fz7 {
-    public static final p3e a = new p3e();
+public final class p3e extends n2e {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
 
-    static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
-    }
-
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // n2e
+    public final void b(pyd pydVar, pyd pydVar2, long j) {
+        ArrayList arrayList;
+        List list = (List) nfe.l(j, pydVar2);
+        int size = list.size();
+        List list2 = (List) nfe.l(j, pydVar);
+        if (list2.isEmpty()) {
+            list2 = list2 instanceof i2e ? new x1e(size) : new ArrayList(size);
+            nfe.d(j, pydVar, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof xee) {
+                xee xeeVar = (xee) list2;
+                x1e x1eVar = new x1e(xeeVar.a.size() + size);
+                x1eVar.addAll(xeeVar);
+                arrayList = x1eVar;
+            }
+            nfe.d(j, pydVar, arrayList);
+            list2 = arrayList;
         }
-        throw null;
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
+        }
+        if (size2 > 0) {
+            list = list2;
+        }
+        nfe.d(j, pydVar, list);
     }
 }

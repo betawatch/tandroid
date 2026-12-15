@@ -3,7 +3,7 @@
 import android.view.ViewTreeObserver;
 import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class od implements ViewTreeObserver.OnScrollChangedListener {
     public final /* synthetic */ byte a;
@@ -16,7 +16,7 @@ public final /* synthetic */ class od implements ViewTreeObserver.OnScrollChange
 
     @Override // android.view.ViewTreeObserver.OnScrollChangedListener
     public final void onScrollChanged() {
-        l06 l06Var;
+        m06 m06Var;
         byte b = this.a;
         boolean z = false;
         Object obj = this.b;
@@ -33,35 +33,35 @@ public final /* synthetic */ class od implements ViewTreeObserver.OnScrollChange
                 deVar.w.invalidate();
                 break;
             case 1:
-                ((oj4) obj).run();
+                ((pj4) obj).run();
                 break;
             case 2:
-                s06 s06Var = (s06) obj;
-                if (s06Var.x0 != null && (l06Var = s06Var.m) != null && l06Var.isShowing()) {
+                t06 t06Var = (t06) obj;
+                if (t06Var.x0 != null && (m06Var = t06Var.m) != null && m06Var.isShowing()) {
                     int[] iArr = new int[2];
-                    s06Var.x0.getLocationOnScreen(iArr);
+                    t06Var.x0.getLocationOnScreen(iArr);
                     int i = iArr[0];
-                    int[] iArr2 = s06Var.A0;
+                    int[] iArr2 = t06Var.A0;
                     if (i != iArr2[0] || iArr[1] != iArr2[1]) {
                         iArr2[0] = i;
                         iArr2[1] = iArr[1];
-                        s06Var.R();
+                        t06Var.R();
                         break;
                     }
                 }
                 break;
             case 3:
-                n3d n3dVar = (n3d) obj;
-                if (n3dVar.i1) {
-                    n3dVar.h0();
+                p3d p3dVar = (p3d) obj;
+                if (p3dVar.i1) {
+                    p3dVar.h0();
                     break;
                 }
                 break;
             default:
-                w5d w5dVar = (w5d) obj;
-                PopupWindow popupWindow = w5dVar.s;
+                y5d y5dVar = (y5d) obj;
+                PopupWindow popupWindow = y5dVar.s;
                 if (popupWindow != null && popupWindow.isShowing()) {
-                    w5dVar.c();
+                    y5dVar.c();
                     break;
                 }
                 break;

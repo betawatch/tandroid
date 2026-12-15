@@ -2,9 +2,9 @@
 
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class gt1 extends uy3 {
+public final class gt1 extends vy3 {
     public final /* synthetic */ gw1 O;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -13,7 +13,7 @@ public final class gt1 extends uy3 {
         this.O = gw1Var;
     }
 
-    @Override // uy3
+    @Override // vy3
     public final void h() {
         this.O.dd();
     }

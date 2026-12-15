@@ -1,11 +1,16 @@
 // default package
 
-import java.util.Comparator;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class c1e implements Comparator {
-    public c1e a() {
-        return new a2e(this);
+public abstract class c1e {
+    public static void a(int i, int i2, int i3) {
+        if (i < 0 || i2 > i3) {
+            hi6.h(i3, zu2.n("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
+        } else {
+            if (i <= i2) {
+                return;
+            }
+            hi6.j(o40.i(i, i2, "fromIndex: ", " > toIndex: "));
+        }
     }
 }

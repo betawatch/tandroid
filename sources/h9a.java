@@ -1,81 +1,36 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.ColorFilter;
-import android.util.SparseIntArray;
-import org.telegram.messenger.beta.R;
+import android.graphics.Outline;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class h9a extends x14 {
-    public final /* synthetic */ int g0;
-    public final /* synthetic */ maa h0;
+public final class h9a extends ViewOutlineProvider {
+    public final Rect a = new Rect();
+    public final /* synthetic */ Integer b;
+    public final /* synthetic */ naa c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h9a(maa maaVar, Context context, yxb yxbVar, boolean z, boolean z2, int i, ty9 ty9Var, int i2, int i3) {
-        super(context, yxbVar, z, z2, false, true, i, ty9Var, i2, false);
-        this.h0 = maaVar;
-        this.g0 = i3;
+    public h9a(naa naaVar, Integer num) {
+        this.c = naaVar;
+        this.b = num;
     }
 
-    @Override // x14
-    public final ColorFilter getEmojiColorFilter() {
-        return this.h0.l1;
-    }
-
-    @Override // x14
-    public final boolean h(int i) {
-        int i2;
-        z9a z9aVar;
-        maa maaVar = this.h0;
-        SparseIntArray sparseIntArray = maaVar.y0;
-        if (maaVar.y1) {
-            return false;
-        }
-        int i3 = this.g0;
-        if (i3 == 4 && i == 0) {
-            maaVar.R = !maaVar.R;
-            maaVar.e0.setVisibility(8);
-            x14 x14Var = maaVar.d0[maaVar.R ? 1 : 0];
-            maaVar.e0 = x14Var;
-            x14Var.setVisibility(0);
-            maaVar.e0.x.setDrawable(getContext().getDrawable(maaVar.R ? R.drawable.msg_emoji_stickers : R.drawable.msg_emoji_smiles));
-            maaVar.e0.x.setContentDescription(hi6.M0(maaVar.R ? 2131754751 : 2131751155, null));
-            maaVar.B(true, false, false);
-            maaVar.s0.g1(0, 0);
-            return true;
-        }
-        u14 u14Var = this.E;
-        int i4 = ((u14Var == null || !this.b0) ? 0 : 1) + 1;
-        if (u14Var != null && this.b0 && i == 1) {
-            i2 = maaVar.n;
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        naa naaVar = this.c;
+        byte b = naaVar.e1;
+        float width = (this.b == null ? view.getWidth() / 2.0f : r2.intValue()) + bm.M(20.0f);
+        float width2 = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
+        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
+        boolean m = naaVar.m();
+        Rect rect = this.a;
+        if (m) {
+            rect.set((int) ((width - (naaVar.b1 * width)) + view.getPaddingLeft()), (int) jo4.z(1.0f, naaVar.c1, bm.M(b), jo4.z(1.0f, naaVar.c1, height, view.getPaddingTop())), (int) (((width2 - width) * naaVar.b1) + view.getPaddingLeft() + width), (int) jo4.z(1.0f, naaVar.c1, bm.M(b), view.getPaddingTop() + height));
         } else {
-            if ((i3 != 4 || i != 0) && i > 0) {
-                int i5 = i - i4;
-                if (sparseIntArray.indexOfKey(i5) >= 0) {
-                    i2 = sparseIntArray.get(i5);
-                }
-            }
-            i2 = 0;
+            rect.set((int) ((width - (naaVar.b1 * width)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width2 - width) * naaVar.b1) + view.getPaddingLeft() + width), (int) ((height * naaVar.c1) + view.getPaddingTop()));
         }
-        maaVar.u(i2, bm.M((i3 == 6 ? 7 : 0) - 2));
-        maaVar.e0.j(i, true);
-        maaVar.i0.K1 = true;
-        maaVar.v(null, true, true);
-        c9a c9aVar = maaVar.g0;
-        if (c9aVar != null && (z9aVar = c9aVar.n) != null) {
-            z9aVar.P1(null);
-        }
-        return true;
-    }
-
-    @Override // x14
-    public final void i(u14 u14Var) {
-        ValueAnimator valueAnimator = this.h0.W1;
-        if (valueAnimator == null || valueAnimator.isRunning()) {
-            u14Var.setScaleX(0.0f);
-            u14Var.setScaleY(0.0f);
-        }
+        outline.setRoundRect(rect, bm.M(12.0f));
     }
 }

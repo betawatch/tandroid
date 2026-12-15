@@ -1,46 +1,24 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class y46 extends gw1 {
-    public final /* synthetic */ j56 Yd;
+public final class y46 extends b04 {
+    public final /* synthetic */ k56 z1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y46(j56 j56Var) {
-        super(null);
-        this.Yd = j56Var;
+    public y46(k56 k56Var, Context context, l46 l46Var) {
+        super(l46Var, context, false, false);
+        this.z1 = k56Var;
     }
 
-    @Override // gw1
-    public final boolean U7() {
-        return false;
-    }
-
-    @Override // gw1, r02
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final Activity getParentActivity() {
-        return bm.X(this.Yd.getContext());
-    }
-
-    @Override // gw1, org.telegram.ui.ActionBar.e
-    public final yxb getResourceProvider() {
-        return this.Yd.r1;
-    }
-
-    @Override // gw1, r02
-    public final TLRPC.User h() {
-        return dlc.h(this.currentAccount).f();
-    }
-
-    @Override // gw1, org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        return false;
+    @Override // b04
+    public final boolean z0(Integer num) {
+        if (num.intValue() != 6) {
+            return num.intValue() == 2;
+        }
+        td1 td1Var = this.z1.A1;
+        return td1Var != null && td1Var.c();
     }
 }

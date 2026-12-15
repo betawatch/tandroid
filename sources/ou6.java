@@ -1,357 +1,205 @@
 // default package
 
-import android.app.DownloadManager;
-import android.content.ContentValues;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
-import android.os.SystemClock;
-import android.provider.MediaStore;
 import android.text.TextUtils;
-import android.webkit.MimeTypeMap;
 import java.io.File;
-import java.io.FileDescriptor;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.OutputStream;
-import java.nio.channels.FileChannel;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.concurrent.CountDownLatch;
 import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class ou6 implements nv7 {
-    public k5 a;
-    public de b;
-    public ArrayList c;
-    public HashMap d;
-    public float e;
-    public boolean f;
-    public boolean h;
-    public int n;
-    public CountDownLatch r;
-    public sl7 s;
-    public boolean w;
+public final /* synthetic */ class ou6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pu6 b;
 
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0177 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:60:? A[Catch: all -> 0x0180, SYNTHETIC, TRY_LEAVE, TryCatch #0 {all -> 0x0180, blocks: (B:59:0x017f, B:58:0x017c, B:96:0x0145, B:115:0x0151, B:54:0x0177), top: B:6:0x0015, inners: #13 }] */
-    /* JADX WARN: Removed duplicated region for block: B:79:0x0161 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:86:? A[Catch: all -> 0x016a, SYNTHETIC, TRY_LEAVE, TryCatch #4 {all -> 0x016a, blocks: (B:85:0x0169, B:84:0x0166, B:95:0x0142, B:114:0x014e, B:80:0x0161), top: B:12:0x001d, inners: #2 }] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(File file, File file2, String str) {
-        File file3;
+    public /* synthetic */ ou6(pu6 pu6Var, byte b) {
+        this.a = b;
+        this.b = pu6Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
         boolean z;
-        FileInputStream fileInputStream;
-        FileInputStream fileInputStream2;
-        Throwable th;
-        FileChannel channel;
-        Throwable th2;
-        String str2;
-        if (bm.J1(Uri.fromFile(file), 0)) {
-            return;
-        }
-        try {
-            try {
-                fileInputStream = new FileInputStream(file);
-                try {
-                    try {
-                        channel = fileInputStream.getChannel();
-                    } catch (Throwable th3) {
-                        th = th3;
-                        th = th;
-                        try {
-                            fileInputStream2.close();
-                            throw th;
-                        } catch (Throwable th4) {
-                            th.addSuppressed(th4);
-                            throw th;
-                        }
-                    }
-                } catch (Throwable th5) {
-                    th = th5;
-                    file3 = file2;
-                    fileInputStream2 = fileInputStream;
-                    th = th;
-                    fileInputStream2.close();
-                    throw th;
+        File file;
+        File file2;
+        byte b = this.a;
+        byte b2 = 0;
+        pu6 pu6Var = this.b;
+        switch (b) {
+            case 0:
+                pu6Var.s.a(pu6Var.n);
+                break;
+            case 1:
+                if (!pu6Var.h) {
+                    pu6Var.b.show();
+                    break;
                 }
-            } catch (Exception e) {
-                e = e;
-                file3 = file2;
-                z = true;
-                bg4.g(e, z);
-                file3.delete();
-                return;
-            }
-        } catch (Exception e2) {
-            e = e2;
-            z = true;
-            bg4.g(e, z);
-            file3.delete();
-            return;
-        }
-        try {
-            file3 = file2;
-            try {
+                break;
+            case 2:
+                boolean z2 = pu6Var.w;
+                k5 k5Var = pu6Var.a;
+                ArrayList arrayList = pu6Var.c;
                 try {
-                    FileChannel channel2 = new FileOutputStream(file3).getChannel();
+                    byte b3 = 8;
                     try {
-                        long size = channel.size();
-                        try {
-                            if (bm.J1(null, ((Integer) FileDescriptor.class.getDeclaredMethod("getInt$", null).invoke(fileInputStream.getFD(), null)).intValue())) {
-                                if (this.b != null) {
-                                    bm.f3(new nu6(this, (byte) 3));
-                                }
-                                if (channel2 != null) {
-                                    try {
-                                        channel2.close();
-                                    } catch (Throwable th6) {
-                                        th2 = th6;
-                                        fileInputStream2 = fileInputStream;
-                                        if (channel == null) {
+                        if (Build.VERSION.SDK_INT >= 29) {
+                            int size = arrayList.size();
+                            for (int i = 0; i < size; i++) {
+                                bb7 bb7Var = (bb7) arrayList.get(i);
+                                if (!pu6Var.b(bb7Var)) {
+                                    String str = bb7Var.k.attachPath;
+                                    TLRPC.Document F0 = bb7Var.F0();
+                                    TLRPC.Document document = bb7Var.g3;
+                                    if (document != null) {
+                                        str = null;
+                                        F0 = document;
+                                    }
+                                    String C = xf4.C(F0);
+                                    if (str != null && str.length() > 0 && !new File(str).exists()) {
+                                        str = null;
+                                    }
+                                    if (TextUtils.isEmpty(str)) {
+                                        xf4.H(k5Var.a);
+                                        TLRPC.MessageMedia n1 = bb7.n1(bb7Var);
+                                        TLRPC.Document document2 = bb7Var.g3;
+                                        if (document2 != null) {
+                                            file2 = xf4.L(document2, null, false, true);
+                                        } else {
+                                            File O = xf4.O(bb7Var.k, false, true);
+                                            if (n1 instanceof TLRPC.TL_messageMediaDocument) {
+                                                TLRPC.TL_messageMediaDocument tL_messageMediaDocument = (TLRPC.TL_messageMediaDocument) n1;
+                                                if (!tL_messageMediaDocument.alt_documents.isEmpty()) {
+                                                    file2 = xf4.L(tL_messageMediaDocument.alt_documents.get(0), null, false, true);
+                                                }
+                                            }
+                                            file2 = O;
+                                        }
+                                        str = file2.toString();
+                                    }
+                                    File file3 = new File(str);
+                                    if (!file3.exists()) {
+                                        pu6Var.r = new CountDownLatch(1);
+                                        bm.f3(new oo6(pu6Var, bb7Var, b3));
+                                        pu6Var.r.await();
+                                    }
+                                    if (!pu6Var.f) {
+                                        if (!file3.exists()) {
+                                            xf4.H(k5Var.a);
+                                            file3 = xf4.L(bb7Var.k, null, true, true);
+                                            StringBuilder sb = new StringBuilder();
+                                            sb.append("saving file: correcting path from ");
+                                            sb.append(str);
+                                            sb.append(" to ");
+                                            sb.append(file3 == null ? null : file3.getAbsolutePath());
+                                            cg4.b(sb.toString());
+                                        }
+                                        if (file3 != null && file3.exists()) {
+                                            MediaController.c0(z2 ? 3 : 2, file3, C);
+                                            pu6Var.n++;
                                         }
                                     }
                                 }
-                                try {
-                                    channel.close();
-                                    try {
-                                        fileInputStream.close();
-                                        return;
-                                    } catch (Exception e3) {
-                                        e = e3;
-                                        z = true;
-                                        bg4.g(e, z);
-                                        file3.delete();
-                                        return;
+                            }
+                        } else {
+                            File externalStoragePublicDirectory = z2 ? Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC) : Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+                            externalStoragePublicDirectory.mkdir();
+                            int size2 = arrayList.size();
+                            for (int i2 = 0; i2 < size2; i2++) {
+                                bb7 bb7Var2 = (bb7) arrayList.get(i2);
+                                if (!pu6Var.b(bb7Var2)) {
+                                    TLRPC.Document F02 = bb7Var2.F0();
+                                    TLRPC.Document document3 = bb7Var2.g3;
+                                    if (document3 != null) {
+                                        F02 = document3;
                                     }
-                                } catch (Throwable th7) {
-                                    th = th7;
-                                    fileInputStream2 = fileInputStream;
-                                    fileInputStream2.close();
-                                    throw th;
-                                }
-                            }
-                        } catch (Throwable th8) {
-                            bg4.g(th8, true);
-                        }
-                        long j = 0;
-                        long j2 = 0;
-                        while (j < size) {
-                            if (this.f) {
-                                break;
-                            }
-                            fileInputStream2 = fileInputStream;
-                            try {
-                                channel2.transferFrom(channel, j, Math.min(4096L, size - j));
-                                long j3 = 4096 + j;
-                                if (j3 >= size || j2 <= SystemClock.elapsedRealtime() - 500) {
-                                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                                    bm.f3(new mu6(this, (int) ((((100.0f / this.c.size()) * j) / size) + this.e), (byte) 1));
-                                    j2 = elapsedRealtime;
-                                }
-                                j = j3;
-                                fileInputStream = fileInputStream2;
-                            } catch (Throwable th9) {
-                                th = th9;
-                                Throwable th10 = th;
-                                if (channel2 != null) {
-                                    throw th10;
-                                }
-                                try {
-                                    channel2.close();
-                                    throw th10;
-                                } catch (Throwable th11) {
-                                    th10.addSuppressed(th11);
-                                    throw th10;
-                                }
-                            }
-                        }
-                        fileInputStream2 = fileInputStream;
-                        if (this.f) {
-                            if (channel2 != null) {
-                                channel2.close();
-                            }
-                            channel.close();
-                            fileInputStream2.close();
-                            file3.delete();
-                            return;
-                        }
-                        if (this.w) {
-                            bm.d(file3);
-                        } else {
-                            DownloadManager downloadManager = (DownloadManager) a.b.getSystemService("download");
-                            if (TextUtils.isEmpty(str)) {
-                                MimeTypeMap singleton = MimeTypeMap.getSingleton();
-                                String name = file3.getName();
-                                int lastIndexOf = name.lastIndexOf(46);
-                                if (lastIndexOf != -1) {
-                                    String mimeTypeFromExtension = singleton.getMimeTypeFromExtension(name.substring(lastIndexOf + 1).toLowerCase());
-                                    if (TextUtils.isEmpty(mimeTypeFromExtension)) {
-                                        mimeTypeFromExtension = "text/plain";
+                                    String C2 = xf4.C(F02);
+                                    File file4 = new File(externalStoragePublicDirectory, C2);
+                                    if (file4.exists()) {
+                                        int lastIndexOf = C2.lastIndexOf(46);
+                                        for (int i3 = 0; i3 < 10; i3++) {
+                                            file4 = new File(externalStoragePublicDirectory, lastIndexOf != -1 ? C2.substring(0, lastIndexOf) + "(" + (i3 + 1) + ")" + C2.substring(lastIndexOf) : C2 + "(" + (i3 + 1) + ")");
+                                            if (file4.exists()) {
+                                            }
+                                        }
                                     }
-                                    str2 = mimeTypeFromExtension;
-                                } else {
-                                    str2 = "text/plain";
+                                    if (!file4.exists()) {
+                                        file4.createNewFile();
+                                    }
+                                    String str2 = bb7Var2.k.attachPath;
+                                    if (bb7Var2.g3 != null) {
+                                        str2 = null;
+                                    }
+                                    if (str2 != null && str2.length() > 0 && !new File(str2).exists()) {
+                                        str2 = null;
+                                    }
+                                    if (bb7Var2.g3 != null) {
+                                        xf4.H(k5Var.a);
+                                        file = xf4.L(bb7Var2.g3, null, false, true);
+                                    } else {
+                                        if (str2 == null || str2.length() == 0) {
+                                            xf4.H(k5Var.a);
+                                            str2 = xf4.O(bb7Var2.k, false, true).toString();
+                                        }
+                                        file = new File(str2);
+                                    }
+                                    if (!file.exists()) {
+                                        pu6Var.r = new CountDownLatch(1);
+                                        bm.f3(new oo6((Object) pu6Var, (Object) bb7Var2, (byte) 8));
+                                        pu6Var.r.await();
+                                    }
+                                    if (file.exists()) {
+                                        pu6Var.a(file, file4, bb7Var2.u1());
+                                        pu6Var.n++;
+                                    }
                                 }
-                            } else {
-                                str2 = str;
-                            }
-                            downloadManager.addCompletedDownload(file3.getName(), file3.getName(), false, str2, file3.getAbsolutePath(), file3.length(), true);
-                        }
-                        float size2 = (100.0f / this.c.size()) + this.e;
-                        this.e = size2;
-                        bm.f3(new mu6(this, (int) size2, (byte) 2));
-                        if (channel2 != null) {
-                            channel2.close();
-                        }
-                        channel.close();
-                        fileInputStream2.close();
-                    } catch (Throwable th12) {
-                        th = th12;
-                        fileInputStream2 = fileInputStream;
-                        Throwable th102 = th;
-                        if (channel2 != null) {
-                        }
-                    }
-                } catch (Throwable th13) {
-                    th = th13;
-                    th2 = th;
-                    if (channel == null) {
-                        throw th2;
-                    }
-                    try {
-                        channel.close();
-                        throw th2;
-                    } catch (Throwable th14) {
-                        th2.addSuppressed(th14);
-                        throw th2;
-                    }
-                }
-            } catch (Throwable th15) {
-                th = th15;
-                fileInputStream2 = fileInputStream;
-                th2 = th;
-                if (channel == null) {
-                }
-            }
-        } catch (Throwable th16) {
-            th = th16;
-            file3 = file2;
-        }
-    }
-
-    /* JADX WARN: Type inference failed for: r2v18 */
-    /* JADX WARN: Type inference failed for: r2v2 */
-    /* JADX WARN: Type inference failed for: r2v3, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r6v0 */
-    /* JADX WARN: Type inference failed for: r6v1, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r6v5 */
-    public final boolean b(ab7 ab7Var) {
-        TLRPC.MessageMedia o1;
-        TLRPC.Photo photo;
-        TLRPC.PhotoSize x;
-        boolean z = false;
-        if (!ab7Var.F3() || (o1 = ab7.o1(ab7Var.k)) == null || (photo = o1.photo) == null || o1.document == null || (x = wf4.x(photo.sizes, bm.a1(true), false, null, true)) == null) {
-            return false;
-        }
-        wf4.H(this.a.a);
-        File L = wf4.L(x, null, false, true);
-        File L2 = wf4.L(o1.document, null, false, true);
-        ?? r2 = (L == null || !L.exists()) ? 1 : 0;
-        ?? r6 = (L2 == null || !L2.exists()) ? 1 : 0;
-        int i = r2 + r6;
-        if (i > 0) {
-            this.r = new CountDownLatch(i);
-            bm.f3(new jx6(this, (boolean) r2, x, ab7Var, o1.photo, (boolean) r6, o1.document));
-            this.r.await();
-        }
-        if (!this.f) {
-            if (L == null || !L.exists()) {
-                L = wf4.L(x, null, true, true);
-            }
-            if (L2 == null || !L2.exists()) {
-                L2 = wf4.L(o1.document, null, true, true);
-            }
-            if (L != null && L.exists() && L2 != null && L2.exists()) {
-                String E = wf4.E(L);
-                if (TextUtils.isEmpty(E)) {
-                    E = "jpg";
-                }
-                String mimeTypeFromExtension = MimeTypeMap.getSingleton().getMimeTypeFromExtension(E.toLowerCase());
-                if (TextUtils.isEmpty(mimeTypeFromExtension)) {
-                    mimeTypeFromExtension = "image/jpeg";
-                }
-                String q0 = bm.q0(0, E);
-                if (Build.VERSION.SDK_INT >= 29) {
-                    ContentValues contentValues = new ContentValues();
-                    Uri contentUri = MediaStore.Downloads.getContentUri("external_primary");
-                    contentValues.put("relative_path", new File(Environment.DIRECTORY_DOWNLOADS, "Telegram") + File.separator);
-                    contentValues.put("_display_name", q0);
-                    contentValues.put("mime_type", mimeTypeFromExtension);
-                    Uri insert = a.b.getContentResolver().insert(contentUri, contentValues);
-                    if (insert != null) {
-                        OutputStream openOutputStream = a.b.getContentResolver().openOutputStream(insert);
-                        if (openOutputStream != null) {
-                            try {
-                                MediaController.G0(L, L2, openOutputStream, null);
-                                z = !this.f;
-                                openOutputStream.close();
-                            } finally {
                             }
                         }
-                        if (z) {
-                            this.n++;
-                        } else {
-                            try {
-                                a.b.getContentResolver().delete(insert, null, null);
-                            } catch (Exception unused) {
-                            }
+                        if (pu6Var.d.isEmpty()) {
+                            bm.f3(new ou6(pu6Var, (byte) 4));
+                            break;
                         }
+                    } catch (Exception e) {
+                        e = e;
+                        z = true;
+                        cg4.g(e, z);
+                        return;
                     }
-                } else {
-                    File file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Telegram");
-                    file.mkdirs();
-                    File file2 = new File(file, q0);
-                    if (!file2.exists()) {
-                        file2.createNewFile();
-                    }
-                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                    try {
-                        MediaController.G0(L, L2, fileOutputStream, null);
-                        fileOutputStream.close();
-                        if (this.f) {
-                            file2.delete();
-                        } else {
-                            ((DownloadManager) a.b.getSystemService("download")).addCompletedDownload(file2.getName(), file2.getName(), false, mimeTypeFromExtension, file2.getAbsolutePath(), file2.length(), true);
-                            this.n++;
-                        }
-                    } finally {
-                    }
+                } catch (Exception e2) {
+                    e = e2;
+                    z = true;
                 }
-                float size = (100.0f / this.c.size()) + this.e;
-                this.e = size;
-                bm.f3(new mu6(this, (int) size, (byte) 3));
-                return true;
-            }
-        }
-        return true;
-    }
-
-    @Override // nv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        HashMap hashMap = this.d;
-        if (i == rv7.a2 || i == rv7.b2) {
-            if (hashMap.remove((String) objArr[0]) != null) {
-                this.r.countDown();
-            }
-        } else if (i == rv7.Z1 && hashMap.containsKey((String) objArr[0])) {
-            bm.f3(new mu6(this, (int) o40.B(((Long) objArr[1]).longValue() / ((Long) objArr[2]).longValue(), this.c.size(), 100.0f, this.e), (byte) 0));
+                break;
+            case 3:
+                try {
+                    pu6Var.b.dismiss();
+                    break;
+                } catch (Exception e3) {
+                    cg4.g(e3, true);
+                    return;
+                }
+            default:
+                de deVar = pu6Var.b;
+                k5 k5Var2 = pu6Var.a;
+                try {
+                    if (deVar.isShowing()) {
+                        deVar.dismiss();
+                    } else {
+                        pu6Var.h = true;
+                    }
+                    if (pu6Var.s != null) {
+                        bm.f3(new ou6(pu6Var, b2));
+                    }
+                } catch (Exception e4) {
+                    cg4.g(e4, true);
+                }
+                int i4 = k5Var2.a;
+                sv7.f(i4).n(pu6Var, sv7.a2);
+                sv7.f(i4).n(pu6Var, sv7.Z1);
+                sv7.f(i4).n(pu6Var, sv7.b2);
+                break;
         }
     }
 }

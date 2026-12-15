@@ -1,47 +1,35 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class aib implements bib, k6d {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ File b;
-
-    public /* synthetic */ aib(File file, byte b) {
-        this.a = b;
-        this.b = file;
+public abstract class aib {
+    public static void a(TL_stories.StoryItem storyItem, NativeByteBuffer nativeByteBuffer) {
+        if (nativeByteBuffer == null) {
+            return;
+        }
+        int readInt32 = nativeByteBuffer.readInt32(true);
+        if (readInt32 == 1) {
+            new zhb(storyItem).readParams(nativeByteBuffer, true);
+        } else {
+            lm4.j(qs9.j(readInt32, "(story) can't read params version = "));
+        }
     }
 
-    @Override // k6d
-    public final InputStream a() {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 3:
-                if (file.exists()) {
-                    break;
-                }
-                break;
-            case 4:
-                if (file.exists()) {
-                    break;
-                }
-                break;
+    public static NativeByteBuffer b(TL_stories.StoryItem storyItem) {
+        if (storyItem.detectedLng == null && storyItem.translatedLng == null && !storyItem.translated && storyItem.translatedText == null) {
+            return null;
         }
-        return new FileInputStream(file);
-    }
-
-    @Override // bib
-    public final Bitmap g(BitmapFactory.Options options) {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
+        zhb zhbVar = new zhb(storyItem);
+        try {
+            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(zhbVar.getObjectSize());
+            zhbVar.serializeToStream(nativeByteBuffer);
+            return nativeByteBuffer;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
         }
-        return BitmapFactory.decodeFile(file.getPath(), options);
     }
 }

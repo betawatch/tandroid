@@ -1,44 +1,64 @@
 // default package
 
-import android.content.DialogInterface;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s46 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class s46 implements qv3 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ nwa c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ FrameLayout b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ s46(nwa nwaVar, Object obj, int i, byte b) {
+    public /* synthetic */ s46(FrameLayout frameLayout, boolean z, byte b) {
         this.a = b;
-        this.c = nwaVar;
-        this.d = obj;
-        this.b = i;
+        this.b = frameLayout;
+        this.c = z;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // qv3
+    public final void a(nza nzaVar, boolean z, float f, float f2) {
         byte b = this.a;
-        int i = this.b;
-        Object obj = this.d;
-        nwa nwaVar = this.c;
+        boolean z2 = this.c;
+        FrameLayout frameLayout = this.b;
         switch (b) {
             case 0:
-                j56 j56Var = (j56) nwaVar;
-                if (j56Var.B1 == ((x46) obj)) {
-                    j56Var.B1 = null;
+                k56 k56Var = (k56) frameLayout;
+                m48 m48Var = k56Var.W0;
+                if (nzaVar == k56Var.g1) {
+                    k56Var.g1 = null;
+                    if (!z2) {
+                        m48Var.setVisibility(8);
+                    }
+                    m48Var.setMaskProvider(null);
+                    break;
                 }
-                j56Var.k0(false);
-                j56Var.y0(i);
+                break;
+            case 1:
+                k56 k56Var2 = (k56) frameLayout;
+                f56 f56Var = k56Var2.h1;
+                if (nzaVar == k56Var2.n1) {
+                    k56Var2.n1 = null;
+                    if (!z2) {
+                        f56Var.setVisibility(8);
+                        rf8.e(k56Var2.q1).g();
+                        f56Var.getAdapter().f();
+                        break;
+                    }
+                }
                 break;
             default:
-                r58 r58Var = (r58) nwaVar;
-                r58Var.P1 = null;
-                if (((boolean[]) obj)[0]) {
-                    r58Var.s0(false);
+                h87 h87Var = (h87) frameLayout;
+                if (!z) {
+                    h87Var.M = null;
+                    h87Var.setVisibility(z2 ? 8 : 0);
+                    if (h87Var.P && z2) {
+                        h87Var.P = false;
+                        h87Var.b.setLayoutManager(h87Var.getNeededLayoutManager());
+                        h87Var.K = true;
+                        h87Var.o(true);
+                        break;
+                    }
                 }
-                r58Var.L0(i);
                 break;
         }
     }

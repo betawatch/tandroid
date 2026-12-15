@@ -1,53 +1,43 @@
 // default package
 
-import android.content.Intent;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.LinearLayout;
 import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoIPServiceState;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class uuc implements n4 {
-    public final /* synthetic */ wuc a;
+public final class uuc extends LinearLayout {
+    public final /* synthetic */ yuc a;
 
-    public uuc(wuc wucVar) {
-        this.a = wucVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uuc(yuc yucVar, Activity activity) {
+        super(activity);
+        this.a = yucVar;
     }
 
-    public final void a() {
-        wuc wucVar = this.a;
-        if (wucVar.p0 != 17) {
-            if (wucVar.b.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
-                wucVar.b.requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 101);
-                return;
-            } else {
-                if (VoIPService.getSharedState() != null) {
-                    wucVar.i(new roc(this, (byte) 14));
-                    return;
-                }
-                return;
-            }
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        VoIPServiceState sharedState = VoIPService.getSharedState();
+        CharSequence text = this.a.F.getText();
+        if (sharedState == null || TextUtils.isEmpty(text)) {
+            return;
         }
-        Intent intent = new Intent(wucVar.b, (Class<?>) VoIPService.class);
-        intent.putExtra("user_id", wucVar.d.id);
-        intent.putExtra("is_outgoing", true);
-        intent.putExtra("start_incall_activity", false);
-        intent.putExtra("video_call", wucVar.U0);
-        intent.putExtra("can_video_call", wucVar.U0);
-        intent.putExtra("account", wucVar.a);
-        try {
-            wucVar.b.startService(intent);
-        } catch (Throwable th) {
-            bg4.g(th, true);
-        }
-    }
-
-    public final void b() {
-        wuc wucVar = this.a;
-        if (wucVar.p0 == 17) {
-            wucVar.u0.b();
-        } else if (VoIPService.getSharedState() != null) {
-            VoIPService.getSharedState().declineIncomingCall();
+        StringBuilder sb = new StringBuilder(text);
+        sb.append(", ");
+        if (sharedState.getPrivateCall() == null || !sharedState.getPrivateCall().video) {
+            sb.append(ii6.M0(2131742854, null));
         } else {
-            wucVar.u0.b();
+            sb.append(ii6.M0(2131742851, null));
         }
+        long callDuration = sharedState.getCallDuration();
+        if (callDuration > 0) {
+            sb.append(", ");
+            sb.append(ii6.z((int) (callDuration / 1000)));
+        }
+        accessibilityNodeInfo.setText(sb);
     }
 }

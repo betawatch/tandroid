@@ -8,9 +8,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.json.TLJsonParser;
 import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vb implements ymc {
+public final /* synthetic */ class vb implements anc {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ vb(byte b) {
@@ -25,7 +25,7 @@ public final /* synthetic */ class vb implements ymc {
     
         if (v11.h(r4) != false) goto L46;
      */
-    @Override // ymc
+    @Override // anc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -34,15 +34,15 @@ public final /* synthetic */ class vb implements ymc {
             case 0:
                 return String.format(Locale.US, "%.1f%%", Float.valueOf(((Integer) obj).intValue() / 10.0f));
             case 1:
-                return hi6.G(((Integer) obj).intValue(), "Hours", new Object[0]);
+                return ii6.G(((Integer) obj).intValue(), "Hours", new Object[0]);
             case 2:
-                return hi6.G(((Integer) obj).intValue(), "Minutes", new Object[0]);
+                return ii6.G(((Integer) obj).intValue(), "Minutes", new Object[0]);
             case 3:
-                ab7 ab7Var = (ab7) obj;
-                return Boolean.valueOf((ab7Var == null || ab7Var.S0() == null) ? false : true);
+                bb7 bb7Var = (bb7) obj;
+                return Boolean.valueOf((bb7Var == null || bb7Var.S0() == null) ? false : true);
             case 4:
-                ab7 ab7Var2 = (ab7) obj;
-                return Boolean.valueOf((ab7Var2 == null || ab7Var2.N0() == null) ? false : true);
+                bb7 bb7Var2 = (bb7) obj;
+                return Boolean.valueOf((bb7Var2 == null || bb7Var2.N0() == null) ? false : true);
             case 5:
                 TL_wallet.exportSecretPhrase exportsecretphrase = new TL_wallet.exportSecretPhrase();
                 exportsecretphrase.password = (TLRPC.InputCheckPasswordSRP) obj;
@@ -68,7 +68,7 @@ public final /* synthetic */ class vb implements ymc {
                 return Boolean.valueOf(r1);
             case 9:
                 String str2 = (String) obj;
-                f73 f73Var = m89.A0;
+                f73 f73Var = n89.A0;
                 if (!TextUtils.isEmpty(str2)) {
                     if (!str2.startsWith("tg:")) {
                         break;
@@ -79,17 +79,17 @@ public final /* synthetic */ class vb implements ymc {
                 return Boolean.valueOf(r1);
             case 10:
                 View view = (View) obj;
-                return Boolean.valueOf(((view instanceof mvb) || (view instanceof zla) || (view instanceof el4) || (view instanceof ub5) || (view instanceof xn2) || Objects.equals(view.getTag(), -33024)) ? false : true);
+                return Boolean.valueOf(((view instanceof ovb) || (view instanceof ama) || (view instanceof fl4) || (view instanceof vb5) || (view instanceof xn2) || Objects.equals(view.getTag(), -33024)) ? false : true);
             case 11:
                 return TLRPC.TL_textWithEntities.TLJsonDeserialize((TLJsonParser) obj);
             case 12:
                 return TLRPC.MessageEntity.TLJsonDeserialize((TLJsonParser) obj);
             case 13:
-                return Boolean.valueOf(rjc.K(((Integer) obj).intValue()));
+                return Boolean.valueOf(tjc.K(((Integer) obj).intValue()));
             case 14:
-                return Boolean.valueOf(i1d.y0(i1d.o1((String) obj)));
+                return Boolean.valueOf(k1d.y0(k1d.o1((String) obj)));
             default:
-                return Boolean.valueOf(b5d.m0((String) obj) != null);
+                return Boolean.valueOf(d5d.m0((String) obj) != null);
         }
     }
 }

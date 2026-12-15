@@ -1,130 +1,52 @@
 // default package
 
-import android.content.Context;
 import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class yy8 extends dg9 implements hgb {
-    public final /* synthetic */ ProfileActivity g3;
-    public VelocityTracker h3;
-    public final /* synthetic */ ProfileActivity i3;
+public final class yy8 implements q7, i80 {
+    public final /* synthetic */ ProfileActivity a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yy8(ProfileActivity profileActivity, Context context, yxb yxbVar) {
-        super(context, yxbVar);
-        this.i3 = profileActivity;
-        this.g3 = profileActivity;
+    public /* synthetic */ yy8(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
-    @Override // dg9
-    public final boolean L0(View view) {
-        return view != this.i3.O;
-    }
-
-    @Override // dg9
-    public final boolean N0(View view, float f, float f2) {
-        return !(view instanceof t1);
-    }
-
-    @Override // hgb
-    public final void b(int[] iArr) {
-        a aVar;
-        aVar = ((e) this.g3).actionBar;
-        iArr[0] = aVar.getMeasuredHeight();
-        iArr[1] = getMeasuredHeight() - getPaddingBottom();
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        View view = this.i3.fragmentView;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        wy8 wy8Var = this.i3.O;
-        if (wy8Var == null || !wy8Var.r0()) {
-            return super.onInterceptTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
+    @Override // q7
+    public final void B() {
         RectF rectF = ProfileActivity.s7;
-        this.i3.U3();
+        k3a.d(new gr8(this.a, (byte) 5));
     }
 
-    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        VelocityTracker velocityTracker;
-        View m;
-        a aVar;
-        int e2;
-        int action = motionEvent.getAction();
-        ProfileActivity profileActivity = this.i3;
-        if (action == 0) {
-            VelocityTracker velocityTracker2 = this.h3;
-            if (velocityTracker2 == null) {
-                this.h3 = VelocityTracker.obtain();
-            } else {
-                velocityTracker2.clear();
-            }
-            this.h3.addMovement(motionEvent);
-        } else if (action == 2) {
-            VelocityTracker velocityTracker3 = this.h3;
-            if (velocityTracker3 != null) {
-                velocityTracker3.addMovement(motionEvent);
-                this.h3.computeCurrentVelocity(1000);
-                profileActivity.j2 = this.h3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
-            }
-        } else if ((action == 1 || action == 3) && (velocityTracker = this.h3) != null) {
-            if (action == 1) {
-                velocityTracker.addMovement(motionEvent);
-                this.h3.computeCurrentVelocity(1000);
-                profileActivity.j2 = this.h3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
-            }
-            this.h3.recycle();
-            this.h3 = null;
-        }
-        boolean onTouchEvent = super.onTouchEvent(motionEvent);
-        if (action == 2) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight();
-            aVar = ((e) profileActivity).actionBar;
-            int i = currentActionBarHeight + (aVar.getOccupyStatusBar() ? bm.m : 0);
-            if (!profileActivity.o2 || profileActivity.J0) {
-                i = profileActivity.a.getMeasuredWidth();
-                e2 = profileActivity.e2();
-            } else {
-                e2 = profileActivity.o2();
-            }
-            if (profileActivity.Q1 >= (e2 + i) - 1.0f) {
-                profileActivity.l3(true);
-                onTouchEvent = false;
-            }
-        }
-        if ((action == 1 || action == 3) && (m = profileActivity.c.m(0)) != null) {
-            if (profileActivity.O1) {
-                profileActivity.O1 = false;
-                profileActivity.a.P0 = true;
-            }
-            profileActivity.L3(m, profileActivity.j2);
-        }
-        return onTouchEvent;
+    @Override // i80
+    public final void dismiss() {
+        this.a.T0.U(null, null);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void w0(View view, View view2) {
+    @Override // i80
+    public final void v(int i, int i2) {
+        RectF rectF = ProfileActivity.s7;
+        ProfileActivity profileActivity = this.a;
+        long a = profileActivity.a();
+        profileActivity.getMessagesController().W4(i, a);
+        if (profileActivity.w2 == null && profileActivity.v2 == null) {
+            return;
+        }
+        UndoView undoView = profileActivity.M;
+        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(a));
+        TLRPC.UserFull userFull = profileActivity.w2;
+        undoView.k(a, i2, X1, Integer.valueOf(userFull != null ? userFull.ttl_period : profileActivity.v2.ttl_period), null, null);
+    }
+
+    @Override // i80
+    public final void w() {
+        this.a.presentFragment(new f80());
+        dismiss();
+    }
+
+    @Override // q7
+    public final void m() {
     }
 }

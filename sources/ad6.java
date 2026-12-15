@@ -1,79 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.ViewConfiguration;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public abstract class ad6 extends vva {
-    public final cd6 O0;
-    public final Paint P0;
-    public gd6 Q0;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class ad6 {
+    public StringBuilder d;
+    public String e;
+    public String f;
+    public char g;
+    public StringBuilder h;
+    public int a = 1;
+    public final StringBuilder b = new StringBuilder();
+    public final ArrayList c = new ArrayList();
+    public boolean i = false;
 
-    public ad6(Context context) {
-        super(context);
-        this.O0 = new cd6(this);
-        this.P0 = new Paint(1);
-    }
-
-    private int getLinkColor() {
-        return hp2.o(getTextColor(), (int) (Color.alpha(getTextColor()) * 0.1175f));
-    }
-
-    @Override // vva, android.view.View
-    public void onDraw(Canvas canvas) {
-        if (isClickable()) {
-            RectF rectF = bm.P;
-            rectF.set(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight());
-            int linkColor = getLinkColor();
-            Paint paint = this.P0;
-            paint.setColor(linkColor);
-            canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint);
+    public final void a() {
+        if (this.i) {
+            String a = u74.a(this.f);
+            StringBuilder sb = this.h;
+            String a2 = sb != null ? u74.a(sb.toString()) : null;
+            String str = this.e;
+            zc6 zc6Var = new zc6();
+            zc6Var.g = str;
+            zc6Var.h = a;
+            zc6Var.i = a2;
+            this.c.add(zc6Var);
+            this.d = null;
+            this.i = false;
+            this.e = null;
+            this.f = null;
+            this.h = null;
         }
-        super.onDraw(canvas);
-        if (isClickable() && this.O0.g(canvas)) {
-            invalidate();
-        }
-    }
-
-    @Override // vva, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!isClickable()) {
-            return super.onTouchEvent(motionEvent);
-        }
-        cd6 cd6Var = this.O0;
-        if (cd6Var != null) {
-            if (motionEvent.getAction() == 0) {
-                gd6 gd6Var = new gd6(null, null, motionEvent.getX(), motionEvent.getY(), 0);
-                gd6Var.d(getLinkColor());
-                this.Q0 = gd6Var;
-                cd6Var.a(gd6Var, null);
-                vc6 b = this.Q0.b();
-                b.e(null, 0, 0.0f, 0.0f);
-                b.addRect(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight(), Path.Direction.CW);
-                bm.g3(new z76(this, gd6Var, (byte) 7), ViewConfiguration.getLongPressTimeout());
-                return true;
-            }
-            if (motionEvent.getAction() == 1) {
-                cd6Var.e(true);
-                if (this.Q0 != null) {
-                    performClick();
-                }
-                this.Q0 = null;
-                return true;
-            }
-            if (motionEvent.getAction() == 3) {
-                cd6Var.e(true);
-                this.Q0 = null;
-                return true;
-            }
-        }
-        return this.Q0 != null || super.onTouchEvent(motionEvent);
     }
 }

@@ -1,31 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class mvf extends ovf {
-    @Override // ovf
-    public final void a(long j, Object obj) {
-        btf btfVar = (btf) ((tuf) wwf.g(obj, j));
-        if (btfVar.a) {
-            btfVar.a = false;
-        }
-    }
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-    @Override // ovf
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class mvf extends qvf {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // qvf
     public final void b(long j, Object obj, Object obj2) {
-        tuf tufVar = (tuf) wwf.g(obj, j);
-        tuf tufVar2 = (tuf) wwf.g(obj2, j);
-        int size = tufVar.size();
-        int size2 = tufVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((btf) tufVar).a) {
-                tufVar = tufVar.zzg(size2 + size);
+        ArrayList arrayList;
+        List list = (List) ywf.g(obj2, j);
+        int size = list.size();
+        List list2 = (List) ywf.g(obj, j);
+        if (list2.isEmpty()) {
+            list2 = list2 instanceof kvf ? new ivf(size) : ((list2 instanceof hwf) && (list2 instanceof vuf)) ? ((vuf) list2).zzg(size) : new ArrayList(size);
+            ywf.i(obj, j, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                ywf.i(obj, j, arrayList2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof wwf) {
+                wwf wwfVar = (wwf) list2;
+                ivf ivfVar = new ivf(wwfVar.size() + size);
+                ivfVar.addAll(ivfVar.b.size(), wwfVar);
+                ywf.i(obj, j, ivfVar);
+                arrayList = ivfVar;
+            } else if ((list2 instanceof hwf) && (list2 instanceof vuf)) {
+                vuf vufVar = (vuf) list2;
+                if (!((dtf) vufVar).a) {
+                    list2 = vufVar.zzg(list2.size() + size);
+                    ywf.i(obj, j, list2);
+                }
             }
-            tufVar.addAll(tufVar2);
+            list2 = arrayList;
         }
-        if (size > 0) {
-            tufVar2 = tufVar;
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
         }
-        wwf.i(obj, j, tufVar2);
+        if (size2 > 0) {
+            list = list2;
+        }
+        ywf.i(obj, j, list);
     }
 }

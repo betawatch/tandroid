@@ -7,7 +7,7 @@ import android.os.SystemClock;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class t72 {
     public long i;
@@ -18,10 +18,10 @@ public final class t72 {
     public float q;
     public float r;
     public float s;
-    public tub u;
+    public vub u;
     public long v;
-    public final z97 x;
-    public final y97 y;
+    public final aa7 x;
+    public final z97 y;
     public final /* synthetic */ u72 z;
     public float a = 0.0f;
     public int b = 0;
@@ -39,10 +39,10 @@ public final class t72 {
 
     public t72(u72 u72Var) {
         this.z = u72Var;
-        yxb yxbVar = u72Var.Q.J;
-        Drawable drawable = yxbVar != null ? yxbVar.getDrawable("drawableMsgOutMedia") : null;
-        this.x = (z97) (drawable == null ? cyb.P0("drawableMsgOutMedia") : drawable);
-        this.y = new y97();
+        ayb aybVar = u72Var.Q.J;
+        Drawable drawable = aybVar != null ? aybVar.getDrawable("drawableMsgOutMedia") : null;
+        this.x = (aa7) (drawable == null ? eyb.P0("drawableMsgOutMedia") : drawable);
+        this.y = new z97();
     }
 
     public final float a() {
@@ -84,11 +84,11 @@ public final class t72 {
             if (i >= size) {
                 break;
             }
-            tu6 tu6Var = (tu6) arrayList2.get(i);
-            sa7 sa7Var = (sa7) hashMap.get(tu6Var);
+            uu6 uu6Var = (uu6) arrayList2.get(i);
+            ta7 ta7Var = (ta7) hashMap.get(uu6Var);
             long j3 = j2;
             int i2 = i;
-            this.i = Math.max(this.i, tu6Var.N);
+            this.i = Math.max(this.i, uu6Var.N);
             int size2 = arrayList.size();
             int i3 = 0;
             while (true) {
@@ -96,7 +96,7 @@ public final class t72 {
                     break;
                 }
                 s72 s72Var2 = (s72) arrayList.get(i3);
-                if (s72Var2.b == tu6Var) {
+                if (s72Var2.b == uu6Var) {
                     s72Var = s72Var2;
                     break;
                 }
@@ -104,11 +104,11 @@ public final class t72 {
             }
             if (s72Var == null) {
                 s72 s72Var3 = new s72(this);
-                s72Var3.f(tu6Var);
-                s72Var3.d(p72Var, sa7Var, z);
+                s72Var3.f(uu6Var);
+                s72Var3.d(p72Var, ta7Var, z);
                 arrayList.add(s72Var3);
             } else {
-                s72Var.d(p72Var, sa7Var, z);
+                s72Var.d(p72Var, ta7Var, z);
             }
             i = i2 + 1;
             j2 = j3;
@@ -122,9 +122,9 @@ public final class t72 {
                 if (s72Var4.k > 0.0f || s72Var4.h + j4 > elapsedRealtime) {
                     s72Var4.d(null, null, z);
                 } else {
-                    bza bzaVar = s72Var4.s;
-                    if (bzaVar != null) {
-                        bzaVar.b(s72Var4.O.z);
+                    cza czaVar = s72Var4.s;
+                    if (czaVar != null) {
+                        czaVar.b(s72Var4.O.z);
                         s72Var4.s = null;
                     }
                     arrayList.remove(i4);

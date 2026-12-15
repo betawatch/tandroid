@@ -1,15 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class zue {
-    public final Long a;
-    public final rwe b;
-    public final Boolean c;
+import java.util.Arrays;
 
-    public /* synthetic */ zue(zxd zxdVar) {
-        this.a = (Long) zxdVar.b;
-        this.b = (rwe) zxdVar.c;
-        this.c = (Boolean) zxdVar.d;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class zue extends kve {
+    public final String a;
+
+    public zue(String str) {
+        this.a = str;
+    }
+
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        kve kveVar = (kve) obj;
+        int zza = kveVar.zza();
+        int c = kve.c((byte) 96);
+        if (c != zza) {
+            return c - kveVar.zza();
+        }
+        String str = ((zue) kveVar).a;
+        int length = str.length();
+        String str2 = this.a;
+        if (str2.length() == length) {
+            return str2.compareTo(str);
+        }
+        return str2.length() - str.length();
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || zue.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((zue) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(kve.c((byte) 96)), this.a});
+    }
+
+    public final String toString() {
+        return o40.l(new StringBuilder("\""), this.a, "\"");
+    }
+
+    @Override // kve
+    public final int zza() {
+        return kve.c((byte) 96);
     }
 }

@@ -6,7 +6,7 @@ import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class pe0 extends Drawable {
     public final Paint a;
@@ -111,10 +111,10 @@ public final class pe0 extends Drawable {
         float f8 = this.e;
         boolean z = this.b;
         if (this.g) {
-            canvas.rotate((f8 * (z ? -180 : rv7.J2)) + 135.0f);
+            canvas.rotate((f8 * (z ? -180 : sv7.J2)) + 135.0f);
             f7 = 1.0f;
         } else {
-            canvas.rotate(f8 * (z ? -225 : rv7.S1));
+            canvas.rotate(f8 * (z ? -225 : sv7.S1));
         }
         float f9 = 1.0f - f7;
         canvas.drawLine(bm.M(bm.U1(-6.75f, -8.0f, f7)), 0.0f, bm.M(8.0f) - ((paint.getStrokeWidth() / 2.0f) * f9), 0.0f, paint);

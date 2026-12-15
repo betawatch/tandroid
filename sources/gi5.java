@@ -1,70 +1,79 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class gi5 extends vva {
-    public float O0;
-    public final /* synthetic */ int P0;
-    public final /* synthetic */ ji5 Q0;
+public final class gi5 extends RadialProgressView {
+    public final /* synthetic */ byte O = 2;
+    public final Paint P;
+    public final /* synthetic */ Object Q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gi5(ji5 ji5Var, Context context, int i) {
-        super(context);
-        this.Q0 = ji5Var;
-        this.P0 = i;
+    public gi5(ki5 ki5Var, Context context) {
+        super(context, null);
+        this.Q = ki5Var;
+        Paint paint = new Paint(1);
+        this.P = paint;
+        paint.setColor(1426063360);
     }
 
-    @Override // android.view.View
-    public final float getAlpha() {
-        return this.O0;
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        this.O0 = f;
-        ji5 ji5Var = this.Q0;
-        vva[] vvaVarArr = ji5Var.d;
-        if (this.P0 != 4) {
-            super.setAlpha((1.0f - vvaVarArr[4].getFullAlpha()) * f);
-            return;
-        }
-        float fullAlpha = vvaVarArr[4].getFullAlpha();
-        if (ji5Var.c()) {
-            float f2 = ji5Var.f0;
-            if (f2 > 0.0f) {
-                super.setAlpha(1.0f - f2);
-                return;
-            }
-        }
-        if (fullAlpha > 0.0f) {
-            super.setAlpha(Math.max(f, fullAlpha));
-        } else {
-            super.setAlpha(f);
-        }
-    }
-
-    @Override // vva
-    public final void setFullAlpha(float f) {
-        super.setFullAlpha(f);
-        int i = 0;
-        while (true) {
-            vva[] vvaVarArr = this.Q0.d;
-            if (i >= vvaVarArr.length) {
-                return;
-            }
-            vva vvaVar = vvaVarArr[i];
-            vvaVar.setAlpha(vvaVar.getAlpha());
-            i++;
+    @Override // org.telegram.ui.Components.RadialProgressView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.O;
+        Object obj = this.Q;
+        Paint paint = this.P;
+        switch (b) {
+            case 0:
+                ki5 ki5Var = (ki5) obj;
+                mf0 mf0Var = ki5Var.b;
+                if (mf0Var.getImageReceiver().E() && mf0Var.getAlpha() > 0.0f) {
+                    paint.setAlpha((int) (mf0Var.getAlpha() * mf0Var.getImageReceiver().i1 * 85.0f));
+                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
+                }
+                ki5Var.y.setProgressColor(hp2.o(-1, (int) (mf0Var.getAlpha() * mf0Var.getImageReceiver().i1 * 255.0f)));
+                super.onDraw(canvas);
+                break;
+            case 1:
+                ProfileActivity profileActivity = (ProfileActivity) obj;
+                iz8 iz8Var = profileActivity.f0;
+                if (iz8Var != null && iz8Var.getImageReceiver().E()) {
+                    paint.setAlpha((int) (profileActivity.f0.getImageReceiver().i1 * 85.0f));
+                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
+                }
+                super.onDraw(canvas);
+                break;
+            default:
+                ala alaVar = (ala) obj;
+                mf0 mf0Var2 = alaVar.H;
+                if (mf0Var2 != null && mf0Var2.getImageReceiver().E()) {
+                    paint.setAlpha((int) (alaVar.H.getImageReceiver().i1 * 85.0f));
+                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
+                }
+                super.onDraw(canvas);
+                break;
         }
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (this.P0 == 4 && getFullAlpha() > 0.0f) {
-            f = 0.0f;
-        }
-        super.setTranslationY(f);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gi5(ala alaVar, Context context) {
+        super(context, null);
+        this.Q = alaVar;
+        Paint paint = new Paint(1);
+        this.P = paint;
+        paint.setColor(1426063360);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gi5(ProfileActivity profileActivity, Context context) {
+        super(context, null);
+        this.Q = profileActivity;
+        Paint paint = new Paint(1);
+        this.P = paint;
+        paint.setColor(1426063360);
     }
 }

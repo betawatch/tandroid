@@ -1,45 +1,65 @@
 // default package
 
-import android.view.View;
+import android.view.ViewGroup;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ma6 implements vd, tf9 {
+public final /* synthetic */ class ma6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bb6 b;
+    public final /* synthetic */ cb6 b;
 
-    public /* synthetic */ ma6(bb6 bb6Var, byte b) {
+    public /* synthetic */ ma6(cb6 cb6Var, byte b) {
         this.a = b;
-        this.b = bb6Var;
+        this.b = cb6Var;
     }
 
-    @Override // tf9
-    public final boolean c(int i, View view) {
-        bb6 bb6Var = this.b;
-        bb6Var.j1.getOnItemClickListener().c(i, view);
-        if (bb6Var.Y1 != 19) {
-            try {
-                view.performHapticFeedback(0);
-            } catch (Exception unused) {
-            }
-        }
-        return false;
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        bb6 bb6Var = this.b;
+        cb6 cb6Var = this.b;
         switch (b) {
             case 0:
-                bb6Var.B2.presentFragment(new PremiumPreviewFragment(0, null));
-                bb6Var.dismiss();
-                deVar.dismiss();
+                if (LaunchActivity.Q() != null) {
+                    kh0 kh0Var = new kh0();
+                    kh0Var.a = true;
+                    cb6Var.B2.showAsSheet(new PremiumPreviewFragment(0, "noncontacts"), kh0Var);
+                    break;
+                }
+                break;
+            case 1:
+                cb6Var.o2.h(cb6Var.S1, false);
+                cb6Var.f1();
+                break;
+            case 2:
+                HashSet hashSet = cb6Var.p2;
+                m41 Y = m41.Y();
+                if (Y != null) {
+                    o40.w(hashSet.size() == 1 ? ii6.a0(null, null, 2131748864, by2.p((TLRPC.User) hashSet.iterator().next())) : ii6.G(hashSet.size(), "InviteLinkSent", Integer.valueOf(hashSet.size())), Y, R.raw.voip_invite, 36);
+                    break;
+                }
+                break;
+            case 3:
+                o61 o61Var = cb6Var.J2;
+                TLRPC.ChatFull N0 = mj7.s1(cb6Var.a).N0(-cb6Var.R1);
+                o61Var.c(Math.max(N0.boosts_unrestrict - N0.boosts_applied, 0), false);
                 break;
             default:
-                deVar.dismiss();
-                bb6Var.U0();
+                if (bf2.N(cb6Var.Z0())) {
+                    if (cb6Var.v2.getParent() != null) {
+                        ((ViewGroup) cb6Var.v2.getParent()).removeView(cb6Var.v2);
+                    }
+                    wb wbVar = cb6Var.C2;
+                    if (wbVar != null && wbVar.getParent() != null) {
+                        ((ViewGroup) cb6Var.C2.getParent()).removeView(cb6Var.C2);
+                    }
+                    cb6Var.j1.setPadding(0, 0, 0, 0);
+                    break;
+                }
                 break;
         }
     }

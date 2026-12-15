@@ -1,39 +1,31 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class yg5 implements ValueAnimator.AnimatorUpdateListener {
+public final class yg5 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ch5 b;
+    public final /* synthetic */ dh5 b;
 
-    public /* synthetic */ yg5(ch5 ch5Var, byte b) {
+    public /* synthetic */ yg5(dh5 dh5Var, byte b) {
         this.a = b;
-        this.b = ch5Var;
+        this.b = dh5Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        ch5 ch5Var = this.b;
+        dh5 dh5Var = this.b;
         switch (b) {
             case 0:
-                ch5Var.s.x = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ch5Var.i();
-                ah5 ah5Var = ch5Var.a;
-                if (ah5Var.getParent() != null) {
-                    ch5Var.n.updateViewLayout(ah5Var, ch5Var.s);
-                    break;
-                }
+                dh5Var.b.setVisibility(8);
+                dh5Var.F = false;
+                dh5Var.G = 0.0f;
                 break;
             default:
-                ch5Var.s.y = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ah5 ah5Var2 = ch5Var.a;
-                if (ah5Var2.getParent() != null) {
-                    ch5Var.n.updateViewLayout(ah5Var2, ch5Var.s);
-                    break;
-                }
+                dh5Var.e.setVisibility(8);
                 break;
         }
     }

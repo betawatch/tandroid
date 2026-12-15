@@ -14,9 +14,9 @@ import java.util.HashSet;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public class NotificationImageProvider extends ContentProvider implements nv7 {
+public class NotificationImageProvider extends ContentProvider implements ov7 {
     public static String d;
     public static UriMatcher e;
     public final HashSet a = new HashSet();
@@ -28,9 +28,9 @@ public class NotificationImageProvider extends ContentProvider implements nv7 {
         return 0;
     }
 
-    @Override // nv7
+    @Override // ov7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == rv7.a2) {
+        if (i == sv7.a2) {
             synchronized (this.b) {
                 String str = (String) objArr[0];
                 if (this.a.remove(str)) {
@@ -61,8 +61,8 @@ public class NotificationImageProvider extends ContentProvider implements nv7 {
 
     @Override // android.content.ContentProvider
     public final boolean onCreate() {
-        for (int i = 0; i < dlc.c(); i++) {
-            rv7.f(i).a(this, rv7.a2);
+        for (int i = 0; i < glc.c(); i++) {
+            sv7.f(i).a(this, sv7.a2);
         }
         return true;
     }
@@ -105,7 +105,7 @@ public class NotificationImageProvider extends ContentProvider implements nv7 {
             while (!file.exists()) {
                 if (System.currentTimeMillis() - longValue >= 3000) {
                     if (o21.a) {
-                        bg4.l("Waiting for " + str3 + " to download timed out");
+                        cg4.l("Waiting for " + str3 + " to download timed out");
                     }
                     if (TextUtils.isEmpty(queryParameter2)) {
                         throw new FileNotFoundException("Download timed out");
@@ -138,8 +138,8 @@ public class NotificationImageProvider extends ContentProvider implements nv7 {
 
     @Override // android.content.ContentProvider
     public final void shutdown() {
-        for (int i = 0; i < dlc.c(); i++) {
-            rv7.f(i).n(this, rv7.a2);
+        for (int i = 0; i < glc.c(); i++) {
+            sv7.f(i).n(this, sv7.a2);
         }
     }
 

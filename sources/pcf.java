@@ -1,29 +1,23 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class pcf implements fdf {
-    public final ArrayList a;
+public interface pcf {
+    boolean a(Object obj);
 
-    public pcf(Context context, xbf xbfVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        xbfVar.getClass();
-        arrayList.add(new jef(context, xbfVar));
-    }
+    void b(Object obj);
 
-    @Override // fdf
-    public final void a(oy oyVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((fdf) obj).a(oyVar);
-        }
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, oqd oqdVar);
+
+    void d(f3f f3fVar, f3f f3fVar2);
+
+    void e(Object obj, xid xidVar);
+
+    boolean f(f3f f3fVar, f3f f3fVar2);
+
+    int g(f3f f3fVar);
+
+    Object zza();
+
+    int zzb(Object obj);
 }

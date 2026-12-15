@@ -1,118 +1,254 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class y9c extends v06 {
-    public boolean e;
-    public final /* synthetic */ z9c f;
+public final class y9c extends ki3 {
+    public boolean a5;
+    public int b5;
+    public TLRPC.TL_forumTopic c5;
+    public qm d5;
+    public Drawable e5;
+    public boolean f5;
+    public boolean g5;
+    public boolean h5;
+    public Boolean i5;
+    public float j5;
+    public ValueAnimator k5;
+    public final /* synthetic */ bac l5;
 
-    public y9c(z9c z9cVar) {
-        this.f = z9cVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y9c(bac bacVar, Context context, boolean z) {
+        super(context, z);
+        this.l5 = bacVar;
+        this.b5 = -1;
+        this.x = false;
+        this.I = bacVar.isInPreviewMode() ? (byte) 11 : (byte) 50;
+        this.U = 24.0f;
+        this.J = (byte) 64;
+        this.K = (byte) 76;
+        this.n1 = true;
     }
 
-    @Override // v06
-    public final void a(RecyclerView recyclerView, eh9 eh9Var) {
-        super.a(recyclerView, eh9Var);
-        eh9Var.a.setPressed(false);
+    @Override // ki3
+    public final boolean L() {
+        return this.h5;
     }
 
-    @Override // v06
-    public final int f(RecyclerView recyclerView, eh9 eh9Var) {
-        z9c z9cVar = this.f;
-        ArrayList arrayList = z9cVar.b;
-        int m = v06.m(0, 0);
-        int b = eh9Var.b();
-        if (b >= 0 && b < arrayList.size() && ((s9c) arrayList.get(b)).c != null && bf2.y(15, z9cVar.f())) {
-            TLRPC.TL_forumTopic tL_forumTopic = ((s9c) arrayList.get(b)).c;
-            if (z9cVar.b0.isEmpty()) {
-                View view = eh9Var.a;
-                if ((view instanceof w9c) && tL_forumTopic.id == 1) {
-                    this.e = true;
-                    ((w9c) view).setSliding(true);
-                    return v06.m(0, 4);
-                }
+    public final void n0() {
+        Drawable drawable = this.e5;
+        boolean z = drawable instanceof os4;
+        bac bacVar = this.l5;
+        if (z) {
+            ((os4) drawable).a(hp2.f(this.j5, bacVar.getThemedColor(eyb.L9), bacVar.getThemedColor(eyb.F7)));
+        }
+        Drawable[] drawableArr = this.h0;
+        if (drawableArr != null) {
+            Drawable drawable2 = drawableArr[0];
+            if (drawable2 instanceof os4) {
+                ((os4) drawable2).a(hp2.f(this.j5, bacVar.getThemedColor(eyb.L9), bacVar.getThemedColor(eyb.F7)));
             }
-            if (tL_forumTopic.pinned) {
-                return v06.m(3, 0);
-            }
         }
-        return m;
+        invalidate();
     }
 
-    @Override // v06
-    public final boolean l() {
-        return !this.f.b0.isEmpty();
-    }
-
-    @Override // v06
-    public final boolean o(RecyclerView recyclerView, eh9 eh9Var, eh9 eh9Var2) {
-        int b;
-        z9c z9cVar = this.f;
-        ArrayList arrayList = z9cVar.b;
-        if (eh9Var.f != eh9Var2.f || (b = eh9Var2.b()) < 0 || b >= arrayList.size() || ((s9c) arrayList.get(b)).c == null || !((s9c) arrayList.get(b)).c.pinned) {
-            return false;
+    public final void o0(boolean z) {
+        boolean z2 = this.i5 != null;
+        ValueAnimator valueAnimator = this.k5;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.k5 = null;
         }
-        r9c r9cVar = z9cVar.r;
-        int b2 = eh9Var.b();
-        int b3 = eh9Var2.b();
-        z9c z9cVar2 = r9cVar.d;
-        ArrayList arrayList2 = z9cVar2.b;
-        arrayList2.add(b3, (s9c) arrayList2.remove(b2));
-        ng9 itemAnimator = z9cVar2.O.getItemAnimator();
-        o9c o9cVar = z9cVar2.J0;
-        if (itemAnimator != o9cVar) {
-            z9cVar2.O.setItemAnimator(o9cVar);
-        }
-        r9cVar.j(b2, b3);
-        return true;
-    }
-
-    @Override // v06
-    public final void q(eh9 eh9Var, int i) {
-        z9c z9cVar = this.f;
-        if (i != 0) {
-            z9cVar.O.O0(false);
-            eh9Var.a.setPressed(true);
+        this.i5 = Boolean.valueOf(z);
+        if (!z2) {
+            this.j5 = z ? 1.0f : 0.0f;
+            n0();
             return;
         }
-        ArrayList arrayList = z9cVar.b;
-        ArrayList arrayList2 = new ArrayList();
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            TLRPC.TL_forumTopic tL_forumTopic = ((s9c) arrayList.get(i2)).c;
-            if (tL_forumTopic != null && tL_forumTopic.pinned) {
-                arrayList2.add(Integer.valueOf(tL_forumTopic.id));
-            }
-        }
-        z9cVar.getMessagesController().j4.w(arrayList2, z9cVar.a);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.j5, z ? 1.0f : 0.0f);
+        this.k5 = ofFloat;
+        ofFloat.addUpdateListener(new wjb(this, (byte) 11));
+        this.k5.setInterpolator(f73.g);
+        this.k5.start();
     }
 
-    @Override // v06
-    public final void r(eh9 eh9Var) {
-        if (eh9Var != null) {
-            w9c w9cVar = (w9c) eh9Var.a;
-            TLRPC.TL_forumTopic tL_forumTopic = w9cVar.N;
-            z9c z9cVar = this.f;
-            if (tL_forumTopic != null) {
-                z8c z8cVar = z9cVar.getMessagesController().j4;
-                long j = z9cVar.a;
-                TLRPC.TL_forumTopic tL_forumTopic2 = w9cVar.N;
-                z8cVar.A(tL_forumTopic2.id, j, tL_forumTopic2.hidden);
-            }
-            z9cVar.d1 = w9cVar;
-            m9c m9cVar = z9cVar.O;
-            boolean z = !w9cVar.N.hidden;
-            int i = x9c.p3;
-            m9cVar.I1(z, w9cVar);
-            z9cVar.a1(true, true);
-            TLRPC.TL_forumTopic tL_forumTopic3 = w9cVar.c5;
-            if (tL_forumTopic3 != null) {
-                w9cVar.setTopicIcon(tL_forumTopic3);
+    @Override // ki3, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f5 = true;
+        qm qmVar = this.d5;
+        if (qmVar != null) {
+            qmVar.b(this);
+        }
+    }
+
+    @Override // ki3, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f5 = false;
+        qm qmVar = this.d5;
+        if (qmVar != null) {
+            qmVar.o(this);
+        }
+    }
+
+    @Override // ki3, android.view.View
+    public final void onDraw(Canvas canvas) {
+        l79 l79Var;
+        cb cbVar;
+        bac bacVar = this.l5;
+        if (bacVar.getMessagesController().B2(-bacVar.a)) {
+            super.onDraw(canvas);
+            return;
+        }
+        this.F3 = (!this.k0 || (cbVar = this.q2) == null) ? 0.0f : cbVar.getProgress() * bm.M(30.0f);
+        canvas.save();
+        float f = this.F3;
+        int i = -bm.M(4.0f);
+        this.E3 = i;
+        canvas.translate(f, i);
+        canvas.drawColor(bacVar.getThemedColor(eyb.X5));
+        super.onDraw(canvas);
+        canvas.restore();
+        canvas.save();
+        canvas.translate(this.w1, 0.0f);
+        if (this.a5) {
+            int M = this.t2 ? 0 : bm.M(this.I);
+            boolean z = ii6.a0;
+            float f2 = this.w1;
+            if (z) {
+                canvas.drawLine(0.0f - f2, getMeasuredHeight() - 1, getMeasuredWidth() - M, getMeasuredHeight() - 1, eyb.h0);
+            } else {
+                canvas.drawLine(M - f2, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, eyb.h0);
             }
         }
+        if ((!this.g5 || (l79Var = this.e2) == null || l79Var.C != 0.0f) && (this.d5 != null || this.e5 != null)) {
+            int M2 = bm.M(10.0f);
+            int M3 = bm.M(10.0f);
+            int M4 = bm.M(28.0f);
+            qm qmVar = this.d5;
+            boolean z2 = ii6.a0;
+            if (qmVar != null) {
+                if (z2) {
+                    qmVar.setBounds((getWidth() - M2) - M4, M3, getWidth() - M2, M4 + M3);
+                } else {
+                    qmVar.setBounds(M2, M3, M2 + M4, M4 + M3);
+                }
+                this.d5.draw(canvas);
+            } else {
+                Drawable drawable = this.e5;
+                if (z2) {
+                    drawable.setBounds((getWidth() - M2) - M4, M3, getWidth() - M2, M4 + M3);
+                } else {
+                    drawable.setBounds(M2, M3, M2 + M4, M4 + M3);
+                }
+                this.e5.draw(canvas);
+            }
+        }
+        canvas.restore();
+    }
+
+    public void setAnimatedEmojiDrawable(qm qmVar) {
+        qm qmVar2 = this.d5;
+        if (qmVar2 != qmVar) {
+            if (qmVar2 != null && this.f5) {
+                qmVar2.o(this);
+            }
+            if (qmVar != null) {
+                qmVar.setColorFilter(eyb.p3);
+            }
+            this.d5 = qmVar;
+            if (qmVar == null || !this.f5) {
+                return;
+            }
+            qmVar.b(this);
+        }
+    }
+
+    public void setForumIcon(Drawable drawable) {
+        this.e5 = drawable;
+    }
+
+    public void setTopicIcon(TLRPC.TL_forumTopic tL_forumTopic) {
+        int i;
+        this.c5 = tL_forumTopic;
+        boolean z = false;
+        this.h5 = tL_forumTopic != null && tL_forumTopic.closed;
+        if (this.k0) {
+            o0(tL_forumTopic != null && tL_forumTopic.hidden);
+        }
+        this.g5 = tL_forumTopic != null && tL_forumTopic.id == 1;
+        bac bacVar = this.l5;
+        if (tL_forumTopic != null && this != bacVar.d1) {
+            if (tL_forumTopic.hidden) {
+                this.L1 = true;
+                this.M1 = eyb.X8;
+                this.N1 = eyb.W8;
+                this.O1 = "Unhide";
+                this.P1 = 2131743442;
+                this.Q1 = eyb.w1;
+            } else {
+                this.L1 = true;
+                this.M1 = eyb.W8;
+                this.N1 = eyb.X8;
+                this.O1 = "Hide";
+                this.P1 = 2131749046;
+                this.Q1 = eyb.v1;
+            }
+            invalidate();
+        }
+        if (this.k0) {
+            return;
+        }
+        if (tL_forumTopic != null) {
+            if (tL_forumTopic.id == 1) {
+                setAnimatedEmojiDrawable(null);
+                setForumIcon(ps4.c(getContext(), 1.0f, bacVar.getThemedColor(eyb.ld), false));
+            } else if (tL_forumTopic.icon_emoji_id != 0) {
+                setForumIcon(null);
+                qm qmVar = this.d5;
+                if (qmVar == null || qmVar.h() != tL_forumTopic.icon_emoji_id) {
+                    int i2 = bacVar.v0 ? 13 : 10;
+                    i = ((e) bacVar).currentAccount;
+                    setAnimatedEmojiDrawable(new qm(i2, i, tL_forumTopic.icon_emoji_id));
+                }
+            }
+            if (tL_forumTopic != null && tL_forumTopic.hidden) {
+                z = true;
+            }
+            o0(z);
+            z();
+        }
+        setAnimatedEmojiDrawable(null);
+        setForumIcon(ps4.e(tL_forumTopic));
+        if (tL_forumTopic != null) {
+            z = true;
+        }
+        o0(z);
+        z();
+    }
+
+    @Override // ki3, xxb
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            if (this.i5 != null) {
+                n0();
+            }
+        } catch (Exception e) {
+            cg4.g(e, true);
+        }
+    }
+
+    @Override // ki3
+    public final void z() {
+        super.z();
+        n0();
     }
 }

@@ -1,44 +1,83 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class e4b extends Drawable {
-    public final float a;
-    public final Paint b;
+public final class e4b {
+    public final p4b a;
+    public j4b b;
+    public j4b c;
+    public j4b d;
+    public a4b h;
+    public a4b i;
+    public a4b j;
+    public a4b k;
+    public TL_stars.TL_starGiftUnique l;
+    public long m;
+    public b1b r;
+    public b1b s;
+    public float t;
+    public boolean u;
+    public boolean v;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList g = new ArrayList();
+    public float n = 0.0f;
+    public boolean o = false;
+    public boolean p = false;
+    public boolean q = false;
 
-    public e4b(float f, int i) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.a = f;
-        paint.setColor(i);
+    public e4b(p4b p4bVar) {
+        this.a = p4bVar;
+        p4bVar.c.addOnAttachStateChangeListener(new id(this, (byte) 20));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        RectF rectF = bm.P;
-        rectF.set(getBounds());
-        Paint paint = this.b;
-        float f = this.a;
-        canvas.drawRoundRect(rectF, f, f, paint);
-        bm.Q(canvas, rectF, f);
+    public final void a() {
+        this.o = false;
+        this.a.c.c();
+        a4b a4bVar = this.h;
+        if (a4bVar != null) {
+            a4bVar.a();
+        }
+        a4b a4bVar2 = this.i;
+        if (a4bVar2 != null) {
+            a4bVar2.a();
+        }
+        a4b a4bVar3 = this.j;
+        if (a4bVar3 != null) {
+            a4bVar3.a();
+        }
+        a4b a4bVar4 = this.k;
+        if (a4bVar4 != null) {
+            a4bVar4.a();
+        }
+        c();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    public final void b() {
+        if (!this.o || this.v) {
+            return;
+        }
+        this.v = true;
+        bm.f3(new y3b(this, (byte) 1));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void c() {
+        if (this.o) {
+            return;
+        }
+        ArrayList arrayList = this.e;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((c4b) obj).a();
+        }
+        arrayList.clear();
+        this.f.clear();
+        this.g.clear();
     }
 }

@@ -1,15 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public interface mu3 {
-    void I(int i, z57 z57Var);
+public final class mu3 {
+    public final int a;
+    public final a67 b;
+    public final CopyOnWriteArrayList c;
 
-    void N(int i, z57 z57Var, bm2 bm2Var);
+    public mu3(CopyOnWriteArrayList copyOnWriteArrayList, int i, a67 a67Var) {
+        this.c = copyOnWriteArrayList;
+        this.a = i;
+        this.b = a67Var;
+    }
 
-    void a(int i, z57 z57Var, Exception exc);
+    public final void a(bm2 bm2Var) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            lu3 lu3Var = (lu3) it.next();
+            pmc.X(lu3Var.a, new g33(this, lu3Var.b, bm2Var, (byte) 13));
+        }
+    }
 
-    void n(int i, z57 z57Var, int i2);
+    public final void b() {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            lu3 lu3Var = (lu3) it.next();
+            pmc.X(lu3Var.a, new ku3(this, lu3Var.b, (byte) 1));
+        }
+    }
 
-    void y(int i, z57 z57Var);
+    public final void c(int i) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            lu3 lu3Var = (lu3) it.next();
+            pmc.X(lu3Var.a, new sf4((Object) this, (Object) lu3Var.b, i, (byte) 2));
+        }
+    }
+
+    public final void d(Exception exc) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            lu3 lu3Var = (lu3) it.next();
+            pmc.X(lu3Var.a, new g33(this, lu3Var.b, exc, (byte) 12));
+        }
+    }
+
+    public final void e() {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            lu3 lu3Var = (lu3) it.next();
+            pmc.X(lu3Var.a, new ku3(this, lu3Var.b, (byte) 0));
+        }
+    }
 }

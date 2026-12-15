@@ -1,21 +1,19 @@
 // default package
 
-import android.util.Base64;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class s3e {
-    public static byte[] a(String str) {
-        if (str == null) {
-            return null;
-        }
-        return Base64.decode(str, 11);
+public final class s3e implements gz7 {
+    public static final s3e a = new s3e();
+
+    static {
+        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)));
     }
 
-    public static String b(byte[] bArr) {
-        if (bArr == null) {
-            return null;
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return Base64.encodeToString(bArr, 11);
+        throw null;
     }
 }

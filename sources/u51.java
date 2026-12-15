@@ -14,19 +14,19 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class u51 extends FrameLayout {
-    public final vva a;
-    public final kza b;
-    public final vva c;
-    public final yxb d;
+    public final wva a;
+    public final lza b;
+    public final wva c;
+    public final ayb d;
     public boolean e;
     public TL_account.TL_businessChatLink f;
 
-    public u51(Context context, yxb yxbVar) {
+    public u51(Context context, ayb aybVar) {
         super(context);
-        this.d = yxbVar;
+        this.d = aybVar;
         setWillNotDraw(false);
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
@@ -34,61 +34,61 @@ public final class u51 extends FrameLayout {
         imageView.setPadding(bm.M(9.0f), bm.M(9.0f), bm.M(9.0f), bm.M(9.0f));
         imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
         int M = bm.M(36.0f);
-        int i = cyb.xi;
-        ShapeDrawable H = cyb.H(M, cyb.v0(null, i, false));
-        azb M2 = ezb.M(i);
+        int i = eyb.xi;
+        ShapeDrawable H = eyb.H(M, eyb.v0(null, i, false));
+        czb M2 = gzb.M(i);
         imageView.setBackground(H);
-        ezb.j(imageView, H, M2, null, null);
+        gzb.j(imageView, H, M2, null, null);
         imageView.setOnClickListener(new k1(this, (byte) 27));
-        addView(imageView, h3f.i(36.0f, 36.0f, 8388627, 14.0f, 0.0f, 14.0f, 0.0f));
-        vva vvaVar = new vva(context);
-        this.a = vvaVar;
-        vvaVar.setTextSize(15);
-        ezb.W(vvaVar, cyb.A6, null);
-        vvaVar.setGravity(hi6.a0 ? 5 : 3);
-        addView(vvaVar, h3f.i(-1.0f, 20.0f, 55, 64.0f, 10.0f, 14.0f, 0.0f));
-        vva vvaVar2 = new vva(context);
-        this.c = vvaVar2;
-        vvaVar2.setTextSize(14);
-        int i2 = cyb.t6;
-        ezb.W(vvaVar2, i2, null);
-        vvaVar2.setGravity(hi6.a0 ? 3 : 5);
-        addView(vvaVar2, h3f.i(-1.0f, 18.0f, 55, 64.0f, 10.66f, 14.0f, 0.0f));
-        kza kzaVar = new kza(context);
-        this.b = kzaVar;
-        kzaVar.setTextSize(1, 13.0f);
-        kzaVar.setMaxLines(1);
-        kzaVar.setEllipsize(TextUtils.TruncateAt.END);
-        ezb.X(kzaVar, i2, yxbVar);
-        kzaVar.setGravity(hi6.a0 ? 5 : 3);
-        kzaVar.r = false;
-        kzaVar.setUseAlphaForEmoji(false);
-        rv7.i(kzaVar);
-        addView(kzaVar, h3f.i(-1.0f, 20.0f, 87, 64.0f, 0.0f, 14.0f, 6.0f));
+        addView(imageView, j3f.i(36.0f, 36.0f, 8388627, 14.0f, 0.0f, 14.0f, 0.0f));
+        wva wvaVar = new wva(context);
+        this.a = wvaVar;
+        wvaVar.setTextSize(15);
+        gzb.W(wvaVar, eyb.A6, null);
+        wvaVar.setGravity(ii6.a0 ? 5 : 3);
+        addView(wvaVar, j3f.i(-1.0f, 20.0f, 55, 64.0f, 10.0f, 14.0f, 0.0f));
+        wva wvaVar2 = new wva(context);
+        this.c = wvaVar2;
+        wvaVar2.setTextSize(14);
+        int i2 = eyb.t6;
+        gzb.W(wvaVar2, i2, null);
+        wvaVar2.setGravity(ii6.a0 ? 3 : 5);
+        addView(wvaVar2, j3f.i(-1.0f, 18.0f, 55, 64.0f, 10.66f, 14.0f, 0.0f));
+        lza lzaVar = new lza(context);
+        this.b = lzaVar;
+        lzaVar.setTextSize(1, 13.0f);
+        lzaVar.setMaxLines(1);
+        lzaVar.setEllipsize(TextUtils.TruncateAt.END);
+        gzb.X(lzaVar, i2, aybVar);
+        lzaVar.setGravity(ii6.a0 ? 5 : 3);
+        lzaVar.r = false;
+        lzaVar.setUseAlphaForEmoji(false);
+        sv7.i(lzaVar);
+        addView(lzaVar, j3f.i(-1.0f, 20.0f, 87, 64.0f, 0.0f, 14.0f, 6.0f));
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.e) {
-            Paint T0 = cyb.T0(this.d);
+            Paint T0 = eyb.T0(this.d);
             if (T0 == null) {
-                T0 = cyb.h0;
+                T0 = eyb.h0;
             }
-            canvas.drawRect(bm.M(hi6.a0 ? 0.0f : 64.0f), getMeasuredHeight() - 1, getWidth() - bm.M(hi6.a0 ? 64.0f : 0.0f), getMeasuredHeight(), T0);
+            canvas.drawRect(bm.M(ii6.a0 ? 0.0f : 64.0f), getMeasuredHeight() - 1, getWidth() - bm.M(ii6.a0 ? 64.0f : 0.0f), getMeasuredHeight(), T0);
         }
     }
 
     @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
-        boolean z2 = hi6.a0;
-        vva vvaVar = this.c;
-        vva vvaVar2 = this.a;
+        boolean z2 = ii6.a0;
+        wva wvaVar = this.c;
+        wva wvaVar2 = this.a;
         if (z2) {
-            vvaVar2.setPadding(vvaVar.getTextWidth(), 0, 0, 0);
+            wvaVar2.setPadding(wvaVar.getTextWidth(), 0, 0, 0);
         } else {
-            vvaVar2.setPadding(0, 0, vvaVar.getTextWidth(), 0);
+            wvaVar2.setPadding(0, 0, wvaVar.getTextWidth(), 0);
         }
     }
 

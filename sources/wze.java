@@ -1,24 +1,15 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
 public abstract class wze {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+    public static void a() {
+        SharedPreferences.Editor edit = mj7.e1().edit();
+        for (xm5 xm5Var : xm5.values()) {
+            edit.remove(xm5Var.a);
         }
-        return null;
-    }
-
-    public static void b(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-        } else {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-        }
+        edit.apply();
     }
 }

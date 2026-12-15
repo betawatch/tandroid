@@ -1,24 +1,54 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpReceiver;
+import android.view.Surface;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.EglBase;
+import org.webrtc.SurfaceTextureHelper;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class q0a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeDisposer {
-    public final /* synthetic */ RtpReceiver a;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class q0a implements o0a {
+    public final CopyOnWriteArrayList a = new CopyOnWriteArrayList();
+    public SurfaceTextureHelper b;
+    public Surface c;
 
-    public /* synthetic */ q0a(RtpReceiver rtpReceiver) {
-        this.a = rtpReceiver;
+    public q0a() {
+        EglBase eglBase = VideoCapturerDevice.getEglBase();
+        SurfaceTextureHelper create = SurfaceTextureHelper.create("RtmpStreamTexture", eglBase != null ? eglBase.getEglBaseContext() : null);
+        this.b = create;
+        if (create != null) {
+            this.c = new Surface(this.b.getSurfaceTexture());
+            this.b.startListening(new l11(this, (byte) 1));
+        }
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
-    public final void dispose(long j) {
-        this.a.lambda$dispose$2(j);
+    @Override // o0a
+    public final void a(int i, int i2) {
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
+        if (surfaceTextureHelper != null) {
+            surfaceTextureHelper.setTextureSize(i, i2);
+            this.b.setFrameRotation(0);
+        }
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        this.a.lambda$SetObserver$3(j);
+    @Override // o0a
+    public final boolean b() {
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            VideoSink videoSink = (VideoSink) it.next();
+            if (!(videoSink instanceof VoIPService.ProxyVideoSink) || !((VoIPService.ProxyVideoSink) videoSink).isUnused()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // o0a
+    public final Surface getSurface() {
+        return this.c;
     }
 }

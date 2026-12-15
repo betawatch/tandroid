@@ -1,32 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class yza implements qz2, n03 {
-    public final qz2 a;
-    public final d03 b;
+import android.graphics.Paint;
 
-    public yza(qz2 qz2Var, d03 d03Var) {
-        this.a = qz2Var;
-        this.b = d03Var;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class yza extends fb6 {
+    public final Paint q;
+    public int r;
+    public final ayb s;
+
+    public yza(zl1 zl1Var, ayb aybVar) {
+        super(zl1Var, false, null);
+        Paint paint = new Paint();
+        this.q = paint;
+        this.r = 0;
+        this.s = aybVar;
+        this.c.setStrokeWidth(bm.O(1.0f));
+        Paint paint2 = this.c;
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        paint.setStyle(style);
+        this.c.setAntiAlias(false);
     }
 
-    @Override // n03
-    public final n03 getCallerFrame() {
-        qz2 qz2Var = this.a;
-        if (qz2Var instanceof n03) {
-            return (n03) qz2Var;
-        }
-        return null;
-    }
-
-    @Override // qz2
-    public final d03 getContext() {
-        return this.b;
-    }
-
-    @Override // qz2
-    public final void resumeWith(Object obj) {
-        this.a.resumeWith(obj);
+    @Override // fb6
+    public final void a() {
+        super.a();
+        this.r = hp2.f(0.3f, eyb.u0(eyb.X5, this.s), this.m);
     }
 }

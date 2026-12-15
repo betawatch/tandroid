@@ -1,200 +1,53 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
 import android.graphics.RectF;
-import android.graphics.Shader;
+import android.os.Build;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class u19 implements d55, sm0, m45 {
-    public final t19 a;
-    public final Paint b = new Paint(1);
-    public final Paint c = new Paint();
-    public RadialGradient d;
-    public int e;
-    public float f;
-    public final /* synthetic */ v19 h;
+public final class u19 implements e55, n45 {
+    public final tm0 a;
 
-    public u19(v19 v19Var, t19 t19Var) {
-        this.h = v19Var;
-        this.a = t19Var;
+    public u19(tm0 tm0Var) {
+        this.a = tm0Var;
     }
 
-    @Override // d55
+    @Override // e55
     public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
-        t19 t19Var = this.a;
-        v19 v19Var = this.h;
-        float f5 = t19Var != null ? v19Var.n : 0.0f;
-        if (f5 < 1.0f) {
-            if (v19Var.b == null || !canvas.isHardwareAccelerated()) {
-                float f6 = v19Var.m;
-                if (f6 > 0.0f) {
-                    int p1 = cyb.p1(f6 * 0.5f, -16777216);
-                    Paint paint = this.c;
-                    paint.setColor(p1);
-                    canvas.drawRect(f, f2, f3, f4, paint);
-                }
-            } else {
-                v19Var.b.J(f, f2, f3, f4, canvas);
-            }
-            float f7 = 1.0f - v19Var.m;
-            if (f7 > 0.0f) {
-                h(canvas, f, f2, f3, f4, f7, 0.0f);
-            }
-        }
-        if (f5 > 0.0f) {
-            if (f5 < 1.0f) {
-                canvas.saveLayerAlpha(f, f2, f3, f4, (int) (f5 * 255.0f));
-            }
-            this.a.J(f, f2, f3, f4, canvas);
-            if (f5 < 1.0f) {
-                canvas.restore();
-            }
-        }
+        b().J(f, f2, f3, f4, canvas);
     }
 
-    @Override // m45
+    @Override // n45
     public final int a() {
-        return i().a();
+        return ((n45) b()).a();
     }
 
-    @Override // sm0
-    public final rm0 b() {
-        return new rm0(this, this, this);
+    public final e55 b() {
+        d55 f = m45.f();
+        boolean z = f.a;
+        tm0 tm0Var = this.a;
+        return !z ? tm0Var.c : (!f.b || Build.VERSION.SDK_INT < 33) ? tm0Var.b : tm0Var.a;
     }
 
-    @Override // m45
+    @Override // n45
     public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        float f3;
-        int i2;
-        Canvas canvas2;
-        RectF rectF2;
-        v19 v19Var = this.h;
-        t19 t19Var = this.a;
-        float f4 = t19Var != null ? v19Var.n : 0.0f;
-        if (f4 < 1.0f) {
-            z35 z35Var = v19Var.b;
-            if (z35Var == null) {
-                z35Var = null;
-            }
-            z35Var.d(f, f2, i, canvas, rectF);
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
-            float f5 = 1.0f - v19Var.m;
-            if (f5 > 0.0f) {
-                canvas2.save();
-                float f6 = 1.0f / i2;
-                canvas2.scale(f6, f6);
-                f3 = f;
-                canvas2.translate(-f3, -f2);
-                h(canvas2, rectF2.left, rectF2.top, rectF2.right, rectF2.bottom, f5, i2 << 1);
-                canvas2.restore();
-            } else {
-                f3 = f;
-            }
-        } else {
-            f3 = f;
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
-        }
-        if (f4 > 0.0f) {
-            if (f4 < 1.0f) {
-                canvas2.saveLayerAlpha(null, (int) (f4 * 255.0f));
-            }
-            (ct8.B(t19Var) ? t19Var : null).d(f3, f2, i2, canvas2, rectF2);
-            if (f4 < 1.0f) {
-                canvas.restore();
-            }
-        }
+        ((n45) b()).d(f, f2, i, canvas, rectF);
     }
 
-    @Override // m45
+    @Override // n45
     public final int e() {
-        return i().e();
+        return ((n45) b()).e();
     }
 
-    @Override // m45
+    @Override // n45
     public final int f() {
-        return i().f();
+        return ((n45) b()).f();
     }
 
-    @Override // m45
+    @Override // n45
     public final boolean g() {
-        z35 z35Var = this.h.b;
-        if (z35Var == null) {
-            z35Var = null;
-        }
-        t19 t19Var = this.a;
-        t19 t19Var2 = ct8.B(t19Var) ? t19Var : null;
-        if (z35Var == null || z35Var.e() <= 1) {
-            return false;
-        }
-        return t19Var == null || (t19Var2 != null && t19Var2.g());
-    }
-
-    public final void h(Canvas canvas, float f, float f2, float f3, float f4, float f5, float f6) {
-        float f7;
-        float f8;
-        v19 v19Var = this.h;
-        boolean z = v19Var.k;
-        Paint paint = this.b;
-        if (!z) {
-            paint.setShader(null);
-            paint.setColor(cyb.p1(f5, v19Var.j));
-            canvas.drawRect(f - f6, f2 - f6, f3 + f6, f4 + f6, paint);
-            return;
-        }
-        if (v19Var.l != null) {
-            float f9 = f - f6;
-            float f10 = f2 - f6;
-            float f11 = f3 + f6;
-            float f12 = f4 + f6;
-            if (f5 < 1.0f) {
-                canvas.saveLayerAlpha(f9, f10, f11, f12, (int) (f5 * 255.0f));
-                f8 = f11;
-                f7 = f12;
-            } else {
-                f7 = f12;
-                f8 = f11;
-            }
-            v19Var.l.J(f9, f10, f8, f7, canvas);
-            if (f5 < 1.0f) {
-                canvas.restore();
-                return;
-            }
-            return;
-        }
-        float f13 = f3 - f;
-        float max = Math.max(1.0f, 0.65f * f13);
-        if (this.d == null || this.e != v19Var.j || this.f != max) {
-            this.e = v19Var.j;
-            this.f = max;
-            this.d = new RadialGradient(0.0f, 0.0f, max, cyb.p1(0.8f, v19Var.j), v19Var.j, Shader.TileMode.CLAMP);
-        }
-        canvas.save();
-        canvas.translate((f + f3) / 2.0f, (f2 + f4) / 2.0f);
-        paint.setShader(this.d);
-        paint.setColor(-16777216);
-        paint.setAlpha((int) (f5 * 255.0f));
-        canvas.drawRect(((f - f3) / 2.0f) - f6, ((f2 - f4) / 2.0f) - f6, (f13 / 2.0f) + f6, ds1.y(f4, f2, 2.0f, f6), paint);
-        canvas.restore();
-    }
-
-    public final m45 i() {
-        z35 z35Var = this.h.b;
-        if (z35Var == null) {
-            z35Var = null;
-        }
-        t19 t19Var = this.a;
-        t19 t19Var2 = ct8.B(t19Var) ? t19Var : null;
-        return (t19Var2 == null || z35Var.e() < t19Var2.e()) ? z35Var : t19Var2;
-    }
-
-    @Override // sm0
-    public final void c(rm0 rm0Var) {
+        e55 b = b();
+        return (b instanceof n45) && ((n45) b).g();
     }
 }

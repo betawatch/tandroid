@@ -8,7 +8,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public final class rq0 extends Drawable {
     public final Paint a = new Paint(1);
@@ -47,7 +47,7 @@ public final class rq0 extends Drawable {
         float M = (rectF.right + bm.M(8.0f)) - this.h.e(false, this.f);
         if (d > 0.0f) {
             canvas.save();
-            canvas.translate(M, io4.z(1.0f, d, bm.M(6.16f), bm.M(8.0f)));
+            canvas.translate(M, jo4.z(1.0f, d, bm.M(6.16f), bm.M(8.0f)));
             canvas.drawPath(this.d, paint);
             canvas.restore();
         }

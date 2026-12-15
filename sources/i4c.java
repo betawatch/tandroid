@@ -2,47 +2,45 @@
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.Arrays;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class i4c extends c4 {
-    public static final Parcelable.Creator<i4c> CREATOR = new dpd(9);
-    public final g4c a;
-    public final String b;
+public enum i4c implements Parcelable {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7("present"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17("supported"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27("not-supported");
 
-    static {
-        new i4c("supported", null);
-        new i4c("not-supported", null);
+    public static final Parcelable.Creator<i4c> CREATOR = new fpd((byte) 8);
+    public final String a;
+
+    i4c(String str) {
+        this.a = str;
     }
 
-    public i4c(String str, String str2) {
-        j7f.h(str);
-        try {
-            this.a = g4c.a(str);
-            this.b = str2;
-        } catch (h4c e) {
-            throw new IllegalArgumentException(e);
+    public static i4c a(String str) {
+        for (i4c i4cVar : values()) {
+            if (str.equals(i4cVar.a)) {
+                return i4cVar;
+            }
         }
+        throw new j4c(jo4.x("TokenBindingStatus ", str, " not supported"));
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof i4c)) {
-            return false;
-        }
-        i4c i4cVar = (i4c) obj;
-        return igf.a(this.a, i4cVar.a) && igf.a(this.b, i4cVar.b);
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.l(parcel, 2, this.a.a);
-        m9f.l(parcel, 3, this.b);
-        m9f.s(parcel, r);
+        parcel.writeString(this.a);
     }
 }

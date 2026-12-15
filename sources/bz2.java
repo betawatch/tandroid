@@ -3,7 +3,7 @@
 import android.view.View;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class bz2 extends o8 {
     public final /* synthetic */ ez2 p;
@@ -25,10 +25,10 @@ public final class bz2 extends o8 {
         }
         View view = iz2Var.h;
         if (view != null) {
-            if (view instanceof ucb) {
-                ((ucb) view).setScaled(false);
-            } else if (view instanceof rcb) {
-                ((rcb) view).setScaled(false);
+            if (view instanceof vcb) {
+                ((vcb) view).setScaled(false);
+            } else if (view instanceof scb) {
+                ((scb) view).setScaled(false);
             } else if (view instanceof mz2) {
                 ((mz2) view).setScaled(false);
             }

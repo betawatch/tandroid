@@ -1,45 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class ud6 extends y1 {
-    public final sd6 a;
-    public boolean b;
-    public int c;
+public final class ud6 {
+    public final td6 a;
+    public final int b;
 
-    public ud6(sd6 sd6Var) {
-        this.a = sd6Var;
-    }
-
-    @Override // y1
-    public final boolean b(rl0 rl0Var) {
-        if (!(rl0Var instanceof zd6)) {
-            return false;
-        }
-        if (this.b && this.c == 1) {
-            this.b = false;
-        }
-        return true;
-    }
-
-    @Override // y1
-    public final rl0 e() {
-        return this.a;
-    }
-
-    @Override // y1
-    public final boolean f() {
-        return true;
-    }
-
-    @Override // y1
-    public final cn2 h(ls3 ls3Var) {
-        if (ls3Var.h) {
-            this.b = true;
-            this.c = 0;
-        } else if (this.b) {
-            this.c++;
-        }
-        return cn2.a(ls3Var.b);
+    public /* synthetic */ ud6(td6 td6Var, int i) {
+        this.a = td6Var;
+        this.b = i;
     }
 }

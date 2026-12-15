@@ -1,43 +1,15 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class gmb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wlb b;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class gmb extends dp5 {
+    public final /* synthetic */ qmb S0;
 
-    public /* synthetic */ gmb(wlb wlbVar, byte b) {
-        this.a = b;
-        this.b = wlbVar;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        wlb wlbVar = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                nmb nmbVar = wlbVar.b;
-                mn9 mn9Var = nmbVar.u1;
-                if (mn9Var != null) {
-                    mn9Var.b();
-                    nmbVar.w.removeView(nmbVar.u1);
-                }
-                nmbVar.u1 = null;
-                nmbVar.U();
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                mn9 mn9Var2 = wlbVar.b.u1;
-                if (mn9Var2 != null) {
-                    mn9Var2.a(true);
-                    break;
-                }
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gmb(qmb qmbVar, int i, Context context, qmb qmbVar2, s83 s83Var) {
+        super(i, context, qmbVar2, s83Var);
+        this.S0 = qmbVar;
     }
 }

@@ -21,7 +21,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class kd2 {
     public final yd2 a;
@@ -61,12 +61,12 @@ public final class kd2 {
                         yd2Var.Q5 = i2;
                         yd2Var.s2();
                         if (fq0Var.s == null) {
-                            wv9 V = cyb.V(cyb.u0(cyb.Yc, yd2Var.ic), 6, 6);
+                            xv9 V = eyb.V(eyb.u0(eyb.Yc, yd2Var.ic), 6, 6);
                             fq0Var.s = V;
                             V.setCallback(yd2Var);
-                            wv9 wv9Var = fq0Var.s;
+                            xv9 xv9Var = fq0Var.s;
                             int i3 = ((int) (fq0Var.c * f2)) + M;
-                            wv9Var.setBounds(i3, M2, ((int) (fq0Var.e * f2)) + i3, fq0Var.f + M2);
+                            xv9Var.setBounds(i3, M2, ((int) (fq0Var.e * f2)) + i3, fq0Var.f + M2);
                         }
                         fq0Var.s.setHotspot(f, O1);
                         fq0Var.s.setState(yd2Var.N2);
@@ -79,13 +79,13 @@ public final class kd2 {
                 if (yd2Var.Q5 != -1) {
                     yd2Var.playSoundEffect(0);
                     fq0 fq0Var2 = (fq0) arrayList.get(yd2Var.Q5);
-                    wv9 wv9Var2 = fq0Var2.s;
-                    if (wv9Var2 != null) {
-                        wv9Var2.setState(StateSet.NOTHING);
+                    xv9 xv9Var2 = fq0Var2.s;
+                    if (xv9Var2 != null) {
+                        xv9Var2.setState(StateSet.NOTHING);
                     }
                     fq0Var2.c(false);
                     if (yd2Var.T5.r1) {
-                        Toast.makeText(yd2Var.getContext(), hi6.M0(2131748248, null), 1).show();
+                        Toast.makeText(yd2Var.getContext(), ii6.M0(2131748248, null), 1).show();
                     } else {
                         sd2 sd2Var = yd2Var.kb;
                         if (sd2Var != null && !fq0Var2.m) {
@@ -106,9 +106,9 @@ public final class kd2 {
                 }
             } else if (motionEvent.getAction() == 3 && (i = yd2Var.Q5) != -1) {
                 fq0 fq0Var3 = (fq0) arrayList.get(i);
-                wv9 wv9Var3 = fq0Var3.s;
-                if (wv9Var3 != null) {
-                    wv9Var3.setState(StateSet.NOTHING);
+                xv9 xv9Var3 = fq0Var3.s;
+                if (xv9Var3 != null) {
+                    xv9Var3.setState(StateSet.NOTHING);
                 }
                 fq0Var3.c(false);
                 yd2Var.Q5 = -1;
@@ -133,8 +133,8 @@ public final class kd2 {
         fe2 fe2Var = yd2Var.Ab;
         RectF rectF2 = yd2Var.f4;
         int widthForButtons = yd2Var.getWidthForButtons();
-        ab7 ab7Var = yd2Var.T5;
-        if (ab7Var != null && ab7Var.Q3()) {
+        bb7 bb7Var = yd2Var.T5;
+        if (bb7Var != null && bb7Var.Q3()) {
             M = (yd2Var.getMeasuredWidth() - widthForButtons) - bm.M(10.0f);
         } else if (yd2Var.v2()) {
             M = yd2Var.getCompactLeft();
@@ -200,10 +200,10 @@ public final class kd2 {
                 if (rr0Var != null && yd2Var.T5 != null) {
                     byte b = rr0Var.a;
                     if (b == 2) {
-                        O0 |= lj7.s1(i2).H2(yd2Var.T5.f1(), ab7.B0(yd2Var.T5.k), true);
+                        O0 |= mj7.s1(i2).H2(yd2Var.T5.f1(), bb7.B0(yd2Var.T5.k), true);
                     } else if (b == 1) {
                         z = false;
-                        O0 |= lj7.s1(i2).H2(yd2Var.T5.f1(), ab7.B0(yd2Var.T5.k), false);
+                        O0 |= mj7.s1(i2).H2(yd2Var.T5.f1(), bb7.B0(yd2Var.T5.k), false);
                         rectF = rectF2;
                         if (!fq0Var2.a(canvas2, rectF, O0, (yd2Var.U1 || !yd2Var.V1) ? z : true, yd2Var.v2(), yd2Var.ic, yd2Var.getServiceFill())) {
                             z2 = true;
@@ -247,7 +247,7 @@ public final class kd2 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void c(ab7 ab7Var, qd qdVar, int i, boolean z) {
+    public final void c(bb7 bb7Var, qd qdVar, int i, boolean z) {
         HashMap hashMap;
         pr0[][] pr0VarArr;
         int i2;
@@ -272,7 +272,7 @@ public final class kd2 {
         CharSequence charSequence3;
         CharSequence m;
         TL_keyboard.TL_inlineButtonTypeUrl tL_inlineButtonTypeUrl;
-        tub tubVar;
+        vub vubVar;
         String str;
         int i9 = qdVar.b;
         yd2 yd2Var = this.a;
@@ -291,19 +291,19 @@ public final class kd2 {
         yd2Var.O6 = M;
         int M2 = yd2Var.g7 - bm.M(yd2Var.F6 ? 0.0f : 9.0f);
         yd2Var.N5 = M2;
-        if (ab7Var.x0 > M2) {
+        if (bb7Var.x0 > M2) {
             int i13 = -bm.M((yd2Var.c7 ? 71 : z ? 52 : 0) + 10);
-            yd2Var.N5 = Math.max(yd2Var.g7, Math.min(ab7Var.x0, bm.R1() ? bm.R0() + i13 : ds1.k(5.0f, Math.min(yd2Var.getParentWidth(), bm.q.y), i13)));
+            yd2Var.N5 = Math.max(yd2Var.g7, Math.min(bb7Var.x0, bm.R1() ? bm.R0() + i13 : ds1.k(5.0f, Math.min(yd2Var.getParentWidth(), bm.q.y), i13)));
         }
         if (yd2Var.v2()) {
             yd2Var.N5 = bm.M(2.0f) + (yd2Var.F6 ? yd2Var.g7 - bm.M(8.0f) : yd2Var.getCompactContentWidth());
         }
         HashMap hashMap7 = this.c;
         HashMap hashMap8 = new HashMap(hashMap7);
-        StringBuilder sb = ab7Var.F0;
+        StringBuilder sb = bb7Var.F0;
         HashMap hashMap9 = this.d;
         if (sb == null || (str = this.e) == null || !str.equals(sb.toString())) {
-            StringBuilder sb2 = ab7Var.F0;
+            StringBuilder sb2 = bb7Var.F0;
             if (sb2 != null) {
                 this.e = sb2.toString();
             }
@@ -330,7 +330,7 @@ public final class kd2 {
             } else {
                 int i17 = length2 - 1;
                 pr0VarArr = pr0VarArr2;
-                int E = ct8.E(2.0f, yd2Var.N5 - (bm.M(5.0f) * i17), length2);
+                int E = dt8.E(2.0f, yd2Var.N5 - (bm.M(5.0f) * i17), length2);
                 i2 = i9;
                 int i18 = 0;
                 while (i18 < length2) {
@@ -344,10 +344,10 @@ public final class kd2 {
                         fq0Var2.i = ((qr0) pr0Var).a;
                     } else if (pr0Var instanceof rr0) {
                         fq0Var2.j = (rr0) pr0Var;
-                        ab7 ab7Var2 = yd2Var.T5;
-                        if (ab7Var2 != null) {
+                        bb7 bb7Var2 = yd2Var.T5;
+                        if (bb7Var2 != null) {
                             i6 = i17;
-                            if (bf2.z(i10, 24, ab7.B0(ab7Var2.k)) && !bf2.z(i10, 5, ab7.B0(yd2Var.T5.k)) && ((b = fq0Var2.j.a) == 2 || b == 3)) {
+                            if (bf2.z(i10, 24, bb7.B0(bb7Var2.k)) && !bf2.z(i10, 5, bb7.B0(yd2Var.T5.k)) && ((b = fq0Var2.j.a) == 2 || b == 3)) {
                                 fq0Var2.m = true;
                             }
                             b2 = pr0Var.b();
@@ -364,8 +364,8 @@ public final class kd2 {
                                 drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
                             }
                             TL_keyboard.KeyboardInlineButton keyboardInlineButton = fq0Var2.i;
-                            String f = keyboardInlineButton == null ? Utilities.f(ps9.a(keyboardInlineButton)) : "";
-                            String m2 = io4.m(i14, i18, "_");
+                            String f = keyboardInlineButton == null ? Utilities.f(qs9.a(keyboardInlineButton)) : "";
+                            String m2 = jo4.m(i14, i18, "_");
                             fq0Var = hashMap == null ? (fq0) hashMap.get(m2) : (fq0) hashMap8.get(f);
                             if (fq0Var == null) {
                                 System.currentTimeMillis();
@@ -374,7 +374,7 @@ public final class kd2 {
                             hashMap9.put(m2, fq0Var2);
                             fq0Var2.c = (i18 * (bm.M(5.0f) + E)) / yd2Var.N5;
                             int i22 = i16;
-                            fq0Var2.d = ps9.v(2.5f, bm.M(48.0f) * i14, i22);
+                            fq0Var2.d = qs9.v(2.5f, bm.M(48.0f) * i14, i22);
                             fq0Var2.e = E / yd2Var.N5;
                             fq0Var2.f = bm.M(44.0f);
                             if (i18 == 0) {
@@ -393,12 +393,12 @@ public final class kd2 {
                             TextPaint textPaint = (TextPaint) yd2Var.c2("paintChatBotButton");
                             HashMap hashMap10 = hashMap;
                             int i23 = i10;
-                            if (frb.c(fq0Var2.i, TL_keyboard.TL_inlineButtonTypeBuy.class) || (ab7.o1(ab7Var.k).flags & 4) == 0) {
+                            if (jrb.c(fq0Var2.i, TL_keyboard.TL_inlineButtonTypeBuy.class) || (bb7.o1(bb7Var.k).flags & 4) == 0) {
                                 i8 = E;
                                 charSequence = pr0Var.d();
                             } else {
                                 i8 = E;
-                                charSequence = hi6.M0(2131747024, null);
+                                charSequence = ii6.M0(2131747024, null);
                             }
                             if ((pr0Var instanceof rr0) || ((rr0) pr0Var).a != 4) {
                                 hashMap5 = hashMap9;
@@ -416,13 +416,13 @@ public final class kd2 {
                                 charSequence2 = append;
                             }
                             CharSequence charSequence4 = charSequence2;
-                            if (frb.c(fq0Var2.i, TL_keyboard.TL_inlineButtonTypeBuy.class)) {
+                            if (jrb.c(fq0Var2.i, TL_keyboard.TL_inlineButtonTypeBuy.class)) {
                                 charSequence4 = charSequence2;
-                                if (ab7.o1(ab7Var.k) instanceof TLRPC.TL_messageMediaInvoice) {
-                                    charSequence4 = j9b.U0(charSequence2);
+                                if (bb7.o1(bb7Var.k) instanceof TLRPC.TL_messageMediaInvoice) {
+                                    charSequence4 = k9b.U0(charSequence2);
                                 }
                             }
-                            if (frb.c(fq0Var2.i, TL_keyboard.TL_inlineButtonTypeCopy.class)) {
+                            if (jrb.c(fq0Var2.i, TL_keyboard.TL_inlineButtonTypeCopy.class)) {
                                 r9 = 0;
                                 charSequence3 = charSequence4;
                             } else {
@@ -434,11 +434,11 @@ public final class kd2 {
                                 append2.setSpan(ip2Var2, 0, 1, 33);
                                 charSequence3 = append2;
                             }
-                            m = qy3.m(charSequence3, textPaint.getFontMetricsInt(), r9, null, r9);
-                            if (fq0Var == null && (tubVar = fq0Var.h) != null && TextUtils.equals(tubVar.i(), m)) {
+                            m = ry3.m(charSequence3, textPaint.getFontMetricsInt(), r9, null, r9);
+                            if (fq0Var == null && (vubVar = fq0Var.h) != null && TextUtils.equals(vubVar.i(), m)) {
                                 fq0Var2.h = fq0Var.h;
                             } else {
-                                fq0Var2.h = new tub(m, textPaint);
+                                fq0Var2.h = new vub(m, textPaint);
                             }
                             arrayList3.add(fq0Var2);
                             if (i18 != i7) {
@@ -448,8 +448,8 @@ public final class kd2 {
                             } else {
                                 i15 = i21;
                             }
-                            tL_inlineButtonTypeUrl = (TL_keyboard.TL_inlineButtonTypeUrl) frb.a(fq0Var2.i, TL_keyboard.TL_inlineButtonTypeUrl.class);
-                            if (ab7Var.r3() && tL_inlineButtonTypeUrl != null) {
+                            tL_inlineButtonTypeUrl = (TL_keyboard.TL_inlineButtonTypeUrl) jrb.a(fq0Var2.i, TL_keyboard.TL_inlineButtonTypeUrl.class);
+                            if (bb7Var.r3() && tL_inlineButtonTypeUrl != null) {
                                 try {
                                     Uri parse = Uri.parse(tL_inlineButtonTypeUrl.url);
                                     String lowerCase = parse.getHost().toLowerCase();
@@ -479,7 +479,7 @@ public final class kd2 {
                     TL_keyboard.KeyboardInlineButton keyboardInlineButton2 = fq0Var2.i;
                     if (keyboardInlineButton2 == null) {
                     }
-                    String m22 = io4.m(i14, i18, "_");
+                    String m22 = jo4.m(i14, i18, "_");
                     if (hashMap == null) {
                     }
                     if (fq0Var == null) {
@@ -488,7 +488,7 @@ public final class kd2 {
                     hashMap9.put(m22, fq0Var2);
                     fq0Var2.c = (i18 * (bm.M(5.0f) + E)) / yd2Var.N5;
                     int i222 = i16;
-                    fq0Var2.d = ps9.v(2.5f, bm.M(48.0f) * i14, i222);
+                    fq0Var2.d = qs9.v(2.5f, bm.M(48.0f) * i14, i222);
                     fq0Var2.e = E / yd2Var.N5;
                     fq0Var2.f = bm.M(44.0f);
                     if (i18 == 0) {
@@ -503,7 +503,7 @@ public final class kd2 {
                     TextPaint textPaint2 = (TextPaint) yd2Var.c2("paintChatBotButton");
                     HashMap hashMap102 = hashMap;
                     int i232 = i10;
-                    if (frb.c(fq0Var2.i, TL_keyboard.TL_inlineButtonTypeBuy.class)) {
+                    if (jrb.c(fq0Var2.i, TL_keyboard.TL_inlineButtonTypeBuy.class)) {
                     }
                     i8 = E;
                     charSequence = pr0Var.d();
@@ -513,19 +513,19 @@ public final class kd2 {
                     hashMap6 = hashMap8;
                     charSequence2 = charSequence;
                     CharSequence charSequence42 = charSequence2;
-                    if (frb.c(fq0Var2.i, TL_keyboard.TL_inlineButtonTypeBuy.class)) {
+                    if (jrb.c(fq0Var2.i, TL_keyboard.TL_inlineButtonTypeBuy.class)) {
                     }
-                    if (frb.c(fq0Var2.i, TL_keyboard.TL_inlineButtonTypeCopy.class)) {
+                    if (jrb.c(fq0Var2.i, TL_keyboard.TL_inlineButtonTypeCopy.class)) {
                     }
-                    m = qy3.m(charSequence3, textPaint2.getFontMetricsInt(), r9, null, r9);
+                    m = ry3.m(charSequence3, textPaint2.getFontMetricsInt(), r9, null, r9);
                     if (fq0Var == null) {
                     }
-                    fq0Var2.h = new tub(m, textPaint2);
+                    fq0Var2.h = new vub(m, textPaint2);
                     arrayList32.add(fq0Var2);
                     if (i18 != i7) {
                     }
-                    tL_inlineButtonTypeUrl = (TL_keyboard.TL_inlineButtonTypeUrl) frb.a(fq0Var2.i, TL_keyboard.TL_inlineButtonTypeUrl.class);
-                    if (ab7Var.r3()) {
+                    tL_inlineButtonTypeUrl = (TL_keyboard.TL_inlineButtonTypeUrl) jrb.a(fq0Var2.i, TL_keyboard.TL_inlineButtonTypeUrl.class);
+                    if (bb7Var.r3()) {
                         Uri parse2 = Uri.parse(tL_inlineButtonTypeUrl.url);
                         String lowerCase2 = parse2.getHost().toLowerCase();
                         fq0Var2.l = (parse2.getQueryParameter("startgroup") == null && ((("http".equals(parse2.getScheme()) || "https".equals(parse2.getScheme())) && ("t.me".equals(lowerCase2) || "telegram.me".equals(lowerCase2) || "telegram.dog".equals(lowerCase2))) || ("tg".equals(parse2.getScheme()) && (tL_inlineButtonTypeUrl.url.startsWith("tg:resolve") || tL_inlineButtonTypeUrl.url.startsWith("tg://resolve"))))) ? true : r9;
@@ -553,7 +553,7 @@ public final class kd2 {
                 if ((i2 & (1 << i14)) != 0) {
                     fq0 fq0Var3 = new fq0(new id2(yd2Var, b3));
                     fq0Var3.b = true;
-                    fq0Var3.d = bm.M(49.0f) + ps9.v(2.5f, bm.M(48.0f) * i14, i5);
+                    fq0Var3.d = bm.M(49.0f) + qs9.v(2.5f, bm.M(48.0f) * i14, i5);
                     fq0Var3.f = bm.M(2.0f);
                     fq0Var3.e = (yd2Var.N5 - bm.M(2.0f)) / yd2Var.N5;
                     arrayList.add(fq0Var3);

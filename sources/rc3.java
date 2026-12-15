@@ -2,24 +2,24 @@
 
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class rc3 {
     public final String a;
-    public final hs4 b;
-    public final hs4 c;
+    public final is4 b;
+    public final is4 c;
     public final byte d;
     public final int e;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public rc3(String str, hs4 hs4Var, hs4 hs4Var2, int i, int i2) {
-        k7f.f(i == 0 || i2 == 0);
-        k7f.f(!TextUtils.isEmpty(str));
+    public rc3(String str, is4 is4Var, is4 is4Var2, int i, int i2) {
+        m7f.f(i == 0 || i2 == 0);
+        m7f.f(!TextUtils.isEmpty(str));
         this.a = str;
-        hs4Var.getClass();
-        this.b = hs4Var;
-        hs4Var2.getClass();
-        this.c = hs4Var2;
+        is4Var.getClass();
+        this.b = is4Var;
+        is4Var2.getClass();
+        this.c = is4Var2;
         this.d = i;
         this.e = i2;
     }

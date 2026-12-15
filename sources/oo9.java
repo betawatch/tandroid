@@ -1,35 +1,46 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class oo9 extends fic {
-    public static final /* synthetic */ int b = 0;
+public final class oo9 extends View implements xxb {
+    public final ayb a;
+    public final Paint b;
+    public wl0 c;
 
-    static {
-        fic.h(new oo9());
+    public oo9(Context context, ayb aybVar) {
+        super(context);
+        this.b = new Paint();
+        this.a = aybVar;
+        updateColors();
     }
 
-    @Override // fic
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
-        po9 po9Var = (po9) view;
-        wl0 wl0Var = (wl0) gicVar.H;
-        jq9 jq9Var = (jq9) gicVar.I;
-        po9Var.a = wl0Var;
-        po9Var.w = jq9Var;
-        po9Var.x = hi6.a0;
-        po9Var.c(wl0Var);
+    @Override // xxb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(eyb.ol));
     }
 
-    @Override // fic
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        return new po9(context, yxbVar);
+    public wl0 getRow() {
+        return this.c;
     }
 
-    @Override // fic
-    public final boolean f() {
-        return false;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.drawRect(0.0f, bm.M(6.0f), getMeasuredWidth(), bm.M(6.0f) + 1, this.b);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(6.0f) + 1);
+    }
+
+    @Override // xxb
+    public final void updateColors() {
+        this.b.setColor(eyb.u0(eyb.ol, this.a));
     }
 }

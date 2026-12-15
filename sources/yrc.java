@@ -1,67 +1,31 @@
 // default package
 
-import android.app.Application;
-import java.lang.reflect.InvocationTargetException;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class yrc extends zl5 {
-    public static yrc H;
-    public static final bm2 I = new bm2(29);
-    public final Application G;
+public abstract class yrc {
+    public final zrc a = new zrc();
 
-    public yrc(Application application) {
-        super((byte) 29);
-        this.G = application;
+    public final void a() {
+        zrc zrcVar = this.a;
+        if (!zrcVar.d) {
+            zrcVar.d = true;
+            synchronized (zrcVar.a) {
+                Iterator it = zrcVar.b.values().iterator();
+                while (it.hasNext()) {
+                    zrc.a((AutoCloseable) it.next());
+                }
+                Iterator it2 = zrcVar.c.iterator();
+                while (it2.hasNext()) {
+                    zrc.a((AutoCloseable) it2.next());
+                }
+                zrcVar.c.clear();
+            }
+        }
+        b();
     }
 
-    @Override // zl5, zrc
-    public final wrc e(Class cls, x43 x43Var) {
-        x43Var.getClass();
-        if (this.G != null) {
-            return g(cls);
-        }
-        Application application = (Application) x43Var.b(I);
-        if (application != null) {
-            return i(cls, application);
-        }
-        if (!cm.class.isAssignableFrom(cls)) {
-            return d2f.a(cls);
-        }
-        gi6.j("CreationExtras must have an application by `APPLICATION_KEY`");
-        return null;
-    }
-
-    @Override // zl5
-    public final wrc g(Class cls) {
-        Application application = this.G;
-        if (application != null) {
-            return i(cls, application);
-        }
-        nfc.g("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
-        return null;
-    }
-
-    public final wrc i(Class cls, Application application) {
-        if (!cm.class.isAssignableFrom(cls)) {
-            return d2f.a(cls);
-        }
-        try {
-            wrc wrcVar = (wrc) cls.getConstructor(Application.class).newInstance(application);
-            wrcVar.getClass();
-            return wrcVar;
-        } catch (IllegalAccessException e) {
-            gy9.d("Cannot create an instance of ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            gy9.d("Cannot create an instance of ", cls, e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            gy9.d("Cannot create an instance of ", cls, e3);
-            return null;
-        } catch (InvocationTargetException e4) {
-            gy9.d("Cannot create an instance of ", cls, e4);
-            return null;
-        }
+    public void b() {
     }
 }

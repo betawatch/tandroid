@@ -2,7 +2,7 @@ package org.jni_zero;
 
 import org.jni_zero.JniTypeToken;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 class JniPtrImpl<T extends JniTypeToken> extends JniPtrImplBase<T> {
     public JniPtrImpl(long j) {
@@ -10,7 +10,7 @@ class JniPtrImpl<T extends JniTypeToken> extends JniPtrImplBase<T> {
         if (j != 0) {
             return;
         }
-        gi6.j("JNI Zero internal error: if the pointer is 0, it should be converted to null");
+        hi6.j("JNI Zero internal error: if the pointer is 0, it should be converted to null");
         throw null;
     }
 
@@ -20,7 +20,7 @@ class JniPtrImpl<T extends JniTypeToken> extends JniPtrImplBase<T> {
         if (j != 0) {
             return j;
         }
-        prb.b("Safe JNI Pointer violation: Attempted to access a JniPtr after it was released.");
+        trb.b("Safe JNI Pointer violation: Attempted to access a JniPtr after it was released.");
         return 0L;
     }
 

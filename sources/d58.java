@@ -1,38 +1,21 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class d58 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jd9 b;
+public final class d58 extends e46 {
+    public final /* synthetic */ blb m;
 
-    public /* synthetic */ d58(jd9 jd9Var, byte b) {
-        this.a = b;
-        this.b = jd9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d58(blb blbVar, wlb wlbVar, m85 m85Var) {
+        super(wlbVar, false, m85Var);
+        this.m = blbVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        jd9 jd9Var = this.b;
-        switch (b) {
-            case 0:
-                bm.E2(jd9Var);
-                break;
-            case 1:
-                super.onAnimationEnd(animator);
-                jd9Var.M0.e();
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                jd9Var.R = null;
-                jd9Var.o0 = 0.0f;
-                jd9Var.m0 = null;
-                jd9Var.invalidate();
-                break;
+    @Override // e46
+    public final void b(boolean z) {
+        super.b(z);
+        if (z) {
+            this.m.J0(false);
         }
     }
 }

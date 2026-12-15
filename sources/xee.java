@@ -1,13 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class xee implements fz7 {
-    public static final xee a = new xee();
-    public static final re4 b = new re4("identifiedLanguage", o40.o(j4c.o(bod.class, new umd(1))));
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-    @Override // l64
-    public final void a(Object obj, Object obj2) {
-        ((gz7) obj2).a(b, ((x2f) obj).a);
+/* loaded from: classes.dex */
+public final class xee extends AbstractList implements i2e, RandomAccess {
+    public final x1e a;
+
+    public xee(x1e x1eVar) {
+        this.a = x1eVar;
+    }
+
+    @Override // i2e
+    public final List c() {
+        return DesugarCollections.unmodifiableList(this.a.b);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* synthetic */ Object get(int i) {
+        return (String) this.a.get(i);
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final Iterator iterator() {
+        zrd zrdVar = new zrd((byte) 2);
+        zrdVar.b = this.a.iterator();
+        return zrdVar;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final ListIterator listIterator(int i) {
+        yee yeeVar = new yee((byte) 0);
+        yeeVar.b = this.a.listIterator(i);
+        return yeeVar;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.size();
+    }
+
+    @Override // i2e
+    public final i2e g() {
+        return this;
     }
 }

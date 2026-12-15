@@ -1,66 +1,45 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.os.SystemClock;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class pxb implements SensorEventListener {
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        float ceil;
-        float f = sensorEvent.values[0];
-        if (f <= 0.0f) {
-            f = 0.1f;
-        }
-        if (a.x || !a.w) {
-            return;
-        }
-        if (f > 500.0f) {
-            ceil = 1.0f;
-            cyb.h = 1.0f;
-        } else {
-            ceil = ((float) Math.ceil((Math.log(f) * 9.932299613952637d) + 27.05900001525879d)) / 100.0f;
-            cyb.h = ceil;
-        }
-        if (ceil > cyb.q) {
-            if (cyb.k) {
-                cyb.k = false;
-                bm.r(cyb.m);
-            }
-            if (cyb.j) {
-                return;
-            }
-            cyb.j = true;
-            bm.g3(cyb.l, Math.abs(cyb.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
-            return;
-        }
-        MediaController y = MediaController.y();
-        if (y.J) {
-            if (y.I()) {
-                return;
-            }
-            ab7 ab7Var = y.v0;
-            if (ab7Var != null && (ab7.T4(ab7Var.k) || y.v0.i4())) {
-                return;
-            }
-        }
-        if (cyb.j) {
-            cyb.j = false;
-            bm.r(cyb.l);
-        }
-        if (cyb.k) {
-            return;
-        }
-        cyb.k = true;
-        bm.g3(cyb.m, Math.abs(cyb.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
+public final /* synthetic */ class pxb implements zmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ String c;
+
+    public /* synthetic */ pxb(boolean z, String str, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = str;
     }
 
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    @Override // zmc
+    public final void a(Object obj) {
+        byte b = this.a;
+        String str = this.c;
+        boolean z = this.b;
+        z5d z5dVar = (z5d) obj;
+        switch (b) {
+            case 0:
+                if (z5dVar != null && z && eyb.vm.add(str)) {
+                    dyb dybVar = eyb.I;
+                    cyb i = dybVar != null ? dybVar.i(false) : null;
+                    if (i != null && str.equals(i.o)) {
+                        eyb.s1(true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (z5dVar != null && z && eyb.vm.add(str)) {
+                    dyb dybVar2 = eyb.I;
+                    zxb zxbVar = dybVar2 != null ? dybVar2.j0 : null;
+                    if (zxbVar != null && str.equals(zxbVar.c)) {
+                        eyb.s1(true);
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

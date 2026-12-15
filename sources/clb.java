@@ -1,22 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class clb implements no4 {
-    public final /* synthetic */ ulb a;
+public final class clb extends bv3 {
+    public final /* synthetic */ xlb c0;
 
-    public clb(ulb ulbVar) {
-        this.a = ulbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public clb(xlb xlbVar, Context context, boolean z) {
+        super(context, z);
+        this.c0 = xlbVar;
     }
 
-    @Override // no4
-    public final void setInvert(float f) {
-        ulb ulbVar = this.a;
-        bm.m3(ulbVar.n, f > 0.5f);
-        bm.p3(ulbVar.n, f > 0.5f);
+    @Override // bv3
+    public final void k0(boolean z) {
+        xlb xlbVar = this.c0;
+        xlbVar.p1.b(xlbVar.d1.getText());
+        xlbVar.p1.a(false, z, xlbVar.l0);
     }
 
-    @Override // no4
-    public final void invalidate() {
+    @Override // org.telegram.messenger.camera.CameraView
+    public final void receivedAmplitude(double d) {
+        we9 we9Var = this.c0.P0;
+        if (we9Var != null) {
+            we9Var.h0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
+        }
+    }
+
+    @Override // bv3, org.telegram.messenger.camera.CameraView
+    public final void toggleDual() {
+        super.toggleDual();
+        xlb xlbVar = this.c0;
+        xlbVar.G0.setValue(isDual());
+        xlbVar.G0.setContentDescription(ii6.M0(isDual() ? 2131754882 : 2131754883, null));
+        xlbVar.e0(xlbVar.B());
     }
 }

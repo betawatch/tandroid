@@ -2,9 +2,9 @@
 
 import android.os.Build;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class wf3 implements js8 {
+public final /* synthetic */ class wf3 implements ks8 {
     public final /* synthetic */ hg3 a;
     public final /* synthetic */ cg3 b;
 
@@ -17,20 +17,20 @@ public final /* synthetic */ class wf3 implements js8 {
     
         if (r7.b != false) goto L37;
      */
-    @Override // js8
+    @Override // ks8
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final boolean apply(Object obj) {
         Boolean bool;
-        cya cyaVar;
-        hs4 hs4Var = (hs4) obj;
+        dya dyaVar;
+        is4 is4Var = (is4) obj;
         hg3 hg3Var = this.a;
         hg3Var.getClass();
         if (this.b.A0 && ((bool = hg3Var.k) == null || !bool.booleanValue())) {
-            int i = hs4Var.N;
+            int i = is4Var.N;
             if (i != -1 && i > 2) {
-                String str = hs4Var.t;
+                String str = is4Var.t;
                 if (str != null) {
                     switch (str) {
                         case "audio/eac3-joc":
@@ -38,14 +38,14 @@ public final /* synthetic */ class wf3 implements js8 {
                         case "audio/ac4":
                         case "audio/eac3":
                             if (Build.VERSION.SDK_INT >= 32) {
-                                cya cyaVar2 = hg3Var.i;
-                                if (cyaVar2 != null) {
+                                dya dyaVar2 = hg3Var.i;
+                                if (dyaVar2 != null) {
                                     break;
                                 }
                             }
                             break;
                         default:
-                            if (Build.VERSION.SDK_INT >= 32 || (cyaVar = hg3Var.i) == null || !cyaVar.b || !cyaVar.c() || !hg3Var.i.d() || !hg3Var.i.a(hg3Var.j, hs4Var)) {
+                            if (Build.VERSION.SDK_INT >= 32 || (dyaVar = hg3Var.i) == null || !dyaVar.b || !dyaVar.c() || !hg3Var.i.d() || !hg3Var.i.a(hg3Var.j, is4Var)) {
                                 return false;
                             }
                             break;

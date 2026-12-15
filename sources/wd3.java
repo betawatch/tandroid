@@ -5,9 +5,9 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.LockSupport;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class wd3 extends c84 implements Runnable {
+public final class wd3 extends d84 implements Runnable {
     private static volatile Thread _thread;
     private static volatile int debugStatus;
     public static final wd3 w;
@@ -26,19 +26,19 @@ public final class wd3 extends c84 implements Runnable {
         x = TimeUnit.MILLISECONDS.toNanos(l.longValue());
     }
 
-    @Override // c84, rg3
-    public final ds3 a(long j, v2c v2cVar, d03 d03Var) {
+    @Override // d84, rg3
+    public final es3 a(long j, x2c x2cVar, d03 d03Var) {
         long j2 = j > 0 ? j >= 9223372036854L ? Long.MAX_VALUE : 1000000 * j : 0L;
         if (j2 >= 4611686018427387903L) {
-            return yu7.a;
+            return zu7.a;
         }
         long nanoTime = System.nanoTime();
-        z74 z74Var = new z74(j2 + nanoTime, v2cVar);
-        p(nanoTime, z74Var);
-        return z74Var;
+        a84 a84Var = new a84(j2 + nanoTime, x2cVar);
+        p(nanoTime, a84Var);
+        return a84Var;
     }
 
-    @Override // c84
+    @Override // d84
     public final void j(Runnable runnable) {
         if (debugStatus == 4) {
             throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
@@ -46,7 +46,7 @@ public final class wd3 extends c84 implements Runnable {
         super.j(runnable);
     }
 
-    @Override // c84
+    @Override // d84
     public final Thread m() {
         Thread thread;
         Thread thread2 = _thread;
@@ -66,8 +66,8 @@ public final class wd3 extends c84 implements Runnable {
         return thread;
     }
 
-    @Override // c84
-    public final void o(long j, a84 a84Var) {
+    @Override // d84
+    public final void o(long j, b84 b84Var) {
         throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
     }
 
@@ -76,8 +76,8 @@ public final class wd3 extends c84 implements Runnable {
         if (i == 2 || i == 3) {
             debugStatus = 3;
             Unsafe unsafe = cy.a;
-            unsafe.putObjectVolatile(this, c84.r, (Object) null);
-            unsafe.putObjectVolatile(this, c84.h, (Object) null);
+            unsafe.putObjectVolatile(this, d84.r, (Object) null);
+            unsafe.putObjectVolatile(this, d84.h, (Object) null);
             notifyAll();
         }
     }
@@ -85,7 +85,7 @@ public final class wd3 extends c84 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         boolean n;
-        k1c.a.set(this);
+        m1c.a.set(this);
         try {
             synchronized (this) {
                 int i = debugStatus;
@@ -139,7 +139,7 @@ public final class wd3 extends c84 implements Runnable {
         }
     }
 
-    @Override // c84, x74
+    @Override // d84, y74
     public final void shutdown() {
         debugStatus = 4;
         super.shutdown();

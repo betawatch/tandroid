@@ -1,28 +1,98 @@
 // default package
 
-import java.util.Random;
-import org.telegram.tgnet.TLObject;
+import java.util.Hashtable;
+import java.util.StringTokenizer;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class sb4 extends ThreadLocal {
-    public final /* synthetic */ byte a;
+public final class sb4 {
+    public static final Hashtable b;
+    public static final Object[] c;
+    public static /* synthetic */ Class d;
+    public final ClassLoader a;
 
-    @Override // java.lang.ThreadLocal
-    public final Object initialValue() {
-        switch (this.a) {
-            case 0:
-                return new Random();
-            case 1:
-                op5 op5Var = new op5();
-                op5Var.a = new byte[TLObject.FLAG_12];
-                return op5Var;
-            case 2:
-                return Long.valueOf(System.currentTimeMillis() - 1000);
-            case 3:
-                return Boolean.FALSE;
-            default:
-                return 0L;
+    static {
+        Hashtable hashtable = new Hashtable();
+        b = hashtable;
+        hashtable.put("void", Void.TYPE);
+        hashtable.put("boolean", Boolean.TYPE);
+        hashtable.put("byte", Byte.TYPE);
+        hashtable.put("char", Character.TYPE);
+        hashtable.put("short", Short.TYPE);
+        hashtable.put("int", Integer.TYPE);
+        hashtable.put("long", Long.TYPE);
+        hashtable.put("float", Float.TYPE);
+        hashtable.put("double", Double.TYPE);
+        c = new Object[0];
+    }
+
+    public sb4(Class cls, String str) {
+        this.a = cls.getClassLoader();
+    }
+
+    /* JADX WARN: Unreachable blocks removed: 3, instructions: 5 */
+    public static Class a(ClassLoader classLoader, String str) {
+        if (str.equals("*")) {
+            return null;
         }
+        Class cls = (Class) b.get(str);
+        if (cls != null) {
+            return cls;
+        }
+        try {
+            return classLoader == null ? Class.forName(str) : Class.forName(str, false, classLoader);
+        } catch (ClassNotFoundException unused) {
+            Class<ClassNotFoundException> cls2 = d;
+            if (cls2 == null) {
+                cls2 = ClassNotFoundException.class;
+                d = cls2;
+            }
+            return cls2;
+        }
+    }
+
+    public static aia b(yl4 yl4Var, Object obj, Object obj2) {
+        return new aia(yl4Var, obj, obj2, c, (byte) 7);
+    }
+
+    public static aia c(yl4 yl4Var, Object obj, Object obj2, Object obj3) {
+        return new aia(yl4Var, obj, obj2, new Object[]{obj3}, (byte) 7);
+    }
+
+    public final la d(String str, String str2, String str3, String str4, String str5) {
+        ClassLoader classLoader = this.a;
+        Class a = a(classLoader, str2);
+        StringTokenizer stringTokenizer = new StringTokenizer(str3, ":");
+        int countTokens = stringTokenizer.countTokens();
+        Class[] clsArr = new Class[countTokens];
+        for (int i = 0; i < countTokens; i++) {
+            clsArr[i] = a(classLoader, stringTokenizer.nextToken());
+        }
+        StringTokenizer stringTokenizer2 = new StringTokenizer(str4, ":");
+        int countTokens2 = stringTokenizer2.countTokens();
+        String[] strArr = new String[countTokens2];
+        for (int i2 = 0; i2 < countTokens2; i2++) {
+            strArr[i2] = stringTokenizer2.nextToken();
+        }
+        StringTokenizer stringTokenizer3 = new StringTokenizer("", ":");
+        int countTokens3 = stringTokenizer3.countTokens();
+        Class[] clsArr2 = new Class[countTokens3];
+        for (int i3 = 0; i3 < countTokens3; i3++) {
+            clsArr2[i3] = a(classLoader, stringTokenizer3.nextToken());
+        }
+        Class a2 = a(classLoader, str5);
+        la laVar = new la((byte) 2);
+        laVar.b = 1;
+        laVar.c = str;
+        laVar.e = a;
+        laVar.g = clsArr;
+        laVar.h = a2;
+        return laVar;
+    }
+
+    public final yl4 e(la laVar) {
+        yl4 yl4Var = new yl4((byte) 10, false);
+        yl4Var.b = laVar;
+        return yl4Var;
     }
 }

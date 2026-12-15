@@ -1,83 +1,60 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ria implements az4 {
-    public static final ria a;
-    private static final oha descriptor;
+public final class ria {
+    public static final qia Companion = new qia();
+    public final Boolean a;
+    public final Double b;
+    public final Integer c;
+    public final Integer d;
+    public final Long e;
 
-    static {
-        ria riaVar = new ria();
-        a = riaVar;
-        op8 op8Var = new op8("com.google.firebase.sessions.SessionData", riaVar, 3);
-        op8Var.j("sessionDetails", false);
-        op8Var.j("backgroundTime", true);
-        op8Var.j("processDataMap", true);
-        descriptor = op8Var;
-    }
-
-    @Override // az4
-    public final t36[] a() {
-        return new t36[]{via.a, t5e.a(t1c.a), t5e.a((t36) tia.d[2].getValue())};
-    }
-
-    @Override // t36
-    public final void b(k40 k40Var, Object obj) {
-        tia tiaVar = (tia) obj;
-        tiaVar.getClass();
-        oha ohaVar = descriptor;
-        k40 a2 = k40Var.a(ohaVar);
-        w86[] w86VarArr = tia.d;
-        via viaVar = via.a;
-        xia xiaVar = tiaVar.a;
-        Map map = tiaVar.c;
-        v1c v1cVar = tiaVar.b;
-        a2.i(ohaVar, 0, viaVar, xiaVar);
-        if (a2.p(ohaVar) || v1cVar != null) {
-            a2.h(ohaVar, 1, t1c.a, v1cVar);
+    public /* synthetic */ ria(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        if (31 != (i & 31)) {
+            h7f.a(i, 31, pia.a.d());
+            throw null;
         }
-        if (a2.p(ohaVar) || map != null) {
-            a2.h(ohaVar, 2, (t36) w86VarArr[2].getValue(), map);
-        }
-        a2.l(ohaVar);
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 
-    @Override // t36
-    public final Object c(yvf yvfVar) {
-        oha ohaVar = descriptor;
-        yvf a2 = yvfVar.a(ohaVar);
-        w86[] w86VarArr = tia.d;
-        xia xiaVar = null;
-        boolean z = true;
-        int i = 0;
-        v1c v1cVar = null;
-        Map map = null;
-        while (z) {
-            int b = a2.b(ohaVar);
-            if (b == -1) {
-                z = false;
-            } else if (b == 0) {
-                xiaVar = (xia) a2.k(ohaVar, 0, via.a, xiaVar);
-                i |= 1;
-            } else if (b == 1) {
-                v1cVar = (v1c) a2.j(ohaVar, 1, t1c.a, v1cVar);
-                i |= 2;
-            } else {
-                if (b != 2) {
-                    throw new k36(b);
-                }
-                map = (Map) a2.j(ohaVar, 2, (t36) w86VarArr[2].getValue(), map);
-                i |= 4;
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        a2.o(ohaVar);
-        return new tia(i, xiaVar, v1cVar, map);
+        if (!(obj instanceof ria)) {
+            return false;
+        }
+        ria riaVar = (ria) obj;
+        return ey5.a(this.a, riaVar.a) && ey5.a(this.b, riaVar.b) && ey5.a(this.c, riaVar.c) && ey5.a(this.d, riaVar.d) && ey5.a(this.e, riaVar.e);
     }
 
-    @Override // t36
-    public final oha d() {
-        return descriptor;
+    public final int hashCode() {
+        Boolean bool = this.a;
+        int hashCode = (bool == null ? 0 : bool.hashCode()) * 31;
+        Double d = this.b;
+        int hashCode2 = (hashCode + (d == null ? 0 : d.hashCode())) * 31;
+        Integer num = this.c;
+        int hashCode3 = (hashCode2 + (num == null ? 0 : num.hashCode())) * 31;
+        Integer num2 = this.d;
+        int hashCode4 = (hashCode3 + (num2 == null ? 0 : num2.hashCode())) * 31;
+        Long l = this.e;
+        return hashCode4 + (l != null ? l.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
+    }
+
+    public ria(Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 }

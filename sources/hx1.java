@@ -5,7 +5,7 @@ import android.text.Spanned;
 import java.math.BigDecimal;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hx1 implements InputFilter {
     public final /* synthetic */ byte a;
@@ -45,7 +45,7 @@ public final /* synthetic */ class hx1 implements InputFilter {
                 if (max >= 0 && (sb3.length() - max) - 1 > 9) {
                     return spanned.subSequence(i3, i4);
                 }
-                if (j5d.m0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
+                if (l5d.m0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
                     return spanned.subSequence(i3, i4);
                 }
                 if (i == i2) {

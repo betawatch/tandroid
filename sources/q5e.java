@@ -1,18 +1,88 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class q5e implements fz7 {
-    public static final q5e a = new q5e();
+public final class q5e extends vhe {
+    private static final q5e zzb;
+    private tie zzd = hqe.e;
 
     static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)));
+        q5e q5eVar = new q5e();
+        zzb = q5eVar;
+        vhe.k(q5e.class, q5eVar);
     }
 
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static j5e n() {
+        return (j5e) zzb.f();
+    }
+
+    public static void o(q5e q5eVar, ArrayList arrayList) {
+        tie tieVar = q5eVar.zzd;
+        if (!((v7e) tieVar).a) {
+            tieVar = tieVar.zzd(tieVar.size() << 1);
+            q5eVar.zzd = tieVar;
+        }
+        Charset charset = aje.a;
+        int size = arrayList.size();
+        if (tieVar instanceof ArrayList) {
+            ((ArrayList) tieVar).ensureCapacity(tieVar.size() + size);
+        } else if (tieVar instanceof hqe) {
+            hqe hqeVar = (hqe) tieVar;
+            int i = hqeVar.c + size;
+            int length = hqeVar.b.length;
+            if (i > length) {
+                if (length != 0) {
+                    while (length < i) {
+                        length = Math.max(((length * 3) / 2) + 1, 10);
+                    }
+                    hqeVar.b = Arrays.copyOf(hqeVar.b, length);
+                } else {
+                    hqeVar.b = new Object[Math.max(i, 10)];
+                }
+            }
+        }
+        int size2 = tieVar.size();
+        int size3 = arrayList.size();
+        for (int i2 = 0; i2 < size3; i2++) {
+            Object obj = arrayList.get(i2);
+            if (obj == null) {
+                String n = jo4.n(tieVar.size() - size2, "Element at index ", " is null.");
+                int size4 = tieVar.size();
+                while (true) {
+                    size4--;
+                    if (size4 < size2) {
+                        zad.f(n);
+                        return;
+                    }
+                    tieVar.remove(size4);
+                }
+            } else {
+                tieVar.add(obj);
+            }
+        }
+    }
+
+    @Override // vhe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new nqe(zzb, "\u0004\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzd", c5e.class});
+        }
+        if (i2 == 3) {
+            return new q5e();
+        }
+        if (i2 == 4) {
+            return new j5e(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
         }
         throw null;
     }

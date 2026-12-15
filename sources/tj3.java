@@ -12,9 +12,9 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tj3 implements sf9, tf9, ok4, vd, h45, vz7, i45, aoa, gf9 {
+public final /* synthetic */ class tj3 implements tf9, uf9, pk4, vd, i45, wz7, j45, boa, hf9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ om3 b;
 
@@ -23,13 +23,13 @@ public final /* synthetic */ class tj3 implements sf9, tf9, ok4, vd, h45, vz7, i
         this.b = om3Var;
     }
 
-    @Override // tf9
+    @Override // uf9
     public final boolean c(int i, View view) {
         this.b.O3(i);
         return false;
     }
 
-    @Override // gf9
+    @Override // hf9
     public final void e() {
         om3 om3Var = this.b;
         om3Var.R = true;
@@ -50,7 +50,7 @@ public final /* synthetic */ class tj3 implements sf9, tf9, ok4, vd, h45, vz7, i
 
     /* JADX WARN: Removed duplicated region for block: B:36:0x00b7 A[SYNTHETIC] */
     /* JADX WARN: Removed duplicated region for block: B:40:0x009b A[SYNTHETIC] */
-    @Override // sf9
+    @Override // tf9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -60,22 +60,22 @@ public final /* synthetic */ class tj3 implements sf9, tf9, ok4, vd, h45, vz7, i
         om3 om3Var = this.b;
         switch (b) {
             case 0:
-                gic G = om3Var.D0.m0.G(i);
+                iic G = om3Var.D0.m0.G(i);
                 Object obj = G != null ? G.H : null;
                 if (!(obj instanceof TLRPC.Chat)) {
-                    if (obj instanceof ab7) {
-                        ab7 ab7Var = (ab7) obj;
+                    if (obj instanceof bb7) {
+                        bb7 bb7Var = (bb7) obj;
                         Bundle bundle = new Bundle();
-                        long B0 = ab7.B0(ab7Var.k);
-                        TLRPC.Message message = ab7Var.k;
+                        long B0 = bb7.B0(bb7Var.k);
+                        TLRPC.Message message = bb7Var.k;
                         if (B0 >= 0) {
-                            bundle.putLong("user_id", ab7.B0(message));
+                            bundle.putLong("user_id", bb7.B0(message));
                         } else {
-                            bundle.putLong("chat_id", -ab7.B0(message));
+                            bundle.putLong("chat_id", -bb7.B0(message));
                         }
-                        bundle.putInt("message_id", ab7Var.f1());
+                        bundle.putInt("message_id", bb7Var.f1());
                         gw1 gw1Var = new gw1(bundle);
-                        om3.C3(gw1Var, ab7Var);
+                        om3.C3(gw1Var, bb7Var);
                         om3Var.presentFragment(gw1Var);
                         break;
                     }
@@ -83,17 +83,17 @@ public final /* synthetic */ class tj3 implements sf9, tf9, ok4, vd, h45, vz7, i
                     Bundle bundle2 = new Bundle();
                     bundle2.putLong("chat_id", ((TLRPC.Chat) obj).id);
                     gw1 gw1Var2 = new gw1(bundle2);
-                    e6a e6aVar = om3Var.D0.m0;
-                    e6aVar.getClass();
+                    f6a f6aVar = om3Var.D0.m0;
+                    f6aVar.getClass();
                     ArrayList arrayList = new ArrayList();
                     while (true) {
                         i++;
-                        if (i >= e6aVar.E.size()) {
+                        if (i >= f6aVar.E.size()) {
                             gw1Var2.cc = arrayList;
                             om3Var.presentFragment(gw1Var2);
                             break;
                         } else {
-                            gic G2 = e6aVar.G(i);
+                            iic G2 = f6aVar.G(i);
                             if (G2 != null) {
                                 Object obj2 = G2.H;
                                 if (obj2 instanceof TLRPC.Chat) {
@@ -116,10 +116,10 @@ public final /* synthetic */ class tj3 implements sf9, tf9, ok4, vd, h45, vz7, i
             default:
                 Object I = om3Var.D0.e0.I(i);
                 if (!(I instanceof TLRPC.TL_sponsoredPeer)) {
-                    if (view instanceof g49) {
-                        g49 g49Var = (g49) view;
-                        if (g49Var.o0) {
-                            om3Var.j5(g49Var.getDialogId(), view);
+                    if (view instanceof h49) {
+                        h49 h49Var = (h49) view;
+                        if (h49Var.o0) {
+                            om3Var.j5(h49Var.getDialogId(), view);
                             break;
                         }
                     }
@@ -129,33 +129,33 @@ public final /* synthetic */ class tj3 implements sf9, tf9, ok4, vd, h45, vz7, i
                         om3Var.D4(view, i, vl3Var.e0);
                         break;
                     } else {
-                        wc9 wc9Var = vl3Var.b0;
+                        xc9 xc9Var = vl3Var.b0;
                         om3Var.E4(view, i, f, vl3Var.e0);
                         break;
                     }
                 } else {
                     TLRPC.TL_sponsoredPeer tL_sponsoredPeer = (TLRPC.TL_sponsoredPeer) I;
                     om3Var.presentFragment(gw1.da(si3.n(tL_sponsoredPeer.peer)));
-                    c6a c6aVar = om3Var.D0.e0;
-                    c6aVar.getClass();
+                    d6a d6aVar = om3Var.D0.e0;
+                    d6aVar.getClass();
                     TLRPC.TL_messages_clickSponsoredMessage tL_messages_clickSponsoredMessage = new TLRPC.TL_messages_clickSponsoredMessage();
                     tL_messages_clickSponsoredMessage.random_id = tL_sponsoredPeer.random_id;
-                    ConnectionsManager.getInstance(c6aVar.t0).sendRequest(tL_messages_clickSponsoredMessage, null);
+                    ConnectionsManager.getInstance(d6aVar.t0).sendRequest(tL_messages_clickSponsoredMessage, null);
                     break;
                 }
         }
     }
 
-    @Override // i45
+    @Override // j45
     public final int h() {
-        return this.b.getThemedColor(cyb.X5);
+        return this.b.getThemedColor(eyb.X5);
     }
 
     public final void i(boolean z, ArrayList arrayList, ArrayList arrayList2, boolean z2) {
         this.b.u5(z, arrayList, arrayList2, z2, true);
     }
 
-    @Override // sf9
+    @Override // tf9
     public final void l(View view, float f, float f2) {
         byte b = this.a;
     }
@@ -190,7 +190,7 @@ public final /* synthetic */ class tj3 implements sf9, tf9, ok4, vd, h45, vz7, i
                         return;
                     }
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                     return;
                 }
             case 9:
@@ -200,25 +200,25 @@ public final /* synthetic */ class tj3 implements sf9, tf9, ok4, vd, h45, vz7, i
                     om3Var.getParentActivity().startActivity(intent3);
                     break;
                 } catch (Exception e2) {
-                    bg4.g(e2, true);
+                    cg4.g(e2, true);
                     return;
                 }
         }
     }
 
-    @Override // h45
+    @Override // i45
     public final void q(int i) {
         this.b.D3(i);
     }
 
-    @Override // vz7
-    public final ndd r1(View view, ndd nddVar) {
+    @Override // wz7
+    public final pdd r1(View view, pdd pddVar) {
         om3 om3Var = this.b;
-        om3Var.w.j(nddVar);
-        uw5 I0 = bm.I0(nddVar, false);
+        om3Var.w.j(pddVar);
+        vw5 I0 = bm.I0(pddVar, false);
         om3Var.l4 = I0.b;
         om3Var.m4 = I0.d;
-        int i = nddVar.a.f(8).d;
+        int i = pddVar.a.f(8).d;
         if (om3Var.n4 != i) {
             om3Var.n4 = i;
             om3Var.fragmentView.requestLayout();
@@ -237,12 +237,12 @@ public final /* synthetic */ class tj3 implements sf9, tf9, ok4, vd, h45, vz7, i
         }
         gl3 gl3Var = om3Var.H3;
         if (gl3Var != null) {
-            rrc.b(gl3Var, nddVar);
+            trc.b(gl3Var, pddVar);
         }
-        return ndd.b;
+        return pdd.b;
     }
 
-    @Override // sf9
+    @Override // tf9
     public final boolean z(View view) {
         byte b = this.a;
         return false;

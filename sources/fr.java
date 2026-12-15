@@ -21,11 +21,11 @@ import android.widget.Spinner;
 import android.widget.SpinnerAdapter;
 import android.widget.ThemedSpinnerAdapter;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class fr extends Spinner {
     public static final int[] r = {R.attr.spinnerMode};
-    public final qy4 a;
+    public final ry4 a;
     public final Context b;
     public final tq c;
     public SpinnerAdapter d;
@@ -46,11 +46,11 @@ public final class fr extends Spinner {
         super(context, attributeSet, org.telegram.messenger.beta.R.attr.spinnerStyle);
         TypedArray typedArray;
         this.n = new Rect();
-        j1c.a(getContext(), this);
-        int[] iArr = ya9.v;
-        bn9 v = bn9.v(context, attributeSet, iArr, org.telegram.messenger.beta.R.attr.spinnerStyle);
+        l1c.a(getContext(), this);
+        int[] iArr = za9.v;
+        cn9 v = cn9.v(context, attributeSet, iArr, org.telegram.messenger.beta.R.attr.spinnerStyle);
         TypedArray typedArray2 = (TypedArray) v.c;
-        this.a = new qy4(this);
+        this.a = new ry4(this);
         int resourceId = typedArray2.getResourceId(4, 0);
         if (resourceId != 0) {
             this.b = new pz2(context, resourceId);
@@ -94,7 +94,7 @@ public final class fr extends Spinner {
             yqVar.c = typedArray2.getString(2);
         } else if (i == 1) {
             cr crVar = new cr(this, this.b, attributeSet);
-            bn9 v2 = bn9.v(this.b, attributeSet, iArr, org.telegram.messenger.beta.R.attr.spinnerStyle);
+            cn9 v2 = cn9.v(this.b, attributeSet, iArr, org.telegram.messenger.beta.R.attr.spinnerStyle);
             this.h = ((TypedArray) v2.c).getLayoutDimension(3, -2);
             crVar.i(v2.o(1));
             crVar.T = typedArray2.getString(2);
@@ -153,9 +153,9 @@ public final class fr extends Spinner {
     @Override // android.view.ViewGroup, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        qy4 qy4Var = this.a;
-        if (qy4Var != null) {
-            qy4Var.b();
+        ry4 ry4Var = this.a;
+        if (ry4Var != null) {
+            ry4Var.b();
         }
     }
 
@@ -198,17 +198,17 @@ public final class fr extends Spinner {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        qy4 qy4Var = this.a;
-        if (qy4Var != null) {
-            return qy4Var.f();
+        ry4 ry4Var = this.a;
+        if (ry4Var != null) {
+            return ry4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        qy4 qy4Var = this.a;
-        if (qy4Var != null) {
-            return qy4Var.g();
+        ry4 ry4Var = this.a;
+        if (ry4Var != null) {
+            return ry4Var.g();
         }
         return null;
     }
@@ -302,18 +302,18 @@ public final class fr extends Spinner {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        qy4 qy4Var = this.a;
-        if (qy4Var != null) {
-            qy4Var.i();
+        ry4 ry4Var = this.a;
+        if (ry4Var != null) {
+            ry4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        qy4 qy4Var = this.a;
-        if (qy4Var != null) {
-            qy4Var.j(i);
+        ry4 ry4Var = this.a;
+        if (ry4Var != null) {
+            ry4Var.j(i);
         }
     }
 
@@ -359,7 +359,7 @@ public final class fr extends Spinner {
 
     @Override // android.widget.Spinner
     public void setPopupBackgroundResource(int i) {
-        setPopupBackgroundDrawable(e2e.a(getPopupContext(), i));
+        setPopupBackgroundDrawable(g2e.a(getPopupContext(), i));
     }
 
     @Override // android.widget.Spinner
@@ -373,16 +373,16 @@ public final class fr extends Spinner {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        qy4 qy4Var = this.a;
-        if (qy4Var != null) {
-            qy4Var.p(colorStateList);
+        ry4 ry4Var = this.a;
+        if (ry4Var != null) {
+            ry4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        qy4 qy4Var = this.a;
-        if (qy4Var != null) {
-            qy4Var.q(mode);
+        ry4 ry4Var = this.a;
+        if (ry4Var != null) {
+            ry4Var.q(mode);
         }
     }
 }

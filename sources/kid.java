@@ -1,32 +1,138 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
 import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class kid extends c4 implements dn9 {
-    public static final Parcelable.Creator<kid> CREATOR = new rgd((byte) 10);
-    public final ArrayList a;
-    public final String b;
+public final class kid extends uhd {
+    public final TaskCompletionSource b;
+    public final /* synthetic */ byte c;
+    public final Object d;
 
-    public kid(String str, ArrayList arrayList) {
-        this.a = arrayList;
-        this.b = str;
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public kid(pe6 pe6Var, TaskCompletionSource taskCompletionSource) {
+        this(4, taskCompletionSource);
+        this.c = (byte) 1;
+        this.d = pe6Var;
     }
 
-    @Override // dn9
-    public final Status a() {
-        return this.b != null ? Status.e : Status.r;
+    @Override // pid
+    public final void a(Status status) {
+        this.b.trySetException(new bp(status));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.n(parcel, 1, this.a);
-        m9f.l(parcel, 2, this.b);
-        m9f.s(parcel, r);
+    @Override // pid
+    public final void b(RuntimeException runtimeException) {
+        this.b.trySetException(runtimeException);
+    }
+
+    @Override // pid
+    public final /* bridge */ /* synthetic */ void c(sgc sgcVar, boolean z) {
+        byte b = this.c;
+    }
+
+    @Override // pid
+    public final void d(mhd mhdVar) {
+        try {
+            k(mhdVar);
+        } catch (DeadObjectException e) {
+            a(pid.e(e));
+            throw e;
+        } catch (RemoteException e2) {
+            a(pid.e(e2));
+        } catch (RuntimeException e3) {
+            this.b.trySetException(e3);
+        }
+    }
+
+    @Override // uhd
+    public final yb4[] f(mhd mhdVar) {
+        byte b = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                return ((yhd) obj).a.b;
+            default:
+                yhd yhdVar = (yhd) mhdVar.f.get((pe6) obj);
+                if (yhdVar == null) {
+                    return null;
+                }
+                return yhdVar.a.b;
+        }
+    }
+
+    @Override // uhd
+    public final boolean g(mhd mhdVar) {
+        byte b = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                return ((yhd) obj).a.c;
+            default:
+                yhd yhdVar = (yhd) mhdVar.f.get((pe6) obj);
+                return yhdVar != null && yhdVar.a.c;
+        }
+    }
+
+    @Override // uhd
+    public final int h(mhd mhdVar) {
+        byte b = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                return ((yhd) obj).a.d;
+            default:
+                yhd yhdVar = (yhd) mhdVar.f.get((pe6) obj);
+                if (yhdVar != null) {
+                    return yhdVar.a.d;
+                }
+                return -1;
+        }
+    }
+
+    public final void k(mhd mhdVar) {
+        switch (this.c) {
+            case 0:
+                yhd yhdVar = (yhd) this.d;
+                zhd zhdVar = yhdVar.a;
+                zhdVar.e.a.accept(mhdVar.b, this.b);
+                pe6 pe6Var = zhdVar.a.b;
+                if (pe6Var != null) {
+                    mhdVar.f.put(pe6Var, yhdVar);
+                    break;
+                }
+                break;
+            default:
+                yhd yhdVar2 = (yhd) mhdVar.f.remove((pe6) this.d);
+                if (yhdVar2 == null) {
+                    this.b.trySetResult(Boolean.FALSE);
+                    break;
+                } else {
+                    ((gi9) yhdVar2.b.c).b.accept(mhdVar.b, this.b);
+                    yhdVar2.a.a.b = null;
+                    break;
+                }
+        }
+    }
+
+    public kid(int i, TaskCompletionSource taskCompletionSource) {
+        super(i);
+        this.b = taskCompletionSource;
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public kid(yhd yhdVar, TaskCompletionSource taskCompletionSource) {
+        this(3, taskCompletionSource);
+        this.c = (byte) 0;
+        this.d = yhdVar;
+    }
+
+    private final /* bridge */ /* synthetic */ void i(sgc sgcVar, boolean z) {
+    }
+
+    private final /* bridge */ /* synthetic */ void j(sgc sgcVar, boolean z) {
     }
 }

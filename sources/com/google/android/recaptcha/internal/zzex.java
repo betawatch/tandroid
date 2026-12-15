@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzex extends zpb implements gw4 {
+final class zzex extends dqb implements hw4 {
     int zza;
     final /* synthetic */ zzfp zzb;
     final /* synthetic */ long zzc;
@@ -24,15 +24,15 @@ final class zzex extends zpb implements gw4 {
         return zzexVar;
     }
 
-    @Override // gw4
+    @Override // hw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzex) create((zzgr) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((zzex) create((zzgr) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        a9f.b(obj);
+        c9f.b(obj);
         if (i != 0) {
             return obj;
         }
@@ -41,7 +41,7 @@ final class zzex extends zpb implements gw4 {
         d03 c = zzfp.zzf(zzfpVar).zza().c();
         zzew zzewVar = new zzew(this.zzc, zzfpVar, zzgrVar, this.zzd, null);
         this.zza = 1;
-        Object c2 = s5e.c(c, zzewVar, this);
+        Object c2 = u5e.c(c, zzewVar, this);
         m03 m03Var = m03.a;
         return c2 == m03Var ? m03Var : c2;
     }

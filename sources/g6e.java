@@ -1,8 +1,36 @@
 // default package
 
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public interface g6e {
-    boolean zza(Class cls);
+public final class g6e extends vhe {
+    private static final g6e zzb;
+    private int zzd;
+    private String zze = "";
 
-    w9e zzb(Class cls);
+    static {
+        g6e g6eVar = new g6e();
+        zzb = g6eVar;
+        vhe.k(g6e.class, g6eVar);
+    }
+
+    @Override // vhe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new nqe(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
+        }
+        if (i2 == 3) {
+            return new g6e();
+        }
+        if (i2 == 4) {
+            return new x4e(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
+    }
 }

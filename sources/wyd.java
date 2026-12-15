@@ -1,45 +1,49 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class wyd {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+public final class wyd implements e0e {
+    public final byte a;
 
-    static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length < 0) {
-                throw new n0e("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-            }
-            if ((0 - 0) + length > Integer.MAX_VALUE) {
-                throw n0e.a();
-            }
-        } catch (n0e e) {
-            throw new IllegalArgumentException(e);
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public wyd(int i) {
+        this.a = i;
     }
 
-    public static nyd a(Object obj, Object obj2) {
-        nyd nydVar = (nyd) ((apd) obj);
-        lyd lydVar = (lyd) nydVar.a(5);
-        lydVar.a(nydVar);
-        apd apdVar = (apd) obj2;
-        if (lydVar.a.getClass().isInstance(apdVar)) {
-            lydVar.a((nyd) apdVar);
-            return lydVar.c();
-        }
-        gi6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return e0e.class;
     }
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof e0e)) {
+            return false;
+        }
+        e0e e0eVar = (e0e) obj;
+        return this.a == e0eVar.zza() && yzd.a.equals(e0eVar.zzb());
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (yzd.a.hashCode() ^ 2041407134);
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + yzd.a + ')';
+    }
+
+    @Override // e0e
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // e0e
+    public final yzd zzb() {
+        return yzd.a;
     }
 }

@@ -5,43 +5,43 @@ import android.graphics.Typeface;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class y31 extends z21 {
-    public final gb9 a;
+    public final hb9 a;
     public final jo b;
     public final jo c;
 
-    public y31(Context context, yxb yxbVar) {
-        super(context, yxbVar);
-        int i = cyb.qj;
+    public y31(Context context, ayb aybVar) {
+        super(context, aybVar);
+        int i = eyb.qj;
         getThemedColor(i);
-        setBackground(getThemedColor(cyb.oj));
-        gb9 gb9Var = new gb9(context);
-        this.a = gb9Var;
-        gb9Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(gb9Var, h3f.h(56.0f, 48.0f, 8388627));
+        setBackground(getThemedColor(eyb.oj));
+        hb9 hb9Var = new hb9(context);
+        this.a = hb9Var;
+        hb9Var.setScaleType(ImageView.ScaleType.CENTER);
+        addView(hb9Var, j3f.h(56.0f, 48.0f, 8388627));
         getThemedColor(i);
-        getThemedColor(cyb.pj);
+        getThemedColor(eyb.pj);
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, h3f.i(-1.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
+        addView(linearLayout, j3f.i(-1.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
         jo joVar = new jo(context, true, true, true);
         this.b = joVar;
         joVar.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
-        ezb.U(joVar, i, yxbVar);
+        gzb.U(joVar, i, aybVar);
         joVar.setTextSize(bm.M(14.0f));
         joVar.setTypeface(bm.o());
         joVar.setEllipsizeByGradient(true);
-        linearLayout.addView(joVar, h3f.o(-1, 20));
+        linearLayout.addView(joVar, j3f.o(-1, 20));
         jo joVar2 = new jo(context, true, true, true);
         this.c = joVar2;
         joVar2.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
-        ezb.U(joVar2, i, yxbVar);
+        gzb.U(joVar2, i, aybVar);
         joVar2.setTypeface(Typeface.SANS_SERIF);
         joVar2.setTextSize(bm.M(13.0f));
         joVar2.setEllipsizeByGradient(true);
-        linearLayout.addView(joVar2, h3f.o(-1, 18));
+        linearLayout.addView(joVar2, j3f.o(-1, 18));
     }
 
     @Override // i31

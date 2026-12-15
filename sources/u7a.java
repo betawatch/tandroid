@@ -1,23 +1,13 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class u7a {
-    public final iv9 a;
-    public final ArrayList b = new ArrayList(50);
-    public final ArrayList c = new ArrayList(50);
-    public final Paint d;
-    public RectF e;
-    public long f;
-
-    public u7a(iv9 iv9Var) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.a = iv9Var;
-        paint.setStrokeWidth(bm.M(1.33f));
-    }
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
 }

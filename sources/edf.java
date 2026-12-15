@@ -1,19 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.util.Map;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class edf implements fz7 {
-    public static final edf a = new edf();
-
-    static {
-        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)));
-    }
-
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class edf {
+    public static bhc a(bhc bhcVar, String[] strArr, Map map) {
+        int i = 0;
+        if (bhcVar == null) {
+            if (strArr == null) {
+                return null;
+            }
+            if (strArr.length == 1) {
+                return (bhc) map.get(strArr[0]);
+            }
+            if (strArr.length > 1) {
+                bhc bhcVar2 = new bhc();
+                int length = strArr.length;
+                while (i < length) {
+                    bhcVar2.a((bhc) map.get(strArr[i]));
+                    i++;
+                }
+                return bhcVar2;
+            }
+        } else if (strArr != null) {
+            if (strArr.length == 1) {
+                bhcVar.a((bhc) map.get(strArr[0]));
+                return bhcVar;
+            }
+            if (strArr.length > 1) {
+                int length2 = strArr.length;
+                while (i < length2) {
+                    bhcVar.a((bhc) map.get(strArr[i]));
+                    i++;
+                }
+            }
         }
-        throw null;
+        return bhcVar;
     }
 }

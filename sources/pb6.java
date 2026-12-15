@@ -2,136 +2,169 @@
 
 import android.content.Context;
 import android.graphics.PointF;
+import android.util.DisplayMetrics;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public class pb6 extends ah9 {
-    public final LinearInterpolator i;
-    public final DecelerateInterpolator j;
-    public final float k;
-    public int l;
-    public int m;
-    public final byte n;
-    public final float o;
-    public int p;
+public class pb6 extends bh9 {
+    public static final boolean q;
+    public PointF k;
+    public final DisplayMetrics l;
+    public float n;
+    public final LinearInterpolator i = new LinearInterpolator();
+    public final DecelerateInterpolator j = new DecelerateInterpolator();
+    public boolean m = false;
+    public int o = 0;
+    public int p = 0;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public pb6(Context context, int i) {
-        this.i = new LinearInterpolator();
-        this.j = new DecelerateInterpolator(1.5f);
-        this.l = 0;
-        this.m = 0;
-        this.o = 1.0f;
-        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
-        this.n = i;
+    static {
+        boolean z = o21.a;
+        q = true;
     }
 
-    @Override // ah9
-    public final PointF a(int i) {
-        pg9 pg9Var = this.c;
-        if (pg9Var instanceof nb6) {
-            return ((nb6) pg9Var).D0(i);
-        }
-        return null;
+    public pb6(Context context) {
+        this.l = context.getResources().getDisplayMetrics();
     }
 
-    @Override // ah9
-    public final void d(int i, int i2, zg9 zg9Var) {
+    @Override // bh9
+    public final void d(int i, int i2, ah9 ah9Var) {
+        PointF pointF;
         if (this.b.y.r() == 0) {
             h();
             return;
         }
-        int i3 = this.l;
+        if (q && (pointF = this.k) != null && (pointF.x * i < 0.0f || pointF.y * i2 < 0.0f)) {
+            trb.b("Scroll happened in the opposite direction of the target. Some calculations are wrong");
+            return;
+        }
+        int i3 = this.o;
         int i4 = i3 - i;
         if (i3 * i4 <= 0) {
             i4 = 0;
         }
-        this.l = i4;
-        int i5 = this.m;
+        this.o = i4;
+        int i5 = this.p;
         int i6 = i5 - i2;
         int i7 = i5 * i6 > 0 ? i6 : 0;
-        this.m = i7;
+        this.p = i7;
         if (i4 == 0 && i7 == 0) {
-            PointF a = a(this.a);
-            if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
-                zg9Var.d = this.a;
-                h();
-            } else {
-                ah9.b(a);
-                this.l = (int) (a.x * 10000.0f);
-                this.m = (int) (a.y * 10000.0f);
-                zg9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
-            }
+            q(ah9Var);
         }
     }
 
-    @Override // ah9
+    @Override // bh9
     public final void f() {
-        this.m = 0;
-        this.l = 0;
+        this.p = 0;
+        this.o = 0;
+        this.k = null;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0058, code lost:
-    
-        if (r0 >= 0) goto L18;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0077  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0088  */
-    @Override // ah9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(View view, zg9 zg9Var) {
-        int i;
-        int ceil;
-        pg9 pg9Var = this.c;
-        if (pg9Var != null && pg9Var.e()) {
-            qg9 qg9Var = (qg9) view.getLayoutParams();
-            int y = pg9.y(view) - ((ViewGroup.MarginLayoutParams) qg9Var).topMargin;
-            int v = pg9.v(view) + ((ViewGroup.MarginLayoutParams) qg9Var).bottomMargin;
-            int B = (pg9Var.n - pg9Var.B()) - pg9Var.E();
-            int i2 = v - y;
-            byte b = this.n;
-            int E = b == 2 ? pg9Var.E() + this.p : i2 > B ? 0 : b == 0 ? (B - i2) / 2 : (pg9Var.E() + this.p) - bm.M(88.0f);
-            int i3 = i2 + E;
-            i = E - y;
-            if (i <= 0) {
-                i = i3 - v;
-            }
-            ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
-            if (ceil <= 0) {
-                zg9Var.b(0, -i, Math.max((int) (this.o * 400.0f), ceil), this.j);
-                return;
-            } else {
-                i();
-                return;
-            }
-        }
-        i = 0;
-        ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
-        if (ceil <= 0) {
+    @Override // bh9
+    public void g(View view, ah9 ah9Var) {
+        int j = j(o(), view);
+        int k = k(p(), view);
+        int m = m((int) Math.sqrt((k * k) + (j * j)));
+        if (m > 0) {
+            ah9Var.b(-j, -k, m, this.j);
         }
     }
 
-    @Override // ah9
-    public void e() {
+    public int i(int i, int i2, int i3, int i4, int i5) {
+        if (i5 == -1) {
+            return i3 - i;
+        }
+        if (i5 != 0) {
+            if (i5 == 1) {
+                return i4 - i2;
+            }
+            hi6.j("snap preference should be one of the constants defined in SmoothScroller, starting with SNAP_");
+            return 0;
+        }
+        int i6 = i3 - i;
+        if (i6 > 0) {
+            return i6;
+        }
+        int i7 = i4 - i2;
+        if (i7 < 0) {
+            return i7;
+        }
+        return 0;
     }
 
-    public void i() {
+    public final int j(int i, View view) {
+        qg9 qg9Var = this.c;
+        if (qg9Var == null || !qg9Var.d()) {
+            return 0;
+        }
+        rg9 rg9Var = (rg9) view.getLayoutParams();
+        return i(qg9.w(view) - ((ViewGroup.MarginLayoutParams) rg9Var).leftMargin, qg9.x(view) + ((ViewGroup.MarginLayoutParams) rg9Var).rightMargin, qg9Var.C(), qg9Var.m - qg9Var.D(), i);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public pb6(Context context, int i, float f) {
-        this.i = new LinearInterpolator();
-        this.j = new DecelerateInterpolator(1.5f);
-        this.l = 0;
-        this.m = 0;
-        this.o = f;
-        this.k = (25.0f / context.getResources().getDisplayMetrics().densityDpi) * f;
-        this.n = i;
+    public int k(int i, View view) {
+        qg9 qg9Var = this.c;
+        if (qg9Var == null || !qg9Var.e()) {
+            return 0;
+        }
+        rg9 rg9Var = (rg9) view.getLayoutParams();
+        return i(qg9.y(view) - ((ViewGroup.MarginLayoutParams) rg9Var).topMargin, qg9.v(view) + ((ViewGroup.MarginLayoutParams) rg9Var).bottomMargin, qg9Var.E(), qg9Var.n - qg9Var.B(), i);
+    }
+
+    public float l(DisplayMetrics displayMetrics) {
+        return 25.0f / displayMetrics.densityDpi;
+    }
+
+    public int m(int i) {
+        return (int) Math.ceil(n(i) / 0.3356d);
+    }
+
+    public int n(int i) {
+        float abs = Math.abs(i);
+        if (!this.m) {
+            this.n = l(this.l);
+            this.m = true;
+        }
+        return (int) Math.ceil(abs * this.n);
+    }
+
+    public final int o() {
+        PointF pointF = this.k;
+        if (pointF == null) {
+            return 0;
+        }
+        float f = pointF.x;
+        if (f != 0.0f) {
+            return f > 0.0f ? 1 : -1;
+        }
+        return 0;
+    }
+
+    public int p() {
+        PointF pointF = this.k;
+        if (pointF == null) {
+            return 0;
+        }
+        float f = pointF.y;
+        if (f != 0.0f) {
+            return f > 0.0f ? 1 : -1;
+        }
+        return 0;
+    }
+
+    public void q(ah9 ah9Var) {
+        PointF a = a(this.a);
+        if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
+            ah9Var.d = this.a;
+            h();
+            return;
+        }
+        bh9.b(a);
+        this.k = a;
+        this.o = (int) (a.x * 10000.0f);
+        this.p = (int) (a.y * 10000.0f);
+        ah9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.i);
     }
 }

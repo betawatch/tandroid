@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class sn2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -67,27 +67,27 @@ public final /* synthetic */ class sn2 implements Runnable {
                         imageView.setImageResource(R.drawable.menu_lightbulb);
                         imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
                         imageView.setScaleType(ImageView.ScaleType.CENTER);
-                        frameLayout.addView(imageView, h3f.d(24, 24.0f, 19, 12.0f, 12.0f, 12.0f, 12.0f));
+                        frameLayout.addView(imageView, j3f.d(24, 24.0f, 19, 12.0f, 12.0f, 12.0f, 12.0f));
                         TextView textView = new TextView(wn2Var.getContext());
-                        io4.u(13.0f, 2131744262, 1, textView, null);
+                        jo4.u(13.0f, 2131744262, 1, textView, null);
                         textView.setTextColor(-1);
-                        frameLayout.addView(textView, h3f.d(-1, -2.0f, 23, 47.0f, 8.0f, 24.0f, 8.0f));
-                        s06 I = s06.I(wn2Var.a, wn2Var.b, wn2Var);
+                        frameLayout.addView(textView, j3f.d(-1, -2.0f, 23, 47.0f, 8.0f, 24.0f, 8.0f));
+                        t06 I = t06.I(wn2Var.a, wn2Var.b, wn2Var);
                         if (wn2Var.k0.n.K) {
-                            uwa uwaVar = new uwa(wn2Var.getContext(), 0);
-                            uwaVar.b = 0.0f;
-                            uwaVar.c = 1.5f;
-                            uwaVar.c(wn2Var.k0.n.P);
-                            uwaVar.h = new ah2(wn2Var, (byte) 26);
-                            uwaVar.S = bm.M(220.0f);
-                            I.q(uwaVar);
+                            vwa vwaVar = new vwa(wn2Var.getContext(), 0);
+                            vwaVar.b = 0.0f;
+                            vwaVar.c = 1.5f;
+                            vwaVar.c(wn2Var.k0.n.P);
+                            vwaVar.h = new ah2(wn2Var, (byte) 26);
+                            vwaVar.S = bm.M(220.0f);
+                            I.q(vwaVar);
                             I.o(true);
                         }
                         I.k0 = (short) 220;
-                        I.b(R.drawable.menu_camera_retake, hi6.M0(2131744371, null), new sn2(wn2Var, (byte) 4), false);
-                        I.b(R.drawable.msg_delete, hi6.M0(2131751557, null), new sn2(wn2Var, (byte) 5), true);
+                        I.b(R.drawable.menu_camera_retake, ii6.M0(2131744371, null), new sn2(wn2Var, (byte) 4), false);
+                        I.b(R.drawable.msg_delete, ii6.M0(2131751557, null), new sn2(wn2Var, (byte) 5), true);
                         I.o(true);
-                        I.r(frameLayout, h3f.o(rv7.w3, -2));
+                        I.r(frameLayout, j3f.o(sv7.w3, -2));
                         I.p = new vc((byte) 10);
                         I.i = (byte) 1;
                         I.m0 = true;
@@ -124,8 +124,8 @@ public final /* synthetic */ class sn2 implements Runnable {
                 if (mainPart == null) {
                     j = 0;
                 } else {
-                    dib dibVar = mainPart.n;
-                    j = dibVar.X + ((long) (dibVar.V * dibVar.h0));
+                    gib gibVar = mainPart.n;
+                    j = gibVar.X + ((long) (gibVar.V * gibVar.h0));
                 }
                 int i = 0;
                 while (i < wn2Var.h.size()) {
@@ -135,14 +135,14 @@ public final /* synthetic */ class sn2 implements Runnable {
                         long k2 = Utilities.k((position + j) - vn2Var4.n.X, duration, 0L);
                         if (!wn2Var.o0 || wn2Var.r0) {
                             float f2 = k2;
-                            dib dibVar2 = vn2Var4.n;
+                            gib gibVar2 = vn2Var4.n;
                             float f3 = duration;
-                            if (f2 > dibVar2.V * f3 && f2 < dibVar2.W * f3) {
+                            if (f2 > gibVar2.V * f3 && f2 < gibVar2.W * f3) {
                                 z = z3;
-                                dib dibVar3 = vn2Var4.n;
+                                gib gibVar3 = vn2Var4.n;
                                 float f4 = duration;
                                 z2 = z;
-                                k = Utilities.k(k2, (long) (dibVar3.W * f4), (long) (dibVar3.V * f4));
+                                k = Utilities.k(k2, (long) (gibVar3.W * f4), (long) (gibVar3.V * f4));
                                 if (vn2Var4.d.isPlaying() != z2) {
                                     un2 un2Var5 = vn2Var4.d;
                                     if (z2) {
@@ -153,9 +153,9 @@ public final /* synthetic */ class sn2 implements Runnable {
                                 }
                                 un2 un2Var6 = vn2Var4.d;
                                 if (!wn2Var.w0) {
-                                    dib dibVar4 = vn2Var4.n;
-                                    if (!dibVar4.Y && wn2Var.o0) {
-                                        f = dibVar4.P;
+                                    gib gibVar4 = vn2Var4.n;
+                                    if (!gibVar4.Y && wn2Var.o0) {
+                                        f = gibVar4.P;
                                         un2Var6.setVolume(f);
                                         if (Math.abs((vn2Var4.g >= 0 ? vn2Var4.g : vn2Var4.d.getCurrentPosition()) - k) <= 450 && vn2Var4.g < 0) {
                                             un2 un2Var7 = vn2Var4.d;
@@ -174,10 +174,10 @@ public final /* synthetic */ class sn2 implements Runnable {
                             }
                         }
                         z = false;
-                        dib dibVar32 = vn2Var4.n;
+                        gib gibVar32 = vn2Var4.n;
                         float f42 = duration;
                         z2 = z;
-                        k = Utilities.k(k2, (long) (dibVar32.W * f42), (long) (dibVar32.V * f42));
+                        k = Utilities.k(k2, (long) (gibVar32.W * f42), (long) (gibVar32.V * f42));
                         if (vn2Var4.d.isPlaying() != z2) {
                         }
                         un2 un2Var62 = vn2Var4.d;
@@ -191,13 +191,13 @@ public final /* synthetic */ class sn2 implements Runnable {
                     i++;
                     z3 = true;
                 }
-                s2c s2cVar = wn2Var.s0;
-                if (s2cVar != null) {
-                    s2cVar.setProgress(position);
+                u2c u2cVar = wn2Var.s0;
+                if (u2cVar != null) {
+                    u2cVar.setProgress(position);
                 }
-                jv8 jv8Var = wn2Var.t0;
-                if (jv8Var != null) {
-                    jv8Var.w(true);
+                kv8 kv8Var = wn2Var.t0;
+                if (kv8Var != null) {
+                    kv8Var.w(true);
                     wn2Var.t0.y(true);
                 }
                 if (wn2Var.o0 && wn2Var.r0) {
@@ -251,22 +251,22 @@ public final /* synthetic */ class sn2 implements Runnable {
                     if (runnable3 != null) {
                         runnable3.run();
                     }
-                    ulb ulbVar = ((ilb) wn2Var).y0;
-                    ulbVar.J0.a(false, true);
+                    xlb xlbVar = ((llb) wn2Var).y0;
+                    xlbVar.J0.a(false, true);
                     int size = mn2Var.e.size();
-                    rn2 rn2Var = ulbVar.H0;
+                    rn2 rn2Var = xlbVar.H0;
                     if (size > 1) {
-                        ulbVar.A0 = mn2Var;
+                        xlbVar.A0 = mn2Var;
                         rn2Var.a(new nn2(mn2Var, false), true);
-                        ulbVar.H0.b(true, true);
+                        xlbVar.H0.b(true, true);
                     } else {
                         rn2Var.b(false, true);
                     }
-                    ulbVar.m0(true);
-                    hy4 hy4Var = ulbVar.N0;
-                    if (hy4Var != null) {
-                        hy4Var.setMultipleOnClick(ulbVar.B0.i());
-                        ulbVar.N0.setMaxCount(Math.min(10, mn2.b() - ulbVar.B0.getFilledCount()));
+                    xlbVar.m0(true);
+                    iy4 iy4Var = xlbVar.N0;
+                    if (iy4Var != null) {
+                        iy4Var.setMultipleOnClick(xlbVar.B0.i());
+                        xlbVar.N0.setMaxCount(Math.min(10, mn2.b() - xlbVar.B0.getFilledCount()));
                         break;
                     }
                 }

@@ -17,7 +17,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ExternalActionActivity;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bg implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -33,7 +33,7 @@ public final /* synthetic */ class bg implements DialogInterface.OnDismissListen
     @Override // android.content.DialogInterface.OnDismissListener
     public final void onDismiss(DialogInterface dialogInterface) {
         Runnable runnable;
-        t4d t4dVar;
+        v4d v4dVar;
         byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.b;
@@ -123,7 +123,7 @@ public final /* synthetic */ class bg implements DialogInterface.OnDismissListen
                     ActionBarLayout actionBarLayout = launchActivity.p0;
                     e lastFragment = actionBarLayout == null ? null : actionBarLayout.getLastFragment();
                     try {
-                        String str2 = hi6.D0().B.c;
+                        String str2 = ii6.D0().B.c;
                         if (lastFragment != null) {
                             e41 Q = m41.b0(lastFragment).Q(R.raw.msg_translate, 36, LaunchActivity.T(2131752520, "ChangeLanguageLater", str2.equals("en") ? launchActivity.J0 : launchActivity.I0));
                             Q.j = 5000;
@@ -134,24 +134,24 @@ public final /* synthetic */ class bg implements DialogInterface.OnDismissListen
                             Q2.j();
                         }
                     } catch (Exception e) {
-                        bg4.g(e, true);
+                        cg4.g(e, true);
                     }
                     launchActivity.G0 = null;
                 } else if (deVar == launchActivity.E0) {
-                    lj7.e1();
-                    SharedPreferences.Editor edit = lj7.e1().edit();
+                    mj7.e1();
+                    SharedPreferences.Editor edit = mj7.e1().edit();
                     edit.putBoolean("proxy_enabled", false);
                     edit.commit();
                     ConnectionsManager.setProxySettings(false, null);
-                    rv7.e().k(rv7.F4, new Object[0]);
+                    sv7.e().k(sv7.F4, new Object[0]);
                     launchActivity.E0 = null;
                 }
                 launchActivity.D0.remove(deVar);
                 break;
             case 11:
-                w77 w77Var = (w77) obj2;
+                x77 x77Var = (x77) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    w77Var.Q();
+                    x77Var.Q();
                     break;
                 }
                 break;
@@ -163,18 +163,18 @@ public final /* synthetic */ class bg implements DialogInterface.OnDismissListen
                 }
                 break;
             case 13:
-                ub8 ub8Var = (ub8) obj;
+                vb8 vb8Var = (vb8) obj;
                 if (!((boolean[]) obj2)[0]) {
-                    ub8Var.a(Boolean.FALSE);
+                    vb8Var.a(Boolean.FALSE);
                     break;
                 }
                 break;
             case 14:
-                a9a a9aVar = (a9a) obj2;
+                b9a b9aVar = (b9a) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    a9aVar.a(true);
+                    b9aVar.a(true);
                 }
-                a9aVar.x = null;
+                b9aVar.x = null;
                 break;
             case 15:
                 ((boolean[]) obj2)[0] = true;
@@ -185,16 +185,16 @@ public final /* synthetic */ class bg implements DialogInterface.OnDismissListen
                 }
                 break;
             case 16:
-                nda ndaVar = (nda) obj2;
+                oda odaVar = (oda) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    ndaVar.a(Boolean.FALSE, null);
+                    odaVar.a(Boolean.FALSE, null);
                     break;
                 }
                 break;
             case 17:
-                wuc wucVar = (wuc) obj2;
+                yuc yucVar = (yuc) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    wucVar.u0.b();
+                    yucVar.u0.b();
                     break;
                 }
                 break;
@@ -204,12 +204,12 @@ public final /* synthetic */ class bg implements DialogInterface.OnDismissListen
                 e S = LaunchActivity.S();
                 if (S != null) {
                     if (user != null) {
-                        t4dVar = new t4d(user);
+                        v4dVar = new v4d(user);
                     } else {
-                        t4dVar = new t4d(wallettransactionpeeruser.address);
-                        t4dVar.B0(wallettransactionpeeruser.domain);
+                        v4dVar = new v4d(wallettransactionpeeruser.address);
+                        v4dVar.B0(wallettransactionpeeruser.domain);
                     }
-                    S.presentFragment(t4dVar);
+                    S.presentFragment(v4dVar);
                     break;
                 }
                 break;

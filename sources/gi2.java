@@ -4,37 +4,37 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gi2 implements dq6, o4a {
+public final /* synthetic */ class gi2 implements eq6, p4a {
     public final /* synthetic */ ii2 a;
 
     public /* synthetic */ gi2(ii2 ii2Var) {
         this.a = ii2Var;
     }
 
-    @Override // o4a
-    public final to6 S0() {
+    @Override // p4a
+    public final uo6 S0() {
         return null;
     }
 
-    @Override // o4a
+    @Override // p4a
     public final boolean T1(int i) {
         return true;
     }
 
-    @Override // dq6
-    public final boolean d(eq6 eq6Var, boolean z) {
-        int intValue = ((Integer) eq6Var.getTag()).intValue();
+    @Override // eq6
+    public final boolean d(fq6 fq6Var, boolean z) {
+        int intValue = ((Integer) fq6Var.getTag()).intValue();
         ii2 ii2Var = this.a;
         TLObject E = ii2Var.E(intValue);
         if (!(E instanceof TLRPC.ChannelParticipant)) {
             return false;
         }
-        return ii2Var.E.j0((TLRPC.ChannelParticipant) E, !z, eq6Var);
+        return ii2Var.E.j0((TLRPC.ChannelParticipant) E, !z, fq6Var);
     }
 
-    @Override // o4a
+    @Override // p4a
     public final void s(int i) {
         ii2 ii2Var = this.a;
         ji2 ji2Var = ii2Var.E;
@@ -52,12 +52,12 @@ public final /* synthetic */ class gi2 implements dq6, o4a {
         ji2Var.b.e(false, true);
     }
 
-    @Override // o4a
-    public final to6 u1() {
+    @Override // p4a
+    public final uo6 u1() {
         return null;
     }
 
-    @Override // o4a
+    @Override // p4a
     public final void l2(ArrayList arrayList) {
     }
 }

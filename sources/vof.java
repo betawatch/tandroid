@@ -1,25 +1,38 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.widget.RemoteViews;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class vof extends c4 {
-    public static final Parcelable.Creator<vof> CREATOR = new sff((byte) 17);
-    public String[] a;
-    public int[] b;
-    public RemoteViews c;
-    public byte[] d;
+public final class vof extends nuf {
+    private static final vof zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.m(parcel, 1, this.a);
-        m9f.g(parcel, 2, this.b);
-        m9f.k(parcel, 3, this.c, i);
-        m9f.c(parcel, 4, this.d);
-        m9f.s(parcel, r);
+    static {
+        vof vofVar = new vof();
+        zzb = vofVar;
+        nuf.e(vof.class, vofVar);
+    }
+
+    @Override // nuf
+    public final Object h(int i, nuf nufVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new kwf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", glf.w, "zzg"});
+        }
+        if (i2 == 3) {
+            return new vof();
+        }
+        if (i2 == 4) {
+            return new nof(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

@@ -1,39 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class kt5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mt5 b;
-    public final /* synthetic */ Boolean c;
+    public final /* synthetic */ nt5 b;
 
-    public /* synthetic */ kt5(mt5 mt5Var, Boolean bool, byte b) {
+    public /* synthetic */ kt5(nt5 nt5Var, byte b) {
         this.a = b;
-        this.b = mt5Var;
-        this.c = bool;
+        this.b = nt5Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        Boolean bool = this.c;
-        mt5 mt5Var = this.b;
-        byte b2 = 1;
+        nt5 nt5Var = this.b;
         switch (b) {
             case 0:
-                mt5Var.h.u.remove(mt5Var.a.e);
-                bm.f3(new kt5(mt5Var, bool, b2));
+                st5 st5Var = nt5Var.h;
+                ThreadLocal threadLocal = st5.I;
+                st5Var.R(true);
+                break;
+            case 1:
+                nt5Var.h.u.remove(nt5Var.a.e);
+                bm.f3(new kt5(nt5Var, (byte) 3));
+                break;
+            case 2:
+                st5 st5Var2 = nt5Var.h;
+                ThreadLocal threadLocal2 = st5.I;
+                st5Var2.R(true);
                 break;
             default:
-                boolean booleanValue = bool.booleanValue();
-                ft5 ft5Var = mt5Var.a;
-                if (!booleanValue) {
-                    rv7.f(ft5Var.o).k(rv7.b2, ft5Var.e, 2);
-                    break;
-                } else {
-                    rv7.f(ft5Var.o).k(rv7.a2, ft5Var.e, ft5Var.p);
-                    break;
-                }
+                gt5 gt5Var = nt5Var.a;
+                sv7.f(gt5Var.o).k(sv7.b2, gt5Var.e, 1);
+                break;
         }
     }
 }

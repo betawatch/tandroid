@@ -1,20 +1,40 @@
 // default package
 
-import java.util.Map;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class v54 extends zu5 {
-    public static final v54 h = new v54(ni9.h, 0);
+public final class v54 implements d03, Serializable {
+    public static final v54 a = new v54();
 
-    @Override // zu5, r3
-    public final Map a() {
-        return this.e;
+    @Override // d03
+    public final b03 get(c03 c03Var) {
+        c03Var.getClass();
+        return null;
     }
 
-    @Override // zu5
-    /* renamed from: m */
-    public final cv5 a() {
-        return this.e;
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override // d03
+    public final d03 minusKey(c03 c03Var) {
+        c03Var.getClass();
+        return this;
+    }
+
+    @Override // d03
+    public final d03 plus(d03 d03Var) {
+        d03Var.getClass();
+        return d03Var;
+    }
+
+    public final String toString() {
+        return "EmptyCoroutineContext";
+    }
+
+    @Override // d03
+    public final Object fold(Object obj, hw4 hw4Var) {
+        return obj;
     }
 }

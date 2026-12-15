@@ -1,53 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ng6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pg6 b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ ng6(pg6 pg6Var, byte b) {
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ng6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qg6 b;
+
+    public /* synthetic */ ng6(qg6 qg6Var, byte b) {
         this.a = b;
-        this.b = pg6Var;
+        this.b = qg6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        pg6 pg6Var = this.b;
+        qg6 qg6Var = this.b;
         switch (b) {
             case 0:
-                pg6Var.u();
-                rv7.f(pg6Var.e).k(rv7.H2, Long.valueOf(pg6Var.s.id));
-                pg6Var.E(true);
-                break;
-            case 1:
-                pg6Var.A();
-                break;
-            case 2:
-                pg6Var.B();
-                break;
-            case 3:
-                rv7.f(pg6Var.e).k(rv7.H2, Long.valueOf(pg6Var.j()));
-                break;
-            case 4:
-            case 7:
-                pg6Var.G();
-                break;
-            case 5:
-                pg6Var.B();
-                break;
-            case 6:
-                if (!pg6Var.w) {
-                    pg6Var.x();
+                if (tLObject instanceof TLRPC.Updates) {
+                    mj7.s1(qg6Var.e).Z3((TLRPC.Updates) tLObject, false);
                     break;
                 }
                 break;
-            case 8:
-                pg6Var.A();
+            case 1:
+                bm.f3(new sz5(qg6Var, tLObject, tL_error, (byte) 16));
+                break;
+            case 2:
+                int i = qg6Var.e;
+                if (!(tLObject instanceof TLRPC.Updates)) {
+                    if (tL_error != null && "GROUPCALL_ALREADY_DISCARDED".equalsIgnoreCase(tL_error.text)) {
+                        bm.f3(new og6(qg6Var, (byte) 7));
+                        break;
+                    }
+                } else {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    mj7.s1(i).k4(updates.users, false);
+                    mj7.s1(i).d4(updates.chats, false);
+                    mj7.s1(i).Z3(updates, false);
+                    break;
+                }
                 break;
             default:
-                pg6Var.f();
+                if (tLObject instanceof TLRPC.Updates) {
+                    mj7.s1(qg6Var.e).Z3((TLRPC.Updates) tLObject, false);
+                    break;
+                }
                 break;
         }
     }

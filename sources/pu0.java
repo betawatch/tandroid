@@ -4,7 +4,7 @@ import android.content.DialogInterface;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pu0 implements DialogInterface.OnCancelListener {
     public final /* synthetic */ byte a;
@@ -43,19 +43,19 @@ public final /* synthetic */ class pu0 implements DialogInterface.OnCancelListen
                 fb2Var.getConnectionsManager().cancelRequest(i, true);
                 break;
             case 5:
-                ConnectionsManager.getInstance(((o44) ((l44) obj).c.b).G.d1).cancelRequest(i, true);
+                ConnectionsManager.getInstance(((p44) ((m44) obj).c.b).G.d1).cancelRequest(i, true);
                 break;
             case 6:
-                ConnectionsManager.getInstance(((uf5) obj).j1.a).cancelRequest(i, true);
+                ConnectionsManager.getInstance(((vf5) obj).j1.a).cancelRequest(i, true);
                 break;
             case 7:
-                ((nj6) obj).getConnectionsManager().cancelRequest(i, true);
+                ((oj6) obj).getConnectionsManager().cancelRequest(i, true);
                 break;
             case 8:
-                ((s6a) obj).getConnectionsManager().cancelRequest(i, true);
+                ((t6a) obj).getConnectionsManager().cancelRequest(i, true);
                 break;
             default:
-                ((f1c) obj).e0(i);
+                ((h1c) obj).e0(i);
                 break;
         }
     }

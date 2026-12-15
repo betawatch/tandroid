@@ -1,80 +1,73 @@
 // default package
 
-import java.util.ListIterator;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.os.Build;
+import android.util.Base64;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class bfd extends bkc implements ListIterator {
-    public final int b;
-    public int c;
-    public final dfd d;
+public abstract class bfd {
+    public static final igd a = new igd("PhoneskyVerificationUtils");
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bfd(dfd dfdVar, int i) {
-        super((byte) 1);
-        int size = dfdVar.size();
-        if (i < 0 || i > size) {
-            vu3.g(uef.c(i, size, "index"));
-            throw null;
+    public static int a(Context context) {
+        try {
+            PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.android.vending", 64);
+            ApplicationInfo applicationInfo = packageInfo.applicationInfo;
+            if (applicationInfo != null && applicationInfo.enabled && b(packageInfo.signatures)) {
+                return packageInfo.versionCode;
+            }
+            return 0;
+        } catch (PackageManager.NameNotFoundException unused) {
+            return 0;
         }
-        this.b = size;
-        this.c = i;
-        this.d = dfdVar;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            g95.p();
-            return null;
+    public static boolean b(Signature[] signatureArr) {
+        String str;
+        igd igdVar = a;
+        if (signatureArr == null || (signatureArr.length) == 0) {
+            igdVar.c("Play Store package is not signed -- possibly self-built package. Could not verify.", new Object[0]);
+            return false;
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            g95.p();
-            return null;
+        ArrayList arrayList = new ArrayList();
+        for (Signature signature : signatureArr) {
+            byte[] byteArray = signature.toByteArray();
+            try {
+                MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+                messageDigest.update(byteArray);
+                str = Base64.encodeToString(messageDigest.digest(), 11);
+            } catch (NoSuchAlgorithmException unused) {
+                str = "";
+            }
+            arrayList.add(str);
+            if ("8P1sW0EPJcslw7UzRsiXL64w-O50Ed-RBICtay1g24M".equals(str)) {
+                return true;
+            }
+            String str2 = Build.TAGS;
+            if ((str2.contains("dev-keys") || str2.contains("test-keys")) && "GXWy8XF3vIml3_MfnmSmyuKBpT3B0dWbHRR_4cgq-gA".equals(str)) {
+                return true;
+            }
         }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        StringBuilder sb = new StringBuilder();
+        Iterator it = arrayList.iterator();
+        if (it.hasNext()) {
+            while (true) {
+                sb.append((CharSequence) it.next());
+                if (!it.hasNext()) {
+                    break;
+                }
+                sb.append((CharSequence) ", ");
+            }
+        }
+        igdVar.c(jo4.x("Play Store package certs are not valid. Found these sha256 certs: [", sb.toString(), "]."), new Object[0]);
+        return false;
     }
 }

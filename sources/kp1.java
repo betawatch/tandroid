@@ -38,7 +38,7 @@ import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.b;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kp1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -56,17 +56,17 @@ public final /* synthetic */ class kp1 implements Runnable {
     }
 
     private final void a() {
-        mr4 mr4Var = (mr4) this.b;
+        nr4 nr4Var = (nr4) this.b;
         TLRPC.TL_error tL_error = (TLRPC.TL_error) this.d;
         TLObject tLObject = (TLObject) this.c;
-        xmc xmcVar = (xmc) this.e;
+        zmc zmcVar = (zmc) this.e;
         int i = -1;
-        mr4Var.q2 = -1;
-        e eVar = mr4Var.n1;
-        mj4.y0(tL_error, eVar, m41.b0(eVar));
+        nr4Var.q2 = -1;
+        e eVar = nr4Var.n1;
+        nj4.y0(tL_error, eVar, m41.b0(eVar));
         int i2 = 0;
         if (tLObject == null) {
-            mr4Var.c2.a(false);
+            nr4Var.c2.a(false);
             return;
         }
         if (tLObject instanceof TLRPC.Updates) {
@@ -90,24 +90,24 @@ public final /* synthetic */ class kp1 implements Runnable {
                 }
             }
         }
-        if (mr4Var.Q1 instanceof TL_chatlists.TL_chatlists_chatlistInvite) {
-            eVar.getMessagesController().k3(true, new u71((Object) mr4Var, (Object) xmcVar, i, (byte) 2));
+        if (nr4Var.Q1 instanceof TL_chatlists.TL_chatlists_chatlistInvite) {
+            eVar.getMessagesController().k3(true, new u71((Object) nr4Var, (Object) zmcVar, i, (byte) 2));
             return;
         }
-        if (mr4Var.R1 != null) {
-            eVar.getMessagesController().F(mr4Var.P1, true);
+        if (nr4Var.R1 != null) {
+            eVar.getMessagesController().F(nr4Var.P1, true);
         }
-        mr4Var.r2 = true;
-        mr4Var.dismiss();
-        xmcVar.a(Integer.valueOf(i));
+        nr4Var.r2 = true;
+        nr4Var.dismiss();
+        zmcVar.a(Integer.valueOf(i));
     }
 
     private final void b() {
         c cVar = (c) this.b;
-        y85 y85Var = (y85) this.c;
+        z85 z85Var = (z85) this.c;
         TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) this.d;
         b bVar = (b) this.e;
-        y85Var.close();
+        z85Var.close();
         c.S("disable backup: fail!");
         wallettransaction.pending = false;
         wallettransaction.failed = true;
@@ -118,7 +118,7 @@ public final /* synthetic */ class kp1 implements Runnable {
     }
 
     private final void c() {
-        t85 t85Var;
+        u85 u85Var;
         c cVar = (c) this.b;
         TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) this.c;
         TL_wallet.nftItem nftitem = (TL_wallet.nftItem) this.d;
@@ -127,12 +127,12 @@ public final /* synthetic */ class kp1 implements Runnable {
             wallettransaction.pending = false;
             wallettransaction.failed = true;
             cVar.r.remove(wallettransaction);
-            xmc xmcVar = (xmc) cVar.q.remove(wallettransaction);
-            if (xmcVar != null) {
-                xmcVar.a(Boolean.FALSE);
+            zmc zmcVar = (zmc) cVar.q.remove(wallettransaction);
+            if (zmcVar != null) {
+                zmcVar.a(Boolean.FALSE);
             }
-            if (nftitem != null && (t85Var = cVar.o) != null) {
-                t85Var.h(wallettransaction);
+            if (nftitem != null && (u85Var = cVar.o) != null) {
+                u85Var.h(wallettransaction);
             }
             bVar.l();
             bVar.j();
@@ -143,35 +143,35 @@ public final /* synthetic */ class kp1 implements Runnable {
 
     private final void d() {
         byte[] bArr = (byte[]) this.b;
-        l85 l85Var = (l85) this.c;
+        m85 m85Var = (m85) this.c;
         String str = (String) this.d;
-        wa5 wa5Var = (wa5) this.e;
+        xa5 xa5Var = (xa5) this.e;
         if (bArr == null) {
-            l85Var.a(str);
+            m85Var.a(str);
         } else {
-            wa5Var.a(bArr);
+            xa5Var.a(bArr);
         }
     }
 
     private final void e() {
         String h;
         JSONObject jSONObject;
-        eb5 eb5Var = (eb5) this.b;
-        y85 y85Var = (y85) this.c;
-        ab5 ab5Var = (ab5) this.d;
-        l85 l85Var = (l85) this.e;
+        fb5 fb5Var = (fb5) this.b;
+        z85 z85Var = (z85) this.c;
+        bb5 bb5Var = (bb5) this.d;
+        m85 m85Var = (m85) this.e;
         try {
-            jSONObject = WalletEngine2.signData(y85Var, ab5Var.a, ab5Var.h, ab5Var.g, new JSONObject(ab5Var.k), eb5.n(ab5Var.a.manifest.url), eb5Var.f.getCurrentTime());
+            jSONObject = WalletEngine2.signData(z85Var, bb5Var.a, bb5Var.h, bb5Var.g, new JSONObject(bb5Var.k), fb5.n(bb5Var.a.manifest.url), fb5Var.f.getCurrentTime());
             h = null;
         } catch (Exception e) {
-            h = eb5.h("sign data", e);
+            h = fb5.h("sign data", e);
             jSONObject = null;
         }
-        bm.f3(new zf7((Object) eb5Var, (Object) ab5Var, (Object) y85Var, (Object) l85Var, (Object) jSONObject, (Object) h, (byte) 15));
+        bm.f3(new ag7((Object) fb5Var, (Object) bb5Var, (Object) z85Var, (Object) m85Var, (Object) jSONObject, (Object) h, (byte) 15));
     }
 
     private final void f() {
-        ((eb5) this.b).l((TL_wallet.tonConnectSession) this.c, (String) this.d, (g82) this.e);
+        ((fb5) this.b).l((TL_wallet.tonConnectSession) this.c, (String) this.d, (g82) this.e);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:87:0x0187, code lost:
@@ -196,9 +196,9 @@ public final /* synthetic */ class kp1 implements Runnable {
     public final void run() {
         float f;
         float f2;
-        mza mzaVar;
+        nza nzaVar;
         float f3;
-        mza mzaVar2;
+        nza nzaVar2;
         int v0;
         int v02;
         int v03;
@@ -233,14 +233,14 @@ public final /* synthetic */ class kp1 implements Runnable {
         switch (b) {
             case 0:
                 gw1 gw1Var = (gw1) obj4;
-                zl7 zl7Var = (zl7) obj;
+                am7 am7Var = (am7) obj;
                 TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) ((TLObject) obj3);
                 if (((TLRPC.TL_error) obj2) == null && !messages_messages.messages.isEmpty()) {
                     int i4 = messages_messages.messages.get(0).id;
-                    ab7 ab7Var = (ab7) gw1Var.G6[0].get(i4);
-                    zl7Var.a.b(new ck7(zl7Var, i4, gw1Var.l6, (byte) 4));
-                    if (ab7Var != null) {
-                        TLRPC.Message message = ab7Var.k;
+                    bb7 bb7Var = (bb7) gw1Var.G6[0].get(i4);
+                    am7Var.a.b(new dk7(am7Var, i4, gw1Var.l6, (byte) 4));
+                    if (bb7Var != null) {
+                        TLRPC.Message message = bb7Var.k;
                         message.media_unread = true;
                         message.mentioned = true;
                     }
@@ -252,7 +252,7 @@ public final /* synthetic */ class kp1 implements Runnable {
                 } else {
                     gw1Var.D6 = 0;
                 }
-                zl7Var.a.b(new rk7(zl7Var, gw1Var.c(), gw1Var.l6, gw1Var.D6, (byte) 1));
+                am7Var.a.b(new sk7(am7Var, gw1Var.c(), gw1Var.l6, gw1Var.D6, (byte) 1));
                 int i5 = gw1Var.D6;
                 if (i5 == 0) {
                     gw1Var.E6 = true;
@@ -282,15 +282,15 @@ public final /* synthetic */ class kp1 implements Runnable {
                 return;
             case 3:
                 final ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj4;
-                final mva mvaVar = (mva) obj3;
+                final nva nvaVar = (nva) obj3;
                 int[] iArr = (int[]) obj2;
-                zga zgaVar = (zga) obj;
+                aha ahaVar = (aha) obj;
                 int i6 = ChatActivityEnterView.U7;
                 int[] iArr2 = chatActivityEnterView.C3;
                 if (chatActivityEnterView.r0 != null) {
                     final Dialog dialog = new Dialog(chatActivityEnterView.getContext(), R.style.TransparentDialogNoAnimation);
                     FrameLayout frameLayout = new FrameLayout(chatActivityEnterView.getContext());
-                    frameLayout.addView(mvaVar, h3f.e(40, 40, 3));
+                    frameLayout.addView(nvaVar, j3f.e(40, 40, 3));
                     dialog.setContentView(frameLayout);
                     dialog.getWindow().setLayout(-1, -1);
                     dialog.getWindow().clearFlags(1024);
@@ -303,9 +303,9 @@ public final /* synthetic */ class kp1 implements Runnable {
                     dialog.getWindow().getDecorView().setSystemUiVisibility(1792);
                     dialog.getWindow().setStatusBarColor(0);
                     dialog.getWindow().setNavigationBarColor(0);
-                    bm.o3(dialog, cyb.v0(null, cyb.m8, true) == -1);
+                    bm.o3(dialog, eyb.v0(null, eyb.m8, true) == -1);
                     if (Build.VERSION.SDK_INT >= 26) {
-                        bm.l3(dialog, bm.B(cyb.v0(null, cyb.U6, true)) >= 0.721f);
+                        bm.l3(dialog, bm.B(eyb.v0(null, eyb.U6, true)) >= 0.721f);
                     }
                     chatActivityEnterView.t0 = chatActivityEnterView.getRootWindowInsets().getSystemWindowInsetLeft() + chatActivityEnterView.t0;
                     chatActivityEnterView.q0.getLocationInWindow(iArr2);
@@ -314,14 +314,14 @@ public final /* synthetic */ class kp1 implements Runnable {
                     float M = bm.M(5.0f);
                     float M2 = iArr[0] + chatActivityEnterView.t0 + M + bm.M(4.0f) + 0.0f;
                     float f6 = iArr[1] + chatActivityEnterView.u0 + M + 0.0f;
-                    mvaVar.setTranslationX(M2);
-                    mvaVar.setTranslationY(f6);
+                    nvaVar.setTranslationX(M2);
+                    nvaVar.setTranslationY(f6);
                     float scaleX = (chatActivityEnterView.q0.getLayoutParams().width * (chatActivityEnterView.Q7 ? chatActivityEnterView.q0.getScaleX() : 1.0f)) / bm.M(40.0f);
-                    mvaVar.setPivotX(0.0f);
-                    mvaVar.setPivotY(0.0f);
-                    mvaVar.setScaleX(0.75f);
-                    mvaVar.setScaleY(0.75f);
-                    mvaVar.getViewTreeObserver().addOnDrawListener(new ry1(mvaVar, zgaVar));
+                    nvaVar.setPivotX(0.0f);
+                    nvaVar.setPivotY(0.0f);
+                    nvaVar.setScaleX(0.75f);
+                    nvaVar.setScaleY(0.75f);
+                    nvaVar.getViewTreeObserver().addOnDrawListener(new ry1(nvaVar, ahaVar));
                     dialog.show();
                     if (chatActivityEnterView.Q7) {
                         f = 1.0f;
@@ -333,49 +333,49 @@ public final /* synthetic */ class kp1 implements Runnable {
                     chatActivityEnterView.q0.setAlpha(f);
                     qy1 qy1Var = chatActivityEnterView.r0;
                     boolean z2 = chatActivityEnterView.Q7;
-                    ov3 ov3Var = mza.q;
+                    pv3 pv3Var = nza.q;
                     if (z2) {
-                        mzaVar = null;
+                        nzaVar = null;
                         f2 = 0.5f;
                     } else {
-                        mza mzaVar3 = new mza(chatActivityEnterView.q0, ov3Var);
+                        nza nzaVar3 = new nza(chatActivityEnterView.q0, pv3Var);
                         f2 = 0.5f;
-                        mzaVar3.m = ds1.n(0.5f, 750.0f, f);
-                        mzaVar = mzaVar3;
+                        nzaVar3.m = ds1.n(0.5f, 750.0f, f);
+                        nzaVar = nzaVar3;
                     }
                     boolean z3 = chatActivityEnterView.Q7;
-                    ov3 ov3Var2 = mza.r;
+                    pv3 pv3Var2 = nza.r;
                     if (z3) {
                         f3 = f5;
-                        mzaVar2 = null;
+                        nzaVar2 = null;
                     } else {
                         f3 = f5;
-                        mza mzaVar4 = new mza(chatActivityEnterView.q0, ov3Var2);
-                        mzaVar4.m = ds1.n(f2, 750.0f, f);
-                        mzaVar2 = mzaVar4;
+                        nza nzaVar4 = new nza(chatActivityEnterView.q0, pv3Var2);
+                        nzaVar4.m = ds1.n(f2, 750.0f, f);
+                        nzaVar2 = nzaVar4;
                     }
-                    mza mzaVar5 = new mza(chatActivityEnterView.q0, mza.v);
-                    mzaVar5.m = ds1.n(0.0f, 750.0f, f);
+                    nza nzaVar5 = new nza(chatActivityEnterView.q0, nza.v);
+                    nzaVar5.m = ds1.n(0.0f, 750.0f, f);
                     final byte b7 = 0;
                     final float f7 = f3;
-                    mzaVar5.a(new pv3() { // from class: kx1
-                        @Override // pv3
-                        public final void a(mza mzaVar6, boolean z4, float f8, float f9) {
+                    nzaVar5.a(new qv3() { // from class: kx1
+                        @Override // qv3
+                        public final void a(nza nzaVar6, boolean z4, float f8, float f9) {
                             byte b8 = b7;
                             float f10 = f7;
                             float f11 = f4;
-                            mva mvaVar2 = mvaVar;
+                            nva nvaVar2 = nvaVar;
                             Dialog dialog2 = dialog;
                             ChatActivityEnterView chatActivityEnterView2 = chatActivityEnterView;
                             switch (b8) {
                                 case 0:
                                     int i7 = ChatActivityEnterView.U7;
                                     if (dialog2.isShowing()) {
-                                        mvaVar2.setTranslationX(f11);
-                                        mvaVar2.setTranslationY(f10);
-                                        cha chaVar = chatActivityEnterView2.q0;
-                                        chaVar.getClass();
-                                        chaVar.a(false, false, 0.0f);
+                                        nvaVar2.setTranslationX(f11);
+                                        nvaVar2.setTranslationY(f10);
+                                        dha dhaVar = chatActivityEnterView2.q0;
+                                        dhaVar.getClass();
+                                        dhaVar.a(false, false, 0.0f);
                                         if (!chatActivityEnterView2.Q7) {
                                             chatActivityEnterView2.q0.setScaleX(1.0f);
                                             chatActivityEnterView2.q0.setScaleY(1.0f);
@@ -388,11 +388,11 @@ public final /* synthetic */ class kp1 implements Runnable {
                                 default:
                                     int i8 = ChatActivityEnterView.U7;
                                     if (dialog2.isShowing()) {
-                                        mvaVar2.setTranslationX(f11);
-                                        mvaVar2.setTranslationY(f10);
-                                        cha chaVar2 = chatActivityEnterView2.q0;
-                                        chaVar2.getClass();
-                                        chaVar2.a(false, false, 0.0f);
+                                        nvaVar2.setTranslationX(f11);
+                                        nvaVar2.setTranslationY(f10);
+                                        dha dhaVar2 = chatActivityEnterView2.q0;
+                                        dhaVar2.getClass();
+                                        dhaVar2.a(false, false, 0.0f);
                                         if (!chatActivityEnterView2.Q7) {
                                             chatActivityEnterView2.q0.setScaleX(1.0f);
                                             chatActivityEnterView2.q0.setScaleY(1.0f);
@@ -405,36 +405,36 @@ public final /* synthetic */ class kp1 implements Runnable {
                             }
                         }
                     });
-                    mza mzaVar6 = new mza(mvaVar, mza.o);
-                    mzaVar6.b = m4f.a(M2, f4 - bm.M(6.0f), M2);
-                    mzaVar6.c = true;
-                    mzaVar6.m = ds1.n(f4, 700.0f, 0.75f);
-                    mzaVar6.h = f4 - bm.M(6.0f);
-                    mza mzaVar7 = new mza(mvaVar, mza.p);
-                    mzaVar7.b = m4f.a(f6, f6, bm.M(6.0f) + f7);
-                    mzaVar7.c = true;
-                    mzaVar7.m = ds1.n(f7, 700.0f, 0.75f);
-                    mzaVar7.g = bm.M(6.0f) + f7;
-                    mzaVar7.b(new ty1(f7, mvaVar));
+                    nza nzaVar6 = new nza(nvaVar, nza.o);
+                    nzaVar6.b = o4f.a(M2, f4 - bm.M(6.0f), M2);
+                    nzaVar6.c = true;
+                    nzaVar6.m = ds1.n(f4, 700.0f, 0.75f);
+                    nzaVar6.h = f4 - bm.M(6.0f);
+                    nza nzaVar7 = new nza(nvaVar, nza.p);
+                    nzaVar7.b = o4f.a(f6, f6, bm.M(6.0f) + f7);
+                    nzaVar7.c = true;
+                    nzaVar7.m = ds1.n(f7, 700.0f, 0.75f);
+                    nzaVar7.g = bm.M(6.0f) + f7;
+                    nzaVar7.b(new ty1(f7, nvaVar));
                     final byte b8 = 1;
-                    mzaVar7.a(new pv3() { // from class: kx1
-                        @Override // pv3
-                        public final void a(mza mzaVar62, boolean z4, float f8, float f9) {
+                    nzaVar7.a(new qv3() { // from class: kx1
+                        @Override // qv3
+                        public final void a(nza nzaVar62, boolean z4, float f8, float f9) {
                             byte b82 = b8;
                             float f10 = f7;
                             float f11 = f4;
-                            mva mvaVar2 = mvaVar;
+                            nva nvaVar2 = nvaVar;
                             Dialog dialog2 = dialog;
                             ChatActivityEnterView chatActivityEnterView2 = chatActivityEnterView;
                             switch (b82) {
                                 case 0:
                                     int i7 = ChatActivityEnterView.U7;
                                     if (dialog2.isShowing()) {
-                                        mvaVar2.setTranslationX(f11);
-                                        mvaVar2.setTranslationY(f10);
-                                        cha chaVar = chatActivityEnterView2.q0;
-                                        chaVar.getClass();
-                                        chaVar.a(false, false, 0.0f);
+                                        nvaVar2.setTranslationX(f11);
+                                        nvaVar2.setTranslationY(f10);
+                                        dha dhaVar = chatActivityEnterView2.q0;
+                                        dhaVar.getClass();
+                                        dhaVar.a(false, false, 0.0f);
                                         if (!chatActivityEnterView2.Q7) {
                                             chatActivityEnterView2.q0.setScaleX(1.0f);
                                             chatActivityEnterView2.q0.setScaleY(1.0f);
@@ -447,11 +447,11 @@ public final /* synthetic */ class kp1 implements Runnable {
                                 default:
                                     int i8 = ChatActivityEnterView.U7;
                                     if (dialog2.isShowing()) {
-                                        mvaVar2.setTranslationX(f11);
-                                        mvaVar2.setTranslationY(f10);
-                                        cha chaVar2 = chatActivityEnterView2.q0;
-                                        chaVar2.getClass();
-                                        chaVar2.a(false, false, 0.0f);
+                                        nvaVar2.setTranslationX(f11);
+                                        nvaVar2.setTranslationY(f10);
+                                        dha dhaVar2 = chatActivityEnterView2.q0;
+                                        dhaVar2.getClass();
+                                        dhaVar2.a(false, false, 0.0f);
                                         if (!chatActivityEnterView2.Q7) {
                                             chatActivityEnterView2.q0.setScaleX(1.0f);
                                             chatActivityEnterView2.q0.setScaleY(1.0f);
@@ -464,11 +464,11 @@ public final /* synthetic */ class kp1 implements Runnable {
                             }
                         }
                     });
-                    mza mzaVar8 = new mza(mvaVar, ov3Var);
-                    mzaVar8.m = ds1.n(scaleX, 1000.0f, 1.0f);
-                    mza mzaVar9 = new mza(mvaVar, ov3Var2);
-                    mzaVar9.m = ds1.n(scaleX, 1000.0f, 1.0f);
-                    qy1Var.l(mzaVar, mzaVar2, mzaVar5, mzaVar6, mzaVar7, mzaVar8, mzaVar9);
+                    nza nzaVar8 = new nza(nvaVar, pv3Var);
+                    nzaVar8.m = ds1.n(scaleX, 1000.0f, 1.0f);
+                    nza nzaVar9 = new nza(nvaVar, pv3Var2);
+                    nzaVar9.m = ds1.n(scaleX, 1000.0f, 1.0f);
+                    qy1Var.l(nzaVar, nzaVar2, nzaVar5, nzaVar6, nzaVar7, nzaVar8, nzaVar9);
                     return;
                 }
                 return;
@@ -477,115 +477,115 @@ public final /* synthetic */ class kp1 implements Runnable {
                 ((ChatActivityEnterView) obj4).E1(((Boolean) obj3).booleanValue(), ((Integer) obj2).intValue(), ((Integer) obj).intValue(), 0L, true);
                 return;
             case 5:
-                o15 o15Var = (o15) obj3;
-                vxc vxcVar = (vxc) obj2;
+                p15 p15Var = (p15) obj3;
+                yxc yxcVar = (yxc) obj2;
                 FrameLayout frameLayout2 = (FrameLayout) obj;
                 ChatActivityEnterView chatActivityEnterView2 = ((org.telegram.ui.Components.c) obj4).a;
-                if (chatActivityEnterView2.w6 == o15Var) {
+                if (chatActivityEnterView2.w6 == p15Var) {
                     chatActivityEnterView2.w6 = null;
                 }
-                vxcVar.setLanguagePillAlpha(1.0f);
-                vxcVar.setLanguageMenuUp(false);
+                yxcVar.setLanguagePillAlpha(1.0f);
+                yxcVar.setLanguageMenuUp(false);
                 bm.E2(frameLayout2);
                 return;
             case 6:
                 v82 v82Var = (v82) obj4;
                 Context context = (Context) obj3;
-                yxb yxbVar = (yxb) obj;
+                ayb aybVar = (ayb) obj;
                 long j = v82Var.k0;
                 final q11 q11Var = new q11(v82Var, (View) obj2, b2);
                 vc vcVar = new vc(b5);
-                int i8 = cyb.d5;
-                if (yxbVar != null) {
-                    v0 = yxbVar.f(i8);
-                    v02 = yxbVar.f(cyb.b5);
-                    yxbVar.f(cyb.sj);
-                    yxbVar.f(cyb.wj);
-                    yxbVar.f(cyb.y8);
-                    yxbVar.f(cyb.A8);
-                    yxbVar.f(cyb.c6);
-                    v03 = yxbVar.f(cyb.Bi);
-                    i = yxbVar.f(cyb.xi);
-                    yxbVar.f(cyb.zi);
+                int i8 = eyb.d5;
+                if (aybVar != null) {
+                    v0 = aybVar.f(i8);
+                    v02 = aybVar.f(eyb.b5);
+                    aybVar.f(eyb.sj);
+                    aybVar.f(eyb.wj);
+                    aybVar.f(eyb.y8);
+                    aybVar.f(eyb.A8);
+                    aybVar.f(eyb.c6);
+                    v03 = aybVar.f(eyb.Bi);
+                    i = aybVar.f(eyb.xi);
+                    aybVar.f(eyb.zi);
                 } else {
-                    v0 = cyb.v0(null, i8, false);
-                    v02 = cyb.v0(null, cyb.b5, false);
-                    cyb.v0(null, cyb.sj, false);
-                    cyb.v0(null, cyb.wj, false);
-                    cyb.v0(null, cyb.y8, false);
-                    cyb.v0(null, cyb.A8, false);
-                    cyb.v0(null, cyb.c6, false);
-                    v03 = cyb.v0(null, cyb.Bi, false);
-                    int v04 = cyb.v0(null, cyb.xi, false);
-                    cyb.v0(null, cyb.zi, false);
+                    v0 = eyb.v0(null, i8, false);
+                    v02 = eyb.v0(null, eyb.b5, false);
+                    eyb.v0(null, eyb.sj, false);
+                    eyb.v0(null, eyb.wj, false);
+                    eyb.v0(null, eyb.y8, false);
+                    eyb.v0(null, eyb.A8, false);
+                    eyb.v0(null, eyb.c6, false);
+                    v03 = eyb.v0(null, eyb.Bi, false);
+                    int v04 = eyb.v0(null, eyb.xi, false);
+                    eyb.v0(null, eyb.zi, false);
                     i = v04;
                 }
                 Pattern pattern = dk.a;
                 if (context != null) {
-                    final int g = (int) lj7.s1(dlc.t0).n4.R.g(TimeUnit.SECONDS);
-                    final akd akdVar = new akd(context, yxbVar);
-                    Object obj5 = akdVar.a;
+                    final int g = (int) mj7.s1(glc.t0).n4.R.g(TimeUnit.SECONDS);
+                    final ckd ckdVar = new ckd(context, aybVar);
+                    Object obj5 = ckdVar.a;
                     ((vy0) obj5).u0 = false;
-                    final oy7 oy7Var = new oy7(context, yxbVar);
-                    oy7Var.setTextColor(v0);
-                    oy7Var.setTextOffset(bm.M(10.0f));
-                    oy7Var.setItemCount(5);
-                    final fj fjVar = new fj(context, yxbVar);
+                    final py7 py7Var = new py7(context, aybVar);
+                    py7Var.setTextColor(v0);
+                    py7Var.setTextOffset(bm.M(10.0f));
+                    py7Var.setItemCount(5);
+                    final fj fjVar = new fj(context, aybVar);
                     fjVar.setWrapSelectorWheel(true);
                     fjVar.setAllItemsCount(24);
                     fjVar.setItemCount(5);
                     fjVar.setTextColor(v0);
                     fjVar.setTextOffset(-bm.M(10.0f));
-                    gj gjVar = new gj(context, yxbVar);
+                    gj gjVar = new gj(context, aybVar);
                     gjVar.setWrapSelectorWheel(true);
                     gjVar.setAllItemsCount(60);
                     gjVar.setItemCount(5);
                     gjVar.setTextColor(v0);
                     gjVar.setTextOffset(-bm.M(34.0f));
                     ?? frameLayout3 = new FrameLayout(context);
-                    ?? uiVar = new ui(context, oy7Var, fjVar, gjVar, (byte) 3);
+                    ?? uiVar = new ui(context, py7Var, fjVar, gjVar, (byte) 3);
                     uiVar.setOrientation(1);
-                    frameLayout3.addView(uiVar, h3f.c(-1.0f, -1));
-                    frameLayout3.addView(new FrameLayout(context), h3f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 120.0f));
+                    frameLayout3.addView(uiVar, j3f.c(-1.0f, -1));
+                    frameLayout3.addView(new FrameLayout(context), j3f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 120.0f));
                     FrameLayout frameLayout4 = new FrameLayout(context);
-                    uiVar.addView(frameLayout4, h3f.t(-1, -2, 51, 22, 0, 0, 4));
+                    uiVar.addView(frameLayout4, j3f.t(-1, -2, 51, 22, 0, 0, 4));
                     TextView textView = new TextView(context);
-                    textView.setText(hi6.M0(2131744387, null));
+                    textView.setText(ii6.M0(2131744387, null));
                     textView.setTextColor(v0);
                     zu2.r(textView, 1, 20.0f);
-                    frameLayout4.addView(textView, h3f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+                    frameLayout4.addView(textView, j3f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
                     textView.setOnTouchListener(new s8((byte) 6));
                     LinearLayout linearLayout = new LinearLayout(context);
                     linearLayout.setOrientation(0);
                     linearLayout.setWeightSum(1.0f);
-                    uiVar.addView(linearLayout, h3f.q(-1, -2, 1.0f, 0, 0, 23, 0, 23));
+                    uiVar.addView(linearLayout, j3f.q(-1, -2, 1.0f, 0, 0, 23, 0, 23));
                     final TextView textView2 = new TextView(context);
                     textView2.setTextSize(1, 12.0f);
-                    ezb.X(textView2, cyb.k5, yxbVar);
+                    gzb.X(textView2, eyb.k5, aybVar);
                     textView2.setGravity(17);
                     final Calendar calendar = Calendar.getInstance();
                     ac acVar = new ac(context, (byte) 3);
-                    acVar.setText(hi6.M0(2131744388, null));
-                    r9f.b(acVar, 0.02f, 1.2f);
-                    linearLayout.addView(oy7Var, h3f.l(0.5f, 0, rv7.s4));
-                    oy7Var.setMinValue(0);
-                    oy7Var.setMaxValue(365);
-                    oy7Var.setWrapSelectorWheel(false);
-                    oy7Var.setFormatter(new vg((byte) 1));
-                    yg ygVar = new yg(g, oy7Var, fjVar, gjVar, textView2);
+                    acVar.setText(ii6.M0(2131744388, null));
+                    t9f.b(acVar, 0.02f, 1.2f);
+                    linearLayout.addView(py7Var, j3f.l(0.5f, 0, sv7.s4));
+                    py7Var.setMinValue(0);
+                    py7Var.setMaxValue(365);
+                    py7Var.setWrapSelectorWheel(false);
+                    py7Var.setFormatter(new vg((byte) 1));
+                    yg ygVar = new yg(g, py7Var, fjVar, gjVar, textView2);
                     gj gjVar2 = gjVar;
-                    oy7Var.setOnValueChangedListener(ygVar);
+                    py7Var.setOnValueChangedListener(ygVar);
                     fjVar.setMinValue(0);
                     fjVar.setMaxValue(23);
                     int i9 = v02;
-                    linearLayout.addView(fjVar, h3f.l(0.2f, 0, rv7.s4));
+                    linearLayout.addView(fjVar, j3f.l(0.2f, 0, sv7.s4));
                     fjVar.setFormatter(new vg((byte) 2));
                     fjVar.setOnValueChangedListener(ygVar);
                     gjVar2.setMinValue(0);
                     gjVar2.setMaxValue(59);
                     gjVar2.setValue(0);
                     gjVar2.setFormatter(new vg((byte) 3));
-                    linearLayout.addView(gjVar2, h3f.l(0.3f, 0, rv7.s4));
+                    linearLayout.addView(gjVar2, j3f.l(0.3f, 0, sv7.s4));
                     gjVar2.setOnValueChangedListener(ygVar);
                     if (j <= 0 || j == 2147483646) {
                         viewGroup = frameLayout3;
@@ -605,36 +605,36 @@ public final /* synthetic */ class kp1 implements Runnable {
                             gjVar2 = gjVar2;
                             gjVar2.setValue(calendar.get(12));
                             fjVar.setValue(calendar.get(11));
-                            oy7Var.setValue(timeInMillis);
+                            py7Var.setValue(timeInMillis);
                         } else {
                             gjVar2 = gjVar2;
                         }
                     }
                     final boolean[] zArr = {true};
-                    dk.g(null, null, 0L, g, 3, oy7Var, fjVar, gjVar2);
-                    dk.e(textView2, oy7Var, fjVar, gjVar2);
+                    dk.g(null, null, 0L, g, 3, py7Var, fjVar, gjVar2);
+                    dk.e(textView2, py7Var, fjVar, gjVar2);
                     acVar.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
                     acVar.setGravity(17);
                     acVar.setTextColor(v03);
                     acVar.setTextSize(1, 14.0f);
                     acVar.setTypeface(bm.o());
-                    acVar.setBackground(uxb.e(i, 24.0f));
-                    viewGroup2.addView(acVar, h3f.t(-1, 48, 83, 14, 15, 14, 16));
+                    acVar.setBackground(wxb.e(i, 24.0f));
+                    viewGroup2.addView(acVar, j3f.t(-1, 48, 83, 14, 15, 14, 16));
                     final gj gjVar3 = gjVar2;
                     acVar.setOnClickListener(new View.OnClickListener() { // from class: zg
                         @Override // android.view.View.OnClickListener
                         public final void onClick(View view) {
                             zArr[0] = false;
                             long j3 = g;
-                            oy7 oy7Var2 = oy7Var;
+                            py7 py7Var2 = py7Var;
                             fj fjVar2 = fjVar;
                             gj gjVar4 = gjVar3;
-                            boolean g2 = dk.g(null, null, 0L, j3, 3, oy7Var2, fjVar2, gjVar4);
-                            dk.e(textView2, oy7Var2, fjVar2, gjVar4);
+                            boolean g2 = dk.g(null, null, 0L, j3, 3, py7Var2, fjVar2, gjVar4);
+                            dk.e(textView2, py7Var2, fjVar2, gjVar4);
                             long currentTimeMillis = System.currentTimeMillis();
                             Calendar calendar2 = calendar;
                             calendar2.setTimeInMillis(currentTimeMillis);
-                            calendar2.add(6, oy7Var2.getValue());
+                            calendar2.add(6, py7Var2.getValue());
                             calendar2.set(11, fjVar2.getValue());
                             calendar2.set(12, gjVar4.getValue());
                             if (g2) {
@@ -642,10 +642,10 @@ public final /* synthetic */ class kp1 implements Runnable {
                                 calendar2.set(14, 0);
                             }
                             q11Var.H((int) (calendar2.getTimeInMillis() / 1000), 0, true);
-                            ((vy0) akdVar.a).w0.run();
+                            ((vy0) ckdVar.a).w0.run();
                         }
                     });
-                    viewGroup2.addView(textView2, h3f.t(-1, -2, 83, 14, 0, 14, 16));
+                    viewGroup2.addView(textView2, j3f.t(-1, -2, 83, 14, 0, 14, 16));
                     vy0 vy0Var = (vy0) obj5;
                     vy0Var.N = viewGroup;
                     vy0Var.show();
@@ -657,10 +657,10 @@ public final /* synthetic */ class kp1 implements Runnable {
                 return;
             case 7:
                 ((q92) obj4).K.f5((wl0) obj3, (TL_iv.PageBlock) obj2);
-                ((s06) obj).v();
+                ((t06) obj).v();
                 return;
             case 8:
-                ((pc2) obj4).c0((de[]) obj3, (TLRPC.Chat) obj2, (gj5) obj);
+                ((pc2) obj4).c0((de[]) obj3, (TLRPC.Chat) obj2, (hj5) obj);
                 return;
             case 9:
                 xf2 xf2Var = (xf2) obj4;
@@ -686,12 +686,12 @@ public final /* synthetic */ class kp1 implements Runnable {
                     return;
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ji2Var2.getParentActivity());
-                String M0 = hi6.M0(R.string.AppName, "AppName");
+                String M0 = ii6.M0(R.string.AppName, "AppName");
                 de deVar = alertDialog$Builder.a;
                 deVar.S = M0;
-                deVar.U = hi6.a0(null, null, 2131754343, rlc.r(user));
-                alertDialog$Builder.j(hi6.M0(2131747473, "OK"), new ff1((Object) ffVar, (byte) 25));
-                alertDialog$Builder.g(hi6.M0(2131752564, "Cancel"), null);
+                deVar.U = ii6.a0(null, null, 2131754343, tlc.r(user));
+                alertDialog$Builder.j(ii6.M0(2131747473, "OK"), new ff1((Object) ffVar, (byte) 25));
+                alertDialog$Builder.g(ii6.M0(2131752564, "Cancel"), null);
                 ji2Var2.showDialog(deVar);
                 return;
             case 11:
@@ -701,10 +701,10 @@ public final /* synthetic */ class kp1 implements Runnable {
                 ji2 ji2Var3 = ii2Var2.E;
                 String lowerCase2 = ((String) obj3).trim().toLowerCase();
                 if (lowerCase2.length() == 0) {
-                    bm.f3(new vg7((Object) ii2Var2, (Object) new ArrayList(), (Object) new to6(), (Object) new ArrayList(), (Object) new ArrayList(), (byte) 25));
+                    bm.f3(new wg7((Object) ii2Var2, (Object) new ArrayList(), (Object) new uo6(), (Object) new ArrayList(), (Object) new ArrayList(), (byte) 25));
                     return;
                 }
-                String S0 = hi6.D0().S0(lowerCase2, true, false);
+                String S0 = ii6.D0().S0(lowerCase2, true, false);
                 if (lowerCase2.equals(S0) || S0.length() == 0) {
                     S0 = null;
                 }
@@ -716,7 +716,7 @@ public final /* synthetic */ class kp1 implements Runnable {
                 }
                 ArrayList arrayList4 = new ArrayList();
                 String[] strArr3 = strArr2;
-                to6 to6Var = new to6();
+                uo6 uo6Var = new uo6();
                 ArrayList arrayList5 = new ArrayList();
                 ArrayList arrayList6 = new ArrayList();
                 if (arrayList2 != null) {
@@ -732,7 +732,7 @@ public final /* synthetic */ class kp1 implements Runnable {
                             strArr = strArr3;
                             ii2Var = ii2Var2;
                             if (tLObject3 instanceof TLRPC.ChannelParticipant) {
-                                C1 = ab7.C1(((TLRPC.ChannelParticipant) tLObject3).peer);
+                                C1 = bb7.C1(((TLRPC.ChannelParticipant) tLObject3).peer);
                             } else {
                                 ji2Var = ji2Var3;
                                 i2 = i11;
@@ -760,8 +760,8 @@ public final /* synthetic */ class kp1 implements Runnable {
                                 ji2Var3 = ji2Var;
                                 size = i3;
                             } else {
-                                lowerCase = rlc.r(X1).toLowerCase();
-                                String p = rlc.p(X1);
+                                lowerCase = tlc.r(X1).toLowerCase();
+                                String p = tlc.p(X1);
                                 String str4 = X1.first_name;
                                 ji2Var = ji2Var3;
                                 str2 = X1.last_name;
@@ -781,7 +781,7 @@ public final /* synthetic */ class kp1 implements Runnable {
                         }
                         i2 = i11;
                         i3 = size;
-                        String S02 = hi6.D0().S0(lowerCase, true, z);
+                        String S02 = ii6.D0().S0(lowerCase, true, z);
                         if (lowerCase.equals(S02)) {
                             S02 = null;
                         }
@@ -791,7 +791,7 @@ public final /* synthetic */ class kp1 implements Runnable {
                             if (i12 < i10) {
                                 boolean z5 = z4;
                                 String str5 = strArr[i12];
-                                if (lowerCase.startsWith(str5) || ps9.s(" ", str5, lowerCase) || (S02 != null && (S02.startsWith(str5) || ps9.s(" ", str5, S02)))) {
+                                if (lowerCase.startsWith(str5) || qs9.s(" ", str5, lowerCase) || (S02 != null && (S02.startsWith(str5) || qs9.s(" ", str5, S02)))) {
                                     str3 = lowerCase;
                                     r4 = 1;
                                 } else if (K == null || !K.startsWith(str5)) {
@@ -830,8 +830,8 @@ public final /* synthetic */ class kp1 implements Runnable {
                     for (int i13 = 0; i13 < arrayList3.size(); i13++) {
                         TLRPC.User X12 = ji2Var4.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) arrayList3.get(i13)).user_id));
                         if (X12.id != ji2Var4.getUserConfig().e()) {
-                            String lowerCase3 = rlc.r(X12).toLowerCase();
-                            String S03 = hi6.D0().S0(lowerCase3, true, false);
+                            String lowerCase3 = tlc.r(X12).toLowerCase();
+                            String S03 = ii6.D0().S0(lowerCase3, true, false);
                             if (lowerCase3.equals(S03)) {
                                 S03 = null;
                             }
@@ -840,10 +840,10 @@ public final /* synthetic */ class kp1 implements Runnable {
                             while (true) {
                                 if (i14 < i10) {
                                     String str6 = strArr4[i14];
-                                    if (lowerCase3.startsWith(str6) || ps9.s(" ", str6, lowerCase3) || (S03 != null && (S03.startsWith(str6) || ps9.s(" ", str6, S03)))) {
+                                    if (lowerCase3.startsWith(str6) || qs9.s(" ", str6, lowerCase3) || (S03 != null && (S03.startsWith(str6) || qs9.s(" ", str6, S03)))) {
                                         c = 1;
                                     } else {
-                                        String p2 = rlc.p(X12);
+                                        String p2 = tlc.p(X12);
                                         if (p2 != null && p2.startsWith(str6)) {
                                             c = 2;
                                         }
@@ -852,10 +852,10 @@ public final /* synthetic */ class kp1 implements Runnable {
                                         if (c == 1) {
                                             arrayList5.add(bm.s0(X12.first_name, X12.last_name, str6));
                                         } else {
-                                            arrayList5.add(bm.s0("@" + rlc.p(X12), null, "@" + str6));
+                                            arrayList5.add(bm.s0("@" + tlc.p(X12), null, "@" + str6));
                                         }
                                         arrayList4.add(X12);
-                                        to6Var.k(X12.id, X12);
+                                        uo6Var.k(X12.id, X12);
                                     } else {
                                         i14++;
                                     }
@@ -864,72 +864,72 @@ public final /* synthetic */ class kp1 implements Runnable {
                         }
                     }
                 }
-                bm.f3(new vg7((Object) ii2Var3, (Object) arrayList4, (Object) to6Var, (Object) arrayList5, (Object) arrayList6, (byte) 25));
+                bm.f3(new wg7((Object) ii2Var3, (Object) arrayList4, (Object) uo6Var, (Object) arrayList5, (Object) arrayList6, (byte) 25));
                 return;
             case 12:
                 nf3 nf3Var = (nf3) obj4;
                 cc0 cc0Var = (cc0) obj3;
                 String str7 = cc0Var.a;
-                qfc qfcVar = (qfc) obj2;
+                sfc sfcVar = (sfc) obj2;
                 ab0 ab0Var = (ab0) obj;
                 nf3Var.getClass();
                 Logger logger = nf3.f;
                 try {
-                    kfc a = nf3Var.c.a(str7);
+                    mfc a = nf3Var.c.a(str7);
                     if (a == null) {
                         String str8 = "Transport backend '" + str7 + "' is not registered";
                         logger.warning(str8);
-                        qfcVar.d(new IllegalArgumentException(str8));
+                        sfcVar.d(new IllegalArgumentException(str8));
                     } else {
                         nf3Var.e.f(new ww2(nf3Var, cc0Var, ((hf1) a).a(ab0Var), b3));
-                        qfcVar.d(null);
+                        sfcVar.d(null);
                     }
                     return;
                 } catch (Exception e) {
                     logger.warning("Error scheduling event " + e.getMessage());
-                    qfcVar.d(e);
+                    sfcVar.d(e);
                     return;
                 }
             case 13:
-                ghb ghbVar = (ghb) obj2;
+                hhb hhbVar = (hhb) obj2;
                 boolean[] zArr2 = (boolean[]) obj;
                 try {
-                    DictationAsr.v0((float[]) obj4, (lp3) obj3, ghbVar, zArr2, false);
+                    DictationAsr.w0((float[]) obj4, (lp3) obj3, hhbVar, zArr2, false);
                     return;
                 } catch (Throwable th) {
-                    bg4.e("Dictation: tinyasr: transcription failed", th);
-                    bm.f3(new vj3(zArr2, ghbVar, b4));
+                    cg4.e("Dictation: tinyasr: transcription failed", th);
+                    bm.f3(new vj3(zArr2, hhbVar, b4));
                     return;
                 }
             case 14:
-                DictationAsr.Q((String) obj4, (boolean[]) obj3, (ycc) obj2, (lp3) obj);
+                DictationAsr.R((String) obj4, (boolean[]) obj3, (adc) obj2, (lp3) obj);
                 return;
             case 15:
-                l44 l44Var = (l44) obj4;
+                m44 m44Var = (m44) obj4;
                 de[] deVarArr = (de[]) obj2;
                 TLObject tLObject4 = (TLObject) obj3;
-                akd akdVar2 = (akd) obj;
+                ckd ckdVar2 = (ckd) obj;
                 try {
                     deVarArr[0].dismiss();
                 } catch (Throwable unused) {
                 }
                 deVarArr[0] = null;
                 if (tLObject4 instanceof TLRPC.TL_emojiURL) {
-                    v11.u(((o44) l44Var.c.b).G.getContext(), ((TLRPC.TL_emojiURL) tLObject4).url);
-                    ((vy0) akdVar2.a).w0.run();
+                    v11.u(((p44) m44Var.c.b).G.getContext(), ((TLRPC.TL_emojiURL) tLObject4).url);
+                    ((vy0) ckdVar2.a).w0.run();
                     return;
                 }
                 return;
             case 16:
-                i54 i54Var = (i54) obj4;
+                j54 j54Var = (j54) obj4;
                 TLRPC.TL_messages_getStickers tL_messages_getStickers = (TLRPC.TL_messages_getStickers) obj2;
                 TLObject tLObject5 = (TLObject) obj3;
                 Runnable runnable = (Runnable) obj;
-                ArrayList arrayList7 = i54Var.s;
-                j54 j54Var = i54Var.x;
-                if (j54Var.N == i54Var.b) {
-                    j54Var.M = 0;
-                    if (tL_messages_getStickers.emoticon.equals(i54Var.a)) {
+                ArrayList arrayList7 = j54Var.s;
+                k54 k54Var = j54Var.x;
+                if (k54Var.N == j54Var.b) {
+                    k54Var.M = 0;
+                    if (tL_messages_getStickers.emoticon.equals(j54Var.a)) {
                         if (!(tLObject5 instanceof TLRPC.TL_messages_stickers)) {
                             runnable.run();
                             return;
@@ -939,14 +939,14 @@ public final /* synthetic */ class kp1 implements Runnable {
                         int size3 = tL_messages_stickers.stickers.size();
                         for (int i15 = 0; i15 < size3; i15++) {
                             TLRPC.Document document = tL_messages_stickers.stickers.get(i15);
-                            if (i54Var.w.indexOfKey(document.id) < 0) {
+                            if (j54Var.w.indexOfKey(document.id) < 0) {
                                 arrayList7.add(document);
                             }
                         }
                         if (size2 != arrayList7.size()) {
-                            i54Var.f.put(arrayList7, j54Var.O);
+                            j54Var.f.put(arrayList7, k54Var.O);
                             if (size2 == 0) {
-                                i54Var.h.add(arrayList7);
+                                j54Var.h.add(arrayList7);
                             }
                         }
                     }
@@ -955,24 +955,24 @@ public final /* synthetic */ class kp1 implements Runnable {
                 }
                 return;
             case 17:
-                ig4 ig4Var = (ig4) obj4;
+                jg4 jg4Var = (jg4) obj4;
                 ArrayList arrayList8 = (ArrayList) obj3;
                 long[] jArr = (long[]) obj2;
                 countDownLatch = (CountDownLatch) obj;
-                ig4Var.getClass();
-                ThreadLocal threadLocal = ig4.k;
+                jg4Var.getClass();
+                ThreadLocal threadLocal = jg4.k;
                 long currentTimeMillis = System.currentTimeMillis();
-                ig4Var.c();
+                jg4Var.c();
                 boolean z6 = arrayList8.size() > 1;
                 if (z6) {
                     threadLocal.set(new HashSet());
                 }
                 for (int i16 = 0; i16 < arrayList8.size(); i16++) {
                     try {
-                        ((ab7) arrayList8.get(i16)).K(false);
+                        ((bb7) arrayList8.get(i16)).K(false);
                     } catch (Throwable th2) {
                         try {
-                            bg4.g(th2, true);
+                            cg4.g(th2, true);
                             break;
                         } finally {
                             if (z6) {
@@ -984,16 +984,16 @@ public final /* synthetic */ class kp1 implements Runnable {
                 jArr[0] = System.currentTimeMillis() - currentTimeMillis;
                 break;
             case 18:
-                ig4 ig4Var2 = (ig4) obj4;
+                jg4 jg4Var2 = (jg4) obj4;
                 ArrayList arrayList9 = (ArrayList) obj3;
                 LongSparseArray longSparseArray = (LongSparseArray) obj2;
                 countDownLatch = (CountDownLatch) obj;
-                ig4Var2.getClass();
+                jg4Var2.getClass();
                 try {
-                    ig4Var2.c();
-                    hg4 hg4Var = new hg4();
+                    jg4Var2.c();
+                    ig4 ig4Var = new ig4();
                     for (int i17 = 0; i17 < arrayList9.size(); i17++) {
-                        hg4 f8 = ig4Var2.f(((h71) arrayList9.get(i17)).a, hg4Var);
+                        ig4 f8 = jg4Var2.f(((h71) arrayList9.get(i17)).a, ig4Var);
                         if (f8 != null) {
                             long j3 = f8.a;
                             if (j3 != 0) {
@@ -1015,17 +1015,17 @@ public final /* synthetic */ class kp1 implements Runnable {
                 }
                 return;
             case 19:
-                ((xg4) obj4).s((String) obj3, (String) obj2, (nfb) obj, null, true, false);
+                ((yg4) obj4).s((String) obj3, (String) obj2, (ofb) obj, null, true, false);
                 return;
             case 20:
                 a();
                 return;
             case 21:
                 ((om3) obj4).R4(((Integer) obj3).intValue());
-                bm.g3(new ri4((ux1) obj2, (e) obj, b5), 200L);
+                bm.g3(new si4((ux1) obj2, (e) obj, b5), 200L);
                 return;
             case 22:
-                ((im1) obj3).O(((g05) obj4).a, (TLRPC.TL_premiumGiftOption) obj2, (String) obj);
+                ((im1) obj3).O(((h05) obj4).a, (TLRPC.TL_premiumGiftOption) obj2, (String) obj);
                 return;
             case 23:
                 e eVar = (e) obj4;
@@ -1057,20 +1057,20 @@ public final /* synthetic */ class kp1 implements Runnable {
                 f();
                 return;
             default:
-                eb5 eb5Var = (eb5) obj4;
-                za5 za5Var = (za5) obj3;
+                fb5 fb5Var = (fb5) obj4;
+                ab5 ab5Var = (ab5) obj3;
                 bi3 bi3Var = (bi3) obj2;
                 TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) obj;
-                c cVar = eb5Var.b;
+                c cVar = fb5Var.b;
                 String y = cVar.y();
                 byte[] E = cVar.E();
                 byte[] bArr = E != null ? (byte[]) E.clone() : null;
-                l85 l85Var = new l85(za5Var, bi3Var, b6);
+                m85 m85Var = new m85(ab5Var, bi3Var, b6);
                 if (y == null || bArr == null) {
-                    l85Var.a("Wallet is not ready");
+                    m85Var.a("Wallet is not ready");
                     return;
                 } else {
-                    cVar.F(true, false, false, new ea5(eb5Var, (Object) l85Var, (TLObject) tonconnectsession, y, bArr, (Object) za5Var, (byte) 1));
+                    cVar.F(true, false, false, new fa5(fb5Var, (Object) m85Var, (TLObject) tonconnectsession, y, bArr, (Object) ab5Var, (byte) 1));
                     return;
                 }
         }

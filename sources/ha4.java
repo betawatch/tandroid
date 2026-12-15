@@ -1,31 +1,38 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ha4 extends fic {
-    static {
-        fic.h(new ha4());
+public final class ha4 extends tjc {
+    public final /* synthetic */ byte Q;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ha4(eg9 eg9Var, Context context, int i, int i2, boolean z, smc smcVar, ayb aybVar, byte b) {
+        super(eg9Var, context, i, i2, z, smcVar, aybVar);
+        this.Q = b;
     }
 
-    public static gic i(String str, CharSequence charSequence, int i) {
-        gic M = gic.M(ha4.class);
-        M.b = false;
-        M.A = i;
-        M.m = str;
-        M.n = charSequence;
-        return M;
+    @Override // tjc, dg9
+    public final boolean D(fh9 fh9Var) {
+        switch (this.Q) {
+            case 0:
+                return false;
+            default:
+                return super.D(fh9Var);
+        }
     }
 
-    @Override // fic
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
-        ((ia4) view).a(gicVar.A, gicVar.m, gicVar.n);
-    }
-
-    @Override // fic
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        return new ia4(0, yxbVar, context);
+    @Override // tjc
+    public final int I(int i) {
+        switch (this.Q) {
+            case 1:
+                if (i == eyb.c5) {
+                    return -15921907;
+                }
+                return eyb.u0(i, this.x);
+            default:
+                return super.I(i);
+        }
     }
 }

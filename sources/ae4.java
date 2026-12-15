@@ -1,32 +1,22 @@
 // default package
 
-import java.util.ArrayList;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ae4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wf b;
-
-    public /* synthetic */ ae4(wf wfVar, byte b) {
-        this.a = b;
-        this.b = wfVar;
+public final class ae4 implements gs4 {
+    @Override // gs4
+    public final void a() {
+        ee4.b = SystemClock.elapsedRealtime();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wf wfVar = this.b;
-        switch (b) {
-            case 0:
-                ((ie4) wfVar.c).a(wfVar.b, -4, (ArrayList) wfVar.d);
-                break;
-            case 1:
-                ((ie4) wfVar.c).a(wfVar.b, -3, (ArrayList) wfVar.d);
-                break;
-            default:
-                ((ie4) wfVar.c).a(wfVar.b, -4, (ArrayList) wfVar.d);
-                break;
+    @Override // gs4
+    public final void b() {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = ee4.b;
+        if (j != 0 && elapsedRealtime - j > 300000) {
+            ee4.c = elapsedRealtime;
         }
+        ee4.b = 0L;
     }
 }

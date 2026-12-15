@@ -1,40 +1,35 @@
 // default package
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class gn9 extends Binder implements lr5 {
-    public static final /* synthetic */ int b = 0;
-    public final /* synthetic */ hn9 a;
+public abstract class gn9 {
+    public final float a;
+    public final float b;
 
-    public gn9(hn9 hn9Var) {
-        this.a = hn9Var;
-        attachInterface(this, lr5.h);
+    public gn9(float f, float f2) {
+        this.a = f;
+        this.b = f2;
     }
 
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        String str = lr5.h;
-        if (i >= 1 && i <= 16777215) {
-            parcel.enforceInterface(str);
-        }
-        if (i == 1598968902) {
-            parcel2.writeString(str);
-            return true;
-        }
-        if (i != 1) {
-            return super.onTransact(i, parcel, parcel2, i2);
-        }
-        this.a.a(parcel.readInt(), (Bundle) (parcel.readInt() != 0 ? Bundle.CREATOR.createFromParcel(parcel) : null));
-        return true;
+    public static float a(gn9 gn9Var, gn9 gn9Var2) {
+        return n4f.a(gn9Var.a, gn9Var.b, gn9Var2.a, gn9Var2.b);
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this;
+    public final boolean equals(Object obj) {
+        if (obj instanceof gn9) {
+            gn9 gn9Var = (gn9) obj;
+            if (this.a == gn9Var.a && this.b == gn9Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
+    }
+
+    public final String toString() {
+        return "(" + this.a + ',' + this.b + ')';
     }
 }

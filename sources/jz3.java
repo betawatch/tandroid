@@ -1,111 +1,76 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
 import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class jz3 extends kz3 implements nv7 {
-    public final cv b;
-    public final hz3 c;
-    public final tz3 d;
-    public final iz3 e;
-    public final gz3 f;
-    public final ArrayList h;
-    public final ArrayList n;
-    public final /* synthetic */ a04 r;
+public final class jz3 extends pa4 {
+    public final iwa X;
+    public final /* synthetic */ kz3 Y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jz3(a04 a04Var, Context context) {
-        super(context);
-        this.r = a04Var;
-        this.f = new gz3();
-        this.h = new ArrayList();
-        this.n = new ArrayList();
-        cv cvVar = new cv((byte) 16, context, (Object) this);
-        this.b = cvVar;
-        hz3 hz3Var = new hz3(this);
-        this.c = hz3Var;
-        cvVar.setAdapter(hz3Var);
-        iz3 iz3Var = new iz3(this);
-        this.e = iz3Var;
-        cvVar.setLayoutManager(iz3Var);
-        byte b = 3;
-        cvVar.i(new ks(this, b));
-        cvVar.setClipToPadding(true);
-        cvVar.setVerticalScrollBarEnabled(false);
-        byte b2 = 22;
-        u uVar = new u(this, b2);
-        cvVar.setOnTouchListener(new h8(this, uVar, b));
-        cvVar.setOnItemClickListener(uVar);
-        cvVar.setOnScrollListener(new br2(this, (byte) 7));
-        addView(cvVar, h3f.d(-1, -1.0f, rv7.D1, 0.0f, 58.0f, 0.0f, 40.0f));
-        int i = a04.y1;
-        tz3 tz3Var = new tz3(context, a04Var.H0);
-        this.d = tz3Var;
-        tz3Var.x = new la2(this, b2);
-        tz3Var.a(2, false);
-        addView(tz3Var, h3f.e(-1, -2, 48));
+    public jz3(kz3 kz3Var) {
+        super(100, true);
+        this.Y = kz3Var;
+        this.X = new iwa();
+        this.O = new is1(this, (byte) 3);
     }
 
-    @Override // kz3
-    public final void a(int i) {
-        hz3 hz3Var = this.c;
-        hz3Var.H(false);
-        if (this.n.isEmpty() && TextUtils.isEmpty(this.r.h1)) {
-            hz3Var.F();
-        }
-        hz3Var.G(null);
-    }
-
-    @Override // kz3
-    public final float b() {
-        int i = 0;
-        while (true) {
-            cv cvVar = this.b;
-            if (i >= cvVar.getChildCount()) {
-                return 0.0f;
+    @Override // pa4
+    public final iwa B1(int i) {
+        TLRPC.Document document;
+        ArrayList<TLRPC.DocumentAttribute> arrayList;
+        TLRPC.PhotoSize x;
+        int i2;
+        int i3;
+        iwa iwaVar = this.X;
+        iwaVar.c = false;
+        Object E = this.Y.c.E(i);
+        if (E instanceof TLRPC.BotInlineResult) {
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) E;
+            document = botInlineResult.document;
+            if (document != null) {
+                arrayList = document.attributes;
+            } else {
+                TLRPC.WebDocument webDocument = botInlineResult.content;
+                if (webDocument != null) {
+                    arrayList = webDocument.attributes;
+                } else {
+                    TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
+                    arrayList = webDocument2 != null ? webDocument2.attributes : null;
+                }
             }
-            Object tag = cvVar.getChildAt(i).getTag();
-            if ((tag instanceof Integer) && ((Integer) tag).intValue() == 34) {
-                return Math.max(0, r2.getBottom());
+        } else {
+            if (!(E instanceof TLRPC.Document)) {
+                iwaVar.c = true;
+                return iwaVar;
             }
-            i++;
+            document = (TLRPC.Document) E;
+            arrayList = document.attributes;
         }
-    }
-
-    @Override // kz3
-    public final void c() {
-        this.d.setTranslationY(bm.M(10.0f) + Math.max(0.0f, b()));
-    }
-
-    @Override // nv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == rv7.Z0) {
-            this.c.H(true);
+        iwaVar.b = 100.0f;
+        iwaVar.a = 100.0f;
+        iwaVar.c = false;
+        if (document != null && (x = xf4.x(document.thumbs, 90, false, null, false)) != null && (i2 = x.w) != 0 && (i3 = x.h) != 0) {
+            iwaVar.a = i2;
+            iwaVar.b = i3;
         }
+        if (arrayList != null) {
+            for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                    iwaVar.a = documentAttribute.w;
+                    iwaVar.b = documentAttribute.h;
+                    break;
+                }
+            }
+        }
+        return iwaVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = a04.y1;
-        rv7.f(this.r.a).b(this, rv7.Z0);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = a04.y1;
-        rv7.f(this.r.a).n(this, rv7.Z0);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = a04.y1;
-        int i4 = this.r.s0;
-        setPadding(i4, 0, i4, bm.n);
-        super.onMeasure(i, i2);
+    @Override // qg9
+    public final int z() {
+        return A();
     }
 }

@@ -17,7 +17,7 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fl implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -144,7 +144,7 @@ public final /* synthetic */ class fl implements ValueAnimator.AnimatorUpdateLis
                 break;
             case 8:
                 y12 y12Var = (y12) this.b;
-                ((xw3) this.c).setOffsetY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((yw3) this.c).setOffsetY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 b32 b32Var2 = y12Var.h0;
                 b32Var2.l1();
                 p22 p22Var2 = b32Var2.H1;
@@ -184,15 +184,15 @@ public final /* synthetic */ class fl implements ValueAnimator.AnimatorUpdateLis
                 z73Var.m.l0.invalidate();
                 break;
             case 12:
-                ((ve3) this.b).P((eh9) this.c);
+                ((ve3) this.b).P((fh9) this.c);
                 break;
             case 13:
                 kj3 kj3Var = (kj3) this.b;
-                vva vvaVar = (vva) this.c;
+                wva wvaVar = (wva) this.c;
                 float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 float f6 = 1.0f - floatValue7;
-                vvaVar.setAlpha(f6);
-                vvaVar.setTranslationY((-bm.M(5.0f)) * floatValue7);
+                wvaVar.setAlpha(f6);
+                wvaVar.setTranslationY((-bm.M(5.0f)) * floatValue7);
                 kj3Var.E.setAlpha(floatValue7);
                 kj3Var.E.setTranslationY(bm.M(5.0f) * f6);
                 break;
@@ -200,74 +200,74 @@ public final /* synthetic */ class fl implements ValueAnimator.AnimatorUpdateLis
                 ((pk3) this.b).M.b5((nm3) this.c, ((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 15:
-                vl4 vl4Var = (vl4) this.b;
+                wl4 wl4Var = (wl4) this.b;
                 ((ml) this.c).b = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                while (i < ((ArrayList) vl4Var.c).size()) {
-                    if (!ap5.b) {
-                        ((View) ((ArrayList) vl4Var.c).get(i)).invalidate();
+                while (i < ((ArrayList) wl4Var.c).size()) {
+                    if (!bp5.b) {
+                        ((View) ((ArrayList) wl4Var.c).get(i)).invalidate();
                     }
                     i++;
                 }
                 break;
             case 16:
-                ud4 ud4Var = (ud4) this.b;
+                vd4 vd4Var = (vd4) this.b;
                 HashSet hashSet = (HashSet) this.c;
-                ud4Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ArrayList arrayList5 = ud4Var.d;
+                vd4Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ArrayList arrayList5 = vd4Var.d;
                 int size3 = arrayList5.size();
                 while (i < size3) {
                     Object obj3 = arrayList5.get(i);
                     i++;
-                    pd4 pd4Var = (pd4) obj3;
-                    if (!hashSet.contains(pd4Var.getTag())) {
-                        pd4Var.setAlpha(Math.min(1.0f, ud4Var.I * 1.3f));
+                    qd4 qd4Var = (qd4) obj3;
+                    if (!hashSet.contains(qd4Var.getTag())) {
+                        qd4Var.setAlpha(Math.min(1.0f, vd4Var.I * 1.3f));
                     }
                 }
-                ud4Var.requestLayout();
+                vd4Var.requestLayout();
                 break;
             case 17:
-                ud4 ud4Var2 = (ud4) this.b;
-                z24 z24Var = (z24) this.c;
+                vd4 vd4Var2 = (vd4) this.b;
+                a34 a34Var = (a34) this.c;
                 float floatValue8 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ud4Var2.G = floatValue8;
+                vd4Var2.G = floatValue8;
                 float B = zu2.B(floatValue8, 0.35f, 0.65f, 0.0f);
-                while (i < ud4Var2.getChildCount()) {
-                    ud4Var2.getChildAt(i).setAlpha(B);
+                while (i < vd4Var2.getChildCount()) {
+                    vd4Var2.getChildAt(i).setAlpha(B);
                     i++;
                 }
-                ud4Var2.requestLayout();
-                if (ud4Var2.G * ud4Var2.F < 1.0f) {
-                    z24Var.run();
+                vd4Var2.requestLayout();
+                if (vd4Var2.G * vd4Var2.F < 1.0f) {
+                    a34Var.run();
                     break;
                 }
                 break;
             case 18:
-                ls4 ls4Var = (ls4) this.b;
+                ms4 ms4Var = (ms4) this.b;
                 int[] iArr = (int[]) this.c;
-                ls4Var.getClass();
+                ms4Var.getClass();
                 float floatValue9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 Paint paint = new Paint(1);
-                LinearGradient linearGradient = new LinearGradient(0.0f, 100.0f, 0.0f, 0.0f, new int[]{hp2.f(floatValue9, iArr[0], ls4Var.h[0]), hp2.f(floatValue9, iArr[1], ls4Var.h[1])}, (float[]) null, Shader.TileMode.CLAMP);
-                ls4Var.b = linearGradient;
-                linearGradient.setLocalMatrix(ls4Var.c);
-                paint.setShader(ls4Var.b);
-                ls4Var.a.r.put(0, paint);
-                ls4Var.g.setColor(hp2.f(0.1f, hp2.f(floatValue9, iArr[1], ls4Var.h[1]), -1));
-                ls4Var.f.setColor(hp2.f(0.1f, hp2.f(floatValue9, iArr[0], ls4Var.h[0]), -16777216));
-                ls4Var.invalidateSelf();
+                LinearGradient linearGradient = new LinearGradient(0.0f, 100.0f, 0.0f, 0.0f, new int[]{hp2.f(floatValue9, iArr[0], ms4Var.h[0]), hp2.f(floatValue9, iArr[1], ms4Var.h[1])}, (float[]) null, Shader.TileMode.CLAMP);
+                ms4Var.b = linearGradient;
+                linearGradient.setLocalMatrix(ms4Var.c);
+                paint.setShader(ms4Var.b);
+                ms4Var.a.r.put(0, paint);
+                ms4Var.g.setColor(hp2.f(0.1f, hp2.f(floatValue9, iArr[1], ms4Var.h[1]), -1));
+                ms4Var.f.setColor(hp2.f(0.1f, hp2.f(floatValue9, iArr[0], ms4Var.h[0]), -16777216));
+                ms4Var.invalidateSelf();
                 break;
             case 19:
-                wh5 wh5Var = (wh5) this.b;
-                vg5 vg5Var = (vg5) this.c;
-                wh5Var.getClass();
-                vg5Var.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                wh5Var.invalidate();
+                xh5 xh5Var = (xh5) this.b;
+                wg5 wg5Var = (wg5) this.c;
+                xh5Var.getClass();
+                wg5Var.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                xh5Var.invalidate();
                 break;
             case 20:
                 MediaController mediaController = (MediaController) this.b;
-                tpc tpcVar = (tpc) this.c;
+                vpc vpcVar = (vpc) this.c;
                 ConcurrentHashMap concurrentHashMap = MediaController.K1;
-                tpcVar.A0(((Float) valueAnimator.getAnimatedValue()).floatValue() * (mediaController.Y != 1 ? 1.0f : 0.2f));
+                vpcVar.A0(((Float) valueAnimator.getAnimatedValue()).floatValue() * (mediaController.Y != 1 ? 1.0f : 0.2f));
                 break;
             case 21:
                 PhotoViewer photoViewer = (PhotoViewer) this.b;
@@ -279,21 +279,21 @@ public final /* synthetic */ class fl implements ValueAnimator.AnimatorUpdateLis
                 if (imageView != null) {
                     imageView.invalidateOutline();
                 }
-                sl8 sl8Var = photoViewer.F2;
-                if (sl8Var != null) {
-                    sl8Var.invalidateOutline();
+                tl8 tl8Var = photoViewer.F2;
+                if (tl8Var != null) {
+                    tl8Var.invalidateOutline();
                     break;
                 }
                 break;
             case 22:
-                mm8 mm8Var = (mm8) this.b;
-                ((nm8) this.c).r = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mm8Var.invalidate();
+                nm8 nm8Var = (nm8) this.b;
+                ((om8) this.c).r = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nm8Var.invalidate();
                 break;
             case 23:
-                z88 z88Var = (z88) this.b;
+                a98 a98Var = (a98) this.b;
                 ((Drawable) this.c).setAlpha(((Integer) valueAnimator.getAnimatedValue()).intValue());
-                View view2 = ((eu8) z88Var.c).r2;
+                View view2 = ((fu8) a98Var.c).r2;
                 if (!(view2 instanceof yd2)) {
                     view2.invalidate();
                     break;
@@ -308,9 +308,9 @@ public final /* synthetic */ class fl implements ValueAnimator.AnimatorUpdateLis
                 float floatValue10 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 if (!zArr[0] && floatValue10 > 0.2f) {
                     zArr[0] = true;
-                    if (goa.o() > 0) {
+                    if (hoa.o() > 0) {
                         bm.Z3(profileStoriesView);
-                        bm.g3(new i49(profileStoriesView, b), 180L);
+                        bm.g3(new j49(profileStoriesView, b), 180L);
                     }
                 }
                 profileStoriesView.a0 = Math.max(1.0f, floatValue10);
@@ -323,24 +323,24 @@ public final /* synthetic */ class fl implements ValueAnimator.AnimatorUpdateLis
                 textView2.setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 26:
-                uc9 uc9Var = (uc9) this.b;
+                vc9 vc9Var = (vc9) this.b;
                 boolean[] zArr2 = (boolean[]) this.c;
                 float floatValue11 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 if (floatValue11 >= 0.5f) {
                     if (!zArr2[0]) {
                         zArr2[0] = true;
-                        uc9Var.t0.b(uc9Var.A0, false);
+                        vc9Var.t0.b(vc9Var.A0, false);
                     }
                     float f7 = (floatValue11 - 0.5f) / 0.5f;
-                    uc9Var.setRotationY((1.0f - f7) * (-90.0f));
-                    uc9Var.B0 = (f7 * 0.3f) + 0.7f;
-                    uc9Var.invalidate();
+                    vc9Var.setRotationY((1.0f - f7) * (-90.0f));
+                    vc9Var.B0 = (f7 * 0.3f) + 0.7f;
+                    vc9Var.invalidate();
                     break;
                 } else {
                     float f8 = floatValue11 / 0.5f;
-                    uc9Var.setRotationY(90.0f * f8);
-                    uc9Var.B0 = ((1.0f - f8) * 0.3f) + 0.7f;
-                    uc9Var.invalidate();
+                    vc9Var.setRotationY(90.0f * f8);
+                    vc9Var.B0 = ((1.0f - f8) * 0.3f) + 0.7f;
+                    vc9Var.invalidate();
                     break;
                 }
             case 27:
@@ -348,21 +348,21 @@ public final /* synthetic */ class fl implements ValueAnimator.AnimatorUpdateLis
                 int[] iArr2 = (int[]) this.c;
                 int intValue2 = ((Integer) valueAnimator.getAnimatedValue()).intValue();
                 int i3 = intValue2 - kqVar.b;
-                ((dg9) kqVar.d).scrollBy(0, i3);
+                ((eg9) kqVar.d).scrollBy(0, i3);
                 iArr2[0] = iArr2[0] + i3;
                 kqVar.b = intValue2;
                 break;
             case 28:
                 gf1 gf1Var = (gf1) this.b;
-                tn9 tn9Var = (tn9) this.c;
+                un9 un9Var = (un9) this.c;
                 int intValue3 = ((Integer) valueAnimator.getAnimatedValue()).intValue();
                 gf1Var.a = intValue3;
-                tn9Var.b(intValue3);
+                un9Var.b(intValue3);
                 break;
             default:
-                yt9 yt9Var = (yt9) this.b;
+                zt9 zt9Var = (zt9) this.b;
                 View view3 = (View) this.c;
-                yt9Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zt9Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 if (view3 != null) {
                     view3.invalidate();
                     break;

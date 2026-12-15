@@ -1,24 +1,49 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class x46 extends a04 {
-    public final /* synthetic */ j56 z1;
+public final class x46 implements u58 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yvb b;
+    public final /* synthetic */ float c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x46(j56 j56Var, Context context, k46 k46Var) {
-        super(k46Var, context, false, false);
-        this.z1 = j56Var;
+    public /* synthetic */ x46(yvb yvbVar, float f, byte b) {
+        this.a = b;
+        this.b = yvbVar;
+        this.c = f;
     }
 
-    @Override // a04
-    public final boolean z0(Integer num) {
-        if (num.intValue() != 6) {
-            return num.intValue() == 2;
+    @Override // u58
+    public final void K1(float f) {
+        byte b = this.a;
+        float f2 = this.c;
+        yvb yvbVar = this.b;
+        switch (b) {
+            case 0:
+                yvbVar.B0 = true;
+                yvbVar.setBaseFontSize((int) (f2 * f));
+                break;
+            default:
+                yvbVar.B0 = true;
+                yvbVar.setBaseFontSize((int) (f2 * f));
+                break;
         }
-        td1 td1Var = this.z1.A1;
-        return td1Var != null && td1Var.c();
+    }
+
+    @Override // u58
+    public final float get() {
+        float baseFontSize;
+        float f;
+        switch (this.a) {
+            case 0:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
+            default:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
+        }
+        return baseFontSize / f;
     }
 }

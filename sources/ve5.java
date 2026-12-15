@@ -1,29 +1,33 @@
 // default package
 
-import android.content.Context;
+import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ve5 extends tna {
-    public final /* synthetic */ uf5 Q2;
+public final class ve5 implements ov7 {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ k5 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ve5(uf5 uf5Var, Context context, String str, String str2, String str3, String str4) {
-        super(context, null, str, str2, false, str3, str4, true);
-        this.Q2 = uf5Var;
+    public ve5(long j, LaunchActivity launchActivity, k5 k5Var) {
+        this.a = j;
+        this.b = launchActivity;
+        this.c = k5Var;
     }
 
-    @Override // tna
-    public final void G0(to6 to6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            int m = to6Var.m();
-            uf5 uf5Var = this.Q2;
-            if (m == 1) {
-                uf5Var.X0().m(((TLRPC.Dialog) to6Var.n(0)).id, Integer.valueOf(i), 41);
-            } else {
-                uf5Var.X0().k(0L, 41, Integer.valueOf(i), Integer.valueOf(to6Var.m()), null, null);
+    @Override // ov7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        ze2 ze2Var;
+        TLRPC.GroupCall groupCall;
+        if (VoIPService.getSharedInstance() != null) {
+            sv7.e().n(this, sv7.w2);
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance == null || (ze2Var = sharedInstance.groupCall) == null || (groupCall = ze2Var.b) == null || groupCall.id != this.a || this.b.isFinishing()) {
+                return;
             }
+            vf5.N0(this.b, this.c, null, null, false, null);
         }
     }
 }

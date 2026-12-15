@@ -8,7 +8,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ap3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -49,23 +49,23 @@ public final /* synthetic */ class ap3 implements Runnable {
                 final boolean z4 = this.b;
                 jp3 jp3Var2 = this.c;
                 DictationAsr.u().mkdirs();
-                if (nq3.d() && (e = nq3.e()) != null) {
+                if (oq3.d() && (e = oq3.e()) != null) {
                     try {
                         e.await(20000L, TimeUnit.MILLISECONDS);
                     } catch (InterruptedException unused) {
                     }
                 }
-                final ArrayList a = nq3.a();
+                final ArrayList a = oq3.a();
                 Future submit = DictationAsr.g.submit(new Callable() { // from class: wo3
                     @Override // java.util.concurrent.Callable
                     public final Object call() {
                         ArrayList arrayList2 = a;
                         boolean z5 = z4;
                         jp3[] jp3VarArr2 = DictationAsr.a;
-                        return Integer.valueOf(DictationAsr.x("silero_vad.onnx", nq3.f(arrayList2, "silero-vad"), null, z5));
+                        return Integer.valueOf(DictationAsr.x("silero_vad.onnx", oq3.f(arrayList2, "silero-vad"), null, z5));
                     }
                 });
-                int x = DictationAsr.x(jp3Var2.b(), nq3.f(a, jp3Var2.c), jp3Var2, z4);
+                int x = DictationAsr.x(jp3Var2.b(), oq3.f(a, jp3Var2.c), jp3Var2, z4);
                 try {
                     i = ((Integer) submit.get()).intValue();
                 } catch (Exception unused2) {
@@ -90,19 +90,19 @@ public final /* synthetic */ class ap3 implements Runnable {
                 }
                 jp3Var2.m = false;
                 if (z5) {
-                    lj7.e1().edit().putLong("tinyasr_checked_" + jp3Var2.a, System.currentTimeMillis()).apply();
+                    mj7.e1().edit().putLong("tinyasr_checked_" + jp3Var2.a, System.currentTimeMillis()).apply();
                 }
-                boolean C = DictationAsr.C(jp3Var2);
+                boolean D = DictationAsr.D(jp3Var2);
                 synchronized (jp3Var2.p) {
-                    if (C) {
+                    if (D) {
                         Iterator it = jp3Var2.p.iterator();
                         while (it.hasNext()) {
-                            DictationAsr.U((String) it.next());
+                            DictationAsr.V((String) it.next());
                         }
                     }
                     jp3Var2.p.clear();
                 }
-                if (!C) {
+                if (!D) {
                     bm.f3(new ap3(z2 ? 1 : 0, jp3Var2, z ? 1 : 0));
                 } else if (z6 || jp3Var2.f == 0) {
                     jp3Var2.l = true;

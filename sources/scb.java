@@ -1,149 +1,147 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.Build;
-import android.text.SpannableStringBuilder;
-import android.view.ContextThemeWrapper;
 import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.animation.AccelerateInterpolator;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public abstract class scb extends o61 {
-    public final gn0 m0;
-    public final RectF n0;
-    public byte o0;
-    public final idb p0;
-    public final yxb q0;
-    public int r0;
-    public boolean s0;
+public final class scb extends FrameLayout {
+    public mf0 a;
+    public TLRPC.Document b;
+    public Object c;
+    public long d;
+    public boolean e;
+    public float f;
+    public boolean h;
+    public xt8 n;
+    public boolean r;
+    public boolean s;
+    public ayb w;
 
-    public scb(idb idbVar, ContextThemeWrapper contextThemeWrapper, yxb yxbVar, cn0 cn0Var) {
-        super(yxbVar, contextThemeWrapper, false);
-        this.n0 = new RectF();
-        this.r0 = 8;
-        this.q0 = yxbVar;
-        this.p0 = idbVar;
-        this.m0 = new gn0(cn0Var, this, 0, true);
-        setWillNotDraw(false);
-        setTextColor(-1);
-        setFlickeringLoading(true);
-        this.d.x(bm.o());
-        removeView(this.r);
-        setForeground(cyb.V(cyb.p1(0.08f, -1), 8, 8));
-        setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
+    static {
+        new AccelerateInterpolator(0.5f);
     }
 
-    @Override // o61, android.view.View
-    public void onDraw(Canvas canvas) {
-        boolean z = this.i0;
-        RectF rectF = this.n0;
-        if (z) {
-            float c = this.d.c() + getPaddingLeft() + getPaddingRight();
-            rectF.set((getMeasuredWidth() - c) / 2.0f, 0.0f, (getMeasuredWidth() + c) / 2.0f, getMeasuredHeight());
-        } else {
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean drawChild = super.drawChild(canvas, view, j);
+        mf0 mf0Var = this.a;
+        if (view == mf0Var) {
+            boolean z = this.e;
+            float f = 1.0f;
+            float f2 = 0.8f;
+            if ((z && this.f != 0.8f) || (!z && this.f != 1.0f)) {
+                long currentTimeMillis = System.currentTimeMillis();
+                long j2 = currentTimeMillis - this.d;
+                this.d = currentTimeMillis;
+                if (this.e) {
+                    float f3 = this.f;
+                    if (f3 != 0.8f) {
+                        f = f3 - (j2 / 400.0f);
+                        this.f = f;
+                        if (f < 0.8f) {
+                            this.f = 0.8f;
+                            f = f2;
+                        }
+                        mf0Var.setScaleX(f);
+                        mf0Var.setScaleY(this.f);
+                        mf0Var.invalidate();
+                        invalidate();
+                    }
+                }
+                f2 = (j2 / 400.0f) + this.f;
+                this.f = f2;
+                if (f2 > 1.0f) {
+                    this.f = 1.0f;
+                    mf0Var.setScaleX(f);
+                    mf0Var.setScaleY(this.f);
+                    mf0Var.invalidate();
+                    invalidate();
+                }
+                f = f2;
+                mf0Var.setScaleX(f);
+                mf0Var.setScaleY(this.f);
+                mf0Var.invalidate();
+                invalidate();
+            }
         }
-        super.onDraw(canvas);
+        return drawChild;
     }
 
-    @Override // o61, android.widget.FrameLayout, android.view.View
+    public Object getParentObject() {
+        return this.c;
+    }
+
+    public xa7 getSendAnimationData() {
+        mf0 mf0Var = this.a;
+        ImageReceiver imageReceiver = mf0Var.getImageReceiver();
+        if (!imageReceiver.E()) {
+            return null;
+        }
+        xa7 xa7Var = new xa7();
+        mf0Var.getLocationInWindow(new int[2]);
+        xa7Var.a = imageReceiver.r() + r2[0];
+        xa7Var.b = imageReceiver.s() + r2[1];
+        xa7Var.c = imageReceiver.N0;
+        return xa7Var;
+    }
+
+    public TLRPC.Document getSticker() {
+        return this.b;
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.b == null) {
+            return;
+        }
+        String str = null;
+        for (int i = 0; i < this.b.attributes.size(); i++) {
+            TLRPC.DocumentAttribute documentAttribute = this.b.attributes.get(i);
+            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
+                String str2 = documentAttribute.alt;
+                str = (str2 == null || str2.length() <= 0) ? null : documentAttribute.alt;
+            }
+        }
+        if (str != null) {
+            StringBuilder m = o40.m(str, " ");
+            m.append(ii6.M0(2131753921, null));
+            accessibilityNodeInfo.setText(m.toString());
+        } else {
+            accessibilityNodeInfo.setText(ii6.M0(2131753921, null));
+        }
+        accessibilityNodeInfo.setEnabled(true);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        if (this.s0) {
-            i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.d.c()), TLObject.FLAG_30);
-        }
-        super.onMeasure(i, i2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + bm.M(76.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(78.0f), TLObject.FLAG_30));
+    }
+
+    public void setClearsInputField(boolean z) {
+        this.h = z;
     }
 
     @Override // android.view.View
-    public void setAlpha(float f) {
-        fdb[] fdbVarArr;
-        idb idbVar = this.p0;
-        if (!idbVar.E || (fdbVarArr = idbVar.I) == null || fdbVarArr.length <= 0) {
-            f = 0.0f;
+    public void setPressed(boolean z) {
+        mf0 mf0Var = this.a;
+        if ((mf0Var.getImageReceiver().f1 != 0) != z) {
+            mf0Var.getImageReceiver().f1 = z ? 1 : 0;
+            mf0Var.invalidate();
         }
-        super.setAlpha(f);
+        super.setPressed(z);
     }
 
-    public void setCancelState(boolean z) {
-        this.o0 = (byte) 2;
-        i(hi6.M0(2131752564, null), z, true);
-    }
-
-    public void setCutOutState(boolean z) {
-        this.o0 = (byte) 0;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        ip2 ip2Var = new ip2(R.drawable.media_magic_cut, 0);
-        ip2Var.c(bm.M(22.0f));
-        ip2Var.r = bm.M(1.0f);
-        ip2Var.s = bm.M(2.0f);
-        ip2Var.H = 1.2f;
-        spannableStringBuilder.setSpan(ip2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) hi6.M0(2131745314, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setEraseState(boolean z) {
-        this.o0 = (byte) 3;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        ip2 ip2Var = new ip2(R.drawable.media_button_erase, 0);
-        ip2Var.c(bm.M(20.0f));
-        ip2Var.r = bm.M(-3.0f);
-        spannableStringBuilder.setSpan(ip2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) hi6.M0(2131745312, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setOutlineState(boolean z) {
-        this.o0 = (byte) 6;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        ip2 ip2Var = new ip2(R.drawable.media_sticker_stroke, 0);
-        ip2Var.c(bm.M(20.0f));
-        ip2Var.r = bm.M(-3.0f);
-        spannableStringBuilder.setSpan(ip2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) hi6.M0(2131745311, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setRad(int i) {
-        this.r0 = i;
-        setForeground(cyb.V(cyb.u0(cyb.c6, this.q0), i, i));
-    }
-
-    public void setRestoreState(boolean z) {
-        this.o0 = (byte) 4;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        ip2 ip2Var = new ip2(R.drawable.media_button_restore, 0);
-        ip2Var.c(bm.M(20.0f));
-        ip2Var.r = bm.M(-3.0f);
-        spannableStringBuilder.setSpan(ip2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) hi6.M0(2131745310, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setUndoCutState(boolean z) {
-        this.o0 = (byte) 1;
-    }
-
-    public void setUndoState(boolean z) {
-        this.o0 = (byte) 5;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        ip2 ip2Var = new ip2(R.drawable.photo_undo2, 0);
-        ip2Var.c(bm.M(20.0f));
-        ip2Var.r = bm.M(-3.0f);
-        spannableStringBuilder.setSpan(ip2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) hi6.M0(2131745308, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    @Override // android.view.View
-    public void setVisibility(int i) {
-        if (Build.VERSION.SDK_INT < 24) {
-            super.setVisibility(8);
-        } else {
-            super.setVisibility(i);
-        }
+    public void setScaled(boolean z) {
+        this.e = z;
+        this.d = System.currentTimeMillis();
+        invalidate();
     }
 }

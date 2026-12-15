@@ -17,9 +17,9 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class hm3 extends mwa {
+public final class hm3 extends nwa {
     public final Paint U;
     public int V;
     public int W;
@@ -36,7 +36,7 @@ public final class hm3 extends mwa {
         this.f0 = om3Var;
         this.U = new Paint(1);
         this.c0 = new Rect();
-        this.e0 = new nl2(new xi9(this));
+        this.e0 = new nl2(new yi9(this));
     }
 
     /* JADX WARN: Removed duplicated region for block: B:13:0x006a  */
@@ -83,34 +83,34 @@ public final class hm3 extends mwa {
      */
     /* JADX WARN: Code restructure failed: missing block: B:11:0x0036, code lost:
     
-        r0 = rv7.H2;
+        r0 = sv7.H2;
      */
     /* JADX WARN: Code restructure failed: missing block: B:15:0x0033, code lost:
     
-        r0 = rv7.s3;
+        r0 = sv7.s3;
      */
     /* JADX WARN: Code restructure failed: missing block: B:17:0x0031, code lost:
     
-        if (cyb.I.o() == false) goto L15;
+        if (eyb.I.o() == false) goto L15;
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void S(Canvas canvas, float f, Rect rect, Paint paint) {
         int i;
-        yxb yxbVar;
-        yxb yxbVar2;
+        ayb aybVar;
+        ayb aybVar2;
         int i2;
-        yxb yxbVar3;
-        if (goa.f()) {
+        ayb aybVar3;
+        if (hoa.f()) {
             om3 om3Var = this.f0;
             if (om3Var.s4 != null) {
                 i = ((e) om3Var).currentAccount;
-                yxbVar = ((e) om3Var).resourceProvider;
-                if (q4e.d(i, yxbVar)) {
-                    yxbVar2 = ((e) om3Var).resourceProvider;
-                    if (yxbVar2 != null) {
-                        yxbVar3 = ((e) om3Var).resourceProvider;
+                aybVar = ((e) om3Var).resourceProvider;
+                if (s4e.d(i, aybVar)) {
+                    aybVar2 = ((e) om3Var).resourceProvider;
+                    if (aybVar2 != null) {
+                        aybVar3 = ((e) om3Var).resourceProvider;
                     }
                     canvas.save();
                     canvas.translate(0.0f, -f);
@@ -135,16 +135,16 @@ public final class hm3 extends mwa {
         gl3 gl3Var = om3Var.H3;
         float f = (gl3Var == null || !gl3Var.c()) ? 0.0f : om3Var.H3.e;
         if (om3Var.L) {
-            height = io4.z(1.0f, om3Var.w3, (1.0f - f) * (1.0f - om3Var.z1) * bm.M(81.0f), height);
+            height = jo4.z(1.0f, om3Var.w3, (1.0f - f) * (1.0f - om3Var.z1) * bm.M(81.0f), height);
         }
-        return (int) io4.z(1.0f, f, (1.0f - om3Var.z1) * (1.0f - om3Var.w3) * bm.M(48.0f), height + om3Var.U);
+        return (int) jo4.z(1.0f, f, (1.0f - om3Var.z1) * (1.0f - om3Var.w3) * bm.M(48.0f), height + om3Var.U);
     }
 
     public final int U() {
         om3 om3Var = this.f0;
         float f = om3Var.O;
         gl3 gl3Var = om3Var.H3;
-        return (int) io4.z(1.0f, om3Var.z1, io4.y(1.0f, (gl3Var == null || !gl3Var.c()) ? 0.0f : om3Var.H3.e, 1.0f - om3Var.w3, f), -getY());
+        return (int) jo4.z(1.0f, om3Var.z1, jo4.y(1.0f, (gl3Var == null || !gl3Var.c()) ? 0.0f : om3Var.H3.e, 1.0f - om3Var.w3, f), -getY());
     }
 
     public final boolean V(MotionEvent motionEvent, boolean z) {
@@ -186,7 +186,7 @@ public final class hm3 extends mwa {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void dispatchDraw(Canvas canvas) {
-        l45 l45Var;
+        m45 m45Var;
         boolean z;
         boolean z2;
         float f;
@@ -196,8 +196,8 @@ public final class hm3 extends mwa {
         gl3 gl3Var;
         om3 om3Var = this.f0;
         Paint paint = om3Var.h1;
-        l45Var = ((e) om3Var).glassEngine;
-        l45Var.g();
+        m45Var = ((e) om3Var).glassEngine;
+        m45Var.g();
         if (om3Var.R && (((gl3Var = om3Var.H3) == null || !gl3Var.c()) && om3Var.w3 == 0.0f)) {
             om3Var.R = false;
             int i = (om3Var.y3() && om3Var.f0[0].s == 0) ? 1 : 0;
@@ -210,7 +210,7 @@ public final class hm3 extends mwa {
                         z3 = false;
                     }
                     if (z3) {
-                        eh9 N = km3Var.N(0, false);
+                        fh9 N = km3Var.N(0, false);
                         if (N == null) {
                             om3Var.S = false;
                         } else {
@@ -227,7 +227,7 @@ public final class hm3 extends mwa {
                 }
                 i = 0;
             }
-            eh9 N2 = km3Var.N(i, false);
+            fh9 N2 = km3Var.N(i, false);
             if (N2 != null) {
                 float paddingTop = km3Var.getPaddingTop() - N2.a.getTop();
                 if (paddingTop >= 0.0f) {
@@ -257,7 +257,7 @@ public final class hm3 extends mwa {
         if (z4) {
             float f5 = om3Var.z1;
             if (f5 == 1.0f) {
-                paint2.setColor(om3Var.getThemedColor(cyb.X5));
+                paint2.setColor(om3Var.getThemedColor(eyb.X5));
             } else if (f5 == 0.0f && (bm3Var = om3Var.Y) != null) {
                 bm3Var.setTranslationY(om3Var.u3() + om3Var.O);
             }
@@ -271,7 +271,7 @@ public final class hm3 extends mwa {
             }
             float f7 = om3Var.z1;
             if (f7 > 0.0f && f7 < 1.0f) {
-                paint2.setColor(om3Var.getThemedColor(cyb.X5));
+                paint2.setColor(om3Var.getThemedColor(eyb.X5));
                 if (!om3Var.s3 && om3Var.t3) {
                     rect.set(0, U, getMeasuredWidth(), i2 - bm.M(om3Var.z1 * 2.0f));
                     S(canvas, 0.0f, rect, paint2);
@@ -287,7 +287,7 @@ public final class hm3 extends mwa {
             z2 = ((e) om3Var).inPreviewMode;
             if (!z2) {
                 if (om3Var.w3 > 0.0f) {
-                    paint2.setColor(om3Var.getThemedColor(cyb.X5));
+                    paint2.setColor(om3Var.getThemedColor(eyb.X5));
                     rect.set(0, Math.max(0, U), getMeasuredWidth(), i2 - bm.M(om3Var.z1 * 2.0f));
                     S(canvas, 0.0f, rect, paint2);
                 } else {
@@ -348,7 +348,7 @@ public final class hm3 extends mwa {
             }
         }
         if (!om3Var.X && om3Var.a3 == 0) {
-            bm.P(canvas, this, om3Var.getThemedColor(cyb.X5), om3Var.m4, 1.0f);
+            bm.P(canvas, this, om3Var.getThemedColor(eyb.X5), om3Var.m4, 1.0f);
         }
         om3Var.W = true;
     }
@@ -377,7 +377,7 @@ public final class hm3 extends mwa {
                 if (om3Var.e4) {
                     canvas.translate((1.0f - om3Var.d4) * bm.M(40.0f) * (-1), 0.0f);
                 } else {
-                    float z = d37.z(1.0f, f, 0.05f, 1.0f);
+                    float z = e37.z(1.0f, f, 0.05f, 1.0f);
                     canvas.translate((1.0f - om3Var.d4) * (-bm.M(4.0f)), 0.0f);
                     canvas.scale(z, z, 0.0f, (-getY()) + om3Var.O + T());
                 }
@@ -394,7 +394,7 @@ public final class hm3 extends mwa {
         if (om3Var.e4) {
             canvas.translate((1.0f - om3Var.d4) * bm.M(40.0f) * (-1), 0.0f);
         } else {
-            float z2 = d37.z(1.0f, om3Var.d4, 0.05f, 1.0f);
+            float z2 = e37.z(1.0f, om3Var.d4, 0.05f, 1.0f);
             canvas.translate((1.0f - om3Var.d4) * (-bm.M(4.0f)), 0.0f);
             aVar2 = ((e) om3Var).actionBar;
             canvas.scale(z2, z2, 0.0f, (a.getCurrentActionBarHeight() / 2.0f) + (aVar2.getOccupyStatusBar() ? bm.m : 0));
@@ -409,7 +409,7 @@ public final class hm3 extends mwa {
         return false;
     }
 
-    @Override // mwa, android.view.ViewGroup, android.view.View
+    @Override // nwa, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         om omVar = this.f0.F3;
@@ -418,7 +418,7 @@ public final class hm3 extends mwa {
         }
     }
 
-    @Override // mwa, android.view.ViewGroup, android.view.View
+    @Override // nwa, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         om omVar = this.f0.F3;
@@ -449,7 +449,7 @@ public final class hm3 extends mwa {
     /* JADX WARN: Removed duplicated region for block: B:66:0x0106  */
     /* JADX WARN: Removed duplicated region for block: B:71:0x0130  */
     /* JADX WARN: Removed duplicated region for block: B:75:0x0079  */
-    @Override // mwa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // nwa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -488,7 +488,7 @@ public final class hm3 extends mwa {
                 if (i13 == -1) {
                     i13 = 51;
                 }
-                int i14 = i13 & rv7.w1;
+                int i14 = i13 & sv7.w1;
                 int i15 = i13 & 7;
                 if (i15 == 1) {
                     i5 = ((measuredWidth - measuredWidth2) / 2) + layoutParams.leftMargin;
@@ -699,11 +699,11 @@ public final class hm3 extends mwa {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        fr5 fr5Var;
+        gr5 gr5Var;
         cm3 cm3Var;
-        fr5 fr5Var2;
-        fr5 fr5Var3;
-        fr5 fr5Var4;
+        gr5 gr5Var2;
+        gr5 gr5Var3;
+        gr5 gr5Var4;
         float f;
         float f2;
         a aVar;
@@ -713,20 +713,20 @@ public final class hm3 extends mwa {
         int i2;
         ac2 ac2Var;
         om3 om3Var = this.f0;
-        fr5Var = ((e) om3Var).parentLayout;
+        gr5Var = ((e) om3Var).parentLayout;
         Object[] objArr = 0;
-        if (fr5Var != null && (cm3Var = om3Var.A0) != null && !cm3Var.n && !om3Var.l2 && !om3Var.H3.c()) {
-            fr5Var2 = ((e) om3Var).parentLayout;
-            if (!((ActionBarLayout) fr5Var2).h()) {
-                fr5Var3 = ((e) om3Var).parentLayout;
-                if (!((ActionBarLayout) fr5Var3).v()) {
-                    fr5Var4 = ((e) om3Var).parentLayout;
-                    if (!((ActionBarLayout) fr5Var4).n && (motionEvent == null || om3Var.o3 || (motionEvent.getY() > T() + U() && ((ac2Var = om3Var.A1) == null || ac2Var.getVisibility() != 0 || motionEvent.getY() < om3Var.A1.getY())))) {
+        if (gr5Var != null && (cm3Var = om3Var.A0) != null && !cm3Var.n && !om3Var.l2 && !om3Var.H3.c()) {
+            gr5Var2 = ((e) om3Var).parentLayout;
+            if (!((ActionBarLayout) gr5Var2).h()) {
+                gr5Var3 = ((e) om3Var).parentLayout;
+                if (!((ActionBarLayout) gr5Var3).v()) {
+                    gr5Var4 = ((e) om3Var).parentLayout;
+                    if (!((ActionBarLayout) gr5Var4).n && (motionEvent == null || om3Var.o3 || (motionEvent.getY() > T() + U() && ((ac2Var = om3Var.A1) == null || ac2Var.getVisibility() != 0 || motionEvent.getY() < om3Var.A1.getY())))) {
                         if (om3Var.T0 != 3) {
                             i = ((e) om3Var).currentAccount;
-                            if (goa.m(i) != 5) {
+                            if (hoa.m(i) != 5) {
                                 i2 = ((e) om3Var).currentAccount;
-                                if (goa.m(i2) == 2) {
+                                if (hoa.m(i2) == 2) {
                                     nm3 nm3Var = om3Var.f0[0];
                                     if (nm3Var != null) {
                                         int i3 = nm3Var.d.h;
@@ -901,7 +901,7 @@ public final class hm3 extends mwa {
                                 int measuredWidth2 = getMeasuredWidth();
                                 float f4 = measuredWidth2 / 2;
                                 float J = (bm.J(Math.min(1.0f, (measuredWidth * 1.0f) / measuredWidth2)) * f4) + f4;
-                                om3Var.i3.setDuration(Math.max(rv7.f2, Math.min(Math.abs(f) > 0.0f ? Math.round(Math.abs(J / r5) * 1000.0f) << 2 : (int) (((measuredWidth / getMeasuredWidth()) + 1.0f) * 100.0f), 600)));
+                                om3Var.i3.setDuration(Math.max(sv7.f2, Math.min(Math.abs(f) > 0.0f ? Math.round(Math.abs(J / r5) * 1000.0f) << 2 : (int) (((measuredWidth / getMeasuredWidth()) + 1.0f) * 100.0f), 600)));
                                 om3Var.i3.addListener(new zi2(this, (byte) 11));
                                 om3Var.i3.start();
                                 om3Var.j3 = true;

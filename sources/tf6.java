@@ -1,321 +1,202 @@
 // default package
 
-import android.graphics.Typeface;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.Comparator;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
+import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.v;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class tf6 implements Comparator {
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class tf6 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ tf6(byte b) {
+    public /* synthetic */ tf6(Object obj, byte b) {
         this.a = b;
+        this.b = obj;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0028, code lost:
-    
-        if (r7 < r0) goto L38;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0033, code lost:
-    
-        if (r7 > r0) goto L38;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x003c, code lost:
-    
-        if (r7 < r8) goto L38;
-     */
-    @Override // java.util.Comparator
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int compare(Object obj, Object obj2) {
-        int compare;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
+                ((ig6) obj).invalidate();
                 break;
             case 1:
+                bg6 bg6Var = (bg6) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                Drawable drawable = bg6Var.e;
+                if (drawable != null) {
+                    drawable.setAlpha((int) (bm.U1(bg6Var.f, 1.0f, floatValue) * 255.0f));
+                    bg6Var.h.invalidate();
+                    break;
+                }
                 break;
             case 2:
-                long j = dlc.h(((Integer) obj).intValue()).Z;
-                long j2 = dlc.h(((Integer) obj2).intValue()).Z;
-                if (j <= j2) {
-                    if (j >= j2) {
-                        break;
-                    }
-                } else {
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bg6 bg6Var2 = (bg6) ((qx4) obj).b;
+                Drawable drawable2 = bg6Var2.e;
+                if (drawable2 != null) {
+                    drawable2.setAlpha((int) (bm.U1(1.0f, bg6Var2.f, floatValue2) * 255.0f));
+                    bg6Var2.h.invalidate();
                     break;
                 }
                 break;
             case 3:
-                qo5 qo5Var = (qo5) obj;
-                qo5 qo5Var2 = (qo5) obj2;
-                int compare2 = Integer.compare(qo5Var.b, qo5Var2.b);
-                if (compare2 == 0) {
-                    break;
-                }
+                ((oj6) obj).w0();
                 break;
             case 4:
-                ab7 ab7Var = (ab7) obj;
-                ab7 ab7Var2 = (ab7) obj2;
-                ConcurrentHashMap concurrentHashMap = MediaController.K1;
-                int f1 = ab7Var.f1();
-                int f12 = ab7Var2.f1();
-                long j3 = ab7Var.k.grouped_id;
-                long j4 = ab7Var2.k.grouped_id;
-                if (f1 >= 0 || f12 >= 0) {
-                    if (j3 == 0 || j3 != j4) {
-                        break;
-                    } else {
-                        compare = Integer.compare(f12, f1);
-                    }
-                } else if (j3 == 0 || j3 != j4) {
-                    break;
-                } else {
-                    compare = Integer.compare(f1, f12);
-                }
+                ((yk8) obj).L.f0.invalidate();
                 break;
             case 5:
-                double d = ((TLRPC.TL_topPeer) obj).rating;
-                double d2 = ((TLRPC.TL_topPeer) obj2).rating;
-                if (d <= d2) {
-                    if (d >= d2) {
-                        break;
-                    } else {
-                        break;
-                    }
-                }
+                od7 od7Var = (od7) obj;
+                od7Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                od7Var.invalidate();
                 break;
             case 6:
-                double d3 = ((TLRPC.TL_topPeer) obj).rating;
-                double d4 = ((TLRPC.TL_topPeer) obj2).rating;
-                if (d3 <= d4) {
-                    if (d3 >= d4) {
-                        break;
-                    } else {
-                        break;
-                    }
-                }
+                ((zp7) obj).invalidate();
                 break;
             case 7:
-                double d5 = ((TLRPC.TL_topPeer) obj).rating;
-                double d6 = ((TLRPC.TL_topPeer) obj2).rating;
-                if (d5 <= d6) {
-                    if (d5 >= d6) {
-                        break;
-                    } else {
-                        break;
-                    }
-                }
+                ax7 ax7Var = (ax7) obj;
+                ax7Var.f = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ax7Var.invalidate();
                 break;
             case 8:
-                int i7 = ((TLRPC.MessageEntity) obj).offset;
-                int i8 = ((TLRPC.MessageEntity) obj2).offset;
-                if (i7 <= i8) {
-                    if (i7 >= i8) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
+                o38 o38Var = (o38) obj;
+                o38Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o38Var.invalidate();
                 break;
             case 9:
+                e48 e48Var = (e48) obj;
+                e48Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                e48Var.invalidate();
                 break;
             case 10:
-                int i9 = ((TLRPC.MessageEntity) obj).offset;
-                int i10 = ((TLRPC.MessageEntity) obj2).offset;
-                if (i9 <= i10) {
-                    if (i9 >= i10) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                passcodeActivity.w.setAlpha(floatValue3);
+                passcodeActivity.w.setTranslationY((1.0f - floatValue3) * bm.M(230.0f) * 0.75f);
+                passcodeActivity.fragmentView.requestLayout();
                 break;
             case 11:
+                u78 u78Var = ((n78) obj).d;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u78Var.b0 = floatValue4;
+                u78Var.h(floatValue4);
                 break;
             case 12:
-                int i11 = ((TLRPC.MessageEntity) obj).offset;
-                int i12 = ((TLRPC.MessageEntity) obj2).offset;
-                if (i11 <= i12) {
-                    if (i11 >= i12) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                TextView[] textViewArr = ((cf8) obj).c;
+                textViewArr[0].setAlpha(floatValue5);
+                float f = 1.0f - floatValue5;
+                textViewArr[0].setTranslationY((-bm.M(4.0f)) * f);
+                textViewArr[1].setAlpha(f);
+                textViewArr[1].setTranslationY(floatValue5 * bm.M(4.0f));
                 break;
             case 13:
+                ((ug8) obj).b();
                 break;
             case 14:
+                PhotoViewer photoViewer = ((bl8) obj).d;
+                photoViewer.U1.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer.U1.invalidate();
                 break;
             case 15:
+                PhotoViewer photoViewer2 = ((bl8) obj).d;
+                photoViewer2.U1.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer2.U1.invalidate();
                 break;
             case 16:
+                ((PhotoViewer) ((dl8) obj).b).U1.scrollTo(0, ((Integer) valueAnimator.getAnimatedValue()).intValue());
                 break;
             case 17:
-                ab7 ab7Var3 = (ab7) obj;
-                ab7 ab7Var4 = (ab7) obj2;
-                if (ab7Var3.k.date != ab7Var4.k.date || ab7Var3.f1() < 0 || ab7Var4.f1() < 0) {
-                    i = ab7Var4.k.date;
-                    i2 = ab7Var3.k.date;
-                } else {
-                    i = ab7Var4.f1();
-                    i2 = ab7Var3.f1();
-                }
+                PhotoViewer photoViewer3 = ((v) obj).r;
+                photoViewer3.l6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer3.H0();
                 break;
             case 18:
+                ((tl8) obj).setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 19:
-                TLRPC.Update update = (TLRPC.Update) obj;
-                TLRPC.Update update2 = (TLRPC.Update) obj2;
-                int V1 = lj7.V1(update);
-                int V12 = lj7.V1(update2);
-                if (V1 == V12) {
-                    if (V1 != 0) {
-                        if (V1 != 1) {
-                            if (V1 == 2) {
-                                long S1 = lj7.S1(update);
-                                long S12 = lj7.S1(update2);
-                                if (S1 != S12) {
-                                    Typeface typeface = bm.a;
-                                    if (S1 != S12) {
-                                        if (S1 > S12) {
-                                            break;
-                                        }
-                                    }
-                                } else {
-                                    break;
-                                }
-                            }
-                            break;
-                        } else {
-                            break;
-                        }
-                    } else {
-                        break;
-                    }
-                } else {
-                    break;
-                }
+                ym8 ym8Var = (ym8) obj;
+                ym8Var.A = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ym8Var.f();
                 break;
             case 20:
-                TLRPC.TL_savedReactionTag tL_savedReactionTag = (TLRPC.TL_savedReactionTag) obj;
-                TLRPC.TL_savedReactionTag tL_savedReactionTag2 = (TLRPC.TL_savedReactionTag) obj2;
-                int i13 = tL_savedReactionTag.count;
-                int i14 = tL_savedReactionTag2.count;
-                if (i13 != i14) {
-                    break;
-                } else {
-                    break;
-                }
+                jn8 jn8Var = (jn8) obj;
+                jn8Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jn8Var.invalidate();
+                break;
             case 21:
-                TLRPC.TL_savedReactionTag tL_savedReactionTag3 = (TLRPC.TL_savedReactionTag) obj;
-                TLRPC.TL_savedReactionTag tL_savedReactionTag4 = (TLRPC.TL_savedReactionTag) obj2;
-                int i15 = tL_savedReactionTag3.count;
-                int i16 = tL_savedReactionTag4.count;
-                if (i15 != i16) {
-                    break;
-                } else {
-                    break;
-                }
+                uo2 uo2Var = (uo2) obj;
+                uo2Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                uo2Var.invalidate();
+                break;
             case 22:
-                int i17 = ((qi7) obj).f;
-                int i18 = ((qi7) obj2).f;
-                if (i17 <= i18) {
-                    if (i17 >= i18) {
-                        break;
-                    }
-                } else {
+                jt8 jt8Var = (jt8) obj;
+                jt8Var.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jt8Var.f.invalidate();
+                ht8 ht8Var = jt8Var.h;
+                if (ht8Var != null) {
+                    ht8Var.invalidate();
                     break;
                 }
                 break;
             case 23:
-                TLRPC.Updates updates = (TLRPC.Updates) obj;
-                TLRPC.Updates updates2 = (TLRPC.Updates) obj2;
+                fv8 fv8Var = (fv8) obj;
+                fv8Var.getClass();
+                fv8Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fv8Var.e();
                 break;
             case 24:
+                ev8 ev8Var = (ev8) obj;
+                ev8Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ev8Var.invalidate();
                 break;
             case 25:
+                suc sucVar = (suc) obj;
+                sucVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int M = (bm.q.x - bm.M(36.0f)) - bm.M(52.0f);
+                zw8 zw8Var = sucVar.c;
+                zw8Var.getLayoutParams().width = bm.M(52.0f) + ((int) (M * sucVar.F));
+                zw8Var.requestLayout();
                 break;
             case 26:
-                int i19 = ((qi7) obj).f;
-                int i20 = ((qi7) obj2).f;
-                if (i19 <= i20) {
-                    if (i19 >= i20) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
+                ProfileActivity profileActivity = ((xy8) obj).D2;
+                RectF rectF = ProfileActivity.s7;
+                profileActivity.U3();
                 break;
             case 27:
-                int i21 = ((qi7) obj).f;
-                int i22 = ((qi7) obj2).f;
-                if (i21 <= i22) {
-                    if (i21 >= i22) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
+                ((az8) obj).G.a.invalidate();
                 break;
             case 28:
-                int i23 = ((ho3) obj).b;
-                int i24 = ((ho3) obj2).b;
-                if (i23 >= i24) {
-                    if (i23 <= i24) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
+                b19 b19Var = (b19) obj;
+                float[] fArr = b19Var.n;
+                float animatedFraction = valueAnimator.getAnimatedFraction();
+                b19Var.G = animatedFraction;
+                b19Var.e(true, bm.V1(animatedFraction, fArr));
                 break;
             default:
-                TLRPC.Message message = (TLRPC.Message) obj;
-                TLRPC.Message message2 = (TLRPC.Message) obj2;
-                if (ab7.h3(message.id) || ab7.h3(message2.id)) {
-                    int i25 = message.date;
-                    int i26 = message2.date;
-                    if (i25 <= i26) {
-                        if (i25 >= i26) {
-                            if (!ab7.h3(message.id) || ab7.h3(message2.id)) {
-                                if ((ab7.h3(message.id) || !ab7.h3(message2.id)) && (i3 = message.id) <= (i4 = message2.id)) {
-                                    if (i3 < i4) {
-                                    }
-                                    break;
-                                }
-                            }
-                        }
-                        break;
-                    }
-                } else {
-                    int i27 = message.id;
-                    if (i27 <= 0 || (i6 = message2.id) <= 0) {
-                        if (i27 >= 0 || (i5 = message2.id) >= 0) {
-                            int i28 = message.date;
-                            int i29 = message2.date;
-                            if (i28 <= i29) {
-                            }
-                        } else if (i27 >= i5) {
-                        }
-                    } else if (i27 <= i6) {
-                    }
+                c19 c19Var = (c19) obj;
+                float V1 = bm.V1(valueAnimator.getAnimatedFraction(), c19Var.e);
+                ProfileActivity profileActivity2 = c19Var.n;
+                jva jvaVar = profileActivity2.U0;
+                if (jvaVar != null && !profileActivity2.q2) {
+                    float f2 = 1.0f - V1;
+                    jvaVar.setScaleX(f2);
+                    profileActivity2.U0.setScaleY(f2);
+                    profileActivity2.U0.setAlpha(f2);
                 }
+                c19Var.setScaleX(V1);
+                c19Var.setScaleY(V1);
+                c19Var.setAlpha(V1);
                 break;
         }
-        return 0;
-    }
-
-    public /* synthetic */ tf6(nv7 nv7Var, byte b) {
-        this.a = b;
     }
 }

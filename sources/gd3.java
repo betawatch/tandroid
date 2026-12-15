@@ -9,22 +9,22 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executor;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class gd3 implements bdc {
-    public static final ii9 p = yu5.t(4300000L, 3200000L, 2400000L, 1700000L, 860000L);
-    public static final ii9 q = yu5.t(1500000L, 980000L, 750000L, 520000L, 290000L);
-    public static final ii9 r = yu5.t(2000000L, 1300000L, 1000000L, 860000L, 610000L);
-    public static final ii9 s = yu5.t(2500000L, 1700000L, 1200000L, 970000L, 680000L);
-    public static final ii9 t = yu5.t(4700000L, 2800000L, 2100000L, 1700000L, 980000L);
-    public static final ii9 u = yu5.t(2700000L, 2000000L, 1600000L, 1300000L, 1000000L);
+public final class gd3 implements ddc {
+    public static final ji9 p = zu5.t(4300000L, 3200000L, 2400000L, 1700000L, 860000L);
+    public static final ji9 q = zu5.t(1500000L, 980000L, 750000L, 520000L, 290000L);
+    public static final ji9 r = zu5.t(2000000L, 1300000L, 1000000L, 860000L, 610000L);
+    public static final ji9 s = zu5.t(2500000L, 1700000L, 1200000L, 970000L, 680000L);
+    public static final ji9 t = zu5.t(4700000L, 2800000L, 2100000L, 1700000L, 980000L);
+    public static final ji9 u = zu5.t(2700000L, 2000000L, 1600000L, 1300000L, 1000000L);
     public static gd3 v;
     public final Context a;
-    public final cv5 b;
-    public final yv9 c;
-    public final wqb d;
+    public final dv5 b;
+    public final zv9 c;
+    public final arb d;
     public final boolean e;
-    public final wwa f;
+    public final xwa f;
     public int g;
     public long h;
     public long i;
@@ -37,12 +37,12 @@ public final class gd3 implements bdc {
 
     public gd3(Context context, HashMap hashMap) {
         boolean z;
-        wqb wqbVar = wqb.a;
+        arb arbVar = arb.a;
         this.a = context == null ? null : context.getApplicationContext();
-        this.b = cv5.b(hashMap);
-        this.c = new yv9((byte) 9);
-        this.f = new wwa();
-        this.d = wqbVar;
+        this.b = dv5.b(hashMap);
+        this.c = new zv9((byte) 9);
+        this.f = new xwa();
+        this.d = arbVar;
         this.e = true;
         if (context == null) {
             this.n = 0;
@@ -58,18 +58,18 @@ public final class gd3 implements bdc {
         CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) g.e;
         Iterator it = copyOnWriteArrayList.iterator();
         while (it.hasNext()) {
-            wr7 wr7Var = (wr7) it.next();
-            if (wr7Var.a.get() == null) {
-                copyOnWriteArrayList.remove(wr7Var);
+            xr7 xr7Var = (xr7) it.next();
+            if (xr7Var.a.get() == null) {
+                copyOnWriteArrayList.remove(xr7Var);
             }
         }
-        wr7 wr7Var2 = new wr7(g, fd3Var, a);
+        xr7 xr7Var2 = new xr7(g, fd3Var, a);
         synchronized (g.f) {
-            ((CopyOnWriteArrayList) g.e).add(wr7Var2);
+            ((CopyOnWriteArrayList) g.e).add(xr7Var2);
             z = g.d;
         }
         if (z) {
-            wr7Var2.b.execute(new ca7(wr7Var2, (byte) 11));
+            xr7Var2.b.execute(new da7(xr7Var2, (byte) 11));
         }
     }
 
@@ -97,9 +97,9 @@ public final class gd3 implements bdc {
 
     public final void a(Handler handler, zc3 zc3Var) {
         zc3Var.getClass();
-        yv9 yv9Var = this.c;
-        yv9Var.getClass();
-        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) yv9Var.b;
+        zv9 zv9Var = this.c;
+        zv9Var.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) zv9Var.b;
         Iterator it = copyOnWriteArrayList.iterator();
         while (it.hasNext()) {
             sf0 sf0Var = (sf0) it.next();
@@ -118,11 +118,11 @@ public final class gd3 implements bdc {
     public final long c(int i) {
         long longValue;
         Integer valueOf = Integer.valueOf(i);
-        cv5 cv5Var = this.b;
-        Long l = (Long) cv5Var.get(valueOf);
+        dv5 dv5Var = this.b;
+        Long l = (Long) dv5Var.get(valueOf);
         int i2 = 0;
         if (l == null) {
-            l = (Long) cv5Var.get(0);
+            l = (Long) dv5Var.get(0);
         } else if (l.longValue() == -9223372036854775807L) {
             String str = this.o;
             if (str == null) {
@@ -802,7 +802,7 @@ public final class gd3 implements bdc {
                 z2 = true;
                 if (!z2) {
                     try {
-                        k7f.p(this.g > 0);
+                        m7f.p(this.g > 0);
                         try {
                             this.d.getClass();
                             long elapsedRealtime = SystemClock.elapsedRealtime();

@@ -1,20 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public abstract class nm5 {
-    public static int[] a() {
-        return new int[]{10000, 3600, 400, 20, -10787210, -8681059, -14341066, 2000, 1800, rv7.C4, 10, -2013375, -1482439, -7666429, 500, 900, rv7.d3, 7, -1214690, -1214690, -6606592, rv7.Y3, 600, rv7.f2, 4, -1926647, -1926647, -6668800, 100, rv7.W4, rv7.u1, 3, -12539616, -12539616, -15244800, 50, rv7.E1, 80, 2, -12147733, -12147733, -16756594, 10, 60, 60, 1, -6988581, -6988581, -11991141, 0, 30, 30, 0, -6988581, -6988581, -11991141};
+public final class nm5 extends y9b {
+    public final /* synthetic */ zmc[] n0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nm5(Context context, s83 s83Var, zmc[] zmcVarArr) {
+        super(context, s83Var);
+        this.n0 = zmcVarArr;
     }
 
-    public static int b(int i, int i2, int i3) {
-        int[] iArr = lj7.s1(i).W3;
-        for (int i4 = 0; i4 < iArr.length / 7; i4++) {
-            int i5 = i4 * 7;
-            if (i2 >= iArr[i5]) {
-                return iArr[i5 + 1 + i3];
-            }
-        }
-        return 0;
+    @Override // y9b
+    public final void e(int i) {
+        this.n0[0].a(Integer.valueOf(i));
     }
 }

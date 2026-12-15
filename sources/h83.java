@@ -13,18 +13,18 @@ import android.view.MotionEvent;
 import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public abstract class h83 extends xw3 implements vxb {
-    public final yxb f2;
-    public final wl4 g2;
+public abstract class h83 extends yw3 implements xxb {
+    public final ayb f2;
+    public final xl4 g2;
     public Runnable h2;
     public int i2;
 
-    public h83(int i, yxb yxbVar, Context context) {
-        super(context, yxbVar);
-        this.f2 = yxbVar;
-        this.g2 = new wl4(getContext(), new g83());
+    public h83(int i, ayb aybVar, Context context) {
+        super(context, aybVar);
+        this.f2 = aybVar;
+        this.g2 = new xl4(getContext(), new g83());
         setBackground(null);
         setIncludeFontPadding(true);
         setShowSoftInputOnFocus(false);
@@ -35,14 +35,14 @@ public abstract class h83 extends xw3 implements vxb {
         setTextSize(1, 22.0f);
         setGravity(80);
         setPadding(bm.M(18.0f), bm.M(4.0f), bm.M(18.0f), bm.M(12.0f));
-        ezb.X(this, cyb.Fe, yxbVar);
-        ezb.G(this, cyb.Sc, yxbVar);
-        ezb.C(this, cyb.fg, yxbVar);
-        int i2 = cyb.Ge;
-        ezb.l(this, 34, i2, yxbVar);
-        ezb.D(this, i2, yxbVar);
-        ezb.l(this, 30, cyb.He, yxbVar);
-        ezb.l(this, 36, cyb.gg, yxbVar);
+        gzb.X(this, eyb.Fe, aybVar);
+        gzb.G(this, eyb.Sc, aybVar);
+        gzb.C(this, eyb.fg, aybVar);
+        int i2 = eyb.Ge;
+        gzb.l(this, 34, i2, aybVar);
+        gzb.D(this, i2, aybVar);
+        gzb.l(this, 30, eyb.He, aybVar);
+        gzb.l(this, 36, eyb.gg, aybVar);
         if (Build.VERSION.SDK_INT >= 28) {
             setFallbackLineSpacing(false);
         }
@@ -58,7 +58,7 @@ public abstract class h83 extends xw3 implements vxb {
         if (((ta[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), ta.class)).length == 0) {
             SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("x");
             ta taVar = new ta(this.f2);
-            ValueAnimator ofInt = ValueAnimator.ofInt(taVar.f, rv7.d4);
+            ValueAnimator ofInt = ValueAnimator.ofInt(taVar.f, sv7.d4);
             ofInt.addUpdateListener(new sa(taVar, this, (byte) 0));
             ofInt.setDuration(200L);
             ofInt.start();
@@ -84,7 +84,7 @@ public abstract class h83 extends xw3 implements vxb {
         }
     }
 
-    @Override // bx3, android.view.View
+    @Override // cx3, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         if (!((GestureDetector) this.g2.b).onTouchEvent(motionEvent) || isLongClickable()) {
             return super.dispatchTouchEvent(motionEvent);
@@ -115,10 +115,10 @@ public abstract class h83 extends xw3 implements vxb {
     @Override // org.telegram.ui.Components.EditTextBoldCursor
     public final void o(ActionMode actionMode, Menu menu) {
         menu.clear();
-        menu.add(R.id.menu_delete, R.id.menu_delete, 0, hi6.M0(2131751557, null));
+        menu.add(R.id.menu_delete, R.id.menu_delete, 0, ii6.M0(2131751557, null));
     }
 
-    @Override // bx3, android.widget.TextView
+    @Override // cx3, android.widget.TextView
     public final void onSelectionChanged(int i, int i2) {
         super.onSelectionChanged(i, i2);
         if (!hasSelection() || ((ta[]) getText().getSpans(i, i2, ta.class)).length == 0) {
@@ -138,20 +138,20 @@ public abstract class h83 extends xw3 implements vxb {
         this.h2 = runnable;
     }
 
-    @Override // vxb
+    @Override // xxb
     public final void updateColors() {
-        yxb yxbVar = this.f2;
+        ayb aybVar = this.f2;
         try {
-            setHintColor(cyb.u0(cyb.Ge, yxbVar));
-            setCursorColor(cyb.u0(cyb.He, yxbVar));
-            setHandlesColor(cyb.u0(cyb.gg, yxbVar));
+            setHintColor(eyb.u0(eyb.Ge, aybVar));
+            setCursorColor(eyb.u0(eyb.He, aybVar));
+            setHandlesColor(eyb.u0(eyb.gg, aybVar));
             invalidate();
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 
-    @Override // vxb
+    @Override // xxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

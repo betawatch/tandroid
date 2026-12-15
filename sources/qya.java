@@ -1,18 +1,37 @@
 // default package
 
-import android.graphics.Paint;
 import android.graphics.RectF;
-import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class qya {
-    public int g;
-    public final RectF a = new RectF();
-    public final RectF b = new RectF();
-    public final Paint c = new Paint();
-    public final ArrayList e = new ArrayList();
-    public float f = 1.0f;
-    public final float h = 1000.0f / bm.r;
-    public final float[] d = new float[800];
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public long e;
+    public float f;
+    public final /* synthetic */ rya g;
+
+    public qya(rya ryaVar) {
+        this.g = ryaVar;
+    }
+
+    public final void a(long j, boolean z) {
+        rya ryaVar = this.g;
+        RectF rectF = ryaVar.a;
+        qed qedVar = Utilities.c;
+        this.e = j + 2000 + qedVar.nextInt(1000);
+        RectF rectF2 = z ? ryaVar.b : rectF;
+        float abs = Math.abs(((int) qedVar.nextLong()) % rectF2.width()) + rectF2.left;
+        float abs2 = Math.abs(((int) qedVar.nextLong()) % rectF2.height()) + rectF2.top;
+        this.a = abs;
+        this.b = abs2;
+        double atan2 = Math.atan2(abs - rectF.centerX(), this.b - rectF.centerY());
+        this.c = (float) Math.sin(atan2);
+        this.d = (float) Math.cos(atan2);
+        qedVar.nextInt(50);
+        this.f = 0.0f;
+    }
 }

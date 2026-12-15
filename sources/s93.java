@@ -7,9 +7,9 @@ import java.io.File;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class s93 extends zpb implements sv4 {
+public final class s93 extends dqb implements tv4 {
     public final /* synthetic */ byte a;
     public boolean b;
     public final /* synthetic */ Object c;
@@ -27,20 +27,20 @@ public final class s93 extends zpb implements sv4 {
         Object obj = this.c;
         switch (b) {
             case 0:
-                return new s93((ysa) obj, qz2Var, (byte) 0);
+                return new s93((zsa) obj, qz2Var, (byte) 0);
             default:
                 return new s93((fb3) obj, qz2Var, (byte) 1);
         }
     }
 
-    @Override // sv4
+    @Override // tv4
     public final Object invoke(Object obj) {
         byte b = this.a;
-        mjc mjcVar = mjc.a;
+        ojc ojcVar = ojc.a;
         qz2 qz2Var = (qz2) obj;
         switch (b) {
         }
-        return ((s93) create(qz2Var)).invokeSuspend(mjcVar);
+        return ((s93) create(qz2Var)).invokeSuspend(ojcVar);
     }
 
     @Override // yg0
@@ -51,20 +51,20 @@ public final class s93 extends zpb implements sv4 {
         switch (b) {
             case 0:
                 boolean z = this.b;
-                mjc mjcVar = mjc.a;
+                ojc ojcVar = ojc.a;
                 if (z) {
                     if (z) {
-                        a9f.b(obj);
-                        return mjcVar;
+                        c9f.b(obj);
+                        return ojcVar;
                     }
-                    prb.b("call to 'resume' before 'invoke' with coroutine");
+                    trb.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                a9f.b(obj);
-                ysa ysaVar = (ysa) obj2;
+                c9f.b(obj);
+                zsa zsaVar = (zsa) obj2;
                 this.b = true;
-                SharedPreferences.Editor edit = ((SharedPreferences) ysaVar.e.getValue()).edit();
-                LinkedHashSet linkedHashSet = ysaVar.f;
+                SharedPreferences.Editor edit = ((SharedPreferences) zsaVar.e.getValue()).edit();
+                LinkedHashSet linkedHashSet = zsaVar.f;
                 if (linkedHashSet == null) {
                     edit.clear();
                 } else {
@@ -74,14 +74,14 @@ public final class s93 extends zpb implements sv4 {
                     }
                 }
                 if (!edit.commit()) {
-                    vu3.d("Unable to delete migrated keys from SharedPreferences.");
+                    wu3.d("Unable to delete migrated keys from SharedPreferences.");
                     return null;
                 }
-                if (((SharedPreferences) ysaVar.e.getValue()).getAll().isEmpty()) {
-                    Context context = ysaVar.c;
-                    String str = ysaVar.d;
+                if (((SharedPreferences) zsaVar.e.getValue()).getAll().isEmpty()) {
+                    Context context = zsaVar.c;
+                    String str = zsaVar.d;
                     if (Build.VERSION.SDK_INT >= 24) {
-                        wsa.a(context, str);
+                        xsa.a(context, str);
                     } else {
                         File file = new File(new File(context.getApplicationInfo().dataDir, "shared_prefs"), str.concat(".xml"));
                         File file2 = new File(file.getPath() + ".bak");
@@ -92,23 +92,23 @@ public final class s93 extends zpb implements sv4 {
                 if (linkedHashSet != null) {
                     linkedHashSet.clear();
                 }
-                if (mjcVar == m03Var) {
+                if (ojcVar == m03Var) {
                     return m03Var;
                 }
-                return mjcVar;
+                return ojcVar;
             default:
                 boolean z2 = this.b;
                 if (!z2) {
-                    a9f.b(obj);
+                    c9f.b(obj);
                     this.b = true;
                     Object invoke = ((fb3) obj2).invoke(this);
                     return invoke == m03Var ? m03Var : invoke;
                 }
                 if (z2) {
-                    a9f.b(obj);
+                    c9f.b(obj);
                     return obj;
                 }
-                prb.b("call to 'resume' before 'invoke' with coroutine");
+                trb.b("call to 'resume' before 'invoke' with coroutine");
                 return null;
         }
     }

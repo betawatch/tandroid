@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public abstract class e51 {
     public static final ArrayMap a;
@@ -73,20 +73,20 @@ public abstract class e51 {
     public static Object b(Bundle bundle, c51 c51Var) {
         String string = bundle.getString("tag_value");
         if (string == null) {
-            throw new d51(io4.x("Missing enum name [", string, "]"), c51Var);
+            throw new d51(jo4.x("Missing enum name [", string, "]"), c51Var);
         }
         String string2 = bundle.getString("tag_class_name");
         if (string2 == null) {
-            throw new d51(io4.x("Missing enum className [", string2, "]"), c51Var);
+            throw new d51(jo4.x("Missing enum className [", string2, "]"), c51Var);
         }
         try {
             return g(Class.forName(string2), "valueOf", c51Var).invoke(null, string);
         } catch (ClassNotFoundException e) {
-            throw new d51(io4.x("Enum class [", string2, "] not found"), c51Var, e);
+            throw new d51(jo4.x("Enum class [", string2, "] not found"), c51Var, e);
         } catch (IllegalArgumentException e2) {
             throw new d51(o40.k("Enum value [", string, "] does not exist in enum class [", string2, "]"), c51Var, e2);
         } catch (ReflectiveOperationException e3) {
-            throw new d51(io4.x("Enum of class [", string2, "] missing valueOf method"), c51Var, e3);
+            throw new d51(jo4.x("Enum of class [", string2, "] missing valueOf method"), c51Var, e3);
         }
     }
 
@@ -253,7 +253,7 @@ public abstract class e51 {
                     c51Var2.close();
                     return obj;
                 case 10:
-                    obj = rf8.a(bundle);
+                    obj = sf8.a(bundle);
                     c51Var2.close();
                     return obj;
                 default:
@@ -469,8 +469,8 @@ public abstract class e51 {
                     if (obj.getClass().isArray()) {
                         throw new d51("Object serializing contains an array, use a list or a set instead", c51Var2);
                     }
-                    if (obj instanceof rf8) {
-                        n = ((rf8) obj).b();
+                    if (obj instanceof sf8) {
+                        n = ((sf8) obj).b();
                         n.putInt("tag_class_type", 10);
                     } else {
                         n = m(obj, c51Var2);

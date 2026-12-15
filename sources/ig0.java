@@ -4,10 +4,10 @@ import android.graphics.Point;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class ig0 extends c4 {
-    public static final Parcelable.Creator<ig0> CREATOR = new dpd((byte) 14);
+    public static final Parcelable.Creator<ig0> CREATOR = new fpd((byte) 14);
     public ag0 E;
     public byte[] F;
     public boolean G;
@@ -27,29 +27,29 @@ public final class ig0 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
+        int r = o9f.r(parcel, 20293);
         int i2 = this.a;
-        m9f.q(parcel, 2, 4);
+        o9f.q(parcel, 2, 4);
         parcel.writeInt(i2);
-        m9f.l(parcel, 3, this.b);
-        m9f.l(parcel, 4, this.c);
+        o9f.l(parcel, 3, this.b);
+        o9f.l(parcel, 4, this.c);
         int i3 = this.d;
-        m9f.q(parcel, 5, 4);
+        o9f.q(parcel, 5, 4);
         parcel.writeInt(i3);
-        m9f.o(parcel, 6, this.e, i);
-        m9f.k(parcel, 7, this.f, i);
-        m9f.k(parcel, 8, this.h, i);
-        m9f.k(parcel, 9, this.n, i);
-        m9f.k(parcel, 10, this.r, i);
-        m9f.k(parcel, 11, this.s, i);
-        m9f.k(parcel, 12, this.w, i);
-        m9f.k(parcel, 13, this.x, i);
-        m9f.k(parcel, 14, this.y, i);
-        m9f.k(parcel, 15, this.E, i);
-        m9f.c(parcel, 16, this.F);
+        o9f.o(parcel, 6, this.e, i);
+        o9f.k(parcel, 7, this.f, i);
+        o9f.k(parcel, 8, this.h, i);
+        o9f.k(parcel, 9, this.n, i);
+        o9f.k(parcel, 10, this.r, i);
+        o9f.k(parcel, 11, this.s, i);
+        o9f.k(parcel, 12, this.w, i);
+        o9f.k(parcel, 13, this.x, i);
+        o9f.k(parcel, 14, this.y, i);
+        o9f.k(parcel, 15, this.E, i);
+        o9f.c(parcel, 16, this.F);
         boolean z = this.G;
-        m9f.q(parcel, 17, 4);
+        o9f.q(parcel, 17, 4);
         parcel.writeInt(z ? 1 : 0);
-        m9f.s(parcel, r);
+        o9f.s(parcel, r);
     }
 }

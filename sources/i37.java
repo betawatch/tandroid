@@ -1,73 +1,339 @@
 // default package
 
-import android.content.Context;
+import android.content.Intent;
 import android.media.session.MediaSession;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
 import android.os.Handler;
-import android.os.RemoteCallbackList;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.MediaSessionCompat$Token;
+import android.os.ResultReceiver;
 import android.support.v4.media.session.PlaybackStateCompat;
-import android.support.v4.media.session.d;
-import java.util.ArrayList;
+import android.view.KeyEvent;
+import android.view.ViewConfiguration;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public class i37 {
-    public final MediaSession a;
-    public final d b;
-    public final MediaSessionCompat$Token c;
-    public final Object d = new Object();
-    public final RemoteCallbackList e = new RemoteCallbackList();
-    public PlaybackStateCompat f;
-    public ArrayList g;
-    public MediaMetadataCompat h;
-    public byte i;
-    public int j;
-    public h37 k;
-    public w47 l;
+public abstract class i37 {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public boolean c;
+    public WeakReference d;
+    public final MediaSession.Callback e;
+    public Handler f;
 
-    public i37(Context context, String str) {
-        MediaSession a = a(context, str);
-        this.a = a;
-        d dVar = new d(this);
-        this.b = dVar;
-        this.c = new MediaSessionCompat$Token(a.getSessionToken(), dVar);
-        a.setFlags(3);
-    }
-
-    public MediaSession a(Context context, String str) {
-        return new MediaSession(context, str);
-    }
-
-    public final h37 b() {
-        h37 h37Var;
-        synchronized (this.d) {
-            h37Var = this.k;
+    public i37(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new Object();
+                this.e = new h37(this, (byte) 1);
+                this.d = new WeakReference(null);
+                break;
+            default:
+                this.b = new Object();
+                this.e = new h37(this, (byte) 0);
+                this.d = new WeakReference(null);
+                break;
         }
-        return h37Var;
     }
 
-    public w47 c() {
-        w47 w47Var;
-        synchronized (this.d) {
-            w47Var = this.l;
+    private boolean j(Intent intent) {
+        l37 l37Var;
+        d1 d1Var;
+        KeyEvent keyEvent;
+        if (Build.VERSION.SDK_INT < 27) {
+            synchronized (this.b) {
+                l37Var = (l37) this.d.get();
+                d1Var = (d1) this.f;
+            }
+            if (l37Var != null && d1Var != null && (keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT")) != null && keyEvent.getAction() == 0) {
+                w47 c = l37Var.c();
+                int keyCode = keyEvent.getKeyCode();
+                if (keyCode != 79 && keyCode != 85) {
+                    b(l37Var, d1Var);
+                    return false;
+                }
+                if (keyEvent.getRepeatCount() != 0) {
+                    b(l37Var, d1Var);
+                    return true;
+                }
+                if (!this.c) {
+                    this.c = true;
+                    d1Var.sendMessageDelayed(d1Var.obtainMessage(1, c), ViewConfiguration.getDoubleTapTimeout());
+                    return true;
+                }
+                d1Var.removeMessages(1);
+                this.c = false;
+                no8 no8Var = l37Var.g;
+                if (((no8Var == null ? 0L : no8Var.e) & 32) != 0) {
+                    S();
+                }
+                return true;
+            }
         }
-        return w47Var;
+        return false;
     }
 
-    public final void d(h37 h37Var, Handler handler) {
-        synchronized (this.d) {
-            this.k = h37Var;
-            this.a.setCallback(h37Var == null ? null : (g37) h37Var.e, handler);
-            if (h37Var != null) {
-                h37Var.c0(this, handler);
+    public void A(String str, Bundle bundle) {
+        byte b = this.a;
+    }
+
+    public void G(long j) {
+        byte b = this.a;
+    }
+
+    public void M(int i) {
+        byte b = this.a;
+    }
+
+    public void P(int i) {
+        byte b = this.a;
+    }
+
+    public void S() {
+        byte b = this.a;
+    }
+
+    public void V() {
+        byte b = this.a;
+    }
+
+    public void Y(long j) {
+        byte b = this.a;
+    }
+
+    public final void a(j37 j37Var, Handler handler) {
+        if (this.c) {
+            this.c = false;
+            handler.removeMessages(1);
+            PlaybackStateCompat playbackStateCompat = j37Var.f;
+            long j = playbackStateCompat == null ? 0L : playbackStateCompat.e;
+            boolean z = playbackStateCompat != null && playbackStateCompat.a == 3;
+            boolean z2 = (516 & j) != 0;
+            boolean z3 = (j & 514) != 0;
+            if (z) {
+                if (z3) {
+                    k();
+                }
+            } else if (z2) {
+                n();
             }
         }
     }
 
-    public void e(w47 w47Var) {
-        synchronized (this.d) {
-            this.l = w47Var;
+    public final void b(l37 l37Var, Handler handler) {
+        if (this.c) {
+            this.c = false;
+            handler.removeMessages(1);
+            no8 no8Var = l37Var.g;
+            long j = no8Var == null ? 0L : no8Var.e;
+            boolean z = no8Var != null && no8Var.a == 3;
+            boolean z2 = (516 & j) != 0;
+            boolean z3 = (j & 514) != 0;
+            if (z) {
+                if (z3) {
+                    k();
+                }
+            } else if (z2) {
+                n();
+            }
         }
+    }
+
+    public final void c0(j37 j37Var, Handler handler) {
+        synchronized (this.b) {
+            this.d = new WeakReference(j37Var);
+            d1 d1Var = (d1) this.f;
+            if (d1Var != null) {
+                d1Var.removeCallbacksAndMessages(null);
+            }
+            this.f = handler != null ? new d1((Object) this, handler.getLooper(), (byte) 12) : null;
+        }
+    }
+
+    public final void d0(l37 l37Var, Handler handler) {
+        synchronized (this.b) {
+            this.d = new WeakReference(l37Var);
+            d1 d1Var = (d1) this.f;
+            if (d1Var != null) {
+                d1Var.removeCallbacksAndMessages(null);
+            }
+            this.f = new d1((Object) this, handler.getLooper(), (byte) 11);
+        }
+    }
+
+    public boolean i(Intent intent) {
+        j37 j37Var;
+        d1 d1Var;
+        KeyEvent keyEvent;
+        switch (this.a) {
+            case 0:
+                return j(intent);
+            default:
+                if (Build.VERSION.SDK_INT >= 27) {
+                    return false;
+                }
+                synchronized (this.b) {
+                    j37Var = (j37) this.d.get();
+                    d1Var = (d1) this.f;
+                }
+                if (j37Var == null || d1Var == null || (keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT")) == null || keyEvent.getAction() != 0) {
+                    return false;
+                }
+                x47 c = j37Var.c();
+                int keyCode = keyEvent.getKeyCode();
+                if (keyCode != 79 && keyCode != 85) {
+                    a(j37Var, d1Var);
+                    return false;
+                }
+                if (keyEvent.getRepeatCount() != 0) {
+                    a(j37Var, d1Var);
+                } else if (this.c) {
+                    d1Var.removeMessages(1);
+                    this.c = false;
+                    PlaybackStateCompat playbackStateCompat = j37Var.f;
+                    if (((playbackStateCompat == null ? 0L : playbackStateCompat.e) & 32) != 0) {
+                        S();
+                    }
+                } else {
+                    this.c = true;
+                    d1Var.sendMessageDelayed(d1Var.obtainMessage(1, c), ViewConfiguration.getDoubleTapTimeout());
+                }
+                return true;
+        }
+    }
+
+    public void k() {
+        byte b = this.a;
+    }
+
+    public void n() {
+        byte b = this.a;
+    }
+
+    public void q(String str, Bundle bundle) {
+        byte b = this.a;
+    }
+
+    public void x(String str, Bundle bundle) {
+        byte b = this.a;
+    }
+
+    private void T() {
+    }
+
+    private void U() {
+    }
+
+    private void W() {
+    }
+
+    private void X() {
+    }
+
+    private void l() {
+    }
+
+    private void m() {
+    }
+
+    private void o() {
+    }
+
+    private void p() {
+    }
+
+    public void F() {
+    }
+
+    public void b0() {
+    }
+
+    public void h() {
+    }
+
+    public void w() {
+    }
+
+    private void H(long j) {
+    }
+
+    private void I(long j) {
+    }
+
+    private void N(int i) {
+    }
+
+    private void O(int i) {
+    }
+
+    private void Q(int i) {
+    }
+
+    private void R(int i) {
+    }
+
+    private void Z(long j) {
+    }
+
+    private void a0(long j) {
+    }
+
+    public void E(ty6 ty6Var) {
+    }
+
+    public void J(float f) {
+    }
+
+    public void K(xb9 xb9Var) {
+    }
+
+    public void L(xb9 xb9Var) {
+    }
+
+    public void c(ty6 ty6Var) {
+    }
+
+    public void f(String str) {
+    }
+
+    public void t(String str) {
+    }
+
+    private void B(String str, Bundle bundle) {
+    }
+
+    private void C(String str, Bundle bundle) {
+    }
+
+    private void r(String str, Bundle bundle) {
+    }
+
+    private void s(String str, Bundle bundle) {
+    }
+
+    private void y(String str, Bundle bundle) {
+    }
+
+    private void z(String str, Bundle bundle) {
+    }
+
+    public void D(Uri uri, Bundle bundle) {
+    }
+
+    public void d(ty6 ty6Var, int i) {
+    }
+
+    public void g(String str, Bundle bundle) {
+    }
+
+    public void u(String str, Bundle bundle) {
+    }
+
+    public void v(Uri uri, Bundle bundle) {
+    }
+
+    public void e(String str, Bundle bundle, ResultReceiver resultReceiver) {
     }
 }

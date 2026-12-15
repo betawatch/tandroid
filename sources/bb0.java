@@ -1,9 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class bb0 {
-    public static final bb0 f = new bb0(10485760, rv7.d3, 10000, 81920, 604800000);
+    public static final bb0 f = new bb0(10485760, sv7.d3, 10000, 81920, 604800000);
     public final long a;
     public final int b;
     public final int c;
@@ -48,6 +48,6 @@ public final class bb0 {
         sb.append(", eventCleanUpAge=");
         sb.append(this.d);
         sb.append(", maxBlobByteSizePerRow=");
-        return ps9.k(sb, this.e, "}");
+        return qs9.k(sb, this.e, "}");
     }
 }

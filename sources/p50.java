@@ -5,9 +5,9 @@ import org.webrtc.NativeLifecycleLock;
 import org.webrtc.RtpSender;
 import org.webrtc.TimestampAligner;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class p50 implements re6, ew2, NativeLifecycleLock.NativePointerCallable {
+public final /* synthetic */ class p50 implements se6, ew2, NativeLifecycleLock.NativePointerCallable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ long b;
 
@@ -18,7 +18,7 @@ public final /* synthetic */ class p50 implements re6, ew2, NativeLifecycleLock.
 
     @Override // ew2
     public final void accept(Object obj) {
-        ((ip8) obj).g(this.b);
+        ((jp8) obj).g(this.b);
     }
 
     @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
@@ -47,7 +47,7 @@ public final /* synthetic */ class p50 implements re6, ew2, NativeLifecycleLock.
         }
     }
 
-    @Override // re6
+    @Override // se6
     public final void invoke(Object obj) {
         d50 d50Var;
         cd3 cd3Var = (cd3) obj;

@@ -1,33 +1,12 @@
 // default package
 
-import android.util.SparseArray;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class wg9 {
-    public final SparseArray a = new SparseArray();
-    public int b = 0;
-
-    public final void a() {
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.a;
-            if (i >= sparseArray.size()) {
-                return;
-            }
-            ((vg9) sparseArray.valueAt(i)).a.clear();
-            i++;
-        }
-    }
-
-    public final vg9 b(int i) {
-        SparseArray sparseArray = this.a;
-        vg9 vg9Var = (vg9) sparseArray.get(i);
-        if (vg9Var != null) {
-            return vg9Var;
-        }
-        vg9 vg9Var2 = new vg9();
-        sparseArray.put(i, vg9Var2);
-        return vg9Var2;
-    }
+    public final ArrayList a = new ArrayList();
+    public byte b = 20;
+    public long c = 0;
+    public long d = 0;
 }

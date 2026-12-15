@@ -8,7 +8,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class hx2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -35,7 +35,7 @@ public final /* synthetic */ class hx2 implements Runnable {
         synchronized (by2Var.c) {
             by2Var.b = false;
         }
-        by2Var.getNotificationCenter().k(rv7.N, new Object[0]);
+        by2Var.getNotificationCenter().k(sv7.N, new Object[0]);
     }
 
     @Override // java.lang.Runnable
@@ -53,7 +53,7 @@ public final /* synthetic */ class hx2 implements Runnable {
                         int i2 = 0;
                         while (true) {
                             if (i2 < 4) {
-                                TLRPC.User f = dlc.h(i2).f();
+                                TLRPC.User f = glc.h(i2).f();
                                 if (f != null) {
                                     if (account.name.equals("" + f.id)) {
                                         if (i2 == by2Var.currentAccount) {
@@ -95,7 +95,7 @@ public final /* synthetic */ class hx2 implements Runnable {
             case 1:
                 by2 by2Var2 = this.b;
                 if (o21.a) {
-                    bg4.b("force import contacts");
+                    cg4.b("force import contacts");
                 }
                 by2Var2.F(new HashMap(), true, true, true, true, false, false);
                 return;
@@ -106,7 +106,7 @@ public final /* synthetic */ class hx2 implements Runnable {
                 by2 by2Var3 = this.b;
                 if (by2Var3.e()) {
                     if (o21.a) {
-                        bg4.b("detected contacts change");
+                        cg4.b("detected contacts change");
                     }
                     by2Var3.F(by2.q(by2Var3.Z), true, false, true, false, true, false);
                     return;
@@ -135,8 +135,8 @@ public final /* synthetic */ class hx2 implements Runnable {
                 b();
                 return;
             case 8:
-                zl7 messagesStorage = this.b.getMessagesStorage();
-                messagesStorage.a.b(new zk7(messagesStorage, z, b));
+                am7 messagesStorage = this.b.getMessagesStorage();
+                messagesStorage.a.b(new al7(messagesStorage, z, b));
                 return;
             default:
                 by2 by2Var6 = this.b;

@@ -1,120 +1,111 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class q8f extends LinkedHashMap {
-    public static final q8f b;
-    public boolean a = true;
+public enum q8f implements szd {
+    b(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(9),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(5),
+    c(100),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(101),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(sv7.m1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(sv7.n1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(sv7.o1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(sv7.p1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(sv7.q1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(sv7.r1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(sv7.s1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(sv7.t1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(sv7.u1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(sv7.v1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(sv7.w1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(sv7.x1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(sv7.y1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(sv7.z1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(sv7.A1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(sv7.e3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(sv7.f3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(203),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(sv7.h3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(sv7.i3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(sv7.j3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(sv7.k3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(sv7.X4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(sv7.Y4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(sv7.Z4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(sv7.a5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(sv7.b5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(400),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(401),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(402),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(403),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(404),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(405),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(406),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(407),
+    d(9999);
 
-    static {
-        q8f q8fVar = new q8f();
-        b = q8fVar;
-        q8fVar.a = false;
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    q8f(int i) {
+        this.a = i;
     }
 
-    public static int b(Object obj) {
-        if (!(obj instanceof byte[])) {
-            if (!(obj instanceof r3f)) {
-                return obj.hashCode();
-            }
-            xad.b();
-            return 0;
-        }
-        byte[] bArr = (byte[]) obj;
-        int length = bArr.length;
-        Charset charset = w3f.a;
-        int i = length;
-        for (byte b2 : bArr) {
-            i = (i * 31) + b2;
-        }
-        if (i == 0) {
-            return 1;
-        }
-        return i;
-    }
-
-    public final void c() {
-        if (this.a) {
-            return;
-        }
-        xad.b();
-    }
-
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void clear() {
-        c();
-        super.clear();
-    }
-
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Set entrySet() {
-        return isEmpty() ? Collections.EMPTY_SET : super.entrySet();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof Map)) {
-            return false;
-        }
-        Map map = (Map) obj;
-        if (this == map) {
-            return true;
-        }
-        if (size() != map.size()) {
-            return false;
-        }
-        for (Map.Entry entry : entrySet()) {
-            if (!map.containsKey(entry.getKey())) {
-                return false;
-            }
-            Object value = entry.getValue();
-            Object obj2 = map.get(entry.getKey());
-            if (!(((value instanceof byte[]) && (obj2 instanceof byte[])) ? Arrays.equals((byte[]) value, (byte[]) obj2) : value.equals(obj2))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final int hashCode() {
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            i += b(entry.getKey()) ^ b(entry.getValue());
-        }
-        return i;
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object put(Object obj, Object obj2) {
-        c();
-        Charset charset = w3f.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void putAll(Map map) {
-        c();
-        for (Object obj : map.keySet()) {
-            Charset charset = w3f.a;
-            obj.getClass();
-            map.get(obj).getClass();
-        }
-        super.putAll(map);
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object remove(Object obj) {
-        c();
-        return super.remove(obj);
+    @Override // szd
+    public final int zza() {
+        return this.a;
     }
 }

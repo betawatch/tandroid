@@ -1,34 +1,18 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class lhd {
-    public final hp a;
-    public final xb4 b;
+public final class lhd implements ye0 {
+    public final /* synthetic */ j65 a;
 
-    public /* synthetic */ lhd(hp hpVar, xb4 xb4Var) {
-        this.a = hpVar;
-        this.b = xb4Var;
+    public lhd(j65 j65Var) {
+        this.a = j65Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof lhd)) {
-            return false;
-        }
-        lhd lhdVar = (lhd) obj;
-        return h6f.a(this.a, lhdVar.a) && h6f.a(this.b, lhdVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    public final String toString() {
-        xt4 xt4Var = new xt4(this);
-        xt4Var.e(this.a, "key");
-        xt4Var.e(this.b, "feature");
-        return xt4Var.toString();
+    @Override // ye0
+    public final void a(boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        bi9 bi9Var = this.a.y;
+        bi9Var.sendMessage(bi9Var.obtainMessage(1, valueOf));
     }
 }

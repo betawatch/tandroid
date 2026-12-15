@@ -1,35 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class zu3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ av3 b;
+public final class zu3 {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final long e;
 
-    public /* synthetic */ zu3(av3 av3Var, byte b) {
-        this.a = b;
-        this.b = av3Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        av3 av3Var = this.b;
-        switch (b) {
-            case 0:
-                if (av3Var.L > 0) {
-                    av3Var.dualToggleShape();
-                    try {
-                        av3Var.performHapticFeedback(0, 1);
-                        break;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
-                break;
-            default:
-                av3Var.focusToPoint((int) av3Var.J, (int) av3Var.K);
-                break;
-        }
+    public zu3(String str, int i, int i2, int i3, long j) {
+        this.a = str;
+        this.c = i;
+        this.b = i2;
+        this.d = i3;
+        this.e = j;
     }
 }

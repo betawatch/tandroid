@@ -1,19 +1,19 @@
 package com.google.android.play.core.integrity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class ba implements hfd {
-    private final lfd a;
-    private final lfd b;
+public final class ba implements jfd {
+    private final nfd a;
+    private final nfd b;
 
-    public ba(lfd lfdVar, lfd lfdVar2) {
-        this.a = lfdVar;
-        this.b = lfdVar2;
+    public ba(nfd nfdVar, nfd nfdVar2) {
+        this.a = nfdVar;
+        this.b = nfdVar2;
     }
 
-    @Override // lfd
+    @Override // nfd
     public final /* bridge */ /* synthetic */ Object a() {
-        lfd lfdVar = this.b;
-        return new az((bn) this.a.a(), (bt) lfdVar.a());
+        nfd nfdVar = this.b;
+        return new az((bn) this.a.a(), (bt) nfdVar.a());
     }
 }

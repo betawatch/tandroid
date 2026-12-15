@@ -2,43 +2,43 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class id1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ klb b;
+    public final /* synthetic */ nlb b;
 
-    public /* synthetic */ id1(klb klbVar, byte b) {
+    public /* synthetic */ id1(nlb nlbVar, byte b) {
         this.a = b;
-        this.b = klbVar;
+        this.b = nlbVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        klb klbVar = this.b;
+        nlb nlbVar = this.b;
         switch (b) {
             case 0:
-                klbVar.n();
+                nlbVar.n();
                 break;
             case 1:
-                klbVar.K0 = false;
-                klbVar.L0 = TLObject.FLAG_31;
-                klbVar.invalidate();
-                klbVar.S0.setVisibility(0);
-                klbVar.T0.setVisibility(0);
+                nlbVar.K0 = false;
+                nlbVar.L0 = TLObject.FLAG_31;
+                nlbVar.invalidate();
+                nlbVar.S0.setVisibility(0);
+                nlbVar.T0.setVisibility(0);
                 break;
             default:
-                ulb ulbVar = klbVar.S1;
-                jlb jlbVar = ulbVar.Y0;
-                if (jlbVar != null) {
-                    jlbVar.P = false;
-                    jlbVar.b();
-                    jlb jlbVar2 = ulbVar.Y0;
-                    jlbVar2.m(0L);
-                    s2c s2cVar = jlbVar2.G;
-                    if (s2cVar != null) {
-                        s2cVar.setProgress(0L);
+                xlb xlbVar = nlbVar.S1;
+                mlb mlbVar = xlbVar.Y0;
+                if (mlbVar != null) {
+                    mlbVar.P = false;
+                    mlbVar.b();
+                    mlb mlbVar2 = xlbVar.Y0;
+                    mlbVar2.m(0L);
+                    u2c u2cVar = mlbVar2.G;
+                    if (u2cVar != null) {
+                        u2cVar.setProgress(0L);
                         break;
                     }
                 }

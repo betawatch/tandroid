@@ -1,36 +1,44 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
+import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qi5 implements Runnable {
+public final /* synthetic */ class qi5 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bj5 b;
+    public final /* synthetic */ cj5 b;
 
-    public /* synthetic */ qi5(bj5 bj5Var, byte b) {
+    public /* synthetic */ qi5(cj5 cj5Var, byte b) {
         this.a = b;
-        this.b = bj5Var;
+        this.b = cj5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        bj5 bj5Var = this.b;
+        cj5 cj5Var = this.b;
         switch (b) {
             case 0:
-                bj5Var.finishFragment();
+                cj5Var.Y = null;
+                cj5Var.a0.b();
+                cj5Var.h.b();
+                cj5Var.n0();
+                cj5Var.x0();
+                cj5Var.y0();
                 break;
             case 1:
-                bj5Var.l0();
-                bj5Var.h0();
+                cj5Var.f.r.clearFocus();
+                cj5Var.f.r.requestFocus();
+                bm.H3(cj5Var.f.r);
                 break;
             case 2:
-                bj5Var.getClass();
-                bj5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                cj5Var.t0();
+                break;
+            case 3:
+                cj5Var.s0(cj5Var.p0());
                 break;
             default:
-                bj5Var.n.postOnAnimation(new qi5(bj5Var, (byte) 1));
+                cj5Var.s0(cj5Var.p0());
                 break;
         }
     }

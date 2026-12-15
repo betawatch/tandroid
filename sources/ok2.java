@@ -13,11 +13,11 @@ import android.graphics.drawable.Animatable;
 import android.graphics.drawable.Drawable;
 import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class ok2 extends Drawable implements Animatable {
     public static final LinearInterpolator h = new LinearInterpolator();
-    public static final ub4 n = new ub4((byte) 1);
+    public static final vb4 n = new vb4((byte) 1);
     public static final int[] r = {-16777216};
     public final mk2 a;
     public float b;
@@ -55,7 +55,7 @@ public final class ok2 extends Drawable implements Animatable {
         int i = mk2Var.j;
         int i2 = iArr[i];
         int i3 = iArr[(i + 1) % iArr.length];
-        mk2Var.u = ((((i2 >> 24) & rv7.d4) + ((int) ((((i3 >> 24) & rv7.d4) - r1) * f2))) << 24) | ((((i2 >> 16) & rv7.d4) + ((int) ((((i3 >> 16) & rv7.d4) - r3) * f2))) << 16) | ((((i2 >> 8) & rv7.d4) + ((int) ((((i3 >> 8) & rv7.d4) - r4) * f2))) << 8) | ((i2 & rv7.d4) + ((int) (f2 * ((i3 & rv7.d4) - r2))));
+        mk2Var.u = ((((i2 >> 24) & sv7.d4) + ((int) ((((i3 >> 24) & sv7.d4) - r1) * f2))) << 24) | ((((i2 >> 16) & sv7.d4) + ((int) ((((i3 >> 16) & sv7.d4) - r3) * f2))) << 16) | ((((i2 >> 8) & sv7.d4) + ((int) ((((i3 >> 8) & sv7.d4) - r4) * f2))) << 8) | ((i2 & sv7.d4) + ((int) (f2 * ((i3 & sv7.d4) - r2))));
     }
 
     public final void a(float f, mk2 mk2Var, boolean z) {
@@ -68,18 +68,18 @@ public final class ok2 extends Drawable implements Animatable {
             mk2Var.e = (((f4 - 0.01f) - f3) * f) + f3;
             mk2Var.f = f4;
             float f5 = mk2Var.m;
-            mk2Var.g = io4.z(floor, f5, f, f5);
+            mk2Var.g = jo4.z(floor, f5, f, f5);
             return;
         }
         if (f != 1.0f || z) {
             float f6 = mk2Var.m;
             float f7 = mk2Var.k;
-            ub4 ub4Var = n;
+            vb4 vb4Var = n;
             if (f < 0.5f) {
-                f2 = (ub4Var.getInterpolation(f / 0.5f) * 0.79f) + 0.01f + f7;
+                f2 = (vb4Var.getInterpolation(f / 0.5f) * 0.79f) + 0.01f + f7;
             } else {
                 float f8 = f7 + 0.79f;
-                f7 = f8 - (((1.0f - ub4Var.getInterpolation((f - 0.5f) / 0.5f)) * 0.79f) + 0.01f);
+                f7 = f8 - (((1.0f - vb4Var.getInterpolation((f - 0.5f) / 0.5f)) * 0.79f) + 0.01f);
                 f2 = f8;
             }
             float f9 = (0.20999998f * f) + f6;

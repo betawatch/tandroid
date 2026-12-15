@@ -3,9 +3,9 @@
 import j$.util.Objects;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ma extends bue {
+public final class ma extends due {
     public final /* synthetic */ byte a = 0;
     public ArrayList b;
     public ArrayList c;
@@ -15,7 +15,7 @@ public final class ma extends bue {
         this.c = arrayList2;
     }
 
-    @Override // bue
+    @Override // due
     public final boolean a(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -30,7 +30,7 @@ public final class ma extends bue {
         }
     }
 
-    @Override // bue
+    @Override // due
     public final boolean b(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -41,20 +41,20 @@ public final class ma extends bue {
                 }
                 return false;
             default:
-                pac pacVar = (pac) this.b.get(i);
-                pac pacVar2 = (pac) this.c.get(i2);
-                return pacVar.a == pacVar2.a && Objects.equals(pacVar.b, pacVar2.b);
+                rac racVar = (rac) this.b.get(i);
+                rac racVar2 = (rac) this.c.get(i2);
+                return racVar.a == racVar2.a && Objects.equals(racVar.b, racVar2.b);
         }
     }
 
-    @Override // bue
+    @Override // due
     public final int c() {
         switch (this.a) {
         }
         return this.c.size();
     }
 
-    @Override // bue
+    @Override // due
     public final int d() {
         switch (this.a) {
         }

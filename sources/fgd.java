@@ -4,17 +4,17 @@ import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class fgd extends jfd {
-    @Override // jfd
+public abstract class fgd extends lfd {
+    @Override // lfd
     public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
         if (i != 2) {
             return false;
         }
         Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) ofd.a(parcel);
-        ofd.b(parcel);
+        Bundle bundle = (Bundle) qfd.a(parcel);
+        qfd.b(parcel);
         b(bundle);
         return true;
     }

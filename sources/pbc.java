@@ -1,48 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class pbc extends fic {
-    public static final /* synthetic */ int b = 0;
+public final class pbc {
+    public static final pbc a;
+    public static final pbc b;
+    public static final pbc c;
+    public static final /* synthetic */ pbc[] d;
 
     static {
-        fic.h(new pbc());
+        pbc pbcVar = new pbc("TOP", 0);
+        a = pbcVar;
+        pbc pbcVar2 = new pbc("LEFT", 1);
+        b = pbcVar2;
+        pbc pbcVar3 = new pbc("BOTTOM", 2);
+        c = pbcVar3;
+        d = new pbc[]{pbcVar, pbcVar2, pbcVar3};
     }
 
-    @Override // fic
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
-        qbc qbcVar = (qbc) view;
-        boolean z2 = false;
-        if (gicVar.s) {
-            qbcVar.e();
-        } else {
-            Object obj = gicVar.H;
-            if (obj == null) {
-                if (gicVar.C == -2) {
-                    qbcVar.b(gicVar.r, gicVar.e);
-                } else {
-                    qbcVar.c((gicVar.z & 1) != 0, gicVar.r, gicVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                if (gicVar.J) {
-                    qbcVar.a(gicVar.y, (TLRPC.TL_forumTopic) obj, gicVar.e);
-                } else {
-                    qbcVar.f((TLRPC.TL_forumTopic) obj, gicVar.e);
-                }
-            }
-        }
-        if (wjcVar != null && wjcVar.l3 && qbcVar.F) {
-            z2 = true;
-        }
-        qbcVar.setReorder(z2);
+    public static pbc valueOf(String str) {
+        return (pbc) Enum.valueOf(pbc.class, str);
     }
 
-    @Override // fic
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        return new qbc(i, yxbVar, context);
+    public static pbc[] values() {
+        return (pbc[]) d.clone();
     }
 }

@@ -5,7 +5,7 @@ import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class t52 implements TextWatcher {
     public final /* synthetic */ byte a = 0;
@@ -26,7 +26,7 @@ public final class t52 implements TextWatcher {
                 boolean isEmpty = TextUtils.isEmpty(editable);
                 if (isEmpty != this.b) {
                     this.b = isEmpty;
-                    textView.setText(hi6.M0(isEmpty ? 2131745963 : 2131754479, null));
+                    textView.setText(ii6.M0(isEmpty ? 2131745963 : 2131754479, null));
                     break;
                 }
                 break;
@@ -34,7 +34,7 @@ public final class t52 implements TextWatcher {
                 boolean isEmpty2 = TextUtils.isEmpty(editable);
                 if (isEmpty2 != this.b) {
                     this.b = isEmpty2;
-                    textView.setText(hi6.M0(isEmpty2 ? 2131745963 : 2131754479, null));
+                    textView.setText(ii6.M0(isEmpty2 ? 2131745963 : 2131754479, null));
                     break;
                 }
                 break;

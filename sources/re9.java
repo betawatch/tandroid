@@ -1,45 +1,22 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class re9 {
-    public final int a;
-    public final TLRPC.InputPeer b;
-    public final int c;
-    public final byte[] d;
-    public final i49 e;
-    public final xmc f;
-    public String g;
-    public boolean h;
-    public boolean i;
-    public final ArrayList j = new ArrayList();
+public final class re9 extends hic {
+    public static final /* synthetic */ int b = 0;
 
-    public re9(int i, TLRPC.InputPeer inputPeer, int i2, byte[] bArr, i49 i49Var, xmc xmcVar) {
-        this.a = i;
-        this.b = inputPeer;
-        this.c = i2;
-        this.d = bArr;
-        this.e = i49Var;
-        this.f = xmcVar;
+    static {
+        hic.h(new re9());
     }
 
-    public final void a() {
-        if (this.h || this.i) {
-            return;
-        }
-        byte b = 1;
-        this.i = true;
-        TLRPC.TL_messages_getPollVotes tL_messages_getPollVotes = new TLRPC.TL_messages_getPollVotes();
-        String str = this.g;
-        tL_messages_getPollVotes.limit = str != null ? 10 : 15;
-        tL_messages_getPollVotes.peer = this.b;
-        tL_messages_getPollVotes.id = this.c;
-        tL_messages_getPollVotes.option = this.d;
-        tL_messages_getPollVotes.offset = str;
-        ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_getPollVotes, new tc((byte) 0), new me9(this, b));
+    @Override // hic
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        ro4 ro4Var = new ro4(context, null);
+        ro4Var.setViewType(16);
+        ro4Var.setMinimumHeight(bm.M(48.0f));
+        return ro4Var;
     }
 }

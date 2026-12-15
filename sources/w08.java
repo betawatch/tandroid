@@ -1,38 +1,37 @@
 // default package
 
-import org.telegram.messenger.PushListenerController;
+import android.content.Context;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class w08 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ String b;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class w08 implements zmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
     public final /* synthetic */ int c;
+    public final /* synthetic */ ayb d;
+    public final /* synthetic */ v08 e;
 
-    public /* synthetic */ w08(int i, String str) {
+    public /* synthetic */ w08(Context context, int i, ayb aybVar, v08 v08Var, byte b) {
+        this.a = b;
+        this.b = context;
         this.c = i;
-        this.b = str;
+        this.d = aybVar;
+        this.e = v08Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // zmc
+    public final void a(Object obj) {
         byte b = this.a;
-        int i = this.c;
-        String str = this.b;
+        v08 v08Var = this.e;
         switch (b) {
             case 0:
-                e41 t = d18.h().t(hi6.a0(null, null, i, str), null);
-                t.u = true;
-                t.j();
+                m41 j = v08Var.j();
+                w18.v(this.b, this.c, this.d, j, (String) obj, null);
                 break;
             default:
-                PushListenerController.lambda$sendRegistrationToServer$1(str, i);
+                m41 j2 = v08Var.j();
+                w18.v(this.b, this.c, this.d, j2, (String) obj, null);
                 break;
         }
-    }
-
-    public /* synthetic */ w08(String str, int i) {
-        this.b = str;
-        this.c = i;
     }
 }

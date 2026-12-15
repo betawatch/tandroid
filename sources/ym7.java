@@ -1,32 +1,54 @@
 // default package
 
-import java.util.ArrayList;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.UnsupportedEncodingException;
+import java.security.SecureRandom;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class ym7 extends rha {
-    public final ArrayList a;
+public abstract class ym7 {
+    public static final SecureRandom a = new SecureRandom();
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ym7(String str, ArrayList arrayList) {
-        super(r3, null);
-        String str2;
-        str.getClass();
-        if (arrayList.size() == 1) {
-            str2 = "Field '" + ((String) arrayList.get(0)) + "' is required for type with serial name '" + str + "', but it was missing";
-        } else {
-            str2 = "Fields " + arrayList + " are required for type with serial name '" + str + "', but they were missing";
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
         }
-        this.a = arrayList;
+        try {
+            return str.getBytes("UTF-8");
+        } catch (UnsupportedEncodingException unused) {
+            return null;
+        }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ym7(ArrayList arrayList, String str, ym7 ym7Var) {
-        super(str, ym7Var);
-        arrayList.getClass();
-        this.a = arrayList;
+    public static String b(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        while (true) {
+            int read = inputStream.read();
+            if (read == -1) {
+                if (byteArrayOutputStream.size() == 0) {
+                    return null;
+                }
+            } else {
+                if (read == 10) {
+                    break;
+                }
+                if (read != 13) {
+                    byteArrayOutputStream.write(read);
+                } else {
+                    int read2 = inputStream.read();
+                    if (read2 == -1) {
+                        byteArrayOutputStream.write(read);
+                        break;
+                    }
+                    if (read2 == 10) {
+                        break;
+                    }
+                    byteArrayOutputStream.write(read);
+                    byteArrayOutputStream.write(read2);
+                }
+            }
+        }
+        return byteArrayOutputStream.toString("UTF-8");
     }
 }

@@ -1,36 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class ijf extends luf {
-    private static final ijf zzb;
-    private int zzd;
-    private int zze;
+import java.util.Arrays;
 
-    static {
-        ijf ijfVar = new ijf();
-        zzb = ijfVar;
-        luf.e(ijf.class, ijfVar);
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class ijf {
+    public final fjf a;
+    public final Integer b;
+
+    public /* synthetic */ ijf(sgc sgcVar) {
+        this.a = (fjf) sgcVar.b;
+        this.b = (Integer) sgcVar.c;
     }
 
-    @Override // luf
-    public final Object h(int i, luf lufVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        if (i2 == 2) {
-            return new iwf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", suf.r});
+        if (!(obj instanceof ijf)) {
+            return false;
         }
-        if (i2 == 3) {
-            return new ijf();
-        }
-        if (i2 == 4) {
-            return new loe(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        ijf ijfVar = (ijf) obj;
+        return j6f.a(this.a, ijfVar.a) && j6f.a(this.b, ijfVar.b) && j6f.a(null, null) && j6f.a(null, null);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

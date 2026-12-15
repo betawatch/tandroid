@@ -1,29 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class q1b implements vd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s4b b;
+import org.telegram.tgnet.tl.TL_stars;
 
-    public /* synthetic */ q1b(s4b s4bVar, byte b) {
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class q1b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w6b b;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
+
+    public /* synthetic */ q1b(w6b w6bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
         this.a = b;
-        this.b = s4bVar;
+        this.b = w6bVar;
+        this.c = tL_starGiftUnique;
     }
 
-    @Override // vd
-    public final void o(de deVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        s4b s4bVar = this.b;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        w6b w6bVar = this.b;
         switch (b) {
             case 0:
-                s4bVar.U1();
-                break;
-            case 1:
-                i1d.P0(s4bVar.a, s4bVar.H0, s4bVar.getContext());
+                if (w6bVar instanceof yl9) {
+                    ((yl9) w6bVar).s(tL_starGiftUnique);
+                    break;
+                }
                 break;
             default:
-                s4bVar.U1();
+                if (w6bVar instanceof yl9) {
+                    ((yl9) w6bVar).s(tL_starGiftUnique);
+                    break;
+                }
                 break;
         }
     }

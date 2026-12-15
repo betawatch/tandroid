@@ -3,9 +3,9 @@
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class of2 implements vd, wi7, tl7 {
+public final /* synthetic */ class of2 implements vd, xi7, ul7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ xf2 b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class of2 implements vd, wi7, tl7 {
         this.b = xf2Var;
     }
 
-    @Override // wi7
+    @Override // xi7
     public final boolean b(TLRPC.TL_error tL_error) {
         byte b = this.a;
         xf2 xf2Var = this.b;
@@ -54,7 +54,7 @@ public final /* synthetic */ class of2 implements vd, wi7, tl7 {
             case 3:
             default:
                 xf2Var.getClass();
-                xf2Var.presentFragment(new thc(6, null));
+                xf2Var.presentFragment(new vhc(6, null));
                 break;
             case 4:
                 xf2Var.finishFragment();
@@ -70,7 +70,7 @@ public final /* synthetic */ class of2 implements vd, wi7, tl7 {
         }
     }
 
-    @Override // tl7
+    @Override // ul7
     public final void run(long j) {
         this.b.n0(j);
     }

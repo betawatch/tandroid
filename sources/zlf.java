@@ -1,56 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class zlf {
-    public static String a(ntf ntfVar) {
-        StringBuilder sb = new StringBuilder(ntfVar.j());
-        for (int i = 0; i < ntfVar.j(); i++) {
-            byte h = ntfVar.h(i);
-            if (h == 34) {
-                sb.append("\\\"");
-            } else if (h == 39) {
-                sb.append("\\'");
-            } else if (h != 92) {
-                switch (h) {
-                    case 7:
-                        sb.append("\\a");
-                        break;
-                    case 8:
-                        sb.append("\\b");
-                        break;
-                    case 9:
-                        sb.append("\\t");
-                        break;
-                    case 10:
-                        sb.append("\\n");
-                        break;
-                    case 11:
-                        sb.append("\\v");
-                        break;
-                    case 12:
-                        sb.append("\\f");
-                        break;
-                    case 13:
-                        sb.append("\\r");
-                        break;
-                    default:
-                        if (h < 32 || h > 126) {
-                            sb.append('\\');
-                            sb.append((char) (((h >>> 6) & 3) + 48));
-                            sb.append((char) (((h >>> 3) & 7) + 48));
-                            sb.append((char) ((h & 7) + 48));
-                            break;
-                        } else {
-                            sb.append((char) h);
-                            break;
-                        }
-                        break;
-                }
-            } else {
-                sb.append("\\\\");
-            }
+public final class zlf extends nuf {
+    private static final zlf zzb;
+    private int zzd;
+    private String zze = "";
+    private String zzf = "";
+
+    static {
+        zlf zlfVar = new zlf();
+        zzb = zlfVar;
+        nuf.e(zlf.class, zlfVar);
+    }
+
+    public static xlf l() {
+        return (xlf) zzb.j();
+    }
+
+    public static /* synthetic */ void m(zlf zlfVar, String str) {
+        str.getClass();
+        zlfVar.zzd |= 1;
+        zlfVar.zze = str;
+    }
+
+    @Override // nuf
+    public final Object h(int i, nuf nufVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return sb.toString();
+        if (i2 == 2) {
+            return new kwf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+        }
+        if (i2 == 3) {
+            return new zlf();
+        }
+        if (i2 == 4) {
+            return new xlf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

@@ -1,238 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RadialGradient;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.Typeface;
-import android.view.TextureView;
-import android.view.animation.LinearInterpolator;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class f7a extends yd2 {
-    public boolean je;
-    public final RectF ke;
-    public final RectF le;
-    public final RectF me;
-    public RadialGradient ne;
-    public Paint oe;
-    public Matrix pe;
-    private Path qe;
-    public Paint re;
-    public final Paint se;
-    public b3c te;
-    public final gn ue;
-    public final /* synthetic */ int ve;
-    public final /* synthetic */ int we;
-    public final /* synthetic */ g7a xe;
+public final class f7a extends FrameLayout {
+    private final Path a;
+    public final /* synthetic */ h7a b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f7a(g7a g7aVar, Context context, int i, yxb yxbVar, int i2, int i3) {
-        super(context, i, false, null, yxbVar);
-        this.xe = g7aVar;
-        this.ve = i2;
-        this.we = i3;
-        this.je = false;
-        this.ke = new RectF();
-        this.le = new RectF();
-        this.me = new RectF();
-        this.qe = new Path();
-        this.se = new Paint(1);
-        this.ue = new gn(0.0f, this, 0L, 120L, new LinearInterpolator());
+    public f7a(h7a h7aVar, Activity activity) {
+        super(activity);
+        this.b = h7aVar;
+        this.a = new Path();
     }
 
-    @Override // yd2
-    public final void M0(Canvas canvas) {
-        Paint paint = this.oe;
-        g7a g7aVar = this.xe;
-        if (paint != null) {
-            float f = g7aVar.s;
-            RectF rectF = g7aVar.S;
-            if (f > 0.0f) {
-                if (g7aVar.R) {
-                    if (this.bd) {
-                        Bitmap bitmap = g7aVar.Q.getBitmap();
-                        if (bitmap != null) {
-                            canvas.save();
-                            this.qe.rewind();
-                            this.qe.addCircle(rectF.centerX(), rectF.centerY(), rectF.width() / 2.0f, Path.Direction.CW);
-                            canvas.clipPath(this.qe);
-                            canvas.scale(rectF.width() / bitmap.getWidth(), rectF.height() / bitmap.getHeight());
-                            canvas.translate(rectF.left, rectF.top);
-                            canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
-                            canvas.restore();
-                            bitmap.recycle();
-                        }
-                    } else {
-                        float centerX = rectF.centerX();
-                        float centerY = rectF.centerY();
-                        float width = rectF.width() / 2.0f;
-                        if (this.re == null) {
-                            Paint paint2 = new Paint(1);
-                            this.re = paint2;
-                            paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-                        }
-                        canvas.drawCircle(centerX, centerY, width, this.re);
-                    }
-                    getPhotoImage().setAlpha(Math.max(1.0f - this.ue.d(g7aVar.R), 1.0f - g7aVar.s));
-                    getPhotoImage().h(canvas, null);
-                } else {
-                    getPhotoImage().h(canvas, null);
-                }
-            }
-            this.pe.reset();
-            float width2 = (rectF.width() / 76.8f) * g7aVar.w;
-            this.pe.postScale(width2, width2);
-            this.pe.postTranslate(rectF.centerX(), rectF.centerY());
-            this.ne.setLocalMatrix(this.pe);
-            canvas.saveLayerAlpha(rectF, rv7.d4, 31);
-            super.M0(canvas);
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        h7a h7aVar = this.b;
+        RectF rectF = h7aVar.S;
+        if (view == h7aVar.O || view == h7aVar.y) {
             canvas.save();
-            canvas.drawRect(rectF, this.oe);
+            canvas.clipRect(0.0f, bm.U1(h7aVar.U, 0.0f, h7aVar.s), getWidth(), bm.U1(h7aVar.V, getHeight(), h7aVar.s));
+            boolean drawChild = super.drawChild(canvas, view, j);
             canvas.restore();
-            canvas.restore();
-        } else {
-            super.M0(canvas);
+            return drawChild;
         }
-        canvas.saveLayerAlpha(g7aVar.S, (int) (g7aVar.w * 178.0f), 31);
-        Paint.Style style = Paint.Style.STROKE;
-        Paint paint3 = this.se;
-        paint3.setStyle(style);
-        paint3.setStrokeWidth(bm.M(3.33f));
-        paint3.setColor(-1);
-        paint3.setStrokeCap(Paint.Cap.ROUND);
-        RectF rectF2 = bm.P;
-        rectF2.set(g7aVar.S);
-        rectF2.inset(bm.M(7.0f), bm.M(7.0f));
-        canvas.drawArc(rectF2, -90.0f, (1.0f - g7aVar.b0) * (-360.0f), false, paint3);
-        if (this.te == null) {
-            b3c b3cVar = new b3c(rv7.E1);
-            this.te = b3cVar;
-            b3cVar.b = true;
+        if (view != h7aVar.Q) {
+            return super.drawChild(canvas, view, j);
         }
-        paint3.setStrokeWidth(bm.M(2.8f));
-        this.te.a((1.0f - g7aVar.b0) * (-360.0f), 1.0f, canvas, paint3, rectF2);
-        canvas.restore();
-    }
-
-    @Override // yd2
-    public final void N0(Canvas canvas) {
-        float f = this.xe.w;
-        Typeface typeface = bm.a;
-        super.N0(canvas);
-    }
-
-    @Override // yd2, rg0
-    public final int getBoundsLeft() {
-        return 0;
-    }
-
-    @Override // yd2, rg0
-    public final int getBoundsRight() {
-        return getWidth();
-    }
-
-    @Override // yd2, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        g7a g7aVar = this.xe;
-        boolean z = g7aVar.T;
-        RectF rectF = g7aVar.S;
-        if (z) {
-            boolean z2 = this.je;
-            RectF rectF2 = this.le;
-            RectF rectF3 = this.ke;
-            if (!z2) {
-                rectF3.set(getPhotoImage().L0, getPhotoImage().M0, getPhotoImage().w(), getPhotoImage().x());
-                float min = Math.min(getMeasuredWidth(), getMeasuredHeight()) * 0.92f;
-                rectF2.set((getMeasuredWidth() - min) / 2.0f, (getMeasuredHeight() - min) / 2.0f, (getMeasuredWidth() + min) / 2.0f, (getMeasuredHeight() + min) / 2.0f);
-                this.je = true;
-                this.ne = new RadialGradient(0.0f, 0.0f, 48.0f, new int[]{-1, -1, 0}, new float[]{0.0f, 0.8f, 1.0f}, Shader.TileMode.CLAMP);
-                Paint paint = new Paint(1);
-                this.oe = paint;
-                paint.setShader(this.ne);
-                this.oe.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-                this.pe = new Matrix();
-            }
-            bm.Y1(g7aVar.s, rectF3, rectF2, rectF);
-            RectF rectF4 = this.me;
-            if (!rectF4.equals(rectF)) {
-                rectF4.set(rectF);
-                g7aVar.c.invalidate();
-            }
-            z3(rectF.left, rectF.top, rectF.width(), rectF.height());
-            getPhotoImage().q0((int) rectF.width());
-            if (g7aVar.s <= 0.0f || !g7aVar.R) {
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), rv7.d4, 31);
-            }
-            this.Qd = 1.0f - g7aVar.s;
-        } else {
-            canvas2 = canvas;
-        }
-        c1(canvas2);
-        if (g7aVar.T && g7aVar.s > 0.0f && g7aVar.R) {
-            canvas2.restore();
-        }
-    }
-
-    @Override // yd2, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(this.ve, this.we);
-    }
-
-    @Override // yd2
-    public final void p1(Canvas canvas, float f, Integer num) {
         canvas.save();
-        int i = -this.O.b;
-        g7a g7aVar = this.xe;
-        canvas.translate(bm.X1(g7aVar.s, 0, i), bm.X1(g7aVar.s, g7aVar.P.getBackgroundDrawableBottom() - getBackgroundDrawableBottom(), r0.n));
-        super.p1(canvas, (1.0f - g7aVar.s) * f, num);
+        this.a.rewind();
+        this.a.addCircle(rectF.centerX() + h7aVar.O.getX(), rectF.centerY() + h7aVar.O.getY(), rectF.width() / 2.0f, Path.Direction.CW);
+        canvas.clipPath(this.a);
+        canvas.clipRect(0.0f, bm.U1(h7aVar.U, 0.0f, h7aVar.s), getWidth(), bm.U1(h7aVar.V, getHeight(), h7aVar.s));
+        canvas.translate(-h7aVar.Q.getX(), -h7aVar.Q.getY());
+        canvas.translate(h7aVar.O.getX() + rectF.left, h7aVar.O.getY() + rectF.top);
+        canvas.scale(rectF.width() / h7aVar.Q.getMeasuredWidth(), rectF.height() / h7aVar.Q.getMeasuredHeight(), h7aVar.Q.getX(), h7aVar.Q.getY());
+        boolean drawChild2 = super.drawChild(canvas, view, j);
         canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        TextureView textureView = this.xe.Q;
-        if (textureView == null || i != 8) {
-            return;
-        }
-        textureView.setVisibility(i);
-    }
-
-    @Override // yd2
-    public final void y1(float f, Canvas canvas, boolean z) {
-        canvas.save();
-        g7a g7aVar = this.xe;
-        if (g7aVar.T) {
-            int i = this.S9;
-            ab7 ab7Var = g7aVar.N;
-            int i2 = 0;
-            if (ab7Var != null && ab7Var.Q3()) {
-                ab7 ab7Var2 = g7aVar.N;
-                if (ab7Var2 != null && ab7Var2.D == 19) {
-                    i2 = 4;
-                }
-                i2 += 20;
-            }
-            canvas.translate(((this.le.right - (bm.M(8 + i2) + i)) - this.U9) * g7aVar.s, 0.0f);
-        }
-        super.y1(f, canvas, z);
-        canvas.restore();
-    }
-
-    @Override // yd2, android.view.View
-    public final void setPressed(boolean z) {
+        return drawChild2;
     }
 }

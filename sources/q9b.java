@@ -1,27 +1,46 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class q9b extends ProfileActivity {
-    public final /* synthetic */ boolean u7;
-    public final /* synthetic */ aab v7;
+public final class q9b extends y9b {
+    public final /* synthetic */ boolean n0;
+    public final /* synthetic */ int o0;
+    public final /* synthetic */ bab p0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q9b(aab aabVar, Bundle bundle, boolean z) {
-        super(bundle, null);
-        this.v7 = aabVar;
-        this.u7 = z;
+    public q9b(bab babVar, Context context, ayb aybVar, boolean z, int i) {
+        super(context, aybVar);
+        this.p0 = babVar;
+        this.n0 = z;
+        this.o0 = i;
     }
 
-    @Override // org.telegram.ui.ProfileActivity, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (this.u7) {
-            return;
+    @Override // y9b
+    public final void e(int i) {
+        long j = i;
+        bab babVar = this.p0;
+        babVar.D0(j);
+        o61 o61Var = babVar.s1;
+        if (o61Var != null) {
+            o61Var.i(k9b.a1(false, ii6.a0(null, null, 2131744607, ii6.E(j, ',')), babVar.I1), true, true);
         }
-        this.v7.show();
+        if (this.n0) {
+            gg6 gg6Var = babVar.w1;
+            gg6Var.g = j;
+            babVar.x1.set(gg6Var);
+            int i2 = this.o0;
+            f(om5.b(i2, i, 3), om5.b(i2, i, 4), true);
+        }
+    }
+
+    @Override // y9b
+    public final void setValue(int i) {
+        super.setValue(i);
+        if (this.n0) {
+            int i2 = this.o0;
+            f(om5.b(i2, i, 3), om5.b(i2, i, 4), true);
+        }
     }
 }

@@ -11,9 +11,9 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class k22 extends mwa {
+public final class k22 extends nwa {
     public int U;
     public boolean V;
     public float W;
@@ -27,7 +27,7 @@ public final class k22 extends mwa {
         this.a0 = new Paint();
     }
 
-    @Override // mwa
+    @Override // nwa
     public final int J() {
         gz gzVar = this.b0.T;
         int max = Math.max(0, gzVar.g - gzVar.e);
@@ -40,9 +40,9 @@ public final class k22 extends mwa {
     public final void dispatchDraw(Canvas canvas) {
         Canvas canvas2;
         b32 b32Var;
-        yxb yxbVar;
+        ayb aybVar;
         float f;
-        yxb yxbVar2;
+        ayb aybVar2;
         int max;
         int measuredHeight;
         int i;
@@ -52,7 +52,7 @@ public final class k22 extends mwa {
         b32 b32Var2 = this.b0;
         int i4 = b32Var2.w;
         rm0 rm0Var = b32Var2.J1;
-        yxb yxbVar3 = b32Var2.a;
+        ayb aybVar3 = b32Var2.a;
         if (b32Var2.H1 != null) {
             iz izVar = b32Var2.f3;
             if (izVar.x) {
@@ -74,7 +74,7 @@ public final class k22 extends mwa {
             wy wyVar = b32Var.b4;
             iz izVar2 = b32Var.f3;
             int measuredWidth = getMeasuredWidth();
-            int u0 = cyb.u0(cyb.rj, yxbVar3);
+            int u0 = eyb.u0(eyb.rj, aybVar3);
             RectF rectF2 = b32Var.q4 ? b32Var.o4 : null;
             RectF rectF3 = wyVar.e;
             int i5 = wyVar.b;
@@ -86,15 +86,15 @@ public final class k22 extends mwa {
                 i2 = u0;
                 i3 = round;
                 i = i5;
-                yxbVar = yxbVar3;
+                aybVar = aybVar3;
                 rectF = rectF3;
             } else {
-                float v = ps9.v(45.0f, izVar2.e, i5);
+                float v = qs9.v(45.0f, izVar2.e, i5);
                 float f4 = round - i5;
                 float f5 = measuredWidth;
                 i = i5;
                 RectF rectF4 = rectF2;
-                yxbVar = yxbVar3;
+                aybVar = aybVar3;
                 rectF = rectF3;
                 i2 = u0;
                 i3 = round;
@@ -116,13 +116,13 @@ public final class k22 extends mwa {
         } else {
             canvas2 = canvas;
             b32Var = b32Var2;
-            yxbVar = yxbVar3;
+            aybVar = aybVar3;
             f = 0.0f;
         }
         super.dispatchDraw(canvas);
         if (rm0Var != null && b32Var.H.w > 0) {
-            lx3 j0 = b32Var.j0();
-            o54 emojiView = (j0 == null || !j0.e) ? null : j0.getEmojiView();
+            mx3 j0 = b32Var.j0();
+            p54 emojiView = (j0 == null || !j0.e) ? null : j0.getEmojiView();
             if (emojiView != null && ((!emojiView.isLaidOut() || emojiView.getHeight() <= 0) && (measuredHeight = (int) (getMeasuredHeight() - b32Var.a0)) < getMeasuredHeight())) {
                 canvas2.save();
                 rm0Var.setBounds(i4, measuredHeight, getMeasuredWidth() - i4, getMeasuredHeight());
@@ -137,13 +137,13 @@ public final class k22 extends mwa {
         }
         int i7 = 0;
         while (i7 < 2) {
-            lx3 lx3Var = i7 == 0 ? b32Var.N1 : b32Var.Y1;
-            o54 emojiView2 = lx3Var != null ? lx3Var.getEmojiView() : null;
+            mx3 mx3Var = i7 == 0 ? b32Var.N1 : b32Var.Y1;
+            p54 emojiView2 = mx3Var != null ? mx3Var.getEmojiView() : null;
             if (emojiView2 == null || emojiView2.getVisibility() != 0 || (max = Math.max(getMeasuredHeight() - i6, (int) emojiView2.getY())) >= getMeasuredHeight()) {
-                yxbVar2 = yxbVar;
+                aybVar2 = aybVar;
             } else {
-                yxbVar2 = yxbVar;
-                int p1 = cyb.p1(bm.S0(i6), cyb.u0(cyb.tf, yxbVar2));
+                aybVar2 = aybVar;
+                int p1 = eyb.p1(bm.S0(i6), eyb.u0(eyb.tf, aybVar2));
                 Paint paint2 = this.a0;
                 paint2.setColor(p1);
                 canvas2.save();
@@ -154,7 +154,7 @@ public final class k22 extends mwa {
             }
             i7++;
             canvas2 = canvas;
-            yxbVar = yxbVar2;
+            aybVar = aybVar2;
         }
     }
 
@@ -162,7 +162,7 @@ public final class k22 extends mwa {
     public final boolean drawChild(Canvas canvas, View view, long j) {
         b32 b32Var = this.b0;
         int i = b32Var.w;
-        bva bvaVar = b32Var.h2;
+        cva cvaVar = b32Var.h2;
         iz izVar = b32Var.f3;
         rm0 rm0Var = b32Var.J1;
         if (view instanceof p22) {
@@ -178,8 +178,8 @@ public final class k22 extends mwa {
             canvas.restore();
             return drawChild;
         }
-        if (view != b32Var.g2 && view != bvaVar) {
-            if (!(view instanceof o54) || rm0Var == null) {
+        if (view != b32Var.g2 && view != cvaVar) {
+            if (!(view instanceof p54) || rm0Var == null) {
                 return super.drawChild(canvas, view, j);
             }
             canvas.save();
@@ -194,7 +194,7 @@ public final class k22 extends mwa {
         if (alpha <= 0.0f) {
             return false;
         }
-        if (alpha >= 1.0f || view == bvaVar) {
+        if (alpha >= 1.0f || view == cvaVar) {
             return super.drawChild(canvas, view, j);
         }
         canvas.save();
@@ -227,7 +227,7 @@ public final class k22 extends mwa {
     /* JADX WARN: Removed duplicated region for block: B:74:0x00eb  */
     /* JADX WARN: Removed duplicated region for block: B:85:0x0106  */
     /* JADX WARN: Removed duplicated region for block: B:92:0x00b4  */
-    @Override // mwa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // nwa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -278,7 +278,7 @@ public final class k22 extends mwa {
                 if (i16 == -1) {
                     i16 = 51;
                 }
-                int i17 = i16 & rv7.w1;
+                int i17 = i16 & sv7.w1;
                 int i18 = i16 & 7;
                 if (i18 == 1) {
                     i5 = ((i12 - measuredWidth) / 2) + layoutParams.leftMargin;

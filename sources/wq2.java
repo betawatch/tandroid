@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class wq2 implements qmc {
+public final /* synthetic */ class wq2 implements smc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ir2 b;
 
@@ -16,7 +16,7 @@ public final /* synthetic */ class wq2 implements qmc {
         this.b = ir2Var;
     }
 
-    @Override // qmc
+    @Override // smc
     public final void a(Object obj, Object obj2) {
         boolean z;
         byte b = this.a;
@@ -31,7 +31,7 @@ public final /* synthetic */ class wq2 implements qmc {
             case 1:
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 if (tL_error != null) {
-                    ct8.v((FrameLayout) ir2Var.b, ir2Var.H0, tL_error, false);
+                    dt8.v((FrameLayout) ir2Var.b, ir2Var.H0, tL_error, false);
                     break;
                 }
                 break;
@@ -52,7 +52,7 @@ public final /* synthetic */ class wq2 implements qmc {
                         }
                     }
                 } else {
-                    ct8.v((FrameLayout) ir2Var.b, ir2Var.H0, tL_error2, false);
+                    dt8.v((FrameLayout) ir2Var.b, ir2Var.H0, tL_error2, false);
                     break;
                 }
                 break;
@@ -63,29 +63,29 @@ public final /* synthetic */ class wq2 implements qmc {
             case 4:
                 ArrayList arrayList2 = (ArrayList) obj;
                 int i3 = ir2.L1;
-                arrayList2.add(gic.G(99, Math.min(bm.M(176.0f) + bm.m, (int) (bm.q.y * 0.25f))));
-                arrayList2.add(gic.G(0, bm.M(56.0f)));
-                String M0 = hi6.M0(2131751808, null);
-                gic gicVar = new gic(39);
-                gicVar.d = 101;
-                gicVar.m = M0;
-                gicVar.A = 0;
-                gicVar.N(ir2Var.m1);
-                arrayList2.add(gicVar);
-                arrayList2.add(gic.D(2, hi6.M0(2131751807, null)));
+                arrayList2.add(iic.G(99, Math.min(bm.M(176.0f) + bm.m, (int) (bm.q.y * 0.25f))));
+                arrayList2.add(iic.G(0, bm.M(56.0f)));
+                String M0 = ii6.M0(2131751808, null);
+                iic iicVar = new iic(39);
+                iicVar.d = 101;
+                iicVar.m = M0;
+                iicVar.A = 0;
+                iicVar.N(ir2Var.m1);
+                arrayList2.add(iicVar);
+                arrayList2.add(iic.D(2, ii6.M0(2131751807, null)));
                 qr2 qr2Var = ir2Var.C1;
                 if (qr2Var.n && qr2Var.l == 1 && qr2Var.j.size() == 1) {
-                    arrayList2.add(gic.u(3, hi6.M0(2131751863, null)));
+                    arrayList2.add(iic.u(3, ii6.M0(2131751863, null)));
                     qr2Var.c(arrayList2);
-                    arrayList2.add(gic.G(5, bm.M(14.33f)));
+                    arrayList2.add(iic.G(5, bm.M(14.33f)));
                 } else {
                     int i4 = qr2Var.l;
                     if (i4 > 0) {
                         int i5 = qr2Var.p;
-                        String M02 = i4 == i5 ? hi6.M0(2131751854, null) : hi6.G(i4, "CommunityPendingRequestsRow", new Object[0]);
+                        String M02 = i4 == i5 ? ii6.M0(2131751854, null) : ii6.G(i4, "CommunityPendingRequestsRow", new Object[0]);
                         String num = i5 > 0 ? Integer.toString(i5) : null;
                         int i6 = uq2.b;
-                        gic M = gic.M(uq2.class);
+                        iic M = iic.M(uq2.class);
                         M.d = 100;
                         M.k = R.drawable.filled_requests_24;
                         M.m = M02;
@@ -93,10 +93,10 @@ public final /* synthetic */ class wq2 implements qmc {
                         M.C = -66560164762966547L;
                         M.r = true;
                         arrayList2.add(M);
-                        arrayList2.add(gic.G(5, bm.M(14.33f)));
+                        arrayList2.add(iic.G(5, bm.M(14.33f)));
                     }
                 }
-                zha v = lj7.s1(ir2Var.a).v(ir2Var.k1);
+                aia v = mj7.s1(ir2Var.a).v(ir2Var.k1);
                 ArrayList arrayList3 = (ArrayList) v.e;
                 ArrayList arrayList4 = (ArrayList) v.d;
                 ArrayList arrayList5 = (ArrayList) v.c;
@@ -104,27 +104,27 @@ public final /* synthetic */ class wq2 implements qmc {
                 if (arrayList6.isEmpty()) {
                     z = false;
                 } else {
-                    arrayList2.add(gic.u(21, hi6.M0(2131751837, null)));
+                    arrayList2.add(iic.u(21, ii6.M0(2131751837, null)));
                     int size = arrayList6.size();
                     int i7 = 0;
                     while (i7 < size) {
                         Object obj3 = arrayList6.get(i7);
                         i7++;
-                        arrayList2.add(mr2.i((pi7) obj3, ir2Var));
+                        arrayList2.add(mr2.i((qi7) obj3, ir2Var));
                     }
                     z = true;
                 }
                 if (!arrayList5.isEmpty()) {
                     if (z) {
-                        arrayList2.add(gic.G(22, bm.M(12.0f)));
+                        arrayList2.add(iic.G(22, bm.M(12.0f)));
                     }
-                    arrayList2.add(gic.u(23, hi6.M0(2131751834, null)));
+                    arrayList2.add(iic.u(23, ii6.M0(2131751834, null)));
                     int size2 = arrayList5.size();
                     int i8 = 0;
                     while (i8 < size2) {
                         Object obj4 = arrayList5.get(i8);
                         i8++;
-                        arrayList2.add(mr2.i((pi7) obj4, ir2Var));
+                        arrayList2.add(mr2.i((qi7) obj4, ir2Var));
                     }
                     z = true;
                 }
@@ -132,27 +132,27 @@ public final /* synthetic */ class wq2 implements qmc {
                     z2 = z;
                 } else {
                     if (z) {
-                        arrayList2.add(gic.G(24, bm.M(12.0f)));
+                        arrayList2.add(iic.G(24, bm.M(12.0f)));
                     }
-                    arrayList2.add(gic.u(25, hi6.M0(2131751835, null)));
+                    arrayList2.add(iic.u(25, ii6.M0(2131751835, null)));
                     int size3 = arrayList4.size();
                     int i9 = 0;
                     while (i9 < size3) {
                         Object obj5 = arrayList4.get(i9);
                         i9++;
-                        arrayList2.add(mr2.i((pi7) obj5, ir2Var));
+                        arrayList2.add(mr2.i((qi7) obj5, ir2Var));
                     }
                 }
                 if (!arrayList3.isEmpty()) {
                     if (z2) {
-                        arrayList2.add(gic.G(26, bm.M(12.0f)));
+                        arrayList2.add(iic.G(26, bm.M(12.0f)));
                     }
-                    arrayList2.add(gic.u(27, hi6.M0(2131751832, null)));
+                    arrayList2.add(iic.u(27, ii6.M0(2131751832, null)));
                     int size4 = arrayList3.size();
                     while (i < size4) {
                         Object obj6 = arrayList3.get(i);
                         i++;
-                        arrayList2.add(mr2.i((pi7) obj6, ir2Var));
+                        arrayList2.add(mr2.i((qi7) obj6, ir2Var));
                     }
                     break;
                 }
@@ -161,15 +161,15 @@ public final /* synthetic */ class wq2 implements qmc {
                 ArrayList arrayList7 = (ArrayList) obj;
                 int i10 = ir2.L1;
                 qr2 qr2Var2 = ir2Var.C1;
-                arrayList7.add(gic.G(99, (int) (bm.q.y * 0.35f)));
-                arrayList7.add(gic.G(0, bm.M(48.0f)));
+                arrayList7.add(iic.G(99, (int) (bm.q.y * 0.35f)));
+                arrayList7.add(iic.G(0, bm.M(48.0f)));
                 if (bf2.w(2, ir2Var.l1)) {
-                    arrayList7.add(gic.D(1, bm.G2(bm.Q2(hi6.M0(2131751853, null), -1, 0, new yq2(ir2Var, b2), null), true)));
+                    arrayList7.add(iic.D(1, bm.G2(bm.Q2(ii6.M0(2131751853, null), -1, 0, new yq2(ir2Var, b2), null), true)));
                 } else {
-                    arrayList7.add(gic.D(1, hi6.M0(2131751852, null)));
+                    arrayList7.add(iic.D(1, ii6.M0(2131751852, null)));
                 }
-                arrayList7.add(gic.j(2, ir2Var.B1));
-                arrayList7.add(gic.u(3, hi6.G(qr2Var2.l, "CommunityPendingRequestsSuggestedHeader", new Object[0])));
+                arrayList7.add(iic.j(2, ir2Var.B1));
+                arrayList7.add(iic.u(3, ii6.G(qr2Var2.l, "CommunityPendingRequestsSuggestedHeader", new Object[0])));
                 qr2Var2.c(arrayList7);
                 break;
         }

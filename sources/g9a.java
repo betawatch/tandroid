@@ -1,36 +1,70 @@
 // default package
 
-import android.graphics.Outline;
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class g9a extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final /* synthetic */ Integer b;
-    public final /* synthetic */ maa c;
+public final class g9a extends FrameLayout {
+    private final Path a;
+    public final Paint b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ ayb e;
+    public final /* synthetic */ Integer f;
+    public final /* synthetic */ naa h;
 
-    public g9a(maa maaVar, Integer num) {
-        this.c = maaVar;
-        this.b = num;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g9a(naa naaVar, Context context, boolean z, boolean z2, ayb aybVar, Integer num) {
+        super(context);
+        this.h = naaVar;
+        this.c = z;
+        this.d = z2;
+        this.e = aybVar;
+        this.f = num;
+        this.a = new Path();
+        this.b = new Paint(1);
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        maa maaVar = this.c;
-        byte b = maaVar.e1;
-        float width = (this.b == null ? view.getWidth() / 2.0f : r2.intValue()) + bm.M(20.0f);
-        float width2 = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
-        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
-        boolean m = maaVar.m();
-        Rect rect = this.a;
-        if (m) {
-            rect.set((int) ((width - (maaVar.b1 * width)) + view.getPaddingLeft()), (int) io4.z(1.0f, maaVar.c1, bm.M(b), io4.z(1.0f, maaVar.c1, height, view.getPaddingTop())), (int) (((width2 - width) * maaVar.b1) + view.getPaddingLeft() + width), (int) io4.z(1.0f, maaVar.c1, bm.M(b), view.getPaddingTop() + height));
-        } else {
-            rect.set((int) ((width - (maaVar.b1 * width)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width2 - width) * maaVar.b1) + view.getPaddingLeft() + width), (int) ((height * maaVar.c1) + view.getPaddingTop()));
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        RectF rectF;
+        naa naaVar = this.h;
+        if (!naaVar.R0) {
+            super.dispatchDraw(canvas);
+            return;
         }
-        outline.setRoundRect(rect, bm.M(12.0f));
+        if (!this.c) {
+            super.dispatchDraw(canvas);
+            return;
+        }
+        canvas.save();
+        boolean z = this.d;
+        Paint paint = this.b;
+        if (z) {
+            eyb.m(paint);
+        }
+        paint.setColor(eyb.u0(eyb.A8, this.e));
+        paint.setAlpha((int) (getAlpha() * 255.0f));
+        float width = (this.f == null ? getWidth() / 2.0f : r1.intValue()) + bm.M(20.0f);
+        float width2 = (getWidth() - getPaddingLeft()) - getPaddingRight();
+        float height = (getHeight() - getPaddingBottom()) - getPaddingTop();
+        if (naaVar.m()) {
+            rectF = bm.P;
+            rectF.set((width - (naaVar.b1 * width)) + getPaddingLeft(), jo4.z(1.0f, naaVar.c1, height, getPaddingTop()), ((width2 - width) * naaVar.b1) + getPaddingLeft() + width, getPaddingTop() + height);
+        } else {
+            rectF = bm.P;
+            rectF.set((width - (naaVar.b1 * width)) + getPaddingLeft(), getPaddingTop(), ((width2 - width) * naaVar.b1) + getPaddingLeft() + width, (height * naaVar.c1) + getPaddingTop());
+        }
+        this.a.rewind();
+        this.a.addRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), Path.Direction.CW);
+        canvas.drawPath(this.a, paint);
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 }

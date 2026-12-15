@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class li0 implements le6 {
-    public final le6 a;
+public final class li0 implements me6 {
+    public final me6 a;
     public byte b = 0;
     public int c = -1;
     public int d = -1;
 
-    public li0(le6 le6Var) {
-        this.a = le6Var;
+    public li0(me6 me6Var) {
+        this.a = me6Var;
     }
 
     public final void a() {
@@ -17,18 +17,18 @@ public final class li0 implements le6 {
         if (b == 0) {
             return;
         }
-        le6 le6Var = this.a;
+        me6 me6Var = this.a;
         if (b == 1) {
-            le6Var.q0(this.c, this.d);
+            me6Var.q0(this.c, this.d);
         } else if (b == 2) {
-            le6Var.l1(this.c, this.d);
+            me6Var.l1(this.c, this.d);
         } else if (b == 3) {
-            le6Var.e2(this.c, this.d);
+            me6Var.e2(this.c, this.d);
         }
         this.b = (byte) 0;
     }
 
-    @Override // le6
+    @Override // me6
     public final void e2(int i, int i2) {
         int i3;
         int i4;
@@ -44,7 +44,7 @@ public final class li0 implements le6 {
         }
     }
 
-    @Override // le6
+    @Override // me6
     public final void l1(int i, int i2) {
         int i3;
         if (this.b == 2 && (i3 = this.c) >= i && i3 <= i + i2) {
@@ -58,7 +58,7 @@ public final class li0 implements le6 {
         }
     }
 
-    @Override // le6
+    @Override // me6
     public final void q0(int i, int i2) {
         int i3;
         if (this.b == 1 && i >= (i3 = this.c)) {
@@ -75,7 +75,7 @@ public final class li0 implements le6 {
         this.b = (byte) 1;
     }
 
-    @Override // le6
+    @Override // me6
     public final void z(int i, int i2) {
         a();
         this.a.z(i, i2);

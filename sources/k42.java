@@ -6,9 +6,9 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class k42 extends cg9 {
+public final class k42 extends dg9 {
     public final Context c;
     public ArrayList d = new ArrayList();
     public ArrayList e = new ArrayList();
@@ -21,9 +21,9 @@ public final class k42 extends cg9 {
         this.c = context;
     }
 
-    @Override // cg9
-    public final boolean D(eh9 eh9Var) {
-        return eh9Var.f == 0;
+    @Override // dg9
+    public final boolean D(fh9 fh9Var) {
+        return fh9Var.f == 0;
     }
 
     public final Object E(int i) {
@@ -34,12 +34,12 @@ public final class k42 extends cg9 {
         return this.d.get(i2);
     }
 
-    @Override // ig9
+    @Override // jg9
     public final int b() {
         return this.d.size() + 2;
     }
 
-    @Override // ig9
+    @Override // jg9
     public final int d(int i) {
         if (i == 0) {
             return 1;
@@ -47,17 +47,17 @@ public final class k42 extends cg9 {
         return i == b() - 1 ? 2 : 0;
     }
 
-    @Override // ig9
+    @Override // jg9
     public final void f() {
         super.f();
         this.n.g0();
     }
 
-    @Override // ig9
-    public final void t(eh9 eh9Var, int i) {
+    @Override // jg9
+    public final void t(fh9 fh9Var, int i) {
         TLRPC.User user;
-        if (eh9Var.f == 0) {
-            n42 n42Var = (n42) eh9Var.a;
+        if (fh9Var.f == 0) {
+            n42 n42Var = (n42) fh9Var.a;
             boolean z = i != b() + (-2);
             Object E = E(i);
             if (E instanceof yx2) {
@@ -83,8 +83,8 @@ public final class k42 extends cg9 {
         }
     }
 
-    @Override // ig9
-    public final eh9 x(ViewGroup viewGroup, int i) {
+    @Override // jg9
+    public final fh9 x(ViewGroup viewGroup, int i) {
         View n42Var;
         Context context = this.c;
         if (i == 0) {
@@ -94,9 +94,9 @@ public final class k42 extends cg9 {
             n42Var.setTag(-33024);
         } else {
             n42Var = new View(context);
-            n42Var.setLayoutParams(new qg9(-1, bm.M(56.0f)));
+            n42Var.setLayoutParams(new rg9(-1, bm.M(56.0f)));
             n42Var.setTag(-33024);
         }
-        return new nf9(n42Var);
+        return new of9(n42Var);
     }
 }

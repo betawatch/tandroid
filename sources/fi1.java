@@ -14,12 +14,12 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class fi1 extends FrameLayout {
     public int E;
     public final di1 F;
-    public final dg9 G;
+    public final eg9 G;
     public boolean H;
     public final LinearLayout I;
     public final TLRPC.Chat J;
@@ -31,9 +31,9 @@ public final class fi1 extends FrameLayout {
     public int P;
     public final long a;
     public final int b;
-    public final sbb c;
+    public final tbb c;
     public TL_stories.TL_premium_boostsStatus d;
-    public final yxb e;
+    public final ayb e;
     public ScrollSlidingTextTabStrip f;
     public final ArrayList h;
     public final ArrayList n;
@@ -43,9 +43,9 @@ public final class fi1 extends FrameLayout {
     public int x;
     public final ArrayList y;
 
-    public fi1(sbb sbbVar, long j, yxb yxbVar) {
-        super(sbbVar.getParentActivity());
-        int i = dlc.t0;
+    public fi1(tbb tbbVar, long j, ayb aybVar) {
+        super(tbbVar.getParentActivity());
+        int i = glc.t0;
         this.b = i;
         this.h = new ArrayList();
         this.n = new ArrayList();
@@ -57,56 +57,56 @@ public final class fi1 extends FrameLayout {
         this.L = "";
         this.M = (byte) 5;
         this.N = (byte) 5;
-        this.c = sbbVar;
-        Activity parentActivity = sbbVar.getParentActivity();
-        this.e = yxbVar;
+        this.c = tbbVar;
+        Activity parentActivity = tbbVar.getParentActivity();
+        this.e = aybVar;
         this.a = j;
-        this.J = lj7.s1(i).M0(Long.valueOf(-j));
-        dg9 dg9Var = new dg9(parentActivity, null);
-        this.G = dg9Var;
-        dg9Var.setSections(true);
-        dg9Var.setCaptureSectionsDecoratorAllowed(true);
-        dg9Var.setLayoutManager(new nb6());
+        this.J = mj7.s1(i).M0(Long.valueOf(-j));
+        eg9 eg9Var = new eg9(parentActivity, null);
+        this.G = eg9Var;
+        eg9Var.setSections(true);
+        eg9Var.setCaptureSectionsDecoratorAllowed(true);
+        eg9Var.setLayoutManager(new ob6());
         ve3 ve3Var = new ve3();
         ve3Var.m = false;
         ve3Var.C = false;
-        dg9Var.setItemAnimator(ve3Var);
-        dg9Var.setClipToPadding(false);
-        dg9Var.setOnItemClickListener(new bi1(this, parentActivity, j, yxbVar, sbbVar));
-        addView(dg9Var);
-        lj7.s1(i).G0().a(j, new ah2(this, (byte) 14));
-        dg9Var.setAdapter(di1Var);
+        eg9Var.setItemAnimator(ve3Var);
+        eg9Var.setClipToPadding(false);
+        eg9Var.setOnItemClickListener(new bi1(this, parentActivity, j, aybVar, tbbVar));
+        addView(eg9Var);
+        mj7.s1(i).G0().a(j, new ah2(this, (byte) 14));
+        eg9Var.setAdapter(di1Var);
         d(false);
         Context context = getContext();
         LinearLayout linearLayout = new LinearLayout(context);
         this.I = linearLayout;
         linearLayout.setOrientation(1);
-        gb9 gb9Var = new gb9(context);
-        gb9Var.setAutoRepeat(true);
-        gb9Var.f(R.raw.statistic_preload, rv7.E1, rv7.E1, null);
-        gb9Var.d();
+        hb9 hb9Var = new hb9(context);
+        hb9Var.setAutoRepeat(true);
+        hb9Var.f(R.raw.statistic_preload, sv7.E1, sv7.E1, null);
+        hb9Var.d();
         TextView textView = new TextView(context);
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(bm.o());
-        int i2 = cyb.xj;
-        ezb.X(textView, i2, null);
+        int i2 = eyb.xj;
+        gzb.X(textView, i2, null);
         textView.setTag(Integer.valueOf(i2));
-        textView.setText(hi6.M0(2131748495, null));
+        textView.setText(ii6.M0(2131748495, null));
         textView.setGravity(1);
         TextView textView2 = new TextView(context);
         textView2.setTextSize(1, 15.0f);
-        int i3 = cyb.yj;
-        ezb.X(textView2, i3, null);
+        int i3 = eyb.yj;
+        gzb.X(textView2, i3, null);
         textView2.setTag(Integer.valueOf(i3));
-        textView2.setText(hi6.M0(2131748494, null));
+        textView2.setText(ii6.M0(2131748494, null));
         textView2.setGravity(1);
-        this.I.addView(gb9Var, h3f.t(rv7.E1, rv7.E1, 1, 0, 0, 0, 20));
-        this.I.addView(textView, h3f.t(-2, -2, 1, 0, 0, 0, 10));
-        this.I.addView(textView2, h3f.r(-2, -2, 1));
-        addView(this.I, h3f.d(rv7.O3, -2.0f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
+        this.I.addView(hb9Var, j3f.t(sv7.E1, sv7.E1, 1, 0, 0, 0, 20));
+        this.I.addView(textView, j3f.t(-2, -2, 1, 0, 0, 0, 10));
+        this.I.addView(textView2, j3f.r(-2, -2, 1));
+        addView(this.I, j3f.d(sv7.O3, -2.0f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
         this.I.setAlpha(0.0f);
         this.I.animate().alpha(1.0f).setDuration(200L).setStartDelay(500L).start();
-        d7b.v(i, false).s();
+        e7b.v(i, false).s();
     }
 
     public final void a(CountDownLatch countDownLatch, ci1 ci1Var) {
@@ -114,7 +114,7 @@ public final class fi1 extends FrameLayout {
         tL_premium_getBoostsList.limit = this.N;
         tL_premium_getBoostsList.offset = this.K;
         int i = this.b;
-        tL_premium_getBoostsList.peer = lj7.s1(i).j1(this.a);
+        tL_premium_getBoostsList.peer = mj7.s1(i).j1(this.a);
         ConnectionsManager.getInstance(i).sendRequest(tL_premium_getBoostsList, new oo0((Object) this, (Object) countDownLatch, (Object) ci1Var, (byte) 13), 2);
     }
 
@@ -124,7 +124,7 @@ public final class fi1 extends FrameLayout {
         tL_premium_getBoostsList.gifts = true;
         tL_premium_getBoostsList.offset = this.L;
         int i = this.b;
-        tL_premium_getBoostsList.peer = lj7.s1(i).j1(this.a);
+        tL_premium_getBoostsList.peer = mj7.s1(i).j1(this.a);
         ConnectionsManager.getInstance(i).sendRequest(tL_premium_getBoostsList, new oo0((Object) this, (Object) countDownLatch, (Object) ci1Var, (byte) 12), 2);
     }
 
@@ -148,11 +148,11 @@ public final class fi1 extends FrameLayout {
         this.y.clear();
         if (this.d != null) {
             this.y.add(new ei1(4, false));
-            this.y.add(new ei1(1, hi6.M0(2131744455, null)));
+            this.y.add(new ei1(1, ii6.M0(2131744455, null)));
             this.y.add(new ei1(0, false));
             this.y.add(new ei1(2, false));
             if (this.d.prepaid_giveaways.size() > 0) {
-                this.y.add(new ei1(12, hi6.M0(2131753311, null)));
+                this.y.add(new ei1(12, ii6.M0(2131753311, null)));
                 int i = 0;
                 while (i < this.d.prepaid_giveaways.size()) {
                     TL_stories.PrepaidGiveaway prepaidGiveaway = this.d.prepaid_giveaways.get(i);
@@ -164,9 +164,9 @@ public final class fi1 extends FrameLayout {
                     arrayList2.add(ei1Var);
                     i++;
                 }
-                this.y.add(new ei1(6, hi6.M0(2131753273, null)));
+                this.y.add(new ei1(6, ii6.M0(2131753273, null)));
             }
-            this.y.add(new ei1(13, hi6.M0(2131753593, null)));
+            this.y.add(new ei1(13, ii6.M0(2131753593, null)));
             if (this.E == 0) {
                 if (this.h.isEmpty()) {
                     this.y.add(new ei1(8, false));
@@ -184,7 +184,7 @@ public final class fi1 extends FrameLayout {
                     } else {
                         arrayList3.add(new ei1(7, false));
                     }
-                    this.y.add(new ei1(6, hi6.M0(bf2.V(this.J) ? 2131753592 : 2131753591, null)));
+                    this.y.add(new ei1(6, ii6.M0(bf2.V(this.J) ? 2131753592 : 2131753591, null)));
                 }
             } else if (this.n.isEmpty()) {
                 this.y.add(new ei1(8, false));
@@ -202,14 +202,14 @@ public final class fi1 extends FrameLayout {
                 } else {
                     arrayList4.add(new ei1(7, false));
                 }
-                this.y.add(new ei1(6, hi6.M0(bf2.V(this.J) ? 2131753592 : 2131753591, null)));
+                this.y.add(new ei1(6, ii6.M0(bf2.V(this.J) ? 2131753592 : 2131753591, null)));
             }
-            this.y.add(new ei1(1, hi6.M0(2131748632, null)));
+            this.y.add(new ei1(1, ii6.M0(2131748632, null)));
             this.y.add(new ei1(3, this.d.boost_url));
-            if (lj7.s1(this.b).n4.X1.f && bf2.N(this.J)) {
-                this.y.add(new ei1(6, hi6.M0(bf2.V(this.J) ? 2131753256 : 2131753255, null)));
+            if (mj7.s1(this.b).n4.X1.f && bf2.N(this.J)) {
+                this.y.add(new ei1(6, ii6.M0(bf2.V(this.J) ? 2131753256 : 2131753255, null)));
                 this.y.add(new ei1(10, true));
-                this.y.add(new ei1(6, hi6.M0(bf2.V(this.J) ? 2131753490 : 2131753489, null)));
+                this.y.add(new ei1(6, ii6.M0(bf2.V(this.J) ? 2131753490 : 2131753489, null)));
             }
         }
         di1 di1Var = this.F;

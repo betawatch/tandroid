@@ -3,9 +3,9 @@
 import android.content.Context;
 import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class oj1 extends gb9 {
+public final class oj1 extends hb9 {
     public final /* synthetic */ byte r;
     public final /* synthetic */ Object s;
 
@@ -31,15 +31,15 @@ public final class oj1 extends gb9 {
                 break;
             case 2:
                 super.invalidate();
-                ((zf5) obj).invalidate();
+                ((ag5) obj).invalidate();
                 break;
             case 3:
                 super.invalidate();
-                ((gj5) obj).e.invalidate();
+                ((hj5) obj).e.invalidate();
                 break;
             case 4:
                 super.invalidate();
-                ((xm6) obj).h.invalidate();
+                ((ym6) obj).h.invalidate();
                 break;
         }
     }
@@ -50,10 +50,10 @@ public final class oj1 extends gb9 {
             case 1:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 if (!((vg2) this.s).C1) {
-                    accessibilityNodeInfo.setText(hi6.M0(2131754745, null));
+                    accessibilityNodeInfo.setText(ii6.M0(2131754745, null));
                     break;
                 } else {
-                    accessibilityNodeInfo.setText(hi6.M0(2131754746, null));
+                    accessibilityNodeInfo.setText(ii6.M0(2131754746, null));
                     break;
                 }
             default:
@@ -78,11 +78,11 @@ public final class oj1 extends gb9 {
                 break;
             case 3:
                 super.invalidate(i, i2, i3, i4);
-                ((gj5) obj).e.invalidate();
+                ((hj5) obj).e.invalidate();
                 break;
             case 4:
                 super.invalidate(i, i2, i3, i4);
-                ((xm6) obj).h.invalidate();
+                ((ym6) obj).h.invalidate();
                 break;
         }
     }

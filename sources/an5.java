@@ -1,39 +1,29 @@
 // default package
 
-import android.os.SystemClock;
 import java.util.List;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class an5 extends fi0 {
-    public int h;
+public final class an5 extends ai0 {
+    public final List d;
+    public final long e;
 
-    @Override // ca4
-    public final void b(long j, long j2, long j3, List list, ys6[] ys6VarArr) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (a(this.h, elapsedRealtime)) {
-            for (int i = this.b - 1; i >= 0; i--) {
-                if (!a(i, elapsedRealtime)) {
-                    this.h = i;
-                    return;
-                }
-            }
-            prb.a();
-        }
+    public an5(long j, List list) {
+        super(0L, list.size() - 1);
+        this.e = j;
+        this.d = list;
     }
 
-    @Override // ca4
-    public final int d() {
-        return this.h;
+    @Override // zs6
+    public final long a() {
+        b();
+        return this.e + ((nn5) this.d.get((int) this.c)).e;
     }
 
-    @Override // ca4
-    public final int o() {
-        return 0;
-    }
-
-    @Override // ca4
-    public final Object r() {
-        return null;
+    @Override // zs6
+    public final long d() {
+        b();
+        nn5 nn5Var = (nn5) this.d.get((int) this.c);
+        return this.e + nn5Var.e + nn5Var.c;
     }
 }

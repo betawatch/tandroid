@@ -3,23 +3,23 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ai2 implements vi5 {
-    public final /* synthetic */ bj5 a;
+public final class ai2 implements wi5 {
+    public final /* synthetic */ cj5 a;
     public final /* synthetic */ ji2 b;
 
-    public ai2(ji2 ji2Var, bj5 bj5Var) {
+    public ai2(ji2 ji2Var, cj5 cj5Var) {
         this.b = ji2Var;
-        this.a = bj5Var;
+        this.a = cj5Var;
     }
 
-    @Override // vi5
+    @Override // wi5
     public final void e(TLRPC.User user) {
         this.b.y0(user.id, null, null, null, "", true, 0, false);
     }
 
-    @Override // vi5
+    @Override // wi5
     public final void f(int i, ArrayList arrayList) {
         if (this.a.getParentActivity() == null) {
             return;

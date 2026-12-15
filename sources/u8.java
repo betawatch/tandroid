@@ -17,7 +17,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class u8 extends d6 {
     public final /* synthetic */ byte a;
@@ -30,10 +30,10 @@ public final class u8 extends d6 {
 
     @Override // d6
     public final void b(int i) {
-        ab7 ab7Var;
-        bva bvaVar;
-        bva bvaVar2;
-        bva bvaVar3;
+        bb7 bb7Var;
+        cva cvaVar;
+        cva cvaVar2;
+        cva cvaVar3;
         byte b = this.a;
         byte b2 = 0;
         byte b3 = 1;
@@ -68,7 +68,7 @@ public final class u8 extends d6 {
                 }
             case 4:
                 if (i == -1) {
-                    ((iy9) obj).finishFragment();
+                    ((jy9) obj).finishFragment();
                     break;
                 }
                 break;
@@ -91,12 +91,12 @@ public final class u8 extends d6 {
                         break;
                     } else {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(xc0Var.getParentActivity());
-                        String M0 = hi6.M0(2131746920, null);
+                        String M0 = ii6.M0(2131746920, null);
                         de deVar = alertDialog$Builder.a;
                         deVar.U = M0;
-                        deVar.S = hi6.M0(2131751364, null);
-                        alertDialog$Builder.j(hi6.M0(2131747222, null), new ic0(xc0Var, b3));
-                        alertDialog$Builder.g(hi6.M0(2131752564, null), null);
+                        deVar.S = ii6.M0(2131751364, null);
+                        alertDialog$Builder.j(ii6.M0(2131747222, null), new ic0(xc0Var, b3));
+                        alertDialog$Builder.g(ii6.M0(2131752564, null), null);
                         xc0Var.showDialog(deVar);
                         deVar.i();
                         break;
@@ -137,15 +137,15 @@ public final class u8 extends d6 {
                                 if (i2 < size) {
                                     Object obj2 = arrayList2.get(i2);
                                     i2++;
-                                    ab7Var = (ab7) obj2;
-                                    if (ab7Var == null || ab7Var.f1() != intValue) {
+                                    bb7Var = (bb7) obj2;
+                                    if (bb7Var == null || bb7Var.f1() != intValue) {
                                     }
                                 } else {
-                                    ab7Var = null;
+                                    bb7Var = null;
                                 }
                             }
                             gb gbVar = mn0Var.f;
-                            if (gbVar != null && ab7Var == null) {
+                            if (gbVar != null && bb7Var == null) {
                                 ArrayList arrayList3 = gbVar.a;
                                 int size2 = arrayList3.size();
                                 int i3 = 0;
@@ -153,33 +153,33 @@ public final class u8 extends d6 {
                                     if (i3 < size2) {
                                         Object obj3 = arrayList3.get(i3);
                                         i3++;
-                                        ab7 ab7Var2 = (ab7) obj3;
-                                        if (ab7Var2 != null && ab7Var2.f1() == intValue) {
-                                            ab7Var = ab7Var2;
+                                        bb7 bb7Var2 = (bb7) obj3;
+                                        if (bb7Var2 != null && bb7Var2.f1() == intValue) {
+                                            bb7Var = bb7Var2;
                                         }
                                     }
                                 }
                             }
-                            if (ab7Var != null) {
-                                arrayList.add(ab7Var);
-                                hashSet2.add(Integer.valueOf(ab7Var.f1()));
-                                hashSet.add(ib.a(ab7Var));
+                            if (bb7Var != null) {
+                                arrayList.add(bb7Var);
+                                hashSet2.add(Integer.valueOf(bb7Var.f1()));
+                                hashSet.add(ib.a(bb7Var));
                             }
                         }
                         AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, mn0Var.getResourceProvider(), mn0Var.getParentActivity());
-                        String G = hi6.G(hashSet2.size(), "DeleteOptionsTitle", new Object[0]);
+                        String G = ii6.G(hashSet2.size(), "DeleteOptionsTitle", new Object[0]);
                         de deVar2 = alertDialog$Builder2.a;
                         deVar2.S = G;
-                        deVar2.U = hi6.N0(hashSet2.size() == 1 ? "AreYouSureUnsaveSingleMessage" : "AreYouSureUnsaveFewMessages");
-                        alertDialog$Builder2.j(hi6.M0(2131751557, null), new o(mn0Var, hashSet2, (byte) 18));
-                        alertDialog$Builder2.g(hi6.M0(2131752564, null), null);
+                        deVar2.U = ii6.N0(hashSet2.size() == 1 ? "AreYouSureUnsaveSingleMessage" : "AreYouSureUnsaveFewMessages");
+                        alertDialog$Builder2.j(ii6.M0(2131751557, null), new o(mn0Var, hashSet2, (byte) 18));
+                        alertDialog$Builder2.g(ii6.M0(2131752564, null), null);
                         alertDialog$Builder2.c(-1);
                         alertDialog$Builder2.o();
                         break;
                     }
                 } else {
-                    bvaVar = ((e) mn0Var).simpleActionBar;
-                    if (!bvaVar.M()) {
+                    cvaVar = ((e) mn0Var).simpleActionBar;
+                    if (!cvaVar.M()) {
                         mn0Var.finishFragment();
                         break;
                     } else {
@@ -245,8 +245,8 @@ public final class u8 extends d6 {
                         break;
                     }
                 } else {
-                    bvaVar2 = ((e) l81Var).simpleActionBar;
-                    if (!bvaVar2.M()) {
+                    cvaVar2 = ((e) l81Var).simpleActionBar;
+                    if (!cvaVar2.M()) {
                         l81Var.finishFragment();
                         break;
                     } else {
@@ -286,7 +286,7 @@ public final class u8 extends d6 {
                         if (i != 3) {
                             if (i == 4) {
                                 wa1Var.m0(false);
-                                e41 J = (wa1Var.s ? m41.Y() : m41.b0(wa1Var)).J(R.raw.contact_check, bm.V2(hi6.M0(2131749180, null)), hi6.M0(2131743443, null), 5000, true, new ct0(this, (byte) 17));
+                                e41 J = (wa1Var.s ? m41.Y() : m41.b0(wa1Var)).J(R.raw.contact_check, bm.V2(ii6.M0(2131749180, null)), ii6.M0(2131743443, null), 5000, true, new ct0(this, (byte) 17));
                                 J.j = 5000;
                                 J.j();
                                 break;
@@ -300,8 +300,8 @@ public final class u8 extends d6 {
                         break;
                     }
                 } else {
-                    bvaVar3 = ((e) wa1Var).simpleActionBar;
-                    if (!bvaVar3.M()) {
+                    cvaVar3 = ((e) wa1Var).simpleActionBar;
+                    if (!cvaVar3.M()) {
                         wa1Var.finishFragment();
                         break;
                     } else {
@@ -378,7 +378,7 @@ public final class u8 extends d6 {
                         ofFloat.addUpdateListener(new ti1(ij1Var, b2));
                         ij1Var.p0.addListener(new o91((Object) ij1Var, (byte) 6));
                         ij1Var.p0.setDuration(400L);
-                        ij1Var.p0.setInterpolator(dw3.e);
+                        ij1Var.p0.setInterpolator(ew3.e);
                         ij1Var.p0.start();
                         frameLayout.addView(ij1Var.n0, new ViewGroup.LayoutParams(-1, -1));
                         bm.f3(new ni1(ij1Var, b3));

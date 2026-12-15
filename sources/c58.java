@@ -1,21 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class c58 extends d46 {
-    public final /* synthetic */ ykb m;
+public final class c58 extends t38 {
+    private Path p3;
+    public final /* synthetic */ blb q3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c58(ykb ykbVar, tlb tlbVar, l85 l85Var) {
-        super(tlbVar, false, l85Var);
-        this.m = ykbVar;
+    public c58(blb blbVar, Context context) {
+        super(context);
+        this.q3 = blbVar;
+        this.p3 = new Path();
     }
 
-    @Override // d46
-    public final void b(boolean z) {
-        super.b(z);
-        if (z) {
-            this.m.J0(false);
-        }
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void draw(Canvas canvas) {
+        ViewGroup barView;
+        barView = this.q3.getBarView();
+        RectF rectF = bm.P;
+        rectF.set(bm.X1(r0.e1, barView.getLeft() - getLeft(), 0), bm.X1(r0.e1, barView.getTop() - getTop(), 0), bm.X1(r0.e1, barView.getRight() - getLeft(), getWidth()), bm.X1(r0.e1, barView.getBottom() - getTop(), getHeight()));
+        this.p3.rewind();
+        this.p3.addRoundRect(rectF, bm.M(32.0f), bm.M(32.0f), Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.p3);
+        super.draw(canvas);
+        canvas.restore();
     }
 }

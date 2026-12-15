@@ -4,7 +4,7 @@ import java.util.AbstractSet;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class lt extends AbstractSet {
     public final /* synthetic */ byte a;
@@ -23,7 +23,7 @@ public final class lt extends AbstractSet {
                 if (contains(entry)) {
                     return false;
                 }
-                ((dxa) this.b).put((Comparable) entry.getKey(), entry.getValue());
+                ((exa) this.b).put((Comparable) entry.getKey(), entry.getValue());
                 return true;
             default:
                 return super.add(obj);
@@ -34,7 +34,7 @@ public final class lt extends AbstractSet {
     public final void clear() {
         switch (this.a) {
             case 1:
-                ((dxa) this.b).clear();
+                ((exa) this.b).clear();
                 break;
             default:
                 super.clear();
@@ -47,7 +47,7 @@ public final class lt extends AbstractSet {
         switch (this.a) {
             case 1:
                 Map.Entry entry = (Map.Entry) obj;
-                Object obj2 = ((dxa) this.b).get(entry.getKey());
+                Object obj2 = ((exa) this.b).get(entry.getKey());
                 Object value = entry.getValue();
                 return obj2 == value || (obj2 != null && obj2.equals(value));
             default:
@@ -63,7 +63,7 @@ public final class lt extends AbstractSet {
             case 0:
                 return new ot((pt) map);
             default:
-                return new fxa((dxa) map);
+                return new gxa((exa) map);
         }
     }
 
@@ -75,7 +75,7 @@ public final class lt extends AbstractSet {
                 if (!contains(entry)) {
                     return false;
                 }
-                ((dxa) this.b).remove(entry.getKey());
+                ((exa) this.b).remove(entry.getKey());
                 return true;
             default:
                 return super.remove(obj);
@@ -90,7 +90,7 @@ public final class lt extends AbstractSet {
             case 0:
                 return ((pt) map).c;
             default:
-                return ((dxa) map).size();
+                return ((exa) map).size();
         }
     }
 }

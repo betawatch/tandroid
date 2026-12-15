@@ -1,17 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class rhd {
-    public final rm7 a;
-    public final int b;
-    public final long c;
-    public final int d;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
 
-    public rhd(rm7 rm7Var, int i, long j, int i2) {
-        this.a = rm7Var;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
-    }
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public interface rhd {
+    void a();
+
+    boolean b(pjd pjdVar);
+
+    void c();
+
+    void d(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
+
+    void e();
+
+    boolean f();
+
+    th0 g(th0 th0Var);
 }

@@ -1,46 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class vs4 implements dcc {
-    public final dcc a;
+public abstract class vs4 extends j2c {
+    public final j2c e;
 
-    public vs4(dcc dccVar) {
-        this.a = dccVar;
+    public vs4(j2c j2cVar) {
+        this.e = j2cVar;
     }
 
-    @Override // dcc
-    public void a(long j, int i, int i2, int i3, ccc cccVar) {
-        this.a.a(j, i, i2, i3, cccVar);
+    @Override // j2c
+    public final int a(boolean z) {
+        return this.e.a(z);
     }
 
-    @Override // dcc
-    public void b(s68 s68Var, int i, int i2) {
-        this.a.b(s68Var, i, i2);
+    @Override // j2c
+    public int b(Object obj) {
+        return this.e.b(obj);
     }
 
-    @Override // dcc
-    public int c(u93 u93Var, int i, boolean z) {
-        return this.a.c(u93Var, i, z);
+    @Override // j2c
+    public final int c(boolean z) {
+        return this.e.c(z);
     }
 
-    @Override // dcc
-    public final void d(long j) {
-        this.a.d(j);
+    @Override // j2c
+    public int e(int i, int i2, boolean z) {
+        return this.e.e(i, i2, z);
     }
 
-    @Override // dcc
-    public void e(int i, s68 s68Var) {
-        this.a.e(i, s68Var);
+    @Override // j2c
+    public g2c f(int i, g2c g2cVar, boolean z) {
+        return this.e.f(i, g2cVar, z);
     }
 
-    @Override // dcc
-    public int f(u93 u93Var, int i, boolean z) {
-        return this.a.f(u93Var, i, z);
+    @Override // j2c
+    public final int h() {
+        return this.e.h();
     }
 
-    @Override // dcc
-    public void g(hs4 hs4Var) {
-        this.a.g(hs4Var);
+    @Override // j2c
+    public int k(int i, int i2, boolean z) {
+        return this.e.k(i, i2, z);
+    }
+
+    @Override // j2c
+    public Object l(int i) {
+        return this.e.l(i);
+    }
+
+    @Override // j2c
+    public i2c m(int i, i2c i2cVar, long j) {
+        return this.e.m(i, i2cVar, j);
+    }
+
+    @Override // j2c
+    public final int o() {
+        return this.e.o();
     }
 }

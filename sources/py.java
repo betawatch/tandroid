@@ -12,21 +12,21 @@ import android.view.Surface;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class py implements bt6 {
+public final class py implements ct6 {
     public final MediaCodec a;
     public final sy b;
-    public final dt6 c;
-    public final zo6 d;
+    public final et6 c;
+    public final ap6 d;
     public boolean e;
     public byte f = 0;
 
-    public py(MediaCodec mediaCodec, HandlerThread handlerThread, dt6 dt6Var, zo6 zo6Var) {
+    public py(MediaCodec mediaCodec, HandlerThread handlerThread, et6 et6Var, ap6 ap6Var) {
         this.a = mediaCodec;
         this.b = new sy(handlerThread);
-        this.c = dt6Var;
-        this.d = zo6Var;
+        this.c = et6Var;
+        this.d = ap6Var;
     }
 
     public static String a(int i, String str) {
@@ -44,10 +44,10 @@ public final class py implements bt6 {
     }
 
     public final void b(MediaFormat mediaFormat, Surface surface, MediaCrypto mediaCrypto, int i) {
-        zo6 zo6Var;
+        ap6 ap6Var;
         sy syVar = this.b;
         HandlerThread handlerThread = syVar.b;
-        k7f.p(syVar.c == null);
+        m7f.p(syVar.c == null);
         handlerThread.start();
         Handler handler = new Handler(handlerThread.getLooper());
         MediaCodec mediaCodec = this.a;
@@ -60,18 +60,18 @@ public final class py implements bt6 {
         Trace.beginSection("startCodec");
         mediaCodec.start();
         Trace.endSection();
-        if (Build.VERSION.SDK_INT >= 35 && (zo6Var = this.d) != null) {
-            zo6Var.a(mediaCodec);
+        if (Build.VERSION.SDK_INT >= 35 && (ap6Var = this.d) != null) {
+            ap6Var.a(mediaCodec);
         }
         this.f = (byte) 1;
     }
 
-    @Override // bt6
+    @Override // ct6
     public final void e(int i, b73 b73Var, long j, int i2) {
         this.c.e(i, b73Var, j, i2);
     }
 
-    @Override // bt6
+    @Override // ct6
     public final void flush() {
         this.c.flush();
         this.a.flush();
@@ -79,23 +79,23 @@ public final class py implements bt6 {
         synchronized (syVar.a) {
             syVar.l++;
             Handler handler = syVar.c;
-            String str = nmc.a;
+            String str = pmc.a;
             handler.post(new c1(syVar, (byte) 27));
         }
         this.a.start();
     }
 
-    @Override // bt6
+    @Override // ct6
     public final ByteBuffer getInputBuffer(int i) {
         return this.a.getInputBuffer(i);
     }
 
-    @Override // bt6
+    @Override // ct6
     public final ByteBuffer getOutputBuffer(int i) {
         return this.a.getOutputBuffer(i);
     }
 
-    @Override // bt6
+    @Override // ct6
     public final MediaFormat getOutputFormat() {
         MediaFormat mediaFormat;
         sy syVar = this.b;
@@ -108,27 +108,27 @@ public final class py implements bt6 {
         return mediaFormat;
     }
 
-    @Override // bt6
+    @Override // ct6
     public final void j(int i, int i2, int i3, long j) {
         this.c.j(i, i2, i3, j);
     }
 
-    @Override // bt6
+    @Override // ct6
     public final void k(int i) {
         this.a.releaseOutputBuffer(i, false);
     }
 
-    @Override // bt6
+    @Override // ct6
     public final void l() {
         this.a.detachOutputSurface();
     }
 
-    @Override // bt6
+    @Override // ct6
     public final void m(int i, long j) {
         this.a.releaseOutputBuffer(i, j);
     }
 
-    @Override // bt6
+    @Override // ct6
     public final int n() {
         this.c.W0();
         sy syVar = this.b;
@@ -152,7 +152,7 @@ public final class py implements bt6 {
         }
     }
 
-    @Override // bt6
+    @Override // ct6
     public final int o(MediaCodec.BufferInfo bufferInfo) {
         this.c.W0();
         sy syVar = this.b;
@@ -183,26 +183,26 @@ public final class py implements bt6 {
         }
     }
 
-    @Override // bt6
-    public final boolean p(v64 v64Var) {
+    @Override // ct6
+    public final boolean p(w64 w64Var) {
         sy syVar = this.b;
         synchronized (syVar.a) {
-            syVar.o = v64Var;
+            syVar.o = w64Var;
         }
         return true;
     }
 
-    @Override // bt6
-    public final void q(q1c q1cVar) {
+    @Override // ct6
+    public final void q(s1c s1cVar) {
         sy syVar = this.b;
         synchronized (syVar.a) {
             syVar.b();
             this.c.W0();
-            q1cVar.run();
+            s1cVar.run();
         }
     }
 
-    @Override // bt6
+    @Override // ct6
     public final void r(int i) {
         this.a.setVideoScalingMode(i);
     }
@@ -219,14 +219,14 @@ public final class py implements bt6 {
     
         if (r1 != null) goto L51;
      */
-    @Override // bt6
+    @Override // ct6
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void release() {
-        zo6 zo6Var;
-        zo6 zo6Var2;
-        zo6 zo6Var3;
+        ap6 ap6Var;
+        ap6 ap6Var2;
+        ap6 ap6Var3;
         try {
             if (this.f == 1) {
                 this.c.shutdown();
@@ -249,15 +249,15 @@ public final class py implements bt6 {
                 if (i >= 30 && i < 33) {
                     this.a.stop();
                 }
-                if (i >= 35 && (zo6Var3 = this.d) != null) {
-                    zo6Var3.c(this.a);
+                if (i >= 35 && (ap6Var3 = this.d) != null) {
+                    ap6Var3.c(this.a);
                 }
                 this.a.release();
                 this.e = true;
             } catch (Throwable th) {
                 th = th;
                 if (Build.VERSION.SDK_INT >= 35) {
-                    zo6Var = this.d;
+                    ap6Var = this.d;
                 }
                 this.a.release();
                 this.e = true;
@@ -270,15 +270,15 @@ public final class py implements bt6 {
                     if (i2 >= 30 && i2 < 33) {
                         this.a.stop();
                     }
-                    if (i2 >= 35 && (zo6Var2 = this.d) != null) {
-                        zo6Var2.c(this.a);
+                    if (i2 >= 35 && (ap6Var2 = this.d) != null) {
+                        ap6Var2.c(this.a);
                     }
                     this.a.release();
                     this.e = true;
                 } catch (Throwable th3) {
                     th = th3;
                     if (Build.VERSION.SDK_INT >= 35) {
-                        zo6Var = this.d;
+                        ap6Var = this.d;
                     }
                     this.a.release();
                     this.e = true;
@@ -289,27 +289,27 @@ public final class py implements bt6 {
         }
     }
 
-    @Override // bt6
+    @Override // ct6
     public final void s(Surface surface) {
         this.a.setOutputSurface(surface);
     }
 
-    @Override // bt6
+    @Override // ct6
     public final void setParameters(Bundle bundle) {
         this.c.setParameters(bundle);
     }
 
-    @Override // bt6
+    @Override // ct6
     public final void t(ArrayList arrayList) {
         this.a.subscribeToVendorParameters(arrayList);
     }
 
-    @Override // bt6
-    public final void u(st6 st6Var, Handler handler) {
-        this.a.setOnFrameRenderedListener(new my(this, st6Var, (byte) 0), handler);
+    @Override // ct6
+    public final void u(tt6 tt6Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new my(this, tt6Var, (byte) 0), handler);
     }
 
-    @Override // bt6
+    @Override // ct6
     public final void v(ArrayList arrayList) {
         this.a.unsubscribeFromVendorParameters(arrayList);
     }

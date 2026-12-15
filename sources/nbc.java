@@ -1,30 +1,51 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class nbc {
-    public static final nbc a;
-    public static final nbc b;
-    public static final nbc c;
-    public static final /* synthetic */ nbc[] d;
+public final class nbc extends hic {
+    public static final /* synthetic */ int b = 0;
 
     static {
-        nbc nbcVar = new nbc("TOP", 0);
-        a = nbcVar;
-        nbc nbcVar2 = new nbc("LEFT", 1);
-        b = nbcVar2;
-        nbc nbcVar3 = new nbc("BOTTOM", 2);
-        c = nbcVar3;
-        d = new nbc[]{nbcVar, nbcVar2, nbcVar3};
+        hic.h(new nbc());
     }
 
-    public static nbc valueOf(String str) {
-        return (nbc) Enum.valueOf(nbc.class, str);
+    @Override // hic
+    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+        obc obcVar = (obc) view;
+        boolean z2 = false;
+        if (iicVar.s) {
+            obcVar.f();
+        } else {
+            Object obj = iicVar.H;
+            if (obj == null) {
+                if (iicVar.d == -2) {
+                    obcVar.c();
+                } else {
+                    obcVar.d((iicVar.z & 1) != 0, iicVar.r, iicVar.e);
+                }
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                boolean z3 = iicVar.J;
+                long j = iicVar.y;
+                if (z3) {
+                    obcVar.b(j, (TLRPC.TL_forumTopic) obj, iicVar.e);
+                } else {
+                    obcVar.g(j, (TLRPC.TL_forumTopic) obj, iicVar.e);
+                }
+            }
+        }
+        obcVar.M = l4e.a(iicVar.z, 8) ? bm.M(10.0f) : 0;
+        if (yjcVar != null && yjcVar.l3 && obcVar.s) {
+            z2 = true;
+        }
+        obcVar.setReorder(z2);
     }
 
-    public static nbc[] values() {
-        return (nbc[]) d.clone();
+    @Override // hic
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        return new obc(i, aybVar, context);
     }
 }

@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class ai0 implements ys6 {
+public abstract class ai0 implements zs6 {
     public final long a;
     public final long b;
     public long c;
@@ -16,11 +16,11 @@ public abstract class ai0 implements ys6 {
     public final void b() {
         long j = this.c;
         if (j < this.a || j > this.b) {
-            g95.p();
+            h95.p();
         }
     }
 
-    @Override // ys6
+    @Override // zs6
     public final boolean next() {
         long j = this.c + 1;
         this.c = j;

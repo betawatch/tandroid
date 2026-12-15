@@ -9,7 +9,7 @@ import android.view.ViewConfiguration;
 import j$.util.Objects;
 import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public abstract class fa2 extends lm1 {
     public float A0;
@@ -19,8 +19,8 @@ public abstract class fa2 extends lm1 {
     public q8 y0;
     public float z0;
 
-    public fa2(yxb yxbVar, Context context, boolean z) {
-        super(yxbVar, context, z);
+    public fa2(ayb aybVar, Context context, boolean z) {
+        super(aybVar, context, z);
         this.D0 = new RectF();
     }
 
@@ -112,25 +112,25 @@ public abstract class fa2 extends lm1 {
         return true;
     }
 
-    @Override // lm1, nv7
+    @Override // lm1, ov7
     public void didReceivedNotification(int i, int i2, Object... objArr) {
-        ab7 messageObject;
-        if (i == rv7.M3) {
+        bb7 messageObject;
+        if (i == sv7.M3) {
             invalidate();
             return;
         }
-        if (i == rv7.Z2 || i == rv7.I3 || i == rv7.a3) {
-            ab7 messageObject2 = getMessageObject();
+        if (i == sv7.Z2 || i == sv7.I3 || i == sv7.a3) {
+            bb7 messageObject2 = getMessageObject();
             if (messageObject2 != null) {
                 e0(messageObject2, true);
                 return;
             }
             return;
         }
-        if (i != rv7.A0) {
+        if (i != sv7.A0) {
             super.didReceivedNotification(i, i2, objArr);
         } else {
-            if (!Objects.equals(objArr[0], dlc.h(getCurrentAccount()).c0) || (messageObject = getMessageObject()) == null) {
+            if (!Objects.equals(objArr[0], glc.h(getCurrentAccount()).c0) || (messageObject = getMessageObject()) == null) {
                 return;
             }
             e0(messageObject, true);
@@ -144,7 +144,7 @@ public abstract class fa2 extends lm1 {
 
     @Override // lm1, rg0
     public int getBoundsLeft() {
-        ab7 ab7Var;
+        bb7 bb7Var;
         if (this.y0 == null) {
             return super.getBoundsLeft();
         }
@@ -154,7 +154,7 @@ public abstract class fa2 extends lm1 {
         q8Var.d(rectF);
         int i = (int) (this.z0 + rectF.left);
         int i2 = this.J / 2;
-        if (this.x.b != null && ((ab7Var = this.d0) == null || !ab7Var.j2)) {
+        if (this.x.b != null && ((bb7Var = this.d0) == null || !bb7Var.j2)) {
             i = Math.min(getPillLeft(), i);
         }
         return i2 + i;
@@ -162,7 +162,7 @@ public abstract class fa2 extends lm1 {
 
     @Override // lm1, rg0
     public int getBoundsRight() {
-        ab7 ab7Var;
+        bb7 bb7Var;
         if (this.y0 == null) {
             return super.getBoundsRight();
         }
@@ -170,19 +170,19 @@ public abstract class fa2 extends lm1 {
         this.y0.d(this.D0);
         int ceil = (int) Math.ceil(this.z0 + r1.right);
         int i = this.J / 2;
-        if (this.x.b != null && ((ab7Var = this.d0) == null || !ab7Var.j2)) {
+        if (this.x.b != null && ((bb7Var = this.d0) == null || !bb7Var.j2)) {
             ceil = Math.max(getPillRight(), ceil);
         }
         return i + ceil;
     }
 
-    @Override // lm1, yq5
+    @Override // lm1, zq5
     public float getCheckBoxTranslation() {
         return 0.0f;
     }
 
     @Override // lm1
-    public sa7 getCurrentPosition() {
+    public ta7 getCurrentPosition() {
         return null;
     }
 
@@ -191,12 +191,12 @@ public abstract class fa2 extends lm1 {
         return getMeasuredHeight();
     }
 
-    @Override // lm1, yq5
+    @Override // lm1, zq5
     public float getSlidingOffsetX() {
         return 0.0f;
     }
 
-    public abstract q8 j0(ab7 ab7Var, boolean z);
+    public abstract q8 j0(bb7 bb7Var, boolean z);
 
     public void k0() {
         if (this.y0 != null) {
@@ -209,11 +209,11 @@ public abstract class fa2 extends lm1 {
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
         int currentAccount = getCurrentAccount();
-        rv7.f(currentAccount).b(this, rv7.Z2);
-        rv7.f(currentAccount).b(this, rv7.a3);
-        rv7.f(currentAccount).b(this, rv7.I3);
-        rv7.f(currentAccount).b(this, rv7.A0);
-        rv7.e().b(this, rv7.M3);
+        sv7.f(currentAccount).b(this, sv7.Z2);
+        sv7.f(currentAccount).b(this, sv7.a3);
+        sv7.f(currentAccount).b(this, sv7.I3);
+        sv7.f(currentAccount).b(this, sv7.A0);
+        sv7.e().b(this, sv7.M3);
         q8 q8Var = this.y0;
         if (q8Var != null) {
             q8Var.h();
@@ -224,11 +224,11 @@ public abstract class fa2 extends lm1 {
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         int currentAccount = getCurrentAccount();
-        rv7.f(currentAccount).n(this, rv7.Z2);
-        rv7.f(currentAccount).n(this, rv7.a3);
-        rv7.f(currentAccount).n(this, rv7.I3);
-        rv7.f(currentAccount).n(this, rv7.A0);
-        rv7.e().n(this, rv7.M3);
+        sv7.f(currentAccount).n(this, sv7.Z2);
+        sv7.f(currentAccount).n(this, sv7.a3);
+        sv7.f(currentAccount).n(this, sv7.I3);
+        sv7.f(currentAccount).n(this, sv7.A0);
+        sv7.e().n(this, sv7.M3);
         q8 q8Var = this.y0;
         if (q8Var != null) {
             q8Var.c();
@@ -250,7 +250,7 @@ public abstract class fa2 extends lm1 {
     }
 
     @Override // lm1
-    public void w(ab7 ab7Var, boolean z, boolean z2) {
-        setCard(z ? j0(ab7Var, z2) : null);
+    public void w(bb7 bb7Var, boolean z, boolean z2) {
+        setCard(z ? j0(bb7Var, z2) : null);
     }
 }

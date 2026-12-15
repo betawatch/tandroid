@@ -1,85 +1,49 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stats;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class id7 extends cbb {
-    public final /* synthetic */ jd7 w;
+public final class id7 extends aa2 {
+    public final /* synthetic */ md7 B0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public id7(jd7 jd7Var, Context context, int i, wg0 wg0Var, yxb yxbVar) {
-        super(context, i, wg0Var, yxbVar);
-        this.w = jd7Var;
+    public id7(md7 md7Var, Context context) {
+        super(context, null, false, null);
+        this.B0 = md7Var;
     }
 
-    @Override // cbb
-    public final void c() {
-        int i;
-        int i2;
-        int i3;
-        ld7 ld7Var = this.w.d;
-        if (this.r.c <= 0) {
-            performClick();
-            xg0 xg0Var = this.b;
-            if (xg0Var.u0.H) {
-                long selectedDate = xg0Var.getSelectedDate();
-                ebb ebbVar = this.r;
-                if (this.s == 4) {
-                    ebbVar.e = new zza(ebbVar.d, selectedDate);
-                    g(false);
-                    return;
-                }
-                if (ebbVar.g == null) {
-                    return;
-                }
-                f();
-                String str = this.r.g + "_" + selectedDate;
-                am1 am1Var = (am1) ld7Var.w.i(str);
-                if (am1Var != null) {
-                    this.r.e = am1Var;
-                    g(false);
-                    return;
-                }
-                TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
-                tL_loadAsyncGraph.token = this.r.g;
-                if (selectedDate != 0) {
-                    tL_loadAsyncGraph.x = selectedDate;
-                    tL_loadAsyncGraph.flags |= 1;
-                }
-                rbb rbbVar = new rbb();
-                ld7Var.x = rbbVar;
-                ld7Var.f.getClass();
-                rbbVar.a = RecyclerView.T(this);
-                xg0Var.u0.d(true, false);
-                i = ((e) ld7Var).currentAccount;
-                int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tL_loadAsyncGraph, new wc5(this, str, rbbVar, (byte) 15), null, null, 0, ld7Var.a.stats_dc, 1, true);
-                i2 = ((e) ld7Var).currentAccount;
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
-                i3 = ((e) ld7Var).classGuid;
-                connectionsManager.bindRequestToGuid(sendRequest, i3);
-            }
+    @Override // aa2, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        md7 md7Var = this.B0;
+        md7Var.X.i0(md7Var.c0.getAvatarImageView().getX(), md7Var.c0.getAvatarImageView().getY(), md7Var.c0.getAvatarImageView().getWidth(), md7Var.c0.getAvatarImageView().getHeight());
+        if (md7Var.Z) {
+            canvas.save();
+            canvas.scale(0.9f, 0.9f, md7Var.X.r(), md7Var.X.s());
+            md7Var.X.h(canvas, null);
+            canvas.restore();
+        }
+        if (md7Var.Y) {
+            int r = (int) (md7Var.X.r() - (eyb.R0.getIntrinsicWidth() / 2));
+            int s = (int) (md7Var.X.s() - (eyb.R0.getIntrinsicHeight() / 2));
+            Drawable drawable = eyb.R0;
+            drawable.setBounds(r, s, drawable.getIntrinsicWidth() + r, eyb.R0.getIntrinsicHeight() + s);
+            eyb.R0.draw(canvas);
         }
     }
 
-    @Override // cbb
-    public final void f() {
-        ld7 ld7Var = this.w.d;
-        rbb rbbVar = ld7Var.x;
-        if (rbbVar != null) {
-            rbbVar.b = true;
-        }
-        int childCount = ld7Var.f.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = ld7Var.f.getChildAt(i);
-            if (childAt instanceof cbb) {
-                ((cbb) childAt).b.u0.d(false, true);
-            }
-        }
+    @Override // aa2, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.B0.X.I();
+    }
+
+    @Override // aa2, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.B0.X.K();
     }
 }

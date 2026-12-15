@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class me2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -58,96 +58,96 @@ public final /* synthetic */ class me2 implements Runnable {
                 long j3 = this.c;
                 c8 c8Var = (c8) this.e;
                 c8 c8Var2 = (c8) this.f;
-                if (lj7.s1(i3).p2(j2, j3, null)) {
-                    c8Var.k(hi6.M0(2131743406, null), R.drawable.msg_unmute, null);
-                    i = cyb.r6;
+                if (mj7.s1(i3).p2(j2, j3, null)) {
+                    c8Var.k(ii6.M0(2131743406, null), R.drawable.msg_unmute, null);
+                    i = eyb.r6;
                     c8Var2.setVisibility(8);
                 } else {
-                    c8Var.k(hi6.M0(2131748017, null), R.drawable.msg_mute, null);
-                    int i4 = cyb.k7;
+                    c8Var.k(ii6.M0(2131748017, null), R.drawable.msg_mute, null);
+                    int i4 = eyb.k7;
                     c8Var2.setVisibility(0);
-                    if (lj7.s1(i3).q2(j2, j3)) {
-                        c8Var2.k(hi6.M0(2131744911, null), R.drawable.msg_tone_off, null);
+                    if (mj7.s1(i3).q2(j2, j3)) {
+                        c8Var2.k(ii6.M0(2131744911, null), R.drawable.msg_tone_off, null);
                     } else {
-                        c8Var2.k(hi6.M0(2131744909, null), R.drawable.msg_tone_on, null);
+                        c8Var2.k(ii6.M0(2131744909, null), R.drawable.msg_tone_on, null);
                     }
                     i = i4;
                 }
                 se2.c(c8Var, i);
                 return;
             case 1:
-                py6 py6Var = (py6) this.e;
+                qy6 qy6Var = (qy6) this.e;
                 long j4 = this.b;
                 long j5 = this.c;
-                of7 of7Var = (of7) this.f;
+                pf7 pf7Var = (pf7) this.f;
                 int i5 = this.d;
                 try {
-                    TL_bots.BotInfo K0 = py6Var.K0(j4, j5);
+                    TL_bots.BotInfo K0 = qy6Var.K0(j4, j5);
                     if (K0 != null) {
-                        bm.f3(new le2(py6Var, j4, j5, K0, of7Var, i5));
-                    } else if (of7Var != null) {
-                        bm.f3(new f86(of7Var, (byte) 24));
+                        bm.f3(new le2(qy6Var, j4, j5, K0, pf7Var, i5));
+                    } else if (pf7Var != null) {
+                        bm.f3(new g86(pf7Var, (byte) 24));
                     }
                     return;
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                     return;
                 }
             case 2:
-                lj7 lj7Var = (lj7) this.e;
+                mj7 mj7Var = (mj7) this.e;
                 long j6 = this.b;
                 TLRPC.TL_messages_chatFull tL_messages_chatFull = (TLRPC.TL_messages_chatFull) this.f;
                 int i6 = this.d;
                 long j7 = this.c;
-                LongSparseIntArray longSparseIntArray = lj7Var.z0;
-                to6 to6Var = lj7Var.e1;
-                TLRPC.ChatFull chatFull = (TLRPC.ChatFull) to6Var.f(j6);
+                LongSparseIntArray longSparseIntArray = mj7Var.z0;
+                uo6 uo6Var = mj7Var.e1;
+                TLRPC.ChatFull chatFull = (TLRPC.ChatFull) uo6Var.f(j6);
                 if (chatFull != null) {
                     i2 = i6;
                     tL_messages_chatFull.full_chat.inviterId = chatFull.inviterId;
                 } else {
                     i2 = i6;
                 }
-                to6Var.k(j6, tL_messages_chatFull.full_chat);
+                uo6Var.k(j6, tL_messages_chatFull.full_chat);
                 long j8 = -j6;
-                lj7Var.l4.N(j8);
+                mj7Var.l4.N(j8);
                 TLRPC.PeerNotifySettings peerNotifySettings = tL_messages_chatFull.full_chat.notify_settings;
-                dy7 dy7Var = lj7Var.getNotificationsController().h0;
-                dy7Var.getClass();
+                ey7 ey7Var = mj7Var.getNotificationsController().h0;
+                ey7Var.getClass();
                 if (peerNotifySettings == null) {
                     j = j8;
                 } else {
-                    sr3 sr3Var = Utilities.e;
-                    w40 w40Var = new w40((Object) dy7Var, j8, 0L, (Object) peerNotifySettings, (byte) 12);
+                    tr3 tr3Var = Utilities.e;
+                    w40 w40Var = new w40((Object) ey7Var, j8, 0L, (Object) peerNotifySettings, (byte) 12);
                     j = j8;
-                    sr3Var.b(w40Var);
+                    tr3Var.b(w40Var);
                 }
                 for (int i7 = 0; i7 < tL_messages_chatFull.full_chat.bot_info.size(); i7++) {
-                    lj7Var.getMediaDataController().H1(j, tL_messages_chatFull.full_chat.bot_info.get(i7));
+                    mj7Var.getMediaDataController().H1(j, tL_messages_chatFull.full_chat.bot_info.get(i7));
                 }
                 int indexOfKey = longSparseIntArray.indexOfKey(j);
                 if (tL_messages_chatFull.full_chat.blocked) {
                     if (indexOfKey < 0) {
                         longSparseIntArray.put(j, 1);
-                        lj7Var.getNotificationCenter().k(46, new Object[0]);
+                        mj7Var.getNotificationCenter().k(46, new Object[0]);
                     }
                 } else if (indexOfKey >= 0) {
                     longSparseIntArray.removeAt(indexOfKey);
-                    lj7Var.getNotificationCenter().k(46, new Object[0]);
+                    mj7Var.getNotificationCenter().k(46, new Object[0]);
                 }
-                lj7Var.r.k(j6, tL_messages_chatFull.full_chat.exported_invite);
-                lj7Var.n1.remove(Long.valueOf(j6));
-                lj7Var.r1.put(j6, System.currentTimeMillis());
-                lj7Var.k4(tL_messages_chatFull.users, false);
-                lj7Var.d4(tL_messages_chatFull.chats, false);
+                mj7Var.r.k(j6, tL_messages_chatFull.full_chat.exported_invite);
+                mj7Var.n1.remove(Long.valueOf(j6));
+                mj7Var.r1.put(j6, System.currentTimeMillis());
+                mj7Var.k4(tL_messages_chatFull.users, false);
+                mj7Var.d4(tL_messages_chatFull.chats, false);
                 if (tL_messages_chatFull.full_chat.stickerset != null) {
-                    lj7Var.getMediaDataController().a0(tL_messages_chatFull.full_chat.stickerset);
+                    mj7Var.getMediaDataController().a0(tL_messages_chatFull.full_chat.stickerset);
                 }
                 if (tL_messages_chatFull.full_chat.emojiset != null) {
-                    lj7Var.getMediaDataController().a0(tL_messages_chatFull.full_chat.emojiset);
+                    mj7Var.getMediaDataController().a0(tL_messages_chatFull.full_chat.emojiset);
                 }
-                lj7Var.getNotificationCenter().k(33, tL_messages_chatFull.full_chat, Integer.valueOf(i2), Boolean.FALSE, Boolean.TRUE);
-                TLRPC.Dialog dialog = (TLRPC.Dialog) lj7Var.T.f(j);
+                mj7Var.getNotificationCenter().k(33, tL_messages_chatFull.full_chat, Integer.valueOf(i2), Boolean.FALSE, Boolean.TRUE);
+                TLRPC.Dialog dialog = (TLRPC.Dialog) mj7Var.T.f(j);
                 if (dialog != null) {
                     TLRPC.ChatFull chatFull2 = tL_messages_chatFull.full_chat;
                     if ((chatFull2.flags & 2048) != 0) {
@@ -155,57 +155,57 @@ public final /* synthetic */ class me2 implements Runnable {
                         int i9 = chatFull2.folder_id;
                         if (i8 != i9) {
                             dialog.folder_id = i9;
-                            lj7Var.i5(null);
-                            lj7Var.getNotificationCenter().k(3, new Object[0]);
+                            mj7Var.i5(null);
+                            mj7Var.getNotificationCenter().k(3, new Object[0]);
                         }
                     }
                     int i10 = dialog.ttl_period;
                     int i11 = tL_messages_chatFull.full_chat.ttl_period;
                     if (i10 != i11) {
                         dialog.ttl_period = i11;
-                        lj7Var.getNotificationCenter().k(3, new Object[0]);
+                        mj7Var.getNotificationCenter().k(3, new Object[0]);
                     }
                     boolean z = dialog.view_forum_as_messages;
                     boolean z2 = tL_messages_chatFull.full_chat.view_forum_as_messages;
                     if (z != z2) {
                         dialog.view_forum_as_messages = z2;
-                        zl7 messagesStorage = lj7Var.getMessagesStorage();
-                        messagesStorage.a.b(new xk7(messagesStorage, j7, tL_messages_chatFull.full_chat.view_forum_as_messages, (byte) 1));
+                        am7 messagesStorage = mj7Var.getMessagesStorage();
+                        messagesStorage.a.b(new yk7(messagesStorage, j7, tL_messages_chatFull.full_chat.view_forum_as_messages, (byte) 1));
                         return;
                     }
                     return;
                 }
                 return;
             case 3:
-                zl7 zl7Var = (zl7) this.e;
+                am7 am7Var = (am7) this.e;
                 long j9 = this.b;
                 ?? r2 = this.d;
                 long j10 = this.c;
-                vec vecVar = (vec) this.f;
+                xec xecVar = (xec) this.f;
                 ArrayList arrayList = new ArrayList();
                 try {
                     try {
-                        sQLiteCursor2 = zl7Var.b.queryFinalized("SELECT chunk, route, cut_from, cut_to, audio_end, text, words FROM video_captions WHERE uid = ? AND mid = ? AND doc = ?", Long.valueOf(j9), Integer.valueOf((int) r2), Long.valueOf(j10));
+                        sQLiteCursor2 = am7Var.b.queryFinalized("SELECT chunk, route, cut_from, cut_to, audio_end, text, words FROM video_captions WHERE uid = ? AND mid = ? AND doc = ?", Long.valueOf(j9), Integer.valueOf((int) r2), Long.valueOf(j10));
                         while (sQLiteCursor2.next()) {
                             try {
-                                mhb mhbVar = new mhb();
-                                mhbVar.a = sQLiteCursor2.intValue(0);
-                                mhbVar.b = sQLiteCursor2.stringValue(1);
-                                mhbVar.c = sQLiteCursor2.longValue(2);
-                                mhbVar.d = sQLiteCursor2.longValue(3);
-                                mhbVar.e = sQLiteCursor2.longValue(4);
-                                mhbVar.f = sQLiteCursor2.isNull(5) ? null : sQLiteCursor2.stringValue(5);
+                                phb phbVar = new phb();
+                                phbVar.a = sQLiteCursor2.intValue(0);
+                                phbVar.b = sQLiteCursor2.stringValue(1);
+                                phbVar.c = sQLiteCursor2.longValue(2);
+                                phbVar.d = sQLiteCursor2.longValue(3);
+                                phbVar.e = sQLiteCursor2.longValue(4);
+                                phbVar.f = sQLiteCursor2.isNull(5) ? null : sQLiteCursor2.stringValue(5);
                                 byte[] byteArrayValue = sQLiteCursor2.isNull(6) ? null : sQLiteCursor2.byteArrayValue(6);
                                 if (byteArrayValue != null) {
                                     IntBuffer asIntBuffer = ByteBuffer.wrap(byteArrayValue).order(ByteOrder.LITTLE_ENDIAN).asIntBuffer();
                                     int[] iArr = new int[asIntBuffer.remaining()];
-                                    mhbVar.g = iArr;
+                                    phbVar.g = iArr;
                                     asIntBuffer.get(iArr);
                                 }
-                                arrayList.add(mhbVar);
+                                arrayList.add(phbVar);
                             } catch (Exception e2) {
                                 e = e2;
-                                zl7Var.p(e, true);
+                                am7Var.p(e, true);
                                 break;
                             }
                         }
@@ -228,48 +228,48 @@ public final /* synthetic */ class me2 implements Runnable {
                     throw th;
                 }
                 sQLiteCursor2.dispose();
-                bm.f3(new af7(vecVar, arrayList, (byte) 25));
+                bm.f3(new bf7(xecVar, arrayList, (byte) 25));
                 return;
             case 4:
-                ((zl7) this.e).getMessagesController().Y(null, null, null, this.b, true, 0, false, this.c, (TLMethod) this.f, this.d);
+                ((am7) this.e).getMessagesController().Y(null, null, null, this.b, true, 0, false, this.c, (TLMethod) this.f, this.d);
                 return;
             default:
-                zl7 zl7Var2 = (zl7) this.e;
+                am7 am7Var2 = (am7) this.e;
                 long j11 = this.b;
                 int i12 = this.d;
-                mhb mhbVar2 = (mhb) this.f;
+                phb phbVar2 = (phb) this.f;
                 long j12 = this.c;
                 try {
                     try {
-                        sQLitePreparedStatement2 = zl7Var2.b.executeFast("REPLACE INTO video_captions VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                        sQLitePreparedStatement2 = am7Var2.b.executeFast("REPLACE INTO video_captions VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
                         try {
                             sQLitePreparedStatement2.requery();
                             sQLitePreparedStatement2.bindLong(1, j11);
                             sQLitePreparedStatement2.bindInteger(2, i12);
-                            sQLitePreparedStatement2.bindInteger(3, mhbVar2.a);
+                            sQLitePreparedStatement2.bindInteger(3, phbVar2.a);
                             sQLitePreparedStatement2.bindLong(4, j12);
-                            sQLitePreparedStatement2.bindString(5, mhbVar2.b);
-                            sQLitePreparedStatement2.bindLong(6, mhbVar2.c);
-                            sQLitePreparedStatement2.bindLong(7, mhbVar2.d);
-                            sQLitePreparedStatement2.bindLong(8, mhbVar2.e);
-                            String str = mhbVar2.f;
+                            sQLitePreparedStatement2.bindString(5, phbVar2.b);
+                            sQLitePreparedStatement2.bindLong(6, phbVar2.c);
+                            sQLitePreparedStatement2.bindLong(7, phbVar2.d);
+                            sQLitePreparedStatement2.bindLong(8, phbVar2.e);
+                            String str = phbVar2.f;
                             if (str != null) {
                                 sQLitePreparedStatement2.bindString(9, str);
                             } else {
                                 sQLitePreparedStatement2.bindNull(9);
                             }
-                            int[] iArr2 = mhbVar2.g;
+                            int[] iArr2 = phbVar2.g;
                             if (iArr2 == null || iArr2.length <= 0) {
                                 sQLitePreparedStatement2.bindNull(10);
                             } else {
                                 ByteBuffer order = ByteBuffer.allocateDirect(iArr2.length << 2).order(ByteOrder.LITTLE_ENDIAN);
-                                order.asIntBuffer().put(mhbVar2.g);
+                                order.asIntBuffer().put(phbVar2.g);
                                 sQLitePreparedStatement2.bindByteBuffer(10, order);
                             }
                             sQLitePreparedStatement2.step();
                         } catch (Exception e4) {
                             e = e4;
-                            zl7Var2.p(e, true);
+                            am7Var2.p(e, true);
                             if (sQLitePreparedStatement2 == null) {
                                 return;
                             }
@@ -307,30 +307,30 @@ public final /* synthetic */ class me2 implements Runnable {
         this.d = i;
     }
 
-    public /* synthetic */ me2(lj7 lj7Var, long j, TLRPC.TL_messages_chatFull tL_messages_chatFull, int i, long j2) {
+    public /* synthetic */ me2(mj7 mj7Var, long j, TLRPC.TL_messages_chatFull tL_messages_chatFull, int i, long j2) {
         this.a = (byte) 2;
-        this.e = lj7Var;
+        this.e = mj7Var;
         this.b = j;
         this.f = tL_messages_chatFull;
         this.d = i;
         this.c = j2;
     }
 
-    public /* synthetic */ me2(zl7 zl7Var, long j, int i, long j2, vec vecVar) {
+    public /* synthetic */ me2(am7 am7Var, long j, int i, long j2, xec xecVar) {
         this.a = (byte) 3;
-        this.e = zl7Var;
+        this.e = am7Var;
         this.b = j;
         this.d = i;
         this.c = j2;
-        this.f = vecVar;
+        this.f = xecVar;
     }
 
-    public /* synthetic */ me2(zl7 zl7Var, long j, int i, mhb mhbVar, long j2) {
+    public /* synthetic */ me2(am7 am7Var, long j, int i, phb phbVar, long j2) {
         this.a = (byte) 5;
-        this.e = zl7Var;
+        this.e = am7Var;
         this.b = j;
         this.d = i;
-        this.f = mhbVar;
+        this.f = phbVar;
         this.c = j2;
     }
 }

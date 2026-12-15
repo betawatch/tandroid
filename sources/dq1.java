@@ -6,9 +6,9 @@ import android.view.View;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dq1 implements vm8, vz7, vd, yb2 {
+public final /* synthetic */ class dq1 implements wm8, wz7, vd, yb2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ gw1 b;
 
@@ -31,7 +31,7 @@ public final /* synthetic */ class dq1 implements vm8, vz7, vd, yb2 {
         }
     }
 
-    @Override // vm8
+    @Override // wm8
     public final void b(float[] fArr) {
         gw1 gw1Var = this.b;
         fArr[1] = gw1Var.A0.getBottom() - gw1Var.db;
@@ -50,20 +50,20 @@ public final /* synthetic */ class dq1 implements vm8, vz7, vd, yb2 {
                     gw1Var.getParentActivity().startActivity(intent);
                     break;
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                     return;
                 }
             default:
-                gw1Var.presentFragment(new thc(6, null));
+                gw1Var.presentFragment(new vhc(6, null));
                 break;
         }
     }
 
-    @Override // vz7
-    public final ndd r1(View view, ndd nddVar) {
+    @Override // wz7
+    public final pdd r1(View view, pdd pddVar) {
         gw1 gw1Var = this.b;
-        ndd P6 = gw1Var.P6(nddVar);
-        uw5 I0 = bm.I0(P6, false);
+        pdd P6 = gw1Var.P6(pddVar);
+        vw5 I0 = bm.I0(P6, false);
         int i = I0.a;
         int i2 = I0.c;
         if (gw1Var.Ob != i || gw1Var.Pb != i2) {
@@ -86,8 +86,8 @@ public final /* synthetic */ class dq1 implements vm8, vz7, vd, yb2 {
         }
         rs1 rs1Var = gw1Var.F1;
         if (rs1Var != null) {
-            rrc.b(rs1Var, P6);
+            trc.b(rs1Var, P6);
         }
-        return ndd.b;
+        return pdd.b;
     }
 }

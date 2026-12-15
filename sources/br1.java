@@ -1,24 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class br1 extends o8 {
-    public final /* synthetic */ jd9 p;
+    public final /* synthetic */ kd9 p;
     public final /* synthetic */ gw1 q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public br1(gw1 gw1Var, ug1 ug1Var, jd9 jd9Var) {
+    public br1(gw1 gw1Var, ug1 ug1Var, kd9 kd9Var) {
         super(ug1Var, -2, -2);
         this.q = gw1Var;
-        this.p = jd9Var;
+        this.p = kd9Var;
     }
 
     @Override // o8
     public final void d(boolean z) {
         super.d(z);
-        jd9 jd9Var = this.p;
-        if (jd9Var != null) {
-            jd9Var.a(z);
+        kd9 kd9Var = this.p;
+        if (kd9Var != null) {
+            kd9Var.a(z);
         }
     }
 

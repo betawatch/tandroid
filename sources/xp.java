@@ -8,7 +8,7 @@ import android.os.PowerManager;
 import android.util.Log;
 import java.util.Calendar;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class xp extends yp {
     public final /* synthetic */ byte c = 0;
@@ -53,15 +53,15 @@ public final class xp extends yp {
                 }
                 break;
             default:
-                bn9 bn9Var = (bn9) obj;
-                sob sobVar = (sob) bn9Var.d;
-                LocationManager locationManager = (LocationManager) bn9Var.c;
-                if (sobVar.a > System.currentTimeMillis()) {
-                    z = sobVar.b;
+                cn9 cn9Var = (cn9) obj;
+                vob vobVar = (vob) cn9Var.d;
+                LocationManager locationManager = (LocationManager) cn9Var.c;
+                if (vobVar.a > System.currentTimeMillis()) {
+                    z = vobVar.b;
                 } else {
-                    Context context = (Context) bn9Var.b;
+                    Context context = (Context) cn9Var.b;
                     Location location3 = null;
-                    if (w6f.b(context, "android.permission.ACCESS_COARSE_LOCATION") == 0) {
+                    if (y6f.b(context, "android.permission.ACCESS_COARSE_LOCATION") == 0) {
                         try {
                         } catch (Exception e) {
                             Log.d("TwilightManager", "Failed to get last known location", e);
@@ -75,7 +75,7 @@ public final class xp extends yp {
                     } else {
                         location = null;
                     }
-                    if (w6f.b(context, "android.permission.ACCESS_FINE_LOCATION") == 0) {
+                    if (y6f.b(context, "android.permission.ACCESS_FINE_LOCATION") == 0) {
                         try {
                             if (locationManager.isProviderEnabled("gps")) {
                                 location3 = locationManager.getLastKnownLocation("gps");
@@ -89,19 +89,19 @@ public final class xp extends yp {
                     }
                     if (location != null) {
                         long currentTimeMillis = System.currentTimeMillis();
-                        ahc ahcVar = ahc.d;
-                        if (ahcVar == null) {
-                            ahcVar = new ahc();
-                            ahc.d = ahcVar;
+                        chc chcVar = chc.d;
+                        if (chcVar == null) {
+                            chcVar = new chc();
+                            chc.d = chcVar;
                         }
-                        ahc ahcVar2 = ahcVar;
-                        ahcVar2.a(location.getLatitude(), location.getLongitude(), currentTimeMillis - 86400000);
-                        ahcVar2.a(location.getLatitude(), location.getLongitude(), currentTimeMillis);
-                        z = ahcVar2.c;
-                        long j2 = ahcVar2.b;
-                        long j3 = ahcVar2.a;
-                        ahcVar2.a(location.getLatitude(), location.getLongitude(), currentTimeMillis + 86400000);
-                        long j4 = ahcVar2.b;
+                        chc chcVar2 = chcVar;
+                        chcVar2.a(location.getLatitude(), location.getLongitude(), currentTimeMillis - 86400000);
+                        chcVar2.a(location.getLatitude(), location.getLongitude(), currentTimeMillis);
+                        z = chcVar2.c;
+                        long j2 = chcVar2.b;
+                        long j3 = chcVar2.a;
+                        chcVar2.a(location.getLatitude(), location.getLongitude(), currentTimeMillis + 86400000);
+                        long j4 = chcVar2.b;
                         if (j2 == -1 || j3 == -1) {
                             j = currentTimeMillis + 43200000;
                         } else {
@@ -112,8 +112,8 @@ public final class xp extends yp {
                             }
                             j = j2 + 60000;
                         }
-                        sobVar.b = z;
-                        sobVar.a = j;
+                        vobVar.b = z;
+                        vobVar.a = j;
                     } else {
                         Log.i("TwilightManager", "Could not get last known location. This is probably because the app does not have any location permissions. Falling back to hardcoded sunrise/sunset values.");
                         int i = Calendar.getInstance().get(11);
@@ -145,9 +145,9 @@ public final class xp extends yp {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xp(bq bqVar, bn9 bn9Var) {
+    public xp(bq bqVar, cn9 cn9Var) {
         super(bqVar);
         this.d = bqVar;
-        this.e = bn9Var;
+        this.e = cn9Var;
     }
 }

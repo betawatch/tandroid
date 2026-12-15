@@ -5,7 +5,7 @@ import android.content.pm.PackageInfo;
 import android.os.Build;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class ds {
     public final String a;
@@ -28,9 +28,9 @@ public final class ds {
         this.h = vj2Var;
     }
 
-    public static ds a(Context context, is5 is5Var, String str, String str2, ArrayList arrayList, vj2 vj2Var) {
+    public static ds a(Context context, js5 js5Var, String str, String str2, ArrayList arrayList, vj2 vj2Var) {
         String packageName = context.getPackageName();
-        String d = is5Var.d();
+        String d = js5Var.d();
         PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
         String l = Build.VERSION.SDK_INT >= 28 ? Long.toString(packageInfo.getLongVersionCode()) : Integer.toString(packageInfo.versionCode);
         String str3 = packageInfo.versionName;

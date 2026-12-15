@@ -1,32 +1,52 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t76 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class t76 implements vd {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ HashMap c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
 
-    public /* synthetic */ t76(LaunchActivity launchActivity, byte b) {
+    public /* synthetic */ t76(int i, HashMap hashMap, boolean z, boolean z2, byte b) {
         this.a = b;
-        this.b = launchActivity;
+        this.b = i;
+        this.c = hashMap;
+        this.d = z;
+        this.e = z2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        LaunchActivity launchActivity = this.b;
-        switch (b) {
+    @Override // vd
+    public final void o(de deVar, int i) {
+        switch (this.a) {
             case 0:
+                int i2 = this.b;
+                HashMap hashMap = this.c;
+                boolean z = this.d;
+                boolean z2 = this.e;
                 String str = LaunchActivity.D1;
-                launchActivity.v0.invalidate();
+                Utilities.e.b(new nx2(by2.r(i2), hashMap, z, z2, false, (byte) 0));
+                break;
+            case 1:
+                int i3 = this.b;
+                HashMap hashMap2 = this.c;
+                boolean z3 = this.d;
+                boolean z4 = this.e;
+                String str2 = LaunchActivity.D1;
+                Utilities.e.b(new nx2(by2.r(i3), hashMap2, z3, z4, true, (byte) 0));
                 break;
             default:
-                String str2 = LaunchActivity.D1;
-                launchActivity.getClass();
-                launchActivity.D0(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                int i4 = this.b;
+                HashMap hashMap3 = this.c;
+                boolean z5 = this.d;
+                boolean z6 = this.e;
+                String str3 = LaunchActivity.D1;
+                Utilities.e.b(new nx2(by2.r(i4), hashMap3, z5, z6, true, (byte) 0));
                 break;
         }
     }

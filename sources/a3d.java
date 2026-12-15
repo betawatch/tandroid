@@ -1,62 +1,34 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class a3d extends fic {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class a3d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ AtomicBoolean b;
+    public final /* synthetic */ FutureTask c;
 
-    static {
-        fic.h(new a3d());
+    public /* synthetic */ a3d(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
+        this.a = b;
+        this.b = atomicBoolean;
+        this.c = futureTask;
     }
 
-    @Override // fic
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
-        b3d b3dVar = (b3d) view;
-        n3d n3dVar = b3dVar.z0;
-        if (n3dVar != null) {
-            n3dVar.h.remove(b3dVar);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        FutureTask futureTask = this.c;
+        AtomicBoolean atomicBoolean = this.b;
+        switch (b) {
+            case 0:
+                WalletEngine2.lambda$emulateSend$21(atomicBoolean, futureTask);
+                break;
+            default:
+                WalletEngine2.lambda$emulateSendNFT$26(atomicBoolean, futureTask);
+                break;
         }
-        ValueAnimator valueAnimator = b3dVar.C0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        b3dVar.A0 = 1.0f;
-        b3dVar.E.setAlpha(1.0f);
-        b3dVar.y0 = (TL_wallet.nftItem) gicVar.H;
-        b3dVar.z0 = (n3d) gicVar.I;
-        TL_stars.SavedStarGift savedStarGift = new TL_stars.SavedStarGift();
-        savedStarGift.gift = b3dVar.y0.gift;
-        b3dVar.k(false, true, 0.0f);
-        b3dVar.i(savedStarGift, true, false);
-        n3d n3dVar2 = b3dVar.z0;
-        if (n3dVar2 != null) {
-            n3dVar2.i(b3dVar);
-        }
-    }
-
-    @Override // fic
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        b3d b3dVar = new b3d(i, yxbVar, context);
-        b3dVar.A0 = 1.0f;
-        b3dVar.setStateListAnimator(null);
-        b3dVar.setWillNotDraw(false);
-        return b3dVar;
-    }
-
-    @Override // fic
-    public final boolean e(gic gicVar, gic gicVar2) {
-        return TextUtils.equals(((TL_wallet.nftItem) gicVar.H).address, ((TL_wallet.nftItem) gicVar2.H).address);
-    }
-
-    @Override // fic
-    public final boolean f() {
-        return true;
     }
 }

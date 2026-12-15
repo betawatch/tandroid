@@ -1,93 +1,164 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Parcelable;
-import android.util.SparseArray;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.content.SharedPreferences;
+import android.database.Cursor;
+import android.media.RingtoneManager;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class ey7 extends d6 {
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ hy7 b;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class ey7 {
+    public final int a;
 
-    public ey7(hy7 hy7Var, Context context) {
-        this.b = hy7Var;
-        this.a = context;
+    public ey7(int i) {
+        this.a = i;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        int i2;
-        int i3;
-        bva bvaVar;
-        hy7 hy7Var = this.b;
-        yxb yxbVar = hy7Var.f;
-        SparseArray sparseArray = hy7Var.J;
-        if (i == -1) {
-            bvaVar = ((e) hy7Var).simpleActionBar;
-            if (bvaVar.M()) {
-                hy7Var.e0();
-                return;
-            } else {
-                hy7Var.finishFragment();
-                return;
-            }
-        }
-        if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, yxbVar, hy7Var.getParentActivity());
-            String G = hi6.G(sparseArray.size(), "DeleteTones", new Object[0]);
-            de deVar = alertDialog$Builder.a;
-            deVar.S = G;
-            deVar.U = bm.V2(hi6.G(sparseArray.size(), "DeleteTonesMessage", new Object[0]));
-            alertDialog$Builder.g(hi6.M0(2131752564, null), new ps7((byte) 7));
-            alertDialog$Builder.j(hi6.M0(2131751557, null), new ts6(this, (byte) 22));
-            TextView textView = (TextView) alertDialog$Builder.o().d(-1);
-            if (textView != null) {
-                ezb.X(textView, cyb.k7, yxbVar);
-                return;
-            }
+    /* JADX WARN: Removed duplicated region for block: B:14:0x00d6  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x00e0  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(TLRPC.NotificationSound notificationSound, SharedPreferences.Editor editor, long j, long j2, int i) {
+        String str;
+        String str2;
+        String str3;
+        TLRPC.NotificationSound notificationSound2;
+        String str4;
+        if (notificationSound == null) {
             return;
         }
-        if (i == 2) {
-            int size = sparseArray.size();
-            Context context = this.a;
-            if (size == 1) {
-                Intent intent = new Intent(context, (Class<?>) LaunchActivity.class);
-                intent.setAction("android.intent.action.SEND");
-                fy7 fy7Var = (fy7) sparseArray.valueAt(0);
-                i3 = ((e) hy7Var).currentAccount;
-                Uri a = fy7Var.a(i3);
-                if (a != null) {
-                    intent.putExtra("android.intent.extra.STREAM", a);
-                    context.startActivity(intent);
-                }
+        if (j != 0) {
+            String p = qx7.p(j, j2, true);
+            str = o40.j("sound_", p);
+            str3 = o40.j("sound_path_", p);
+            str2 = o40.j("sound_document_id_", p);
+        } else if (i == 0) {
+            str = "GroupSound";
+            str2 = "GroupSoundDocId";
+            str3 = "GroupSoundPath";
+        } else if (i == 3) {
+            str = "StoriesSound";
+            str2 = "StoriesSoundDocId";
+            str3 = "StoriesSoundPath";
+        } else if (i == 1) {
+            str = "GlobalSound";
+            str2 = "GlobalSoundDocId";
+            str3 = "GlobalSoundPath";
+        } else if (i == 4 || i == 5) {
+            str = "ReactionSound";
+            str2 = "ReactionSoundDocId";
+            str3 = "ReactionSoundPath";
+        } else {
+            str = "ChannelSound";
+            str2 = "ChannelSoundDocId";
+            str3 = "ChannelSoundPath";
+        }
+        String str5 = str3;
+        String str6 = str;
+        String str7 = str2;
+        if (notificationSound instanceof TLRPC.TL_notificationSoundLocal) {
+            TLRPC.TL_notificationSoundLocal tL_notificationSoundLocal = (TLRPC.TL_notificationSoundLocal) notificationSound;
+            if ("Default".equalsIgnoreCase(tL_notificationSoundLocal.data)) {
+                notificationSound2 = new TLRPC.TL_notificationSoundDefault();
+            } else if ("NoSound".equalsIgnoreCase(tL_notificationSoundLocal.data)) {
+                notificationSound2 = new TLRPC.TL_notificationSoundNone();
             } else {
-                Intent intent2 = new Intent(context, (Class<?>) LaunchActivity.class);
-                intent2.setAction("android.intent.action.SEND_MULTIPLE");
-                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
-                for (int i4 = 0; i4 < sparseArray.size(); i4++) {
-                    fy7 fy7Var2 = (fy7) sparseArray.valueAt(i4);
-                    i2 = ((e) hy7Var).currentAccount;
-                    Uri a2 = fy7Var2.a(i2);
-                    if (a2 != null) {
-                        arrayList.add(a2);
+                String str8 = tL_notificationSoundLocal.title;
+                if (str8 != null) {
+                    try {
+                        RingtoneManager ringtoneManager = new RingtoneManager(a.b);
+                        ringtoneManager.setType(2);
+                        Cursor cursor = ringtoneManager.getCursor();
+                        while (cursor.moveToNext()) {
+                            String string = cursor.getString(1);
+                            str4 = cursor.getString(2) + "/" + cursor.getString(0);
+                            if (str8.equalsIgnoreCase(string)) {
+                                break;
+                            }
+                        }
+                    } catch (Throwable th) {
+                        cg4.g(th, true);
                     }
                 }
-                if (!arrayList.isEmpty()) {
-                    intent2.putParcelableArrayListExtra("android.intent.extra.STREAM", arrayList);
-                    context.startActivity(intent2);
+                str4 = null;
+                if (str4 == null) {
+                    return;
+                } else {
+                    tL_notificationSoundLocal.data = str4;
                 }
             }
-            hy7Var.e0();
-            hy7Var.j0();
-            hy7Var.e.f();
+            if (!(notificationSound2 instanceof TLRPC.TL_notificationSoundDefault)) {
+                editor.putString(str6, "Default");
+                editor.putString(str5, "Default");
+                editor.remove(str7);
+                return;
+            }
+            if (notificationSound2 instanceof TLRPC.TL_notificationSoundNone) {
+                editor.putString(str6, "NoSound");
+                editor.putString(str5, "NoSound");
+                editor.remove(str7);
+                return;
+            } else {
+                if (notificationSound2 instanceof TLRPC.TL_notificationSoundLocal) {
+                    TLRPC.TL_notificationSoundLocal tL_notificationSoundLocal2 = (TLRPC.TL_notificationSoundLocal) notificationSound2;
+                    editor.putString(str6, tL_notificationSoundLocal2.title);
+                    editor.putString(str5, tL_notificationSoundLocal2.data);
+                    editor.remove(str7);
+                    return;
+                }
+                if (notificationSound2 instanceof TLRPC.TL_notificationSoundRingtone) {
+                    TLRPC.TL_notificationSoundRingtone tL_notificationSoundRingtone = (TLRPC.TL_notificationSoundRingtone) notificationSound2;
+                    editor.putLong(str7, tL_notificationSoundRingtone.id);
+                    qy6.d0(this.a).A0.g(true);
+                    qy6.d0(this.a).A0.c(tL_notificationSoundRingtone.id);
+                    return;
+                }
+                return;
+            }
         }
+        notificationSound2 = notificationSound;
+        if (!(notificationSound2 instanceof TLRPC.TL_notificationSoundDefault)) {
+        }
+    }
+
+    public final SharedPreferences b() {
+        return mj7.s1(this.a).Z3;
+    }
+
+    public final int c(int i, long j, long j2, String str) {
+        String p = qx7.p(j, j2, true);
+        SharedPreferences b = b();
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(p);
+        return b.contains(sb.toString()) ? e37.g(str, p, b(), i) : e37.g(str, qx7.p(j, 0L, true), b(), i);
+    }
+
+    public final long d(long j, long j2) {
+        String p = qx7.p(j, j2, true);
+        if (b().contains("sound_document_id_" + p)) {
+            return b().getLong("sound_document_id_" + p, 0L);
+        }
+        String p2 = qx7.p(j, 0L, true);
+        return b().getLong("sound_document_id_" + p2, 0L);
+    }
+
+    public final boolean e(long j, long j2) {
+        String p = qx7.p(j, j2, false);
+        if (b().contains("custom_" + p)) {
+            return b().getBoolean("custom_" + p, false);
+        }
+        String p2 = qx7.p(j, 0L, false);
+        return b().getBoolean("custom_" + p2, false);
+    }
+
+    public final String f(long j, long j2) {
+        String p = qx7.p(j, j2, false);
+        if (b().contains("sound_path_" + p)) {
+            return b().getString("sound_path_" + p, null);
+        }
+        String p2 = qx7.p(j, 0L, false);
+        return b().getString("sound_path_" + p2, null);
     }
 }

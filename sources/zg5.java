@@ -1,32 +1,40 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class zg5 implements Runnable {
-    public final /* synthetic */ ah5 a;
+public final class zg5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dh5 b;
 
-    public zg5(ah5 ah5Var) {
-        this.a = ah5Var;
+    public /* synthetic */ zg5(dh5 dh5Var, byte b) {
+        this.a = b;
+        this.b = dh5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null || !sharedInstance.isMicMute()) {
-            return;
-        }
-        TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
-        if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || bf2.w(14, sharedInstance.getChat())) {
-            ah5 ah5Var = this.a;
-            bm.g3(ah5Var.f, 90L);
-            try {
-                ah5Var.performHapticFeedback(3, 2);
-            } catch (Exception unused) {
-            }
-            ah5Var.c = true;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        dh5 dh5Var = this.b;
+        switch (b) {
+            case 0:
+                dh5Var.s.x = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dh5Var.i();
+                bh5 bh5Var = dh5Var.a;
+                if (bh5Var.getParent() != null) {
+                    dh5Var.n.updateViewLayout(bh5Var, dh5Var.s);
+                    break;
+                }
+                break;
+            default:
+                dh5Var.s.y = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bh5 bh5Var2 = dh5Var.a;
+                if (bh5Var2.getParent() != null) {
+                    dh5Var.n.updateViewLayout(bh5Var2, dh5Var.s);
+                    break;
+                }
+                break;
         }
     }
 }

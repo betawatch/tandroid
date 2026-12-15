@@ -1,162 +1,49 @@
 // default package
 
-import android.R;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.animation.LinearInterpolator;
-import android.widget.FrameLayout;
-import j$.util.Objects;
-import org.telegram.tgnet.tl.TL_stories;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public class tib extends View {
-    public final boolean E;
-    public boolean F;
-    public long G;
-    private final Path H;
-    public final x8b I;
-    public final gn a;
-    public final TL_stories.MediaArea b;
-    public final Paint c;
-    public final Paint d;
-    public LinearGradient e;
-    public LinearGradient f;
-    public final Matrix h;
-    public final wv9 n;
-    public final e61 r;
-    public final boolean s;
-    public final boolean w;
-    public final boolean x;
-    public final boolean y;
+public final class tib extends hic {
+    public static final /* synthetic */ int b = 0;
 
-    public tib(Context context, FrameLayout frameLayout, TL_stories.MediaArea mediaArea) {
-        super(context);
-        boolean z = true;
-        this.c = new Paint(1);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.h = new Matrix();
-        wv9 c0 = cyb.c0(1174405119, 2, -1);
-        this.n = c0;
-        this.r = new e61(this);
-        this.s = false;
-        this.w = false;
-        this.F = false;
-        this.H = new Path();
-        this.I = new x8b((Object) this, (byte) 17);
-        this.b = mediaArea;
-        boolean z2 = mediaArea instanceof TL_stories.TL_mediaAreaGeoPoint;
-        this.s = z2 || (mediaArea instanceof TL_stories.TL_mediaAreaVenue) || (mediaArea instanceof TL_stories.TL_mediaAreaUrl);
-        this.w = z2 || (mediaArea instanceof TL_stories.TL_mediaAreaVenue);
-        if (!z2 && !(mediaArea instanceof TL_stories.TL_mediaAreaVenue) && (mediaArea.coordinates.flags & 1) == 0) {
-            z = false;
+    static {
+        hic.h(new tib());
+    }
+
+    @Override // hic
+    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+        uib uibVar = (uib) view;
+        Object obj = iicVar.H;
+        TLRPC.WebPage webPage = obj instanceof TLRPC.WebPage ? (TLRPC.WebPage) obj : null;
+        View.OnClickListener onClickListener = iicVar.E;
+        jo joVar = uibVar.e;
+        ImageView imageView = uibVar.b;
+        ImageView imageView2 = uibVar.c;
+        boolean z2 = (webPage == null || (webPage instanceof TLRPC.TL_webPagePending)) ? false : true;
+        imageView.setAlpha(z2 ? 1.0f : 0.0f);
+        imageView.setScaleX(z2 ? 1.0f : 0.4f);
+        imageView.setScaleY(z2 ? 1.0f : 0.4f);
+        imageView2.setAlpha(z2 ? 0.0f : 1.0f);
+        imageView2.setScaleX(z2 ? 0.4f : 1.0f);
+        imageView2.setScaleY(z2 ? 0.4f : 1.0f);
+        jo joVar2 = uibVar.d;
+        if (z2) {
+            joVar2.c(TextUtils.isEmpty(webPage.site_name) ? webPage.title : webPage.site_name, false, true);
+            joVar.c(webPage.description, false, true);
+        } else {
+            joVar2.c(uibVar.h, false, true);
+            joVar.c(uibVar.n, false, true);
         }
-        this.x = z;
-        this.E = z;
-        this.y = z;
-        this.a = new gn(frameLayout, 0L, 120L, new LinearInterpolator());
-        paint.setStyle(Paint.Style.STROKE);
-        c0.setCallback(this);
+        uibVar.f.setOnClickListener(onClickListener);
     }
 
-    public final void b(Canvas canvas) {
-        if (this.E) {
-            float innerRadius = getInnerRadius();
-            RectF rectF = bm.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            this.H.rewind();
-            this.H.addRoundRect(rectF, innerRadius, innerRadius, Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.H);
-            int width = getWidth();
-            int height = getHeight();
-            wv9 wv9Var = this.n;
-            wv9Var.setBounds(0, 0, width, height);
-            wv9Var.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        wv9 wv9Var = this.n;
-        e61 e61Var = this.r;
-        if (action == 0) {
-            if (getParent() instanceof View) {
-                View view = (View) getParent();
-                Objects.requireNonNull(view);
-                e61Var.f = new gd(view, (byte) 5);
-            }
-            e61Var.c(true);
-            wv9Var.setHotspot(motionEvent.getX(), motionEvent.getY());
-            wv9Var.setState(new int[]{R.attr.state_pressed, R.attr.state_enabled});
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            e61Var.c(false);
-            wv9Var.setState(new int[0]);
-        }
-        super.dispatchTouchEvent(motionEvent);
-        return true;
-    }
-
-    public float getInnerRadius() {
-        TL_stories.MediaArea mediaArea;
-        TL_stories.MediaAreaCoordinates mediaAreaCoordinates;
-        return (!(getParent() instanceof View) || (mediaArea = this.b) == null || (mediaAreaCoordinates = mediaArea.coordinates) == null) ? getMeasuredHeight() * 0.2f : (mediaAreaCoordinates.flags & 1) != 0 ? (float) (((mediaAreaCoordinates.radius / 100.0d) * getWidth()) / getScaleX()) : getMeasuredHeight() * 0.2f;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float innerRadius = getInnerRadius();
-        b(canvas);
-        if (this.w && this.F && this.e != null) {
-            float measuredWidth = getMeasuredWidth() * 0.7f;
-            float currentTimeMillis = (System.currentTimeMillis() - this.G) / 600.0f;
-            float measuredWidth2 = ((getMeasuredWidth() + measuredWidth) * currentTimeMillis) - measuredWidth;
-            if (currentTimeMillis >= 1.0f) {
-                this.F = false;
-                return;
-            }
-            Matrix matrix = this.h;
-            matrix.reset();
-            matrix.postScale(measuredWidth / 40.0f, 1.0f);
-            matrix.postTranslate(measuredWidth2, 0.0f);
-            this.e.setLocalMatrix(matrix);
-            LinearGradient linearGradient = this.e;
-            Paint paint = this.c;
-            paint.setShader(linearGradient);
-            RectF rectF = bm.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.drawRoundRect(rectF, innerRadius, innerRadius, paint);
-            this.f.setLocalMatrix(matrix);
-            LinearGradient linearGradient2 = this.f;
-            Paint paint2 = this.d;
-            paint2.setShader(linearGradient2);
-            float O = bm.O(1.5f);
-            paint2.setStrokeWidth(O);
-            float f = O / 2.0f;
-            rectF.inset(f, f);
-            float f2 = innerRadius - f;
-            canvas.drawRoundRect(rectF, f2, f2, paint2);
-            invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.n || super.verifyDrawable(drawable);
-    }
-
-    public void a(Canvas canvas) {
+    @Override // hic
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        return new uib(context);
     }
 }

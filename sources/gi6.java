@@ -1,133 +1,148 @@
 // default package
 
-import android.media.MediaCodecInfo;
-import android.media.MediaRoute2Info;
-import android.os.Build;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gi6 implements nt6, dz4, c47, t57, ew2, r57 {
+public final class gi6 {
     public final /* synthetic */ byte a;
 
-    public static /* bridge */ /* synthetic */ MediaCodecInfo.VideoCapabilities.PerformancePoint f(Object obj) {
-        return (MediaCodecInfo.VideoCapabilities.PerformancePoint) obj;
-    }
-
-    public static /* bridge */ /* synthetic */ MediaRoute2Info g(Object obj) {
-        return (MediaRoute2Info) obj;
-    }
-
-    public static /* synthetic */ void h(int i, StringBuilder sb) {
-        sb.append(i);
-        throw new IndexOutOfBoundsException(sb.toString());
-    }
-
-    public static /* synthetic */ void i(Object obj, String str) {
-        throw new IllegalArgumentException(str + obj);
-    }
-
-    public static /* synthetic */ void j(String str) {
-        throw new IllegalArgumentException(str);
-    }
-
-    @Override // nt6
-    public final int a(Object obj) {
-        String str = ((ft6) obj).a;
-        if (str.startsWith("OMX.google") || str.startsWith("c2.android")) {
-            return 1;
-        }
-        return (Build.VERSION.SDK_INT >= 26 || !str.equals("OMX.MTK.AUDIO.DECODER.RAW")) ? 0 : -1;
-    }
-
-    @Override // ew2
-    public final void accept(Object obj) {
-        ip8 ip8Var = (ip8) obj;
+    public final int a(int i) {
         switch (this.a) {
-            case 20:
-                ip8Var.C0();
-                break;
-            case 21:
-                ip8Var.d0();
-                break;
-            case 22:
-            default:
-                ip8Var.I();
-                break;
-            case 23:
-                ip8Var.E0();
-                break;
-            case 24:
-                ip8Var.C();
-                break;
-        }
-    }
-
-    @Override // r57
-    public final void b(ip8 ip8Var, a37 a37Var, List list) {
-        switch (this.a) {
-            case 28:
-                ip8Var.w0(list);
-                break;
-            default:
-                ip8Var.w0(list);
-                break;
-        }
-    }
-
-    @Override // c47
-    public final void d(z27 z27Var, int i) {
-        switch (this.a) {
-            case 15:
-                z27Var.getClass();
-                break;
-            case 16:
-                z27Var.b(i);
-                break;
-            default:
-                z27Var.getClass();
-                break;
-        }
-    }
-
-    @Override // t57
-    public final Object k(d47 d47Var, a37 a37Var, int i) {
-        switch (this.a) {
-            case 18:
-                d47Var.getClass();
-                throw new ClassCastException();
-            case 19:
-                d47Var.getClass();
-                throw new ClassCastException();
-            case 22:
-                return d47Var.m(a37Var);
-            case 25:
-                d47Var.getClass();
-                throw new ClassCastException();
-            default:
-                suf sufVar = d47Var.e;
-                d47Var.q(a37Var);
-                sufVar.getClass();
-                return nye.c(new mja(-6));
-        }
-    }
-
-    @Override // dz4
-    public final Object n(Object obj) {
-        switch (this.a) {
+            case 0:
+                int i2 = i % 100;
+                if (i == 0) {
+                    return 1;
+                }
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 2) {
+                    return 4;
+                }
+                if (i2 < 3 || i2 > 10) {
+                    return (i2 < 11 || i2 > 99) ? 0 : 16;
+                }
+                return 8;
+            case 1:
+                int i3 = i % 100;
+                int i4 = i % 10;
+                if (i4 == 1 && i3 != 11) {
+                    return 2;
+                }
+                if (i4 < 2 || i4 > 4 || (i3 >= 12 && i3 <= 14)) {
+                    return (i4 == 0 || (i4 >= 5 && i4 <= 9) || (i3 >= 11 && i3 <= 14)) ? 16 : 0;
+                }
+                return 8;
+            case 2:
+                if (i == 0) {
+                    return 1;
+                }
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 2) {
+                    return 4;
+                }
+                if (i == 3) {
+                    return 8;
+                }
+                return i == 6 ? 16 : 0;
+            case 3:
+                if (i != 1) {
+                    return (i < 2 || i > 4) ? 0 : 8;
+                }
+                return 2;
+            case 4:
+                return (i < 0 || i >= 2) ? 0 : 2;
+            case 5:
+                if (i != 0) {
+                    return i == 1 ? 2 : 0;
+                }
+                return 1;
+            case 6:
+                if (i != 0) {
+                    return (i % 10 != 1 || i % 100 == 11) ? 0 : 2;
+                }
+                return 1;
+            case 7:
+                int i5 = i % 100;
+                int i6 = i % 10;
+                if (i6 != 1 || (i5 >= 11 && i5 <= 19)) {
+                    return (i6 < 2 || i6 > 9 || (i5 >= 11 && i5 <= 19)) ? 0 : 8;
+                }
+                return 2;
+            case 8:
+                return (i % 10 != 1 || i == 11) ? 0 : 2;
             case 9:
-                return new TLRPC.TL_messageEntityBold();
+                int i7 = i % 100;
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 0 || (i7 >= 2 && i7 <= 10)) {
+                    return 8;
+                }
+                return (i7 < 11 || i7 > 19) ? 0 : 16;
             case 10:
-                return new TLRPC.TL_messageEntityItalic();
+                return 0;
             case 11:
-                return new TLRPC.TL_messageEntitySpoiler();
+                return i == 1 ? 2 : 0;
+            case 12:
+                int i8 = i % 100;
+                int i9 = i % 10;
+                if (i == 1) {
+                    return 2;
+                }
+                if (i9 < 2 || i9 > 4 || (i8 >= 12 && i8 <= 14)) {
+                    return ((i9 < 0 || i9 > 1) && (i9 < 5 || i9 > 9) && (i8 < 12 || i8 > 14)) ? 0 : 16;
+                }
+                return 8;
+            case 13:
+                int i10 = i % 100;
+                if (i == 1) {
+                    return 2;
+                }
+                return (i == 0 || (i10 >= 1 && i10 <= 19)) ? 8 : 0;
+            case 14:
+                int i11 = i % 100;
+                int i12 = i % 10;
+                if (i12 != 1 || i11 == 11) {
+                    return (i12 < 2 || i12 > 4 || (i11 >= 12 && i11 <= 14)) ? 0 : 8;
+                }
+                return 2;
+            case 15:
+                int i13 = i % 100;
+                if (i13 == 1) {
+                    return 2;
+                }
+                if (i13 == 2) {
+                    return 4;
+                }
+                return (i13 < 3 || i13 > 4) ? 0 : 8;
+            case 16:
+                if (i < 0 || i > 1) {
+                    return (i < 2 || i > 10) ? 0 : 8;
+                }
+                return 2;
+            case 17:
+                if (i != 1) {
+                    return i == 2 ? 4 : 0;
+                }
+                return 2;
+            case 18:
+                if (i == 0) {
+                    return 1;
+                }
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 2) {
+                    return 4;
+                }
+                if (i == 3) {
+                    return 8;
+                }
+                return i == 6 ? 16 : 0;
             default:
-                return new TLRPC.TL_messageEntityStrike();
+                return (i == 0 || i == 1) ? 2 : 0;
         }
-    }
-
-    public /* synthetic */ gi6(byte b) {
-        this.a = b;
     }
 }

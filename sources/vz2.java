@@ -9,7 +9,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class vz2 implements Iterable {
     public final Object a = new Object();
@@ -17,32 +17,32 @@ public final class vz2 implements Iterable {
     public Set c = Collections.EMPTY_SET;
     public List d = Collections.EMPTY_LIST;
 
-    public final int h(lu3 lu3Var) {
+    public final int h(mu3 mu3Var) {
         int intValue;
         synchronized (this.a) {
-            intValue = this.b.containsKey(lu3Var) ? ((Integer) this.b.get(lu3Var)).intValue() : 0;
+            intValue = this.b.containsKey(mu3Var) ? ((Integer) this.b.get(mu3Var)).intValue() : 0;
         }
         return intValue;
     }
 
-    public final void i(lu3 lu3Var) {
+    public final void i(mu3 mu3Var) {
         synchronized (this.a) {
-            Integer num = (Integer) this.b.get(lu3Var);
+            Integer num = (Integer) this.b.get(mu3Var);
             if (num == null) {
                 return;
             }
             ArrayList arrayList = new ArrayList(this.d);
-            arrayList.remove(lu3Var);
+            arrayList.remove(mu3Var);
             this.d = DesugarCollections.unmodifiableList(arrayList);
             int intValue = num.intValue();
             HashMap hashMap = this.b;
             if (intValue == 1) {
-                hashMap.remove(lu3Var);
+                hashMap.remove(mu3Var);
                 HashSet hashSet = new HashSet(this.c);
-                hashSet.remove(lu3Var);
+                hashSet.remove(mu3Var);
                 this.c = DesugarCollections.unmodifiableSet(hashSet);
             } else {
-                hashMap.put(lu3Var, Integer.valueOf(num.intValue() - 1));
+                hashMap.put(mu3Var, Integer.valueOf(num.intValue() - 1));
             }
         }
     }

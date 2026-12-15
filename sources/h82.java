@@ -7,84 +7,84 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class h82 implements v22 {
     public final /* synthetic */ e a;
-    public final /* synthetic */ xmc b;
+    public final /* synthetic */ zmc b;
     public final /* synthetic */ o51 c;
 
-    public h82(o51 o51Var, xmc xmcVar, e eVar) {
+    public h82(o51 o51Var, zmc zmcVar, e eVar) {
         this.a = eVar;
-        this.b = xmcVar;
+        this.b = zmcVar;
         this.c = o51Var;
     }
 
     @Override // v22
     public final void A(p1 p1Var) {
-        rv7.f(this.a.getCurrentAccount()).d(p1Var);
+        sv7.f(this.a.getCurrentAccount()).d(p1Var);
     }
 
     @Override // v22
     public final void C1(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
         o51 o51Var = this.c;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = o51Var.p1;
-        xmc xmcVar = this.b;
+        zmc zmcVar = this.b;
         if (i == 15) {
             e eVar = this.a;
-            dk.d0(eVar.getContext(), eVar.getResourceProvider(), null, null, new g82(xmcVar, (byte) 0), null);
+            dk.d0(eVar.getContext(), eVar.getResourceProvider(), null, null, new g82(zmcVar, (byte) 0), null);
         } else if (i == 7 || i == 8) {
             HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
             ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
             if (selectedPhotosOrder.size() > 0) {
                 Object obj = selectedPhotos.get(selectedPhotosOrder.get(0));
-                pga pgaVar = new pga();
-                if (obj instanceof tu6) {
-                    tu6 tu6Var = (tu6) obj;
-                    String str = tu6Var.h;
+                qga qgaVar = new qga();
+                if (obj instanceof uu6) {
+                    uu6 uu6Var = (uu6) obj;
+                    String str = uu6Var.h;
                     if (str != null) {
-                        pgaVar.c = str;
+                        qgaVar.c = str;
                     } else {
-                        pgaVar.c = tu6Var.I;
+                        qgaVar.c = uu6Var.I;
                     }
-                    pgaVar.e = tu6Var.c;
-                    pgaVar.f = tu6Var.g;
-                    pgaVar.k = tu6Var.s;
-                    pgaVar.p = tu6Var.d();
-                    pgaVar.z = tu6Var.m;
-                    pgaVar.q = true;
-                    pgaVar.o = tu6Var.b;
-                    CharSequence charSequence = tu6Var.a;
-                    pgaVar.d = charSequence != null ? charSequence.toString() : null;
-                    pgaVar.i = tu6Var.n;
-                    pgaVar.j = tu6Var.r;
-                    pgaVar.h = tu6Var.x;
-                    pgaVar.v = tu6Var.S;
-                    pgaVar.y = tu6Var;
-                } else if (obj instanceof xu6) {
-                    xu6 xu6Var = (xu6) obj;
-                    String str2 = xu6Var.h;
+                    qgaVar.e = uu6Var.c;
+                    qgaVar.f = uu6Var.g;
+                    qgaVar.k = uu6Var.s;
+                    qgaVar.p = uu6Var.d();
+                    qgaVar.z = uu6Var.m;
+                    qgaVar.q = true;
+                    qgaVar.o = uu6Var.b;
+                    CharSequence charSequence = uu6Var.a;
+                    qgaVar.d = charSequence != null ? charSequence.toString() : null;
+                    qgaVar.i = uu6Var.n;
+                    qgaVar.j = uu6Var.r;
+                    qgaVar.h = uu6Var.x;
+                    qgaVar.v = uu6Var.S;
+                    qgaVar.y = uu6Var;
+                } else if (obj instanceof yu6) {
+                    yu6 yu6Var = (yu6) obj;
+                    String str2 = yu6Var.h;
                     if (str2 != null) {
-                        pgaVar.c = str2;
+                        qgaVar.c = str2;
                     } else {
-                        pgaVar.l = xu6Var;
+                        qgaVar.l = yu6Var;
                     }
-                    pgaVar.e = xu6Var.c;
-                    pgaVar.f = xu6Var.g;
-                    pgaVar.k = xu6Var.s;
-                    CharSequence charSequence2 = xu6Var.I;
-                    pgaVar.d = charSequence2 != null ? charSequence2.toString() : null;
-                    pgaVar.i = xu6Var.n;
-                    pgaVar.j = xu6Var.r;
-                    pgaVar.h = xu6Var.x;
-                    TLRPC.BotInlineResult botInlineResult = xu6Var.N;
-                    if (botInlineResult != null && xu6Var.H) {
-                        pgaVar.m = botInlineResult;
-                        pgaVar.n = xu6Var.O;
+                    qgaVar.e = yu6Var.c;
+                    qgaVar.f = yu6Var.g;
+                    qgaVar.k = yu6Var.s;
+                    CharSequence charSequence2 = yu6Var.I;
+                    qgaVar.d = charSequence2 != null ? charSequence2.toString() : null;
+                    qgaVar.i = yu6Var.n;
+                    qgaVar.j = yu6Var.r;
+                    qgaVar.h = yu6Var.x;
+                    TLRPC.BotInlineResult botInlineResult = yu6Var.N;
+                    if (botInlineResult != null && yu6Var.H) {
+                        qgaVar.m = botInlineResult;
+                        qgaVar.n = yu6Var.O;
                     }
                     System.currentTimeMillis();
                 }
-                xmcVar.a(new xp8(pgaVar));
+                zmcVar.a(new yp8(qgaVar));
             }
         }
         o51Var.W(true);

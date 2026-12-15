@@ -1,30 +1,100 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class l1b implements pmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s4b b;
+import android.text.TextUtils;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-    public /* synthetic */ l1b(s4b s4bVar, byte b) {
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class l1b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t4b b;
+    public final /* synthetic */ String c;
+
+    public /* synthetic */ l1b(t4b t4bVar, String str, byte b) {
         this.a = b;
-        this.b = s4bVar;
+        this.b = t4bVar;
+        this.c = str;
     }
 
-    @Override // pmc
-    public final Object run() {
-        byte b = this.a;
-        s4b s4bVar = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                if (s4bVar.I) {
-                    return null;
+                t4b t4bVar = this.b;
+                String str = this.c;
+                v11.w(t4bVar.getContext(), mj7.s1(t4bVar.a).n4.P1.f + str, false);
+                break;
+            case 1:
+                t4b t4bVar2 = this.b;
+                String str2 = this.c;
+                v11.w(t4bVar2.getContext(), mj7.s1(t4bVar2.a).n4.P1.f + str2, false);
+                break;
+            case 2:
+                t4b t4bVar3 = this.b;
+                String str3 = this.c;
+                v11.w(t4bVar3.getContext(), mj7.s1(t4bVar3.a).n4.P1.f + str3, false);
+                break;
+            case 3:
+                t4b t4bVar4 = this.b;
+                String str4 = this.c;
+                v11.w(t4bVar4.getContext(), mj7.s1(t4bVar4.a).n4.P1.f + str4, false);
+                break;
+            case 4:
+                t4b t4bVar5 = this.b;
+                String str5 = this.c;
+                long j = t4bVar5.O1;
+                t4bVar5.b2.setLoading(false);
+                if (!TextUtils.isEmpty(str5)) {
+                    t4bVar5.dismiss();
+                    e Q = LaunchActivity.Q();
+                    if (Q != null) {
+                        if (Q instanceof gw1) {
+                            gw1 gw1Var = (gw1) Q;
+                            if (gw1Var.a() == j) {
+                                m41.b0(gw1Var).I(R.raw.gift, ii6.M0(2131744656, null), bm.V2(ii6.a0(null, null, 2131744654, si3.s(j)))).k(true);
+                                break;
+                            }
+                        }
+                        sv7 f = sv7.f(t4bVar5.a);
+                        Long valueOf = Long.valueOf(j);
+                        Boolean bool = Boolean.FALSE;
+                        f.k(6, valueOf, bool);
+                        sv7.f(t4bVar5.a).k(5, Long.valueOf(j), bool);
+                        gw1 da = gw1.da(j);
+                        da.whenFullyVisible(new bra(t4bVar5, da, (byte) 17));
+                        Q.presentFragment(da);
+                        break;
+                    }
+                } else {
+                    t4bVar5.w2(0, true, null);
+                    break;
                 }
-                my0 my0Var = s4bVar.c;
-                e41.a(my0Var, new y2b(s4bVar, my0Var));
-                return new m41(my0Var, s4bVar.H0);
+                break;
+            case 5:
+                t4b t4bVar6 = this.b;
+                bm.g(this.c);
+                e41 k = t4bVar6.j().k(false);
+                k.u = true;
+                k.j();
+                break;
+            case 6:
+                t4b t4bVar7 = this.b;
+                String str6 = this.c;
+                t4bVar7.dismiss();
+                v11.u(t4bVar7.getContext(), "https://" + mj7.s1(t4bVar7.a).P2 + "/" + str6);
+                break;
+            case 7:
+                t4b t4bVar8 = this.b;
+                String str7 = this.c;
+                v11.w(t4bVar8.getContext(), mj7.s1(t4bVar8.a).n4.P1.f + str7, false);
+                break;
             default:
-                return s4bVar.j();
+                t4b t4bVar9 = this.b;
+                String str8 = this.c;
+                v11.w(t4bVar9.getContext(), mj7.s1(t4bVar9.a).n4.P1.f + str8, false);
+                break;
         }
     }
 }

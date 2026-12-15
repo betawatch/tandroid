@@ -3,7 +3,7 @@
 import android.net.Uri;
 import java.util.Map;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class ha3 {
     public Uri a;
@@ -16,7 +16,7 @@ public final class ha3 {
     public byte h;
 
     public final ia3 a() {
-        k7f.l(this.a, "The uri must be set.");
+        m7f.l(this.a, "The uri must be set.");
         return new ia3(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h);
     }
 }

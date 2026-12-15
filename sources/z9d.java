@@ -1,58 +1,155 @@
 // default package
 
-import java.util.ArrayList;
+import java.io.UnsupportedEncodingException;
+import java.security.SecureRandom;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class z9d extends Thread {
-    public final t9d a;
+public final class z9d {
+    public boolean a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public int e;
+    public boolean f;
+    public byte[] g;
 
-    public z9d(String str, t9d t9dVar, int i) {
-        super(str);
-        this.a = t9dVar;
+    public static z9d a(int i, String str) {
+        z9d z9dVar = new z9d();
+        z9dVar.a = true;
+        z9dVar.e = 8;
+        byte[] bArr = {3, (byte) (i & sv7.d4)};
+        if (str == null || str.length() == 0) {
+            z9dVar.c(bArr);
+            return z9dVar;
+        }
+        byte[] a = ym7.a(str);
+        byte[] bArr2 = new byte[a.length + 2];
+        System.arraycopy(bArr, 0, bArr2, 0, 2);
+        System.arraycopy(a, 0, bArr2, 2, a.length);
+        z9dVar.c(bArr2);
+        return z9dVar;
     }
 
-    public abstract void a();
+    public final int b() {
+        byte[] bArr = this.g;
+        if (bArr == null || bArr.length < 2) {
+            return 1005;
+        }
+        return ((bArr[0] & 255) << 8) | (bArr[1] & 255);
+    }
 
-    @Override // java.lang.Thread, java.lang.Runnable
-    public final void run() {
-        vl4 vl4Var = this.a.d;
-        int i = 0;
-        if (vl4Var != null) {
-            ArrayList arrayList = (ArrayList) vl4Var.u();
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                x95 x95Var = (x95) obj;
-                try {
-                    try {
-                        x95Var.getClass();
-                    } catch (Throwable unused) {
-                        x95Var.getClass();
+    public final void c(byte[] bArr) {
+        if (bArr != null && bArr.length == 0) {
+            bArr = null;
+        }
+        this.g = bArr;
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder r = jo4.r("WebSocketFrame(FIN=");
+        r.append(this.a ? "1" : "0");
+        r.append(",RSV1=");
+        r.append(this.b ? "1" : "0");
+        r.append(",RSV2=");
+        r.append(this.c ? "1" : "0");
+        r.append(",RSV3=");
+        r.append(this.d ? "1" : "0");
+        r.append(",Opcode=");
+        int i = this.e;
+        SecureRandom secureRandom = ym7.a;
+        if (i == 0) {
+            str = "CONTINUATION";
+        } else if (i == 1) {
+            str = "TEXT";
+        } else if (i != 2) {
+            switch (i) {
+                case 8:
+                    str = "CLOSE";
+                    break;
+                case 9:
+                    str = "PING";
+                    break;
+                case 10:
+                    str = "PONG";
+                    break;
+                default:
+                    if (1 <= i && i <= 7) {
+                        str = String.format("DATA(0x%X)", Integer.valueOf(i));
+                        break;
+                    } else if (8 <= i && i <= 15) {
+                        str = String.format("CONTROL(0x%X)", Integer.valueOf(i));
+                        break;
+                    } else {
+                        str = String.format("0x%X", Integer.valueOf(i));
+                        break;
                     }
-                } catch (Throwable unused2) {
+                    break;
+            }
+        } else {
+            str = "BINARY";
+        }
+        r.append(str);
+        r.append(",Length=");
+        byte[] bArr = this.g;
+        r.append(bArr == null ? 0 : bArr.length);
+        int i2 = this.e;
+        String str2 = null;
+        if (i2 == 1) {
+            r.append(",Payload=");
+            if (this.g == null) {
+                r.append("null");
+            } else if (this.b) {
+                r.append("compressed");
+            } else {
+                r.append("\"");
+                byte[] bArr2 = this.g;
+                if (bArr2 != null) {
+                    try {
+                        str2 = new String(bArr2, 0, bArr2.length, "UTF-8");
+                    } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused) {
+                    }
+                }
+                r.append(str2);
+                r.append("\"");
+            }
+        } else if (i2 == 2) {
+            r.append(",Payload=");
+            if (this.g == null) {
+                r.append("null");
+            } else if (this.b) {
+                r.append("compressed");
+            } else {
+                int i3 = 0;
+                while (true) {
+                    byte[] bArr3 = this.g;
+                    if (i3 < bArr3.length) {
+                        r.append(String.format("%02X ", Integer.valueOf(bArr3[i3] & 255)));
+                        i3++;
+                    } else if (bArr3.length != 0) {
+                        r.setLength(r.length() - 1);
+                    }
                 }
             }
-        }
-        a();
-        if (vl4Var != null) {
-            ArrayList arrayList2 = (ArrayList) vl4Var.u();
-            int size2 = arrayList2.size();
-            while (i < size2) {
-                Object obj2 = arrayList2.get(i);
-                i++;
-                x95 x95Var2 = (x95) obj2;
+        } else if (i2 == 8) {
+            r.append(",CloseCode=");
+            r.append(b());
+            r.append(",Reason=");
+            byte[] bArr4 = this.g;
+            if (bArr4 != null && bArr4.length >= 3) {
                 try {
-                    try {
-                        x95Var2.getClass();
-                    } catch (Throwable unused3) {
-                        x95Var2.getClass();
-                    }
-                } catch (Throwable unused4) {
+                    str2 = new String(bArr4, 2, bArr4.length - 2, "UTF-8");
+                } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused2) {
                 }
             }
+            if (str2 == null) {
+                r.append("null");
+            } else {
+                dt8.A("\"", str2, "\"", r);
+            }
         }
+        r.append(")");
+        return r.toString();
     }
 }

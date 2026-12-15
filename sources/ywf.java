@@ -1,158 +1,251 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.lang.reflect.Field;
+import java.nio.Buffer;
+import java.nio.ByteOrder;
+import java.security.AccessController;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import libcore.io.Memory;
+import sun.misc.Unsafe;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public abstract class ywf {
-    public static final frd a;
+    public static final Unsafe a;
+    public static final Class b;
+    public static final kkc c;
+    public static final boolean d;
+    public static final boolean e;
+    public static final long f;
+    public static final boolean g;
 
+    /* JADX WARN: Removed duplicated region for block: B:22:0x014e  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x015f  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x008b  */
     static {
-        if (wwf.e && wwf.d) {
-            int i = dtf.a;
+        Unsafe unsafe;
+        boolean z;
+        kkc kkcVar;
+        boolean z2;
+        Field b2;
+        kkc kkcVar2;
+        xwf xwfVar = null;
+        try {
+            unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 7));
+        } catch (Throwable unused) {
+            unsafe = null;
         }
-        a = new frd((byte) 4);
-    }
-
-    public static /* bridge */ /* synthetic */ int a(byte[] bArr, int i, int i2) {
-        int i3;
-        int i4 = i2 - i;
-        int i5 = bArr[i - 1];
-        if (i4 == 0) {
-            if (i5 <= -12) {
-                return i5;
+        a = unsafe;
+        int i = ftf.a;
+        b = Memory.class;
+        Class<?> cls = Long.TYPE;
+        boolean l = l(cls);
+        Class<?> cls2 = Integer.TYPE;
+        boolean l2 = l(cls2);
+        char c2 = 1;
+        byte b3 = 0;
+        if (unsafe != null) {
+            if (l) {
+                xwfVar = new xwf(unsafe, c2 == true ? 1 : 0);
+            } else if (l2) {
+                xwfVar = new xwf(unsafe, b3);
             }
-            return -1;
         }
-        if (i4 == 1) {
-            int i6 = bArr[i];
-            if (i5 > -12 || i6 > -65) {
-                return -1;
+        c = xwfVar;
+        if (xwfVar != null) {
+            try {
+                Class<?> cls3 = xwfVar.a.getClass();
+                cls3.getMethod("objectFieldOffset", Field.class);
+                cls3.getMethod("getLong", Object.class, cls);
+            } catch (Throwable th) {
+                Logger.getLogger(ywf.class.getName()).logp(Level.WARNING, "com.google.protobuf.UnsafeUtil", "logMissingMethod", "platform method missing - proto runtime falling back to safer methods: ".concat(th.toString()));
             }
-            i3 = i6 << 8;
-        } else {
-            if (i4 != 2) {
-                g95.i();
-                return 0;
-            }
-            int i7 = bArr[i];
-            int i8 = bArr[i + 1];
-            if (i5 > -12 || i7 > -65 || i8 > -65) {
-                return -1;
-            }
-            i3 = i8 << 16;
-            i5 ^= i7 << 8;
-        }
-        return i5 ^ i3;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x001f, code lost:
-    
-        return r11 + r0;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int b(String str, byte[] bArr, int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        char charAt;
-        int length = str.length();
-        int i6 = 0;
-        while (true) {
-            i3 = i + i2;
-            if (i6 >= length || (i5 = i6 + i) >= i3 || (charAt = str.charAt(i6)) >= 128) {
-                break;
-            }
-            bArr[i5] = (byte) charAt;
-            i6++;
-        }
-        int i7 = i + i6;
-        while (i6 < length) {
-            char charAt2 = str.charAt(i6);
-            if (charAt2 < 128 && i7 < i3) {
-                bArr[i7] = (byte) charAt2;
-                i7++;
-            } else if (charAt2 < 2048 && i7 <= i3 - 2) {
-                bArr[i7] = (byte) ((charAt2 >>> 6) | 960);
-                bArr[i7 + 1] = (byte) ((charAt2 & '?') | 128);
-                i7 += 2;
-            } else {
-                if ((charAt2 >= 55296 && charAt2 <= 57343) || i7 > i3 - 3) {
-                    if (i7 > i3 - 4) {
-                        if (charAt2 >= 55296 && charAt2 <= 57343 && ((i4 = i6 + 1) == str.length() || !Character.isSurrogatePair(charAt2, str.charAt(i4)))) {
-                            throw new xwf(i6, length);
-                        }
-                        oqf.e(charAt2, i7);
-                        return 0;
+            if (b() != null) {
+                z = true;
+                d = z;
+                kkcVar = c;
+                if (kkcVar != null) {
+                    try {
+                        Class<?> cls4 = kkcVar.a.getClass();
+                        cls4.getMethod("objectFieldOffset", Field.class);
+                        cls4.getMethod("arrayBaseOffset", Class.class);
+                        cls4.getMethod("arrayIndexScale", Class.class);
+                        cls4.getMethod("getInt", Object.class, cls);
+                        cls4.getMethod("putInt", Object.class, cls, cls2);
+                        cls4.getMethod("getLong", Object.class, cls);
+                        cls4.getMethod("putLong", Object.class, cls, cls);
+                        cls4.getMethod("getObject", Object.class, cls);
+                        cls4.getMethod("putObject", Object.class, cls, Object.class);
+                        z2 = true;
+                    } catch (Throwable th2) {
+                        Logger.getLogger(ywf.class.getName()).logp(Level.WARNING, "com.google.protobuf.UnsafeUtil", "logMissingMethod", "platform method missing - proto runtime falling back to safer methods: ".concat(th2.toString()));
                     }
-                    int i8 = i6 + 1;
-                    if (i8 != str.length()) {
-                        char charAt3 = str.charAt(i8);
-                        if (Character.isSurrogatePair(charAt2, charAt3)) {
-                            int i9 = i7 + 3;
-                            int codePoint = Character.toCodePoint(charAt2, charAt3);
-                            bArr[i7] = (byte) ((codePoint >>> 18) | rv7.O3);
-                            bArr[i7 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
-                            bArr[i7 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
-                            i7 += 4;
-                            bArr[i9] = (byte) ((codePoint & 63) | 128);
-                            i6 = i8;
-                        } else {
-                            i6 = i8;
-                        }
+                    e = z2;
+                    f = m(byte[].class);
+                    m(boolean[].class);
+                    a(boolean[].class);
+                    m(int[].class);
+                    a(int[].class);
+                    m(long[].class);
+                    a(long[].class);
+                    m(float[].class);
+                    a(float[].class);
+                    m(double[].class);
+                    a(double[].class);
+                    m(Object[].class);
+                    a(Object[].class);
+                    b2 = b();
+                    if (b2 != null && (kkcVar2 = c) != null) {
+                        kkcVar2.a.objectFieldOffset(b2);
                     }
-                    throw new xwf(i6 - 1, length);
+                    g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
                 }
-                bArr[i7] = (byte) ((charAt2 >>> '\f') | 480);
-                bArr[i7 + 1] = (byte) (((charAt2 >>> 6) & 63) | 128);
-                bArr[i7 + 2] = (byte) ((charAt2 & '?') | 128);
-                i7 += 3;
+                z2 = false;
+                e = z2;
+                f = m(byte[].class);
+                m(boolean[].class);
+                a(boolean[].class);
+                m(int[].class);
+                a(int[].class);
+                m(long[].class);
+                a(long[].class);
+                m(float[].class);
+                a(float[].class);
+                m(double[].class);
+                a(double[].class);
+                m(Object[].class);
+                a(Object[].class);
+                b2 = b();
+                if (b2 != null) {
+                    kkcVar2.a.objectFieldOffset(b2);
+                }
+                g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
             }
-            i6++;
         }
-        return i7;
+        z = false;
+        d = z;
+        kkcVar = c;
+        if (kkcVar != null) {
+        }
+        z2 = false;
+        e = z2;
+        f = m(byte[].class);
+        m(boolean[].class);
+        a(boolean[].class);
+        m(int[].class);
+        a(int[].class);
+        m(long[].class);
+        a(long[].class);
+        m(float[].class);
+        a(float[].class);
+        m(double[].class);
+        a(double[].class);
+        m(Object[].class);
+        a(Object[].class);
+        b2 = b();
+        if (b2 != null) {
+        }
+        g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
     }
 
-    public static int c(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
+    public static void a(Class cls) {
+        if (e) {
+            c.a.arrayIndexScale(cls);
         }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (charAt2 >= 55296 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) < 65536) {
-                                throw new xwf(i, length2);
-                            }
-                            i++;
-                        }
-                    }
-                    i++;
-                }
-                i2 += i3;
-            }
+    }
+
+    public static Field b() {
+        Field field;
+        Field field2;
+        int i = ftf.a;
+        try {
+            field = Buffer.class.getDeclaredField("effectiveDirectAddress");
+        } catch (Throwable unused) {
+            field = null;
         }
-        if (i2 >= length) {
-            return i2;
+        if (field != null) {
+            return field;
         }
-        oqf.d(i2 + 4294967296L);
-        return 0;
+        try {
+            field2 = Buffer.class.getDeclaredField("address");
+        } catch (Throwable unused2) {
+            field2 = null;
+        }
+        if (field2 == null || field2.getType() != Long.TYPE) {
+            return null;
+        }
+        return field2;
+    }
+
+    public static void c(Object obj, long j, byte b2) {
+        kkc kkcVar = c;
+        long j2 = (-4) & j;
+        int i = kkcVar.a.getInt(obj, j2);
+        int i2 = ((~((int) j)) & 3) << 3;
+        kkcVar.a.putInt(obj, j2, (i & (~(sv7.d4 << i2))) | ((b2 & 255) << i2));
+    }
+
+    public static void d(Object obj, long j, byte b2) {
+        kkc kkcVar = c;
+        long j2 = (-4) & j;
+        int i = (((int) j) & 3) << 3;
+        kkcVar.a.putInt(obj, j2, (kkcVar.a.getInt(obj, j2) & (~(sv7.d4 << i))) | ((b2 & 255) << i));
+    }
+
+    public static int e(Object obj, long j) {
+        return c.a.getInt(obj, j);
+    }
+
+    public static long f(Object obj, long j) {
+        return c.a.getLong(obj, j);
+    }
+
+    public static Object g(Object obj, long j) {
+        return c.a.getObject(obj, j);
+    }
+
+    public static void h(Object obj, long j, int i) {
+        c.a.putInt(obj, j, i);
+    }
+
+    public static void i(Object obj, long j, Object obj2) {
+        c.a.putObject(obj, j, obj2);
+    }
+
+    public static /* bridge */ /* synthetic */ boolean j(Object obj, long j) {
+        return ((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & sv7.d4)) != 0;
+    }
+
+    public static /* bridge */ /* synthetic */ boolean k(Object obj, long j) {
+        return ((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & sv7.d4)) != 0;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static boolean l(Class cls) {
+        int i = ftf.a;
+        try {
+            Class cls2 = b;
+            Class cls3 = Boolean.TYPE;
+            cls2.getMethod("peekLong", cls, cls3);
+            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
+            Class cls4 = Integer.TYPE;
+            cls2.getMethod("pokeInt", cls, cls4, cls3);
+            cls2.getMethod("peekInt", cls, cls3);
+            cls2.getMethod("pokeByte", cls, Byte.TYPE);
+            cls2.getMethod("peekByte", cls);
+            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
+            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
+            return true;
+        } catch (Throwable unused) {
+            return false;
+        }
+    }
+
+    public static int m(Class cls) {
+        if (e) {
+            return c.a.arrayBaseOffset(cls);
+        }
+        return -1;
     }
 }

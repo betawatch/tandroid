@@ -1,33 +1,15 @@
 // default package
 
-import android.util.Pair;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class ox7 {
     public final long a;
-    public String b;
-    public final HashMap c;
-    public boolean d;
-    public long e;
+    public final long b;
+    public final boolean c;
 
-    public ox7(String str, long j, int i, long j2, long j3) {
-        HashMap hashMap = new HashMap();
-        this.c = hashMap;
+    public ox7(long j, long j2, boolean z) {
         this.a = j;
-        this.b = str;
-        hashMap.put(Integer.valueOf(i), new Pair(Long.valueOf(j2), Long.valueOf(j3)));
-        this.e = j2;
-    }
-
-    public final long a() {
-        long j = -1;
-        for (Pair pair : this.c.values()) {
-            if (j == -1 || j > ((Long) pair.first).longValue()) {
-                j = ((Long) pair.first).longValue();
-            }
-        }
-        return j;
+        this.b = j2;
+        this.c = z;
     }
 }

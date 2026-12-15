@@ -1,49 +1,48 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
 import android.view.View;
-import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class e7a extends FrameLayout {
-    private final Path a;
-    public final /* synthetic */ g7a b;
+public final /* synthetic */ class e7a implements wz7, vd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h7a b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e7a(g7a g7aVar, Activity activity) {
-        super(activity);
-        this.b = g7aVar;
-        this.a = new Path();
+    public /* synthetic */ e7a(h7a h7aVar, byte b) {
+        this.a = b;
+        this.b = h7aVar;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        g7a g7aVar = this.b;
-        RectF rectF = g7aVar.S;
-        if (view == g7aVar.O || view == g7aVar.y) {
-            canvas.save();
-            canvas.clipRect(0.0f, bm.U1(g7aVar.U, 0.0f, g7aVar.s), getWidth(), bm.U1(g7aVar.V, getHeight(), g7aVar.s));
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
+    @Override // vd
+    public final void o(de deVar, int i) {
+        byte b = this.a;
+        h7a h7aVar = this.b;
+        switch (b) {
+            case 1:
+                de deVar2 = h7aVar.d0;
+                if (deVar2 != null) {
+                    deVar2.dismiss();
+                    break;
+                }
+                break;
+            default:
+                de deVar3 = h7aVar.d0;
+                if (deVar3 != null) {
+                    deVar3.dismiss();
+                    h7aVar.d0 = null;
+                }
+                h7aVar.dismiss();
+                break;
         }
-        if (view != g7aVar.Q) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.save();
-        this.a.rewind();
-        this.a.addCircle(rectF.centerX() + g7aVar.O.getX(), rectF.centerY() + g7aVar.O.getY(), rectF.width() / 2.0f, Path.Direction.CW);
-        canvas.clipPath(this.a);
-        canvas.clipRect(0.0f, bm.U1(g7aVar.U, 0.0f, g7aVar.s), getWidth(), bm.U1(g7aVar.V, getHeight(), g7aVar.s));
-        canvas.translate(-g7aVar.Q.getX(), -g7aVar.Q.getY());
-        canvas.translate(g7aVar.O.getX() + rectF.left, g7aVar.O.getY() + rectF.top);
-        canvas.scale(rectF.width() / g7aVar.Q.getMeasuredWidth(), rectF.height() / g7aVar.Q.getMeasuredHeight(), g7aVar.Q.getX(), g7aVar.Q.getY());
-        boolean drawChild2 = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild2;
+    }
+
+    @Override // wz7
+    public final pdd r1(View view, pdd pddVar) {
+        vw5 I0 = bm.I0(pddVar, false);
+        h7a h7aVar = this.b;
+        h7aVar.e = I0;
+        h7aVar.c.setPadding(I0.a, I0.b, I0.c, I0.d);
+        h7aVar.b.requestLayout();
+        return pdd.b;
     }
 }

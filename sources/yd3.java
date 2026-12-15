@@ -5,9 +5,9 @@ import java.io.InterruptedIOException;
 import java.util.Arrays;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class yd3 implements cb4 {
+public final class yd3 implements db4 {
     public final u93 b;
     public final long c;
     public long d;
@@ -17,7 +17,7 @@ public final class yd3 implements cb4 {
     public final byte[] a = new byte[TLObject.FLAG_12];
 
     static {
-        lz6.a("media3.extractor");
+        mz6.a("media3.extractor");
     }
 
     public yd3(u93 u93Var, long j, long j2) {
@@ -46,7 +46,7 @@ public final class yd3 implements cb4 {
         return true;
     }
 
-    @Override // cb4
+    @Override // db4
     public final void b(int i, int i2, byte[] bArr) {
         f(bArr, i, i2, false);
     }
@@ -55,11 +55,11 @@ public final class yd3 implements cb4 {
         int i2 = this.f + i;
         byte[] bArr = this.e;
         if (i2 > bArr.length) {
-            this.e = Arrays.copyOf(this.e, nmc.i(bArr.length << 1, 65536 + i2, i2 + TLObject.FLAG_19));
+            this.e = Arrays.copyOf(this.e, pmc.i(bArr.length << 1, 65536 + i2, i2 + TLObject.FLAG_19));
         }
     }
 
-    @Override // cb4
+    @Override // db4
     public final boolean d(byte[] bArr, int i, int i2, boolean z) {
         int min;
         int i3 = this.h;
@@ -103,7 +103,7 @@ public final class yd3 implements cb4 {
         return min;
     }
 
-    @Override // cb4
+    @Override // db4
     public final boolean f(byte[] bArr, int i, int i2, boolean z) {
         if (!a(i2, z)) {
             return false;
@@ -112,27 +112,27 @@ public final class yd3 implements cb4 {
         return true;
     }
 
-    @Override // cb4
+    @Override // db4
     public final long g() {
         return this.d + this.f;
     }
 
-    @Override // cb4
+    @Override // db4
     public final long getLength() {
         return this.c;
     }
 
-    @Override // cb4
+    @Override // db4
     public final long getPosition() {
         return this.d;
     }
 
-    @Override // cb4
+    @Override // db4
     public final void h(int i) {
         a(i, false);
     }
 
-    @Override // cb4
+    @Override // db4
     public final void i() {
         this.f = 0;
     }
@@ -192,7 +192,7 @@ public final class yd3 implements cb4 {
         this.e = bArr2;
     }
 
-    @Override // cb4
+    @Override // db4
     public final void o(int i) {
         l(i, false);
     }
@@ -220,7 +220,7 @@ public final class yd3 implements cb4 {
         return i4;
     }
 
-    @Override // cb4
+    @Override // db4
     public final void readFully(byte[] bArr, int i, int i2) {
         d(bArr, i, i2, false);
     }

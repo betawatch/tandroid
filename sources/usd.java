@@ -1,38 +1,15 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public abstract class usd extends rod implements Set {
-    public transient hsd f;
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
-        }
-        return i;
-    }
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public abstract class usd {
+    public static final k74 a = new k74("audio_recorder_noise_suppression", m40.a);
+    public static final k74 b = new k74("round_video_output_resolution", ey9.b);
+    public static final k74 c = new k74("round_video_camera_resolution", ay9.a);
+    public static final k74 d = new k74("round_video_frame_rate", by9.b);
+    public static final ux5 e = new ux5();
+    public static final rn0 f = new rn0();
+    public static final k74 g = new k74("round_video_last_camera", zx9.a);
+    public static final k74 h = new k74("header_done_button_style", eva.a);
+    public static final k74 i = new k74("header_done_button_shape", dva.b);
 }

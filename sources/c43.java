@@ -16,7 +16,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class c43 extends wz0 {
     public final FrameLayout O1;
@@ -25,7 +25,7 @@ public final class c43 extends wz0 {
     public final ArrayList R1;
     public final HashSet S1;
     public boolean T1;
-    public rjc U1;
+    public tjc U1;
 
     public c43(Activity activity, HashSet hashSet) {
         super(activity, null, false, false, new s83());
@@ -35,19 +35,19 @@ public final class c43 extends wz0 {
         this.S1 = hashSet2;
         arrayList.addAll(hashSet);
         hashSet2.addAll(hashSet);
-        I(cyb.b5);
+        I(eyb.b5);
         final byte b = 0;
         this.r = false;
         FrameLayout frameLayout = new FrameLayout(activity);
         this.O1 = frameLayout;
         final byte b2 = 1;
         LinearLayout k = zu2.k(activity, 1);
-        frameLayout.addView(k, h3f.e(-1, -1, rv7.D1));
+        frameLayout.addView(k, j3f.e(-1, -1, sv7.D1));
         ImageView imageView = new ImageView(activity);
         imageView.setImageResource(R.drawable.ic_close_white);
         imageView.setColorFilter(new PorterDuffColorFilter(-8090220, PorterDuff.Mode.SRC_IN));
-        frameLayout.addView(imageView, h3f.d(24, 24.0f, 53, 0.0f, 14.0f, 14.0f, 0.0f));
-        r9f.a(imageView);
+        frameLayout.addView(imageView, j3f.d(24, 24.0f, 53, 0.0f, 14.0f, 14.0f, 0.0f));
+        t9f.a(imageView);
         imageView.setOnClickListener(new View.OnClickListener(this) { // from class: b43
             public final /* synthetic */ c43 b;
 
@@ -74,29 +74,29 @@ public final class c43 extends wz0 {
         });
         FrameLayout frameLayout2 = new FrameLayout(activity);
         int M = bm.M(80.0f);
-        int i = cyb.xi;
-        ShapeDrawable H = cyb.H(M, cyb.u0(i, this.H0));
-        azb M2 = ezb.M(i);
-        yxb yxbVar = this.H0;
+        int i = eyb.xi;
+        ShapeDrawable H = eyb.H(M, eyb.u0(i, this.H0));
+        czb M2 = gzb.M(i);
+        ayb aybVar = this.H0;
         frameLayout2.setBackground(H);
-        ezb.j(frameLayout2, H, M2, null, yxbVar);
+        gzb.j(frameLayout2, H, M2, null, aybVar);
         ImageView imageView2 = new ImageView(activity);
         imageView2.setImageResource(R.drawable.filled_calls_users);
-        frameLayout2.addView(imageView2, h3f.e(56, 56, 17));
-        k.addView(frameLayout2, h3f.t(80, 80, 1, 2, 21, 2, 13));
-        int i2 = cyb.A6;
-        fd6 a = kbf.a(activity, 20.0f, i2, true, this.H0);
-        a.setText(hi6.M0(2131749204, null));
+        frameLayout2.addView(imageView2, j3f.e(56, 56, 17));
+        k.addView(frameLayout2, j3f.t(80, 80, 1, 2, 21, 2, 13));
+        int i2 = eyb.A6;
+        gd6 a = mbf.a(activity, 20.0f, i2, true, this.H0);
+        a.setText(ii6.M0(2131749204, null));
         a.setGravity(17);
-        k.addView(a, h3f.t(-1, -2, 1, 2, 0, 2, 4));
-        fd6 a2 = kbf.a(activity, 14.0f, i2, false, this.H0);
-        a2.setText(bm.V2(hi6.M0(2131749205, null)));
+        k.addView(a, j3f.t(-1, -2, 1, 2, 0, 2, 4));
+        gd6 a2 = mbf.a(activity, 14.0f, i2, false, this.H0);
+        a2.setText(bm.V2(ii6.M0(2131749205, null)));
         a2.setGravity(17);
-        a2.setMaxWidth(um5.a(a2.getText(), a2.getPaint()));
-        k.addView(a2, h3f.t(-1, -2, 1, 2, 0, 2, 23));
-        rjc rjcVar = this.U1;
-        if (rjcVar != null) {
-            rjcVar.O(false);
+        a2.setMaxWidth(vm5.a(a2.getText(), a2.getPaint()));
+        k.addView(a2, j3f.t(-1, -2, 1, 2, 0, 2, 23));
+        tjc tjcVar = this.U1;
+        if (tjcVar != null) {
+            tjcVar.O(false);
         }
         ve3 ve3Var = new ve3();
         ve3Var.m = false;
@@ -108,15 +108,15 @@ public final class c43 extends wz0 {
         FrameLayout frameLayout3 = new FrameLayout(activity);
         LinearLayout k2 = zu2.k(activity, 0);
         k2.setPadding(bm.M(14.0f) + this.s0, bm.M(14.0f), bm.M(14.0f) + this.s0, bm.M(14.0f));
-        frameLayout3.addView(k2, h3f.e(-1, -2, 87));
+        frameLayout3.addView(k2, j3f.e(-1, -2, 87));
         o61 o61Var = new o61(this.H0, activity, true);
         this.P1 = o61Var;
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         spannableStringBuilder.append((CharSequence) "x  ");
         spannableStringBuilder.setSpan(new ip2(R.drawable.profile_phone, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) hi6.M0(2131749202, null));
+        spannableStringBuilder.append((CharSequence) ii6.M0(2131749202, null));
         o61Var.i(spannableStringBuilder, false, true);
-        k2.addView(o61Var, h3f.q(-1, 48, 1.0f, rv7.D1, 0, 0, 6, 0));
+        k2.addView(o61Var, j3f.q(-1, 48, 1.0f, sv7.D1, 0, 0, 6, 0));
         o61Var.setOnClickListener(new View.OnClickListener(this) { // from class: b43
             public final /* synthetic */ c43 b;
 
@@ -146,9 +146,9 @@ public final class c43 extends wz0 {
         SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
         spannableStringBuilder2.append((CharSequence) "x  ");
         spannableStringBuilder2.setSpan(new ip2(R.drawable.profile_video, 0), 0, 1, 33);
-        spannableStringBuilder2.append((CharSequence) hi6.M0(2131749203, null));
+        spannableStringBuilder2.append((CharSequence) ii6.M0(2131749203, null));
         o61Var2.i(spannableStringBuilder2, false, true);
-        k2.addView(o61Var2, h3f.q(-1, 48, 1.0f, rv7.D1, 6, 0, 0, 0));
+        k2.addView(o61Var2, j3f.q(-1, 48, 1.0f, sv7.D1, 6, 0, 0, 0));
         final byte b3 = 2;
         o61Var2.setOnClickListener(new View.OnClickListener(this) { // from class: b43
             public final /* synthetic */ c43 b;
@@ -174,22 +174,22 @@ public final class c43 extends wz0 {
                 }
             }
         });
-        this.b.addView(frameLayout3, h3f.e(-1, -2, 87));
-        dg9 dg9Var = this.j1;
+        this.b.addView(frameLayout3, j3f.e(-1, -2, 87));
+        eg9 eg9Var = this.j1;
         int i3 = this.s0;
-        dg9Var.setPadding(i3, 0, i3, bm.M(76.0f));
+        eg9Var.setPadding(i3, 0, i3, bm.M(76.0f));
     }
 
     @Override // wz0
-    public final cg9 B0(dg9 dg9Var) {
-        rjc rjcVar = new rjc(dg9Var, getContext(), this.a, 0, true, new la2(this, (byte) 14), this.H0);
-        this.U1 = rjcVar;
-        return rjcVar;
+    public final dg9 B0(eg9 eg9Var) {
+        tjc tjcVar = new tjc(eg9Var, getContext(), this.a, 0, true, new la2(this, (byte) 14), this.H0);
+        this.U1 = tjcVar;
+        return tjcVar;
     }
 
     @Override // wz0
     public final CharSequence E0() {
-        return hi6.M0(2131749204, null);
+        return ii6.M0(2131749204, null);
     }
 
     public final void T0(boolean z) {

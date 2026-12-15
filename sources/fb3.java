@@ -2,9 +2,9 @@
 
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class fb3 extends zpb implements sv4 {
+public final class fb3 extends dqb implements tv4 {
     public final /* synthetic */ byte a = 1;
     public byte b;
     public final /* synthetic */ jb3 c;
@@ -13,11 +13,11 @@ public final class fb3 extends zpb implements sv4 {
     public final /* synthetic */ Object f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fb3(oh9 oh9Var, jb3 jb3Var, mh9 mh9Var, qz2 qz2Var) {
+    public fb3(ph9 ph9Var, jb3 jb3Var, nh9 nh9Var, qz2 qz2Var) {
         super(1, qz2Var);
-        this.e = oh9Var;
+        this.e = ph9Var;
         this.c = jb3Var;
-        this.f = mh9Var;
+        this.f = nh9Var;
     }
 
     @Override // yg0
@@ -28,20 +28,20 @@ public final class fb3 extends zpb implements sv4 {
         jb3 jb3Var = this.c;
         switch (b) {
             case 0:
-                return new fb3((oh9) obj2, jb3Var, (mh9) obj, qz2Var);
+                return new fb3((ph9) obj2, jb3Var, (nh9) obj, qz2Var);
             default:
-                return new fb3(jb3Var, (d03) obj2, (gw4) obj, qz2Var);
+                return new fb3(jb3Var, (d03) obj2, (hw4) obj, qz2Var);
         }
     }
 
-    @Override // sv4
+    @Override // tv4
     public final Object invoke(Object obj) {
         byte b = this.a;
-        mjc mjcVar = mjc.a;
+        ojc ojcVar = ojc.a;
         qz2 qz2Var = (qz2) obj;
         switch (b) {
         }
-        return ((fb3) create(qz2Var)).invokeSuspend(mjcVar);
+        return ((fb3) create(qz2Var)).invokeSuspend(ojcVar);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:17:0x005a  */
@@ -53,8 +53,8 @@ public final class fb3 extends zpb implements sv4 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
-        oh9 oh9Var;
-        mh9 mh9Var;
+        ph9 ph9Var;
+        nh9 nh9Var;
         f93 f93Var;
         Object obj2;
         byte b = this.a;
@@ -64,13 +64,13 @@ public final class fb3 extends zpb implements sv4 {
         jb3 jb3Var = this.c;
         switch (b) {
             case 0:
-                mh9 mh9Var2 = (mh9) obj3;
-                oh9 oh9Var2 = (oh9) obj4;
+                nh9 nh9Var2 = (nh9) obj3;
+                ph9 ph9Var2 = (ph9) obj4;
                 byte b2 = this.b;
                 try {
                 } catch (q03 unused) {
-                    Object obj5 = oh9Var2.a;
-                    this.d = mh9Var2;
+                    Object obj5 = ph9Var2.a;
+                    this.d = nh9Var2;
                     this.b = (byte) 3;
                     obj = jb3Var.i(obj5, true, this);
                     if (obj == m03Var) {
@@ -78,49 +78,49 @@ public final class fb3 extends zpb implements sv4 {
                     }
                 }
                 if (b2 == 0) {
-                    a9f.b(obj);
-                    this.d = oh9Var2;
+                    c9f.b(obj);
+                    this.d = ph9Var2;
                     this.b = (byte) 1;
-                    obj = ((eh4) jb3Var.j.getValue()).a(new sa3(3, (qz2) null), this);
+                    obj = ((fh4) jb3Var.j.getValue()).a(new sa3(3, (qz2) null), this);
                     if (obj == m03Var) {
                         return m03Var;
                     }
-                    oh9Var = oh9Var2;
+                    ph9Var = ph9Var2;
                 } else {
                     if (b2 != 1) {
                         if (b2 == 2) {
-                            mh9Var = (mh9) ((Serializable) this.d);
-                            a9f.b(obj);
-                            mh9Var.a = ((Number) obj).intValue();
-                            return mjc.a;
+                            nh9Var = (nh9) ((Serializable) this.d);
+                            c9f.b(obj);
+                            nh9Var.a = ((Number) obj).intValue();
+                            return ojc.a;
                         }
                         if (b2 != 3) {
-                            prb.b("call to 'resume' before 'invoke' with coroutine");
+                            trb.b("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        mh9Var2 = (mh9) ((Serializable) this.d);
-                        a9f.b(obj);
-                        mh9Var2.a = ((Number) obj).intValue();
-                        return mjc.a;
+                        nh9Var2 = (nh9) ((Serializable) this.d);
+                        c9f.b(obj);
+                        nh9Var2.a = ((Number) obj).intValue();
+                        return ojc.a;
                     }
-                    oh9Var = (oh9) ((Serializable) this.d);
-                    a9f.b(obj);
+                    ph9Var = (ph9) ((Serializable) this.d);
+                    c9f.b(obj);
                 }
-                oh9Var.a = obj;
-                wx5 c = jb3Var.c();
-                this.d = mh9Var2;
+                ph9Var.a = obj;
+                xx5 c = jb3Var.c();
+                this.d = nh9Var2;
                 this.b = (byte) 2;
                 obj = c.b(this);
                 if (obj == m03Var) {
                     return m03Var;
                 }
-                mh9Var = mh9Var2;
-                mh9Var.a = ((Number) obj).intValue();
-                return mjc.a;
+                nh9Var = nh9Var2;
+                nh9Var.a = ((Number) obj).intValue();
+                return ojc.a;
             default:
                 byte b3 = this.b;
                 if (b3 == 0) {
-                    a9f.b(obj);
+                    c9f.b(obj);
                     this.b = (byte) 1;
                     obj = jb3Var.h(true, this);
                     if (obj == m03Var) {
@@ -130,21 +130,21 @@ public final class fb3 extends zpb implements sv4 {
                     if (b3 != 1) {
                         if (b3 != 2) {
                             if (b3 != 3) {
-                                prb.b("call to 'resume' before 'invoke' with coroutine");
+                                trb.b("call to 'resume' before 'invoke' with coroutine");
                                 return null;
                             }
                             Object obj6 = this.d;
-                            a9f.b(obj);
+                            c9f.b(obj);
                             return obj6;
                         }
                         f93Var = (f93) this.d;
-                        a9f.b(obj);
+                        c9f.b(obj);
                         obj2 = f93Var.b;
                         if ((obj2 == null ? obj2.hashCode() : 0) == f93Var.c) {
-                            prb.b("Data in DataStore was mutated but DataStore is only compatible with Immutable types.");
+                            trb.b("Data in DataStore was mutated but DataStore is only compatible with Immutable types.");
                             return null;
                         }
-                        if (!dy5.a(f93Var.b, obj)) {
+                        if (!ey5.a(f93Var.b, obj)) {
                             this.d = obj;
                             this.b = (byte) 3;
                             if (jb3Var.i(obj, true, this) == m03Var) {
@@ -153,13 +153,13 @@ public final class fb3 extends zpb implements sv4 {
                         }
                         return obj;
                     }
-                    a9f.b(obj);
+                    c9f.b(obj);
                 }
                 f93Var = (f93) obj;
-                uj1 uj1Var = new uj1((gw4) obj3, f93Var, null, (byte) 4);
+                uj1 uj1Var = new uj1((hw4) obj3, f93Var, null, (byte) 4);
                 this.d = f93Var;
                 this.b = (byte) 2;
-                obj = s5e.c((d03) obj4, uj1Var, this);
+                obj = u5e.c((d03) obj4, uj1Var, this);
                 if (obj == m03Var) {
                     return m03Var;
                 }
@@ -170,10 +170,10 @@ public final class fb3 extends zpb implements sv4 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fb3(jb3 jb3Var, d03 d03Var, gw4 gw4Var, qz2 qz2Var) {
+    public fb3(jb3 jb3Var, d03 d03Var, hw4 hw4Var, qz2 qz2Var) {
         super(1, qz2Var);
         this.c = jb3Var;
         this.e = d03Var;
-        this.f = gw4Var;
+        this.f = hw4Var;
     }
 }

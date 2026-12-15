@@ -1,185 +1,263 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ThemeActivity;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class ps9 {
-    public static /* synthetic */ String A(int i) {
-        switch (i) {
-            case 1:
-                return "IDLE";
-            case 2:
-                return "STARTING";
-            case 3:
-                return "RECORDING";
-            case 4:
-                return "PAUSING";
-            case 5:
-                return "PREVIEWING";
-            case 6:
-                return "RESUMING";
-            case 7:
-                return "FINISHING";
-            case 8:
-                return "COMPLETED";
-            case 9:
-                return "ERROR";
-            case 10:
-                return "RELEASED";
-            default:
-                return "null";
-        }
-    }
-
-    public static byte[] a(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
-        if (type instanceof TL_keyboard.TL_inlineButtonTypeCallback) {
-            return ((TL_keyboard.TL_inlineButtonTypeCallback) type).data;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public abstract class ps9 {
+    public static Object a(Spanned spanned, int i, int i2, Class cls) {
+        for (Object obj : spanned.getSpans(i, Math.max(i, i2), cls)) {
+            int spanStart = spanned.getSpanStart(obj);
+            int spanEnd = spanned.getSpanEnd(obj);
+            if (spanStart <= i && spanEnd >= i2) {
+                return obj;
+            }
         }
         return null;
     }
 
-    public static String b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
-        if (type instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
-            return ((TL_keyboard.TL_inlineButtonTypeUrl) type).url;
+    /* JADX WARN: Multi-variable type inference failed */
+    public static ArrayList b(CharSequence charSequence) {
+        um2 um2Var;
+        int i;
+        boolean z;
+        ArrayList arrayList = new ArrayList();
+        if (charSequence == null) {
+            TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
+            pageblockparagraph.text = new TL_iv.textEmpty();
+            arrayList.add(pageblockparagraph);
+            return arrayList;
         }
-        if (type instanceof TL_keyboard.TL_inlineButtonTypeUrlAuth) {
-            return ((TL_keyboard.TL_inlineButtonTypeUrlAuth) type).url;
+        Spanned spanned = charSequence instanceof Spanned ? (Spanned) charSequence : null;
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(0);
+        for (int i2 = 0; i2 < charSequence.length(); i2++) {
+            if (charSequence.charAt(i2) == '\n') {
+                arrayList2.add(Integer.valueOf(i2 + 1));
+            }
         }
-        if (type instanceof TL_keyboard.TL_inlineButtonTypeWebView) {
-            return ((TL_keyboard.TL_inlineButtonTypeWebView) type).url;
+        int size = arrayList2.size();
+        int[] iArr = new int[size];
+        for (int i3 = 0; i3 < size; i3++) {
+            iArr[i3] = ((Integer) arrayList2.get(i3)).intValue();
         }
-        if (type instanceof TL_keyboard.TL_buttonTypeSimpleWebView) {
-            return ((TL_keyboard.TL_buttonTypeSimpleWebView) type).url;
+        int length = charSequence.length();
+        int i4 = 0;
+        while (i4 < size) {
+            int i5 = iArr[i4];
+            i4++;
+            boolean z2 = true;
+            int i6 = i4 < size ? iArr[i4] - 1 : length;
+            um2 um2Var2 = spanned == null ? null : (um2) a(spanned, i5, i6, um2.class);
+            ua9 ua9Var = (spanned == null || um2Var2 != null) ? 0 : (ua9) a(spanned, i5, i6, ua9.class);
+            if (um2Var2 != null) {
+                um2Var = um2Var2;
+            } else if (ua9Var == 0) {
+                CharSequence subSequence = charSequence.subSequence(i5, i6);
+                TL_iv.pageBlockParagraph pageblockparagraph2 = new TL_iv.pageBlockParagraph();
+                pageblockparagraph2.text = iv9.f(subSequence);
+                arrayList.add(pageblockparagraph2);
+            } else {
+                um2Var = ua9Var;
+            }
+            while (true) {
+                if (i4 >= size) {
+                    i = length;
+                    z = z2;
+                    break;
+                }
+                int i7 = iArr[i4];
+                z = z2;
+                int i8 = i4 + 1;
+                if (i8 < size) {
+                    i = length;
+                    length = iArr[i8] - 1;
+                } else {
+                    i = length;
+                }
+                if ((um2Var2 != null ? a(spanned, i7, length, um2.class) : a(spanned, i7, length, ua9.class)) != um2Var) {
+                    break;
+                }
+                i6 = length;
+                i4 = i8;
+                z2 = z;
+                length = i;
+            }
+            CharSequence subSequence2 = charSequence.subSequence(i5, i6);
+            if (um2Var2 != null) {
+                TL_iv.pageBlockPreformatted pageblockpreformatted = new TL_iv.pageBlockPreformatted();
+                pageblockpreformatted.text = iv9.f(subSequence2);
+                String str = um2Var2.a;
+                if (str == null) {
+                    str = "";
+                }
+                pageblockpreformatted.language = str;
+                arrayList.add(pageblockpreformatted);
+            } else {
+                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
+                pageblockblockquote.text = iv9.f(subSequence2);
+                pageblockblockquote.caption = new TL_iv.textEmpty();
+                pageblockblockquote.collapsed = (ua9Var == 0 || !ua9Var.e) ? false : z;
+                arrayList.add(pageblockblockquote);
+            }
+            length = i;
         }
-        return null;
+        if (arrayList.isEmpty()) {
+            TL_iv.pageBlockParagraph pageblockparagraph3 = new TL_iv.pageBlockParagraph();
+            pageblockparagraph3.text = new TL_iv.textEmpty();
+            arrayList.add(pageblockparagraph3);
+        }
+        return arrayList;
     }
 
-    public static l73 c(tob tobVar, byte[] bArr, int i) {
-        vu5 p = yu5.p();
-        tobVar.m(bArr, 0, i, sob.c, new mpa(p, (byte) 23));
-        return new l73(p.f());
+    public static boolean c(TL_iv.RichText richText) {
+        if (richText == null || (richText instanceof TL_iv.textEmpty) || (richText instanceof TL_iv.textPlain) || (richText instanceof TL_iv.textCustomEmoji)) {
+            return false;
+        }
+        if (!(richText instanceof TL_iv.textConcat)) {
+            if ((richText instanceof TL_iv.textMarked) || (richText instanceof TL_iv.textSubscript) || (richText instanceof TL_iv.textSuperscript) || (richText instanceof TL_iv.textMath) || (richText instanceof TL_iv.textButton)) {
+                return true;
+            }
+            return c(richText.text);
+        }
+        ArrayList<TL_iv.RichText> arrayList = ((TL_iv.textConcat) richText).texts;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            TL_iv.RichText richText2 = arrayList.get(i);
+            i++;
+            if (c(richText2)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public static void d(RecyclerView recyclerView) {
-        recyclerView.H0();
-        pg9 layoutManager = recyclerView.getLayoutManager();
-        if (layoutManager instanceof nb6) {
-            ((nb6) layoutManager).g1(0, 0);
+    public static boolean d(ArrayList arrayList, HashMap hashMap) {
+        boolean z;
+        TL_iv.RichText richText;
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                wl0 wl0Var = (wl0) obj;
+                if (wl0Var == null) {
+                    z = false;
+                } else {
+                    ArrayList arrayList2 = wl0Var.k;
+                    if (!wl0Var.i && wl0Var.c <= 0) {
+                        TL_iv.PageBlock pageBlock = wl0Var.b;
+                        if (!(pageBlock instanceof TL_iv.pageBlockPullquote)) {
+                            boolean z2 = pageBlock instanceof TL_iv.pageBlockBlockquote;
+                            if (arrayList2.size() + (z2 ? 1 : 0) <= 1 && (!z2 || (richText = ((TL_iv.pageBlockBlockquote) pageBlock).caption) == null || (richText instanceof TL_iv.textEmpty) || iv9.l(richText).isEmpty())) {
+                                if (hashMap != null && !arrayList2.isEmpty()) {
+                                    int size2 = arrayList2.size();
+                                    int i2 = 0;
+                                    while (i2 < size2) {
+                                        Object obj2 = arrayList2.get(i2);
+                                        i2++;
+                                        TL_iv.RichText richText2 = (TL_iv.RichText) hashMap.get((Long) obj2);
+                                        if (richText2 != null && !(richText2 instanceof TL_iv.textEmpty) && !iv9.l(richText2).isEmpty()) {
+                                            break;
+                                        }
+                                    }
+                                }
+                                if ((pageBlock instanceof TL_iv.pageBlockParagraph) || (pageBlock instanceof TL_iv.pageBlockPreformatted) || z2) {
+                                    z = c(pageBlock.text);
+                                }
+                            }
+                        }
+                    }
+                    z = true;
+                }
+                if (z) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static SpannableStringBuilder e(wl0 wl0Var, boolean z) {
+        SpannableStringBuilder r;
+        if (z) {
+            TL_iv.PageBlock pageBlock = wl0Var.b;
+            r = iv9.r(pageBlock != null ? pageBlock.text : null, pageBlock, false);
         } else {
-            recyclerView.A0(0);
+            TL_iv.PageBlock pageBlock2 = wl0Var.b;
+            r = iv9.r(pageBlock2 != null ? pageBlock2.text : null, pageBlock2, true);
         }
+        if (!(wl0Var.b instanceof TL_iv.pageBlockPreformatted)) {
+            return r;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(r);
+        spannableStringBuilder.setSpan(new um2(((TL_iv.pageBlockPreformatted) wl0Var.b).language, spannableStringBuilder.toString(), true), 0, spannableStringBuilder.length(), 33);
+        return spannableStringBuilder;
     }
 
-    public static float e(float f, float f2, float f3, float f4) {
-        return (f3 - (f / f2)) * f4;
+    public static SpannableStringBuilder f(ArrayList arrayList, boolean z) {
+        ArrayList arrayList2 = new ArrayList();
+        int i = 0;
+        while (arrayList != null && i < arrayList.size()) {
+            wl0 wl0Var = (wl0) arrayList.get(i);
+            if (wl0Var.k.isEmpty()) {
+                TL_iv.PageBlock pageBlock = wl0Var.b;
+                if ((pageBlock instanceof TL_iv.pageBlockBlockquote) || (pageBlock instanceof TL_iv.pageBlockPullquote)) {
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(z ? iv9.r(pageBlock.text, pageBlock, false) : iv9.r(pageBlock.text, pageBlock, true));
+                    TL_iv.PageBlock pageBlock2 = wl0Var.b;
+                    boolean z2 = (pageBlock2 instanceof TL_iv.pageBlockBlockquote) && ((TL_iv.pageBlockBlockquote) pageBlock2).collapsed;
+                    if (spannableStringBuilder.length() > 0) {
+                        ua9.d(spannableStringBuilder, 0, spannableStringBuilder.length(), z2);
+                    }
+                    arrayList2.add(spannableStringBuilder);
+                } else {
+                    arrayList2.add(e(wl0Var, z));
+                }
+                i++;
+            } else {
+                long longValue = ((Long) wl0Var.k.get(0)).longValue();
+                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+                int i2 = i;
+                while (i2 < arrayList.size() && !((wl0) arrayList.get(i2)).k.isEmpty() && ((Long) ((wl0) arrayList.get(i2)).k.get(0)).longValue() == longValue) {
+                    if (i2 > i) {
+                        spannableStringBuilder2.append('\n');
+                    }
+                    spannableStringBuilder2.append((CharSequence) e((wl0) arrayList.get(i2), z));
+                    i2++;
+                }
+                if (spannableStringBuilder2.length() > 0) {
+                    ua9.d(spannableStringBuilder2, 0, spannableStringBuilder2.length(), false);
+                }
+                arrayList2.add(spannableStringBuilder2);
+                i = i2;
+            }
+        }
+        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder();
+        for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+            if (i3 > 0) {
+                spannableStringBuilder3.append('\n');
+            }
+            spannableStringBuilder3.append((CharSequence) arrayList2.get(i3));
+        }
+        return spannableStringBuilder3;
     }
 
-    public static int f(float f, int i, int i2) {
-        return i2 - (i - bm.M(f));
-    }
-
-    public static vy0 g(int i, yxb yxbVar, Context context, boolean z) {
-        vy0 vy0Var = new vy0(i, yxbVar, context, z);
-        vy0Var.G();
-        return vy0Var;
-    }
-
-    public static TextPaint h(TextPaint textPaint, int i) {
-        textPaint.setTypeface(bm.o());
-        return new TextPaint(i);
-    }
-
-    public static LinearLayout i(Context context, int i) {
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(i);
-        return linearLayout;
-    }
-
-    public static String j(int i, String str) {
-        return str + i;
-    }
-
-    public static String k(StringBuilder sb, int i, String str) {
-        sb.append(i);
-        sb.append(str);
-        return sb.toString();
-    }
-
-    public static StringBuilder l(int i, String str, String str2) {
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(i);
-        sb.append(str2);
-        return sb;
-    }
-
-    public static void m(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.translate(f4, f3 - (f / f2));
-    }
-
-    public static void n(int i, e eVar) {
-        eVar.presentFragment(new ThemeActivity(i));
-    }
-
-    public static void o(TextPaint textPaint, float f) {
-        textPaint.setTextSize(f);
-        textPaint.setTypeface(bm.o());
-    }
-
-    public static void p(TextView textView, int i, String str, int i2) {
-        textView.setGravity(i);
-        textView.setText(hi6.M0(i2, str));
-    }
-
-    public static void q(String str, String str2, int i, Object[] objArr, TextView textView) {
-        textView.setText(bm.V2(hi6.a0(str, str2, i, objArr)));
-    }
-
-    public static void r(String str, StringBuilder sb) {
-        sb.append(str);
-        bg4.b(sb.toString());
-    }
-
-    public static boolean s(String str, String str2, String str3) {
-        return str3.contains(str + str2);
-    }
-
-    public static /* synthetic */ boolean t(TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument) {
-        return tL_inputMediaUploadedDocument != null;
-    }
-
-    public static float u(float f, float f2, float f3, float f4) {
-        return ((f + f2) * f3) + f4;
-    }
-
-    public static int v(float f, int i, int i2) {
-        return bm.M(f) + i + i2;
-    }
-
-    public static float w(float f, float f2, float f3, float f4) {
-        return f4 - ((f / f2) * f3);
-    }
-
-    public static int x(float f, int i, int i2) {
-        return (bm.M(f) * i) + i2;
-    }
-
-    public static float y(float f, float f2, float f3, float f4) {
-        return Math.max(f4, Math.min(f3, f + f2));
-    }
-
-    public static /* synthetic */ String z(int i) {
-        return i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "ERROR" : "CANCELLED" : "AUDIO_REMOVED" : "TRIMMED";
+    public static SpannableStringBuilder g(ArrayList arrayList) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(f(arrayList, true));
+        int length = spannableStringBuilder.length();
+        iv9.o(spannableStringBuilder, 0, length, 65536, false, null);
+        iv9.o(spannableStringBuilder, 0, length, TLObject.FLAG_14, false, null);
+        iv9.o(spannableStringBuilder, 0, length, 32768, false, null);
+        for (gs6 gs6Var : (gs6[]) spannableStringBuilder.getSpans(0, length, gs6.class)) {
+            spannableStringBuilder.removeSpan(gs6Var);
+        }
+        return spannableStringBuilder;
     }
 }

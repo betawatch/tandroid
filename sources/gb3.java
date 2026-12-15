@@ -2,9 +2,9 @@
 
 import java.io.File;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class gb3 extends n56 implements sv4 {
+public final class gb3 extends o56 implements tv4 {
     public final /* synthetic */ byte b;
     public final /* synthetic */ Object c;
 
@@ -15,23 +15,23 @@ public final class gb3 extends n56 implements sv4 {
         this.c = obj;
     }
 
-    @Override // sv4
+    @Override // tv4
     public final Object invoke(Object obj) {
         switch (this.b) {
             case 0:
                 Throwable th = (Throwable) obj;
                 jb3 jb3Var = (jb3) this.c;
                 if (th != null) {
-                    jb3Var.h.W(new sl4(th));
+                    jb3Var.h.W(new tl4(th));
                 }
-                if (jb3Var.j.b != zl5.d) {
-                    ((eh4) jb3Var.j.getValue()).close();
+                if (jb3Var.j.b != am5.d) {
+                    ((fh4) jb3Var.j.getValue()).close();
                 }
-                return mjc.a;
+                return ojc.a;
             default:
                 File file = (File) obj;
                 file.getClass();
-                return new mp7(((oz2) this.c).a, file);
+                return new np7(((oz2) this.c).a, file);
         }
     }
 }

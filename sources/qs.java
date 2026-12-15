@@ -6,25 +6,25 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class qs extends iaf {
+public final class qs extends kaf {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ qs(byte b) {
         this.a = b;
     }
 
-    public static d84 c(s68 s68Var) {
-        String v = s68Var.v();
+    public static e84 c(t68 t68Var) {
+        String v = t68Var.v();
         v.getClass();
-        String v2 = s68Var.v();
+        String v2 = t68Var.v();
         v2.getClass();
-        return new d84(v, v2, s68Var.u(), s68Var.u(), Arrays.copyOfRange(s68Var.a, s68Var.b, s68Var.c));
+        return new e84(v, v2, t68Var.u(), t68Var.u(), Arrays.copyOfRange(t68Var.a, t68Var.b, t68Var.c));
     }
 
-    @Override // iaf
-    public final km7 b(mm7 mm7Var, ByteBuffer byteBuffer) {
+    @Override // kaf
+    public final lm7 b(nm7 nm7Var, ByteBuffer byteBuffer) {
         switch (this.a) {
             case 0:
                 if (byteBuffer.get() != 116) {
@@ -81,9 +81,9 @@ public final class qs extends iaf {
                 if (arrayList.isEmpty()) {
                     return null;
                 }
-                return new km7(arrayList);
+                return new lm7(arrayList);
             default:
-                return new km7(c(new s68(byteBuffer.limit(), byteBuffer.array())));
+                return new lm7(c(new t68(byteBuffer.limit(), byteBuffer.array())));
         }
     }
 }

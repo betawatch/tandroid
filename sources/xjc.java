@@ -1,23 +1,45 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.logging.Logger;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class xjc extends ve3 {
+    public final /* synthetic */ yjc F;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class xjc extends bh0 {
-    public ByteBuffer d;
-
-    static {
-        Logger.getLogger(xjc.class.getName());
+    public xjc(yjc yjcVar) {
+        this.F = yjcVar;
     }
 
-    @Override // bh0
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
+    @Override // ve3
+    public final void M() {
+        yjc yjcVar = this.F;
+        if (yjcVar.g1()) {
+            yjcVar.invalidate();
+        }
+        yjcVar.M1();
     }
 
-    public final String toString() {
-        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
+    @Override // ve3
+    public final void O() {
+        yjc yjcVar = this.F;
+        if (yjcVar.g1()) {
+            yjcVar.invalidate();
+        }
+        yjcVar.M1();
+    }
+
+    @Override // ve3
+    public final void P(fh9 fh9Var) {
+        yjc yjcVar = this.F;
+        yjcVar.invalidate();
+        yjcVar.M1();
+    }
+
+    @Override // ve3
+    public final void Q() {
+        yjc yjcVar = this.F;
+        if (yjcVar.g1()) {
+            yjcVar.invalidate();
+        }
+        yjcVar.M1();
     }
 }

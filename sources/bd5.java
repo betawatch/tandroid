@@ -1,20 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class bd5 extends ve3 {
-    public final /* synthetic */ uf5 F;
+public final class bd5 extends yp {
+    public final /* synthetic */ vf5 c;
 
-    public bd5(uf5 uf5Var) {
-        this.F = uf5Var;
+    public bd5(vf5 vf5Var) {
+        this.c = vf5Var;
     }
 
-    @Override // ve3
-    public final void P(eh9 eh9Var) {
-        uf5 uf5Var = this.F;
-        uf5Var.F1.invalidate();
-        uf5Var.P3.invalidate();
-        uf5Var.b.invalidate();
-        uf5Var.A1();
+    @Override // yp
+    public final int i(int i) {
+        int size = this.c.c4.e.size();
+        if (size <= 1 || size == 2) {
+            return 6;
+        }
+        return (size != 3 || i == 0 || i == 1) ? 3 : 6;
     }
 }

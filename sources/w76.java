@@ -1,71 +1,57 @@
 // default package
 
 import android.content.Context;
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w76 implements xmc {
+public final /* synthetic */ class w76 implements zmc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+    public final /* synthetic */ LaunchActivity b;
 
-    public /* synthetic */ w76(Object obj, Object obj2, Object obj3, int i, String str, byte b) {
+    public /* synthetic */ w76(LaunchActivity launchActivity, byte b) {
         this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.f = obj3;
-        this.b = i;
-        this.c = str;
+        this.b = launchActivity;
     }
 
-    @Override // xmc
+    @Override // zmc
     public final void a(Object obj) {
+        e lastFragment;
         byte b = this.a;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
+        LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
-                LaunchActivity launchActivity = (LaunchActivity) obj4;
-                lj7 lj7Var = (lj7) obj3;
-                u11 u11Var = (u11) obj2;
-                Long l = (Long) obj;
+                TLRPC.User user = (TLRPC.User) obj;
                 String str = LaunchActivity.D1;
-                TLRPC.User X1 = (l == null || l.longValue() <= 0 || l.longValue() == Long.MAX_VALUE) ? null : lj7Var.X1(l);
-                int i = this.b;
-                if (X1 != null && !rlc.D(X1)) {
-                    launchActivity.X(i, X1, this.c, u11Var);
-                    break;
-                } else {
-                    if (u11Var != null) {
-                        u11Var.b();
-                    }
-                    if (X1 == null) {
-                        e Q = LaunchActivity.Q();
-                        if (Q != null) {
-                            j4c.x(null, 2131747780, m41.b0(Q), null);
-                            break;
-                        }
-                    } else {
-                        launchActivity.m0(i, X1.id, null);
-                        break;
-                    }
-                }
+                mj7.s1(launchActivity.P).H3(null, user, null, 0, null, false, false);
                 break;
             default:
-                Context context = (Context) obj3;
-                yxb yxbVar = (yxb) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                ((boolean[]) obj4)[0] = false;
-                if (arrayList != null) {
-                    new x0b(context, yxbVar, this.b, this.c, arrayList, false).show();
+                boolean booleanValue = ((Boolean) obj).booleanValue();
+                String str2 = LaunchActivity.D1;
+                if (launchActivity.p0 != null && booleanValue && ze6.c() < 100 && (lastFragment = launchActivity.p0.getLastFragment()) != null && !(lastFragment instanceof hf6)) {
+                    int b2 = ze6.b();
+                    m41 b0 = m41.b0(lastFragment);
+                    mi0 mi0Var = new mi0(b2 / 100.0f, lastFragment.getThemedColor(eyb.S5));
+                    String M0 = ii6.M0(2131748433, null);
+                    String a0 = ii6.a0("LowPowerEnabledSubtitle", null, 2131748434, String.format("%d%%", Integer.valueOf(b2)));
+                    String M02 = ii6.M0(2131751394, null);
+                    l66 l66Var = new l66(launchActivity, (byte) 11);
+                    b0.getClass();
+                    Context X = b0.X();
+                    ayb aybVar = b0.c;
+                    b41 b41Var = new b41(X, aybVar);
+                    b41Var.a.setImageDrawable(mi0Var);
+                    b41Var.b.setText(M0);
+                    b41Var.c.setText(a0);
+                    c41 c41Var = new c41(aybVar, b0.X(), true);
+                    c41Var.e(M02);
+                    c41Var.b = l66Var;
+                    b41Var.setButton(c41Var);
+                    e41 b3 = b0.b(b41Var, 2750);
+                    b3.j = 5000;
+                    b3.j();
                     break;
                 }
                 break;

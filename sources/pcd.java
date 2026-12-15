@@ -1,51 +1,14 @@
 // default package
 
-import android.view.View;
-import androidx.appcompat.widget.ActionBarOverlayLayout;
-import java.util.WeakHashMap;
+import android.view.KeyboardShortcutGroup;
+import android.view.Menu;
+import android.view.Window;
+import java.util.List;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class pcd extends ltc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rcd b;
-
-    public /* synthetic */ pcd(rcd rcdVar, byte b) {
-        this.a = b;
-        this.b = rcdVar;
-    }
-
-    @Override // ktc
-    public final void c() {
-        View view;
-        byte b = this.a;
-        rcd rcdVar = this.b;
-        switch (b) {
-            case 0:
-                if (rcdVar.o && (view = rcdVar.g) != null) {
-                    view.setTranslationY(0.0f);
-                    rcdVar.d.setTranslationY(0.0f);
-                }
-                rcdVar.d.setVisibility(8);
-                rcdVar.d.setTransitioning(false);
-                rcdVar.s = null;
-                vj2 vj2Var = rcdVar.k;
-                if (vj2Var != null) {
-                    vj2Var.A(rcdVar.j);
-                    rcdVar.j = null;
-                    rcdVar.k = null;
-                }
-                ActionBarOverlayLayout actionBarOverlayLayout = rcdVar.c;
-                if (actionBarOverlayLayout != null) {
-                    WeakHashMap weakHashMap = rrc.a;
-                    hrc.c(actionBarOverlayLayout);
-                    break;
-                }
-                break;
-            default:
-                rcdVar.s = null;
-                rcdVar.d.requestLayout();
-                break;
-        }
+public abstract class pcd {
+    public static void a(Window.Callback callback, List<KeyboardShortcutGroup> list, Menu menu, int i) {
+        callback.onProvideKeyboardShortcuts(list, menu, i);
     }
 }

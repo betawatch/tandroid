@@ -5,7 +5,7 @@ import android.text.Layout;
 import android.view.View;
 import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class wm implements ym {
     public final WeakReference a;
@@ -14,7 +14,7 @@ public final class wm implements ym {
     public bn d;
     public Rect e;
     public qm f;
-    public my3 h;
+    public ny3 h;
     public boolean n;
     public float r;
     public float s;

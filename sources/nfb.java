@@ -1,27 +1,24 @@
 // default package
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class nfb extends TL_stories.StoryItem {
-    public final ofb a;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class nfb implements RequestDelegate {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ zmc b;
+    public final /* synthetic */ cgb c;
 
-    public nfb(ofb ofbVar, long j, TL_bots.botPreviewMedia botpreviewmedia) {
-        this.a = ofbVar;
-        this.dialogId = j;
-        TLRPC.MessageMedia messageMedia = botpreviewmedia.media;
-        this.media = messageMedia;
-        TLRPC.Document document = messageMedia.document;
-        if (document != null) {
-            document.date = botpreviewmedia.date;
-            return;
-        }
-        TLRPC.Photo photo = messageMedia.photo;
-        if (photo != null) {
-            photo.date = botpreviewmedia.date;
-        }
+    public nfb(cgb cgbVar, long j, zmc zmcVar) {
+        this.c = cgbVar;
+        this.a = j;
+        this.b = zmcVar;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        bm.f3(new ca9((Object) this, (Object) tLObject, this.a, (Object) this.b, (byte) 12));
     }
 }

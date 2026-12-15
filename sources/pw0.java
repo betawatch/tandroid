@@ -4,18 +4,18 @@ import android.view.KeyEvent;
 import android.webkit.JsPromptResult;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public final class pw0 implements TextView.OnEditorActionListener {
     public final /* synthetic */ boolean[] a;
     public final /* synthetic */ JsPromptResult b;
-    public final /* synthetic */ xw3 c;
+    public final /* synthetic */ yw3 c;
     public final /* synthetic */ de d;
 
-    public pw0(boolean[] zArr, JsPromptResult jsPromptResult, xw3 xw3Var, de deVar) {
+    public pw0(boolean[] zArr, JsPromptResult jsPromptResult, yw3 yw3Var, de deVar) {
         this.a = zArr;
         this.b = jsPromptResult;
-        this.c = xw3Var;
+        this.c = yw3Var;
         this.d = deVar;
     }
 

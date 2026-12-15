@@ -8,14 +8,14 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public class e41 {
     public static e41 x;
     public int a;
     public int b;
     public r21 c;
-    public mza d;
+    public nza d;
     public final i31 e;
     public final u21 f;
     public final e g;
@@ -71,7 +71,7 @@ public class e41 {
             i++;
         }
         if (e41Var != null) {
-            e41Var.c(0L, lj7.e1().getBoolean("view_animations", true));
+            e41Var.c(0L, mj7.e1().getBoolean("view_animations", true));
         }
     }
 
@@ -91,10 +91,10 @@ public class e41 {
             return new b31();
         }
         if (eVar instanceof gw1) {
-            so4 so4Var = i31.IN_OUT_OFFSET_Y;
+            to4 to4Var = i31.IN_OUT_OFFSET_Y;
             i31Var.e(-2, 1);
         } else if (eVar instanceof om3) {
-            so4 so4Var2 = i31.IN_OUT_OFFSET_Y;
+            to4 to4Var2 = i31.IN_OUT_OFFSET_Y;
             i31Var.e(-1, 0);
         }
         return new e41(eVar, eVar.getBulletinLayoutContainer(), i31Var, i);
@@ -107,7 +107,7 @@ public class e41 {
     }
 
     public final void b() {
-        c(0L, lj7.e1().getBoolean("view_animations", true));
+        c(0L, mj7.e1().getBoolean("view_animations", true));
     }
 
     public final void c(long j, boolean z) {
@@ -120,7 +120,7 @@ public class e41 {
         if (x == this) {
             x = null;
         }
-        WeakHashMap weakHashMap = rrc.a;
+        WeakHashMap weakHashMap = trc.a;
         byte b2 = 1;
         if (i31Var.isLaidOut() || this.u) {
             i31Var.removeCallbacks(this.i);
@@ -199,7 +199,7 @@ public class e41 {
         ViewParent parent = i31Var.getParent();
         u21 u21Var = this.f;
         if (parent != u21Var) {
-            prb.b("Layout has incorrect parent");
+            trb.b("Layout has incorrect parent");
             return;
         }
         e41 e41Var = x;
@@ -218,20 +218,20 @@ public class e41 {
                     int e = a31Var2 != null ? a31Var2.e(e41Var2.a) : 0;
                     int i9 = e41Var2.p;
                     if (i9 != e) {
-                        mza mzaVar = e41Var2.d;
-                        if (mzaVar == null || !mzaVar.f) {
-                            mza mzaVar2 = new mza(new uo4(i9));
-                            nza nzaVar = new nza();
-                            nzaVar.i = e;
-                            nzaVar.b(900.0f);
-                            nzaVar.a(1.0f);
-                            mzaVar2.m = nzaVar;
-                            e41Var2.d = mzaVar2;
+                        nza nzaVar = e41Var2.d;
+                        if (nzaVar == null || !nzaVar.f) {
+                            nza nzaVar2 = new nza(new vo4(i9));
+                            oza ozaVar = new oza();
+                            ozaVar.i = e;
+                            ozaVar.b(900.0f);
+                            ozaVar.a(1.0f);
+                            nzaVar2.m = ozaVar;
+                            e41Var2.d = nzaVar2;
                             byte b = 1;
-                            mzaVar2.b(new p20(e41Var2, b));
+                            nzaVar2.b(new p20(e41Var2, b));
                             e41Var2.d.a(new qx0(e41Var2, b));
                         } else {
-                            mzaVar.m.i = e;
+                            nzaVar.m.i = e;
                         }
                         e41Var2.d.h();
                     }

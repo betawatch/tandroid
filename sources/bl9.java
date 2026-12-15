@@ -1,47 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
 public final class bl9 {
-    public static final /* synthetic */ Throwable a;
-    public static final /* synthetic */ bl9 b;
+    public final boolean a;
+    public final CharSequence b;
 
-    static {
-        try {
-            b = new bl9();
-        } catch (Throwable th) {
-            a = th;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public bl9(int i, CharSequence charSequence) {
+        this.b = charSequence;
+        this.a = i;
     }
 
-    public static bl9 a() {
-        String stringBuffer;
-        bl9 bl9Var = b;
-        if (bl9Var != null) {
-            return bl9Var;
-        }
-        Throwable th = a;
-        if (th == null) {
-            stringBuffer = "com.googlecode.mp4parser.RequiresParseDetailAspect";
-        } else {
-            StringBuffer stringBuffer2 = new StringBuffer("Exception while initializing com.googlecode.mp4parser.RequiresParseDetailAspect: ");
-            stringBuffer2.append(th);
-            stringBuffer = stringBuffer2.toString();
-        }
-        tu7 tu7Var = new tu7(stringBuffer);
-        tu7Var.a = th;
-        throw tu7Var;
-    }
-
-    public static void b(zha zhaVar) {
-        Object obj = zhaVar.c;
-        if (obj instanceof z1) {
-            if (((z1) obj).isParsed()) {
-                return;
-            }
-            ((z1) obj).parseDetails();
-        } else {
-            throw new RuntimeException("Only methods in subclasses of " + z1.class.getName() + " can  be annotated with ParseDetail");
-        }
+    public static bl9 a(CharSequence charSequence) {
+        return new bl9(0, charSequence);
     }
 }

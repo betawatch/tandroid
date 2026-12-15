@@ -4,7 +4,7 @@ import android.os.Bundle;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cj3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -39,18 +39,18 @@ public final /* synthetic */ class cj3 implements Runnable {
                 Bundle bundle = new Bundle();
                 om3 om3Var2 = dl3Var.P0;
                 i = ((e) om3Var2).currentAccount;
-                bundle.putLong("dialog_id", dlc.h(i).e());
+                bundle.putLong("dialog_id", glc.h(i).e());
                 bundle.putInt(TeXSymbolParser.TYPE_ATTR, 1);
                 bundle.putInt("start_from", 9);
-                om3Var2.presentFragment(new ws6(bundle, null));
+                om3Var2.presentFragment(new xs6(bundle, null));
                 break;
             default:
                 Bundle bundle2 = new Bundle();
                 om3 om3Var3 = dl3Var.P0;
                 i2 = ((e) om3Var3).currentAccount;
-                bundle2.putLong("dialog_id", dlc.h(i2).e());
+                bundle2.putLong("dialog_id", glc.h(i2).e());
                 bundle2.putInt(TeXSymbolParser.TYPE_ATTR, 1);
-                om3Var3.presentFragment(new ws6(bundle2, null));
+                om3Var3.presentFragment(new xs6(bundle2, null));
                 break;
         }
     }

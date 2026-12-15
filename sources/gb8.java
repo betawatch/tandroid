@@ -1,63 +1,120 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.text.Editable;
+import android.text.TextWatcher;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class gb8 implements pb8 {
-    public final /* synthetic */ Runnable a;
+public final class gb8 implements TextWatcher {
+    public final /* synthetic */ byte a;
     public final /* synthetic */ p b;
 
-    public gb8(p pVar, Runnable runnable) {
+    public /* synthetic */ gb8(p pVar, byte b) {
+        this.a = b;
         this.b = pVar;
-        this.a = runnable;
     }
 
-    @Override // pb8
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        String str3;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        String str;
+        String str2;
+        byte b = this.a;
         p pVar = this.b;
-        pVar.z0 = tL_paymentSavedCredentialsCard;
-        pVar.x0 = str;
-        pVar.V0 = z;
-        pVar.y0 = str2;
-        pVar.K0 = tL_inputPaymentCredentialsGooglePay;
-        hvb[] hvbVarArr = pVar.Z;
-        hvb hvbVar = hvbVarArr[0];
-        if (hvbVar != null) {
-            hvbVar.setVisibility(0);
-            hvb hvbVar2 = hvbVarArr[0];
-            String str4 = pVar.y0;
-            if (str4 == null || str4.length() <= 1) {
-                str3 = pVar.y0;
-            } else {
-                str3 = pVar.y0.substring(0, 1).toUpperCase() + pVar.y0.substring(1);
-            }
-            hvbVar2.b(R.drawable.msg_payment_card, str3, hi6.M0(2131747056, null), true);
-            hvb hvbVar3 = hvbVarArr[1];
-            if (hvbVar3 != null) {
-                hvbVar3.setVisibility(0);
-            }
+        switch (b) {
+            case 0:
+                if (pVar.d0 != 0 && editable.length() == pVar.d0) {
+                    pVar.H0(false);
+                    break;
+                }
+                break;
+            default:
+                HashMap hashMap = pVar.c;
+                if (!pVar.n0) {
+                    pVar.n0 = true;
+                    String i = wf8.i(pVar.f[8].getText().toString(), false);
+                    pVar.f[8].setText(i);
+                    qm5 qm5Var = (qm5) pVar.f[9];
+                    if (i.length() == 0) {
+                        qm5Var.setHintText((String) null);
+                        qm5Var.setHint(ii6.M0(2131747014, null));
+                    } else {
+                        int i2 = 4;
+                        if (i.length() > 4) {
+                            while (true) {
+                                if (i2 >= 1) {
+                                    String substring = i.substring(0, i2);
+                                    if (((String) hashMap.get(substring)) != null) {
+                                        String str3 = i.substring(i2) + pVar.f[9].getText().toString();
+                                        pVar.f[8].setText(substring);
+                                        str = str3;
+                                        i = substring;
+                                        z = true;
+                                    } else {
+                                        i2--;
+                                    }
+                                } else {
+                                    z = false;
+                                    str = null;
+                                }
+                            }
+                            if (!z) {
+                                str = i.substring(1) + pVar.f[9].getText().toString();
+                                EditTextBoldCursor editTextBoldCursor = pVar.f[8];
+                                i = i.substring(0, 1);
+                                editTextBoldCursor.setText(i);
+                            }
+                        } else {
+                            z = false;
+                            str = null;
+                        }
+                        String str4 = (String) hashMap.get(i);
+                        if (str4 == null || pVar.a.indexOf(str4) == -1 || (str2 = (String) pVar.d.get(i)) == null) {
+                            qm5Var.setHintText((String) null);
+                            qm5Var.setHint(ii6.M0(2131747014, null));
+                        } else {
+                            qm5Var.setHintText(str2.replace('X', (char) 8211));
+                            qm5Var.setHint((CharSequence) null);
+                        }
+                        if (!z) {
+                            EditTextBoldCursor editTextBoldCursor2 = pVar.f[8];
+                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                        }
+                        if (str != null) {
+                            qm5Var.requestFocus();
+                            qm5Var.setText(str);
+                            qm5Var.setSelection(qm5Var.length());
+                        }
+                    }
+                    pVar.n0 = false;
+                    break;
+                }
+                break;
         }
-        Runnable runnable = this.a;
-        if (runnable != null) {
-            runnable.run();
-        }
-        return false;
     }
 
-    @Override // pb8
-    public final void a(TL_account.Password password) {
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override // pb8
-    public final void b() {
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override // pb8
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

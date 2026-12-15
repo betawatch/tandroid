@@ -1,13 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public final class wp9 {
-    public final vp9[] a;
-    public final up9 b;
+    public final long a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final v67 h;
+    public final ArrayList i;
+    public final ArrayList j;
 
-    public wp9(vp9[] vp9VarArr, up9 up9Var) {
-        this.a = vp9VarArr;
-        this.b = up9Var;
+    public wp9(long j, byte[] bArr, int i, int i2, boolean z, boolean z2, boolean z3, v67 v67Var, ArrayList arrayList, ArrayList arrayList2) {
+        this.a = j;
+        this.b = bArr;
+        this.c = i;
+        this.d = i2;
+        this.e = z;
+        this.f = z2;
+        this.g = z3;
+        this.h = v67Var;
+        this.i = arrayList;
+        this.j = arrayList2;
     }
 }

@@ -3,9 +3,9 @@
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class bx2 extends ug9 {
+public final class bx2 extends vg9 {
     public boolean a;
     public boolean b;
     public final /* synthetic */ ContactsActivity c;
@@ -14,7 +14,7 @@ public final class bx2 extends ug9 {
         this.c = contactsActivity;
     }
 
-    @Override // ug9
+    @Override // vg9
     public final void a(RecyclerView recyclerView, int i) {
         if (i != 1) {
             this.b = false;
@@ -27,7 +27,7 @@ public final class bx2 extends ug9 {
         this.b = true;
     }
 
-    @Override // ug9
+    @Override // vg9
     public final void b(RecyclerView recyclerView, int i, int i2) {
         ContactsActivity contactsActivity = this.c;
         if (contactsActivity.s == null || contactsActivity.E) {

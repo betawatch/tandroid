@@ -2,39 +2,36 @@
 
 import android.os.Build;
 import android.view.View;
-import android.view.WindowInsets;
+import android.view.ViewTreeObserver;
+import java.util.Map;
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class irc implements View.OnApplyWindowInsetsListener {
-    public ndd a = null;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ vz7 c;
+public final class irc implements ViewTreeObserver.OnGlobalLayoutListener, View.OnAttachStateChangeListener {
+    public final WeakHashMap a = new WeakHashMap();
 
-    public irc(View view, vz7 vz7Var) {
-        this.b = view;
-        this.c = vz7Var;
-    }
-
-    @Override // android.view.View.OnApplyWindowInsetsListener
-    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        ndd h = ndd.h(view, windowInsets);
-        int i = Build.VERSION.SDK_INT;
-        vz7 vz7Var = this.c;
-        if (i < 30) {
-            jrc.a(windowInsets, this.b);
-            if (h.equals(this.a)) {
-                return vz7Var.r1(view, h).g();
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
+        if (Build.VERSION.SDK_INT < 28) {
+            for (Map.Entry entry : this.a.entrySet()) {
+                View view = (View) entry.getKey();
+                boolean booleanValue = ((Boolean) entry.getValue()).booleanValue();
+                boolean z = view.isShown() && view.getWindowVisibility() == 0;
+                if (booleanValue != z) {
+                    trc.h(z ? 16 : 32, view);
+                    entry.setValue(Boolean.valueOf(z));
+                }
             }
         }
-        this.a = h;
-        ndd r1 = vz7Var.r1(view, h);
-        if (i >= 30) {
-            return r1.g();
-        }
-        WeakHashMap weakHashMap = rrc.a;
-        hrc.c(view);
-        return r1.g();
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        view.getViewTreeObserver().addOnGlobalLayoutListener(this);
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
     }
 }

@@ -2,59 +2,45 @@
 
 import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public class hdd extends gdd {
-    public uw5 o;
-    public uw5 p;
-    public uw5 q;
+    public vw5 n;
 
-    public hdd(ndd nddVar, WindowInsets windowInsets) {
-        super(nddVar, windowInsets);
-        this.o = null;
-        this.p = null;
-        this.q = null;
+    public hdd(pdd pddVar, WindowInsets windowInsets) {
+        super(pddVar, windowInsets);
+        this.n = null;
     }
 
-    @Override // kdd
-    public uw5 h() {
-        uw5 uw5Var = this.p;
-        if (uw5Var != null) {
-            return uw5Var;
+    @Override // mdd
+    public pdd b() {
+        return pdd.h(null, this.c.consumeStableInsets());
+    }
+
+    @Override // mdd
+    public pdd c() {
+        return pdd.h(null, this.c.consumeSystemWindowInsets());
+    }
+
+    @Override // mdd
+    public final vw5 i() {
+        vw5 vw5Var = this.n;
+        if (vw5Var != null) {
+            return vw5Var;
         }
-        uw5 c = uw5.c(this.c.getMandatorySystemGestureInsets());
-        this.p = c;
-        return c;
+        WindowInsets windowInsets = this.c;
+        vw5 b = vw5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+        this.n = b;
+        return b;
     }
 
-    @Override // kdd
-    public uw5 j() {
-        uw5 uw5Var = this.o;
-        if (uw5Var != null) {
-            return uw5Var;
-        }
-        uw5 c = uw5.c(this.c.getSystemGestureInsets());
-        this.o = c;
-        return c;
+    @Override // mdd
+    public boolean n() {
+        return this.c.isConsumed();
     }
 
-    @Override // kdd
-    public uw5 l() {
-        uw5 uw5Var = this.q;
-        if (uw5Var != null) {
-            return uw5Var;
-        }
-        uw5 c = uw5.c(this.c.getTappableElementInsets());
-        this.q = c;
-        return c;
-    }
-
-    @Override // edd, kdd
-    public ndd m(int i, int i2, int i3, int i4) {
-        return ndd.h(null, this.c.inset(i, i2, i3, i4));
-    }
-
-    @Override // fdd, kdd
-    public void s(uw5 uw5Var) {
+    @Override // mdd
+    public void s(vw5 vw5Var) {
+        this.n = vw5Var;
     }
 }

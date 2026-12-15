@@ -1,39 +1,44 @@
 // default package
 
-import android.view.View;
+import android.view.DisplayCutout;
 import android.view.WindowInsets;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public class idd extends hdd {
-    public static final ndd r;
-
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        r = ndd.h(null, windowInsets);
+    public idd(pdd pddVar, WindowInsets windowInsets) {
+        super(pddVar, windowInsets);
     }
 
-    public idd(ndd nddVar, WindowInsets windowInsets) {
-        super(nddVar, windowInsets);
+    @Override // mdd
+    public pdd a() {
+        return pdd.h(null, this.c.consumeDisplayCutout());
     }
 
-    @Override // edd, kdd
-    public uw5 f(int i) {
-        return uw5.c(this.c.getInsets(ldd.a(i)));
+    @Override // mdd
+    public cs3 e() {
+        DisplayCutout displayCutout = this.c.getDisplayCutout();
+        if (displayCutout == null) {
+            return null;
+        }
+        return new cs3(displayCutout);
     }
 
-    @Override // edd, kdd
-    public uw5 g(int i) {
-        return uw5.c(this.c.getInsetsIgnoringVisibility(ldd.a(i)));
+    @Override // gdd, mdd
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof idd)) {
+            return false;
+        }
+        idd iddVar = (idd) obj;
+        return Objects.equals(this.c, iddVar.c) && Objects.equals(this.g, iddVar.g) && gdd.B(this.h, iddVar.h);
     }
 
-    @Override // edd, kdd
-    public boolean p(int i) {
-        return this.c.isVisible(ldd.a(i));
-    }
-
-    @Override // edd, kdd
-    public final void d(View view) {
+    @Override // mdd
+    public int hashCode() {
+        return this.c.hashCode();
     }
 }

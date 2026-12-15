@@ -1,31 +1,28 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dz5 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fz5 b;
+public final class dz5 extends ac6 {
+    public final /* synthetic */ hz5 N;
 
-    public /* synthetic */ dz5(fz5 fz5Var, byte b) {
-        this.a = b;
-        this.b = fz5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dz5(hz5 hz5Var, Context context, e eVar, vy0 vy0Var, boolean z) {
+        super(context, eVar, vy0Var, false, z);
+        this.N = hz5Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        fz5 fz5Var = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new oj4(fz5Var, tL_error, tLObject, (byte) 28));
-                break;
-            default:
-                bm.f3(new rj5(fz5Var, tL_error, (byte) 15));
-                break;
-        }
+    @Override // ac6
+    public final void f(SpannableStringBuilder spannableStringBuilder) {
+        mz5 mz5Var = this.N.c;
+        my0 my0Var = mz5Var.c;
+        int i = mz5.d2;
+        e41 Q = new m41(my0Var, mz5Var.H0).Q(R.raw.forward, 36, spannableStringBuilder);
+        Q.s = false;
+        Q.k(true);
     }
 }

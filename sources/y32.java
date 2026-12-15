@@ -2,11 +2,11 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class y32 extends b6d {
+public final class y32 extends d6d {
     public final /* synthetic */ byte x;
-    public final /* synthetic */ cg9 y;
+    public final /* synthetic */ dg9 y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public y32(uz0 uz0Var, Context context) {
@@ -15,41 +15,41 @@ public final class y32 extends b6d {
         this.y = uz0Var;
     }
 
-    @Override // b6d
+    @Override // d6d
     public final void a(int i, Object obj) {
         byte b = this.x;
-        cg9 cg9Var = this.y;
+        dg9 dg9Var = this.y;
         switch (b) {
             case 0:
-                fw2 fw2Var = ((z32) ((uz0) cg9Var).f).O;
+                fw2 fw2Var = ((z32) ((uz0) dg9Var).f).O;
                 if (fw2Var != null) {
                     fw2Var.accept(obj);
                     break;
                 }
                 break;
             case 1:
-                ((b7d) cg9Var).d.G0(this, obj, i);
+                ((d7d) dg9Var).d.G0(this, obj, i);
                 break;
             default:
-                ((c7d) cg9Var).F.presentFragment(new w0c(obj, null, true));
+                ((e7d) dg9Var).F.presentFragment(new y0c(obj, null, true));
                 break;
         }
     }
 
-    @Override // b6d
+    @Override // d6d
     public final boolean b(Object obj, int i) {
         switch (this.x) {
             case 1:
-                return ((b7d) this.y).d.H0(this, obj, i);
+                return ((d7d) this.y).d.H0(this, obj, i);
             default:
                 return super.b(obj, i);
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ y32(cg9 cg9Var, Context context, byte b) {
+    public /* synthetic */ y32(dg9 dg9Var, Context context, byte b) {
         super(context, 5);
         this.x = b;
-        this.y = cg9Var;
+        this.y = dg9Var;
     }
 }

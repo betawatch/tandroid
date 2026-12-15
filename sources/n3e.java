@@ -1,46 +1,36 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import android.os.Build;
 
-/* loaded from: classes.dex */
-public final class n3e extends l2e {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public abstract class n3e {
+    public static int a(sk0 sk0Var, rk0 rk0Var) {
+        byte b = sk0Var.d;
+        if (b != 0) {
+            return b;
+        }
+        if (rk0Var != null) {
+            return 15;
+        }
+        return sv7.d4;
+    }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // l2e
-    public final void b(nyd nydVar, nyd nydVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) lfe.l(j, nydVar2);
-        int size = list.size();
-        List list2 = (List) lfe.l(j, nydVar);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof g2e ? new v1e(size) : new ArrayList(size);
-            lfe.d(j, nydVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof vee) {
-                vee veeVar = (vee) list2;
-                v1e v1eVar = new v1e(veeVar.a.size() + size);
-                v1eVar.addAll(veeVar);
-                arrayList = v1eVar;
-            }
-            lfe.d(j, nydVar, arrayList);
-            list2 = arrayList;
+    public static boolean b(int i) {
+        return (i & 32768) != 0;
+    }
+
+    public static boolean c(int i) {
+        if (i == 15 || i == 255) {
+            return true;
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
+        if (i == 32768) {
+            return Build.VERSION.SDK_INT >= 30;
         }
-        if (size2 > 0) {
-            list = list2;
+        if (i != 32783) {
+            return i == 33023 || i == 0;
         }
-        lfe.d(j, nydVar, list);
+        int i2 = Build.VERSION.SDK_INT;
+        return i2 < 28 || i2 > 29;
     }
 }

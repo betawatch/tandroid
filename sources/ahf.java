@@ -1,74 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public enum ahf {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(5),
-    n(6),
-    r(7),
-    s(8),
-    w(9),
-    x(10),
-    y(11),
-    E(12),
-    F(13),
-    G(14),
-    H(15),
-    I(16),
-    J(17),
-    K(18),
-    L(19),
-    M(20),
-    N(21),
-    O(22),
-    P(23),
-    Q(24),
-    R(25),
-    S(26),
-    T(27),
-    U(28),
-    V(29),
-    W(30),
-    X(31),
-    Y(32),
-    Z(33),
-    a0(34),
-    b0(35),
-    c0(36),
-    d0(37),
-    e0(38),
-    f0(39),
-    g0(40),
-    h0(41),
-    i0(42),
-    j0(43),
-    k0(44),
-    l0(45),
-    m0(46),
-    n0(47),
-    o0(48),
-    p0(49),
-    q0(50),
-    r0(51),
-    s0(52),
-    t0(53),
-    u0(54),
-    v0(55);
-
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    ahf(int i) {
-        this.a = i;
+public abstract class ahf {
+    public gzd a(m4e m4eVar) {
+        return (gzd) lzd.d.getAndSet(m4eVar, gzd.d);
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return Integer.toString(this.a);
+    public ozd b(m4e m4eVar) {
+        return (ozd) lzd.c.getAndSet(m4eVar, ozd.c);
+    }
+
+    public void c(ozd ozdVar, ozd ozdVar2) {
+        lzd.b.lazySet(ozdVar, ozdVar2);
+    }
+
+    public void d(ozd ozdVar, Thread thread) {
+        lzd.a.lazySet(ozdVar, thread);
+    }
+
+    public boolean e(m4e m4eVar, gzd gzdVar, gzd gzdVar2) {
+        return bhf.a(lzd.d, m4eVar, gzdVar, gzdVar2);
+    }
+
+    public boolean f(uzd uzdVar, Object obj, Object obj2) {
+        return bhf.a(lzd.e, uzdVar, obj, obj2);
+    }
+
+    public boolean g(uzd uzdVar, ozd ozdVar, ozd ozdVar2) {
+        return bhf.a(lzd.c, uzdVar, ozdVar, ozdVar2);
     }
 }

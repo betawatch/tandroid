@@ -2,7 +2,7 @@
 
 import java.util.function.IntSupplier;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public final class ru2 extends lu2 {
     public int d;
@@ -16,16 +16,16 @@ public final class ru2 extends lu2 {
     }
 
     public final su2 v(yu2 yu2Var) {
-        IntSupplier mz9Var;
+        IntSupplier nz9Var;
         IntSupplier intSupplier = this.e;
         if (intSupplier != null) {
-            mz9Var = intSupplier;
+            nz9Var = intSupplier;
         } else {
             int i = this.d;
             r(i >= this.f && i <= this.g, Integer.valueOf(i));
-            mz9Var = new mz9(this.d);
+            nz9Var = new nz9(this.d);
         }
-        su2 su2Var = new su2(s(), mz9Var, this.f, this.g, this.h, this.a);
+        su2 su2Var = new su2(s(), nz9Var, this.f, this.g, this.h, this.a);
         q(yu2Var, su2Var);
         return su2Var;
     }
@@ -37,7 +37,7 @@ public final class ru2 extends lu2 {
 
     public final void x(int i, int i2) {
         if (i > i2) {
-            gi6.j(o40.i(i, i2, "range ", ".."));
+            hi6.j(o40.i(i, i2, "range ", ".."));
         } else {
             this.f = i;
             this.g = i2;

@@ -1,39 +1,37 @@
 // default package
 
+import android.os.Build;
+import android.os.Handler;
 import android.os.Looper;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
+import android.view.Choreographer;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class wk5 implements Executor {
-    public final /* synthetic */ byte a;
-    public final Object b;
+public abstract class wk5 {
+    private static volatile Choreographer choreographer;
 
-    public wk5(Looper looper) {
-        this.a = (byte) 0;
-        this.b = new ai9(looper, (byte) 4);
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((ai9) obj).post(runnable);
-                break;
-            case 1:
-                ((ExecutorService) obj).execute(new m1a(runnable, (byte) 0));
-                break;
-            default:
-                ((ai9) obj).post(runnable);
-                break;
+    static {
+        Object bn9Var;
+        try {
+            bn9Var = new vk5(a(Looper.getMainLooper()), false);
+        } catch (Throwable th) {
+            bn9Var = new bn9(th);
+        }
+        if (bn9Var instanceof bn9) {
+            bn9Var = null;
         }
     }
 
-    public /* synthetic */ wk5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public static final Handler a(Looper looper) {
+        if (Build.VERSION.SDK_INT < 28) {
+            try {
+                return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
+            } catch (NoSuchMethodException unused) {
+                return new Handler(looper);
+            }
+        }
+        Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
+        invoke.getClass();
+        return (Handler) invoke;
     }
 }

@@ -1,9 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public interface m3a {
-    void onScrollLimit(int i, int i2, int i3, boolean z);
+import android.view.ScrollFeedbackProvider;
+import androidx.core.widget.NestedScrollView;
 
-    void onScrollProgress(int i, int i2, int i3, int i4);
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class m3a implements n3a {
+    public final ScrollFeedbackProvider a;
+
+    public m3a(NestedScrollView nestedScrollView) {
+        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
+    }
+
+    @Override // n3a
+    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
+        this.a.onScrollLimit(i, i2, i3, z);
+    }
+
+    @Override // n3a
+    public final void onScrollProgress(int i, int i2, int i3, int i4) {
+        this.a.onScrollProgress(i, i2, i3, i4);
+    }
 }

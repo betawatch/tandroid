@@ -1,24 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class r70 implements fz7 {
+public final class r70 implements gz7 {
     public static final r70 a = new r70();
-    public static final re4 b = re4.c("pc");
-    public static final re4 c = re4.c("symbol");
-    public static final re4 d = re4.c("file");
-    public static final re4 e = re4.c("offset");
-    public static final re4 f = re4.c("importance");
+    public static final se4 b = se4.c("pc");
+    public static final se4 c = se4.c("symbol");
+    public static final se4 d = se4.c("file");
+    public static final se4 e = se4.c("offset");
+    public static final se4 f = se4.c("importance");
 
-    @Override // l64
+    @Override // m64
     public final void a(Object obj, Object obj2) {
         e23 e23Var = (e23) obj;
-        gz7 gz7Var = (gz7) obj2;
-        gz7Var.g(b, ((la0) e23Var).a);
+        hz7 hz7Var = (hz7) obj2;
+        hz7Var.g(b, ((la0) e23Var).a);
         la0 la0Var = (la0) e23Var;
-        gz7Var.a(c, la0Var.b);
-        gz7Var.a(d, la0Var.c);
-        gz7Var.g(e, la0Var.d);
-        gz7Var.e(f, la0Var.e);
+        hz7Var.a(c, la0Var.b);
+        hz7Var.a(d, la0Var.c);
+        hz7Var.g(e, la0Var.d);
+        hz7Var.e(f, la0Var.e);
     }
 }

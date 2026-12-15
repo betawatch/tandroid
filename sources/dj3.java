@@ -5,7 +5,7 @@ import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public final class dj3 extends lp2 {
     public int E;
@@ -25,10 +25,10 @@ public final class dj3 extends lp2 {
     public final void draw(Canvas canvas) {
         dl3 dl3Var = this.H;
         int i = dl3Var.b;
-        int f = dl3Var.f(i == 0 ? cyb.m8 : cyb.G8);
+        int f = dl3Var.f(i == 0 ? eyb.m8 : eyb.G8);
         if (this.E != f) {
             this.E = f;
-            int f2 = hp2.f(0.1f, dl3Var.f(i == 0 ? cyb.u8 : cyb.J8), f);
+            int f2 = hp2.f(0.1f, dl3Var.f(i == 0 ? eyb.u8 : eyb.J8), f);
             PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
             this.F.setColorFilter(new PorterDuffColorFilter(f2, mode));
             this.G.setColorFilter(new PorterDuffColorFilter(f, mode));

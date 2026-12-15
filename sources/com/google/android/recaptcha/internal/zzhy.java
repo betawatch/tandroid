@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzhy extends zpb implements gw4 {
+final class zzhy extends dqb implements hw4 {
     final /* synthetic */ zzib zza;
     final /* synthetic */ String zzb;
     final /* synthetic */ String zzc;
@@ -20,17 +20,17 @@ final class zzhy extends zpb implements gw4 {
         return new zzhy(this.zza, this.zzb, this.zzc, qz2Var);
     }
 
-    @Override // gw4
+    @Override // hw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzhy) create((zzgr) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((zzhy) create((zzgr) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
-        a9f.b(obj);
+        c9f.b(obj);
         try {
             zzib.zza(this.zza).zzc(this.zzb, this.zzc);
-            return mjc.a;
+            return ojc.a;
         } catch (Exception e) {
             throw new zzcg(zzce.zzk, zzcd.zzT, e.getMessage(), null, 8, null);
         }

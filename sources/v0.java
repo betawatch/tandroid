@@ -13,7 +13,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class v0 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
@@ -46,98 +46,98 @@ public final /* synthetic */ class v0 implements View.OnLongClickListener {
                 float f = MediaController.y().r0;
                 x7 x7Var = p30Var.M1;
                 x7Var.e(false, f);
-                ezb.h(cyb.A8, (yxb) obj, x7Var);
+                gzb.h(eyb.A8, (ayb) obj, x7Var);
                 p30Var.Q0(false);
                 t7 t7Var = p30Var.K1;
                 t7Var.setDimMenu(0.15f);
                 t7Var.U(x7Var, null);
-                lj7.f1().edit().putInt("speedhint", -15).apply();
+                mj7.f1().edit().putInt("speedhint", -15).apply();
                 break;
             case 2:
-                s15 s15Var = (s15) obj2;
+                t15 t15Var = (t15) obj2;
                 String str = (String) obj;
-                s15Var.getClass();
+                t15Var.getClass();
                 try {
                     view.performHapticFeedback(0);
                 } catch (Throwable unused) {
                 }
-                i15 i15Var = (i15) s15Var.a.b;
-                i15Var.x.y(str);
-                if (str.equalsIgnoreCase(i15Var.z)) {
-                    i15Var.z = null;
+                j15 j15Var = (j15) t15Var.a.b;
+                j15Var.x.y(str);
+                if (str.equalsIgnoreCase(j15Var.z)) {
+                    j15Var.z = null;
                 }
-                i15Var.m();
+                j15Var.m();
                 break;
             case 3:
-                s15 s15Var2 = (s15) obj2;
-                p15 p15Var = (p15) obj;
-                s15Var2.getClass();
+                t15 t15Var2 = (t15) obj2;
+                q15 q15Var = (q15) obj;
+                t15Var2.getClass();
                 try {
                     view.performHapticFeedback(0);
                 } catch (Throwable unused2) {
                 }
-                pd3 pd3Var = s15Var2.a;
-                long j = p15Var.a;
-                i15 i15Var2 = (i15) pd3Var.b;
-                wl4 wl4Var = i15Var2.x;
-                HashMap r = wl4Var.r();
+                pd3 pd3Var = t15Var2.a;
+                long j = q15Var.a;
+                j15 j15Var2 = (j15) pd3Var.b;
+                xl4 xl4Var = j15Var2.x;
+                HashMap r = xl4Var.r();
                 if (r.remove(Long.valueOf(j)) != null) {
-                    wl4Var.C(r);
+                    xl4Var.C(r);
                 }
-                i15Var2.m();
+                j15Var2.m();
                 break;
             case 4:
-                s06 s06Var = (s06) obj2;
+                t06 t06Var = (t06) obj2;
                 ((ty2) obj).run();
-                if (s06Var.Q) {
-                    s06Var.v();
+                if (t06Var.Q) {
+                    t06Var.v();
                     break;
                 }
                 break;
             case 5:
-                mt7 mt7Var = (mt7) obj2;
-                if (bm.g(((nt7) obj).f)) {
-                    m41.b0(mt7Var).k(false).j();
+                nt7 nt7Var = (nt7) obj2;
+                if (bm.g(((ot7) obj).f)) {
+                    m41.b0(nt7Var).k(false).j();
                     break;
                 }
                 break;
             case 6:
-                ef8 ef8Var = (ef8) obj2;
-                nmb nmbVar = (nmb) obj;
-                ld8 ld8Var = ef8Var.a3;
-                if (ld8Var != null) {
-                    bm.r(ld8Var);
-                    ef8Var.a3 = null;
+                ff8 ff8Var = (ff8) obj2;
+                qmb qmbVar = (qmb) obj;
+                md8 md8Var = ff8Var.a3;
+                if (md8Var != null) {
+                    bm.r(md8Var);
+                    ff8Var.a3 = null;
                 }
-                goa.G(true);
-                um5 um5Var = ef8Var.i0;
-                if (um5Var != null) {
-                    um5Var.f(true);
+                hoa.G(true);
+                vm5 vm5Var = ff8Var.i0;
+                if (vm5Var != null) {
+                    vm5Var.f(true);
                 }
-                jd9 jd9Var = ef8Var.S2;
-                if (jd9Var == null) {
-                    jd9 jd9Var2 = new jd9(2, ef8Var.d2, new yv0(ef8Var.c0, (byte) 7), ef8Var.getContext(), LaunchActivity.Q());
-                    ef8Var.S2 = jd9Var2;
-                    jd9Var2.setPadding(0, 0, 0, bm.M(22.0f));
-                    ef8Var.addView(ef8Var.S2, ef8Var.getChildCount() - 1, h3f.d(-2, 74.0f, 53, 0.0f, 0.0f, 12.0f, 64.0f));
-                    ef8Var.S2.setVisibility(8);
-                    ef8Var.S2.setDelegate(new je8(ef8Var));
-                    ef8Var.S2.m(null, null, true);
+                kd9 kd9Var = ff8Var.S2;
+                if (kd9Var == null) {
+                    kd9 kd9Var2 = new kd9(2, ff8Var.d2, new yv0(ff8Var.c0, (byte) 7), ff8Var.getContext(), LaunchActivity.Q());
+                    ff8Var.S2 = kd9Var2;
+                    kd9Var2.setPadding(0, 0, 0, bm.M(22.0f));
+                    ff8Var.addView(ff8Var.S2, ff8Var.getChildCount() - 1, j3f.d(-2, 74.0f, 53, 0.0f, 0.0f, 12.0f, 64.0f));
+                    ff8Var.S2.setVisibility(8);
+                    ff8Var.S2.setDelegate(new ke8(ff8Var));
+                    ff8Var.S2.m(null, null, true);
                 } else {
-                    ef8Var.bringChildToFront(jd9Var);
-                    ef8Var.S2.k();
+                    ff8Var.bringChildToFront(kd9Var);
+                    ff8Var.S2.k();
                 }
-                ef8Var.S2.setFragment(LaunchActivity.Q());
-                nmbVar.s.dispatchTouchEvent(bm.S());
-                ef8Var.Q0(true);
+                ff8Var.S2.setFragment(LaunchActivity.Q());
+                qmbVar.s.dispatchTouchEvent(bm.S());
+                ff8Var.Q0(true);
                 break;
             case 7:
                 PhotoViewer photoViewer = (PhotoViewer) obj2;
                 s83 s83Var = (s83) obj;
                 Drawable[] drawableArr = PhotoViewer.f9;
-                ab7 ab7Var = photoViewer.S4;
-                if (ab7Var != null) {
-                    if (bm.g(ab7Var.T0)) {
+                bb7 bb7Var = photoViewer.S4;
+                if (bb7Var != null) {
+                    if (bm.g(bb7Var.T0)) {
                         new m41(x21.a(photoViewer.F), s83Var).k(false).j();
                     }
                     break;
@@ -149,7 +149,7 @@ public final /* synthetic */ class v0 implements View.OnLongClickListener {
                 RectF rectF = ProfileActivity.s7;
                 o8 b4 = oe0.b(profileActivity, imageView, profileActivity.a(), profileActivity.g1, profileActivity.A0);
                 if (b4 != null) {
-                    b4.setOnDismissListener(new PopupWindow.OnDismissListener() { // from class: qy8
+                    b4.setOnDismissListener(new PopupWindow.OnDismissListener() { // from class: ry8
                         @Override // android.widget.PopupWindow.OnDismissListener
                         public final void onDismiss() {
                             byte b5 = b2;
@@ -181,7 +181,7 @@ public final /* synthetic */ class v0 implements View.OnLongClickListener {
                 RectF rectF2 = ProfileActivity.s7;
                 o8 b5 = oe0.b(profileActivity2, view2, profileActivity2.a(), profileActivity2.g1, profileActivity2.A0);
                 if (b5 != null) {
-                    b5.setOnDismissListener(new PopupWindow.OnDismissListener() { // from class: qy8
+                    b5.setOnDismissListener(new PopupWindow.OnDismissListener() { // from class: ry8
                         @Override // android.widget.PopupWindow.OnDismissListener
                         public final void onDismiss() {
                             byte b52 = b3;
@@ -208,27 +208,27 @@ public final /* synthetic */ class v0 implements View.OnLongClickListener {
                 }
                 break;
             default:
-                bbb bbbVar = (bbb) obj2;
-                eb6 eb6Var = (eb6) obj;
-                cbb cbbVar = bbbVar.d;
-                po4 po4Var = bbbVar.a;
-                if (po4Var.c) {
-                    cbbVar.f();
-                    ArrayList arrayList = cbbVar.n;
-                    xg0 xg0Var = cbbVar.c;
+                cbb cbbVar = (cbb) obj2;
+                fb6 fb6Var = (fb6) obj;
+                dbb dbbVar = cbbVar.d;
+                qo4 qo4Var = cbbVar.a;
+                if (qo4Var.c) {
+                    dbbVar.f();
+                    ArrayList arrayList = dbbVar.n;
+                    xg0 xg0Var = dbbVar.c;
                     int size = arrayList.size();
                     for (int i = 0; i < size; i++) {
-                        ((bbb) arrayList.get(i)).a.setChecked(false);
-                        ((bbb) arrayList.get(i)).b.n = false;
-                        if (cbbVar.r.c > 0 && i < xg0Var.d.size()) {
-                            ((eb6) xg0Var.d.get(i)).n = false;
+                        ((cbb) arrayList.get(i)).a.setChecked(false);
+                        ((cbb) arrayList.get(i)).b.n = false;
+                        if (dbbVar.r.c > 0 && i < xg0Var.d.size()) {
+                            ((fb6) xg0Var.d.get(i)).n = false;
                         }
                     }
-                    po4Var.setChecked(true);
-                    eb6Var.n = true;
-                    cbbVar.b.z();
-                    if (cbbVar.r.c > 0) {
-                        ((eb6) xg0Var.d.get(bbbVar.c)).n = true;
+                    qo4Var.setChecked(true);
+                    fb6Var.n = true;
+                    dbbVar.b.z();
+                    if (dbbVar.r.c > 0) {
+                        ((fb6) xg0Var.d.get(cbbVar.c)).n = true;
                         xg0Var.z();
                     }
                     break;

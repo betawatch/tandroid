@@ -1,28 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class h94 implements re6 {
+public final /* synthetic */ class h94 implements se6, ew2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ q94 b;
+    public final /* synthetic */ float b;
 
-    public /* synthetic */ h94(q94 q94Var, byte b) {
+    public /* synthetic */ h94(float f, byte b) {
         this.a = b;
-        this.b = q94Var;
+        this.b = f;
     }
 
-    @Override // re6
-    public final void invoke(Object obj) {
+    @Override // ew2
+    public final void accept(Object obj) {
         byte b = this.a;
-        q94 q94Var = this.b;
-        vo8 vo8Var = (vo8) obj;
+        float f = this.b;
+        jp8 jp8Var = (jp8) obj;
         switch (b) {
-            case 2:
-                vo8Var.K(q94Var.P);
+            case 1:
+                jp8Var.c(f);
                 break;
             default:
-                vo8Var.C(q94Var.R);
+                jp8Var.R(f);
                 break;
         }
+    }
+
+    @Override // se6
+    public final void invoke(Object obj) {
+        ((wo8) obj).q(this.b);
     }
 }

@@ -12,19 +12,19 @@ import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class b4 implements ne6 {
+public abstract class b4 implements oe6 {
     public static final boolean d = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
     public static final Logger e = Logger.getLogger(b4.class.getName());
-    public static final f1e f;
+    public static final h1e f;
     public static final Object h;
     public volatile Object a;
     public volatile w3 b;
     public volatile a4 c;
 
     static {
-        f1e z3Var;
+        h1e z3Var;
         try {
             z3Var = new x3(AtomicReferenceFieldUpdater.newUpdater(a4.class, Thread.class, "a"), AtomicReferenceFieldUpdater.newUpdater(a4.class, a4.class, "b"), AtomicReferenceFieldUpdater.newUpdater(b4.class, a4.class, "c"), AtomicReferenceFieldUpdater.newUpdater(b4.class, w3.class, "b"), AtomicReferenceFieldUpdater.newUpdater(b4.class, Object.class, "a"));
             th = null;
@@ -114,17 +114,17 @@ public abstract class b4 implements ne6 {
         return obj;
     }
 
-    public static Object h(ne6 ne6Var) {
+    public static Object h(oe6 oe6Var) {
         Object obj;
-        if (ne6Var instanceof b4) {
-            Object obj2 = ((b4) ne6Var).a;
+        if (oe6Var instanceof b4) {
+            Object obj2 = ((b4) oe6Var).a;
             if (!(obj2 instanceof u3)) {
                 return obj2;
             }
             u3 u3Var = (u3) obj2;
             return u3Var.a ? u3Var.b != null ? new u3(false, u3Var.b) : u3.d : obj2;
         }
-        boolean isCancelled = ne6Var.isCancelled();
+        boolean isCancelled = oe6Var.isCancelled();
         boolean z = true;
         if ((!d) && isCancelled) {
             return u3.d;
@@ -133,7 +133,7 @@ public abstract class b4 implements ne6 {
         while (true) {
             try {
                 try {
-                    obj = ne6Var.get();
+                    obj = oe6Var.get();
                     break;
                 } catch (InterruptedException unused) {
                     z2 = z;
@@ -147,7 +147,7 @@ public abstract class b4 implements ne6 {
                 if (isCancelled) {
                     return new u3(false, e2);
                 }
-                return new v3(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + ne6Var, e2));
+                return new v3(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + oe6Var, e2));
             } catch (ExecutionException e3) {
                 return new v3(e3.getCause());
             } catch (Throwable th2) {
@@ -199,7 +199,7 @@ public abstract class b4 implements ne6 {
         sb.append("]");
     }
 
-    @Override // ne6
+    @Override // oe6
     public final void b(Runnable runnable, Executor executor) {
         executor.getClass();
         w3 w3Var = this.b;
@@ -232,12 +232,12 @@ public abstract class b4 implements ne6 {
                 if (!(obj instanceof y3)) {
                     break;
                 }
-                ne6 ne6Var = ((y3) obj).b;
-                if (!(ne6Var instanceof b4)) {
-                    ne6Var.cancel(z);
+                oe6 oe6Var = ((y3) obj).b;
+                if (!(oe6Var instanceof b4)) {
+                    oe6Var.cancel(z);
                     break;
                 }
-                this = (b4) ne6Var;
+                this = (b4) oe6Var;
                 obj = this.a;
                 if (!(obj == null) && !(obj instanceof y3)) {
                     break;
@@ -279,9 +279,9 @@ public abstract class b4 implements ne6 {
                 a4 a4Var3 = new a4();
                 z = true;
                 do {
-                    f1e f1eVar = f;
-                    f1eVar.d(a4Var3, a4Var2);
-                    if (f1eVar.c(this, a4Var2, a4Var3)) {
+                    h1e h1eVar = f;
+                    h1eVar.d(a4Var3, a4Var2);
+                    if (h1eVar.c(this, a4Var2, a4Var3)) {
                         while (true) {
                             LockSupport.parkNanos(this, nanos);
                             if (Thread.interrupted()) {
@@ -312,7 +312,7 @@ public abstract class b4 implements ne6 {
             String obj3 = timeUnit.toString();
             Locale locale = Locale.ROOT;
             String lowerCase = obj3.toLowerCase(locale);
-            StringBuilder o = ct8.o(j, "Waited ", " ");
+            StringBuilder o = dt8.o(j, "Waited ", " ");
             o.append(timeUnit.toString().toLowerCase(locale));
             String sb = o.toString();
             if (nanos + 1000 < 0) {
@@ -329,14 +329,14 @@ public abstract class b4 implements ne6 {
                     concat = str.concat(" ");
                 }
                 if (z2) {
-                    concat = ct8.n(nanos2, concat, " nanoseconds ");
+                    concat = dt8.n(nanos2, concat, " nanoseconds ");
                 }
                 sb = concat.concat("delay)");
             }
             if (isDone()) {
                 throw new TimeoutException(sb.concat(" but future completed as timeout expired"));
             }
-            throw new TimeoutException(io4.x(sb, " for ", b4Var));
+            throw new TimeoutException(jo4.x(sb, " for ", b4Var));
         }
         Object obj4 = this.a;
         if ((obj4 != null ? z : false) && (!(obj4 instanceof y3))) {
@@ -356,8 +356,8 @@ public abstract class b4 implements ne6 {
         Object obj = this.a;
         if (obj instanceof y3) {
             StringBuilder sb = new StringBuilder("setFuture=[");
-            ne6 ne6Var = ((y3) obj).b;
-            return o40.l(sb, ne6Var == this ? "this future" : String.valueOf(ne6Var), "]");
+            oe6 oe6Var = ((y3) obj).b;
+            return o40.l(sb, oe6Var == this ? "this future" : String.valueOf(oe6Var), "]");
         }
         if (!(this instanceof ScheduledFuture)) {
             return null;
@@ -435,7 +435,7 @@ public abstract class b4 implements ne6 {
                 str = "Exception thrown from implementation: " + e2.getClass();
             }
             if (str != null && !str.isEmpty()) {
-                ct8.A("PENDING, info=[", str, "]", sb);
+                dt8.A("PENDING, info=[", str, "]", sb);
             } else if (isDone()) {
                 a(sb);
             } else {
@@ -462,9 +462,9 @@ public abstract class b4 implements ne6 {
             if (a4Var2 != a4Var) {
                 a4 a4Var3 = new a4();
                 do {
-                    f1e f1eVar = f;
-                    f1eVar.d(a4Var3, a4Var2);
-                    if (f1eVar.c(this, a4Var2, a4Var3)) {
+                    h1e h1eVar = f;
+                    h1eVar.d(a4Var3, a4Var2);
+                    if (h1eVar.c(this, a4Var2, a4Var3)) {
                         do {
                             LockSupport.park(this);
                             if (!Thread.interrupted()) {

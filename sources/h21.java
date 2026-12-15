@@ -2,9 +2,9 @@
 
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class h21 implements azc {
+public final class h21 implements czc {
     public Object a = k21.p;
     public jc1 b;
     public final /* synthetic */ i21 c;
@@ -13,15 +13,15 @@ public final class h21 implements azc {
         this.c = i21Var;
     }
 
-    @Override // azc
-    public final void a(f8a f8aVar, int i) {
+    @Override // czc
+    public final void a(g8a g8aVar, int i) {
         jc1 jc1Var = this.b;
         if (jc1Var != null) {
-            jc1Var.a(f8aVar, i);
+            jc1Var.a(g8aVar, i);
         }
     }
 
-    public final Object b(lq4 lq4Var) {
+    public final Object b(mq4 mq4Var) {
         cl1 cl1Var;
         cl1 cl1Var2;
         Object obj = this.a;
@@ -35,7 +35,7 @@ public final class h21 implements azc {
                     this.a = k21.l;
                     Throwable k = i21Var.k();
                     if (k != null) {
-                        int i = c0b.a;
+                        int i = d0b.a;
                         throw k;
                     }
                     z = false;
@@ -55,27 +55,27 @@ public final class h21 implements azc {
                         cl1Var = cl1Var3;
                     }
                     Object C = i21Var.C(cl1Var, i2, andIncrement, null);
-                    yk9 yk9Var = k21.m;
-                    if (C == yk9Var) {
-                        prb.b("unreachable");
+                    zk9 zk9Var = k21.m;
+                    if (C == zk9Var) {
+                        trb.b("unreachable");
                         return null;
                     }
-                    yk9 yk9Var2 = k21.o;
-                    if (C == yk9Var2) {
+                    zk9 zk9Var2 = k21.o;
+                    if (C == zk9Var2) {
                         if (andIncrement < i21Var.o()) {
                             cl1Var.b();
                         }
                         cl1Var3 = cl1Var;
                     } else {
                         if (C == k21.n) {
-                            jc1 a = j6e.a(d1f.a(lq4Var));
+                            jc1 a = l6e.a(f1f.a(mq4Var));
                             try {
                                 this.b = a;
                                 Object C2 = i21Var.C(cl1Var, i2, andIncrement, this);
-                                if (C2 == yk9Var) {
+                                if (C2 == zk9Var) {
                                     a(cl1Var, i2);
                                 } else {
-                                    if (C2 == yk9Var2) {
+                                    if (C2 == zk9Var2) {
                                         if (andIncrement < i21Var.o()) {
                                             cl1Var.b();
                                         }
@@ -90,7 +90,7 @@ public final class h21 implements azc {
                                                 if (k2 == null) {
                                                     jc1Var.resumeWith(Boolean.FALSE);
                                                 } else {
-                                                    jc1Var.resumeWith(new an9(k2));
+                                                    jc1Var.resumeWith(new bn9(k2));
                                                 }
                                             } else {
                                                 long andIncrement2 = i21.c.getAndIncrement(i21Var);

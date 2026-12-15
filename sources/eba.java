@@ -1,77 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class eba extends d6 {
-    public final /* synthetic */ t7 a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ fba c;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-    public eba(fba fbaVar, t7 t7Var, long j) {
-        this.c = fbaVar;
-        this.a = t7Var;
-        this.b = j;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class eba implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ c8 b;
+    public final /* synthetic */ c8 c;
+    public final /* synthetic */ c8 d;
+    public final /* synthetic */ c8 e;
+    public final /* synthetic */ c8 f;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ c8 n;
+    public final /* synthetic */ c8 r;
+    public final /* synthetic */ Object s;
+
+    public /* synthetic */ eba(c8 c8Var, v6b v6bVar, c8 c8Var2, c8 c8Var3, c8 c8Var4, c8 c8Var5, boolean z, c8 c8Var6, c8 c8Var7) {
+        this.b = c8Var;
+        this.s = v6bVar;
+        this.c = c8Var2;
+        this.d = c8Var3;
+        this.e = c8Var4;
+        this.f = c8Var5;
+        this.h = z;
+        this.n = c8Var6;
+        this.r = c8Var7;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        c8 c8Var;
-        c8 c8Var2;
-        fba fbaVar = this.c;
-        u6b u6bVar = fbaVar.P1;
-        if (i != 1) {
-            if (i == -1) {
-                fbaVar.dismiss();
-                return;
-            }
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        c8 c8Var = this.r;
+        c8 c8Var2 = this.n;
+        boolean z = this.h;
+        c8 c8Var3 = this.f;
+        c8 c8Var4 = this.e;
+        c8 c8Var5 = this.d;
+        c8 c8Var6 = this.c;
+        Object obj = this.s;
+        c8 c8Var7 = this.b;
+        switch (b) {
+            case 0:
+                v6b v6bVar = ((fba) obj).c.P1;
+                c8Var7.k(ii6.M0(v6bVar.e ? 2131750146 : 2131750147, null), v6bVar.e ? R.drawable.menu_sort_value : R.drawable.menu_sort_date, null);
+                c8Var6.setChecked(TLObject.hasFlag(v6bVar.g, 1));
+                c8Var5.setChecked(TLObject.hasFlag(v6bVar.g, 2));
+                c8Var4.setChecked(TLObject.hasFlag(v6bVar.g, 4));
+                c8Var3.setChecked(TLObject.hasFlag(v6bVar.g, 8));
+                if (z) {
+                    c8Var2.setChecked(TLObject.hasFlag(v6bVar.g, 256));
+                    c8Var.setChecked(TLObject.hasFlag(v6bVar.g, 512));
+                    break;
+                }
+                break;
+            default:
+                v6b v6bVar2 = (v6b) obj;
+                if (c8Var7 != null) {
+                    c8Var7.k(ii6.M0(v6bVar2.e ? 2131750146 : 2131750147, null), v6bVar2.e ? R.drawable.menu_sort_value : R.drawable.menu_sort_date, null);
+                }
+                c8Var6.setChecked(TLObject.hasFlag(v6bVar2.g, 1));
+                c8Var5.setChecked(TLObject.hasFlag(v6bVar2.g, 2));
+                c8Var4.setChecked(TLObject.hasFlag(v6bVar2.g, 4));
+                c8Var3.setChecked(TLObject.hasFlag(v6bVar2.g, 8));
+                if (z) {
+                    c8Var2.setChecked(TLObject.hasFlag(v6bVar2.g, 256));
+                    c8Var.setChecked(TLObject.hasFlag(v6bVar2.g, 512));
+                    break;
+                }
+                break;
         }
-        s06 s06Var = fbaVar.U1;
-        if (s06Var != null) {
-            s06Var.v();
-        }
-        s06 I = s06.I(fbaVar.c, fbaVar.H0, this.a);
-        fbaVar.U1 = I;
-        long e = dlc.h(fbaVar.a).e();
-        long j = this.b;
-        boolean w = j == e ? true : j >= 0 ? false : bf2.w(5, lj7.s1(fbaVar.a).M0(Long.valueOf(-j)));
-        c8 c8Var3 = new c8(0, I.d, I.e, false, false);
-        I.c(c8Var3);
-        I.k();
-        c8 g = I.g();
-        g.setText(hi6.M0(2131750144, null));
-        c8 g2 = I.g();
-        g2.setText(hi6.M0(2131750148, null));
-        c8 g3 = I.g();
-        g3.setText(hi6.M0(2131750143, null));
-        c8 g4 = I.g();
-        g4.setText(hi6.M0(2131750145, null));
-        if (w) {
-            I.k();
-            c8 g5 = I.g();
-            g5.setText(hi6.M0(2131750150, null));
-            c8 g6 = I.g();
-            g6.setText(hi6.M0(2131750149, null));
-            c8Var2 = g6;
-            c8Var = g5;
-        } else {
-            c8Var = null;
-            c8Var2 = null;
-        }
-        dba dbaVar = new dba(this, c8Var3, g, g2, g3, g4, w, c8Var, c8Var2);
-        dbaVar.run();
-        c8Var3.setOnClickListener(new ky8(this, dbaVar, (byte) 11));
-        j39.l(g, u6bVar, dbaVar, 1);
-        j39.l(g2, u6bVar, dbaVar, 2);
-        j39.l(g3, u6bVar, dbaVar, 4);
-        j39.l(g4, u6bVar, dbaVar, 8);
-        if (w) {
-            j39.l(c8Var, u6bVar, dbaVar, 256);
-            j39.l(c8Var2, u6bVar, dbaVar, 512);
-        }
-        I.q0 = true;
-        I.Q = false;
-        I.s = (short) 0;
-        I.c0();
+    }
+
+    public /* synthetic */ eba(fba fbaVar, c8 c8Var, c8 c8Var2, c8 c8Var3, c8 c8Var4, c8 c8Var5, boolean z, c8 c8Var6, c8 c8Var7) {
+        this.s = fbaVar;
+        this.b = c8Var;
+        this.c = c8Var2;
+        this.d = c8Var3;
+        this.e = c8Var4;
+        this.f = c8Var5;
+        this.h = z;
+        this.n = c8Var6;
+        this.r = c8Var7;
     }
 }

@@ -11,7 +11,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class g implements Runnable {
     public final /* synthetic */ ChatActivityEnterView a;
@@ -22,7 +22,7 @@ public final class g implements Runnable {
 
     /* JADX WARN: Code restructure failed: missing block: B:98:0x0166, code lost:
     
-        if (nq3.b() != false) goto L81;
+        if (oq3.b() != false) goto L81;
      */
     /* JADX WARN: Removed duplicated region for block: B:32:0x0086  */
     /* JADX WARN: Removed duplicated region for block: B:37:0x0090  */
@@ -31,8 +31,8 @@ public final class g implements Runnable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        ab7 threadMessage;
-        lp3 k0;
+        bb7 threadMessage;
+        lp3 l0;
         boolean z;
         int i;
         ChatActivityEnterView chatActivityEnterView = this.a;
@@ -91,14 +91,14 @@ public final class g implements Runnable {
                     strArr[0] = "android.permission.RECORD_AUDIO";
                     strArr[1] = "android.permission.CAMERA";
                 }
-                activity.requestPermissions(strArr, rv7.f2);
+                activity.requestPermissions(strArr, sv7.f2);
                 return;
             }
             i = 1;
             String[] strArr2 = new String[i];
             if (!z2) {
             }
-            activity.requestPermissions(strArr2, rv7.f2);
+            activity.requestPermissions(strArr2, sv7.f2);
             return;
         }
         if (activity.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
@@ -124,21 +124,21 @@ public final class g implements Runnable {
             return;
         }
         chatActivityEnterView.O3.m0(1);
-        if (DictationAsr.P() && (k0 = DictationAsr.k0(fq3.f(chatActivityEnterView.getContext(), chatActivityEnterView.R, chatActivityEnterView.F3))) != null) {
-            jp3 jp3Var = (jp3) k0.b;
-            if (DictationAsr.C(jp3Var) || !DictationAsr.B()) {
+        if (DictationAsr.Q() && (l0 = DictationAsr.l0(fq3.f(chatActivityEnterView.getContext(), chatActivityEnterView.R, chatActivityEnterView.F3))) != null) {
+            jp3 jp3Var = (jp3) l0.b;
+            if (DictationAsr.D(jp3Var) || !DictationAsr.C()) {
                 long currentTimeMillis = System.currentTimeMillis();
-                SharedPreferences e1 = lj7.e1();
+                SharedPreferences e1 = mj7.e1();
                 StringBuilder sb = new StringBuilder("tinyasr_checked_");
                 sb.append(jp3Var.a);
                 boolean z4 = currentTimeMillis - e1.getLong(sb.toString(), 0L) > 86400000;
-                if (DictationAsr.C(jp3Var)) {
+                if (DictationAsr.D(jp3Var)) {
                     if (!jp3Var.l) {
                         jp3Var.l = true;
                         DictationAsr.e.execute(new xo3(jp3Var, (byte) 1));
                     }
                     if (!z4) {
-                        if (DictationAsr.M() && !new File(DictationAsr.u(), "tinypar.tpar").exists() && nq3.b()) {
+                        if (DictationAsr.N() && !new File(DictationAsr.u(), "tinypar.tpar").exists() && oq3.b()) {
                             DictationAsr.y(false);
                         }
                     }
@@ -147,17 +147,17 @@ public final class g implements Runnable {
             }
             Context context = chatActivityEnterView.getContext();
             ExecutorService executorService = DictationLid.a;
-            if (DictationAsr.G()) {
-                jp3[] Z = DictationAsr.Z();
-                int length = Z.length;
+            if (DictationAsr.H()) {
+                jp3[] a0 = DictationAsr.a0();
+                int length = a0.length;
                 int i2 = 0;
                 while (true) {
                     if (i2 >= length) {
                         z = false;
                         break;
                     }
-                    jp3 jp3Var2 = Z[i2];
-                    if (DictationAsr.C(jp3Var2) && DictationAsr.K(jp3Var2)) {
+                    jp3 jp3Var2 = a0[i2];
+                    if (DictationAsr.D(jp3Var2) && DictationAsr.L(jp3Var2)) {
                         z = true;
                         break;
                     }
@@ -172,11 +172,11 @@ public final class g implements Runnable {
         MediaController y = MediaController.y();
         int i3 = chatActivityEnterView.R;
         long j = chatActivityEnterView.F3;
-        ab7 ab7Var = chatActivityEnterView.I3;
+        bb7 bb7Var = chatActivityEnterView.I3;
         threadMessage = chatActivityEnterView.getThreadMessage();
         int i4 = chatActivityEnterView.v3;
         gw1 gw1Var = chatActivityEnterView.E3;
-        y.w0(i3, j, ab7Var, threadMessage, q0, i4, true, gw1Var != null ? gw1Var.W6() : null, chatActivityEnterView.getSendMonoForumPeerId(), chatActivityEnterView.getSendMessageSuggestionParams());
+        y.w0(i3, j, bb7Var, threadMessage, q0, i4, true, gw1Var != null ? gw1Var.W6() : null, chatActivityEnterView.getSendMonoForumPeerId(), chatActivityEnterView.getSendMessageSuggestionParams());
         chatActivityEnterView.u3 = true;
         chatActivityEnterView.B2(0, true);
         l02 l02Var2 = chatActivityEnterView.Z0;

@@ -6,7 +6,7 @@ import org.telegram.tgnet.tl.TL_stars;
 
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
 /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class bc2 {
     public static final bc2 E;
@@ -87,12 +87,12 @@ public final class bc2 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static bc2 a(ab7 ab7Var) {
-        TLRPC.Message message = ab7Var.k;
+    public static bc2 a(bb7 bb7Var) {
+        TLRPC.Message message = bb7Var.k;
         if (message != null && (message.action instanceof TLRPC.TL_messageActionGramTransfer)) {
             return I;
         }
-        int i = ab7Var.D;
+        int i = bb7Var.D;
         if (i == 32) {
             return J;
         }
@@ -105,29 +105,29 @@ public final class bc2 {
                 }
             }
         }
-        HashMap hashMap = g05.k0;
+        HashMap hashMap = h05.k0;
         if (i == 30 || i == 18 || i == 25 || i == 31) {
             return E;
         }
         if (i == 33 || i == 35 || i == 34) {
             return F;
         }
-        if (i != 37 && i != 21 && i != 22 && !ab7Var.A4()) {
-            TLRPC.Message message2 = ab7Var.k;
+        if (i != 37 && i != 21 && i != 22 && !bb7Var.A4()) {
+            TLRPC.Message message2 = bb7Var.k;
             TLRPC.MessageAction messageAction2 = message2 != null ? message2.action : null;
             if (messageAction2 instanceof TLRPC.TL_messageActionSuggestedPostApproval) {
                 TLRPC.TL_messageActionSuggestedPostApproval tL_messageActionSuggestedPostApproval = (TLRPC.TL_messageActionSuggestedPostApproval) messageAction2;
                 if (!tL_messageActionSuggestedPostApproval.balance_too_low) {
                 }
             }
-            return ab7Var.D == 11 ? K : (message2 == null || !(message2.action instanceof TLRPC.TL_messageActionSuggestedPostApproval)) ? b : L;
+            return bb7Var.D == 11 ? K : (message2 == null || !(message2.action instanceof TLRPC.TL_messageActionSuggestedPostApproval)) ? b : L;
         }
         return G;
     }
 
-    public static bc2 c(ab7 ab7Var) {
-        bc2 bc2Var = ab7Var.U;
-        return bc2Var == b ? a(ab7Var) : bc2Var;
+    public static bc2 c(bb7 bb7Var) {
+        bc2 bc2Var = bb7Var.U;
+        return bc2Var == b ? a(bb7Var) : bc2Var;
     }
 
     public static bc2 valueOf(String str) {

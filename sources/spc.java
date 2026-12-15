@@ -1,132 +1,107 @@
 // default package
 
-import android.net.Uri;
-import java.io.File;
-import java.net.URLEncoder;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class spc {
-    public int a;
-    public boolean b;
-    public long c;
-    public Uri d;
-    public long e;
-    public Uri f;
-    public TLRPC.Document g;
-    public TLRPC.Document h;
-    public int i;
-    public int j;
-    public long k;
-    public double l;
-    public String m;
+    public final boolean a;
+    public final int b;
+    public final int c;
+    public final ArrayList d;
 
-    public static Uri a(int i, int i2, TLRPC.Document document) {
-        StringBuilder l = ps9.l(i, "?account=", "&id=");
-        l.append(document.id);
-        l.append("&hash=");
-        l.append(document.access_hash);
-        l.append("&dc=");
-        l.append(document.dc_id);
-        l.append("&size=");
-        l.append(document.size);
-        l.append("&mime=");
-        l.append(URLEncoder.encode(document.mime_type, "UTF-8"));
-        l.append("&rid=");
-        l.append(i2);
-        l.append("&name=");
-        l.append(URLEncoder.encode(wf4.C(document), "UTF-8"));
-        l.append("&reference=");
-        byte[] bArr = document.file_reference;
-        if (bArr == null) {
-            bArr = new byte[0];
-        }
-        l.append(Utilities.f(bArr));
-        return Uri.parse("tg://" + wf4.s(null, document) + l.toString());
+    public spc(upc upcVar) {
+        ArrayList arrayList = new ArrayList();
+        this.d = arrayList;
+        this.a = upcVar.b;
+        this.b = upcVar.i;
+        this.c = upcVar.j;
+        arrayList.add(upcVar);
     }
 
-    public static spc d(int i, TLRPC.Document document, TLRPC.Document document2, int i2, boolean z) {
+    public final upc a() {
+        ArrayList arrayList = this.d;
+        upc upcVar = null;
+        if (arrayList.isEmpty()) {
+            return null;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            upc upcVar2 = (upc) obj;
+            if (upcVar2.b()) {
+                return upcVar2;
+            }
+        }
+        long j = Long.MAX_VALUE;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            upc upcVar3 = (upc) arrayList.get(i2);
+            if (upcVar3.k < j && vpc.C0(upcVar3.m)) {
+                j = upcVar3.k;
+                upcVar = upcVar3;
+            }
+        }
+        return upcVar != null ? upcVar : (upc) arrayList.get(0);
+    }
+
+    public final int b() {
+        int min = Math.min(this.b, this.c);
+        if (Math.abs(min - 2160) < 55) {
+            return 2160;
+        }
+        if (Math.abs(min - 1440) < 55) {
+            return 1440;
+        }
+        if (Math.abs(min - 1080) < 55) {
+            return 1080;
+        }
+        if (Math.abs(min - 720) < 55) {
+            return 720;
+        }
+        if (Math.abs(min - 480) < 55) {
+            return 480;
+        }
+        if (Math.abs(min - 360) < 55) {
+            return 360;
+        }
+        return Math.abs(min + (-240)) < 55 ? sv7.O3 : Math.abs(min + (-144)) < 55 ? sv7.Z1 : min;
+    }
+
+    public final String toString() {
         String str;
-        TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo;
-        String str2;
-        spc spcVar = new spc();
-        int i3 = 0;
-        while (true) {
-            str = null;
-            if (i3 >= document.attributes.size()) {
-                tL_documentAttributeVideo = null;
-                break;
+        boolean z = hoa.N0;
+        boolean z2 = this.a;
+        String str2 = "";
+        if (!z) {
+            StringBuilder sb = new StringBuilder();
+            sb.append(b());
+            sb.append("p");
+            if (z2) {
+                str2 = " (" + ii6.M0(2131746092, null) + ")";
             }
-            TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i3);
-            if (documentAttribute instanceof TLRPC.TL_documentAttributeVideo) {
-                tL_documentAttributeVideo = (TLRPC.TL_documentAttributeVideo) documentAttribute;
-                break;
-            }
-            i3++;
+            sb.append(str2);
+            return sb.toString();
         }
-        if (tL_documentAttributeVideo != null && (str2 = tL_documentAttributeVideo.video_codec) != null) {
-            str = str2.toLowerCase();
+        StringBuilder sb2 = new StringBuilder();
+        sb2.append(this.b);
+        sb2.append("x");
+        sb2.append(this.c);
+        if (z2) {
+            str = " (" + ii6.M0(2131746092, null) + ")";
+        } else {
+            str = "";
         }
-        spcVar.a = i;
-        spcVar.g = document;
-        spcVar.c = document.id;
-        spcVar.d = a(i, i2, document);
-        if (document2 != null) {
-            spcVar.h = document2;
-            spcVar.e = document2.id;
-            spcVar.f = a(i, i2, document2);
+        sb2.append(str);
+        sb2.append("\n");
+        ArrayList arrayList = this.d;
+        sb2.append(bm.j0((long) ((upc) arrayList.get(0)).l, false, false).replace(" ", ""));
+        sb2.append("/s");
+        if (((upc) arrayList.get(0)).m != null) {
+            str2 = ", " + ((upc) arrayList.get(0)).m;
         }
-        spcVar.m = str;
-        long j = document.size;
-        spcVar.k = j;
-        if (tL_documentAttributeVideo != null) {
-            double d = tL_documentAttributeVideo.duration;
-            spcVar.i = tL_documentAttributeVideo.w;
-            spcVar.j = tL_documentAttributeVideo.h;
-            spcVar.l = j / d;
-        }
-        return spcVar;
-    }
-
-    public final boolean b() {
-        Uri uri = this.d;
-        return uri != null && "file".equalsIgnoreCase(uri.getScheme());
-    }
-
-    public final boolean c() {
-        Uri uri = this.f;
-        return uri != null && "file".equalsIgnoreCase(uri.getScheme());
-    }
-
-    public final void e(boolean z) {
-        if (!b() && this.g != null) {
-            wf4.H(this.a);
-            File L = wf4.L(this.g, null, false, z);
-            if (ig4.e(L)) {
-                this.d = Uri.fromFile(L);
-            } else {
-                wf4.H(this.a);
-                File L2 = wf4.L(this.g, null, true, z);
-                if (ig4.e(L2)) {
-                    this.d = Uri.fromFile(L2);
-                }
-            }
-        }
-        if (c() || this.h == null) {
-            return;
-        }
-        wf4.H(this.a);
-        File L3 = wf4.L(this.h, null, false, z);
-        if (ig4.e(L3)) {
-            this.f = Uri.fromFile(L3);
-            return;
-        }
-        wf4.H(this.a);
-        File L4 = wf4.L(this.h, null, true, z);
-        if (ig4.e(L4)) {
-            this.f = Uri.fromFile(L4);
-        }
+        sb2.append(str2);
+        return sb2.toString();
     }
 }

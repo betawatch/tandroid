@@ -1,16 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class k8b extends u11 {
-    public final /* synthetic */ o61 d;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-    public k8b(o61 o61Var) {
-        this.d = o61Var;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class k8b extends ClickableSpan {
+    public final /* synthetic */ vy0[] a;
+    public final /* synthetic */ long b;
+
+    public k8b(vy0[] vy0VarArr, long j) {
+        this.a = vy0VarArr;
+        this.b = j;
     }
 
-    @Override // u11
-    public final void b() {
-        this.d.setLoading(false);
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e S = LaunchActivity.S();
+        if (S != null) {
+            S.presentFragment(gw1.da(this.b));
+        }
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

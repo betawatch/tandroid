@@ -1,43 +1,47 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public class t16 extends f26 {
-    public final boolean d;
+public final class t16 extends CancellationException {
+    public final transient s16 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t16() {
-        super(true);
-        boolean z = true;
-        y(null);
-        Unsafe unsafe = cy.a;
-        long j = f26.a;
-        hj2 hj2Var = (hj2) unsafe.getObjectVolatile(this, j);
-        ij2 ij2Var = hj2Var instanceof ij2 ? (ij2) hj2Var : null;
-        if (ij2Var != null) {
-            f26 j2 = ij2Var.j();
-            while (!j2.s()) {
-                hj2 hj2Var2 = (hj2) cy.a.getObjectVolatile(j2, j);
-                ij2 ij2Var2 = hj2Var2 instanceof ij2 ? (ij2) hj2Var2 : null;
-                if (ij2Var2 != null) {
-                    j2 = ij2Var2.j();
-                }
-            }
-            this.d = z;
+    public t16(String str, Throwable th, s16 s16Var) {
+        super(str);
+        this.a = s16Var;
+        if (th != null) {
+            initCause(th);
         }
-        z = false;
-        this.d = z;
     }
 
-    @Override // f26
-    public final boolean s() {
-        return this.d;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof t16)) {
+            return false;
+        }
+        t16 t16Var = (t16) obj;
+        return ey5.a(t16Var.getMessage(), getMessage()) && ey5.a(t16Var.a, this.a) && ey5.a(t16Var.getCause(), getCause());
     }
 
-    @Override // f26
-    public final boolean t() {
-        return true;
+    @Override // java.lang.Throwable
+    public final Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
+    }
+
+    public final int hashCode() {
+        String message = getMessage();
+        message.getClass();
+        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
+        Throwable cause = getCause();
+        return hashCode + (cause != null ? cause.hashCode() : 0);
+    }
+
+    @Override // java.lang.Throwable
+    public final String toString() {
+        return super.toString() + "; job=" + this.a;
     }
 }

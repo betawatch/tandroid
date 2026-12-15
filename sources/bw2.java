@@ -3,22 +3,22 @@
 import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class bw2 implements fha {
+public final class bw2 implements gha {
     public final AtomicReference a;
 
-    public bw2(lha lhaVar) {
-        this.a = new AtomicReference(lhaVar);
+    public bw2(mha mhaVar) {
+        this.a = new AtomicReference(mhaVar);
     }
 
-    @Override // fha
+    @Override // gha
     public final Iterator iterator() {
-        fha fhaVar = (fha) this.a.getAndSet(null);
-        if (fhaVar != null) {
-            return fhaVar.iterator();
+        gha ghaVar = (gha) this.a.getAndSet(null);
+        if (ghaVar != null) {
+            return ghaVar.iterator();
         }
-        prb.b("This sequence can be consumed only once.");
+        trb.b("This sequence can be consumed only once.");
         return null;
     }
 }

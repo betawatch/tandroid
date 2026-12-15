@@ -1,29 +1,21 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class nib implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sib b;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class nib extends yc6 {
+    public final /* synthetic */ pib u0;
 
-    public /* synthetic */ nib(sib sibVar, byte b) {
-        this.a = b;
-        this.b = sibVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nib(pib pibVar, Context context, float f) {
+        super(context, f);
+        this.u0 = pibVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        sib sibVar = this.b;
-        switch (b) {
-            case 0:
-                sibVar.U0();
-                break;
-            default:
-                sibVar.X0();
-                break;
-        }
+    @Override // android.view.View
+    public final void invalidate() {
+        this.u0.d.invalidate();
+        super.invalidate();
     }
 }

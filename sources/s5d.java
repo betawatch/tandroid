@@ -1,174 +1,37 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class s5d extends tjc implements nv7 {
-    @Override // tjc
-    public final void a0(ArrayList arrayList, rjc rjcVar) {
-        eb5 eb5Var = c.D(this.currentAccount).g;
-        if (!eb5Var.d.isEmpty()) {
-            arrayList.add(gic.v(hi6.M0(2131742759, null)));
-        }
-        ArrayList arrayList2 = eb5Var.d;
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            int i2 = q5d.b;
-            gic M = gic.M(q5d.class);
-            M.H = (TL_wallet.tonConnectSession) obj;
-            arrayList.add(M);
-        }
-        arrayList.add(gic.E(hi6.M0(2131742708, null)));
+public final class s5d extends hic {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        hic.h(new s5d());
     }
 
-    @Override // tjc
-    public final CharSequence b0() {
-        return hi6.M0(2131742709, null);
-    }
-
-    @Override // tjc
-    public final void c0(gic gicVar, View view) {
-        TLRPC.WebDocument webDocument;
-        Object obj = gicVar.H;
-        if (obj instanceof TL_wallet.tonConnectSession) {
-            TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) obj;
-            Activity parentActivity = getParentActivity();
-            yxb resourceProvider = getResourceProvider();
-            to9 to9Var = new to9(this, tonconnectsession, (byte) 28);
-            LinearLayout k = zu2.k(parentActivity, 1);
-            FrameLayout frameLayout = new FrameLayout(parentActivity);
-            ImageView imageView = new ImageView(parentActivity);
-            imageView.setImageResource(R.drawable.ic_ab_close);
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            int i = cyb.c6;
-            wv9 c0 = cyb.c0(cyb.u0(i, resourceProvider), 1, -1);
-            azb M = ezb.M(i);
-            imageView.setBackground(c0);
-            ezb.j(imageView, c0, null, M, resourceProvider);
-            int i2 = cyb.A6;
-            ezb.s(imageView, i2, resourceProvider, PorterDuff.Mode.SRC_IN);
-            r9f.a(imageView);
-            frameLayout.addView(imageView, h3f.d(48, 48.0f, 51, 4.0f, 0.0f, 0.0f, 0.0f));
-            mf0 mf0Var = new mf0(parentActivity);
-            mf0Var.setRoundRadius(bm.M(38.0f));
-            TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
-            if (tonconnectmanifest != null && (webDocument = tonconnectmanifest.icon) != null) {
-                mf0Var.q(st5.p(k8d.c(webDocument)), "76_76", null, tonconnectsession.manifest);
+    @Override // hic
+    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+        t5d t5dVar = (t5d) view;
+        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) iicVar.H;
+        t5dVar.getClass();
+        TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
+        if (tonconnectmanifest != null) {
+            TLRPC.WebDocument webDocument = tonconnectmanifest.icon;
+            if (webDocument != null) {
+                t5dVar.b.q(tt5.p(n8d.c(webDocument)), "28_28", null, tonconnectsession.manifest);
             }
-            frameLayout.addView(mf0Var, h3f.d(76, 76.0f, 49, 0.0f, 32.0f, 0.0f, 0.0f));
-            k.addView(frameLayout, h3f.o(-1, -2));
-            TextView textView = new TextView(parentActivity);
-            textView.setTypeface(bm.o());
-            textView.setTextSize(1, 20.0f);
-            textView.setGravity(17);
-            TL_wallet.tonConnectManifest tonconnectmanifest2 = tonconnectsession.manifest;
-            textView.setText(tonconnectmanifest2 != null ? tonconnectmanifest2.name : hi6.M0(2131742711, null));
-            ezb.X(textView, i2, resourceProvider);
-            k.addView(textView, h3f.t(-2, -2, 49, 36, 16, 36, 0));
-            TL_wallet.tonConnectManifest tonconnectmanifest3 = tonconnectsession.manifest;
-            String K0 = bm.K0(tonconnectmanifest3 != null ? tonconnectmanifest3.url : null, false);
-            if (!TextUtils.isEmpty(K0)) {
-                TextView textView2 = new TextView(parentActivity);
-                ct8.w(textView2, 1, 14.0f);
-                ezb.X(textView2, cyb.xi, resourceProvider);
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                spannableStringBuilder.append((CharSequence) K0);
-                textView2.setText(spannableStringBuilder);
-                k.addView(textView2, h3f.t(-2, -2, 49, 36, 6, 36, 0));
-            }
-            TextView textView3 = new TextView(parentActivity);
-            textView3.setTextSize(1, 14.0f);
-            textView3.setGravity(17);
-            textView3.setText(hi6.M0(2131742710, null));
-            ezb.X(textView3, i2, resourceProvider);
-            k.addView(textView3, h3f.t(-2, -2, 49, 36, 16, 36, 28));
-            o61 o61Var = new o61(resourceProvider, parentActivity, true);
-            o61Var.setRoundRadius(24);
-            o61Var.setText(hi6.M0(2131742683, null));
-            int i3 = cyb.k7;
-            o61Var.setColor(cyb.u0(i3, resourceProvider));
-            if (o61Var.getBackground() != null) {
-                Drawable background = o61Var.getBackground();
-                azb M2 = ezb.M(i3);
-                o61Var.setBackground(background);
-                ezb.j(o61Var, background, M2, null, resourceProvider);
-            }
-            k.addView(o61Var, h3f.t(-1, 44, 1, 16, 0, 16, 16));
-            xr7 xr7Var = new xr7(parentActivity, k, resourceProvider);
-            xr7Var.show();
-            imageView.setOnClickListener(new ia5(xr7Var, (byte) 1));
-            o61Var.setOnClickListener(new wg(o61Var, to9Var, xr7Var, resourceProvider, (byte) 22));
+            t5dVar.c.setText(tonconnectsession.manifest.name);
+            t5dVar.d.setText(bm.K0(tonconnectsession.manifest.url, false));
         }
     }
 
-    @Override // tjc, org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.fragmentView = super.createView(context);
-        this.actionBar.setAdaptiveBackground(this.a);
-        this.a.y1();
-        this.a.setClipToPadding(false);
-        return this.fragmentView;
-    }
-
-    @Override // tjc
-    public final boolean d0(gic gicVar, View view) {
-        return false;
-    }
-
-    @Override // nv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        za zaVar;
-        if (i != rv7.e4 || (zaVar = this.a) == null) {
-            return;
-        }
-        zaVar.h3.O(true);
-    }
-
-    public final void e0(TL_wallet.tonConnectSession tonconnectsession, xmc xmcVar) {
-        eb5 eb5Var = c.D(this.currentAccount).g;
-        eb5Var.getClass();
-        bm.f3(new oj4(eb5Var, tonconnectsession, xmcVar, (byte) 12));
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, rv7.e4);
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, rv7.e4);
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onInsets(int i, int i2, int i3, int i4) {
-        this.a.setPadding(0, 0, 0, i4);
-        this.a.setClipToPadding(false);
+    @Override // hic
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        return new t5d(context, aybVar);
     }
 }

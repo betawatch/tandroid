@@ -1,94 +1,46 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import java.math.BigDecimal;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Wallet.c;
+import android.graphics.Rect;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class o19 extends y39 {
-    public final Drawable R;
-    public final Drawable S;
-    public final tub T;
-    public tub U;
-    public final Paint V;
-    private final Path W;
-    public float a0;
-    public final DecimalFormat b0;
+public final class o19 {
+    public Bitmap a;
+    public Bitmap b;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public boolean o;
+    public float p;
+    public final Paint c = new Paint(2);
+    public final Paint d = new Paint(2);
+    public final RectF e = new RectF();
+    public final Matrix f = new Matrix();
+    public final Matrix g = new Matrix();
+    public final i55 h = new i55();
+    public final float[] i = new float[7];
+    public final int[] j = new int[3];
+    public final RectF q = new RectF();
+    public final lx8 r = new lx8(this, (byte) 2);
 
-    public o19(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.V = paint;
-        Path path = new Path();
-        this.W = path;
-        this.b0 = new DecimalFormat("#,##0.#########", new DecimalFormatSymbols(Locale.US));
-        this.R = o40.e(context, R.drawable.profile_balance_gram);
-        this.S = o40.e(context, R.drawable.profile_balance_gram_color);
-        this.T = new tub(hi6.M0(2131744715, null).concat(":"), 11.0f, null);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(bm.O(1.16f));
-        path.moveTo(0.0f, -bm.O(3.33f));
-        path.lineTo(bm.O(3.16f), 0.0f);
-        path.lineTo(0.0f, bm.O(3.33f));
-        setBalance(0L);
-    }
-
-    @Override // y39
-    public final void b(Canvas canvas, float f) {
-        float height = getHeight() / 2.0f;
-        canvas.translate(0.0f, (-bm.M(20.0f)) * this.a0);
-        float f2 = f * 0.85f;
-        this.T.c(0.0f, height, f2, this.F, canvas);
-        canvas.translate(this.T.j() + bm.M(4.0f), 0.0f);
-        Drawable drawable = (this.G || this.H >= 0.8f) ? this.S : this.R;
-        int M = bm.M(13.0f);
-        int i = ((int) height) - (M / 2);
-        drawable.setBounds(0, i, M, i + M);
-        drawable.setAlpha((int) (255.0f * f));
-        drawable.draw(canvas);
-        canvas.translate(bm.M(2.0f) + M, 0.0f);
-        this.U.c(0.0f, height, f, this.F, canvas);
-        canvas.translate(bm.O(4.8f) + this.U.j(), height);
-        int p1 = cyb.p1(f2, this.F);
-        Paint paint = this.V;
-        paint.setColor(p1);
-        canvas.drawPath(this.W, paint);
-    }
-
-    @Override // y39
-    public final float c(float f) {
-        tub tubVar = this.T;
-        tubVar.p = -1.0f;
-        this.U.p = -1.0f;
-        float max = Math.max(0.0f, f - bm.M(43.0f));
-        tubVar.p = Math.max(0.0f, max - this.U.j());
-        this.U.p = Math.max(0.0f, max - tubVar.j());
-        return this.U.j() + tubVar.j() + bm.M(27.0f);
-    }
-
-    public void setBalance(long j) {
-        String format = this.b0.format(new BigDecimal(c.t(j, false)));
-        this.U = new tub(format, 11.0f, bm.o());
-        setContentDescription(hi6.M0(2131744715, null) + ": " + format);
-        invalidate();
-    }
-
-    public void setEjectProgress(float f) {
-        if (this.a0 == f) {
+    public final void a(Canvas canvas, float f) {
+        if (this.a == null || f <= 0.0f) {
             return;
         }
-        this.a0 = f;
-        invalidate();
+        float f2 = (-this.p) / 2.0f;
+        float width = (r0.getWidth() - 0.5f) * this.p;
+        float height = (this.a.getHeight() - 0.5f) * this.p;
+        RectF rectF = this.e;
+        rectF.set(f2, f2, width, height);
+        int round = Math.round(Math.min(1.0f, f) * 255.0f);
+        Paint paint = this.c;
+        paint.setAlpha(round);
+        canvas.drawBitmap(this.a, (Rect) null, rectF, paint);
     }
 }

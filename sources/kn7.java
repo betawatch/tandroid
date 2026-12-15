@@ -1,27 +1,43 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.util.Log;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class kn7 extends c4 {
-    public static final Parcelable.Creator<kn7> CREATOR = new q37((byte) 29);
-    public final boolean a;
-    public final int b;
+public final class kn7 extends FutureTask {
+    public final /* synthetic */ ly a;
 
-    public kn7(int i, boolean z) {
-        this.a = z;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kn7(ly lyVar, jn7 jn7Var) {
+        super(jn7Var);
+        this.a = lyVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        m9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        m9f.s(parcel, r);
+    @Override // java.util.concurrent.FutureTask
+    public final void done() {
+        ly lyVar = this.a;
+        AtomicBoolean atomicBoolean = lyVar.d;
+        try {
+            Object obj = get();
+            if (atomicBoolean.get()) {
+                return;
+            }
+            lyVar.b(obj);
+        } catch (InterruptedException e) {
+            Log.w("AsyncTask", e);
+        } catch (CancellationException unused) {
+            if (atomicBoolean.get()) {
+                return;
+            }
+            lyVar.b(null);
+        } catch (ExecutionException e2) {
+            pfc.h("An error occurred while executing doInBackground()", e2.getCause());
+        } catch (Throwable th) {
+            pfc.h("An error occurred while executing doInBackground()", th);
+        }
     }
 }

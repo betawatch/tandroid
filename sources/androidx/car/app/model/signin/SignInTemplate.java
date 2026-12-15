@@ -7,16 +7,16 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class SignInTemplate implements oub {
+public final class SignInTemplate implements qub {
     private final List<Action> mActionList;
     private final ActionStrip mActionStrip;
     private final CarText mAdditionalText;
     private final Action mHeaderAction;
     private final CarText mInstructions;
     private final boolean mIsLoading;
-    private final mua mSignInMethod;
+    private final nua mSignInMethod;
     private final CarText mTitle;
 
     private SignInTemplate() {
@@ -62,10 +62,10 @@ public final class SignInTemplate implements oub {
         return this.mInstructions;
     }
 
-    public mua getSignInMethod() {
-        mua muaVar = this.mSignInMethod;
-        Objects.requireNonNull(muaVar);
-        return muaVar;
+    public nua getSignInMethod() {
+        nua nuaVar = this.mSignInMethod;
+        Objects.requireNonNull(nuaVar);
+        return nuaVar;
     }
 
     public CarText getTitle() {
@@ -84,7 +84,7 @@ public final class SignInTemplate implements oub {
         return "SignInTemplate";
     }
 
-    public SignInTemplate(lua luaVar) {
+    public SignInTemplate(mua muaVar) {
         throw null;
     }
 }

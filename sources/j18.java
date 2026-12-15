@@ -1,44 +1,47 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j18 implements Runnable {
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ TLRPC.TL_textWithEntities e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ yxb h;
-    public final /* synthetic */ xmc n;
-    public final /* synthetic */ m41 r;
-    public final /* synthetic */ Runnable s;
-    public final /* synthetic */ Runnable w;
-    public final /* synthetic */ i49 x;
-    public final /* synthetic */ l1b y;
+public final /* synthetic */ class j18 implements zmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ayb d;
+    public final /* synthetic */ v08 e;
+    public final /* synthetic */ Boolean f;
 
-    public /* synthetic */ j18(Context context, int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, yxb yxbVar, xmc xmcVar, m41 m41Var, Runnable runnable, Runnable runnable2, i49 i49Var, l1b l1bVar) {
-        this.a = context;
-        this.b = i;
-        this.c = tL_starGiftUnique;
-        this.d = j;
-        this.e = tL_textWithEntities;
-        this.f = z;
-        this.h = yxbVar;
-        this.n = xmcVar;
-        this.r = m41Var;
-        this.s = runnable;
-        this.w = runnable2;
-        this.x = i49Var;
-        this.y = l1bVar;
+    public /* synthetic */ j18(Context context, int i, ayb aybVar, v08 v08Var, Boolean bool, byte b) {
+        this.a = b;
+        this.b = context;
+        this.c = i;
+        this.d = aybVar;
+        this.e = v08Var;
+        this.f = bool;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        v18.d(this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x, this.y);
+    @Override // zmc
+    public final void a(Object obj) {
+        byte b = this.a;
+        v08 v08Var = this.e;
+        switch (b) {
+            case 0:
+                m41 j = v08Var.j();
+                w18.v(this.b, this.c, this.d, j, (String) obj, this.f);
+                break;
+            case 1:
+                m41 j2 = v08Var.j();
+                w18.v(this.b, this.c, this.d, j2, (String) obj, this.f);
+                break;
+            case 2:
+                m41 j3 = v08Var.j();
+                w18.v(this.b, this.c, this.d, j3, (String) obj, this.f);
+                break;
+            default:
+                m41 j4 = v08Var.j();
+                w18.v(this.b, this.c, this.d, j4, (String) obj, this.f);
+                break;
+        }
     }
 }

@@ -1,7 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.os.IBinder;
+import android.os.IInterface;
+import java.lang.reflect.Field;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public interface iz7 {
-    void A2(Object obj);
+public final class iz7 extends ved implements kr5 {
+    public final Object b;
+
+    public iz7(Object obj) {
+        super("com.google.android.gms.dynamic.IObjectWrapper", (byte) 6);
+        this.b = obj;
+    }
+
+    public static kr5 T(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamic.IObjectWrapper");
+        return queryLocalInterface instanceof kr5 ? (kr5) queryLocalInterface : new mrd(iBinder, "com.google.android.gms.dynamic.IObjectWrapper", (byte) 4);
+    }
+
+    public static Object U(kr5 kr5Var) {
+        if (kr5Var instanceof iz7) {
+            return ((iz7) kr5Var).b;
+        }
+        IBinder asBinder = kr5Var.asBinder();
+        Field[] declaredFields = asBinder.getClass().getDeclaredFields();
+        Field field = null;
+        int i = 0;
+        for (Field field2 : declaredFields) {
+            if (!field2.isSynthetic()) {
+                i++;
+                field = field2;
+            }
+        }
+        if (i != 1) {
+            int length = declaredFields.length;
+            qqf.b(String.valueOf(length).length() + 53, length, "Unexpected number of IObjectWrapper declared fields: ");
+            return null;
+        }
+        l7f.h(field);
+        if (field.isAccessible()) {
+            hi6.j("IObjectWrapper declared field not private!");
+            return null;
+        }
+        field.setAccessible(true);
+        try {
+            return field.get(asBinder);
+        } catch (IllegalAccessException e) {
+            throw new IllegalArgumentException("Could not access the field in remoteBinder.", e);
+        } catch (NullPointerException e2) {
+            throw new IllegalArgumentException("Binder object is null.", e2);
+        }
+    }
 }

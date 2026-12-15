@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class sfe implements fz7 {
-    public static final sfe a = new sfe();
+public final class sfe extends uhf {
+    public final /* synthetic */ byte a;
 
-    static {
-        j4c.y(j4c.n(zmd.class, new wld(1)));
-    }
-
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // uhf
+    public final void a(Exception exc) {
+        switch (this.a) {
+            case 0:
+                exc.printStackTrace();
+                break;
+            default:
+                exc.printStackTrace();
+                break;
         }
-        throw null;
     }
 }

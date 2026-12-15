@@ -1,45 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public class lh6 extends wrc {
-    public static final zl5 d = new zl5(21);
-    public final aya b = new aya();
-    public boolean c = false;
+public final class lh6 extends dq7 {
+    public final pjd l;
+    public y96 m;
+    public w41 n;
 
-    @Override // wrc
-    public final void b() {
-        aya ayaVar = this.b;
-        int i = ayaVar.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            kh6 kh6Var = (kh6) ayaVar.b[i2];
-            njd njdVar = kh6Var.l;
-            njdVar.b();
-            njdVar.c = true;
-            w41 w41Var = kh6Var.n;
-            if (w41Var != null) {
-                kh6Var.h(w41Var);
-            }
-            kh6 kh6Var2 = njdVar.a;
-            if (kh6Var2 == null) {
-                prb.b("No listener register");
-                return;
-            }
-            if (kh6Var2 != kh6Var) {
-                gi6.j("Attempting to unregister the wrong listener");
-                return;
-            }
-            njdVar.a = null;
-            njdVar.d = true;
-            njdVar.b = false;
-            njdVar.c = false;
-            njdVar.e = false;
+    public lh6(pjd pjdVar) {
+        this.l = pjdVar;
+        if (pjdVar.a == null) {
+            pjdVar.a = this;
+        } else {
+            trb.b("There is already a listener registered");
+            throw null;
         }
-        int i3 = ayaVar.c;
-        Object[] objArr = ayaVar.b;
-        for (int i4 = 0; i4 < i3; i4++) {
-            objArr[i4] = null;
+    }
+
+    @Override // dq7
+    public final void e() {
+        pjd pjdVar = this.l;
+        pjdVar.b = true;
+        pjdVar.d = false;
+        pjdVar.c = false;
+        pjdVar.i.drainPermits();
+        pjdVar.c();
+    }
+
+    @Override // dq7
+    public final void f() {
+        this.l.b = false;
+    }
+
+    @Override // dq7
+    public final void h(jz7 jz7Var) {
+        super.h(jz7Var);
+        this.m = null;
+        this.n = null;
+    }
+
+    public final void j() {
+        y96 y96Var = this.m;
+        w41 w41Var = this.n;
+        if (y96Var == null || w41Var == null) {
+            return;
         }
-        ayaVar.c = 0;
+        super.h(w41Var);
+        d(y96Var, w41Var);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(64);
+        sb.append("LoaderInfo{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" #0 : ");
+        Class<?> cls = this.l.getClass();
+        sb.append(cls.getSimpleName());
+        sb.append("{");
+        sb.append(Integer.toHexString(System.identityHashCode(cls)));
+        sb.append("}}");
+        return sb.toString();
     }
 }

@@ -1,40 +1,131 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.Random;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class x4d implements xmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b5d b;
+public final class x4d {
+    public static final int[] f = {-16106272, -16754689, -14779393, -13326081, -10235137, -6559233};
+    public final ArrayList a = new ArrayList();
+    public final Random b = new Random();
+    public final Paint c = new Paint(1);
+    private final Path d;
+    public long e;
 
-    public /* synthetic */ x4d(b5d b5dVar, byte b) {
-        this.a = b;
-        this.b = b5dVar;
+    public x4d() {
+        Path path = new Path();
+        this.d = path;
+        path.moveTo(0.0f, -1.0f);
+        path.quadTo(0.12f, -0.12f, 1.0f, 0.0f);
+        path.quadTo(0.12f, 0.12f, 0.0f, 1.0f);
+        path.quadTo(-0.12f, 0.12f, -1.0f, 0.0f);
+        path.quadTo(-0.12f, -0.12f, 0.0f, -1.0f);
+        path.close();
     }
 
-    @Override // xmc
-    public final void a(Object obj) {
-        n7 n7Var;
-        byte b = this.a;
-        b5d b5dVar = this.b;
-        switch (b) {
-            case 0:
-                b5dVar.g0((String) obj);
-                break;
-            default:
-                TLRPC.User user = (TLRPC.User) obj;
-                if (!b5dVar.isFinished && (n7Var = b5dVar.O) != null) {
-                    if (user != null) {
-                        bm.w1(n7Var);
-                        b5dVar.n0(null, user);
-                        break;
-                    } else {
-                        bm.f3(new y4d(b5dVar, (byte) 1));
-                        break;
-                    }
-                }
-                break;
+    public final w4d a(float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty()) {
+            this.e = SystemClock.uptimeMillis();
         }
+        w4d w4dVar = new w4d();
+        w4dVar.l = 1.0f;
+        w4dVar.a = f2;
+        w4dVar.b = f3;
+        double d = f4;
+        w4dVar.c = ((float) Math.cos(d)) * f5;
+        w4dVar.d = ((float) Math.sin(d)) * f5;
+        w4dVar.e = f6;
+        w4dVar.f = f7;
+        w4dVar.g = f8;
+        w4dVar.k = f[this.b.nextInt(6)];
+        w4dVar.h = e(0.0f, 90.0f);
+        w4dVar.i = e(-180.0f, 180.0f);
+        arrayList.add(w4dVar);
+        return w4dVar;
+    }
+
+    public final void b(float f2, float f3) {
+        float f4 = bm.p;
+        for (int i = 0; i < 28; i++) {
+            a(f2, f3, e(0.0f, 6.2831855f), e(60.0f, 300.0f) * f4, e(2.5f, 6.0f) * f4, e(0.5f, 0.9f), 3.0f);
+        }
+    }
+
+    public final void c(Canvas canvas) {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        float min = Math.min(0.033f, (uptimeMillis - this.e) / 1000.0f);
+        this.e = uptimeMillis;
+        ArrayList arrayList = this.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            w4d w4dVar = (w4d) arrayList.get(size);
+            float f2 = w4dVar.j + min;
+            w4dVar.j = f2;
+            if (f2 >= 0.0f) {
+                if (f2 >= w4dVar.f) {
+                    arrayList.remove(size);
+                } else {
+                    float exp = (float) Math.exp((-w4dVar.g) * min);
+                    float f3 = w4dVar.c * exp;
+                    w4dVar.c = f3;
+                    float f4 = w4dVar.d * exp;
+                    w4dVar.d = f4;
+                    w4dVar.a = (f3 * min) + w4dVar.a;
+                    w4dVar.b = (f4 * min) + w4dVar.b;
+                    w4dVar.h = (w4dVar.i * min) + w4dVar.h;
+                    float f5 = w4dVar.j / w4dVar.f;
+                    float g = zu2.g(f5, 0.35f, 0.65f, 1.0f, 0.0f);
+                    float min2 = (1.0f - ((3.0f - (g * 2.0f)) * (g * g))) * Math.min(1.0f, 8.0f * f5) * w4dVar.l;
+                    float z = l4c.z(f5, 0.5f, 1.0f, w4dVar.e);
+                    int save = canvas.save();
+                    canvas.translate(w4dVar.a, w4dVar.b);
+                    canvas.rotate(w4dVar.h);
+                    canvas.scale(z, z);
+                    int i = w4dVar.k;
+                    Paint paint = this.c;
+                    paint.setColor(i);
+                    paint.setAlpha(Math.round(20.4f * min2));
+                    canvas.drawCircle(0.0f, 0.0f, 1.4f, paint);
+                    paint.setAlpha(Math.round(min2 * 255.0f));
+                    canvas.drawPath(this.d, paint);
+                    canvas.restoreToCount(save);
+                }
+            }
+        }
+    }
+
+    public final boolean d() {
+        return !this.a.isEmpty();
+    }
+
+    public final float e(float f2, float f3) {
+        return jo4.z(f3, f2, this.b.nextFloat(), f2);
+    }
+
+    public final void f() {
+        this.a.clear();
+        float f2 = bm.p;
+        for (int i = 0; i < 48; i++) {
+            int i2 = -1;
+            while (i2 <= 1) {
+                x4d x4dVar = this;
+                w4d a = x4dVar.a(0.0f, (this.e(-3.0f, 3.0f) * f2) + 0.0f, this.e(-0.6f, 0.6f) + (i2 < 0 ? 3.1415927f : 0.0f), this.e(150.0f, 310.0f) * f2, this.e(1.3f, 3.2f) * f2, this.e(0.65f, 1.05f), 1.8f);
+                a.k = -6562049;
+                a.l = x4dVar.e(0.3f, 1.0f);
+                a.j = (-i) * 0.006f;
+                i2 += 2;
+                this = x4dVar;
+            }
+        }
+    }
+
+    public final void g(float f2, float f3) {
+        float f4 = bm.p;
+        a(f2, f3, e(0.0f, 6.2831855f), e(0.0f, 28.0f) * f4, e(1.5f, 3.5f) * f4, e(0.35f, 0.6f), 2.0f);
     }
 }

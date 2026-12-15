@@ -3,20 +3,19 @@
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class eia implements View.OnLongClickListener {
+public final class eia implements View.OnClickListener {
     public final /* synthetic */ TLRPC.TL_authorization a;
-    public final /* synthetic */ kia b;
+    public final /* synthetic */ lia b;
 
-    public eia(kia kiaVar, TLRPC.TL_authorization tL_authorization) {
-        this.b = kiaVar;
+    public eia(lia liaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = liaVar;
         this.a = tL_authorization;
     }
 
-    @Override // android.view.View.OnLongClickListener
-    public final boolean onLongClick(View view) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         this.b.y0(this.a.country);
-        return true;
     }
 }

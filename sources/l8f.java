@@ -1,28 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class l8f implements u9f {
-    public u9f[] a;
+public enum l8f implements szd {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF23(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF31(3);
 
-    @Override // u9f
-    public final boolean zza(Class cls) {
-        for (u9f u9fVar : this.a) {
-            if (u9fVar.zza(cls)) {
-                return true;
-            }
-        }
-        return false;
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    l8f(int i) {
+        this.a = i;
     }
 
-    @Override // u9f
-    public final icf zzb(Class cls) {
-        for (u9f u9fVar : this.a) {
-            if (u9fVar.zza(cls)) {
-                return u9fVar.zzb(cls);
-            }
-        }
-        String name = cls.getName();
-        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
+    @Override // szd
+    public final int zza() {
+        return this.a;
     }
 }

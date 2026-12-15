@@ -4,21 +4,21 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class mfb implements RequestDelegate {
     public final /* synthetic */ long a;
-    public final /* synthetic */ xmc b;
-    public final /* synthetic */ bgb c;
+    public final /* synthetic */ f86 b;
+    public final /* synthetic */ cgb c;
 
-    public mfb(bgb bgbVar, long j, xmc xmcVar) {
-        this.c = bgbVar;
+    public mfb(cgb cgbVar, long j, f86 f86Var) {
+        this.c = cgbVar;
         this.a = j;
-        this.b = xmcVar;
+        this.b = f86Var;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        bm.f3(new ba9((Object) this, (Object) tLObject, this.a, (Object) this.b, (byte) 12));
+        bm.f3(new ca9(this, tLObject, this.a, this.b, (byte) 11));
     }
 }

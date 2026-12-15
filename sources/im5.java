@@ -1,49 +1,121 @@
 // default package
 
-import android.graphics.Paint;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.RectF;
-import android.text.TextPaint;
+import android.text.Layout;
+import android.text.StaticLayout;
 import java.util.ArrayList;
 import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class im5 {
-    public final TextPaint a;
-    public final float b;
-    public final HashMap c;
-    public final RectF d;
-    public final RectF e;
-    public final Paint f;
-    public final ArrayList g;
-    public final float h;
+    public boolean a;
+    public float b;
+    public float c;
+    public int d;
+    public StaticLayout e;
+    public Bitmap f;
+    public int g;
+    public int h;
+    public int i;
+    public long j;
+    public float k;
+    public float l;
+    public final /* synthetic */ jm5 m;
 
-    public im5() {
-        float f;
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = 1.0f;
-        this.c = new HashMap();
-        this.d = new RectF();
-        this.e = new RectF();
-        Paint paint = new Paint();
-        this.f = paint;
-        this.g = new ArrayList();
-        this.h = 1000.0f / bm.r;
-        textPaint.setTypeface(bm.o());
-        textPaint.setColor(-1);
-        int o = goa.o();
-        if (o == 0) {
-            f = 0.25f;
-            this.b = 0.25f;
-        } else if (o != 1) {
-            f = 0.75f;
-            this.b = 0.75f;
-        } else {
-            f = 0.5f;
-            this.b = 0.5f;
+    public im5(jm5 jm5Var) {
+        this.m = jm5Var;
+    }
+
+    public final void a(int i, boolean z) {
+        ArrayList arrayList;
+        jm5 jm5Var = this.m;
+        ArrayList arrayList2 = jm5Var.g;
+        HashMap hashMap = jm5Var.c;
+        RectF rectF = jm5Var.d;
+        qed qedVar = Utilities.c;
+        this.j = Math.abs(qedVar.nextLong() % 2250) + 2250;
+        this.k = (Math.abs(qedVar.nextFloat()) * 0.45f) + 0.6f;
+        String str = tpd.a[Math.abs(((int) qedVar.nextLong()) % 49)];
+        if (str.length() > 7) {
+            this.k *= 0.6f;
+        } else if (str.length() > 5) {
+            this.k *= 0.75f;
         }
-        textPaint.setTextSize(bm.M(f * 24.0f));
-        paint.setColor(-1);
+        StaticLayout staticLayout = new StaticLayout(str, jm5Var.a, bm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.e = staticLayout;
+        if (staticLayout.getLineCount() <= 0) {
+            this.i = 0;
+            this.h = 0;
+            this.g = 0;
+        } else {
+            this.g = (int) this.e.getLineLeft(0);
+            this.h = (int) this.e.getLineWidth(0);
+            this.i = this.e.getHeight();
+        }
+        Bitmap bitmap = (Bitmap) hashMap.get(str);
+        this.f = bitmap;
+        if (bitmap == null) {
+            this.f = Bitmap.createBitmap(Math.max(1, this.h - Math.max(0, this.g)), Math.max(1, this.i), Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(this.f);
+            canvas.translate(-this.g, 0.0f);
+            this.e.draw(canvas);
+            hashMap.put(str, this.f);
+        }
+        float f = this.h / 4.0f;
+        float f2 = rectF.left + f;
+        float f3 = rectF.right - f;
+        if (i % 2 == 0) {
+            f3 = rectF.centerX() - (this.h / 2.0f);
+        } else {
+            f2 = rectF.centerX() + (this.h / 2.0f);
+        }
+        float f4 = f3 - f2;
+        float abs = Math.abs(((int) qedVar.nextLong()) % f4) + f2;
+        float abs2 = Math.abs(((int) qedVar.nextLong()) % rectF.height()) + rectF.top;
+        int i2 = 0;
+        float f5 = 0.0f;
+        while (i2 < 10) {
+            qed qedVar2 = Utilities.c;
+            float abs3 = Math.abs(((int) qedVar2.nextLong()) % f4) + f2;
+            float abs4 = Math.abs(((int) qedVar2.nextLong()) % rectF.height()) + rectF.top;
+            float f6 = 2.1474836E9f;
+            int i3 = 0;
+            while (i3 < arrayList2.size()) {
+                im5 im5Var = (im5) arrayList2.get(i3);
+                if (im5Var.a) {
+                    arrayList = arrayList2;
+                    float min = Math.min(Math.abs(((((this.k / jm5Var.b) * im5Var.h) * 1.1f) + im5Var.b) - abs3), Math.abs(im5Var.b - abs3));
+                    float f7 = im5Var.c - abs4;
+                    float f8 = (f7 * f7) + (min * min);
+                    if (f8 < f6) {
+                        f6 = f8;
+                    }
+                } else {
+                    arrayList = arrayList2;
+                }
+                i3++;
+                arrayList2 = arrayList;
+            }
+            ArrayList arrayList3 = arrayList2;
+            if (f6 > f5) {
+                abs2 = abs4;
+                f5 = f6;
+                abs = abs3;
+            }
+            i2++;
+            arrayList2 = arrayList3;
+        }
+        this.b = abs;
+        this.c = abs2;
+        rectF.centerX();
+        rectF.centerY();
+        qed qedVar3 = Utilities.c;
+        this.d = (int) (((qedVar3.nextInt(50) + 50) / 100.0f) * 255.0f);
+        this.l = z ? Math.abs((qedVar3.nextFloat() % 1.0f) * 0.9f) : 0.0f;
+        this.a = true;
     }
 }

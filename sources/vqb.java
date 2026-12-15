@@ -1,147 +1,77 @@
 // default package
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.net.Uri;
 import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.view.Surface;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
+import android.util.Log;
+import com.google.firebase.messaging.FirebaseMessaging;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class vqb implements bt6 {
-    public final MediaCodec a;
-    public final zo6 b;
+public final class vqb extends BroadcastReceiver {
+    public final /* synthetic */ byte a = 0;
+    public Context b;
+    public Object c;
 
-    public vqb(MediaCodec mediaCodec, zo6 zo6Var) {
-        this.a = mediaCodec;
-        this.b = zo6Var;
-        if (Build.VERSION.SDK_INT < 35 || zo6Var == null) {
-            return;
+    public vqb(cff cffVar) {
+        this.c = cffVar;
+    }
+
+    public final void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+            Log.d("FirebaseMessaging", "Connectivity change received registered");
         }
-        zo6Var.a(mediaCodec);
-    }
-
-    @Override // bt6
-    public final void e(int i, b73 b73Var, long j, int i2) {
-        this.a.queueSecureInputBuffer(i, 0, b73Var.i, j, i2);
-    }
-
-    @Override // bt6
-    public final void flush() {
-        this.a.flush();
-    }
-
-    @Override // bt6
-    public final ByteBuffer getInputBuffer(int i) {
-        return this.a.getInputBuffer(i);
-    }
-
-    @Override // bt6
-    public final ByteBuffer getOutputBuffer(int i) {
-        return this.a.getOutputBuffer(i);
-    }
-
-    @Override // bt6
-    public final MediaFormat getOutputFormat() {
-        return this.a.getOutputFormat();
-    }
-
-    @Override // bt6
-    public final void j(int i, int i2, int i3, long j) {
-        this.a.queueInputBuffer(i, 0, i2, j, i3);
-    }
-
-    @Override // bt6
-    public final void k(int i) {
-        this.a.releaseOutputBuffer(i, false);
-    }
-
-    @Override // bt6
-    public final void l() {
-        this.a.detachOutputSurface();
-    }
-
-    @Override // bt6
-    public final void m(int i, long j) {
-        this.a.releaseOutputBuffer(i, j);
-    }
-
-    @Override // bt6
-    public final int n() {
-        return this.a.dequeueInputBuffer(0L);
-    }
-
-    @Override // bt6
-    public final int o(MediaCodec.BufferInfo bufferInfo) {
-        int dequeueOutputBuffer;
-        do {
-            dequeueOutputBuffer = this.a.dequeueOutputBuffer(bufferInfo, 0L);
-        } while (dequeueOutputBuffer == -3);
-        return dequeueOutputBuffer;
-    }
-
-    @Override // bt6
-    public final boolean p(v64 v64Var) {
-        return false;
-    }
-
-    @Override // bt6
-    public final void q(q1c q1cVar) {
-        q1cVar.run();
-    }
-
-    @Override // bt6
-    public final void r(int i) {
-        this.a.setVideoScalingMode(i);
-    }
-
-    @Override // bt6
-    public final void release() {
-        zo6 zo6Var = this.b;
-        MediaCodec mediaCodec = this.a;
-        try {
-            int i = Build.VERSION.SDK_INT;
-            if (i >= 30 && i < 33) {
-                mediaCodec.stop();
-            }
-            if (i >= 35 && zo6Var != null) {
-                zo6Var.c(mediaCodec);
-            }
-            mediaCodec.release();
-        } catch (Throwable th) {
-            if (Build.VERSION.SDK_INT >= 35 && zo6Var != null) {
-                zo6Var.c(mediaCodec);
-            }
-            mediaCodec.release();
-            throw th;
+        IntentFilter intentFilter = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
+        xs0 xs0Var = (xs0) this.c;
+        if (xs0Var != null) {
+            Context context = ((FirebaseMessaging) xs0Var.d).b;
+            this.b = context;
+            context.registerReceiver(this, intentFilter);
         }
     }
 
-    @Override // bt6
-    public final void s(Surface surface) {
-        this.a.setOutputSurface(surface);
+    public final synchronized void b() {
+        Context context = this.b;
+        if (context != null) {
+            context.unregisterReceiver(this);
+        }
+        this.b = null;
     }
 
-    @Override // bt6
-    public final void setParameters(Bundle bundle) {
-        this.a.setParameters(bundle);
+    @Override // android.content.BroadcastReceiver
+    public final void onReceive(Context context, Intent intent) {
+        switch (this.a) {
+            case 0:
+                xs0 xs0Var = (xs0) this.c;
+                if (xs0Var != null && xs0Var.a()) {
+                    if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+                        Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
+                    }
+                    xs0 xs0Var2 = (xs0) this.c;
+                    Object obj = xs0Var2.d;
+                    FirebaseMessaging.b(xs0Var2, 0L);
+                    Context context2 = this.b;
+                    if (context2 != null) {
+                        context2.unregisterReceiver(this);
+                    }
+                    this.c = null;
+                    break;
+                }
+                break;
+            default:
+                Uri data = intent.getData();
+                if ("com.google.android.gms".equals(data != null ? data.getSchemeSpecificPart() : null)) {
+                    ((cff) this.c).a();
+                    b();
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // bt6
-    public final void t(ArrayList arrayList) {
-        this.a.subscribeToVendorParameters(arrayList);
-    }
-
-    @Override // bt6
-    public final void u(st6 st6Var, Handler handler) {
-        this.a.setOnFrameRenderedListener(new my(this, st6Var, (byte) 1), handler);
-    }
-
-    @Override // bt6
-    public final void v(ArrayList arrayList) {
-        this.a.unsubscribeFromVendorParameters(arrayList);
+    public /* synthetic */ vqb() {
     }
 }

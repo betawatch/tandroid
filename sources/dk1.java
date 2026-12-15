@@ -5,7 +5,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stats;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dk1 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -26,7 +26,7 @@ public final /* synthetic */ class dk1 implements RequestDelegate {
                 if (tL_error == null) {
                     if (tLObject instanceof TLRPC.Updates) {
                         bm.f3(new zj1(vk1Var, (byte) 3));
-                        lj7.s1(vk1Var.o0).Z3((TLRPC.Updates) tLObject, false);
+                        mj7.s1(vk1Var.o0).Z3((TLRPC.Updates) tLObject, false);
                         break;
                     }
                 } else {
@@ -45,15 +45,15 @@ public final /* synthetic */ class dk1 implements RequestDelegate {
                             case 0:
                                 if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
                                     TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
-                                    vk1Var2.l1 = sbb.h0(tL_payments_starsRevenueStats.top_hours_graph, hi6.M0(2131748113, null), 0, false);
+                                    vk1Var2.l1 = tbb.h0(tL_payments_starsRevenueStats.top_hours_graph, ii6.M0(2131748113, null), 0, false);
                                     TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
                                     if (statsGraph != null) {
                                         statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
                                     }
-                                    vk1Var2.m1 = sbb.h0(statsGraph, hi6.M0(2131748112, null), 2, false);
-                                    ebb ebbVar = vk1Var2.l1;
-                                    if (ebbVar != null) {
-                                        ebbVar.n = true;
+                                    vk1Var2.m1 = tbb.h0(statsGraph, ii6.M0(2131748112, null), 2, false);
+                                    fbb fbbVar = vk1Var2.l1;
+                                    if (fbbVar != null) {
+                                        fbbVar.n = true;
                                     }
                                     vk1Var2.g1 = tL_payments_starsRevenueStats.usd_rate;
                                     vk1Var2.M(true, tL_payments_starsRevenueStats.status);
@@ -84,15 +84,15 @@ public final /* synthetic */ class dk1 implements RequestDelegate {
                             case 0:
                                 if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
                                     TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
-                                    vk1Var2.l1 = sbb.h0(tL_payments_starsRevenueStats.top_hours_graph, hi6.M0(2131748113, null), 0, false);
+                                    vk1Var2.l1 = tbb.h0(tL_payments_starsRevenueStats.top_hours_graph, ii6.M0(2131748113, null), 0, false);
                                     TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
                                     if (statsGraph != null) {
                                         statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
                                     }
-                                    vk1Var2.m1 = sbb.h0(statsGraph, hi6.M0(2131748112, null), 2, false);
-                                    ebb ebbVar = vk1Var2.l1;
-                                    if (ebbVar != null) {
-                                        ebbVar.n = true;
+                                    vk1Var2.m1 = tbb.h0(statsGraph, ii6.M0(2131748112, null), 2, false);
+                                    fbb fbbVar = vk1Var2.l1;
+                                    if (fbbVar != null) {
+                                        fbbVar.n = true;
                                     }
                                     vk1Var2.g1 = tL_payments_starsRevenueStats.usd_rate;
                                     vk1Var2.M(true, tL_payments_starsRevenueStats.status);

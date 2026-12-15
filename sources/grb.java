@@ -1,84 +1,110 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_communities;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class grb implements Vector.TLDeserializer {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class grb extends ViewGroup {
+    public final LaunchActivity a;
+    public final Rect b;
+    public View c;
+    public int d;
+    public int e;
+    public boolean f;
 
-    public /* synthetic */ grb(byte b) {
-        this.a = b;
+    public grb(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.b = new Rect();
+        this.a = launchActivity;
+        setWillNotDraw(false);
     }
 
-    @Override // org.telegram.tgnet.Vector.TLDeserializer
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        switch (this.a) {
-            case 0:
-                return TLRPC.User.TLdeserialize(inputSerializedData, i, z);
-            case 1:
-                return TLRPC.RestrictionReason.TLdeserialize(inputSerializedData, i, z);
-            case 2:
-                return TLRPC.TL_username.TLdeserialize(inputSerializedData, i, z);
-            case 3:
-                return TL_bots.BotInfo.TLdeserialize(inputSerializedData, i, z);
-            case 4:
-                return TLRPC.TL_messageRange.TLdeserialize(inputSerializedData, i, z);
-            case 5:
-                return TLRPC.TL_channelAdminLogEvent.TLdeserialize(inputSerializedData, i, z);
-            case 6:
-                return TLRPC.Chat.TLdeserialize(inputSerializedData, i, z);
-            case 7:
-                return TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, i, z);
-            case 8:
-                return TLRPC.TL_sendAsPeer.TLdeserialize(inputSerializedData, i, z);
-            case 9:
-                return TLRPC.TL_sponsoredMessageReportOption.TLdeserialize(inputSerializedData, i, z);
-            case 10:
-                return TLRPC.ChatParticipant.TLdeserialize(inputSerializedData, i, z);
-            case 11:
-                return TLRPC.Reaction.TLdeserialize(inputSerializedData, i, z);
-            case 12:
-                return TLRPC.ThemeSettings.TLdeserialize(inputSerializedData, i, z);
-            case 13:
-                return TL_communities.CommunityPeer.TLdeserialize(inputSerializedData, i, z);
-            case 14:
-                return TLRPC.TL_dcOption.TLdeserialize(inputSerializedData, i, z);
-            case 15:
-                return TLRPC.TL_peerBlocked.TLdeserialize(inputSerializedData, i, z);
-            case 16:
-                return TLRPC.TL_contact.TLdeserialize(inputSerializedData, i, z);
-            case 17:
-                return TLRPC.TL_contactStatus.TLdeserialize(inputSerializedData, i, z);
-            case 18:
-                return TLRPC.TL_importedContact.TLdeserialize(inputSerializedData, i, z);
-            case 19:
-                return TLRPC.TL_popularContact.TLdeserialize(inputSerializedData, i, z);
-            case 20:
-                return TLRPC.TL_sponsoredPeer.TLdeserialize(inputSerializedData, i, z);
-            case 21:
-                return TLRPC.TL_topPeerCategoryPeers.TLdeserialize(inputSerializedData, i, z);
-            case 22:
-                return TLRPC.DocumentAttribute.TLdeserialize(inputSerializedData, i, z);
-            case 23:
-                return TLRPC.InputPeer.TLdeserialize(inputSerializedData, i, z);
-            case 24:
-                return TLRPC.PhotoSize.TLdeserialize(inputSerializedData, i, z);
-            case 25:
-                return TLRPC.EmojiKeyword.TLdeserialize(inputSerializedData, i, z);
-            case 26:
-                return TLRPC.TL_factCheck.TLdeserialize(inputSerializedData, i, z);
-            case 27:
-                return TLRPC.TL_groupCallParticipantVideoSourceGroup.TLdeserialize(inputSerializedData, i, z);
-            case 28:
-                return TLRPC.TL_help_country.TLdeserialize(inputSerializedData, i, z);
-            default:
-                return TLRPC.TL_help_countryCode.TLdeserialize(inputSerializedData, i, z);
+    public final void a(View view, Rect rect) {
+        View view2 = this.c;
+        if (view2 != null && view2 != view) {
+            removeView(view2);
+        }
+        this.c = view;
+        Rect rect2 = this.b;
+        if (rect != null) {
+            rect2.set(rect);
+        } else {
+            rect2.setEmpty();
+        }
+        if (view != null && view.getParent() != this) {
+            bm.E2(view);
+            addView(view);
+        }
+        requestLayout();
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.c == null || !this.f) {
+            return;
+        }
+        canvas.drawColor(-16777216);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        if (this.c == null) {
+            return;
+        }
+        if (!this.f) {
+            Rect rect = this.b;
+            if (!rect.isEmpty()) {
+                this.c.layout(rect.left, rect.top, rect.right, rect.bottom);
+                return;
+            }
+        }
+        this.c.layout(0, 0, i3 - i, i4 - i2);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:21:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x002b  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onMeasure(int i, int i2) {
+        boolean z;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        if (!bm.I1(this.a)) {
+            this.d = size;
+            this.e = size2;
+        } else if (size < this.d || size2 < this.e) {
+            z = true;
+            this.f = z;
+            setMeasuredDimension(size, size2);
+            if (this.c == null) {
+                boolean z2 = this.f;
+                Rect rect = this.b;
+                boolean z3 = z2 || rect.isEmpty();
+                View view = this.c;
+                if (!z3) {
+                    size = rect.width();
+                }
+                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
+                if (!z3) {
+                    size2 = rect.height();
+                }
+                view.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                return;
+            }
+            return;
+        }
+        z = false;
+        this.f = z;
+        setMeasuredDimension(size, size2);
+        if (this.c == null) {
         }
     }
 }

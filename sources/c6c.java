@@ -1,20 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public enum c6c extends a7c {
+public enum c6c extends c7c {
     public c6c() {
-        super("CharacterReferenceInRcdata", 3);
+        super("CommentEndDash", 47);
     }
 
-    @Override // a7c
-    public final void c(k4c k4cVar, ul1 ul1Var) {
-        int[] c = k4cVar.c(null, false);
-        if (c == null) {
-            k4cVar.f('&');
-        } else {
-            k4cVar.h(new String(c, 0, c.length));
+    @Override // c7c
+    public final void c(m4c m4cVar, ul1 ul1Var) {
+        b4c b4cVar = m4cVar.n;
+        char d = ul1Var.d();
+        b6c b6cVar = c7c.k0;
+        if (d == 0) {
+            m4cVar.m(this);
+            StringBuilder sb = b4cVar.e;
+            sb.append('-');
+            sb.append((char) 65533);
+            m4cVar.c = b6cVar;
+            return;
         }
-        k4cVar.c = a7c.c;
+        if (d == '-') {
+            m4cVar.c = c7c.m0;
+            return;
+        }
+        if (d == 65535) {
+            m4cVar.l(this);
+            m4cVar.i();
+            m4cVar.c = c7c.a;
+        } else {
+            StringBuilder sb2 = b4cVar.e;
+            sb2.append('-');
+            sb2.append(d);
+            m4cVar.c = b6cVar;
+        }
     }
 }

@@ -1,115 +1,758 @@
 // default package
 
 import android.content.Context;
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.os.Handler;
-import android.os.Looper;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.os.Build;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.WindowManager;
-import java.util.Iterator;
-import java.util.WeakHashMap;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.math.BigDecimal;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class w1d implements SensorEventListener {
-    public static w1d H;
-    public float E;
-    public float F;
-    public final SensorManager a;
-    public final Sensor b;
-    public final WindowManager c;
-    public boolean r;
-    public boolean s;
-    public float w;
-    public float x;
-    public final Handler d = new Handler(Looper.getMainLooper());
-    public final WeakHashMap e = new WeakHashMap();
-    public final float[] f = new float[9];
-    public final float[] h = new float[9];
-    public final float[] n = new float[3];
-    public int y = -1;
-    public final v1d G = new v1d(this);
+public class w1d extends FrameLayout implements ov7 {
+    public static Typeface k0;
+    public static Typeface l0;
+    public final q1d E;
+    public final FrameLayout F;
+    public View.OnClickListener G;
+    public final ny0 H;
+    public final qz8 I;
+    public final Paint J;
+    public float K;
+    public final gn L;
+    public final View M;
+    public final LinearLayout N;
+    public final t1d O;
+    public final t1d P;
+    public final FrameLayout.LayoutParams Q;
+    public String R;
+    public int S;
+    public final byte T;
+    public float U;
+    public float V;
+    public int W;
+    public boolean a;
+    public c a0;
+    public float b;
+    public float[] b0;
+    public final Matrix c;
+    public int c0;
+    public final Matrix d;
+    public int d0;
+    public final Matrix e;
+    public float e0;
+    public final RectF f;
+    public float f0;
+    public final gn g0;
+    public float h;
+    public final gn h0;
+    public f2d i0;
+    public boolean j0;
+    public boolean n;
+    public float r;
+    public float s;
+    public final Matrix w;
+    public final Matrix x;
+    public final Matrix y;
 
-    public w1d(Context context) {
-        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
-        this.a = sensorManager;
-        this.c = (WindowManager) context.getSystemService("window");
-        Sensor defaultSensor = sensorManager == null ? null : sensorManager.getDefaultSensor(15);
-        if (defaultSensor == null && sensorManager != null) {
-            defaultSensor = sensorManager.getDefaultSensor(11);
-        }
-        this.b = defaultSensor;
-    }
+    /* JADX WARN: Multi-variable type inference failed */
+    public w1d(Context context, int i, int i2) {
+        super(context);
+        this.b = 1.0f;
+        this.c = new Matrix();
+        this.d = new Matrix();
+        this.e = new Matrix();
+        this.f = new RectF();
+        this.s = 1.0f;
+        this.w = new Matrix();
+        this.x = new Matrix();
+        this.y = new Matrix();
+        this.J = new Paint(sv7.W2);
+        final byte b = 0;
+        Runnable runnable = new Runnable(this) { // from class: r1d
+            public final /* synthetic */ w1d b;
 
-    public final void a() {
-        if (this.r) {
-            this.a.unregisterListener(this);
-        }
-        this.s = false;
-        this.r = false;
-        this.d.removeCallbacks(this.G);
-        this.F = 0.0f;
-        this.E = 0.0f;
-    }
+            {
+                this.b = this;
+            }
 
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        int i;
-        float[] fArr = sensorEvent.values;
-        float[] fArr2 = this.f;
-        SensorManager.getRotationMatrixFromVector(fArr2, fArr);
-        int rotation = this.c.getDefaultDisplay().getRotation();
-        int i2 = this.y;
-        if (i2 != rotation) {
-            this.s = false;
-            this.y = rotation;
-        } else {
-            rotation = i2;
-        }
-        int i3 = rv7.M1;
-        if (rotation == 1) {
-            i = 129;
-            i3 = 2;
-        } else {
-            i = rv7.N1;
-            if (rotation != 2) {
-                if (rotation == 3) {
-                    i3 = 130;
-                    i = 1;
-                } else {
-                    i = 2;
-                    i3 = 1;
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b2 = b;
+                w1d w1dVar = this.b;
+                switch (b2) {
+                    case 0:
+                        w1dVar.I.invalidate();
+                        break;
+                    case 1:
+                        w1dVar.O.invalidate();
+                        w1dVar.P.invalidate();
+                        break;
+                    default:
+                        w1dVar.H.invalidate();
+                        break;
                 }
             }
+        };
+        f73 f73Var = f73.h;
+        this.L = new gn(runnable, 240L, f73Var, 0);
+        this.W = glc.t0;
+        final byte b2 = 1;
+        this.g0 = new gn(new Runnable(this) { // from class: r1d
+            public final /* synthetic */ w1d b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b2;
+                w1d w1dVar = this.b;
+                switch (b22) {
+                    case 0:
+                        w1dVar.I.invalidate();
+                        break;
+                    case 1:
+                        w1dVar.O.invalidate();
+                        w1dVar.P.invalidate();
+                        break;
+                    default:
+                        w1dVar.H.invalidate();
+                        break;
+                }
+            }
+        }, 240L, f73Var, 0);
+        final byte b3 = 2;
+        this.h0 = new gn(new Runnable(this) { // from class: r1d
+            public final /* synthetic */ w1d b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b3;
+                w1d w1dVar = this.b;
+                switch (b22) {
+                    case 0:
+                        w1dVar.I.invalidate();
+                        break;
+                    case 1:
+                        w1dVar.O.invalidate();
+                        w1dVar.P.invalidate();
+                        break;
+                    default:
+                        w1dVar.H.invalidate();
+                        break;
+                }
+            }
+        }, 240L, f73Var, 0);
+        this.S = i;
+        this.T = i2;
+        setClipChildren(false);
+        setClipToPadding(false);
+        setPadding(bm.M(12.0f), bm.M(12.0f), bm.M(12.0f), bm.M(12.0f));
+        q1d q1dVar = new q1d(getContext(), this.S, i2);
+        this.E = q1dVar;
+        this.F = q1dVar.getFrontFace();
+        float[] fArr = this.b0;
+        if (fArr != null) {
+            setStickerStyle(fArr);
         }
-        float[] fArr3 = this.h;
-        SensorManager.remapCoordinateSystem(fArr2, i3, i, fArr3);
-        float[] fArr4 = this.n;
-        SensorManager.getOrientation(fArr3, fArr4);
-        if (Float.isNaN(fArr4[1]) || Float.isNaN(fArr4[2])) {
+        setAdditionalTilt(this.r);
+        setUseGyroscope(this.s);
+        this.E.setOnClickListener(this.G);
+        addView(this.E, 0, j3f.c(-2.0f, -1));
+        ny0 ny0Var = new ny0((byte) 10, context, this);
+        this.H = ny0Var;
+        Typeface typeface = l0;
+        if (typeface == null) {
+            if (Build.VERSION.SDK_INT >= 26) {
+                al.e();
+                typeface = new Typeface.Builder(context.getAssets(), "fonts/rmono_var.ttf").setFontVariationSettings("'wght' 500").setWeight(500).build();
+                l0 = typeface;
+            } else {
+                typeface = bm.q1("fonts/rmono.ttf");
+                l0 = typeface;
+            }
+        }
+        ny0Var.setTypeface(typeface);
+        ny0Var.setTextColor(-1);
+        ny0Var.setTextSize(1, 13.0f);
+        ny0Var.setEllipsize(TextUtils.TruncateAt.END);
+        ny0Var.setMaxLines(1);
+        ny0Var.setSingleLine();
+        this.F.addView(ny0Var, j3f.d(-1, -2.0f, 83, 24.0f, 0.0f, 64.0f, 17.2f));
+        qz8 qz8Var = new qz8((byte) 17, context, this);
+        this.I = qz8Var;
+        this.F.addView(qz8Var, j3f.c(-1.0f, -1));
+        View view = new View(context);
+        this.M = view;
+        this.F.addView(view, j3f.d(1, 1.0f, 19, 24.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.N = linearLayout;
+        linearLayout.setOrientation(1);
+        linearLayout.setClipChildren(false);
+        linearLayout.setClipToPadding(false);
+        FrameLayout.LayoutParams d = j3f.d(-1, -2.0f, 51, 24.0f, 71.0f, 24.0f, 0.0f);
+        this.Q = d;
+        this.F.addView(linearLayout, d);
+        t1d t1dVar = new t1d(this, context, b);
+        this.O = t1dVar;
+        t1dVar.getDrawable().N = bm.M(4096.0f);
+        t1dVar.c.m(0.35f, 320L, 3.5f, f73Var);
+        t1dVar.setScaleProperty(0.6f);
+        t1dVar.setTypeface(bm.q1("fonts/gram.ttf"));
+        t1dVar.setTextSize(bm.M(23.0f));
+        t1dVar.setTextColor(-1);
+        t1dVar.setIgnoreRTL(true);
+        linearLayout.addView(t1dVar, j3f.o(-1, 28));
+        t1d t1dVar2 = new t1d(this, context, b2);
+        this.P = t1dVar2;
+        t1dVar2.c.m(0.35f, 320L, 3.5f, f73Var);
+        t1dVar2.setScaleProperty(0.6f);
+        t1dVar2.setTypeface(bm.q1("fonts/gram.ttf"));
+        t1dVar2.setTextSize(bm.M(14.0f));
+        t1dVar2.setTextColor(-7868417);
+        t1dVar2.setLayoutDirection(0);
+        t1dVar2.setTextDirection(3);
+        t1dVar2.setGravity(19);
+        t1dVar2.setIgnoreRTL(true);
+        linearLayout.addView(t1dVar2, j3f.k(0.0f, 2.0f, 0.0f, 0.0f, -1, 16));
+    }
+
+    public static String d(String str) {
+        StringBuilder sb = new StringBuilder((str.length() / 4) + str.length());
+        for (int i = 0; i < str.length(); i++) {
+            if (i > 0 && i % 4 == 0) {
+                sb.append(' ');
+            }
+            sb.append(str.charAt(i));
+        }
+        return sb.toString();
+    }
+
+    public static SpannableStringBuilder e(long j) {
+        return c.u(new DecimalFormat("#,##0.#########", new DecimalFormatSymbols(Locale.US)).format(new BigDecimal(c.t(j, false))), 0.8f);
+    }
+
+    public static String f(String str) {
+        String[] split = str.split(" ");
+        if (split.length < 2) {
+            return str;
+        }
+        int length = split.length / 2;
+        StringBuilder sb = new StringBuilder(str.length() + 1);
+        int i = 0;
+        while (i < split.length) {
+            if (i > 0) {
+                sb.append(i == length ? '\n' : ' ');
+            }
+            sb.append(split[i]);
+            i++;
+        }
+        return sb.toString();
+    }
+
+    public static void k(View view, Matrix matrix) {
+        if (!(view.getParent() instanceof View)) {
+            matrix.reset();
             return;
         }
-        if (!this.s) {
-            this.w = fArr4[1];
-            this.x = fArr4[2];
-            this.s = true;
+        k((View) view.getParent(), matrix);
+        matrix.preTranslate(view.getLeft() - r0.getScrollX(), view.getTop() - r0.getScrollY());
+        matrix.preConcat(view.getMatrix());
+    }
+
+    public final float a() {
+        float c = this.O.getDrawable().c();
+        float max = Math.max(0.0f, (((((336.0f - this.T) - 48.0f) * this.F.getWidth()) / 336.0f) - this.Q.leftMargin) - bm.M(8.0f));
+        if (c > 0.0f) {
+            return Math.min(1.0f, max / c);
         }
-        float d = d37.d((float) Math.IEEEremainder(fArr4[2] - this.x, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
-        float d2 = d37.d((float) Math.IEEEremainder(fArr4[1] - this.w, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
-        float f = this.E;
-        this.E = io4.z(d, f, 0.12f, f);
-        float f2 = this.F;
-        this.F = io4.z(d2, f2, 0.12f, f2);
-        Iterator it = this.e.keySet().iterator();
-        while (it.hasNext()) {
-            ((View) it.next()).invalidate();
+        return 1.0f;
+    }
+
+    public final void b(final Canvas canvas, float f) {
+        float width = getFrontFace().getWidth();
+        float height = getFrontFace().getHeight();
+        float f2 = width / 1640.0f;
+        Context context = getContext();
+        Typeface typeface = k0;
+        if (typeface == null) {
+            if (Build.VERSION.SDK_INT >= 26) {
+                al.e();
+                typeface = new Typeface.Builder(context.getAssets(), "fonts/rmono_var.ttf").setFontVariationSettings("'wght' 400").setWeight(400).build();
+                k0 = typeface;
+            } else {
+                typeface = bm.q1("fonts/rmono.ttf");
+                k0 = typeface;
+            }
+        }
+        Paint paint = this.J;
+        paint.setTypeface(typeface);
+        paint.setTextSize(47.345238f * f2);
+        paint.setTextAlign(Paint.Align.CENTER);
+        float[] fArr = this.b0;
+        paint.setColor(hp2.f((fArr == null || fArr.length < 18) ? 0.0f : fArr[8], e3d.b(0, fArr), e3d.b(1, fArr)));
+        Paint.FontMetrics fontMetrics = paint.getFontMetrics();
+        final float f3 = (-(fontMetrics.ascent + fontMetrics.descent)) * 0.5f;
+        final float f4 = f2 * 27.333332f;
+        final String[] split = f(this.R).split("\\n");
+        canvas.save();
+        canvas.translate(f2 * 1527.738f, 0.5002976f * height);
+        canvas.rotate(90.0f);
+        c(f, new f3c(this, (byte) 16), new Runnable() { // from class: s1d
+            @Override // java.lang.Runnable
+            public final void run() {
+                w1d w1dVar = w1d.this;
+                w1dVar.getClass();
+                String[] strArr = split;
+                String str = strArr[0];
+                float f5 = f4;
+                float f6 = f3;
+                Paint paint2 = w1dVar.J;
+                Canvas canvas2 = canvas;
+                canvas2.drawText(str, 0.0f, (-f5) + f6, paint2);
+                if (strArr.length > 1) {
+                    canvas2.drawText(strArr[1], 0.0f, f5 + f6, paint2);
+                }
+            }
+        });
+        canvas.restore();
+    }
+
+    public final void c(float f, v1d v1dVar, Runnable runnable) {
+        v1dVar.d(f > 0.0f ? bm.M(5.0f) : 0.0f, bm.M(1.0f), Color.argb((int) (89.0f * f), 0, 0, 0));
+        runnable.run();
+        if (f <= 0.0f) {
+            return;
+        }
+        v1dVar.d(bm.O(1.5f), 0.0f, Color.argb((int) (f * 140.0f), 0, 0, 0));
+        this.j0 = true;
+        runnable.run();
+        this.j0 = false;
+    }
+
+    @Override // ov7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == sv7.e4) {
+            Object obj = objArr[0];
+            c cVar = this.a0;
+            if (obj == cVar) {
+                l(cVar);
+            }
         }
     }
 
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public final boolean g(View view, Matrix matrix) {
+        if (!isAttachedToWindow() || !view.isAttachedToWindow() || getRootView() != view.getRootView()) {
+            return false;
+        }
+        FrameLayout frameLayout = this.F;
+        View view2 = (View) ((View) frameLayout.getParent()).getParent();
+        q1d q1dVar = this.E;
+        Matrix matrix2 = (Matrix) q1dVar.e.d;
+        Matrix matrix3 = this.w;
+        matrix3.set(matrix2);
+        p1d p1dVar = q1dVar.f;
+        matrix3.preTranslate(p1dVar.getLeft(), p1dVar.getTop());
+        k(view2, matrix);
+        matrix.preConcat(matrix3);
+        matrix.preTranslate(frameLayout.getLeft() - r1.getScrollX(), frameLayout.getTop() - r1.getScrollY());
+        matrix.preConcat(frameLayout.getMatrix());
+        Matrix matrix4 = this.x;
+        k(view, matrix4);
+        Matrix matrix5 = this.y;
+        if (!matrix4.invert(matrix5)) {
+            return false;
+        }
+        matrix.postConcat(matrix5);
+        return true;
+    }
+
+    public View getBalanceAnchor() {
+        return this.M;
+    }
+
+    public LinearLayout getBalanceLayout() {
+        return this.N;
+    }
+
+    public jo getBalanceView() {
+        return this.O;
+    }
+
+    public TextView getCardHolderView() {
+        return this.H;
+    }
+
+    public float getCardRotationX() {
+        return this.E.getCardRotationX();
+    }
+
+    public float getCardRotationY() {
+        return this.E.getCardRotationY();
+    }
+
+    public FrameLayout getFrontFace() {
+        return this.F;
+    }
+
+    public int getStickerLayerIndex() {
+        int indexOfChild = this.F.indexOfChild(this.H);
+        int indexOfChild2 = this.F.indexOfChild(this.N);
+        return indexOfChild < 0 ? indexOfChild2 < 0 ? this.F.getChildCount() : indexOfChild2 : indexOfChild2 < 0 ? indexOfChild : Math.min(indexOfChild, indexOfChild2);
+    }
+
+    public ArrayList<RectF> getStickerObstacles() {
+        ArrayList<RectF> arrayList = new ArrayList<>();
+        FrameLayout frameLayout = this.F;
+        float width = frameLayout.getWidth() / 336.0f;
+        float a = a();
+        float c = this.O.getDrawable().c() * a;
+        float c2 = this.P.getDrawable().c();
+        FrameLayout.LayoutParams layoutParams = this.Q;
+        float f = layoutParams.leftMargin;
+        float f2 = layoutParams.topMargin;
+        float bottom = ((r4.getBottom() + r4.getTop()) / 2.0f) + f2;
+        float height = (r4.getHeight() * a) / 2.0f;
+        arrayList.add(new RectF(f, bottom - height, c + f, bottom + height));
+        ny0 ny0Var = this.H;
+        arrayList.add(new RectF(ny0Var.getLeft(), ny0Var.getTop(), ny0Var.getLeft() + Math.min(ny0Var.getWidth(), ny0Var.getPaint().measureText(ny0Var.getText().toString())), ny0Var.getBottom()));
+        arrayList.add(new RectF(frameLayout.getWidth() - (34.0f * width), 18.0f * width, frameLayout.getWidth() - (12.0f * width), width * 187.0f));
+        Path path = new Path();
+        h(frameLayout.getWidth(), frameLayout.getHeight(), path);
+        RectF rectF = new RectF();
+        path.computeBounds(rectF, true);
+        arrayList.add(rectF);
+        arrayList.add(new RectF(f, r6.getTop() + f2, c2 + f, f2 + r6.getBottom()));
+        arrayList.add(this.a ? new RectF(this.f) : new RectF());
+        return arrayList;
+    }
+
+    public float[] getStickerStyle() {
+        return this.b0;
+    }
+
+    public jo getUsdBalanceView() {
+        return this.P;
+    }
+
+    public final void h(float f, float f2, Path path) {
+        path.rewind();
+        float f3 = 336 - this.T;
+        path.addRoundRect(((f3 - 48.0f) * f) / 336.0f, 0.36097562f * f2, (f3 * f) / 336.0f, 0.5365854f * f2, (f * 8.0f) / 336.0f, 0.03902439f * f2, Path.Direction.CW);
+    }
+
+    public final void i(float f, float f2) {
+        if (this.U == f && this.V == f2) {
+            return;
+        }
+        this.U = f;
+        if (f == 0.0f) {
+            this.n = false;
+        }
+        this.V = f2;
+        this.O.invalidate();
+        this.P.invalidate();
+    }
+
+    public final void j(int i, long j) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        SpannableString spannableString = new SpannableString("GRAM");
+        spannableString.setSpan(new u1d(this), 0, spannableString.length(), 33);
+        spannableStringBuilder.append((CharSequence) spannableString).append((CharSequence) " ");
+        spannableStringBuilder.append((CharSequence) e(j));
+        spannableStringBuilder.append((CharSequence) " ");
+        int length = spannableStringBuilder.length();
+        spannableStringBuilder.append((CharSequence) ii6.M0(2131749254, null));
+        spannableStringBuilder.setSpan(new tl(this, (byte) 4), length, spannableStringBuilder.length(), 33);
+        this.O.setText(spannableStringBuilder);
+        long round = Math.round((j / 1.0E9d) * mj7.s1(i).n4.k.i * 100.0d);
+        t1d t1dVar = this.P;
+        mj0.h();
+        t1dVar.setText(mj0.f("USD", 2, round, round % 100 == 0));
+    }
+
+    public final void l(c cVar) {
+        if (cVar != null) {
+            int i = cVar.a;
+            setCardHolder(tlc.r(glc.h(i).f()).toUpperCase());
+            if (cVar.y() != null) {
+                setCardNumber(d(cVar.y().toUpperCase()));
+            }
+            if (cVar.P()) {
+                j(i, cVar.A());
+            }
+        }
+    }
+
+    public final void m() {
+        int i;
+        float f;
+        if (this.i0 != null) {
+            float[] fArr = this.b0;
+            char c = '\t';
+            int i2 = 2;
+            boolean z = true;
+            float f2 = 0.0f;
+            if (fArr == null) {
+                fArr = new float[]{0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.5f, 0.5f, 1.0f, 1.0f};
+            }
+            float[] fArr2 = e3d.c;
+            float[] fArr3 = new float[42];
+            int i3 = 0;
+            while (true) {
+                char c2 = c;
+                if (i3 >= i2) {
+                    break;
+                }
+                int i4 = i3 << 2;
+                int i5 = i4 + 10;
+                boolean z2 = z;
+                if (fArr.length < 18 || fArr[i5] < f2) {
+                    f = f2;
+                    System.arraycopy(e3d.b, 0, fArr3, i3 * 12, 12);
+                    fArr3[i3 + 28] = 1.0f;
+                    System.arraycopy(fArr2, 0, fArr3, (i3 * 3) + 30, 3);
+                } else {
+                    fArr3[i3 + 28] = 0.6f;
+                    int i6 = (int) fArr[i5];
+                    int i7 = i3 * 3;
+                    int i8 = i7 + 30;
+                    float f3 = ((i6 >> 16) & sv7.d4) / 255.0f;
+                    f = f2;
+                    float f4 = ((i6 >> 8) & sv7.d4) / 255.0f;
+                    float f5 = (i6 & sv7.d4) / 255.0f;
+                    float min = Math.min(f3, Math.min(f4, f5));
+                    float max = Math.max(f3, Math.max(f4, f5)) - min;
+                    float f6 = (fArr2[i2] * 0.0722f) + (fArr2[z2 ? 1 : 0] * 0.7152f) + (fArr2[0] * 0.2126f);
+                    float min2 = Math.min(1.0f, max / 0.15f);
+                    fArr3[i8] = jo4.z(max > f ? (f3 - min) / max : f, f6, min2, f6);
+                    fArr3[i7 + 31] = jo4.z(max > f ? (f4 - min) / max : f, f6, min2, f6);
+                    fArr3[i7 + 32] = jo4.z(max > f ? (f5 - min) / max : f, f6, min2, f6);
+                    int i9 = (int) fArr[i5];
+                    int i10 = (int) fArr[i4 + 11];
+                    int n = e3d.n(-16216082, i9, i10);
+                    int n2 = e3d.n(-15291399, i9, i10);
+                    for (int i11 = 0; i11 < 3; i11++) {
+                        int i12 = 16 - (i11 << 3);
+                        float h = e3d.h(n, i12) * 0.73f;
+                        float h2 = e3d.h(n2, i12) * 0.73f;
+                        int i13 = i3 * 12;
+                        fArr3[i13 + i11] = (h + h2) / 2.0f;
+                        fArr3[i13 + 3 + i11] = h;
+                        fArr3[i13 + 6 + i11] = h2;
+                        fArr3[i13 + 9 + i11] = h;
+                    }
+                }
+                i3++;
+                c = c2;
+                z = z2 ? 1 : 0;
+                f2 = f;
+                i2 = 2;
+            }
+            boolean z3 = z;
+            float f7 = f2;
+            int i14 = 0;
+            for (int i15 = i2; i14 < i15; i15 = 2) {
+                int i16 = i14 << 2;
+                int f8 = (fArr.length < 18 || fArr[i16 + 10] < f7) ? hp2.f(0.2f, -16611884, -16748084) : hp2.f(0.2f, ((int) fArr[i16 + 12]) | (-16777216), ((int) fArr[i16 + 11]) | (-16777216));
+                int i17 = i14 * 3;
+                fArr3[i17 + 36] = ((f8 >> 16) & sv7.d4) / 255.0f;
+                fArr3[i17 + 37] = ((f8 >> 8) & sv7.d4) / 255.0f;
+                fArr3[i17 + 38] = (f8 & sv7.d4) / 255.0f;
+                i14++;
+            }
+            System.arraycopy(fArr, 6, fArr3, 24, 4);
+            float[] fArr4 = this.b0;
+            float max2 = (fArr4 == null || fArr4.length <= 8) ? 1.0f : Math.max(f7, Math.min(1.0f, fArr4[8]));
+            f2d f2dVar = this.i0;
+            float U1 = bm.U1(fArr3[30], fArr3[33], max2);
+            float U12 = bm.U1(fArr3[31], fArr3[34], max2);
+            float U13 = bm.U1(fArr3[32], fArr3[35], max2);
+            float[] fArr5 = f2d.j;
+            float[] a = f2d.a(U1, U12, U13);
+            float f9 = a[0];
+            float f10 = a[z3 ? 1 : 0];
+            float f11 = a[2];
+            if (f9 == f2dVar.e && f10 == f2dVar.f && f11 == f2dVar.g) {
+                return;
+            }
+            f2dVar.e = f9;
+            f2dVar.f = f10;
+            f2dVar.g = f11;
+            float[] fArr6 = f2d.k;
+            if (fArr6 == null) {
+                fArr6 = f2d.a(0.0f, 0.47809f, 1.0f);
+                f2d.k = fArr6;
+            }
+            float f12 = fArr6[0];
+            float f13 = fArr6[z3 ? 1 : 0];
+            double d = (f12 - f13) / 1.4142135623730951d;
+            double d2 = ((f12 + f13) - (fArr6[2] * 2.0f)) / 2.449489742783178d;
+            double d3 = (f9 - f10) / 1.4142135623730951d;
+            double d4 = ((f9 + f10) - (f11 * 2.0f)) / 2.449489742783178d;
+            int i18 = 0;
+            double IEEEremainder = Math.IEEEremainder(Math.atan2(d4, d3) - Math.atan2(d2, d), 6.283185307179586d);
+            double min3 = ((Math.min(1.0d, Math.abs(IEEEremainder) / 1.0471975511965976d) * (-0.30000001192092896d)) + 1.0d) * (Math.hypot(d3, d4) / Math.hypot(d, d2));
+            double cos = Math.cos(IEEEremainder);
+            double sin = Math.sin(IEEEremainder) / 1.7320508075688772d;
+            double d5 = ((cos - (cos * 0.3333333333333333d)) * min3) + 0.3333333333333333d;
+            double d6 = 0.3333333333333333d - ((cos * min3) * 0.3333333333333333d);
+            float[] fArr7 = new float[20];
+            int i19 = 0;
+            while (true) {
+                i = 3;
+                if (i19 >= 3) {
+                    break;
+                }
+                int i20 = i18;
+                while (i20 < i) {
+                    double d7 = i19 == i20 ? d5 : d6;
+                    if (i20 == (i19 + 1) % 3) {
+                        d7 -= min3 * sin;
+                    } else if (i20 == (i19 + 2) % 3) {
+                        d7 = (min3 * sin) + d7;
+                    }
+                    int i21 = i18;
+                    double d8 = sin;
+                    fArr7[(i19 * 5) + i20] = (float) d7;
+                    i20++;
+                    i18 = i21;
+                    sin = d8;
+                    i = 3;
+                }
+                i19++;
+            }
+            int i22 = i18;
+            int i23 = i22;
+            while (i23 < i) {
+                float f14 = (fArr5[2] * fArr7[i23 + 10]) + (fArr5[z3 ? 1 : 0] * fArr7[i23 + 5]) + (fArr5[i22] * fArr7[i23]);
+                for (int i24 = i22; i24 < 3; i24++) {
+                    int i25 = (i24 * 5) + i23;
+                    fArr7[i25] = (fArr5[i23] - f14) + fArr7[i25];
+                }
+                i23++;
+                i = 3;
+            }
+            fArr7[18] = 1.0f;
+            f2dVar.d.setColorFilter(new ColorMatrixColorFilter(fArr7));
+            f2dVar.invalidateSelf();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        View view = getParent() instanceof View ? (View) getParent() : null;
+        if (view != null) {
+            view.setTranslationZ(bm.M(16.0f));
+            if (view instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) view;
+                viewGroup.setClipChildren(false);
+                viewGroup.setClipToPadding(false);
+            }
+        }
+        if (this.a0 != null) {
+            sv7.f(this.W).b(this, sv7.e4);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        View view = getParent() instanceof View ? (View) getParent() : null;
+        if (view != null) {
+            view.setTranslationZ(0.0f);
+        }
+        super.onDetachedFromWindow();
+        if (this.a0 != null) {
+            sv7.f(this.W).n(this, sv7.e4);
+        }
+    }
+
+    public void setAdditionalTilt(float f) {
+        this.r = f;
+        this.E.setAdditionalTilt(f);
+    }
+
+    public void setCardHolder(CharSequence charSequence) {
+        this.H.setText(charSequence);
+    }
+
+    public void setCardIcon(int i) {
+        this.S = i;
+        this.E.setCardIcon(i);
+    }
+
+    public void setCardNumber(String str) {
+        if (str == null || str.equals(this.R)) {
+            return;
+        }
+        this.R = str;
+        this.E.setHasCardNumber(true);
+        this.I.invalidate();
+    }
+
+    public void setCardOnClickListener(View.OnClickListener onClickListener) {
+        this.G = onClickListener;
+        this.E.setOnClickListener(onClickListener);
+    }
+
+    public void setDiamondOnCard(boolean z) {
+        this.a = z;
+        this.O.invalidate();
+    }
+
+    public void setOnFrontContentPresented(Runnable runnable) {
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    public void setStickerImpact(float f) {
+        this.E.setScaleX(f);
+        this.E.setScaleY(f);
+    }
+
+    public void setStickerStyle(float[] fArr) {
+        this.b0 = fArr;
+        m();
+        this.O.invalidate();
+        this.I.invalidate();
+        this.E.setStickerStyle(fArr);
+        this.P.setTextColor(hp2.f(fArr[8], e3d.p(-7868417, 0, fArr), e3d.p(-7868417, 3, fArr)));
+        this.H.invalidate();
+    }
+
+    public void setUseGyroscope(float f) {
+        this.s = f;
+        this.E.setUseGyroscope(f);
+    }
+
+    public w1d(Context context) {
+        this(context, R.drawable.wallet_card_qr, 46);
     }
 }

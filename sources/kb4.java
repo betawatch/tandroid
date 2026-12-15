@@ -1,60 +1,75 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.ActionMode;
+import android.view.Menu;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class kb4 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ jb4 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ ab7 c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ de[] e;
-    public final /* synthetic */ View f;
-    public final /* synthetic */ nb4 g;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class kb4 extends yw3 {
+    public final fm f2;
+    public int g2;
+    public final io h2;
+    public final /* synthetic */ int i2;
+    public final /* synthetic */ ayb j2;
 
-    public kb4(nb4 nb4Var, jb4 jb4Var, int i, ab7 ab7Var, boolean z, de[] deVarArr, View view) {
-        this.g = nb4Var;
-        this.a = jb4Var;
-        this.b = i;
-        this.c = ab7Var;
-        this.d = z;
-        this.e = deVarArr;
-        this.f = view;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kb4(Activity activity, ayb aybVar, int i, ayb aybVar2) {
+        super(activity, aybVar);
+        this.i2 = i;
+        this.j2 = aybVar2;
+        this.f2 = new fm(this);
+        io ioVar = new io(false, true, true);
+        this.h2 = ioVar;
+        ioVar.n(0.2f, 160L, f73.h);
+        ioVar.w(bm.M(15.33f));
+        ioVar.setCallback(this);
+        ioVar.b = 5;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int a = this.f2.a(eyb.u0(this.g2 < 0 ? eyb.j7 : eyb.J5, this.j2), false);
+        io ioVar = this.h2;
+        ioVar.u(a);
+        ioVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        ioVar.draw(canvas);
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor
+    public final void o(ActionMode actionMode, Menu menu) {
+        if (menu.findItem(R.id.menu_bold) != null) {
+            return;
         }
-        jb4 jb4Var = this.a;
-        if (jb4Var.getText().toString().length() > this.b) {
-            bm.C3(jb4Var);
-            return true;
+        menu.removeItem(android.R.id.shareText);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ii6.M0(2131753658, null));
+        spannableStringBuilder.setSpan(new fic(bm.o()), 0, spannableStringBuilder.length(), 33);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 6, spannableStringBuilder);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ii6.M0(2131748808, null));
+        spannableStringBuilder2.setSpan(new fic(bm.q1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 7, spannableStringBuilder2);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_link, 8, ii6.M0(2131751703, null));
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 9, ii6.M0(2131745979, null));
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, cx3, android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        io ioVar = this.h2;
+        if (ioVar != null) {
+            this.g2 = this.i2 - charSequence.length();
+            ioVar.a();
+            ioVar.t(this.g2 > 4 ? "" : String.valueOf(this.g2), true, true);
         }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        CharSequence[] charSequenceArr = {jb4Var.getText()};
-        nb4 nb4Var = this.g;
-        tL_textWithEntities.entities = py6.d0(nb4Var.a).Y(charSequenceArr, true, true);
-        CharSequence charSequence = charSequenceArr[0];
-        tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
-        nb4Var.a(this.c, tL_textWithEntities, this.d);
-        de[] deVarArr = this.e;
-        de deVar = deVarArr[0];
-        if (deVar != null) {
-            deVar.dismiss();
-        }
-        if (deVarArr[0] == nb4.i) {
-            nb4.i = null;
-        }
-        View view = this.f;
-        if (view != null) {
-            view.requestFocus();
-        }
-        return true;
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.h2 || super.verifyDrawable(drawable);
     }
 }

@@ -1,63 +1,142 @@
 // default package
 
-import android.graphics.SurfaceTexture;
 import android.opengl.EGL14;
+import android.opengl.EGLSurface;
 import android.opengl.GLES20;
+import org.telegram.tgnet.TLObject;
+import org.webrtc.GlUtil;
+import org.webrtc.Logging;
+import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class ztc implements Runnable {
-    public SurfaceTexture a;
-    public final boolean b;
-    public final /* synthetic */ auc c;
+public final /* synthetic */ class ztc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cuc b;
 
-    public ztc(auc aucVar, boolean z) {
-        this.c = aucVar;
-        this.b = z;
+    public /* synthetic */ ztc(cuc cucVar, byte b) {
+        this.a = b;
+        this.b = cucVar;
     }
 
-    public final synchronized void a(SurfaceTexture surfaceTexture) {
-        this.a = surfaceTexture;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0023, code lost:
-    
-        if (r1.hasSurface() == false) goto L18;
-     */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final synchronized void run() {
-        vtc vtcVar;
-        if (this.a != null && (vtcVar = this.c.r) != null) {
-            if (this.b) {
-                if (!(vtcVar.e != EGL14.EGL_NO_SURFACE)) {
-                    SurfaceTexture surfaceTexture = this.a;
-                    if (!ct8.B(surfaceTexture)) {
-                        throw new IllegalStateException("Invalid surface: " + this.a);
+    public final void run() {
+        boolean z;
+        float f;
+        float f2;
+        float f3;
+        EGLSurface eGLSurface;
+        byte b = this.a;
+        cuc cucVar = this.b;
+        switch (b) {
+            case 0:
+                synchronized (cucVar.y) {
+                    VideoFrame videoFrame = cucVar.E;
+                    if (videoFrame == null) {
+                        return;
                     }
-                    boolean z = this.b;
-                    vtc vtcVar2 = this.c.r;
-                    if (z) {
-                        vtcVar2.b(surfaceTexture, true);
-                    } else {
-                        vtcVar2.b(surfaceTexture, false);
+                    cucVar.E = null;
+                    xtc xtcVar = cucVar.r;
+                    if (xtcVar == null || !xtcVar.hasSurface()) {
+                        cucVar.c("Dropping frame - No surface");
+                        return;
                     }
-                    boolean z2 = this.b;
-                    vtc vtcVar3 = this.c.r;
-                    if (z2) {
-                        vtcVar3.c(vtcVar3.e);
-                        GLES20.glPixelStorei(3317, 1);
-                        if (this.c.r.hasSurface()) {
-                            this.c.r.makeCurrent();
+                    synchronized (cucVar.f) {
+                        long j = cucVar.n;
+                        if (j != Long.MAX_VALUE) {
+                            if (j > 0) {
+                                long nanoTime = System.nanoTime();
+                                long j2 = cucVar.h;
+                                if (nanoTime >= j2) {
+                                    long j3 = j2 + cucVar.n;
+                                    cucVar.h = j3;
+                                    cucVar.h = Math.max(j3, nanoTime);
+                                }
+                            }
+                            z = true;
                         }
-                    } else {
-                        vtcVar3.makeCurrent();
-                        GLES20.glPixelStorei(3317, 1);
+                        z = false;
                     }
+                    System.nanoTime();
+                    boolean z2 = Math.abs(cucVar.I) == 90 || Math.abs(cucVar.I) == 270;
+                    float rotatedHeight = (z2 ? videoFrame.getRotatedHeight() : videoFrame.getRotatedWidth()) / (z2 ? videoFrame.getRotatedWidth() : videoFrame.getRotatedHeight());
+                    synchronized (cucVar.F) {
+                        f = cucVar.G;
+                        if (f == 0.0f) {
+                            f = rotatedHeight;
+                        }
+                    }
+                    if (rotatedHeight > f) {
+                        f3 = f / rotatedHeight;
+                        f2 = 1.0f;
+                    } else {
+                        f2 = rotatedHeight / f;
+                        f3 = 1.0f;
+                    }
+                    cucVar.x.reset();
+                    cucVar.x.preTranslate(0.5f, 0.5f);
+                    cucVar.x.preRotate(cucVar.I);
+                    cucVar.x.preScale(cucVar.H ? -1.0f : 1.0f, 1.0f);
+                    cucVar.x.preScale(f3, f2);
+                    cucVar.x.preTranslate(-0.5f, -0.5f);
+                    if (z) {
+                        try {
+                            try {
+                                cucVar.s.a(videoFrame, cucVar.w, cucVar.x, cucVar.r.surfaceWidth(), cucVar.r.surfaceHeight(), z2, false);
+                                xtc xtcVar2 = cucVar.r;
+                                EGLSurface eGLSurface2 = xtcVar2.e;
+                                if (eGLSurface2 != EGL14.EGL_NO_SURFACE) {
+                                    xtcVar2.c(eGLSurface2);
+                                    cucVar.s.a(videoFrame, cucVar.w, cucVar.x, cucVar.r.surfaceWidth(), cucVar.r.surfaceHeight(), z2, true);
+                                    cucVar.r.e(true);
+                                    cucVar.r.makeCurrent();
+                                }
+                                System.nanoTime();
+                                cucVar.r.e(false);
+                                if (!cucVar.a) {
+                                    cucVar.a = true;
+                                    bm.f3(new fub((gxb) cucVar, (byte) 6));
+                                }
+                            } catch (GlUtil.GlOutOfMemoryException e) {
+                                Logging.e("VoIPEglRenderer", cucVar.b + "Error while drawing frame", e);
+                                cucVar.w.d();
+                                zwc zwcVar = cucVar.s;
+                                ywc ywcVar = zwcVar.d;
+                                ywcVar.a = null;
+                                int[] iArr = ywcVar.b;
+                                if (iArr != null) {
+                                    GLES20.glDeleteTextures(3, iArr, 0);
+                                    ywcVar.b = null;
+                                }
+                                zwcVar.e = null;
+                                cucVar.J.release();
+                            }
+                        } finally {
+                            videoFrame.release();
+                        }
+                    }
+                    cucVar.d(z);
+                    return;
                 }
-            }
+            default:
+                xtc xtcVar3 = cucVar.r;
+                if (xtcVar3 != null && xtcVar3.hasSurface()) {
+                    cucVar.c("clearSurface");
+                    GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+                    GLES20.glClear(TLObject.FLAG_14);
+                    cucVar.r.e(false);
+                }
+                xtc xtcVar4 = cucVar.r;
+                if (xtcVar4 == null || (eGLSurface = xtcVar4.e) == EGL14.EGL_NO_SURFACE) {
+                    return;
+                }
+                xtcVar4.c(eGLSurface);
+                cucVar.c("clearSurface in background");
+                GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+                GLES20.glClear(TLObject.FLAG_14);
+                cucVar.r.e(true);
+                cucVar.r.makeCurrent();
+                return;
         }
     }
 }

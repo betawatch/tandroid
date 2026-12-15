@@ -1,129 +1,68 @@
 // default package
 
-import android.app.Activity;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.io.File;
-import org.telegram.messenger.ApplicationLoaderImpl;
-import org.telegram.messenger.a;
-import org.telegram.ui.Components.RadialProgress2;
-import org.telegram.ui.IUpdateLayout;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+import androidx.core.widget.NestedScrollView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class qkc extends IUpdateLayout {
-    public FrameLayout a;
-    public RadialProgress2 b;
-    public bj2 c;
-    public final Activity d;
-    public final ViewGroup e;
+public final class qkc extends NestedScrollView {
+    public boolean W;
+    public final /* synthetic */ rkc a0;
 
-    public qkc(Activity activity, ViewGroup viewGroup) {
-        super(activity, viewGroup);
-        this.d = activity;
-        this.e = viewGroup;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qkc(rkc rkcVar, Context context) {
+        super(context);
+        this.a0 = rkcVar;
     }
 
-    @Override // org.telegram.ui.IUpdateLayout
-    public final void createUpdateUI(int i) {
-        ViewGroup viewGroup = this.e;
-        if (viewGroup == null || this.a != null) {
+    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a0.z0();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:4:0x002b, code lost:
+    
+        if (r8 < (bm.M(90.0f) + (r0 / 2))) goto L6;
+     */
+    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        LinearLayout linearLayout = this.a0.l1;
+        measureChildWithMargins(linearLayout, i, 0, i2, 0);
+        int measuredHeight = linearLayout.getMeasuredHeight();
+        int i3 = (size / 5) << 1;
+        if (measuredHeight - (size - i3) >= bm.M(90.0f)) {
+        }
+        i3 = size - measuredHeight;
+        if (i3 < 0) {
+            i3 = 0;
+        }
+        if (getPaddingTop() != i3) {
+            this.W = true;
+            setPadding(0, i3, 0, 0);
+            this.W = false;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        this.a0.z0();
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.W) {
             return;
         }
-        Activity activity = this.d;
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.a = frameLayout;
-        frameLayout.setVisibility(4);
-        this.a.setTranslationY(bm.M(44.0f));
-        this.a.setBackground(cyb.c0(1090519039, 2, -1));
-        viewGroup.addView(this.a, h3f.e(-1, 44, 83));
-        this.a.setOnClickListener(new v5d(this, i, (byte) 1));
-        bj2 bj2Var = new bj2(this, activity);
-        this.c = bj2Var;
-        bj2Var.setTextSize(bm.M(15.0f));
-        this.c.setTypeface(bm.o());
-        this.c.setTextColor(-1);
-        this.c.setGravity(17);
-        this.a.addView(this.c, h3f.g());
-        this.c.c(hi6.M0(2131754214, null), false, true);
-        RadialProgress2 radialProgress2 = new RadialProgress2(this.c, null);
-        this.b = radialProgress2;
-        int i2 = cyb.xi;
-        radialProgress2.setColors(-1, -1, cyb.v0(null, i2, false), cyb.v0(null, i2, false));
-        this.b.o(0, 0, bm.M(22.0f), bm.M(22.0f));
-        this.b.setCircleRadius(bm.M(11.0f));
-        this.b.setAsMini();
-    }
-
-    @Override // org.telegram.ui.IUpdateLayout
-    public final void updateAppUpdateViews(int i, boolean z) {
-        int i2;
-        if (this.e != null) {
-            ((ApplicationLoaderImpl) a.a).getClass();
-            yi0 e = yi0.e();
-            String str = e.a;
-            if (((str == null || (i2 = e.b) == 0) ? null : new vi0(str, i2, e.c)) == null) {
-                FrameLayout frameLayout = this.a;
-                if (frameLayout == null || frameLayout.getTag() == null) {
-                    return;
-                }
-                this.a.setTag(null);
-                FrameLayout frameLayout2 = this.a;
-                if (z) {
-                    frameLayout2.animate().translationY(bm.M(44.0f)).setInterpolator(f73.g).setListener(new hcb(this, (byte) 21)).setDuration(180L).start();
-                    return;
-                } else {
-                    frameLayout2.setTranslationY(bm.M(44.0f));
-                    this.a.setVisibility(4);
-                    return;
-                }
-            }
-            createUpdateUI(i);
-            File g = a.a.g();
-            if (g == null || !g.exists()) {
-                ((ApplicationLoaderImpl) a.a).getClass();
-                boolean z2 = yi0.e().j;
-                RadialProgress2 radialProgress2 = this.b;
-                if (z2) {
-                    radialProgress2.setIcon(3, true, z);
-                    RadialProgress2 radialProgress22 = this.b;
-                    ((ApplicationLoaderImpl) a.a).getClass();
-                    radialProgress22.n(true, yi0.e().k);
-                    ((ApplicationLoaderImpl) a.a).getClass();
-                    this.c.c(hi6.a0(null, null, 2131754211, Integer.valueOf((int) (yi0.e().k * 100.0f))), z, true);
-                } else {
-                    radialProgress2.setIcon(2, true, z);
-                    this.c.c(hi6.M0(2131754214, null), z, true);
-                }
-            } else {
-                this.b.setIcon(15, true, z);
-                this.c.c(hi6.M0(2131754210, null), z, true);
-            }
-            if (this.a.getTag() == null) {
-                this.a.setVisibility(0);
-                this.a.setTag(1);
-                FrameLayout frameLayout3 = this.a;
-                if (z) {
-                    frameLayout3.animate().translationY(0.0f).setInterpolator(f73.g).setListener(null).setDuration(180L).start();
-                } else {
-                    frameLayout3.setTranslationY(0.0f);
-                }
-            }
-        }
-    }
-
-    @Override // org.telegram.ui.IUpdateLayout
-    public final void updateFileProgress(Object[] objArr) {
-        if (this.a == null || this.c == null) {
-            return;
-        }
-        ((ApplicationLoaderImpl) a.a).getClass();
-        if (yi0.e().j) {
-            ((ApplicationLoaderImpl) a.a).getClass();
-            float f = yi0.e().k;
-            this.b.n(true, f);
-            this.c.setText(hi6.a0(null, null, 2131754211, Integer.valueOf((int) (f * 100.0f))));
-            this.a.invalidate();
-        }
+        super.requestLayout();
     }
 }

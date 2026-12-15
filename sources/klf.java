@@ -1,16 +1,37 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class klf {
-    public static /* synthetic */ boolean a(Unsafe unsafe, lrf lrfVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(lrfVar, j, obj, obj2)) {
-            if (unsafe.getObject(lrfVar, j) != obj && unsafe.getObject(lrfVar, j) != obj) {
-                return false;
-            }
+public final class klf extends nuf {
+    private static final klf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+
+    static {
+        klf klfVar = new klf();
+        zzb = klfVar;
+        nuf.e(klf.class, klfVar);
+    }
+
+    @Override // nuf
+    public final Object h(int i, nuf nufVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return true;
+        if (i2 == 2) {
+            return new kwf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", aif.r, "zzf", wle.h});
+        }
+        if (i2 == 3) {
+            return new klf();
+        }
+        if (i2 == 4) {
+            return new noe(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

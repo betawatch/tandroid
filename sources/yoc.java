@@ -1,38 +1,100 @@
 // default package
 
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
+import android.graphics.SurfaceTexture;
+import java.nio.FloatBuffer;
+import java.util.ArrayList;
+import org.telegram.messenger.video.MediaCodecPlayer;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class yoc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoEncodingService b;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class yoc extends TLObject {
+    public static final /* synthetic */ int C = 0;
+    public MediaCodecPlayer B;
+    public int a;
+    public boolean b;
+    public boolean c;
+    public String d;
+    public float e = 1.0f;
+    public long f = 0;
+    public boolean i = true;
+    public float j;
+    public float k;
+    public int l;
+    public int m;
+    public long o;
+    public ln2 r;
+    public FloatBuffer s;
+    public FloatBuffer t;
+    public fn u;
+    public float v;
+    public SurfaceTexture z;
 
-    public /* synthetic */ yoc(VideoEncodingService videoEncodingService, byte b) {
-        this.a = b;
-        this.b = videoEncodingService;
+    public static ArrayList a(gib gibVar) {
+        if (gibVar == null || gibVar.T == null) {
+            return null;
+        }
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < gibVar.T.size(); i++) {
+            gib gibVar2 = (gib) gibVar.T.get(i);
+            yoc yocVar = new yoc();
+            yocVar.e = 1.0f;
+            yocVar.f = 0L;
+            yocVar.i = true;
+            yocVar.b = gibVar2.K;
+            yocVar.c = gibVar2.Y;
+            yocVar.d = gibVar2.L.getAbsolutePath();
+            yocVar.e = gibVar2.P;
+            yocVar.i = gibVar2.U;
+            yocVar.f = gibVar2.X;
+            yocVar.j = gibVar2.V;
+            yocVar.k = gibVar2.W;
+            yocVar.l = gibVar2.k0;
+            yocVar.m = gibVar2.l0;
+            yocVar.o = gibVar2.h0;
+            yocVar.r = (ln2) gibVar.S.e.get(i);
+            arrayList.add(yocVar);
+        }
+        return arrayList;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VideoEncodingService videoEncodingService = this.b;
-        switch (b) {
-            case 0:
-                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
-                videoEncodingService.b();
-                break;
-            default:
-                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
-                yu6 yu6Var = MediaController.y().b0;
-                if (yu6Var == null) {
-                    videoEncodingService.stopSelf();
-                    break;
-                } else {
-                    videoEncodingService.a(yu6Var);
-                    break;
-                }
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.a = readInt32;
+        this.b = (readInt32 & 1) != 0;
+        this.i = (readInt32 & 2) != 0;
+        this.c = (readInt32 & 4) != 0;
+        this.d = inputSerializedData.readString(z);
+        this.e = inputSerializedData.readFloat(z);
+        this.f = inputSerializedData.readInt64(z);
+        this.j = inputSerializedData.readFloat(z);
+        this.k = inputSerializedData.readFloat(z);
+        this.l = inputSerializedData.readInt32(z);
+        this.m = inputSerializedData.readInt32(z);
+        this.o = inputSerializedData.readInt64(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z = this.b;
+        int i = this.a;
+        int i2 = z ? i | 1 : i & (-2);
+        this.a = i2;
+        int i3 = this.i ? i2 | 2 : i2 & (-3);
+        this.a = i3;
+        int i4 = this.c ? i3 | 4 : i3 & (-5);
+        this.a = i4;
+        outputSerializedData.writeInt32(i4);
+        outputSerializedData.writeString(this.d);
+        outputSerializedData.writeFloat(this.e);
+        outputSerializedData.writeInt64(this.f);
+        outputSerializedData.writeFloat(this.j);
+        outputSerializedData.writeFloat(this.k);
+        outputSerializedData.writeInt32(this.l);
+        outputSerializedData.writeInt32(this.m);
+        outputSerializedData.writeInt64(this.o);
     }
 }

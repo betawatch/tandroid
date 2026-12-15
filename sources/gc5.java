@@ -1,419 +1,337 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.ViewParent;
-import android.view.animation.DecelerateInterpolator;
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class gc5 implements tg9 {
+public final class gc5 {
     public final x20 a;
-    public final fc5 b;
-    public final float c;
-    public float h;
+    public final ckd b;
+    public final hc5 d;
+    public int f;
+    public int g;
+    public boolean h;
     public float i;
-    public int l;
-    public int m;
+    public int j;
+    public ValueAnimator k;
+    public jg9 n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public Object t;
     public byte e = 0;
-    public int f = -1;
-    public int g = -1;
-    public final long[] j = new long[6];
-    public final float[] k = new float[6];
-    public final float d = bm.M(48.0f);
+    public final float[] l = new float[2];
+    public final int[] m = new int[2];
+    public int s = TLObject.FLAG_31;
+    public final int[] u = new int[2];
+    public final fc5 v = new fc5(this, 0);
+    public final xb5 w = new xb5(this, 1);
+    public final ic5 c = new ic5();
 
-    public gc5(x20 x20Var, fc5 fc5Var) {
+    public gc5(x20 x20Var, ckd ckdVar) {
         this.a = x20Var;
-        this.b = fc5Var;
-        this.c = ViewConfiguration.get(x20Var.getContext()).getScaledTouchSlop();
+        this.b = ckdVar;
+        this.d = new hc5(x20Var, this);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:102:0x00db, code lost:
-    
-        r6 = r6;
-        r17 = r5;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:99:0x00ff, code lost:
-    
-        if (r9 < r4.g) goto L57;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x0107 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:69:0x018d  */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x01b9  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x01da  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x01cc  */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x0121 A[SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r5v34, types: [boolean] */
-    @Override // tg9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
-        byte b;
-        x20 x20Var;
-        float f;
-        float f2;
-        boolean z;
-        int topScrollOffset;
-        ig9 adapter;
-        kf9 fastScroll;
-        boolean z2;
-        int childCount;
-        int i;
-        int topScrollOffset2;
-        int top;
-        int i2;
-        fc5 fc5Var = this.b;
-        akd akdVar = fc5Var.b;
-        hc5 hc5Var = fc5Var.c;
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 1) {
-            if (actionMasked == 2) {
-                byte b2 = this.e;
-                if (b2 == 1 || b2 == 2) {
-                    int findPointerIndex = motionEvent.findPointerIndex(this.f);
-                    int findPointerIndex2 = motionEvent.findPointerIndex(this.g);
-                    if (findPointerIndex < 0 || findPointerIndex2 < 0) {
-                        e();
-                        return;
-                    }
-                    float hypot = (float) Math.hypot(motionEvent.getX(findPointerIndex) - motionEvent.getX(findPointerIndex2), motionEvent.getY(findPointerIndex) - motionEvent.getY(findPointerIndex2));
-                    float x = (motionEvent.getX(findPointerIndex2) + motionEvent.getX(findPointerIndex)) / 2.0f;
-                    float y = (motionEvent.getY(findPointerIndex2) + motionEvent.getY(findPointerIndex)) / 2.0f;
-                    byte b3 = this.e;
-                    float f3 = this.d;
-                    if (b3 != 1) {
-                        float max = Math.max(hypot, f3) / this.i;
-                        d((float) Math.log(max));
-                        if (fc5Var.e == 1) {
-                            hc5Var.n = x;
-                            hc5Var.o = y;
-                            fc5Var.k(true, fc5Var.i * max);
-                            return;
-                        }
-                        return;
-                    }
-                    if (Math.abs(hypot - this.h) > Math.max(this.c, this.h * 0.04f)) {
-                        x20 x20Var2 = fc5Var.a;
-                        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) akdVar.a;
-                        if (fc5Var.e == 0 && akdVar.G2()) {
-                            x20Var2.H0();
-                            akdVar.H2(hc5Var);
-                            if (hc5Var.h <= 0) {
-                                b = 3;
-                                this.e = b;
-                                return;
-                            }
-                            int i3 = chatAttachAlertPhotoLayout.X0;
-                            x20 x20Var3 = chatAttachAlertPhotoLayout.Q;
-                            fc5Var.g = i3;
-                            fc5Var.f = i3;
-                            if (i3 >= 2 && i3 <= 6) {
-                                int childCount2 = x20Var2.getChildCount();
-                                int i4 = 0;
-                                while (true) {
-                                    if (i4 >= childCount2) {
-                                        x20Var = x20Var2;
-                                        f = 0.0f;
-                                        f2 = Float.NaN;
-                                        break;
-                                    }
-                                    f = 0.0f;
-                                    View childAt = x20Var2.getChildAt(i4);
-                                    boolean z3 = ChatAttachAlertPhotoLayout.W1;
-                                    int c1 = chatAttachAlertPhotoLayout.c1(childAt);
-                                    if (c1 == Integer.MIN_VALUE) {
-                                        x20Var = x20Var2;
-                                    } else {
-                                        if (c1 == -1) {
-                                            top = childAt.getTop();
-                                            break;
-                                        }
-                                        if (c1 == -2) {
-                                            top = childAt.getTop() + hc5Var.i;
-                                            break;
-                                        }
-                                        if (c1 >= 0) {
-                                            if (c1 < hc5Var.h) {
-                                                i2 = (hc5Var.g ? 1 : 0) + c1;
-                                                x20Var = x20Var2;
-                                                if (i2 >= 0) {
-                                                    float top2 = childAt.getTop();
-                                                    int i5 = fc5Var.f;
-                                                    f2 = top2 - (hc5Var.l(i5, c1) < 0 ? 0.0f : hc5Var.j(i5) * (r7 / i5));
-                                                }
-                                            }
-                                            x20Var = x20Var2;
-                                            i2 = -1;
-                                            if (i2 >= 0) {
-                                            }
-                                        } else {
-                                            if (c1 <= -3) {
-                                                i2 = (-3) - c1;
-                                                x20Var = x20Var2;
-                                            }
-                                            x20Var = x20Var2;
-                                            i2 = -1;
-                                            if (i2 >= 0) {
-                                            }
-                                        }
-                                    }
-                                    i4++;
-                                    x20Var2 = x20Var;
-                                }
-                                if (!Float.isNaN(f2)) {
-                                    eh9 M = x20Var3.M(0);
-                                    if (M != null) {
-                                        int top3 = M.a.getTop();
-                                        topScrollOffset2 = chatAttachAlertPhotoLayout.getTopScrollOffset();
-                                        if (top3 > topScrollOffset2) {
-                                            z = true;
-                                            topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
-                                            float max2 = Math.max(topScrollOffset + chatAttachAlertPhotoLayout.a1.c.i, f2);
-                                            float height = x20Var.getHeight();
-                                            hc5Var.k = z;
-                                            hc5Var.l = max2;
-                                            hc5Var.m = height;
-                                            hc5Var.n = x;
-                                            hc5Var.o = y;
-                                            hc5Var.p = fc5Var.f;
-                                            hc5Var.q = f2;
-                                            hc5Var.r = -1;
-                                            hc5Var.m(hc5Var.a[r1]);
-                                            fc5Var.i = hc5Var.w;
-                                            fc5Var.h = false;
-                                            fc5Var.e = (byte) 1;
-                                            fc5Var.i();
-                                            adapter = x20Var.getAdapter();
-                                            fc5Var.n = adapter;
-                                            if (adapter != null) {
-                                                adapter.B(fc5Var.v);
-                                            }
-                                            fc5Var.h();
-                                            chatAttachAlertPhotoLayout.Q.O0(true);
-                                            b32 b32Var = chatAttachAlertPhotoLayout.d;
-                                            chatAttachAlertPhotoLayout.Z0 = (!b32Var.m() || b32Var.o()) ? 4 : 3;
-                                            fastScroll = x20Var3.getFastScroll();
-                                            if (fastScroll.getAlpha() <= f) {
-                                                chatAttachAlertPhotoLayout.g0(f);
-                                                chatAttachAlertPhotoLayout.M1.addListener(new v5(akdVar, fastScroll, (byte) 16));
-                                                z2 = false;
-                                            } else {
-                                                z2 = false;
-                                                fastScroll.setIsVisible(false);
-                                            }
-                                            chatAttachAlertPhotoLayout.h0();
-                                            childCount = x20Var3.getChildCount();
-                                            i = z2;
-                                            while (i < childCount) {
-                                                View childAt2 = x20Var3.getChildAt(i);
-                                                if (childAt2 instanceof tg8) {
-                                                    childAt2.setClipToOutline(z2);
-                                                }
-                                                i++;
-                                                z2 = false;
-                                            }
-                                            x20Var3.invalidate();
-                                            chatAttachAlertPhotoLayout.o();
-                                            x20Var.invalidate();
-                                            this.e = (byte) 2;
-                                            this.i = Math.max(hypot, f3);
-                                            this.l = 0;
-                                            this.m = 0;
-                                            d(0.0f);
-                                            return;
-                                        }
-                                    }
-                                    z = false;
-                                    topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
-                                    float max22 = Math.max(topScrollOffset + chatAttachAlertPhotoLayout.a1.c.i, f2);
-                                    float height2 = x20Var.getHeight();
-                                    hc5Var.k = z;
-                                    hc5Var.l = max22;
-                                    hc5Var.m = height2;
-                                    hc5Var.n = x;
-                                    hc5Var.o = y;
-                                    hc5Var.p = fc5Var.f;
-                                    hc5Var.q = f2;
-                                    hc5Var.r = -1;
-                                    hc5Var.m(hc5Var.a[r1]);
-                                    fc5Var.i = hc5Var.w;
-                                    fc5Var.h = false;
-                                    fc5Var.e = (byte) 1;
-                                    fc5Var.i();
-                                    adapter = x20Var.getAdapter();
-                                    fc5Var.n = adapter;
-                                    if (adapter != null) {
-                                    }
-                                    fc5Var.h();
-                                    chatAttachAlertPhotoLayout.Q.O0(true);
-                                    b32 b32Var2 = chatAttachAlertPhotoLayout.d;
-                                    chatAttachAlertPhotoLayout.Z0 = (!b32Var2.m() || b32Var2.o()) ? 4 : 3;
-                                    fastScroll = x20Var3.getFastScroll();
-                                    if (fastScroll.getAlpha() <= f) {
-                                    }
-                                    chatAttachAlertPhotoLayout.h0();
-                                    childCount = x20Var3.getChildCount();
-                                    i = z2;
-                                    while (i < childCount) {
-                                    }
-                                    x20Var3.invalidate();
-                                    chatAttachAlertPhotoLayout.o();
-                                    x20Var.invalidate();
-                                    this.e = (byte) 2;
-                                    this.i = Math.max(hypot, f3);
-                                    this.l = 0;
-                                    this.m = 0;
-                                    d(0.0f);
-                                    return;
-                                }
-                            }
-                        }
-                        b = 3;
-                        this.e = b;
-                        return;
-                    }
-                    return;
-                }
-                return;
-            }
-            if (actionMasked != 3) {
-                if (actionMasked == 6) {
-                    int pointerId = motionEvent.getPointerId(motionEvent.getActionIndex());
-                    if (pointerId == this.f || pointerId == this.g) {
-                        e();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            }
-        }
-        e();
-        if (fc5Var.e == 0) {
-            ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout2 = (ChatAttachAlertPhotoLayout) akdVar.a;
-            boolean z4 = ChatAttachAlertPhotoLayout.W1;
-            chatAttachAlertPhotoLayout2.U0();
+    public final void a(float f, float f2, int i, int i2) {
+        this.r = true;
+        try {
+            this.b.F2(f, f2, i, i2);
+        } finally {
+            this.r = false;
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x007e, code lost:
-    
-        if (r8 != 3) goto L27;
-     */
-    @Override // tg9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
-        fc5 fc5Var = this.b;
-        akd akdVar = fc5Var.b;
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.e = (byte) 0;
-            byte b = fc5Var.e;
-            if (b == 2 || b == 1) {
-                fc5Var.e();
-            }
-            this.e = (byte) 3;
-            return true;
-        }
-        if (actionMasked == 1 || actionMasked == 3) {
-            this.e = (byte) 0;
-            return false;
-        }
-        if (actionMasked == 5 && this.e == 0 && motionEvent.getPointerCount() == 2) {
-            motionEvent.getX(0);
-            motionEvent.getX(1);
-            motionEvent.getY(0);
-            motionEvent.getY(1);
-            if (fc5Var.e == 0 && akdVar.G2()) {
-                this.f = motionEvent.getPointerId(0);
-                this.g = motionEvent.getPointerId(1);
-                this.h = (float) Math.hypot(motionEvent.getX(0) - motionEvent.getX(1), motionEvent.getY(0) - motionEvent.getY(1));
-                this.e = (byte) 1;
-                ViewParent parent = this.a.getParent();
-                if (parent != null) {
-                    parent.requestDisallowInterceptTouchEvent(true);
-                }
-                ((ChatAttachAlertPhotoLayout) akdVar.a).Q.O0(true);
-                return true;
+    public final void b() {
+        if (this.e != 0) {
+            e();
+            if (this.e == 3) {
+                this.e = (byte) 0;
+                this.h = false;
+                i();
+                int i = this.j;
+                this.b.L2(i, i != this.f);
             }
         }
-        return false;
     }
 
-    public final void d(float f) {
-        this.j[this.m] = System.nanoTime();
-        int i = this.m;
-        this.k[i] = f;
-        this.m = (i + 1) % 6;
-        this.l = Math.min(6, this.l + 1);
+    public final void c() {
+        ic5 ic5Var = this.c;
+        float f = ic5Var.z;
+        int i = ic5Var.r;
+        if (f > 0.0f) {
+            i++;
+        }
+        if (i > this.g) {
+            this.g = i;
+            g();
+            return;
+        }
+        if (this.h) {
+            return;
+        }
+        x20 x20Var = this.a;
+        float height = x20Var.getHeight();
+        int[] iArr = this.m;
+        if (ic5Var.f(height, iArr)) {
+            int childCount = x20Var.getChildCount();
+            int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+            int i3 = TLObject.FLAG_31;
+            for (int i4 = 0; i4 < childCount; i4++) {
+                View childAt = x20Var.getChildAt(i4);
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.b.a;
+                boolean z = ChatAttachAlertPhotoLayout.W1;
+                int c1 = chatAttachAlertPhotoLayout.c1(childAt);
+                if (c1 >= 0) {
+                    i2 = Math.min(i2, c1);
+                    i3 = Math.max(i3, c1);
+                }
+            }
+            if (i2 > iArr[0] || i3 < iArr[1]) {
+                g();
+            }
+        }
+    }
+
+    public final void d() {
+        int i = this.j;
+        ic5 ic5Var = this.c;
+        k(false, ic5Var.a[i]);
+        this.e = (byte) 3;
+        this.g = this.j;
+        int i2 = ic5Var.c(0) == this.j ? 0 : 1;
+        float a = ic5Var.a(i2);
+        x20 x20Var = this.a;
+        float height = x20Var.getHeight();
+        int[] iArr = this.m;
+        if (ic5Var.f(height, iArr)) {
+            int i3 = iArr[0];
+            float[] fArr = this.l;
+            ic5Var.k(i2, i3, fArr);
+            a(a, fArr[1], this.j, i3);
+        } else {
+            a(a, 0.0f, this.j, TLObject.FLAG_31);
+        }
+        x20Var.invalidate();
     }
 
     public final void e() {
         byte b = this.e;
         if (b == 1) {
-            this.e = (byte) 3;
-            return;
+            hc5 hc5Var = this.d;
+            if (hc5Var.e == 2) {
+                hc5Var.e = (byte) 3;
+                hc5Var.g = -1;
+                hc5Var.f = -1;
+            }
+            ic5 ic5Var = this.c;
+            this.j = ic5Var.h(ic5Var.w);
+            this.e = (byte) 2;
+            b = 2;
         }
         if (b == 2) {
-            this.e = (byte) 3;
-            this.g = -1;
-            this.f = -1;
-            float f = 0.0f;
-            if (this.l >= 2) {
-                int i = (this.m + 5) % 6;
-                long[] jArr = this.j;
-                long j = jArr[i];
-                int i2 = i;
-                int i3 = 1;
-                while (i3 < this.l) {
-                    int i4 = ((i - i3) + 6) % 6;
-                    if (j - jArr[i4] > 100000000) {
-                        break;
-                    }
-                    i3++;
-                    i2 = i4;
-                }
-                long j2 = j - jArr[i2];
-                if (j2 >= 8000000 && System.nanoTime() - j <= 100000000) {
-                    float[] fArr = this.k;
-                    f = (fArr[i] - fArr[i2]) / (j2 / 1.0E9f);
-                }
+            ValueAnimator valueAnimator = this.k;
+            if (valueAnimator != null) {
+                this.k = null;
+                valueAnimator.cancel();
             }
-            fc5 fc5Var = this.b;
-            hc5 hc5Var = fc5Var.c;
-            if (fc5Var.e != 1) {
-                return;
-            }
-            int h = hc5Var.h((float) (Math.exp(Math.max(-0.4f, Math.min(0.4f, f * 0.12f))) * hc5Var.w));
-            fc5Var.e = (byte) 2;
-            fc5Var.j = h;
-            float f2 = hc5Var.w;
-            float f3 = hc5Var.a[h];
-            float log = (float) Math.log(f2);
-            float log2 = (float) Math.log(f3);
-            float abs = Math.abs(log2 - log);
-            if (abs < 0.002f) {
-                fc5Var.d();
-                return;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            fc5Var.k = ofFloat;
-            ofFloat.setDuration((long) Math.min(280.0f, (abs * 300.0f) + 160.0f));
-            fc5Var.k.setInterpolator(new DecelerateInterpolator(1.5f));
-            fc5Var.k.addUpdateListener(new nz1(fc5Var, log, log2, (byte) 5));
-            fc5Var.k.addListener(new px4(fc5Var, (byte) 4));
-            fc5Var.k.start();
+            d();
         }
     }
 
-    @Override // tg9
-    public final void c(boolean z) {
+    public final void f() {
+        if (this.r || this.e == 0) {
+            return;
+        }
+        this.o = true;
+        boolean z = this.p;
+        x20 x20Var = this.a;
+        if (!z) {
+            this.p = true;
+            x20Var.postOnAnimation(this.w);
+        }
+        x20Var.invalidate();
+    }
+
+    public final void g() {
+        this.h = true;
+        float height = this.a.getHeight();
+        ic5 ic5Var = this.c;
+        int[] iArr = this.m;
+        if (!ic5Var.f(height, iArr)) {
+            a(ic5.g(ic5Var.a(0), ic5Var.a(1), ic5Var.z), 0.0f, this.g, TLObject.FLAG_31);
+            return;
+        }
+        int i = (iArr[0] + iArr[1]) / 2;
+        int i2 = ic5Var.z > 0.0f ? 1 : 0;
+        float[] fArr = this.l;
+        ic5Var.k(i2, i, fArr);
+        a(ic5Var.a(i2), fArr[1], this.g, i);
+    }
+
+    /* JADX WARN: Type inference failed for: r6v16, types: [boolean] */
+    public final void h() {
+        if (this.o) {
+            return;
+        }
+        ic5 ic5Var = this.c;
+        int i = ic5Var.r;
+        int i2 = TLObject.FLAG_31;
+        if (i >= 0) {
+            int i3 = ic5Var.z < 0.5f ? 0 : 1;
+            int c = ic5Var.c(i3);
+            int i4 = ic5Var.i(c, (Math.max(0, (int) Math.floor((ic5Var.o - ic5Var.a(i3)) / ic5Var.y)) * c) + Math.max(0, Math.min(c - 1, ((int) Math.floor((ic5Var.n - ic5Var.A) / ic5Var.y)) - (i3 == 0 ? ic5Var.v : 0))));
+            if (ic5Var.f) {
+                if (i4 == 0) {
+                    i2 = -1;
+                } else {
+                    i4--;
+                }
+            }
+            ?? r6 = ic5Var.g;
+            if (i4 < r6) {
+                i2 = (-3) - i4;
+            } else {
+                int i5 = i4 - (r6 == true ? 1 : 0);
+                if (i5 >= 0 && i5 < ic5Var.h) {
+                    i2 = i5;
+                }
+            }
+        }
+        this.s = i2;
+        Object obj = null;
+        if (i2 >= 0 && i2 >= 0) {
+            ArrayList arrayList = ChatAttachAlertPhotoLayout.X1;
+            int size = arrayList.size();
+            if (i2 < size) {
+                obj = arrayList.get(i2);
+            } else {
+                int i6 = i2 - size;
+                ix4 ix4Var = ((ChatAttachAlertPhotoLayout) this.b.a).r1;
+                if (ix4Var != null) {
+                    Object[] objArr = ix4Var.e;
+                    if (i6 < objArr.length) {
+                        obj = objArr[i6];
+                    }
+                }
+            }
+        }
+        this.t = obj;
+        int i7 = this.s;
+        for (int i8 = 0; i8 <= 1; i8++) {
+            int c2 = ic5Var.c(i8);
+            int l = ic5Var.r < 0 ? -1 : ic5Var.l(c2, i7);
+            this.u[i8] = l < 0 ? -1 : l / c2;
+        }
+    }
+
+    public final void i() {
+        jg9 jg9Var = this.n;
+        if (jg9Var != null) {
+            jg9Var.a.unregisterObserver(this.v);
+            this.n = null;
+        }
+        this.a.removeCallbacks(this.w);
+        this.q = false;
+        this.p = false;
+        this.o = false;
+        this.s = TLObject.FLAG_31;
+        this.t = null;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:36:0x0062, code lost:
+    
+        if (r2 < 0) goto L33;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void j() {
+        if (!this.o || this.e == 0) {
+            return;
+        }
+        this.o = false;
+        ic5 ic5Var = this.c;
+        boolean z = ic5Var.f;
+        boolean z2 = ic5Var.g;
+        int i = ic5Var.i;
+        ckd ckdVar = this.b;
+        ckdVar.H2(ic5Var);
+        if (ic5Var.h <= 0 || ic5Var.f != z || ic5Var.g != z2 || ic5Var.i != i) {
+            this.q = true;
+            return;
+        }
+        int i2 = this.s;
+        if (i2 >= 0) {
+            Object obj = this.t;
+            if (obj != null) {
+                if (obj instanceof lx4) {
+                    ix4 ix4Var = ((ChatAttachAlertPhotoLayout) ckdVar.a).r1;
+                    if (ix4Var != null) {
+                        lx4 lx4Var = (lx4) obj;
+                        lx4[] lx4VarArr = ix4Var.e;
+                        for (int i3 = 0; i3 < lx4VarArr.length; i3++) {
+                            lx4 lx4Var2 = lx4VarArr[i3];
+                            if (lx4Var2 == lx4Var || lx4Var2.d(lx4Var)) {
+                                i2 = ChatAttachAlertPhotoLayout.X1.size() + i3;
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    i2 = ChatAttachAlertPhotoLayout.X1.indexOf(obj);
+                }
+            }
+            i2 = Integer.MIN_VALUE;
+            if (i2 == Integer.MIN_VALUE) {
+                i2 = Math.min(this.s, ic5Var.h - 1);
+            }
+        }
+        int i4 = ic5Var.r;
+        if (i4 >= 0) {
+            int i5 = i4 + 1;
+            if (!ic5Var.k) {
+                int[] iArr = this.u;
+                int l = (iArr[0] < 0 || iArr[1] < 0) ? -1 : ic5Var.l(i4, i2);
+                if (l >= 0) {
+                    int i6 = (l / i4) - iArr[0];
+                    int l2 = (ic5Var.l(i5, i2) / i5) - iArr[1];
+                    ic5Var.s -= ic5Var.j(i4) * i6;
+                    ic5Var.t -= ic5Var.j(i5) * l2;
+                    ic5Var.u -= i6 - l2;
+                }
+                float b = ic5Var.b(ic5Var.s, i4);
+                float b2 = ic5Var.b(ic5Var.t, i5);
+                if (b != ic5Var.s || b2 != ic5Var.t) {
+                    ic5Var.s = b;
+                    ic5Var.t = b2;
+                    ic5Var.u = Math.round(((b - b2) * 2.0f) / (ic5Var.j(i5) + ic5Var.j(i4)));
+                }
+                ic5Var.q = ic5Var.p == i4 ? ic5Var.s : ic5Var.t;
+            }
+            ic5Var.m(ic5Var.w);
+        }
+        h();
+    }
+
+    public final void k(boolean z, float f) {
+        j();
+        this.c.m(f);
+        h();
+        if (z) {
+            c();
+        }
+        this.a.invalidate();
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.b.a;
+        boolean z2 = ChatAttachAlertPhotoLayout.W1;
+        chatAttachAlertPhotoLayout.X0();
+        chatAttachAlertPhotoLayout.o();
     }
 }

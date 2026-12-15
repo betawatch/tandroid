@@ -4,31 +4,31 @@ import android.content.Context;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class u42 extends wcb {
+public final class u42 extends xcb {
     public final /* synthetic */ byte L = 1;
     public final /* synthetic */ Object M;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u42(z9c z9cVar, Context context, qo4 qo4Var) {
-        super(context, qo4Var, 0, null);
-        this.M = z9cVar;
+    public u42(bac bacVar, Context context, ro4 ro4Var) {
+        super(context, ro4Var, 0, null);
+        this.M = bacVar;
     }
 
-    @Override // wcb
+    @Override // xcb
     public final void e(boolean z, boolean z2) {
         switch (this.L) {
             case 2:
                 super.e(z, z2);
-                z9c z9cVar = (z9c) this.M;
-                d8c d8cVar = z9cVar.n;
+                bac bacVar = (bac) this.M;
+                f8c f8cVar = bacVar.n;
                 if (!z2) {
-                    ((TextView) d8cVar.d).animate().cancel();
-                    ((TextView) z9cVar.n.d).setAlpha(z ? 0.0f : 1.0f);
+                    ((TextView) f8cVar.d).animate().cancel();
+                    ((TextView) bacVar.n.d).setAlpha(z ? 0.0f : 1.0f);
                     break;
                 } else {
-                    ((TextView) d8cVar.d).animate().alpha(z ? 0.0f : 1.0f).start();
+                    ((TextView) f8cVar.d).animate().alpha(z ? 0.0f : 1.0f).start();
                     break;
                 }
             default:
@@ -51,8 +51,8 @@ public final class u42 extends wcb {
     public final void onMeasure(int i, int i2) {
         switch (this.L) {
             case 1:
-                xca xcaVar = ((tca) this.M).d;
-                super.onMeasure(i, ct8.f(xcaVar.e, xcaVar.n - xcaVar.r.getPaddingTop(), TLObject.FLAG_30));
+                yca ycaVar = ((uca) this.M).d;
+                super.onMeasure(i, dt8.f(ycaVar.e, ycaVar.n - ycaVar.r.getPaddingTop(), TLObject.FLAG_30));
                 break;
             default:
                 super.onMeasure(i, i2);
@@ -73,14 +73,14 @@ public final class u42 extends wcb {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u42(int i, s83 s83Var, tca tcaVar, Context context) {
+    public u42(int i, s83 s83Var, uca ucaVar, Context context) {
         super(context, null, i, s83Var);
-        this.M = tcaVar;
+        this.M = ucaVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u42(h52 h52Var, Context context, qo4 qo4Var, yxb yxbVar) {
-        super(context, qo4Var, 1, yxbVar);
+    public u42(h52 h52Var, Context context, ro4 ro4Var, ayb aybVar) {
+        super(context, ro4Var, 1, aybVar);
         this.M = h52Var;
     }
 }

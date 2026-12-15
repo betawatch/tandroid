@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class fj2 extends ce9 {
+public final class fj2 extends de9 {
     public static final fj2 c;
 
     static {
         fj2 fj2Var = new fj2();
         c = fj2Var;
-        fj2Var.setStackTrace(ce9.b);
+        fj2Var.setStackTrace(de9.b);
     }
 }

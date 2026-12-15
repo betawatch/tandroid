@@ -1,125 +1,88 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.Timer;
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class py5 extends cg9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public Timer f;
-    public boolean h;
-    public final /* synthetic */ sy5 n;
+public final /* synthetic */ class py5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z03 b;
+    public final /* synthetic */ String c;
 
-    public py5(sy5 sy5Var, Context context) {
-        this.n = sy5Var;
-        this.c = context;
+    public /* synthetic */ py5(z03 z03Var, String str, byte b) {
+        this.a = b;
+        this.b = z03Var;
+        this.c = str;
     }
 
-    @Override // ig9
-    public final void A(eh9 eh9Var) {
-        View view = eh9Var.a;
-        if (view instanceof xz5) {
-            ((xz5) view).a.getImageReceiver().c();
-        }
-    }
-
-    @Override // cg9
-    public final boolean D(eh9 eh9Var) {
-        return eh9Var.f != 2;
-    }
-
-    public final void E(String str) {
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r5v0 */
+    /* JADX WARN: Type inference failed for: r5v1, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r5v2 */
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = 1;
-        try {
-            Timer timer = this.f;
-            if (timer != null) {
-                timer.cancel();
-            }
-        } catch (Exception e) {
-            bg4.g(e, true);
+        switch (this.a) {
+            case 0:
+                Utilities.g.b(new py5(this.b, this.c, b));
+                break;
+            default:
+                z03 z03Var = this.b;
+                String str = this.c;
+                qy5 qy5Var = (qy5) z03Var.c;
+                String lowerCase = str.trim().toLowerCase();
+                if (!lowerCase.isEmpty()) {
+                    ?? r5 = 0;
+                    String S0 = ii6.D0().S0(lowerCase, true, false);
+                    if (lowerCase.equals(S0) || S0.isEmpty()) {
+                        S0 = null;
+                    }
+                    int i = (S0 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i];
+                    strArr[0] = lowerCase;
+                    if (S0 != null) {
+                        strArr[1] = S0;
+                    }
+                    ArrayList arrayList = new ArrayList();
+                    ArrayList arrayList2 = new ArrayList();
+                    int i2 = 0;
+                    while (i2 < qy5Var.n.w.size()) {
+                        yx2 yx2Var = (yx2) qy5Var.n.w.get(i2);
+                        String lowerCase2 = by2.m(r5, yx2Var.i, yx2Var.j).toLowerCase();
+                        String S02 = ii6.D0().S0(lowerCase2, true, r5);
+                        if (lowerCase2.equals(S02)) {
+                            S02 = null;
+                        }
+                        int i3 = r5;
+                        int i4 = i3;
+                        while (true) {
+                            if (i3 < i) {
+                                String str2 = strArr[i3];
+                                if (lowerCase2.startsWith(str2) || qs9.s(" ", str2, lowerCase2) || (S02 != null && (S02.startsWith(str2) || qs9.s(" ", str2, S02)))) {
+                                    i4 = 1;
+                                }
+                                if (i4 != 0) {
+                                    arrayList2.add(bm.s0(yx2Var.i, yx2Var.j, str2));
+                                    arrayList.add(yx2Var);
+                                } else {
+                                    i3++;
+                                }
+                            }
+                        }
+                        i2++;
+                        r5 = 0;
+                    }
+                    bm.f3(new pj4(qy5Var, arrayList, arrayList2, (byte) 26));
+                    break;
+                } else {
+                    ArrayList arrayList3 = new ArrayList();
+                    ArrayList arrayList4 = new ArrayList();
+                    qy5Var.getClass();
+                    bm.f3(new pj4(qy5Var, arrayList3, arrayList4, (byte) 26));
+                    break;
+                }
+                break;
         }
-        if (str == null) {
-            this.d.clear();
-            this.e.clear();
-            f();
-        } else {
-            Timer timer2 = new Timer();
-            this.f = timer2;
-            timer2.schedule(new z03(this, str, b), 200L, 300L);
-        }
-    }
-
-    @Override // ig9
-    public final int b() {
-        return this.h ? this.d.size() : this.n.w.size() + 2;
-    }
-
-    @Override // ig9
-    public final int d(int i) {
-        if (this.h) {
-            return 0;
-        }
-        if (i == 0) {
-            return 1;
-        }
-        return i == 1 ? 2 : 0;
-    }
-
-    @Override // ig9
-    public final void f() {
-        super.f();
-        sy5 sy5Var = this.n;
-        py5 py5Var = sy5Var.s;
-        if (py5Var == null || sy5Var.y) {
-            return;
-        }
-        sy5Var.r.setVisibility(py5Var.b() == 2 ? 0 : 4);
-    }
-
-    @Override // ig9
-    public final void t(eh9 eh9Var, int i) {
-        yx2 yx2Var;
-        CharSequence charSequence;
-        if (eh9Var.f == 0) {
-            xz5 xz5Var = (xz5) eh9Var.a;
-            boolean z = this.h;
-            sy5 sy5Var = this.n;
-            if (z) {
-                yx2Var = (yx2) this.d.get(i);
-                charSequence = (CharSequence) this.e.get(i);
-            } else {
-                yx2Var = (yx2) sy5Var.w.get(i - 2);
-                charSequence = null;
-            }
-            xz5Var.a(yx2Var, charSequence);
-            boolean containsKey = sy5Var.E.containsKey(yx2Var.b);
-            yi2 yi2Var = xz5Var.e;
-            if (yi2Var != null) {
-                yi2Var.a(containsKey, false);
-            }
-        }
-    }
-
-    @Override // ig9
-    public final eh9 x(ViewGroup viewGroup, int i) {
-        View view;
-        Context context = this.c;
-        if (i == 1) {
-            wub wubVar = new wub(context);
-            int i2 = cyb.A6;
-            wubVar.g(i2, i2);
-            wubVar.u(hi6.M0(2131745061, null), "", false, R.drawable.msg_shareout, false);
-            view = wubVar;
-        } else {
-            view = i == 2 ? new zla(context, (ps9) null) : new xz5(context, true);
-        }
-        return new nf9(view);
     }
 }

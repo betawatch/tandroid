@@ -3,14 +3,14 @@
 import android.os.Parcel;
 import android.os.RemoteException;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class hk2 {
-    public final ybf a;
+    public final acf a;
 
-    public hk2(ybf ybfVar) {
-        j7f.h(ybfVar);
-        this.a = ybfVar;
+    public hk2(acf acfVar) {
+        l7f.h(acfVar);
+        this.a = acfVar;
     }
 
     public final boolean equals(Object obj) {
@@ -18,30 +18,30 @@ public final class hk2 {
             return false;
         }
         try {
-            ybf ybfVar = this.a;
-            ybf ybfVar2 = ((hk2) obj).a;
-            e2f e2fVar = (e2f) ybfVar;
-            Parcel R = e2fVar.R();
-            jwd.c(R, ybfVar2);
-            Parcel Q = e2fVar.Q(R, 17);
+            acf acfVar = this.a;
+            acf acfVar2 = ((hk2) obj).a;
+            g2f g2fVar = (g2f) acfVar;
+            Parcel R = g2fVar.R();
+            lwd.c(R, acfVar2);
+            Parcel Q = g2fVar.Q(R, 17);
             boolean z = Q.readInt() != 0;
             Q.recycle();
             return z;
         } catch (RemoteException e) {
-            xad.g(e);
+            zad.g(e);
             return false;
         }
     }
 
     public final int hashCode() {
         try {
-            e2f e2fVar = (e2f) this.a;
-            Parcel Q = e2fVar.Q(e2fVar.R(), 18);
+            g2f g2fVar = (g2f) this.a;
+            Parcel Q = g2fVar.Q(g2fVar.R(), 18);
             int readInt = Q.readInt();
             Q.recycle();
             return readInt;
         } catch (RemoteException e) {
-            xad.g(e);
+            zad.g(e);
             return 0;
         }
     }

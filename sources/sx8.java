@@ -1,116 +1,112 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
 public final class sx8 {
-    public byte a;
-    public final e61 b;
-    public final gn e;
-    public Drawable i;
-    public Drawable j;
-    public db9 k;
-    public tub l;
-    public nh6 r;
-    public boolean s;
-    public boolean t;
-    public int u;
-    public long w;
-    public short x;
-    public final /* synthetic */ vx8 y;
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public final RectF f = new RectF();
-    public final RectF g = new RectF();
-    public final Rect h = new Rect();
-    public float m = 1.0f;
-    public boolean n = false;
-    public boolean o = false;
-    public boolean p = false;
-    public final float q = 1.0f;
-    public short v = 0;
+    public final String a;
+    public final JSONObject b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final ArrayList h;
+    public final ArrayList i;
 
-    public sx8(vx8 vx8Var, tx8 tx8Var) {
-        this.y = vx8Var;
-        this.b = new e61(vx8Var);
-        this.e = new gn(vx8Var, 0L, 250L, f73.f);
-        d(0, tx8Var.b, tx8Var.c);
-        c(hi6.M0(tx8Var.a, null));
-    }
-
-    public final void a() {
-        float e = this.e.e(false, 1.0f);
-        if (e == 1.0f) {
-            this.n = false;
-            if (this.o) {
-                this.p = true;
-                return;
+    public sx8(String str) {
+        this.a = str;
+        JSONObject jSONObject = new JSONObject(str);
+        this.b = jSONObject;
+        String optString = jSONObject.optString("productId");
+        this.c = optString;
+        String optString2 = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
+        this.d = optString2;
+        if (TextUtils.isEmpty(optString)) {
+            hi6.j("Product id cannot be empty.");
+            throw null;
+        }
+        if (TextUtils.isEmpty(optString2)) {
+            hi6.j("Product type cannot be empty.");
+            throw null;
+        }
+        this.e = jSONObject.optString("title");
+        jSONObject.optString("name");
+        jSONObject.optString("description");
+        jSONObject.optString("packageDisplayName");
+        jSONObject.optString("iconUrl");
+        this.f = jSONObject.optString("skuDetailsToken");
+        this.g = jSONObject.optString("serializedDocid");
+        JSONArray optJSONArray = jSONObject.optJSONArray("subscriptionOfferDetails");
+        if (optJSONArray != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i = 0; i < optJSONArray.length(); i++) {
+                arrayList.add(new rx8(optJSONArray.getJSONObject(i)));
             }
+            this.h = arrayList;
+        } else {
+            this.h = (optString2.equals("subs") || optString2.equals("play_pass_subs")) ? new ArrayList() : null;
+        }
+        JSONObject optJSONObject = this.b.optJSONObject("oneTimePurchaseOfferDetails");
+        JSONArray optJSONArray2 = this.b.optJSONArray("oneTimePurchaseOfferDetailsList");
+        ArrayList arrayList2 = new ArrayList();
+        if (optJSONArray2 != null) {
+            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
+                arrayList2.add(new px8(optJSONArray2.getJSONObject(i2)));
+            }
+            this.i = arrayList2;
             return;
         }
-        RectF rectF = this.g;
-        float f = rectF.left;
-        RectF rectF2 = this.f;
-        float U1 = bm.U1(f, rectF2.left, e);
-        RectF rectF3 = this.d;
-        rectF3.left = U1;
-        rectF3.right = bm.U1(rectF.right, rectF2.right, e);
-    }
-
-    public final float b() {
-        boolean z = this.o;
-        gn gnVar = this.e;
-        if (z) {
-            return 1.0f - gnVar.e(false, 1.0f);
-        }
-        if (this.n) {
-            return gnVar.e(false, 1.0f);
-        }
-        return 1.0f;
-    }
-
-    public final void c(String str) {
-        tub tubVar = new tub(str, 11.0f, bm.o());
-        tubVar.l(3);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        tubVar.a();
-        this.l = tubVar;
-    }
-
-    public final void d(int i, int i2, int i3) {
-        vx8 vx8Var = this.y;
-        if (i != 0) {
-            db9 db9Var = new db9(i, bm.M(56.0f), bm.M(56.0f), false, null);
-            db9Var.N(vx8Var);
-            db9Var.start();
-            this.k = db9Var;
+        if (optJSONObject == null) {
+            this.i = null;
         } else {
-            this.k = null;
-        }
-        this.i = i2 != 0 ? vx8Var.getResources().getDrawable(i2).mutate() : null;
-        this.j = i3 != 0 ? vx8Var.getResources().getDrawable(i3).mutate() : null;
-        db9 db9Var2 = this.k;
-        Rect rect = this.h;
-        if (db9Var2 != null) {
-            db9Var2.setBounds(rect);
-        }
-        Drawable drawable = this.i;
-        if (drawable != null) {
-            drawable.setBounds(rect);
-        }
-        Drawable drawable2 = this.j;
-        if (drawable2 != null) {
-            drawable2.setBounds(rect);
+            arrayList2.add(new px8(optJSONObject));
+            this.i = arrayList2;
         }
     }
 
-    public sx8(vx8 vx8Var) {
-        this.y = vx8Var;
-        this.b = new e61(vx8Var);
-        this.e = new gn(vx8Var, 0L, 250L, f73.f);
+    public final px8 a() {
+        ArrayList arrayList = this.i;
+        if (arrayList == null || arrayList.isEmpty()) {
+            return null;
+        }
+        return (px8) arrayList.get(0);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof sx8) {
+            return TextUtils.equals(this.a, ((sx8) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        String obj = this.b.toString();
+        String valueOf = String.valueOf(this.h);
+        StringBuilder sb = new StringBuilder("ProductDetails{jsonString='");
+        e37.u(sb, this.a, "', parsedJson=", obj, ", productId='");
+        sb.append(this.c);
+        sb.append("', productType='");
+        sb.append(this.d);
+        sb.append("', title='");
+        sb.append(this.e);
+        sb.append("', productDetailsToken='");
+        sb.append(this.f);
+        sb.append("', subscriptionOfferDetails=");
+        sb.append(valueOf);
+        sb.append("}");
+        return sb.toString();
     }
 }

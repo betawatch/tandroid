@@ -2,15 +2,15 @@ package androidx.car.app.model;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class PlaceListMapTemplate implements oub {
+public final class PlaceListMapTemplate implements qub {
     private final ActionStrip mActionStrip;
     private final Place mAnchor;
     private final Action mHeaderAction;
     private final boolean mIsLoading;
     private final ItemList mItemList;
-    private final i08 mOnContentRefreshDelegate;
+    private final j08 mOnContentRefreshDelegate;
     private final boolean mShowCurrentLocation;
     private final CarText mTitle;
 
@@ -57,7 +57,7 @@ public final class PlaceListMapTemplate implements oub {
         return this.mItemList;
     }
 
-    public i08 getOnContentRefreshDelegate() {
+    public j08 getOnContentRefreshDelegate() {
         return this.mOnContentRefreshDelegate;
     }
 
@@ -81,7 +81,7 @@ public final class PlaceListMapTemplate implements oub {
         return "PlaceListMapTemplate";
     }
 
-    public PlaceListMapTemplate(tn8 tn8Var) {
+    public PlaceListMapTemplate(un8 un8Var) {
         throw null;
     }
 }

@@ -1,102 +1,405 @@
 // default package
 
+import android.content.SharedPreferences;
+import android.util.SparseIntArray;
 import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.NotificationsSettingsActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ee7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lj7 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ ov7 b;
+    public final /* synthetic */ Cloneable c;
+    public final /* synthetic */ Cloneable d;
+    public final /* synthetic */ Cloneable e;
+    public final /* synthetic */ Cloneable f;
+    public final /* synthetic */ Cloneable h;
+    public final /* synthetic */ Cloneable n;
+    public final /* synthetic */ Cloneable r;
+    public final /* synthetic */ Object s;
+    public final /* synthetic */ Cloneable w;
 
-    public /* synthetic */ ee7(lj7 lj7Var, long j, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = lj7Var;
-        this.d = j;
+    public /* synthetic */ ee7(NotificationsSettingsActivity notificationsSettingsActivity, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5, ArrayList arrayList6, ArrayList arrayList7, ArrayList arrayList8, sx2 sx2Var) {
+        this.a = (byte) 2;
+        this.b = notificationsSettingsActivity;
         this.c = arrayList;
+        this.d = arrayList2;
+        this.w = arrayList3;
+        this.e = arrayList4;
+        this.f = arrayList5;
+        this.h = arrayList6;
+        this.n = arrayList7;
+        this.r = arrayList8;
+        this.s = sx2Var;
     }
 
+    /* JADX WARN: Code restructure failed: missing block: B:110:0x036e, code lost:
+    
+        if (bf2.T(r0.M0(java.lang.Long.valueOf(r5))) == false) goto L143;
+     */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
+        int i;
+        LongSparseIntArray longSparseIntArray;
+        LongSparseIntArray longSparseIntArray2;
+        int i2;
+        int i3;
+        ArrayList arrayList;
+        int i4;
+        ArrayList arrayList2;
+        int i5;
+        long j;
+        char c;
+        int i6;
+        long j2;
+        int i7;
+        ArrayList arrayList3;
+        int i8;
+        ArrayList arrayList4;
         byte b = this.a;
-        long j = this.d;
-        ArrayList arrayList = this.c;
-        lj7 lj7Var = this.b;
+        Object obj = this.s;
+        Cloneable cloneable = this.r;
+        Cloneable cloneable2 = this.n;
+        Cloneable cloneable3 = this.h;
+        Cloneable cloneable4 = this.f;
+        Cloneable cloneable5 = this.e;
+        Cloneable cloneable6 = this.w;
+        Cloneable cloneable7 = this.d;
+        Cloneable cloneable8 = this.c;
+        ov7 ov7Var = this.b;
         switch (b) {
             case 0:
-                zl7 messagesStorage = lj7Var.getMessagesStorage();
-                long j2 = this.d;
-                ArrayList arrayList2 = this.c;
-                lj7Var.getMessagesStorage().W1(j2, -j2, arrayList2, messagesStorage.S0(j2, arrayList2, false, true, 0, 0));
+                bm.f3(new ee7((mj7) ov7Var, (LongSparseIntArray) cloneable8, (LongSparseIntArray) cloneable7, (SparseIntArray) cloneable5, (uo6) cloneable4, (uo6) cloneable3, (uo6) cloneable2, (uo6) cloneable, (uo6) obj, (LongSparseIntArray) cloneable6, (byte) 1));
                 break;
             case 1:
-                lj7Var.getNotificationCenter().k(7, arrayList, Long.valueOf(j), Boolean.FALSE);
-                if (j == 0) {
-                    int size = arrayList.size();
-                    for (int i = 0; i < size; i++) {
-                        ab7 ab7Var = (ab7) lj7Var.X.get(((Integer) arrayList.get(i)).intValue());
-                        if (ab7Var != null) {
-                            ab7Var.Z = true;
-                        }
-                    }
-                    break;
+                mj7 mj7Var = (mj7) ov7Var;
+                LongSparseIntArray longSparseIntArray3 = (LongSparseIntArray) cloneable8;
+                LongSparseIntArray longSparseIntArray4 = (LongSparseIntArray) cloneable7;
+                SparseIntArray sparseIntArray = (SparseIntArray) cloneable5;
+                uo6 uo6Var = (uo6) cloneable4;
+                uo6 uo6Var2 = (uo6) cloneable3;
+                uo6 uo6Var3 = (uo6) cloneable2;
+                uo6 uo6Var4 = (uo6) cloneable;
+                uo6 uo6Var5 = (uo6) obj;
+                LongSparseIntArray longSparseIntArray5 = (LongSparseIntArray) cloneable6;
+                uo6 uo6Var6 = mj7Var.T;
+                uo6 uo6Var7 = mj7Var.U;
+                if (longSparseIntArray3 == null && longSparseIntArray4 == null) {
+                    longSparseIntArray = longSparseIntArray5;
+                    i = 0;
+                    i2 = 0;
                 } else {
-                    ArrayList arrayList3 = (ArrayList) lj7Var.U.f(-j);
-                    if (arrayList3 != null) {
-                        for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-                            ab7 ab7Var2 = (ab7) arrayList3.get(i2);
-                            int size2 = arrayList.size();
-                            int i3 = 0;
-                            while (true) {
-                                if (i3 >= size2) {
-                                    break;
-                                } else if (ab7Var2.f1() == ((Integer) arrayList.get(i3)).intValue()) {
-                                    ab7Var2.Z = true;
-                                } else {
-                                    i3++;
+                    i = 0;
+                    mj7Var.getNotificationCenter().k(9, longSparseIntArray3, longSparseIntArray4);
+                    if (longSparseIntArray3 != null) {
+                        longSparseIntArray = longSparseIntArray5;
+                        mj7Var.getNotificationsController().L(longSparseIntArray3, 0L, 0, 0, false);
+                        SharedPreferences.Editor edit = mj7Var.Z3.edit();
+                        int size = longSparseIntArray3.size();
+                        int i9 = 0;
+                        int i10 = 0;
+                        while (true) {
+                            longSparseIntArray2 = longSparseIntArray4;
+                            if (i9 < size) {
+                                long keyAt = longSparseIntArray3.keyAt(i9);
+                                int i11 = size;
+                                int valueAt = longSparseIntArray3.valueAt(i9);
+                                LongSparseIntArray longSparseIntArray6 = longSparseIntArray3;
+                                TLRPC.Dialog dialog = (TLRPC.Dialog) uo6Var6.f(keyAt);
+                                int i12 = i9;
+                                if (dialog != null && (i4 = dialog.top_message) > 0 && i4 <= valueAt && (arrayList2 = (ArrayList) uo6Var7.f(dialog.id)) != null) {
+                                    for (int i13 = 0; i13 < arrayList2.size(); i13++) {
+                                        bb7 bb7Var = (bb7) arrayList2.get(i13);
+                                        if (bb7Var != null && !bb7Var.P3()) {
+                                            bb7Var.M5();
+                                            i10 = 256;
+                                        }
+                                    }
+                                }
+                                if (keyAt != mj7Var.getUserConfig().e()) {
+                                    edit.remove("diditem" + keyAt);
+                                    edit.remove("diditemo" + keyAt);
+                                }
+                                i9 = i12 + 1;
+                                longSparseIntArray4 = longSparseIntArray2;
+                                size = i11;
+                                longSparseIntArray3 = longSparseIntArray6;
+                            } else {
+                                edit.commit();
+                                i2 = i10;
+                            }
+                        }
+                    } else {
+                        longSparseIntArray = longSparseIntArray5;
+                        longSparseIntArray2 = longSparseIntArray4;
+                        i2 = 0;
+                    }
+                    if (longSparseIntArray2 != null) {
+                        int size2 = longSparseIntArray2.size();
+                        int i14 = i2;
+                        int i15 = 0;
+                        while (i15 < size2) {
+                            LongSparseIntArray longSparseIntArray7 = longSparseIntArray2;
+                            long keyAt2 = longSparseIntArray7.keyAt(i15);
+                            int valueAt2 = longSparseIntArray7.valueAt(i15);
+                            TLRPC.Dialog dialog2 = (TLRPC.Dialog) uo6Var6.f(keyAt2);
+                            if (dialog2 != null && valueAt2 > dialog2.read_outbox_max_id) {
+                                dialog2.read_outbox_max_id = valueAt2;
+                                i14 = 256;
+                            }
+                            if (dialog2 != null && (i3 = dialog2.top_message) > 0 && i3 <= valueAt2 && (arrayList = (ArrayList) uo6Var7.f(dialog2.id)) != null) {
+                                for (int i16 = 0; i16 < arrayList.size(); i16++) {
+                                    bb7 bb7Var2 = (bb7) arrayList.get(i16);
+                                    if (bb7Var2 != null && bb7Var2.P3()) {
+                                        bb7Var2.M5();
+                                        i14 = 256;
+                                    }
+                                }
+                            }
+                            i15++;
+                            longSparseIntArray2 = longSparseIntArray7;
+                        }
+                        i2 = i14;
+                    }
+                }
+                if (sparseIntArray != null) {
+                    int size3 = sparseIntArray.size();
+                    int i17 = i2;
+                    int i18 = i;
+                    while (i18 < size3) {
+                        int keyAt3 = sparseIntArray.keyAt(i18);
+                        int valueAt3 = sparseIntArray.valueAt(i18);
+                        sv7 notificationCenter = mj7Var.getNotificationCenter();
+                        Integer valueOf = Integer.valueOf(keyAt3);
+                        Integer valueOf2 = Integer.valueOf(valueAt3);
+                        SparseIntArray sparseIntArray2 = sparseIntArray;
+                        int i19 = size3;
+                        Object[] objArr = new Object[2];
+                        objArr[i] = valueOf;
+                        objArr[1] = valueOf2;
+                        notificationCenter.k(39, objArr);
+                        long E = si3.E(keyAt3);
+                        if (((TLRPC.Dialog) uo6Var6.f(E)) != null && (arrayList4 = (ArrayList) uo6Var7.f(E)) != null) {
+                            for (int i20 = i; i20 < arrayList4.size(); i20++) {
+                                bb7 bb7Var3 = (bb7) arrayList4.get(i20);
+                                if (bb7Var3 != null && bb7Var3.k.date <= valueAt3) {
+                                    bb7Var3.M5();
+                                    i17 = 256;
                                 }
                             }
                         }
-                        break;
+                        i18++;
+                        sparseIntArray = sparseIntArray2;
+                        size3 = i19;
+                    }
+                    i2 = i17;
+                }
+                boolean z = true;
+                if (uo6Var != null) {
+                    int m = uo6Var.m();
+                    for (int i21 = i; i21 < m; i21++) {
+                        long j3 = uo6Var.j(i21);
+                        ArrayList arrayList5 = (ArrayList) uo6Var.n(i21);
+                        sv7 notificationCenter2 = mj7Var.getNotificationCenter();
+                        Object[] objArr2 = new Object[2];
+                        objArr2[i] = Long.valueOf(j3);
+                        objArr2[1] = arrayList5;
+                        notificationCenter2.k(68, objArr2);
                     }
                 }
-                break;
-            case 2:
-                if (arrayList != null) {
-                    lj7Var.getClass();
-                    for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) arrayList.get(i4);
-                        lj7 messagesController = lj7Var.getMessagesController();
-                        int i5 = tL_forumTopic.top_message;
-                        TLRPC.Message message = tL_forumTopic.topMessage;
-                        int i6 = message != null ? message.date : 0;
-                        long j3 = this.d;
-                        messagesController.r3(j3, i5, 0, i6, false, lj7Var.B2(j3) ? si3.n(tL_forumTopic.from_id) : tL_forumTopic.id, 0, true, 0);
-                        lj7Var.getMessagesStorage().j2(tL_forumTopic.top_message, 0, -j3, lj7Var.B2(j3) ? si3.n(tL_forumTopic.from_id) : tL_forumTopic.id);
+                int i22 = 3;
+                int i23 = 7;
+                if (uo6Var2 != null) {
+                    int m2 = uo6Var2.m();
+                    int i24 = i;
+                    while (i24 < m2) {
+                        long j4 = uo6Var2.j(i24);
+                        ArrayList arrayList6 = (ArrayList) uo6Var2.n(i24);
+                        if (arrayList6 != null) {
+                            sv7 notificationCenter3 = mj7Var.getNotificationCenter();
+                            boolean z2 = z;
+                            ArrayList arrayList7 = arrayList6;
+                            Long valueOf3 = Long.valueOf(-j4);
+                            Object[] objArr3 = new Object[i22];
+                            objArr3[i] = arrayList7;
+                            objArr3[z2 ? 1 : 0] = valueOf3;
+                            objArr3[2] = Boolean.FALSE;
+                            notificationCenter3.k(i23, objArr3);
+                            if (j4 == 0) {
+                                int size4 = arrayList7.size();
+                                int i25 = i;
+                                while (i25 < size4) {
+                                    ArrayList arrayList8 = arrayList7;
+                                    bb7 bb7Var4 = (bb7) mj7Var.X.get(((Integer) arrayList8.get(i25)).intValue());
+                                    if (bb7Var4 != null) {
+                                        if (o21.a) {
+                                            i8 = i22;
+                                            cg4.b("mark messages " + bb7Var4.f1() + " deleted");
+                                        } else {
+                                            i8 = i22;
+                                        }
+                                        bb7Var4.Z = z2;
+                                    } else {
+                                        i8 = i22;
+                                    }
+                                    i25++;
+                                    i22 = i8;
+                                    z2 = true;
+                                    arrayList7 = arrayList8;
+                                }
+                            } else {
+                                i7 = i22;
+                                ArrayList arrayList9 = (ArrayList) uo6Var7.f(j4);
+                                if (arrayList9 != null) {
+                                    int i26 = i;
+                                    while (i26 < arrayList9.size()) {
+                                        bb7 bb7Var5 = (bb7) arrayList9.get(i26);
+                                        if (bb7Var5 != null) {
+                                            int size5 = arrayList7.size();
+                                            int i27 = i;
+                                            while (i27 < size5) {
+                                                arrayList3 = arrayList9;
+                                                if (bb7Var5.f1() == ((Integer) arrayList7.get(i27)).intValue()) {
+                                                    bb7Var5.Z = true;
+                                                    i26++;
+                                                    arrayList9 = arrayList3;
+                                                } else {
+                                                    i27++;
+                                                    arrayList9 = arrayList3;
+                                                }
+                                            }
+                                        }
+                                        arrayList3 = arrayList9;
+                                        i26++;
+                                        arrayList9 = arrayList3;
+                                    }
+                                }
+                                i24++;
+                                i22 = i7;
+                                i23 = 7;
+                                z = true;
+                            }
+                        }
+                        i7 = i22;
+                        i24++;
+                        i22 = i7;
+                        i23 = 7;
+                        z = true;
+                    }
+                    i5 = i22;
+                    j = 0;
+                    mj7Var.getNotificationsController().M(uo6Var2, i);
+                } else {
+                    i5 = 3;
+                    j = 0;
+                }
+                if (uo6Var3 != null) {
+                    int m3 = uo6Var3.m();
+                    for (int i28 = 0; i28 < m3; i28++) {
+                        long j5 = uo6Var3.j(i28);
+                        ArrayList arrayList10 = (ArrayList) uo6Var3.n(i28);
+                        if (arrayList10 != null) {
+                            mj7Var.getNotificationCenter().k(sv7.I1, arrayList10, Long.valueOf(j5));
+                        }
                     }
                 }
-                lj7Var.getMessagesStorage().a.b(new xg7(lj7Var, (byte) 3));
-                break;
-            case 3:
-                lj7Var.A5(0, -j, arrayList);
-                lj7Var.getNotificationCenter().k(3, new Object[0]);
-                break;
-            case 4:
-                bm.f3(new ee7(this.b, this.d, this.c, (byte) 5));
+                if (uo6Var4 != null) {
+                    int m4 = uo6Var4.m();
+                    for (int i29 = 0; i29 < m4; i29++) {
+                        long j6 = uo6Var4.j(i29);
+                        ArrayList arrayList11 = (ArrayList) uo6Var4.n(i29);
+                        if (arrayList11 != null) {
+                            ArrayList arrayList12 = uo6Var5 != null ? (ArrayList) uo6Var5.f(j6) : null;
+                            sv7 notificationCenter4 = mj7Var.getNotificationCenter();
+                            if (si3.y(j6)) {
+                                j2 = -j6;
+                                break;
+                            }
+                            j2 = j;
+                            Long valueOf4 = Long.valueOf(j2);
+                            Object[] objArr4 = new Object[7];
+                            objArr4[0] = arrayList11;
+                            objArr4[1] = valueOf4;
+                            objArr4[2] = Boolean.TRUE;
+                            Boolean bool = Boolean.FALSE;
+                            objArr4[i5] = bool;
+                            objArr4[4] = bool;
+                            objArr4[5] = 0;
+                            objArr4[6] = arrayList12;
+                            notificationCenter4.k(7, objArr4);
+                        }
+                    }
+                }
+                if (longSparseIntArray != null) {
+                    int size6 = longSparseIntArray.size();
+                    int i30 = 0;
+                    while (true) {
+                        LongSparseIntArray longSparseIntArray8 = longSparseIntArray;
+                        if (i30 < size6) {
+                            long keyAt4 = longSparseIntArray8.keyAt(i30);
+                            int valueAt4 = longSparseIntArray8.valueAt(i30);
+                            long j7 = -keyAt4;
+                            mj7Var.getNotificationCenter().k(8, Long.valueOf(j7), Integer.valueOf(valueAt4));
+                            ArrayList arrayList13 = (ArrayList) uo6Var7.f(j7);
+                            if (arrayList13 != null) {
+                                int i31 = 0;
+                                while (true) {
+                                    if (i31 >= arrayList13.size()) {
+                                        break;
+                                    }
+                                    bb7 bb7Var6 = (bb7) arrayList13.get(i31);
+                                    if (bb7Var6 == null || bb7Var6.f1() > valueAt4) {
+                                        i31++;
+                                    } else {
+                                        bb7Var6.Z = true;
+                                    }
+                                }
+                            }
+                            i30++;
+                            longSparseIntArray = longSparseIntArray8;
+                        } else {
+                            qx7 notificationsController = mj7Var.getNotificationsController();
+                            notificationsController.getClass();
+                            c = 0;
+                            i6 = 1;
+                            qx7.l0.b(new jx7(notificationsController, longSparseIntArray8, new ArrayList(0), 1 == true ? 1 : 0));
+                        }
+                    }
+                } else {
+                    c = 0;
+                    i6 = 1;
+                }
+                if (i2 != 0) {
+                    sv7 notificationCenter5 = mj7Var.getNotificationCenter();
+                    Object[] objArr5 = new Object[i6];
+                    objArr5[c] = Integer.valueOf(i2);
+                    notificationCenter5.k(2, objArr5);
+                    break;
+                }
                 break;
             default:
-                lj7Var.A5(0, j, arrayList);
-                lj7Var.getNotificationCenter().k(3, new Object[0]);
+                ((NotificationsSettingsActivity) ov7Var).E0((ArrayList) cloneable8, (ArrayList) cloneable7, (ArrayList) cloneable6, (ArrayList) cloneable5, (ArrayList) cloneable4, (ArrayList) cloneable3, (ArrayList) cloneable2, (ArrayList) cloneable, (sx2) obj);
                 break;
         }
     }
 
-    public /* synthetic */ ee7(lj7 lj7Var, ArrayList arrayList, long j, byte b) {
+    public /* synthetic */ ee7(mj7 mj7Var, LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, SparseIntArray sparseIntArray, uo6 uo6Var, uo6 uo6Var2, uo6 uo6Var3, uo6 uo6Var4, uo6 uo6Var5, LongSparseIntArray longSparseIntArray3, byte b) {
         this.a = b;
-        this.b = lj7Var;
-        this.c = arrayList;
-        this.d = j;
+        this.b = mj7Var;
+        this.c = longSparseIntArray;
+        this.d = longSparseIntArray2;
+        this.e = sparseIntArray;
+        this.f = uo6Var;
+        this.h = uo6Var2;
+        this.n = uo6Var3;
+        this.r = uo6Var4;
+        this.s = uo6Var5;
+        this.w = longSparseIntArray3;
     }
 }

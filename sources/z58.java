@@ -1,29 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class z58 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b68 b;
-    public final /* synthetic */ oy c;
+    public final /* synthetic */ c68 b;
 
-    public /* synthetic */ z58(b68 b68Var, oy oyVar, byte b) {
+    public /* synthetic */ z58(c68 c68Var, byte b) {
         this.a = b;
-        this.b = b68Var;
-        this.c = oyVar;
+        this.b = c68Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        oy oyVar = this.c;
-        b68 b68Var = this.b;
+        c68 c68Var = this.b;
         switch (b) {
             case 0:
-                b68Var.p(oyVar, true);
+                c68Var.c = null;
+                jv8 jv8Var = c68Var.a;
+                if (jv8Var != null) {
+                    jv8Var.o2();
+                    break;
+                }
                 break;
             default:
-                b68Var.f.f(new z58(b68Var, oyVar, (byte) 0));
+                c68Var.b();
                 break;
         }
     }

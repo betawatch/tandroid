@@ -22,7 +22,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ty2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -38,16 +38,16 @@ public final /* synthetic */ class ty2 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        dg9 dg9Var;
+        eg9 eg9Var;
         byte b = 2;
         int i = 0;
         boolean equals = false;
         switch (this.a) {
             case 0:
-                dg9 dg9Var2 = (dg9) this.b;
+                eg9 eg9Var2 = (eg9) this.b;
                 Object obj = this.c;
-                if (dg9Var2 != null) {
-                    dg9Var2.setOnItemClickListener((rf9) obj);
+                if (eg9Var2 != null) {
+                    eg9Var2.setOnItemClickListener((sf9) obj);
                     return;
                 }
                 return;
@@ -98,8 +98,8 @@ public final /* synthetic */ class ty2 implements Runnable {
                 b13 b13Var = (b13) z42Var2.n;
                 if (b13Var.f) {
                     z42Var2.e = arrayList3;
-                    if (b13Var.e && (dg9Var = b13Var.a) != null) {
-                        ig9 adapter = dg9Var.getAdapter();
+                    if (b13Var.e && (eg9Var = b13Var.a) != null) {
+                        jg9 adapter = eg9Var.getAdapter();
                         z42 z42Var3 = b13Var.d;
                         if (adapter != z42Var3) {
                             b13Var.a.setAdapter(z42Var3);
@@ -117,7 +117,7 @@ public final /* synthetic */ class ty2 implements Runnable {
                 ne1 ne1Var = (ne1) this.b;
                 String str6 = (String) this.c;
                 it2 it2Var = ((o13) ne1Var.f).d;
-                String b2 = h46.b(1024, str6);
+                String b2 = i46.b(1024, str6);
                 synchronized (((AtomicMarkableReference) it2Var.h)) {
                     String str7 = (String) ((AtomicMarkableReference) it2Var.h).getReference();
                     if (b2 != null) {
@@ -129,7 +129,7 @@ public final /* synthetic */ class ty2 implements Runnable {
                         return;
                     }
                     ((AtomicMarkableReference) it2Var.h).set(b2, true);
-                    ((y23) ((v37) it2Var.b).c).a(new cub(it2Var, (byte) 28));
+                    ((y23) ((w37) it2Var.b).c).a(new fub(it2Var, (byte) 28));
                     return;
                 }
             case 5:
@@ -148,13 +148,13 @@ public final /* synthetic */ class ty2 implements Runnable {
                         Log.w("FirebaseCrashlytics", "Tried to write a non-fatal exception while no session was open.", null);
                         return;
                     }
-                    e84 e84Var = new e84(e, j, map);
-                    lja ljaVar = o13Var.m;
+                    f84 f84Var = new f84(e, j, map);
+                    mja mjaVar = o13Var.m;
                     String concat2 = "Persisting non-fatal event for session ".concat(e);
                     if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                         Log.v("FirebaseCrashlytics", concat2, null);
                     }
-                    ljaVar.g(th, currentThread, "error", e84Var, false);
+                    mjaVar.g(th, currentThread, "error", f84Var, false);
                     return;
                 }
                 return;
@@ -165,16 +165,16 @@ public final /* synthetic */ class ty2 implements Runnable {
                 v11.u(context, "https://t.me/BotFather?start=deletebot");
                 return;
             case 7:
-                zw3 zw3Var = (zw3) this.b;
+                ax3 ax3Var = (ax3) this.b;
                 TreeSet treeSet = (TreeSet) this.c;
-                String charSequence = zw3Var.getText().toString();
+                String charSequence = ax3Var.getText().toString();
                 String str8 = (l33.a(charSequence, "bot") || l33.c(charSequence, treeSet) != null) ? "" : "bot";
-                yw3 yw3Var = zw3Var.d;
-                yw3Var.setRightText(str8);
-                yw3Var.setPadding(0, bm.M(15.0f), bm.M(TextUtils.isEmpty(str8) ? 21.0f : 63.0f), bm.M(15.0f));
+                zw3 zw3Var = ax3Var.d;
+                zw3Var.setRightText(str8);
+                zw3Var.setPadding(0, bm.M(15.0f), bm.M(TextUtils.isEmpty(str8) ? 21.0f : 63.0f), bm.M(15.0f));
                 return;
             case 8:
-                lj7.s1(((c43) this.b).a).Z3((TLRPC.Updates) this.c, false);
+                mj7.s1(((c43) this.b).a).Z3((TLRPC.Updates) this.c, false);
                 return;
             case 9:
                 ((a53) this.b).onResult((n43) this.c);
@@ -187,7 +187,7 @@ public final /* synthetic */ class ty2 implements Runnable {
                     a53Var.onResult(w33Var);
                     return;
                 } else {
-                    dy5.e("callback");
+                    ey5.e("callback");
                     throw null;
                 }
             case 11:
@@ -204,21 +204,21 @@ public final /* synthetic */ class ty2 implements Runnable {
                 r43Var.T1 = groupcallstreamrtmpurl.key;
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(r43Var.T1);
                 r43Var.U1 = spannableStringBuilder;
-                vwb vwbVar = new vwb();
-                vwbVar.a |= 256;
-                vwbVar.b = 0;
-                vwbVar.c = spannableStringBuilder.length();
-                r43Var.U1.setSpan(new wwb(vwbVar, 0), 0, r43Var.U1.length(), 0);
+                xwb xwbVar = new xwb();
+                xwbVar.a |= 256;
+                xwbVar.b = 0;
+                xwbVar.c = spannableStringBuilder.length();
+                r43Var.U1.setSpan(new ywb(xwbVar, 0), 0, r43Var.U1.length(), 0);
                 r43Var.V1.O(false);
                 return;
             case 13:
-                ((i53) this.b).e().M((nz4) this.c);
+                ((i53) this.b).e().M((oz4) this.c);
                 return;
             case 14:
-                ((i53) this.b).e().onResult((rz4) this.c);
+                ((i53) this.b).e().onResult((sz4) this.c);
                 return;
             case 15:
-                ((i53) this.b).e().M(((oh9) this.c).a);
+                ((i53) this.b).e().M(((ph9) this.c).a);
                 return;
             case 16:
                 ((a53) this.b).M(this.c);
@@ -231,22 +231,22 @@ public final /* synthetic */ class ty2 implements Runnable {
                     a53Var2.onResult(n43Var);
                     return;
                 } else {
-                    dy5.e("callback");
+                    ey5.e("callback");
                     throw null;
                 }
             case 18:
                 CredentialProviderPlayServicesImpl.runFallbackClearCredFlow$lambda$27$lambda$26$lambda$25$lambda$24((a53) this.b, (Exception) this.c);
                 return;
             case 19:
-                CredentialProviderPlayServicesImpl.onClearCredential$lambda$14$lambda$13$lambda$12((a53) this.b, (oh9) this.c);
+                CredentialProviderPlayServicesImpl.onClearCredential$lambda$14$lambda$13$lambda$12((a53) this.b, (ph9) this.c);
                 return;
             case 20:
                 z73 z73Var = (z73) this.b;
-                jd9 jd9Var = (jd9) this.c;
+                kd9 kd9Var = (kd9) this.c;
                 z73Var.l = true;
                 z73Var.a.invalidate();
-                jd9Var.d1 = false;
-                jd9Var.invalidate();
+                kd9Var.d1 = false;
+                kd9Var.invalidate();
                 z73Var.c(true);
                 return;
             case 21:
@@ -268,20 +268,20 @@ public final /* synthetic */ class ty2 implements Runnable {
                 return;
             case 23:
                 ec3 ec3Var = (ec3) this.b;
-                to6 to6Var = (to6) this.c;
+                uo6 uo6Var = (uo6) this.c;
                 fc3 fc3Var = ec3Var.Q2;
-                m41.x(fc3Var.getParentActivity(), fc3Var.b, to6Var.m(), to6Var.m() == 1 ? ((TLRPC.Dialog) to6Var.n(0)).id : 0L, cyb.u0(cyb.oj, ec3Var.H0), cyb.u0(cyb.qj, ec3Var.H0)).j();
+                m41.x(fc3Var.getParentActivity(), fc3Var.b, uo6Var.m(), uo6Var.m() == 1 ? ((TLRPC.Dialog) uo6Var.n(0)).id : 0L, eyb.u0(eyb.oj, ec3Var.H0), eyb.u0(eyb.qj, ec3Var.H0)).j();
                 return;
             case 24:
                 rd3 rd3Var = (rd3) this.b;
-                hs4 hs4Var = (hs4) this.c;
+                is4 is4Var = (is4) this.c;
                 sd3 sd3Var = rd3Var.d;
                 if (sd3Var.F == 0 || rd3Var.c) {
                     return;
                 }
                 Looper looper = sd3Var.J;
                 looper.getClass();
-                rd3Var.b = sd3Var.b(looper, rd3Var.a, hs4Var, false);
+                rd3Var.b = sd3Var.b(looper, rd3Var.a, is4Var, false);
                 sd3Var.y.add(rd3Var);
                 return;
             case 25:
@@ -299,26 +299,26 @@ public final /* synthetic */ class ty2 implements Runnable {
                 vf3 vf3Var = (vf3) tf3Var.c;
                 vf3Var.a();
                 vf3Var.c();
-                int v0 = cyb.v0(null, cyb.k6, false);
-                db9 db9Var = vf3Var.d;
-                db9Var.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-                boolean i1 = cyb.i1();
-                wub wubVar = vf3Var.e;
+                int v0 = eyb.v0(null, eyb.k6, false);
+                eb9 eb9Var = vf3Var.d;
+                eb9Var.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+                boolean i1 = eyb.i1();
+                yub yubVar = vf3Var.e;
                 if (i1) {
-                    wubVar.p(hi6.M0(2131745100, null), db9Var, true);
-                    wubVar.y += 2;
+                    yubVar.p(ii6.M0(2131745100, null), eb9Var, true);
+                    yubVar.y += 2;
                 } else {
-                    wubVar.p(hi6.M0(2131745101, null), db9Var, true);
-                    wubVar.y += 2;
+                    yubVar.p(ii6.M0(2131745101, null), eb9Var, true);
+                    yubVar.y += 2;
                 }
-                cyb.L1(eVar);
+                eyb.L1(eVar);
                 return;
             case 27:
-                ((lg3) ((vj2) this.b).c).i.b((qqc) this.c);
+                ((lg3) ((vj2) this.b).c).i.b((sqc) this.c);
                 return;
             case 28:
                 Callable callable = (Callable) this.b;
-                yg3 yg3Var = (yg3) ((xi9) this.c).a;
+                yg3 yg3Var = (yg3) ((yi9) this.c).a;
                 try {
                     yg3Var.k(callable.call());
                     return;
@@ -332,10 +332,10 @@ public final /* synthetic */ class ty2 implements Runnable {
         }
     }
 
-    public /* synthetic */ ty2(ec3 ec3Var, to6 to6Var, int i) {
+    public /* synthetic */ ty2(ec3 ec3Var, uo6 uo6Var, int i) {
         this.a = (byte) 23;
         this.b = ec3Var;
-        this.c = to6Var;
+        this.c = uo6Var;
     }
 
     public /* synthetic */ ty2(Object obj, Object obj2, byte b) {

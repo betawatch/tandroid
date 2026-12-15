@@ -1,27 +1,44 @@
 // default package
 
-import android.graphics.Outline;
 import android.view.View;
-import android.view.ViewOutlineProvider;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class fsc extends ViewOutlineProvider {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ float b;
-
-    public fsc(int i, float f) {
-        this.a = i;
-        this.b = f;
+public final class fsc implements View.OnAttachStateChangeListener {
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        esc a;
+        gsc gscVar = (gsc) view.getTag(R.id.tag_view_on_post_draw_state);
+        if (gscVar == null || (a = zdf.a(view, gscVar)) == null) {
+            return;
+        }
+        ArrayList arrayList = gscVar.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((rh9) a.a.b).add((e45) obj);
+        }
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        int width = view.getWidth();
-        int i = this.a;
-        int height = view.getHeight() - i;
-        float f = this.b;
-        int i2 = this.a;
-        outline.setRoundRect(i2, i2, width - i, height, f);
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        esc escVar;
+        gsc gscVar = (gsc) view.getTag(R.id.tag_view_on_post_draw_state);
+        if (gscVar == null || (escVar = gscVar.b) == null) {
+            return;
+        }
+        ArrayList arrayList = gscVar.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((rh9) escVar.a.b).remove((e45) obj);
+        }
+        gscVar.b = null;
     }
 }

@@ -1,48 +1,66 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.TextPaint;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.Window;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class bbb {
-    public final po4 a;
-    public eb6 b;
-    public final int c;
-    public final /* synthetic */ cbb d;
+public final class bbb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dbb b;
 
-    public bbb(cbb cbbVar, int i) {
-        this.d = cbbVar;
-        this.c = i;
-        po4 po4Var = new po4(cbbVar.getContext());
-        po4Var.c = true;
-        TextPaint textPaint = new TextPaint(1);
-        po4Var.e = textPaint;
-        po4Var.f = new Paint(1);
-        Paint paint = new Paint(1);
-        po4Var.h = paint;
-        Paint paint2 = new Paint(1);
-        po4Var.n = paint2;
-        po4Var.x = bm.M(35.0f);
-        po4Var.y = bm.M(22.0f);
-        po4Var.E = bm.M(8.0f);
-        po4Var.F = bm.M(3.5f);
-        po4Var.G = new RectF();
-        po4Var.H = 0.0f;
-        textPaint.setTextSize(bm.M(14.0f));
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTypeface(Typeface.create("sans-serif-medium", 0));
-        paint.setStrokeWidth(bm.O(1.5f));
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint2.setStyle(style);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeWidth(bm.M(2.0f));
-        this.a = po4Var;
-        po4Var.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
-        cbbVar.h.addView(po4Var);
-        cbbVar.n.add(this);
+    public /* synthetic */ bbb(dbb dbbVar, byte b) {
+        this.a = b;
+        this.b = dbbVar;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        dbb dbbVar = this.b;
+        switch (b) {
+            case 0:
+                xg0 xg0Var = dbbVar.b;
+                xg0Var.setVisibility(4);
+                xg0Var.K = false;
+                xg0 xg0Var2 = dbbVar.c;
+                xg0Var2.K = true;
+                xg0Var.z0 = (byte) 0;
+                xg0Var2.z0 = (byte) 0;
+                Window window = dbbVar.a;
+                if (window != null) {
+                    window.clearFlags(16);
+                    break;
+                }
+                break;
+            case 1:
+                xg0 xg0Var3 = dbbVar.c;
+                xg0Var3.setVisibility(4);
+                xg0 xg0Var4 = dbbVar.b;
+                xg0Var4.z0 = (byte) 0;
+                xg0Var3.z0 = (byte) 0;
+                xg0Var4.K = true;
+                xg0Var3.K = false;
+                if (xg0Var4 instanceof b0b) {
+                    xg0Var4.v0 = false;
+                    xg0Var4.d();
+                } else {
+                    xg0Var4.v0 = true;
+                    xg0Var4.x((xg0Var4.H0 * xg0Var4.h0.k) - xg0.l1);
+                    xg0Var4.c(true);
+                    xg0Var4.invalidate();
+                }
+                Window window2 = dbbVar.a;
+                if (window2 != null) {
+                    window2.clearFlags(16);
+                    break;
+                }
+                break;
+            default:
+                dbbVar.b.z0 = (byte) 0;
+                dbbVar.e.setVisibility(8);
+                break;
+        }
     }
 }

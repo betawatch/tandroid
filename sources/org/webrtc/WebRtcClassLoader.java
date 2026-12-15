@@ -1,6 +1,6 @@
 package org.webrtc;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 class WebRtcClassLoader {
     public static Object getClassLoader() {
@@ -8,7 +8,7 @@ class WebRtcClassLoader {
         if (classLoader != null) {
             return classLoader;
         }
-        km4.j("Failed to get WebRTC class loader.");
+        lm4.j("Failed to get WebRTC class loader.");
         return null;
     }
 }

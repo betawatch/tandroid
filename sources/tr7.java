@@ -2,59 +2,93 @@
 
 import android.util.SparseArray;
 
+/* JADX WARN: Enum visitor error
+jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r0v0 tr7, still in use, count: 1, list:
+  (r0v0 tr7) from 0x0128: INVOKE (r2v11 android.util.SparseArray), (0 int), (r0v0 tr7) VIRTUAL call: android.util.SparseArray.put(int, java.lang.Object):void A[MD:(int, E):void (c)] (LINE:297)
+	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
+	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
+	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
+	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
+	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
+	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
+ */
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class tr7 {
-    public static final SparseArray a;
-    public static final /* synthetic */ tr7[] b;
-
     /* JADX INFO: Fake field, exist only in values array */
-    tr7 EF0;
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF15(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(9),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(10),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(11),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(12),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(13),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(14),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(15),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(16),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(17),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(18),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(19),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF236(100);
+
+    public static final SparseArray a;
 
     static {
-        tr7 tr7Var = new tr7("MOBILE", 0);
-        tr7 tr7Var2 = new tr7("WIFI", 1);
-        tr7 tr7Var3 = new tr7("MOBILE_MMS", 2);
-        tr7 tr7Var4 = new tr7("MOBILE_SUPL", 3);
-        tr7 tr7Var5 = new tr7("MOBILE_DUN", 4);
-        tr7 tr7Var6 = new tr7("MOBILE_HIPRI", 5);
-        tr7 tr7Var7 = new tr7("WIMAX", 6);
-        tr7 tr7Var8 = new tr7("BLUETOOTH", 7);
-        tr7 tr7Var9 = new tr7("DUMMY", 8);
-        tr7 tr7Var10 = new tr7("ETHERNET", 9);
-        tr7 tr7Var11 = new tr7("MOBILE_FOTA", 10);
-        tr7 tr7Var12 = new tr7("MOBILE_IMS", 11);
-        tr7 tr7Var13 = new tr7("MOBILE_CBS", 12);
-        tr7 tr7Var14 = new tr7("WIFI_P2P", 13);
-        tr7 tr7Var15 = new tr7("MOBILE_IA", 14);
-        tr7 tr7Var16 = new tr7("MOBILE_EMERGENCY", 15);
-        tr7 tr7Var17 = new tr7("PROXY", 16);
-        tr7 tr7Var18 = new tr7("VPN", 17);
-        tr7 tr7Var19 = new tr7("NONE", 18);
-        b = new tr7[]{tr7Var, tr7Var2, tr7Var3, tr7Var4, tr7Var5, tr7Var6, tr7Var7, tr7Var8, tr7Var9, tr7Var10, tr7Var11, tr7Var12, tr7Var13, tr7Var14, tr7Var15, tr7Var16, tr7Var17, tr7Var18, tr7Var19};
         SparseArray sparseArray = new SparseArray();
         a = sparseArray;
-        sparseArray.put(0, tr7Var);
-        sparseArray.put(1, tr7Var2);
-        sparseArray.put(2, tr7Var3);
-        sparseArray.put(3, tr7Var4);
-        sparseArray.put(4, tr7Var5);
-        sparseArray.put(5, tr7Var6);
-        sparseArray.put(6, tr7Var7);
-        sparseArray.put(7, tr7Var8);
-        sparseArray.put(8, tr7Var9);
-        sparseArray.put(9, tr7Var10);
-        sparseArray.put(10, tr7Var11);
-        sparseArray.put(11, tr7Var12);
-        sparseArray.put(12, tr7Var13);
-        sparseArray.put(13, tr7Var14);
-        sparseArray.put(14, tr7Var15);
-        sparseArray.put(15, tr7Var16);
-        sparseArray.put(16, tr7Var17);
-        sparseArray.put(17, tr7Var18);
-        sparseArray.put(-1, tr7Var19);
+        sparseArray.put(0, r0);
+        sparseArray.put(1, r1);
+        sparseArray.put(2, r3);
+        sparseArray.put(3, r5);
+        sparseArray.put(4, r7);
+        sparseArray.put(5, r9);
+        sparseArray.put(6, r11);
+        sparseArray.put(7, r13);
+        sparseArray.put(8, r15);
+        sparseArray.put(9, r14);
+        sparseArray.put(10, r12);
+        sparseArray.put(11, r10);
+        sparseArray.put(12, r8);
+        sparseArray.put(13, r6);
+        sparseArray.put(14, r4);
+        sparseArray.put(15, r2);
+        sparseArray.put(16, r6);
+        sparseArray.put(17, r4);
+        sparseArray.put(18, r2);
+        sparseArray.put(19, r6);
+    }
+
+    public tr7(int i) {
     }
 
     public static tr7 valueOf(String str) {

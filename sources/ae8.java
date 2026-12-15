@@ -1,43 +1,35 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ae8 implements d87 {
-    public final /* synthetic */ ef8 a;
+public final class ae8 extends h87 {
+    public final /* synthetic */ ff8 W;
 
-    public ae8(ef8 ef8Var) {
-        this.a = ef8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ae8(ff8 ff8Var, Context context, long j, e eVar, s83 s83Var) {
+        super(context, j, 0L, eVar, s83Var);
+        this.W = ff8Var;
     }
 
-    @Override // d87
-    public final void F(TLRPC.TL_document tL_document, String str, Object obj) {
-        ef8 ef8Var = this.a;
-        dk.X(ef8Var.d2, ef8Var.c1, 1, new tv0(this, tL_document, str, obj, (byte) 14));
-    }
-
-    @Override // d87
-    public final void J(int i, int i2, CharSequence charSequence, boolean z) {
-        this.a.C1.x1(i, i2, charSequence, z);
-    }
-
-    @Override // d87
-    public final void L(String str) {
-        xd8 xd8Var = this.a.C1;
-        xd8Var.a0();
-        xd8Var.V0.d(str);
-    }
-
-    @Override // d87
-    public final void f(TLRPC.BotInlineResult botInlineResult, boolean z, int i) {
-        ef8 ef8Var = this.a;
-        dk.X(ef8Var.d2, ef8Var.c1, 1, new t42(this, botInlineResult, z, i, (byte) 1));
-    }
-
-    @Override // d87
-    public final Paint.FontMetricsInt x() {
-        return this.a.C1.getEditField().getPaint().getFontMetricsInt();
+    @Override // h87
+    public final void f(Canvas canvas, Rect rect, float f) {
+        ff8 ff8Var = this.W;
+        eq eqVar = ff8Var.q1;
+        eqVar.j(getX(), -getY(), getX() + getMeasuredWidth(), (-getY()) + getMeasuredHeight());
+        RectF rectF = bm.P;
+        rectF.set(rect);
+        rectF.offset(0.0f, 0.0f);
+        canvas.drawRoundRect(rectF, f, f, (Paint) eqVar.a);
+        canvas.drawRoundRect(rectF, f, f, ff8Var.O1);
+        if (rectF.top < getMeasuredHeight() - 1) {
+            canvas.drawRect(0.0f, getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight() - 1, ff8Var.c0.c("paintDivider"));
+        }
     }
 }

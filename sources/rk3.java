@@ -8,9 +8,9 @@ import java.util.ArrayList;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class rk3 extends ug9 {
+public final class rk3 extends vg9 {
     public boolean a;
     public final /* synthetic */ nm3 b;
     public final /* synthetic */ om3 c;
@@ -20,7 +20,7 @@ public final class rk3 extends ug9 {
         this.b = nm3Var;
     }
 
-    @Override // ug9
+    @Override // vg9
     public final void a(RecyclerView recyclerView, int i) {
         boolean z;
         om3 om3Var = this.c;
@@ -67,9 +67,9 @@ public final class rk3 extends ug9 {
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r10v4, types: [boolean] */
-    @Override // ug9
+    @Override // vg9
     public final void b(RecyclerView recyclerView, int i, int i2) {
-        st3 st3Var;
+        tt3 tt3Var;
         km3 km3Var;
         a aVar;
         a aVar2;
@@ -84,14 +84,14 @@ public final class rk3 extends ug9 {
         if (!arrayList2.isEmpty()) {
             int size = arrayList2.size();
             for (int i4 = 0; i4 < size; i4++) {
-                View view = ((eh9) arrayList2.get(i4)).a;
+                View view = ((fh9) arrayList2.get(i4)).a;
                 view.setTranslationY(view.getTranslationY() + i3);
             }
         }
         if (!arrayList.isEmpty()) {
             int size2 = arrayList.size();
             for (int i5 = 0; i5 < size2; i5++) {
-                View view2 = ((eh9) arrayList.get(i5)).a;
+                View view2 = ((fh9) arrayList.get(i5)).a;
                 view2.setTranslationY(view2.getTranslationY() + i3);
             }
         }
@@ -116,7 +116,7 @@ public final class rk3 extends ug9 {
             view3.invalidate();
         }
         if (om3Var.T0 != 10 && this.a && recyclerView.getChildCount() > 0 && i7 != -1) {
-            eh9 M = recyclerView.M(i7);
+            fh9 M = recyclerView.M(i7);
             if (!om3Var.y3() || (M != null && M.b() >= 0)) {
                 int top = M != null ? M.a.getTop() : 0;
                 int i9 = om3Var.a2;
@@ -179,9 +179,9 @@ public final class rk3 extends ug9 {
         ?? y3 = om3Var.y3();
         View childAt2 = nm3Var.a.getChildAt(y3 == true ? 1 : 0);
         om3Var.e.a(i7 > y3 || (((float) (childAt2 != null ? childAt2.getTop() : 0)) - om3Var.O) + ((float) bm.M(5.0f)) < ((float) nm3Var.a.getPaddingTop()), true);
-        if (i2 == 0 || (st3Var = om3Var.r4) == null || Build.VERSION.SDK_INT < 31) {
+        if (i2 == 0 || (tt3Var = om3Var.r4) == null || Build.VERSION.SDK_INT < 31) {
             return;
         }
-        st3Var.f(i, i2);
+        tt3Var.f(i, i2);
     }
 }

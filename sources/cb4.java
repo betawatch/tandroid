@@ -1,25 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.util.List;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public interface cb4 extends u93 {
-    void b(int i, int i2, byte[] bArr);
+public interface cb4 {
+    cb4 a();
 
-    boolean d(byte[] bArr, int i, int i2, boolean z);
+    int b(db4 db4Var, e31 e31Var);
 
-    boolean f(byte[] bArr, int i, int i2, boolean z);
+    boolean c(db4 db4Var);
 
-    long g();
+    void d(long j, long j2);
 
-    long getLength();
+    List e();
 
-    long getPosition();
+    void f(eb4 eb4Var);
 
-    void h(int i);
-
-    void i();
-
-    void o(int i);
-
-    void readFully(byte[] bArr, int i, int i2);
+    void release();
 }

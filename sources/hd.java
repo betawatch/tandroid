@@ -2,7 +2,7 @@
 
 import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hd implements wm0, vd {
     public final /* synthetic */ de a;
@@ -12,10 +12,10 @@ public final /* synthetic */ class hd implements wm0, vd {
     }
 
     @Override // wm0
-    public final int m(yxb yxbVar, boolean z) {
+    public final int m(ayb aybVar, boolean z) {
         de deVar = this.a;
         ce ceVar = deVar.g1;
-        return hp2.k(cyb.p1(deVar.B0, deVar.S0), hp2.o(-16777216, (int) ((ceVar != null ? ceVar.h() : deVar.O0) * 255.0f)));
+        return hp2.k(eyb.p1(deVar.B0, deVar.S0), hp2.o(-16777216, (int) ((ceVar != null ? ceVar.h() : deVar.O0) * 255.0f)));
     }
 
     @Override // vd

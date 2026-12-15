@@ -11,20 +11,20 @@ import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tz implements qmc {
+public final /* synthetic */ class tz implements smc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ long b;
     public final /* synthetic */ Object c;
 
-    public /* synthetic */ tz(lj7 lj7Var, long j, yq0 yq0Var) {
+    public /* synthetic */ tz(mj7 mj7Var, long j, yq0 yq0Var) {
         this.a = (byte) 4;
-        this.c = lj7Var;
+        this.c = mj7Var;
         this.b = j;
     }
 
-    @Override // qmc
+    @Override // smc
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
         long j = this.b;
@@ -41,25 +41,25 @@ public final /* synthetic */ class tz implements qmc {
                     boolean z = j > 0;
                     a41 a41Var = new a41(e00Var.getContext(), e00Var.H0);
                     a41Var.a.setImageResource(R.drawable.filled_gift_sell_24);
-                    String M0 = hi6.M0(z ? 2131750258 : 2131750257, null);
+                    String M0 = ii6.M0(z ? 2131750258 : 2131750257, null);
                     TextView textView = a41Var.b;
                     textView.setText(M0);
                     textView.setSingleLine(true);
                     textView.setTextSize(1, 15.0f);
                     textView.setMaxLines(1);
                     textView.setTypeface(bm.o());
-                    String a0 = hi6.a0(null, null, 2131750293, Integer.valueOf(e00Var.c2.d.gifts_per_round));
+                    String a0 = ii6.a0(null, null, 2131750293, Integer.valueOf(e00Var.c2.d.gifts_per_round));
                     TextView textView2 = a41Var.c;
                     textView2.setText(a0);
                     textView2.setSingleLine(false);
                     textView2.setMaxLines(5);
                     e00Var.X0();
                     e41.f(frameLayout, a41Var, 2750).j();
-                    d7b.v(e00Var.a, false).n(null, false, true);
+                    e7b.v(e00Var.a, false).n(null, false, true);
                 }
                 if (str != null) {
                     e00Var.X0();
-                    new m41(frameLayout, e00Var.H0).Q(R.raw.error, 36, hi6.a0(null, null, 2131743436, str)).j();
+                    new m41(frameLayout, e00Var.H0).Q(R.raw.error, 36, ii6.a0(null, null, 2131743436, str)).j();
                     break;
                 }
                 break;
@@ -77,20 +77,20 @@ public final /* synthetic */ class tz implements qmc {
                     break;
                 }
             case 2:
-                e05 e05Var = (e05) obj3;
+                f05 f05Var = (f05) obj3;
                 TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState = (TL_payments.TL_StarGiftAuctionState) obj;
-                LongSparseArray longSparseArray = e05Var.e;
+                LongSparseArray longSparseArray = f05Var.e;
                 if (tL_StarGiftAuctionState != null) {
-                    e05Var.getMessagesController().k4(tL_StarGiftAuctionState.users, false);
-                    e05Var.getMessagesController().d4(tL_StarGiftAuctionState.chats, false);
+                    f05Var.getMessagesController().k4(tL_StarGiftAuctionState.users, false);
+                    f05Var.getMessagesController().d4(tL_StarGiftAuctionState.chats, false);
                     Boolean bool2 = Boolean.FALSE;
                     long j2 = this.b;
                     if (!((Boolean) longSparseArray.get(j2, bool2)).booleanValue()) {
                         longSparseArray.put(j2, Boolean.TRUE);
-                        e05Var.j(j2, new vec((Object) e05Var, j2, (TLObject) tL_StarGiftAuctionState, (byte) 3));
+                        f05Var.j(j2, new xec((Object) f05Var, j2, (TLObject) tL_StarGiftAuctionState, (byte) 3));
                         break;
                     } else {
-                        e05Var.f(j2, tL_StarGiftAuctionState);
+                        f05Var.f(j2, tL_StarGiftAuctionState);
                         break;
                     }
                 }
@@ -105,9 +105,9 @@ public final /* synthetic */ class tz implements qmc {
                 }
                 break;
             default:
-                lj7 lj7Var = (lj7) obj3;
+                mj7 mj7Var = (mj7) obj3;
                 if (((TLRPC.Bool) obj) != null) {
-                    lj7Var.e3(0, j, true);
+                    mj7Var.e3(0, j, true);
                     break;
                 }
                 break;

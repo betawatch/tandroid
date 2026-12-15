@@ -1,22 +1,21 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class mqa implements View.OnLayoutChangeListener {
-    public final /* synthetic */ qsa a;
+public final class mqa extends ScrollSlidingTextTabStrip {
+    public final /* synthetic */ rsa r0;
 
-    public mqa(qsa qsaVar) {
-        this.a = qsaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mqa(rsa rsaVar, Context context, ayb aybVar) {
+        super(context, aybVar);
+        this.r0 = rsaVar;
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        t7 t7Var = this.a.q0;
-        if (t7Var == null) {
-            return;
-        }
-        t7Var.setTranslationX(((View) t7Var.getParent()).getMeasuredWidth() - t7Var.getRight());
+    @Override // org.telegram.ui.Components.ScrollSlidingTextTabStrip
+    public final int f(int i) {
+        return this.r0.g1(i);
     }
 }

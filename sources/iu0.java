@@ -7,12 +7,12 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class iu0 extends FrameLayout {
     public final int a;
     public final ArrayList b;
-    public final wjc c;
+    public final yjc c;
     public String d;
     public boolean e;
     public boolean f;
@@ -24,8 +24,8 @@ public final class iu0 extends FrameLayout {
     public iu0(ju0 ju0Var, Context context, int i) {
         super(context);
         int i2;
-        yxb yxbVar;
-        l45 l45Var;
+        ayb aybVar;
+        m45 m45Var;
         this.r = ju0Var;
         this.b = new ArrayList();
         this.d = "";
@@ -37,18 +37,18 @@ public final class iu0 extends FrameLayout {
         int classGuid = ju0Var.getClassGuid();
         c cVar = new c(this, (byte) 18);
         mh0 mh0Var = new mh0(this, (byte) 13);
-        yxbVar = ((e) ju0Var).resourceProvider;
-        wjc wjcVar = new wjc(context, i2, classGuid, true, cVar, mh0Var, null, yxbVar);
-        this.c = wjcVar;
-        wjcVar.z1(bm.M(12.0f), bm.M(16.0f), false);
-        wjcVar.h3.r = false;
-        wjcVar.setCaptureSectionsDecoratorAllowed(true);
-        wjcVar.setClipToPadding(false);
-        wjcVar.setOverScrollMode(0);
-        addView(wjcVar, h3f.c(-1.0f, -1));
-        l45Var = ((e) ju0Var).glassEngine;
-        l45Var.b(wjcVar);
-        wjcVar.k(new y(this, (byte) 8));
+        aybVar = ((e) ju0Var).resourceProvider;
+        yjc yjcVar = new yjc(context, i2, classGuid, true, cVar, mh0Var, null, aybVar);
+        this.c = yjcVar;
+        yjcVar.z1(bm.M(12.0f), bm.M(16.0f), false);
+        yjcVar.h3.r = false;
+        yjcVar.setCaptureSectionsDecoratorAllowed(true);
+        yjcVar.setClipToPadding(false);
+        yjcVar.setOverScrollMode(0);
+        addView(yjcVar, j3f.c(-1.0f, -1));
+        m45Var = ((e) ju0Var).glassEngine;
+        m45Var.b(yjcVar);
+        yjcVar.k(new y(this, (byte) 8));
     }
 
     public final void a() {
@@ -66,7 +66,7 @@ public final class iu0 extends FrameLayout {
         tL_payments_getStarsTransactions.inbound = i4 == 1;
         tL_payments_getStarsTransactions.outbound = i4 == 2;
         i = ((e) ju0Var).currentAccount;
-        tL_payments_getStarsTransactions.peer = lj7.s1(i).j1(ju0Var.b);
+        tL_payments_getStarsTransactions.peer = mj7.s1(i).j1(ju0Var.b);
         String str = this.d;
         tL_payments_getStarsTransactions.offset = str;
         tL_payments_getStarsTransactions.limit = 20;

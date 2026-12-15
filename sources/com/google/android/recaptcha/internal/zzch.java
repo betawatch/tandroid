@@ -9,7 +9,7 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class zzch {
     public zzch() {
@@ -40,14 +40,14 @@ public final class zzch {
             }
             return linkedHashSet;
         } catch (Exception unused) {
-            return a64.a;
+            return b64.a;
         }
     }
 
     private static final Map zzb() {
-        f68[] f68VarArr = {new f68(0, zzvs.zzb), new f68(1, zzvs.zzc), new f68(2, zzvs.zzd), new f68(3, zzvs.zze), new f68(4, zzvs.zzf), new f68(5, zzvs.zzg), new f68(6, zzvs.zzh), new f68(7, zzvs.zzi), new f68(8, zzvs.zzj), new f68(9, zzvs.zzk), new f68(10, zzvs.zzl), new f68(11, zzvs.zzm), new f68(12, zzvs.zzn), new f68(13, zzvs.zzo), new f68(14, zzvs.zzp), new f68(15, zzvs.zzq)};
-        LinkedHashMap linkedHashMap = new LinkedHashMap(nr6.b(16));
-        nr6.d(linkedHashMap, f68VarArr);
+        g68[] g68VarArr = {new g68(0, zzvs.zzb), new g68(1, zzvs.zzc), new g68(2, zzvs.zzd), new g68(3, zzvs.zze), new g68(4, zzvs.zzf), new g68(5, zzvs.zzg), new g68(6, zzvs.zzh), new g68(7, zzvs.zzi), new g68(8, zzvs.zzj), new g68(9, zzvs.zzk), new g68(10, zzvs.zzl), new g68(11, zzvs.zzm), new g68(12, zzvs.zzn), new g68(13, zzvs.zzo), new g68(14, zzvs.zzp), new g68(15, zzvs.zzq)};
+        LinkedHashMap linkedHashMap = new LinkedHashMap(or6.b(16));
+        or6.d(linkedHashMap, g68VarArr);
         linkedHashMap.put(17, zzvs.zzs);
         linkedHashMap.put(16, zzvs.zzr);
         int i = Build.VERSION.SDK_INT;

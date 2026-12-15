@@ -1,74 +1,71 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class k8d extends TLObject {
-    public static final /* synthetic */ int i = 0;
-    public String a;
-    public TLRPC.InputWebFileLocation b;
-    public ArrayList c;
-    public int d;
-    public String e;
-    public boolean f;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class k8d extends hic {
+    public static final /* synthetic */ int b = 0;
 
-    public static k8d a(double d, double d2, long j, int i2, int i3, int i4, int i5) {
-        k8d k8dVar = new k8d();
-        TLRPC.TL_inputWebFileGeoPointLocation tL_inputWebFileGeoPointLocation = new TLRPC.TL_inputWebFileGeoPointLocation();
-        k8dVar.b = tL_inputWebFileGeoPointLocation;
-        TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
-        tL_inputWebFileGeoPointLocation.geo_point = tL_inputGeoPoint;
-        tL_inputWebFileGeoPointLocation.access_hash = j;
-        tL_inputGeoPoint.lat = d;
-        tL_inputGeoPoint._long = d2;
-        tL_inputWebFileGeoPointLocation.w = i2;
-        tL_inputWebFileGeoPointLocation.h = i3;
-        tL_inputWebFileGeoPointLocation.zoom = i4;
-        tL_inputWebFileGeoPointLocation.scale = i5;
-        k8dVar.e = "image/png";
-        k8dVar.a = String.format(Locale.US, "maps_%.6f_%.6f_%d_%d_%d_%d.png", Double.valueOf(d), Double.valueOf(d2), Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(i5));
-        k8dVar.c = new ArrayList();
-        return k8dVar;
+    static {
+        hic.h(new k8d());
     }
 
-    public static k8d b(TLRPC.GeoPoint geoPoint, int i2, int i3, int i4, int i5) {
-        return a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, i2, i3, i4, i5);
+    @Override // hic
+    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+        l8d l8dVar = (l8d) view;
+        String str = iicVar.o;
+        String str2 = (String) iicVar.m;
+        long j = iicVar.C;
+        ImageView imageView = l8dVar.a;
+        l8dVar.b.setText(str);
+        ny0 ny0Var = l8dVar.c;
+        ny0Var.setText(str2);
+        if (TextUtils.isEmpty(str)) {
+            ny0Var.setTranslationY(-bm.M(14.0f));
+            ny0Var.setScaleX(1.3f);
+            ny0Var.setScaleY(1.3f);
+        } else {
+            ny0Var.setTranslationY(0.0f);
+            ny0Var.setScaleX(1.0f);
+            ny0Var.setScaleY(1.0f);
+        }
+        l8dVar.e = str2;
+        if (TextUtils.isEmpty(str)) {
+            str = (str2.isEmpty() || TextUtils.isEmpty(str2)) ? "" : str2;
+        }
+        String charSequence = str.toString();
+        qm qmVar = l8dVar.d;
+        if (qmVar != null) {
+            qmVar.o(imageView);
+            l8dVar.d = null;
+        }
+        l8dVar.h = null;
+        if (j != 0) {
+            qm m = qm.m(glc.t0, j, null, 1);
+            l8dVar.d = m;
+            m.b(imageView);
+            imageView.setImageDrawable(l8dVar.d);
+        } else {
+            ShapeDrawable Y = eyb.Y(bm.M(6.0f), eyb.p1(0.1f, eyb.v0(null, eyb.A6, false)));
+            l8dVar.h = Y;
+            lp2 lp2Var = new lp2(Y, new um5(charSequence));
+            int M = bm.M(28.0f);
+            int M2 = bm.M(28.0f);
+            lp2Var.h = M;
+            lp2Var.n = M2;
+            imageView.setImageDrawable(lp2Var);
+        }
+        l8dVar.f = z;
+        l8dVar.invalidate();
     }
 
-    public static k8d c(TLRPC.WebDocument webDocument) {
-        if (webDocument instanceof TLRPC.TL_webDocument) {
-            k8d k8dVar = new k8d();
-            TLRPC.TL_webDocument tL_webDocument = (TLRPC.TL_webDocument) webDocument;
-            TLRPC.TL_inputWebFileLocation tL_inputWebFileLocation = new TLRPC.TL_inputWebFileLocation();
-            k8dVar.b = tL_inputWebFileLocation;
-            String str = webDocument.url;
-            k8dVar.a = str;
-            tL_inputWebFileLocation.url = str;
-            tL_inputWebFileLocation.access_hash = tL_webDocument.access_hash;
-            k8dVar.d = tL_webDocument.size;
-            k8dVar.e = tL_webDocument.mime_type;
-            k8dVar.c = tL_webDocument.attributes;
-            return k8dVar;
-        }
-        if (!(webDocument instanceof TLRPC.TL_webDocumentNoProxy)) {
-            return null;
-        }
-        k8d k8dVar2 = new k8d();
-        TLRPC.TL_webDocumentNoProxy tL_webDocumentNoProxy = (TLRPC.TL_webDocumentNoProxy) webDocument;
-        TLRPC.TL_inputWebFileLocation tL_inputWebFileLocation2 = new TLRPC.TL_inputWebFileLocation();
-        k8dVar2.b = tL_inputWebFileLocation2;
-        String str2 = webDocument.url;
-        k8dVar2.a = str2;
-        tL_inputWebFileLocation2.url = str2;
-        tL_inputWebFileLocation2.access_hash = tL_webDocumentNoProxy.access_hash;
-        k8dVar2.d = tL_webDocumentNoProxy.size;
-        k8dVar2.e = tL_webDocumentNoProxy.mime_type;
-        k8dVar2.c = tL_webDocumentNoProxy.attributes;
-        k8dVar2.f = true;
-        return k8dVar2;
+    @Override // hic
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        return new l8d(context);
     }
 }

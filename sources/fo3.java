@@ -2,14 +2,14 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class fo3 extends ki3 {
     public final /* synthetic */ byte a5;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fo3(om3 om3Var, Context context, boolean z, int i, yxb yxbVar) {
-        super(om3Var, context, z, i, yxbVar);
+    public /* synthetic */ fo3(om3 om3Var, Context context, boolean z, int i, ayb aybVar) {
+        super(om3Var, context, z, i, aybVar);
         this.a5 = (byte) 2;
     }
 

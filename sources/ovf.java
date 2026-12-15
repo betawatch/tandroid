@@ -1,36 +1,31 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class ovf {
-    public static final kvf a = new kvf();
-    public static final mvf b = new mvf();
-
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) wwf.g(obj, j);
-        if (list instanceof ivf) {
-            unmodifiableList = ((ivf) list).zzd();
-        } else {
-            if (kvf.c.isAssignableFrom(list.getClass())) {
-                return;
-            }
-            if ((list instanceof fwf) && (list instanceof tuf)) {
-                btf btfVar = (btf) ((tuf) list);
-                boolean z = btfVar.a;
-                if (z && z) {
-                    btfVar.a = false;
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
+public final class ovf extends qvf {
+    @Override // qvf
+    public final void a(long j, Object obj) {
+        dtf dtfVar = (dtf) ((vuf) ywf.g(obj, j));
+        if (dtfVar.a) {
+            dtfVar.a = false;
         }
-        wwf.i(obj, j, unmodifiableList);
     }
 
-    public abstract void b(long j, Object obj, Object obj2);
+    @Override // qvf
+    public final void b(long j, Object obj, Object obj2) {
+        vuf vufVar = (vuf) ywf.g(obj, j);
+        vuf vufVar2 = (vuf) ywf.g(obj2, j);
+        int size = vufVar.size();
+        int size2 = vufVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((dtf) vufVar).a) {
+                vufVar = vufVar.zzg(size2 + size);
+            }
+            vufVar.addAll(vufVar2);
+        }
+        if (size > 0) {
+            vufVar2 = vufVar;
+        }
+        ywf.i(obj, j, vufVar2);
+    }
 }

@@ -3,9 +3,9 @@
 import java.util.concurrent.TimeUnit;
 import java.util.function.LongSupplier;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class ev2 extends uo6 {
+public final class ev2 extends vo6 {
     public final TimeUnit j;
 
     public ev2(String str, LongSupplier longSupplier, TimeUnit timeUnit, int i) {

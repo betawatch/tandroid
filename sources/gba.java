@@ -1,80 +1,188 @@
 // default package
 
 import android.app.Activity;
-import android.text.TextUtils;
-import android.view.ViewPropertyAnimator;
+import android.content.Context;
 import android.widget.FrameLayout;
-import android.widget.TextView;
+import java.util.HashSet;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final class gba extends FrameLayout {
-    public final int a;
-    public final ad0 b;
-    public final mf0 c;
-    public final TextView d;
-    public ViewPropertyAnimator e;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class gba extends wz0 implements ov7 {
+    public final int O1;
+    public final v6b P1;
+    public final HashSet Q1;
+    public final pa4 R1;
+    public final FrameLayout S1;
+    public final o61 T1;
+    public t06 U1;
+    public final j55 V1;
+    public final j55 W1;
+    public tjc X1;
+    public vw5 Y1;
+    public boolean Z1;
+    public int a2;
 
-    public gba(Activity activity, int i) {
-        super(activity);
-        this.a = i;
-        this.b = new ad0((yxb) null);
-        mf0 mf0Var = new mf0(activity);
-        this.c = mf0Var;
-        mf0Var.setRoundRadius(bm.M(15.0f));
-        addView(mf0Var, h3f.d(30, 30.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(activity);
-        this.d = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setTextColor(-1);
-        textView.setTypeface(bm.o());
-        textView.setSingleLine();
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, h3f.d(-1, -2.0f, 51, 53.0f, 11.33f, 12.0f, 0.0f));
-        TextView textView2 = new TextView(activity);
-        textView2.setTextSize(1, 12.0f);
-        textView2.setTextColor(cyb.p1(0.85f, -1));
-        addView(textView2, h3f.d(-1, -2.0f, 51, 53.0f, 29.33f, 12.0f, 0.0f));
-        textView2.setText(bm.I2(hi6.M0(2131748525, null), false, bm.M(2.6666667f), bm.M(0.33f), 1.0f, R.drawable.msg_mini_forumarrow));
-        set(null);
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public gba(e eVar, long j, int i, u71 u71Var) {
+        super(r3, eVar, new vz0(r4));
+        Activity parentActivity = eVar.getParentActivity();
+        vz0 vz0Var = new vz0();
+        vz0Var.f = 2;
+        vz0Var.b = 3;
+        vz0Var.g = eVar.getResourceProvider();
+        this.Q1 = new HashSet();
+        this.Y1 = vw5.e;
+        Context context = getContext();
+        j55 j55Var = new j55();
+        this.V1 = j55Var;
+        j55Var.a(eyb.u0(eyb.X5, this.H0));
+        tm0 tm0Var = new tm0(j55Var, j55Var, j55Var);
+        j55 j55Var2 = new j55();
+        this.W1 = j55Var2;
+        int i2 = eyb.U6;
+        j55Var2.a(eyb.u0(i2, this.H0));
+        tm0 tm0Var2 = new tm0(j55Var2, j55Var2, j55Var2);
+        this.B1 = false;
+        this.A1 = bm.M(12.0f);
+        o0(eyb.u0(i2, this.H0));
+        O0();
+        this.O1 = i;
+        this.P1 = new v6b(this.a, j, true);
+        this.k1.setActionBarMenuOnItemClick(new fba(this, this.k1.x().a(1, R.drawable.ic_ab_other), j));
+        o61 o61Var = new o61(this.H0, getContext(), true);
+        this.T1 = o61Var;
+        o61Var.i(ii6.M0(2131750199, null), false, true);
+        o61Var.setEnabled(false);
+        o61Var.setStateListAnimator(null);
+        o61Var.f();
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.S1 = frameLayout;
+        int i3 = this.s0;
+        frameLayout.setPadding(i3, 0, i3, 0);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        frameLayout2.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
+        frameLayout2.addView(o61Var, j3f.c(-1.0f, -1));
+        frameLayout2.setOnClickListener(new ly8(this, u71Var, (byte) 10));
+        rm0 c = tm0Var.c(frameLayout2, null, false);
+        c.q(s4e.j(this.H0));
+        c.s(bm.M(28.0f));
+        c.r(bm.M(5.0f));
+        frameLayout2.setBackground(c);
+        t9f.b(frameLayout2, 0.02f, 1.5f);
+        frameLayout.addView(frameLayout2, j3f.d(-1, 64.0f, 80, 4.0f, 0.0f, 4.0f, 0.0f));
+        an0 an0Var = new an0(tm0Var2.c(frameLayout, null, false));
+        an0Var.b(bm.M(40.0f), true);
+        an0Var.H = sv7.w3;
+        frameLayout.setBackground(an0Var);
+        this.b.addView(frameLayout, j3f.e(-1, -2, 80));
+        getContext();
+        pa4 pa4Var = new pa4(3, false);
+        this.R1 = pa4Var;
+        pa4Var.O = new is1(this, (byte) 15);
+        this.j1.setPadding(bm.M(9.0f) + this.s0, 0, bm.M(9.0f) + this.s0, 0);
+        this.j1.setClipToPadding(false);
+        this.j1.setSelectorType(9);
+        this.j1.setSelectorDrawableColor(0);
+        this.j1.setLayoutManager(pa4Var);
+        this.j1.setOnItemClickListener(new hc9(this, (byte) 6));
+        this.j1.k(new ap7(this, (byte) 20));
+        ve3 ve3Var = new ve3();
+        ve3Var.m = false;
+        ve3Var.C = false;
+        ve3Var.o(f73.h);
+        ve3Var.n(350L);
+        this.j1.setItemAnimator(ve3Var);
+        this.X1.O(true);
+        sv7.f(this.a).b(this, sv7.J3);
+        T0();
     }
 
-    public final void a(boolean z, boolean z2) {
-        ViewPropertyAnimator viewPropertyAnimator = this.e;
-        if (viewPropertyAnimator != null) {
-            viewPropertyAnimator.cancel();
-            this.e = null;
-        }
-        if (!z2) {
-            setVisibility(z ? 0 : 8);
-            setAlpha(z ? 1.0f : 0.0f);
-        } else {
-            setVisibility(0);
-            ViewPropertyAnimator duration = animate().alpha(z ? 1.0f : 0.0f).setInterpolator(f73.h).withEndAction(new hc8((byte) 11, (Object) this, z)).setDuration(320L);
-            this.e = duration;
-            duration.start();
-        }
+    @Override // wz0
+    public final dg9 B0(eg9 eg9Var) {
+        tjc tjcVar = new tjc(eg9Var, getContext(), this.a, 0, false, new gr8(this, (byte) 20), this.H0);
+        this.X1 = tjcVar;
+        tjcVar.r = false;
+        return tjcVar;
     }
 
-    public void set(TLRPC.InputPeer inputPeer) {
-        int i = this.a;
-        long e = inputPeer == null ? dlc.h(i).e() : si3.m(inputPeer);
-        TextView textView = this.d;
-        mf0 mf0Var = this.c;
-        ad0 ad0Var = this.b;
-        if (e >= 0) {
-            TLRPC.User X1 = lj7.s1(i).X1(Long.valueOf(e));
-            ad0Var.q(X1);
-            mf0Var.g(X1, ad0Var);
-            textView.setText(rlc.r(X1));
+    @Override // wz0
+    public final CharSequence E0() {
+        return ii6.M0(2131750198, null);
+    }
+
+    public final void T0() {
+        this.j1.setPadding(bm.M(9.0f) + this.Y1.a + this.s0, 0, bm.M(9.0f) + this.Y1.c + this.s0, this.Y1.d);
+        vw5 vw5Var = this.Y1;
+        int i = vw5Var.a;
+        int i2 = this.s0;
+        int i3 = vw5Var.c + i2;
+        int i4 = vw5Var.d;
+        this.S1.setPadding(i + i2, 0, i3, i4);
+    }
+
+    public final boolean U0() {
+        eg9 eg9Var = this.j1;
+        if (eg9Var != null && eg9Var.H) {
+            for (int i = 0; i < eg9Var.getChildCount(); i++) {
+                if (eg9Var.getChildAt(i) instanceof ro4) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // vy0
+    public final pdd V(pdd pddVar) {
+        this.Y1 = bm.I0(pddVar, false);
+        T0();
+        return pdd.b;
+    }
+
+    @Override // ov7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        tjc tjcVar;
+        if (i != sv7.J3 || (tjcVar = this.X1) == null) {
             return;
         }
-        TLRPC.Chat M0 = lj7.s1(i).M0(Long.valueOf(-e));
-        ad0Var.p(M0);
-        mf0Var.g(M0, ad0Var);
-        textView.setText(M0 == null ? "" : M0.title);
+        tjcVar.O(true);
+        if (U0()) {
+            this.P1.a();
+        }
+    }
+
+    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        sv7.f(this.a).n(this, sv7.J3);
+        super.dismiss();
+    }
+
+    @Override // vy0
+    public final void l0() {
+        super.l0();
+        try {
+            j55 j55Var = this.V1;
+            if (j55Var != null) {
+                j55Var.a(eyb.u0(eyb.X5, this.H0));
+            }
+            j55 j55Var2 = this.W1;
+            if (j55Var2 != null) {
+                j55Var2.a(eyb.u0(eyb.U6, this.H0));
+            }
+            int u0 = eyb.u0(eyb.U6, this.H0);
+            if (this.Z1 && u0 == this.a2) {
+                return;
+            }
+            this.Z1 = true;
+            this.a2 = u0;
+            o0(u0);
+        } catch (Exception e) {
+            cg4.g(e, true);
+        }
     }
 }

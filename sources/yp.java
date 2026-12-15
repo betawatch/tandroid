@@ -5,7 +5,7 @@ import android.content.IntentFilter;
 import android.util.SparseIntArray;
 import android.view.MenuItem;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public abstract class yp {
     public Object a;
@@ -32,22 +32,22 @@ public abstract class yp {
     public abstract int e();
 
     public final MenuItem f(MenuItem menuItem) {
-        if (!(menuItem instanceof vpb)) {
+        if (!(menuItem instanceof zpb)) {
             return menuItem;
         }
-        vpb vpbVar = (vpb) menuItem;
-        lva lvaVar = (lva) this.b;
-        if (lvaVar == null) {
-            lvaVar = new lva(0);
-            this.b = lvaVar;
+        zpb zpbVar = (zpb) menuItem;
+        mva mvaVar = (mva) this.b;
+        if (mvaVar == null) {
+            mvaVar = new mva(0);
+            this.b = mvaVar;
         }
-        MenuItem menuItem2 = (MenuItem) lvaVar.get(vpbVar);
+        MenuItem menuItem2 = (MenuItem) mvaVar.get(zpbVar);
         if (menuItem2 != null) {
             return menuItem2;
         }
-        s87 s87Var = new s87((Context) this.a, vpbVar);
-        ((lva) this.b).put(vpbVar, s87Var);
-        return s87Var;
+        t87 t87Var = new t87((Context) this.a, zpbVar);
+        ((mva) this.b).put(zpbVar, t87Var);
+        return t87Var;
     }
 
     public final int g(int i, int i2) {

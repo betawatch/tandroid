@@ -1,22 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public enum uge implements r3f {
-    b(0),
-    c(1),
-    d(2),
-    e(3);
+public final class uge extends f3f {
+    private static final uge zzg;
+    private static volatile vbf zzh;
+    private int zzc;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    uge(int i) {
-        this.a = i;
+    static {
+        uge ugeVar = new uge();
+        zzg = ugeVar;
+        f3f.g(uge.class, ugeVar);
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + uge.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, vbf] */
+    @Override // f3f
+    public final Object d(int i) {
+        vbf vbfVar;
+        switch (eie.a[i - 1]) {
+            case 1:
+                return new uge();
+            case 2:
+                return new sge(zzg);
+            case 3:
+                return new kcf(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဌ\u0001\u0003ဈ\u0002", new Object[]{"zzc", "zzd", uie.h, "zze", uie.i, "zzf"});
+            case 4:
+                return zzg;
+            case 5:
+                vbf vbfVar2 = zzh;
+                if (vbfVar2 != null) {
+                    return vbfVar2;
+                }
+                synchronized (uge.class) {
+                    vbf vbfVar3 = zzh;
+                    vbfVar = vbfVar3;
+                    if (vbfVar3 == null) {
+                        ?? a3fVar = new a3f();
+                        zzh = a3fVar;
+                        vbfVar = a3fVar;
+                    }
+                }
+                return vbfVar;
+            case 6:
+                return (byte) 1;
+            default:
+                zad.b();
+            case 7:
+                return null;
+        }
     }
 }

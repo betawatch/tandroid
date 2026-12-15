@@ -1,47 +1,70 @@
 // default package
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.io.Closeable;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.util.Pair;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class en7 implements Closeable, w96 {
-    public static final s33 e = new s33("MobileVisionBase", "", (byte) 1);
-    public final AtomicBoolean a = new AtomicBoolean(false);
-    public final kp6 b;
-    public final CancellationTokenSource c;
-    public final Executor d;
+public final class en7 implements d8a {
+    public final long[] a;
+    public final long[] b;
+    public final long c;
 
-    public en7(kp6 kp6Var, Executor executor) {
-        this.b = kp6Var;
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        this.c = cancellationTokenSource;
-        this.d = executor;
-        ((AtomicInteger) kp6Var.b).incrementAndGet();
-        kp6Var.a(executor, grd.a, cancellationTokenSource.getToken()).addOnFailureListener(yhf.f);
+    public en7(long j, long[] jArr, long[] jArr2) {
+        this.a = jArr;
+        this.b = jArr2;
+        this.c = j == -9223372036854775807L ? pmc.T(jArr2[jArr2.length - 1]) : j;
     }
 
-    public final synchronized Task c(sw5 sw5Var) {
-        if (this.a.get()) {
-            return Tasks.forException(new an7("This detector is already closed!", 14));
+    public static Pair i(long j, long[] jArr, long[] jArr2) {
+        int f = pmc.f(jArr, j, true);
+        long j2 = jArr[f];
+        long j3 = jArr2[f];
+        int i = f + 1;
+        if (i == jArr.length) {
+            return Pair.create(Long.valueOf(j2), Long.valueOf(j3));
         }
-        if (sw5Var.b < 32 || sw5Var.c < 32) {
-            return Tasks.forException(new an7("InputImage width and height should be at least 32!", 3));
-        }
-        return this.b.a(this.d, new vta(this, sw5Var), this.c.getToken());
+        return Pair.create(Long.valueOf(j), Long.valueOf(((long) ((jArr[i] == j2 ? 0.0d : (j - j2) / (r6 - j2)) * (jArr2[i] - j3))) + j3));
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    @m08(n96.ON_DESTROY)
-    public synchronized void close() {
-        if (!this.a.getAndSet(true)) {
-            this.c.cancel();
-            this.b.g(this.d);
-        }
+    @Override // d8a
+    public final long a() {
+        return -1L;
+    }
+
+    @Override // d8a
+    public final long b() {
+        return 0L;
+    }
+
+    @Override // d8a
+    public final long c(long j) {
+        return pmc.T(((Long) i(j, this.a, this.b).second).longValue());
+    }
+
+    @Override // y7a
+    public final boolean d() {
+        return true;
+    }
+
+    @Override // y7a
+    public final boolean e() {
+        return false;
+    }
+
+    @Override // y7a
+    public final x7a f(long j) {
+        Pair i = i(pmc.i0(pmc.j(j, 0L, this.c)), this.b, this.a);
+        a8a a8aVar = new a8a(pmc.T(((Long) i.first).longValue()), ((Long) i.second).longValue());
+        return new x7a(a8aVar, a8aVar);
+    }
+
+    @Override // d8a
+    public final int g() {
+        return -2147483647;
+    }
+
+    @Override // y7a
+    public final long h() {
+        return this.c;
     }
 }

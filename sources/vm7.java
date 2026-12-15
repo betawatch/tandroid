@@ -1,45 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class vm7 {
-    public final fn7 a;
+    public final char a;
     public final int b;
-    public final int c;
-    public final byte d;
-    public final vm7 e;
-    public final int f;
+    public final vm7 c;
+    public final int d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public vm7(vl4 vl4Var, fn7 fn7Var, int i, int i2, int i3, vm7 vm7Var, foc focVar) {
-        this.a = fn7Var;
+    public vm7(char c, yv3 yv3Var, int i, vm7 vm7Var) {
+        char c2 = c == 65535 ? (char) 1000 : c;
+        this.a = c2;
         this.b = i;
-        fn7 fn7Var2 = fn7.h;
-        int i4 = (fn7Var == fn7Var2 || vm7Var == null) ? i2 : vm7Var.c;
-        this.c = i4;
-        this.d = i3;
-        this.e = vm7Var;
-        boolean z = false;
-        int i5 = vm7Var != null ? vm7Var.f : 0;
-        if ((fn7Var == fn7Var2 && vm7Var == null && i4 != 0) || (vm7Var != null && i4 != vm7Var.c)) {
-            z = true;
-        }
-        i5 = (vm7Var == null || fn7Var != vm7Var.a || z) ? i5 + fn7Var.a(focVar) + 4 : i5;
-        int ordinal = fn7Var.ordinal();
-        if (ordinal != 1) {
-            if (ordinal == 2) {
-                i5 += i3 != 1 ? 11 : 6;
-            } else if (ordinal == 4) {
-                i5 += ((String) vl4Var.b).substring(i, i3 + i).getBytes(((xv3) vl4Var.c).a[i2].charset()).length << 3;
-                if (z) {
-                    i5 += 12;
-                }
-            } else if (ordinal == 6) {
-                i5 += 13;
-            }
-        } else {
-            i5 += i3 != 1 ? i3 == 2 ? 7 : 10 : 4;
-        }
-        this.f = i5;
+        this.c = vm7Var;
+        int length = c2 == 1000 ? 1 : String.valueOf(c).getBytes(yv3Var.a[i].charset()).length;
+        length = (vm7Var == null ? 0 : vm7Var.b) != i ? length + 3 : length;
+        this.d = vm7Var != null ? length + vm7Var.d : length;
     }
 }

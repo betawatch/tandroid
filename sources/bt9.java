@@ -1,153 +1,236 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.style.ReplacementSpan;
+import android.graphics.Rect;
+import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class bt9 extends ReplacementSpan {
-    public final zs9 a;
-    public final TL_iv.textButton b;
-    public final RectF c = new RectF();
-    public float d;
-    public boolean e;
-    public int f;
-    public View h;
+public final class bt9 extends zs9 {
+    public final at9[] Z;
+    public final int a0;
+    public int b0;
+    public at9 c0;
+    public at9 d0;
+    public final nl2 e0;
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0046  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x004d  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public bt9(cu9 cu9Var, int i, TL_iv.textButton textbutton, Boolean bool) {
-        boolean z;
-        boolean z2;
-        this.b = textbutton;
-        TL_iv.RichText richText = textbutton.text;
-        if (richText instanceof TL_iv.textConcat) {
-            TL_iv.textConcat textconcat = (TL_iv.textConcat) richText;
-            if (!textconcat.texts.isEmpty()) {
-                boolean z3 = textconcat.texts.get(0) instanceof TL_iv.textCustomEmoji;
-                z2 = o40.h(1, textconcat.texts) instanceof TL_iv.textCustomEmoji;
-                z = z3;
-                TL_keyboard.RichButtonStyle richButtonStyle = textbutton.style;
-                boolean z4 = richButtonStyle == null && richButtonStyle.link;
-                SpannableStringBuilder l = cu9Var.l(textbutton.text, !z4 ? cu9.Q(512, 0) : cu9.Q(16, 13));
-                TL_keyboard.InlineButtonType inlineButtonType = textbutton.type;
-                zs9 zs9Var = new zs9(cu9Var, i, l, null, inlineButtonType, textbutton.style, inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeDisabled, z, z2, z4, true, bool, new i49(this, (byte) 27));
-                this.a = zs9Var;
-                zs9Var.e = zs9Var.i();
-            }
+    public bt9(du9 du9Var, Rect rect, int i, TL_iv.pageBlockButtonRow pageblockbuttonrow) {
+        super(du9Var, rect, i);
+        this.b0 = -1;
+        this.e0 = new nl2(new a09(this, (byte) 8));
+        this.Z = new at9[pageblockbuttonrow.buttons.size()];
+        int size = pageblockbuttonrow.buttons.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            at9[] at9VarArr = this.Z;
+            TL_keyboard.PageButton pageButton = pageblockbuttonrow.buttons.get(i2);
+            at9VarArr[i2] = new at9(du9Var, i, du9Var.l(pageButton.text, du9.Q(16, 13)), pageButton, pageButton.type, pageButton.style, jrb.c(pageButton, TL_keyboard.TL_inlineButtonTypeDisabled.class), false, false, false, false, null, new j49(this, (byte) 26));
         }
-        z = false;
-        z2 = false;
-        TL_keyboard.RichButtonStyle richButtonStyle2 = textbutton.style;
-        if (richButtonStyle2 == null) {
-        }
-        SpannableStringBuilder l2 = cu9Var.l(textbutton.text, !z4 ? cu9.Q(512, 0) : cu9.Q(16, 13));
-        TL_keyboard.InlineButtonType inlineButtonType2 = textbutton.type;
-        zs9 zs9Var2 = new zs9(cu9Var, i, l2, null, inlineButtonType2, textbutton.style, inlineButtonType2 instanceof TL_keyboard.TL_inlineButtonTypeDisabled, z, z2, z4, true, bool, new i49(this, (byte) 27));
-        this.a = zs9Var2;
-        zs9Var2.e = zs9Var2.i();
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2;
-        zs9 zs9Var = this.a;
-        int i6 = zs9Var.a.s;
-        int i7 = (i6 <= 0 || this.f <= 0) ? 0 : 1;
-        if (i7 == 0 && i6 > 0 && (charSequence instanceof Spanned)) {
-            zt9[] zt9VarArr = (zt9[]) ((Spanned) charSequence).getSpans(i, i2, zt9.class);
-            int length = zt9VarArr.length;
-            int i8 = 0;
-            while (true) {
-                if (i8 >= length) {
-                    break;
-                }
-                if ((zt9VarArr[i8].b & 15) == 14) {
-                    i7 = 1;
-                    break;
-                }
-                i8++;
-            }
-        }
-        if (i7 != 0) {
-            f2 = (i3 + i5) / 2.0f;
+        if (pageblockbuttonrow.align_left) {
+            this.a0 = 1;
+        } else if (pageblockbuttonrow.align_center) {
+            this.a0 = 3;
+        } else if (pageblockbuttonrow.align_right) {
+            this.a0 = 2;
         } else {
-            Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
-            f2 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + i4;
+            this.a0 = 4;
         }
-        canvas.save();
-        int round = Math.round(f + (zs9Var.s ? 0 : bm.M(1.0f)));
-        int ceil = (int) Math.ceil((f2 - (zs9Var.d() / 2.0f)) + (i7 ^ 1));
-        float f3 = round;
-        float f4 = ceil;
-        this.c.set(f3, f4, round + zs9Var.e, zs9Var.d() + ceil);
-        canvas.translate(f3, f4);
-        zs9Var.b(canvas);
-        canvas.restore();
+        l0(k0());
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+    @Override // zs9
+    public final int J() {
+        at9[] at9VarArr = this.Z;
+        int M = at9VarArr.length == 0 ? bm.M(this.a.M + 18) : at9VarArr[0].d();
+        Rect rect = this.b;
+        return bm.M(4.333f) + rect.top + M + rect.bottom;
+    }
+
+    @Override // zs9
+    public final int L() {
+        Rect rect = this.b;
+        return k0() + rect.left + rect.right;
+    }
+
+    @Override // zs9
+    public final boolean R() {
+        return this.d0 != null;
+    }
+
+    @Override // zs9
+    public final void U() {
+        for (at9 at9Var : this.Z) {
+            at9Var.a(this.Y);
+        }
+    }
+
+    @Override // zs9
+    public final void W() {
+        for (at9 at9Var : this.Z) {
+            at9Var.a.h(this.Y);
+        }
+    }
+
+    @Override // zs9
+    public final boolean Z(MotionEvent motionEvent) {
+        View view = this.Y;
+        if (view == null) {
+            return false;
+        }
+        return this.e0.a(view, motionEvent);
+    }
+
+    public final at9 j0(float f, float f2) {
+        n0();
+        at9[] at9VarArr = this.Z;
+        int M = at9VarArr.length == 0 ? bm.M(this.a.M + 18) : at9VarArr[0].d();
+        float J = (J() - M) / 2.0f;
+        if (f2 < J || f2 > J + M) {
+            return null;
+        }
+        for (at9 at9Var : at9VarArr) {
+            if (f >= at9Var.d && f <= r1 + at9Var.e) {
+                return at9Var;
+            }
+        }
+        return null;
+    }
+
+    public final int k0() {
+        at9[] at9VarArr = this.Z;
+        int length = at9VarArr.length;
+        if (length == 0) {
+            return 0;
+        }
+        int M = (length - 1) * bm.M(7.0f);
+        for (at9 at9Var : at9VarArr) {
+            M += at9Var.i();
+        }
+        return Math.min(this.c, M);
+    }
+
+    public final void l0(int i) {
+        boolean z;
+        int i2;
         int i3;
         int i4;
-        int i5;
-        int i6;
-        int i7;
-        boolean z = this.e && fontMetricsInt != null;
-        if (z) {
-            i3 = fontMetricsInt.top;
-            i4 = fontMetricsInt.ascent;
-            i5 = fontMetricsInt.descent;
-            i6 = fontMetricsInt.bottom;
-            i7 = fontMetricsInt.leading;
-        } else {
-            i3 = 0;
-            i4 = 0;
-            i5 = 0;
-            i6 = 0;
-            i7 = 0;
-        }
-        int M = bm.M(8.0f);
-        int M2 = bm.M(10.0f);
-        zs9 zs9Var = this.a;
-        if (fontMetricsInt != null && zs9Var.s) {
-            float f = this.d;
-            int i8 = (int) (((-M2) - M) * f);
-            fontMetricsInt.top = i8;
-            int i9 = (int) ((M2 - M) * f);
-            fontMetricsInt.bottom = i9;
-            fontMetricsInt.ascent = i8;
-            fontMetricsInt.descent = i9;
-            fontMetricsInt.leading = 0;
-        }
-        if (z) {
-            fontMetricsInt.top = i3;
-            fontMetricsInt.ascent = i4;
-            fontMetricsInt.descent = i5;
-            fontMetricsInt.bottom = i6;
-            fontMetricsInt.leading = i7;
-            int i10 = this.f;
-            int i11 = i5 - i4;
-            if (i10 > i11) {
-                int i12 = i10 - i11;
-                int i13 = (i12 + 1) / 2;
-                int i14 = i4 - i13;
-                fontMetricsInt.ascent = i14;
-                fontMetricsInt.descent = i5 + (i12 - i13);
-                fontMetricsInt.top = Math.min(i3, i14);
-                fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
+        this.b0 = i;
+        at9[] at9VarArr = this.Z;
+        int length = at9VarArr.length;
+        if (length != 0) {
+            int M = bm.M(7.0f);
+            int i5 = (length - 1) * M;
+            int max = Math.max(0, i - i5);
+            int i6 = 0;
+            for (at9 at9Var : at9VarArr) {
+                int i7 = at9Var.i();
+                at9Var.e = i7;
+                i6 += i7;
+            }
+            int i8 = this.a0;
+            if (i6 > max) {
+                int i9 = 0;
+                for (at9 at9Var2 : at9VarArr) {
+                    i9 += at9Var2.e - at9Var2.f();
+                }
+                if (i9 <= 0) {
+                    for (at9 at9Var3 : at9VarArr) {
+                        at9Var3.e = at9Var3.f();
+                    }
+                } else {
+                    int min = Math.min(i6 - max, i9);
+                    int i10 = 0;
+                    int i11 = 0;
+                    while (i10 < at9VarArr.length) {
+                        at9 at9Var4 = at9VarArr[i10];
+                        int f = at9Var4.e - at9Var4.f();
+                        if (i10 == at9VarArr.length - 1) {
+                            i4 = min - i11;
+                            i3 = i10;
+                        } else {
+                            i3 = i10;
+                            i4 = (int) ((min * f) / i9);
+                        }
+                        int min2 = Math.min(i4, f);
+                        at9Var4.e -= min2;
+                        i11 += min2;
+                        i10 = i3 + 1;
+                    }
+                }
+            } else if (i8 == 4) {
+                boolean[] zArr = new boolean[at9VarArr.length];
+                int length2 = at9VarArr.length;
+                for (boolean z2 = true; z2 && length2 > 0; z2 = z) {
+                    int i12 = max / length2;
+                    z = false;
+                    for (int i13 = 0; i13 < at9VarArr.length; i13++) {
+                        if (!zArr[i13] && (i2 = at9VarArr[i13].e) > i12) {
+                            zArr[i13] = true;
+                            max -= i2;
+                            length2--;
+                            z = true;
+                        }
+                    }
+                }
+                if (length2 > 0) {
+                    int i14 = max / length2;
+                    int i15 = max - (length2 * i14);
+                    for (int i16 = 0; i16 < at9VarArr.length; i16++) {
+                        if (!zArr[i16]) {
+                            int i17 = i15 - 1;
+                            at9VarArr[i16].e = (i15 > 0 ? 1 : 0) + i14;
+                            i15 = i17;
+                        }
+                    }
+                }
+            }
+            for (at9 at9Var5 : at9VarArr) {
+                i5 += at9Var5.e;
+            }
+            int F = dt8.F(i8);
+            int i18 = F != 1 ? F != 2 ? 0 : (i - i5) / 2 : i - i5;
+            for (at9 at9Var6 : at9VarArr) {
+                at9Var6.d = i18;
+                i18 += at9Var6.e + M;
             }
         }
-        return zs9Var.e + (zs9Var.s ? 0 : bm.M(1.0f) << 1);
+    }
+
+    public final void m0(at9 at9Var) {
+        at9 at9Var2 = this.c0;
+        if (at9Var2 != at9Var) {
+            if (at9Var2 != null) {
+                at9Var2.n(false);
+            }
+            this.c0 = at9Var;
+            if (at9Var != null) {
+                at9Var.n(true);
+            }
+        }
+    }
+
+    public final void n0() {
+        du9 du9Var = this.a;
+        int i = du9Var.C;
+        int i2 = du9Var.S;
+        int i3 = ((i + i2) + du9Var.T) - (i2 << 1);
+        Rect rect = this.b;
+        int max = Math.max(0, (i3 - rect.left) - rect.right);
+        if (this.b0 != max) {
+            l0(max);
+        }
+    }
+
+    @Override // zs9
+    public final void r(Canvas canvas) {
+        n0();
+        for (at9 at9Var : this.Z) {
+            canvas.save();
+            canvas.translate(at9Var.d, Math.round((J() - at9Var.d()) / 2.0f));
+            at9Var.b(canvas);
+            canvas.restore();
+        }
     }
 }

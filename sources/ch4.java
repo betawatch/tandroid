@@ -1,27 +1,19 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class ch4 extends rz2 {
-    public eh4 a;
-    public lg4 b;
-    public boolean c;
-    public /* synthetic */ Object d;
-    public final /* synthetic */ eh4 e;
-    public int f;
+public final class ch4 {
+    public static final LinkedHashSet d = new LinkedHashSet();
+    public static final Object e = new Object();
+    public final tha a;
+    public final tv4 b;
+    public final rv4 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ch4(eh4 eh4Var, rz2 rz2Var) {
-        super(rz2Var);
-        this.e = eh4Var;
-    }
-
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= TLObject.FLAG_31;
-        return this.e.a(null, this);
+    public ch4(tha thaVar, tv4 tv4Var, rv4 rv4Var) {
+        this.a = thaVar;
+        this.b = tv4Var;
+        this.c = rv4Var;
     }
 }

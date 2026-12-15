@@ -1,30 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class yzd extends bkc {
-    public static final Object c = new Object();
-    public Object b;
+public final class yzd {
+    public static final yzd a;
+    public static final /* synthetic */ yzd[] b;
 
-    public yzd(Object obj) {
-        super((byte) 10);
-        this.b = obj;
+    static {
+        yzd yzdVar = new yzd("DEFAULT", 0);
+        a = yzdVar;
+        b = new yzd[]{yzdVar, new yzd("SIGNED", 1), new yzd("FIXED", 2)};
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b != c;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        Object obj = this.b;
-        Object obj2 = c;
-        if (obj != obj2) {
-            this.b = obj2;
-            return obj;
-        }
-        g95.p();
-        return null;
+    public static yzd[] values() {
+        return (yzd[]) b.clone();
     }
 }

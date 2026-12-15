@@ -1,82 +1,83 @@
 // default package
 
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import java.io.Serializable;
 import java.util.HashMap;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class t88 extends rl8 {
-    public final /* synthetic */ r98 a;
+public final class t88 implements TextWatcher {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ EditTextBoldCursor b;
+    public final /* synthetic */ Serializable c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ ov7 e;
 
-    public t88(r98 r98Var) {
-        this.a = r98Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public t88(qeb qebVar, int[] iArr, TextView textView, EditTextBoldCursor editTextBoldCursor) {
+        this.e = qebVar;
+        this.c = iArr;
+        this.d = textView;
+        this.b = editTextBoldCursor;
     }
 
-    @Override // rl8, xl8
-    public final void A(int i) {
-        r98 r98Var = this.a;
-        byte b = r98Var.T0;
-        k7a k7aVar = b == 1 ? r98Var.k1 : b == 4 ? (k7a) r98Var.l1.get(i) : b == 2 ? r98Var.m1 : b == 3 ? r98Var.n1 : (k7a) r98Var.j1.get(i);
-        p98 p98Var = (p98) r98Var.o1.remove(k7aVar);
-        if (p98Var == null) {
-            return;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        switch (this.a) {
+            case 0:
+                s98 s98Var = (s98) this.e;
+                String str = (String) this.c;
+                boolean z = ((HashMap) this.d) == s98Var.u1;
+                EditTextBoldCursor editTextBoldCursor = this.b;
+                s98Var.Q0(editTextBoldCursor, str, editable, z);
+                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
+                EditTextBoldCursor editTextBoldCursor2 = s98Var.Z[intValue];
+                if (intValue == 6) {
+                    s98Var.S0(true);
+                    break;
+                }
+                break;
         }
-        String h1 = r98.h1(k7aVar);
-        byte b2 = r98Var.T0;
-        String str = null;
-        if (b2 == 1) {
-            r98Var.k1 = null;
-            str = o40.j("selfie", h1);
-        } else if (b2 == 4) {
-            str = o40.j("translation", h1);
-        } else if (b2 == 2) {
-            r98Var.m1 = null;
-            str = o40.j("front", h1);
-        } else if (b2 == 3) {
-            r98Var.n1 = null;
-            str = o40.j("reverse", h1);
-        } else if (b2 == 0) {
-            str = o40.j("files", h1);
-        }
-        if (str != null) {
-            HashMap hashMap = r98Var.y1;
-            if (hashMap != null) {
-                hashMap.remove(str);
-            }
-            HashMap hashMap2 = r98Var.z1;
-            if (hashMap2 != null) {
-                hashMap2.remove(str);
-            }
-        }
-        r98Var.X1(r98Var.T0);
-        r98Var.j0.removeView(p98Var);
     }
 
-    @Override // rl8, xl8
-    public final yl8 M(ab7 ab7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        if (i < 0) {
-            return null;
-        }
-        r98 r98Var = this.a;
-        if (i >= r98Var.j0.getChildCount()) {
-            return null;
-        }
-        p98 p98Var = (p98) r98Var.j0.getChildAt(i);
-        int[] iArr = new int[2];
-        p98Var.c.getLocationInWindow(iArr);
-        yl8 yl8Var = new yl8();
-        yl8Var.b = iArr[0];
-        yl8Var.c = iArr[1];
-        yl8Var.d = r98Var.j0;
-        ImageReceiver imageReceiver = p98Var.c.getImageReceiver();
-        yl8Var.a = imageReceiver;
-        yl8Var.e = imageReceiver.p();
-        return yl8Var;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override // rl8, xl8
-    public final String c0() {
-        return this.a.T0 == 1 ? hi6.a0("PassportDeleteSelfieAlert", null, 2131747223, new Object[0]) : hi6.a0("PassportDeleteScanAlert", null, 2131747225, new Object[0]);
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                if (((int[]) this.c)[0] == 2) {
+                    ((qeb) this.e).z0((TextView) this.d, this.b.getText().toString(), false);
+                    break;
+                }
+                break;
+        }
+    }
+
+    public t88(s98 s98Var, EditTextBoldCursor editTextBoldCursor, String str, HashMap hashMap) {
+        this.e = s98Var;
+        this.b = editTextBoldCursor;
+        this.c = str;
+        this.d = hashMap;
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

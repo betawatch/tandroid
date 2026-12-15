@@ -1,27 +1,18 @@
 // default package
 
-import org.telegram.messenger.a;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kqb implements ky7, my7 {
-    public final /* synthetic */ mqb a;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class kqb {
+    public final HashMap a = new HashMap();
 
-    @Override // ky7
-    public final String c(int i) {
-        return this.a.n[i];
-    }
-
-    @Override // my7
-    public final void k(oy7 oy7Var, int i) {
-        mqb mqbVar = this.a;
-        mqbVar.b();
-        goa.n1 = i;
-        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("ChatSwipeAction", goa.n1).apply();
-        mqbVar.invalidate();
-        try {
-            oy7Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
+    public kqb(String str) {
+        for (String str2 : str.split(";")) {
+            String[] split = str2.split(":");
+            if (split.length == 2) {
+                this.a.put(split[0].trim(), split[1].trim());
+            }
         }
     }
 }

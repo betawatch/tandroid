@@ -1,252 +1,213 @@
 // default package
 
-import java.io.BufferedInputStream;
-import java.io.BufferedReader;
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
-import java.net.InetAddress;
-import java.net.SocketException;
-import java.net.SocketTimeoutException;
+import j$.util.DesugarCollections;
+import java.io.File;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
-import java.util.StringTokenizer;
 import java.util.logging.Level;
-import javax.net.ssl.SSLException;
-import org.telegram.tgnet.TLObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class xq7 {
-    public final wq7 a;
-    public final OutputStream b;
-    public final BufferedInputStream c;
-    public int d;
-    public int e;
-    public String f;
-    public int g;
-    public HashMap h;
-    public final HashMap i;
-    public vq7 j;
-    public final String k;
-    public String l;
-    public final /* synthetic */ br7 m;
+public final class xq7 implements j73 {
+    public final /* synthetic */ byte a;
+    public final ArrayList b;
 
-    public xq7(br7 br7Var, wq7 wq7Var, InputStream inputStream, OutputStream outputStream, InetAddress inetAddress) {
-        this.m = br7Var;
-        this.a = wq7Var;
-        this.c = new BufferedInputStream(inputStream, TLObject.FLAG_13);
-        this.b = outputStream;
-        this.k = (inetAddress.isLoopbackAddress() || inetAddress.isAnyLocalAddress()) ? "127.0.0.1" : inetAddress.getHostAddress().toString();
-        if (!inetAddress.isLoopbackAddress() && !inetAddress.isAnyLocalAddress()) {
-            inetAddress.getHostName().getClass();
-        }
-        this.i = new HashMap();
-    }
-
-    public static void b(String str, HashMap hashMap) {
-        String trim;
-        String str2;
-        StringTokenizer stringTokenizer = new StringTokenizer(str, "&");
-        while (stringTokenizer.hasMoreTokens()) {
-            String nextToken = stringTokenizer.nextToken();
-            int indexOf = nextToken.indexOf(61);
-            if (indexOf >= 0) {
-                trim = br7.a(nextToken.substring(0, indexOf)).trim();
-                str2 = br7.a(nextToken.substring(indexOf + 1));
-            } else {
-                trim = br7.a(nextToken).trim();
-                str2 = "";
-            }
-            List list = (List) hashMap.get(trim);
-            if (list == null) {
-                list = new ArrayList();
-                hashMap.put(trim, list);
-            }
-            list.add(str2);
-        }
-    }
-
-    public static int d(int i, byte[] bArr) {
-        int i2;
-        int i3 = 0;
-        while (true) {
-            int i4 = i3 + 1;
-            if (i4 >= i) {
-                return 0;
-            }
-            byte b = bArr[i3];
-            if (b == 13 && bArr[i4] == 10 && (i2 = i3 + 3) < i && bArr[i3 + 2] == 13 && bArr[i2] == 10) {
-                return i3 + 4;
-            }
-            if (b == 10 && bArr[i4] == 10) {
-                return i3 + 2;
-            }
-            i3 = i4;
-        }
-    }
-
-    public final void a(BufferedReader bufferedReader, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
-        String a;
-        try {
-            String readLine = bufferedReader.readLine();
-            if (readLine == null) {
-                return;
-            }
-            StringTokenizer stringTokenizer = new StringTokenizer(readLine);
-            if (!stringTokenizer.hasMoreTokens()) {
-                throw new ar7("BAD REQUEST: Syntax error. Usage: GET /example/file.html");
-            }
-            hashMap.put("method", stringTokenizer.nextToken());
-            if (!stringTokenizer.hasMoreTokens()) {
-                throw new ar7("BAD REQUEST: Missing URI. Usage: GET /example/file.html");
-            }
-            String nextToken = stringTokenizer.nextToken();
-            int indexOf = nextToken.indexOf(63);
-            if (indexOf >= 0) {
-                b(nextToken.substring(indexOf + 1), hashMap2);
-                a = br7.a(nextToken.substring(0, indexOf));
-            } else {
-                a = br7.a(nextToken);
-            }
-            if (stringTokenizer.hasMoreTokens()) {
-                this.l = stringTokenizer.nextToken();
-            } else {
-                this.l = "HTTP/1.1";
-                br7.d.log(Level.FINE, "no protocol version specified, strange. Assuming HTTP/1.1.");
-            }
-            String readLine2 = bufferedReader.readLine();
-            while (readLine2 != null && !readLine2.trim().isEmpty()) {
-                int indexOf2 = readLine2.indexOf(58);
-                if (indexOf2 >= 0) {
-                    hashMap3.put(readLine2.substring(0, indexOf2).trim().toLowerCase(Locale.US), readLine2.substring(indexOf2 + 1).trim());
+    public xq7(byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.b = new ArrayList();
+                break;
+            case 3:
+                this.b = new ArrayList();
+                break;
+            default:
+                File file = new File(System.getProperty("java.io.tmpdir"));
+                if (!file.exists()) {
+                    file.mkdirs();
                 }
-                readLine2 = bufferedReader.readLine();
-            }
-            hashMap.put("uri", a);
-        } catch (IOException e) {
-            throw new ar7("SERVER INTERNAL ERROR: IOException: " + e.getMessage(), e);
+                this.b = new ArrayList();
+                break;
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0092 A[Catch: ar7 -> 0x0141, IOException -> 0x0153, SSLException -> 0x0174, SocketTimeoutException -> 0x019b, SocketException -> 0x019d, all -> 0x019f, TryCatch #0 {ar7 -> 0x0141, blocks: (B:4:0x0015, B:6:0x001f, B:10:0x0028, B:12:0x0035, B:14:0x003e, B:16:0x0044, B:17:0x004d, B:20:0x0076, B:21:0x0080, B:51:0x0088, B:24:0x008e, B:26:0x0092, B:29:0x00b8, B:32:0x00c3, B:35:0x00e0, B:38:0x00e9, B:40:0x00f2, B:45:0x00ff, B:46:0x0104, B:48:0x0105, B:49:0x0126, B:55:0x0127, B:56:0x0132, B:60:0x0133, B:61:0x013e, B:59:0x0140), top: B:3:0x0015, outer: #8 }] */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0105 A[Catch: ar7 -> 0x0141, IOException -> 0x0153, SSLException -> 0x0174, SocketTimeoutException -> 0x019b, SocketException -> 0x019d, all -> 0x019f, TryCatch #0 {ar7 -> 0x0141, blocks: (B:4:0x0015, B:6:0x001f, B:10:0x0028, B:12:0x0035, B:14:0x003e, B:16:0x0044, B:17:0x004d, B:20:0x0076, B:21:0x0080, B:51:0x0088, B:24:0x008e, B:26:0x0092, B:29:0x00b8, B:32:0x00c3, B:35:0x00e0, B:38:0x00e9, B:40:0x00f2, B:45:0x00ff, B:46:0x0104, B:48:0x0105, B:49:0x0126, B:55:0x0127, B:56:0x0132, B:60:0x0133, B:61:0x013e, B:59:0x0140), top: B:3:0x0015, outer: #8 }] */
+    @Override // j73
+    public final long a(long j) {
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty()) {
+            return Long.MIN_VALUE;
+        }
+        if (j < ((k73) arrayList.get(0)).b) {
+            return ((k73) arrayList.get(0)).b;
+        }
+        for (int i = 1; i < arrayList.size(); i++) {
+            long j2 = ((k73) arrayList.get(i)).b;
+            if (j < j2) {
+                long j3 = ((k73) arrayList.get(i - 1)).d;
+                return (j3 == -9223372036854775807L || j3 <= j || j3 >= j2) ? j2 : j3;
+            }
+        }
+        long j4 = ((k73) n1f.b(arrayList)).d;
+        if (j4 == -9223372036854775807L || j >= j4) {
+            return Long.MIN_VALUE;
+        }
+        return j4;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x002d  */
+    @Override // j73
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void c() {
-        int D;
-        HashMap hashMap = this.i;
-        br7 br7Var = this.m;
-        wq7 wq7Var = this.a;
-        BufferedInputStream bufferedInputStream = this.c;
-        OutputStream outputStream = this.b;
-        try {
-            try {
-                try {
-                    try {
-                        byte[] bArr = new byte[TLObject.FLAG_13];
-                        boolean z = false;
-                        this.d = 0;
-                        this.e = 0;
-                        bufferedInputStream.mark(TLObject.FLAG_13);
-                        try {
-                            int read = bufferedInputStream.read(bArr, 0, TLObject.FLAG_13);
-                            if (read == -1) {
-                                br7.c(bufferedInputStream);
-                                br7.c(outputStream);
-                                throw new SocketException("NanoHttpd Shutdown");
-                            }
-                            while (read > 0) {
-                                int i = this.e + read;
-                                this.e = i;
-                                int d = d(i, bArr);
-                                this.d = d;
-                                if (d > 0) {
-                                    break;
-                                }
-                                int i2 = this.e;
-                                read = bufferedInputStream.read(bArr, i2, 8192 - i2);
-                            }
-                            if (this.d < this.e) {
-                                bufferedInputStream.reset();
-                                bufferedInputStream.skip(this.d);
-                            }
-                            this.h = new HashMap();
-                            hashMap.clear();
-                            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new ByteArrayInputStream(bArr, 0, this.e)));
-                            HashMap hashMap2 = new HashMap();
-                            a(bufferedReader, hashMap2, this.h, hashMap);
-                            String str = this.k;
-                            if (str != null) {
-                                hashMap.put("remote-addr", str);
-                                hashMap.put("http-client-ip", str);
-                            }
-                            String str2 = (String) hashMap2.get("method");
-                            if (str2 != null) {
-                                try {
-                                    D = d37.D(str2);
-                                } catch (IllegalArgumentException unused) {
-                                }
-                                this.g = D;
-                                if (D != 0) {
-                                    throw new ar7("BAD REQUEST: Syntax error. HTTP verb " + ((String) hashMap2.get("method")) + " unhandled.");
-                                }
-                                this.f = (String) hashMap2.get("uri");
-                                this.j = new vq7(hashMap);
-                                String str3 = (String) hashMap.get("connection");
-                                boolean z2 = "HTTP/1.1".equals(this.l) && (str3 == null || !str3.matches("(?i).*close.*"));
-                                zq7 d2 = br7Var.d(this);
-                                String str4 = (String) hashMap.get("accept-encoding");
-                                this.j.h();
-                                d2.h = this.g;
-                                if (br7.f(d2) && str4 != null && str4.contains("gzip")) {
-                                    z = true;
-                                }
-                                d2.r = z;
-                                d2.s = z2;
-                                d2.d(outputStream);
-                                if (!z2 || d2.b()) {
-                                    throw new SocketException("NanoHttpd Shutdown");
-                                }
-                                br7.c(d2);
-                                wq7Var.clear();
-                                return;
-                            }
-                            D = 0;
-                            this.g = D;
-                            if (D != 0) {
-                            }
-                        } catch (SSLException e) {
-                            throw e;
-                        } catch (IOException unused2) {
-                            br7.c(bufferedInputStream);
-                            br7.c(outputStream);
-                            throw new SocketException("NanoHttpd Shutdown");
-                        }
-                    } catch (ar7 e2) {
-                        br7.b(e2.a, "text/plain", e2.getMessage()).d(outputStream);
-                        br7.c(outputStream);
+    public final boolean b(k73 k73Var, long j) {
+        boolean z;
+        int size;
+        long j2 = k73Var.b;
+        m7f.f(j2 != -9223372036854775807L);
+        if (j2 <= j) {
+            long j3 = k73Var.d;
+            if (j3 == -9223372036854775807L || j < j3) {
+                z = true;
+                ArrayList arrayList = this.b;
+                for (size = arrayList.size() - 1; size >= 0; size--) {
+                    if (j2 >= ((k73) arrayList.get(size)).b) {
+                        arrayList.add(size + 1, k73Var);
+                        return z;
                     }
-                } catch (SSLException e3) {
-                    br7.b(29, "text/plain", "SSL PROTOCOL FAILURE: " + e3.getMessage()).d(outputStream);
-                    br7.c(outputStream);
-                } catch (IOException e4) {
-                    br7.b(29, "text/plain", "SERVER INTERNAL ERROR: IOException: " + e4.getMessage()).d(outputStream);
-                    br7.c(outputStream);
+                    if (((k73) arrayList.get(size)).b <= j) {
+                        z = false;
+                    }
                 }
-            } catch (SocketException e5) {
-                throw e5;
-            } catch (SocketTimeoutException e6) {
-                throw e6;
+                arrayList.add(0, k73Var);
+                return z;
             }
-        } finally {
-            br7.c(null);
-            wq7Var.clear();
         }
+        z = false;
+        ArrayList arrayList2 = this.b;
+        while (size >= 0) {
+        }
+        arrayList2.add(0, k73Var);
+        return z;
+    }
+
+    @Override // j73
+    public final zu5 c(long j) {
+        int f = f(j);
+        if (f == 0) {
+            xu5 xu5Var = zu5.b;
+            return ji9.e;
+        }
+        k73 k73Var = (k73) this.b.get(f - 1);
+        long j2 = k73Var.d;
+        if (j2 == -9223372036854775807L || j < j2) {
+            return k73Var.a;
+        }
+        xu5 xu5Var2 = zu5.b;
+        return ji9.e;
+    }
+
+    @Override // j73
+    public final void clear() {
+        byte b = this.a;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 0:
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    if (obj != null) {
+                        pfc.e();
+                        return;
+                    }
+                    try {
+                        throw null;
+                        break;
+                    } catch (Exception e) {
+                        cr7.d.log(Level.WARNING, "could not delete file ", (Throwable) e);
+                    }
+                }
+                arrayList.clear();
+                return;
+            default:
+                arrayList.clear();
+                return;
+        }
+    }
+
+    @Override // j73
+    public final long d(long j) {
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty() || j < ((k73) arrayList.get(0)).b) {
+            return -9223372036854775807L;
+        }
+        for (int i = 1; i < arrayList.size(); i++) {
+            long j2 = ((k73) arrayList.get(i)).b;
+            if (j == j2) {
+                return j2;
+            }
+            if (j < j2) {
+                k73 k73Var = (k73) arrayList.get(i - 1);
+                long j3 = k73Var.d;
+                return (j3 == -9223372036854775807L || j3 > j) ? k73Var.b : j3;
+            }
+        }
+        k73 k73Var2 = (k73) n1f.b(arrayList);
+        long j4 = k73Var2.d;
+        return (j4 == -9223372036854775807L || j < j4) ? k73Var2.b : j4;
+    }
+
+    @Override // j73
+    public final void e(long j) {
+        int f = f(j);
+        if (f == 0) {
+            return;
+        }
+        ArrayList arrayList = this.b;
+        long j2 = ((k73) arrayList.get(f - 1)).d;
+        if (j2 == -9223372036854775807L || j2 >= j) {
+            f--;
+        }
+        arrayList.subList(0, f).clear();
+    }
+
+    public final int f(long j) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                return arrayList.size();
+            }
+            if (j < ((k73) arrayList.get(i)).b) {
+                return i;
+            }
+            i++;
+        }
+    }
+
+    public final synchronized List g() {
+        return DesugarCollections.unmodifiableList(new ArrayList(this.b));
+    }
+
+    public xq7(JSONArray jSONArray) {
+        this.a = (byte) 1;
+        ArrayList arrayList = new ArrayList();
+        if (jSONArray != null) {
+            for (int i = 0; i < jSONArray.length(); i++) {
+                JSONObject optJSONObject = jSONArray.optJSONObject(i);
+                if (optJSONObject != null) {
+                    arrayList.add(new qx8(optJSONObject));
+                }
+            }
+        }
+        this.b = arrayList;
+    }
+
+    public xq7(ArrayList arrayList) {
+        this.a = (byte) 4;
+        this.b = arrayList;
     }
 }

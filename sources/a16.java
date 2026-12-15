@@ -2,19 +2,91 @@
 
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class a16 extends ddc {
-    public final /* synthetic */ cw4 b;
+public final class a16 extends dkc {
+    public int b;
+    public Object c;
+    public final /* synthetic */ byte d;
+    public final Iterator e;
+    public final /* synthetic */ Object f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a16(Iterator it, cw4 cw4Var) {
-        super(it);
-        this.b = cw4Var;
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public a16(jka jkaVar) {
+        this();
+        this.d = (byte) 1;
+        this.f = jkaVar;
+        this.e = jkaVar.a.iterator();
     }
 
-    @Override // ddc
-    public final Object a(Object obj) {
-        return this.b.apply(obj);
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        Object next;
+        m7f.p(this.b != 4);
+        int F = dt8.F(this.b);
+        if (F == 0) {
+            return true;
+        }
+        if (F != 2) {
+            this.b = 4;
+            byte b = this.d;
+            Object obj = null;
+            Object obj2 = this.f;
+            Iterator it = this.e;
+            switch (b) {
+                case 0:
+                    while (it.hasNext()) {
+                        next = it.next();
+                        if (((ks8) obj2).apply(next)) {
+                            obj = next;
+                            break;
+                        }
+                    }
+                    this.b = 3;
+                    break;
+                default:
+                    while (it.hasNext()) {
+                        next = it.next();
+                        if (((jka) obj2).b.contains(next)) {
+                            obj = next;
+                            break;
+                        }
+                    }
+                    this.b = 3;
+                    break;
+            }
+            this.c = obj;
+            if (this.b != 3) {
+                this.b = 1;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!hasNext()) {
+            h95.p();
+            return null;
+        }
+        this.b = 2;
+        Object obj = this.c;
+        this.c = null;
+        return obj;
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public a16(Iterator it, ks8 ks8Var) {
+        this();
+        this.d = (byte) 0;
+        this.e = it;
+        this.f = ks8Var;
+    }
+
+    public a16() {
+        super((byte) 0);
+        this.b = 2;
     }
 }

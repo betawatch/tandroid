@@ -1,23 +1,22 @@
 // default package
 
-import java.util.Arrays;
+import java.util.concurrent.Callable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class adf {
-    public final Float a;
+public final /* synthetic */ class adf implements Callable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wsa b;
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof adf) {
-            return h6f.a(null, null) && h6f.a(this.a, ((adf) obj).a) && h6f.a(null, null);
-        }
-        return false;
+    public /* synthetic */ adf(wsa wsaVar, byte b) {
+        this.a = b;
+        this.b = wsaVar;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, this.a, null});
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        switch (this.a) {
+        }
+        return this.b.a();
     }
 }

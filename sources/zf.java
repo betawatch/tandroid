@@ -5,7 +5,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zf implements DialogInterface.OnCancelListener {
     public final /* synthetic */ byte a;
@@ -13,11 +13,11 @@ public final /* synthetic */ class zf implements DialogInterface.OnCancelListene
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
 
-    public /* synthetic */ zf(int i, int[] iArr, rj5 rj5Var) {
+    public /* synthetic */ zf(int i, int[] iArr, sj5 sj5Var) {
         this.a = (byte) 1;
         this.b = i;
         this.c = iArr;
-        this.d = rj5Var;
+        this.d = sj5Var;
     }
 
     @Override // android.content.DialogInterface.OnCancelListener
@@ -40,16 +40,16 @@ public final /* synthetic */ class zf implements DialogInterface.OnCancelListene
                 }
                 break;
             case 1:
-                rj5 rj5Var = (rj5) obj;
+                sj5 sj5Var = (sj5) obj;
                 String str = LaunchActivity.D1;
                 ConnectionsManager.getInstance(i).cancelRequest(((int[]) obj2)[0], true);
-                if (rj5Var != null) {
-                    rj5Var.run();
+                if (sj5Var != null) {
+                    sj5Var.run();
                     break;
                 }
                 break;
             default:
-                ((lj7) obj2).getConnectionsManager().cancelRequest(i, true);
+                ((mj7) obj2).getConnectionsManager().cancelRequest(i, true);
                 ((e) obj).setVisibleDialog(null);
                 break;
         }

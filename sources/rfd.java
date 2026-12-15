@@ -1,32 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class rfd extends c4 {
-    public static final Parcelable.Creator<rfd> CREATOR = new q37((byte) 22);
-    public final int a;
-    public final String b;
-    public final int c;
+public final class rfd {
+    public final byte a;
+    public final long b;
 
-    public rfd(int i, int i2, String str) {
-        str.getClass();
+    /* JADX WARN: Multi-variable type inference failed */
+    public rfd(int i, long j) {
         this.a = i;
-        this.b = str;
-        this.c = i2;
+        this.b = j;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = m9f.r(parcel, 20293);
-        m9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        m9f.l(parcel, 2, this.b);
-        m9f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        m9f.s(parcel, r);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof rfd)) {
+            return false;
+        }
+        rfd rfdVar = (rfd) obj;
+        return this.a == rfdVar.a && this.b == rfdVar.b;
+    }
+
+    public final int hashCode() {
+        long j = this.b;
+        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
+        sb.append((int) this.a);
+        sb.append(", eventTimestamp=");
+        return e37.p(sb, this.b, "}");
     }
 }

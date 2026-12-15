@@ -1,63 +1,86 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class srb extends z4b {
-    public Paint[] r;
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ boolean w;
+public final /* synthetic */ class srb implements Vector.TLDeserializer {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public srb(Context context, int i, int i2) {
-        super(context);
-        this.s = i;
-        this.w = i2;
-        c();
+    public /* synthetic */ srb(byte b) {
+        this.a = b;
     }
 
-    @Override // z4b
-    public final void a() {
-        y4b y4bVar = new y4b(this.s);
-        this.a = y4bVar;
-        y4bVar.N = rv7.q1;
-        int i = 0;
-        y4bVar.L = false;
-        y4bVar.G = false;
-        y4bVar.J = true;
-        y4bVar.H = true;
-        y4bVar.I = false;
-        y4bVar.m = true;
-        y4bVar.h = true;
-        if (this.w) {
-            y4bVar.k = bm.M(24.0f);
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                return TL_phone.TL_groupCallStreamChannel.TLdeserialize(inputSerializedData, i, z);
+            case 1:
+                return TL_stars.TL_starsGiftOption.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                return TL_stars.TL_starsGiveawayOption.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TL_stars.TL_starsTopupOption.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TL_stars.SavedStarGift.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TL_stars.TL_payments_starGiftOnchainOfferTxMessage.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TL_stars.StarsSubscription.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TL_stars.StarsTransaction.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TL_stars.TL_AuctionBidLevel.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TL_stars.StarGiftAuctionRound.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TL_stars.TL_starGiftCollection.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TL_stars.StarGiftAttribute.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TL_stars.StarsAmount.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TL_stars.StarGift.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TL_stars.TL_starsGiveawayWinnersOption.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TLRPC.MessageMedia.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TL_stars.starGiftAttributeCounter.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TL_stars.StarGiftUpgradePrice.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TL_stats.BroadcastRevenueTransaction.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TL_stats.PostInteractionCounters.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TL_stats.TL_statsGroupTopPoster.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TL_stats.TL_statsGroupTopAdmin.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TL_stats.TL_statsGroupTopInviter.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TL_stats.PublicForward.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TL_stories.TL_storyAlbum.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TL_stories.TL_foundStory.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TL_stories.StoryItem.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TL_stories.Boost.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TL_stories.PrepaidGiveaway.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TL_stories.TL_myBoost.TLdeserialize(inputSerializedData, i, z);
         }
-        this.r = new Paint[20];
-        while (true) {
-            Paint[] paintArr = this.r;
-            if (i >= paintArr.length) {
-                y4b y4bVar2 = this.a;
-                y4bVar2.l = new d32(this, (byte) 11);
-                y4bVar2.r = (byte) 17;
-                y4bVar2.s = (byte) 18;
-                y4bVar2.t = (byte) 19;
-                y4bVar2.P = cyb.A6;
-                y4bVar2.c();
-                return;
-            }
-            paintArr[i] = new Paint(1);
-            this.r[i].setColorFilter(new PorterDuffColorFilter(hp2.f(i / (this.r.length - 1), -13729319, -14238726), PorterDuff.Mode.SRC_IN));
-            i++;
-        }
-    }
-
-    @Override // z4b
-    public final int getStarsRectWidth() {
-        return getMeasuredWidth();
     }
 }

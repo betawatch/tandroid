@@ -1,26 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class n3f {
-    public static final void a(wrc wrcVar, op opVar, p96 p96Var) {
-        AutoCloseable autoCloseable;
-        opVar.getClass();
-        p96Var.getClass();
-        xrc xrcVar = wrcVar.a;
-        synchronized (xrcVar.a) {
-            autoCloseable = (AutoCloseable) xrcVar.b.get("androidx.lifecycle.savedstate.vm.tag");
+public final class n3f extends vhe {
+    private static final n3f zzb;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
+
+    static {
+        n3f n3fVar = new n3f();
+        zzb = n3fVar;
+        vhe.k(n3f.class, n3fVar);
+    }
+
+    @Override // vhe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        m2a m2aVar = (m2a) autoCloseable;
-        if (m2aVar == null || m2aVar.c) {
-            return;
+        if (i2 == 2) {
+            return new nqe(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", r6e.h, "zzf"});
         }
-        m2aVar.a(opVar, p96Var);
-        o96 o96Var = ((z96) p96Var).b;
-        if (o96Var == o96.b || o96Var.compareTo(o96.d) >= 0) {
-            opVar.g();
-        } else {
-            p96Var.a(new xe3(p96Var, opVar, (byte) 1));
+        if (i2 == 3) {
+            return new n3f();
         }
+        if (i2 == 4) {
+            return new x4e(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

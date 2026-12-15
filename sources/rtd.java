@@ -1,36 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.util.AbstractMap;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class rtd extends jtd {
-    public final c79 a;
+public final class rtd extends wpd {
+    public final /* synthetic */ wtd h;
 
-    public rtd(c79 c79Var) {
-        this.a = c79Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rtd(wtd wtdVar) {
+        super((byte) 0);
+        this.h = wtdVar;
     }
 
-    @Override // jtd
-    public final Object a() {
-        return this.a;
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        wtd wtdVar = this.h;
+        xif.a(i, wtdVar.r ? 1 : 0);
+        Object[] objArr = wtdVar.n;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    @Override // jtd
-    public final boolean b() {
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof rtd) {
-            return this.a.equals(((rtd) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() + 1502476572;
-    }
-
-    public final String toString() {
-        return io4.x("Optional.of(", this.a.toString(), ")");
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

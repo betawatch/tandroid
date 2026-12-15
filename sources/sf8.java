@@ -1,43 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class sf8 {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final float i;
+    public CharSequence a;
+    public IconCompat b;
+    public String c;
+    public String d;
+    public boolean e;
+    public boolean f;
 
-    public sf8(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9) {
-        this.a = f;
-        this.b = f4;
-        this.c = f7;
-        this.d = f2;
-        this.e = f5;
-        this.f = f8;
-        this.g = f3;
-        this.h = f6;
-        this.i = f9;
+    public static sf8 a(Bundle bundle) {
+        Bundle bundle2 = bundle.getBundle("icon");
+        CharSequence charSequence = bundle.getCharSequence("name");
+        IconCompat a = bundle2 != null ? IconCompat.a(bundle2) : null;
+        String string = bundle.getString("uri");
+        String string2 = bundle.getString("key");
+        boolean z = bundle.getBoolean("isBot");
+        boolean z2 = bundle.getBoolean("isImportant");
+        sf8 sf8Var = new sf8();
+        sf8Var.a = charSequence;
+        sf8Var.b = a;
+        sf8Var.c = string;
+        sf8Var.d = string2;
+        sf8Var.e = z;
+        sf8Var.f = z2;
+        return sf8Var;
     }
 
-    public static sf8 a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
-        float f9 = ((f - f3) + f5) - f7;
-        float f10 = ((f2 - f4) + f6) - f8;
-        if (f9 == 0.0f && f10 == 0.0f) {
-            return new sf8(f3 - f, f5 - f3, f, f4 - f2, f6 - f4, f2, 0.0f, 0.0f, 1.0f);
+    public final Bundle b() {
+        Bundle bundle = new Bundle();
+        bundle.putCharSequence("name", this.a);
+        IconCompat iconCompat = this.b;
+        bundle.putBundle("icon", iconCompat != null ? iconCompat.l() : null);
+        bundle.putString("uri", this.c);
+        bundle.putString("key", this.d);
+        bundle.putBoolean("isBot", this.e);
+        bundle.putBoolean("isImportant", this.f);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == null || !(obj instanceof sf8)) {
+            return false;
         }
-        float f11 = f3 - f5;
-        float f12 = f7 - f5;
-        float f13 = f4 - f6;
-        float f14 = f8 - f6;
-        float f15 = (f11 * f14) - (f12 * f13);
-        float c = o40.c(f12, f10, f14 * f9, f15);
-        float c2 = o40.c(f9, f13, f11 * f10, f15);
-        return new sf8((c * f3) + (f3 - f), (c2 * f7) + (f7 - f), f, (c * f4) + (f4 - f2), (c2 * f8) + (f8 - f2), f2, c, c2, 1.0f);
+        sf8 sf8Var = (sf8) obj;
+        String str = this.d;
+        String str2 = sf8Var.d;
+        return (str == null && str2 == null) ? Objects.equals(Objects.toString(this.a), Objects.toString(sf8Var.a)) && Objects.equals(this.c, sf8Var.c) && Boolean.valueOf(this.e).equals(Boolean.valueOf(sf8Var.e)) && Boolean.valueOf(this.f).equals(Boolean.valueOf(sf8Var.f)) : Objects.equals(str, str2);
+    }
+
+    public final int hashCode() {
+        String str = this.d;
+        return str != null ? str.hashCode() : Objects.hash(this.a, this.c, Boolean.valueOf(this.e), Boolean.valueOf(this.f));
     }
 }

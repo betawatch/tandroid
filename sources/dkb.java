@@ -1,397 +1,162 @@
 // default package
 
-import android.text.SpannableString;
-import android.text.TextUtils;
 import android.view.View;
-import android.view.WindowManager;
-import java.io.File;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.camera.CameraController;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class dkb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ulb b;
+public abstract class dkb extends View {
+    public static final /* synthetic */ int a = 0;
 
-    public /* synthetic */ dkb(ulb ulbVar, byte b) {
-        this.a = b;
-        this.b = ulbVar;
+    public static void a(int i, gib gibVar) {
+        zjb zjbVar;
+        if (gibVar != null) {
+            try {
+                String string = mj7.s1(i).a4.getString("story_privacy2", null);
+                if (string == null) {
+                    zjbVar = new zjb();
+                } else {
+                    SerializedData serializedData = new SerializedData(Utilities.v(string));
+                    zjbVar = b(serializedData);
+                    serializedData.cleanup();
+                    if (zjbVar.f.isEmpty() && zjbVar.b.isEmpty()) {
+                        zjbVar = new zjb();
+                    } else {
+                        HashSet hashSet = new HashSet();
+                        hashSet.addAll(zjbVar.c);
+                        Iterator it = zjbVar.d.values().iterator();
+                        while (it.hasNext()) {
+                            hashSet.addAll((ArrayList) it.next());
+                        }
+                        if (!hashSet.isEmpty()) {
+                            am7 a0 = am7.a0(i);
+                            a0.a.b(new jy8(a0, hashSet, i, (byte) 24));
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                cg4.g(e, true);
+                zjbVar = new zjb();
+            }
+            gibVar.E0 = zjbVar;
+            gibVar.F0.clear();
+            gibVar.F0.addAll(gibVar.E0.b);
+            if (glc.h(i).p()) {
+                gibVar.I0 = mj7.s1(i).a4.getInt("story_period", 86400);
+            } else {
+                gibVar.I0 = 86400;
+            }
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:205:0x02eb  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        ArrayList arrayList;
-        tlb tlbVar;
-        jlb jlbVar;
-        byte b = this.a;
-        byte b2 = 3;
-        byte b3 = 2;
-        ulb ulbVar = this.b;
-        switch (b) {
-            case 0:
-                ulbVar.q();
-                break;
-            case 1:
-                if (ulbVar.u2 >= 0) {
-                    lj7.e1().edit().putFloat("frontflash_warmth", ulbVar.s.o).putFloat("frontflash_intensity", ulbVar.s.p).apply();
-                }
-                ulbVar.s.e(0.0f, 240L, null);
-                ulbVar.F0.setSelected(false);
-                break;
-            case 2:
-                ulbVar.getClass();
-                ulbVar.e(1.0f, true, new dkb(ulbVar, (byte) 5));
-                ulbVar.c1.b(true, true);
-                break;
-            case 3:
-                ulbVar.k();
-                ulbVar.X1 = false;
-                int i2 = ulbVar.c;
-                if (ulbVar.L1 == null) {
-                    ulbVar.p(true);
-                    break;
-                } else {
-                    ulbVar.x();
-                    ekb ekbVar = new ekb(ulbVar, b2);
-                    if (ulbVar.I1 == null) {
-                        dib dibVar = ulbVar.L1;
-                        if (dibVar.K && !dibVar.v() && !dibVar.g) {
-                            long j = dibVar.h0;
-                            if (j > 0 && !dibVar.n) {
-                                long j2 = (long) ((dibVar.a0 - dibVar.Z) * j);
-                                if (j2 < 68999) {
-                                    arrayList = null;
-                                } else {
-                                    arrayList = new ArrayList();
-                                    dibVar.a0 = (59000.0f / dibVar.h0) + dibVar.Z;
-                                    arrayList.add(dibVar);
-                                    long j3 = 59000;
-                                    long j4 = 59000;
-                                    while (j4 < j2) {
-                                        if (Math.min(j3, j2 - j4) >= 1000) {
-                                            long j5 = j3;
-                                            dib g = dibVar.g();
-                                            float f = dibVar.Z;
-                                            float f2 = dibVar.h0;
-                                            g.Z = (j4 / f2) + f;
-                                            g.a0 = ((r5 + j4) / f2) + dibVar.Z;
-                                            g.C0 = "";
-                                            j4 += j5;
-                                            arrayList.add(g);
-                                            j3 = j5;
-                                            r7 = r7;
-                                            j2 = j2;
-                                        }
-                                    }
-                                }
-                                i = r7;
-                                ulbVar.I1 = arrayList;
-                                if (arrayList != null) {
-                                    ulbVar.J1 = new ArrayList();
-                                    ulbVar.K1 = new ArrayList();
-                                    for (int i3 = i; i3 < ulbVar.I1.size(); i3 = io4.g(i3, i3, 1, ulbVar.K1)) {
-                                        ulbVar.J1.add(Integer.valueOf(i3));
-                                    }
-                                }
-                            }
-                        }
-                        i = 0;
-                        arrayList = null;
-                        ulbVar.I1 = arrayList;
-                        if (arrayList != null) {
-                        }
-                    } else {
-                        i = 0;
-                    }
-                    if (ulbVar.I1 != null) {
-                        ArrayList arrayList2 = ulbVar.K1;
-                        int size = arrayList2.size();
-                        int i4 = i;
-                        while (i4 < size) {
-                            Object obj = arrayList2.get(i4);
-                            i4++;
-                            Integer num = (Integer) obj;
-                            if (ulbVar.J1.contains(num)) {
-                                dib dibVar2 = (dib) ulbVar.I1.get(num.intValue());
-                                dib dibVar3 = ulbVar.L1;
-                                if (dibVar3 == dibVar2) {
-                                    CharSequence[] charSequenceArr = new CharSequence[1];
-                                    charSequenceArr[i] = ulbVar.d1.getText();
-                                    ArrayList Y = lj7.s1(i2).m5() ? py6.d0(i2).Y(charSequenceArr, true, true) : new ArrayList();
-                                    CharSequence[] charSequenceArr2 = new CharSequence[1];
-                                    charSequenceArr2[i] = ulbVar.L1.C0;
-                                    ArrayList Y2 = lj7.s1(i2).m5() ? py6.d0(i2).Y(charSequenceArr2, true, true) : new ArrayList();
-                                    dib dibVar4 = ulbVar.L1;
-                                    dibVar4.k = (TextUtils.equals(dibVar4.C0, charSequenceArr[i]) && py6.M(Y, Y2)) ? i : 1;
-                                    ulbVar.L1.C0 = new SpannableString(ulbVar.d1.getText());
-                                } else if (dibVar2.C0 == null) {
-                                    dibVar3.k = i;
-                                    dibVar3.C0 = new SpannableString("");
-                                }
-                                ekbVar.a(dibVar2);
-                                i = 0;
-                            }
-                        }
-                    } else {
-                        CharSequence[] charSequenceArr3 = {ulbVar.d1.getText()};
-                        ArrayList Y3 = lj7.s1(i2).m5() ? py6.d0(i2).Y(charSequenceArr3, true, true) : new ArrayList();
-                        ArrayList Y4 = lj7.s1(i2).m5() ? py6.d0(i2).Y(new CharSequence[]{ulbVar.L1.C0}, true, true) : new ArrayList();
-                        dib dibVar5 = ulbVar.L1;
-                        dibVar5.k = (TextUtils.equals(dibVar5.C0, charSequenceArr3[0]) && py6.M(Y3, Y4)) ? false : true;
-                        ulbVar.L1.C0 = new SpannableString(ulbVar.d1.getText());
-                        ekbVar.a(ulbVar.L1);
-                    }
-                    long j6 = dlc.h(i2).n;
-                    TLRPC.InputPeer inputPeer = ulbVar.L1.v0;
-                    if (inputPeer != null && !(inputPeer instanceof TLRPC.TL_inputPeerSelf)) {
-                        j6 = si3.m(inputPeer);
-                    }
-                    ulbVar.L1 = null;
-                    ulbVar.w = true;
-                    ulbVar.x = j6;
-                    ulbVar.D2 = true;
-                    ulbVar.m();
-                    g0b g0bVar = new g0b(ulbVar, j6, (byte) 6);
-                    llb llbVar = ulbVar.y;
-                    if (llbVar != null) {
-                        llbVar.b(j6, g0bVar);
-                    } else {
-                        g0bVar.run();
-                    }
-                    lj7.e1().edit().putInt("storyhint2", 2).apply();
-                    break;
-                }
-                break;
-            case 4:
-                dib dibVar6 = ulbVar.L1;
-                if (dibVar6 != null) {
-                    dibVar6.y0 = !dibVar6.y0;
-                    jlb jlbVar2 = ulbVar.Y0;
-                    if (jlbVar2 != null) {
-                        jlbVar2.u(dibVar6);
-                    }
-                    ykb ykbVar = ulbVar.w1;
-                    if (ykbVar != null && ykbVar.s0 != null) {
-                        while (r7 < ulbVar.w1.s0.getChildCount()) {
-                            View childAt = ulbVar.w1.s0.getChildAt(r7);
-                            if (childAt instanceof ka7) {
-                                ((ka7) childAt).setupTheme(ulbVar.L1);
-                            }
-                            r7++;
-                        }
-                    }
-                    ulbVar.o0(true);
-                    break;
-                }
-                break;
-            case 5:
-            case 26:
-                ulbVar.O();
-                break;
-            case 6:
-                ulbVar.p(true);
-                break;
-            case 7:
-                ulbVar.d = false;
-                bm.N3(ulbVar.b);
-                if (ulbVar.C0 != null) {
-                    if (ulbVar.R1) {
-                        CameraController.getInstance().stopVideoRecording(ulbVar.C0.getCameraSession(), false);
-                    }
-                    ulbVar.u(false);
-                }
-                jlb jlbVar3 = ulbVar.Y0;
-                if (jlbVar3 != null) {
-                    jlbVar3.set(null);
-                }
-                ulbVar.y();
-                ulbVar.x();
-                File file = ulbVar.H1;
-                if (file != null && !ulbVar.w) {
-                    try {
-                        file.delete();
-                    } catch (Exception unused) {
-                    }
-                }
-                ulbVar.H1 = null;
-                bm.g3(new dkb(ulbVar, (byte) 15), 16L);
-                plb plbVar = ulbVar.G;
-                if (plbVar != null) {
-                    plbVar.f(false);
-                }
-                if (ulbVar.y2 != null) {
-                    ulbVar.y2 = null;
-                }
-                ulbVar.m2 = null;
-                ulb ulbVar2 = ulb.H2;
-                if (ulbVar2 != null) {
-                    ulbVar2.p(false);
-                }
-                ulb.H2 = null;
-                tlb tlbVar2 = ulbVar.n;
-                if (tlbVar2 != null) {
-                    tlbVar2.setTag(R.id.bulletin_delegate_tag, null);
-                }
-                iib iibVar = ulbVar.m0;
-                if (iibVar != null) {
-                    iibVar.setTag(R.id.bulletin_delegate_tag, null);
-                }
-                ilb ilbVar = ulbVar.B0;
-                if (ilbVar != null) {
-                    ilbVar.b();
-                    break;
-                }
-                break;
-            case 8:
-                ulbVar.a0(false);
-                break;
-            case 9:
-                ulbVar.B0.setCameraThumb(ulbVar.z());
-                zkb zkbVar = ulbVar.C0;
-                if (zkbVar != null) {
-                    zkbVar.destroy(true, null);
-                    bm.E2(ulbVar.C0);
-                    ilb ilbVar2 = ulbVar.B0;
-                    if (ilbVar2 != null) {
-                        ilbVar2.setCameraView(null);
-                    }
-                    ulbVar.C0 = null;
-                    break;
-                }
-                break;
-            case 10:
-                ulbVar.B0.setCameraThumb(ulbVar.z());
-                break;
-            case 11:
-                ulbVar.B0.setCameraThumb(ulbVar.z());
-                break;
-            case 12:
-                tlb tlbVar3 = ulbVar.n;
-                s83 s83Var = ulbVar.a;
-                new m41(tlbVar3, s83Var).Q(R.raw.voip_invite, 36, bm.Q2(hi6.M0(2131744138, null), cyb.Rc, 0, new okb(ulbVar, (byte) 1), s83Var)).k(true);
-                break;
-            case 13:
-                ulbVar.l0(-1, false, true);
-                break;
-            case 14:
-                ulbVar.l0(-1, false, true);
-                break;
-            case 15:
-                WindowManager windowManager = ulbVar.f;
-                if (windowManager != null && (tlbVar = ulbVar.n) != null && tlbVar.getParent() != null) {
-                    windowManager.removeView(ulbVar.n);
-                    break;
-                }
-                break;
-            case 16:
-                ulbVar.d(false);
-                ulbVar.n2 = null;
-                break;
-            case 17:
-                if (ulbVar.g0 == 1) {
-                    ulbVar.l0(2, false, true);
-                    break;
-                }
-                break;
-            case 18:
-                qkb qkbVar = ulbVar.e1;
-                if (qkbVar != null) {
-                    int i5 = -(bm.M(24.0f) + ulbVar.d1.getEditTextHeight());
-                    qkbVar.setTranslationY(i5 - (ulbVar.a1 != null ? r0.getContentHeight() - bm.M(5.0f) : 0));
-                    break;
-                }
-                break;
-            case 19:
-                ulbVar.e(1.0f, true, new dkb(ulbVar, (byte) 26));
-                break;
-            case 20:
-                ilb ilbVar3 = ulbVar.B0;
-                if (ilbVar3 != null) {
-                    ilbVar3.c.b(ulbVar.E0.E ? (q79) ulbVar.D0.d : null);
-                    break;
-                }
-                break;
-            case 21:
-                ulbVar.m0(true);
-                break;
-            case 22:
-                ulbVar.r();
-                break;
-            case 23:
-                klb klbVar = ulbVar.d1;
-                if (klbVar != null) {
-                    klbVar.m();
-                    break;
-                }
-                break;
-            case 24:
-                if (ulbVar.h0 == -1 && ulbVar.g0 == 1) {
-                    klb klbVar2 = ulbVar.d1;
-                    if (!klbVar2.p0 && !klbVar2.O1) {
-                        s2c s2cVar = ulbVar.a1;
-                        if (!s2cVar.Q) {
-                            qkb qkbVar2 = ulbVar.e1;
-                            if (qkbVar2.N) {
-                                qkbVar2.d(false, true);
-                                break;
-                            } else {
-                                ulbVar.l0(0, false, true);
-                                ykb ykbVar2 = ulbVar.w1;
-                                if (ykbVar2 != null) {
-                                    ykbVar2.L0(2);
-                                    ykbVar2.Q1 = true;
-                                    ykbVar2.f0(true);
-                                    ulbVar.w1.n0 = true;
-                                    break;
-                                }
-                            }
-                        } else {
-                            s2cVar.Q = false;
-                            if (s2cVar.F && s2cVar.h == null) {
-                                s2cVar.H = true;
-                                m2c m2cVar = s2cVar.a;
-                                if (m2cVar != null) {
-                                    m2cVar.Q(true);
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                }
-                break;
-            case 25:
-                ulbVar.O1 = true;
-                ulbVar.c1.setShareEnabled(false);
-                et3 et3Var = ulbVar.f1;
-                et3Var.getClass();
-                et3Var.c(hi6.N0("VideoConvertFail"));
-                break;
-            case 27:
-                yjb yjbVar = ulbVar.r0;
-                if (yjbVar != null) {
-                    yjbVar.dismiss();
-                }
-                ulbVar.J(2, true);
-                break;
-            case 28:
-                if (!ulbVar.L1.b0 && ulbVar.r0 != null && (jlbVar = ulbVar.Y0) != null) {
-                    jlbVar.g(new ekb(ulbVar, b3), jlbVar, ulbVar.x1, ulbVar.A1);
-                }
-                ulbVar.J(1, true);
-                break;
-            default:
-                ulbVar.j0(false);
-                ulbVar.f2 = null;
-                break;
+    public static zjb b(SerializedData serializedData) {
+        boolean z = true;
+        int readInt32 = serializedData.readInt32(true);
+        if (serializedData.readInt32(true) != 481674261) {
+            lm4.j("wrong Vector magic in TL_StoryPrivacy");
+            return null;
+        }
+        int readInt322 = serializedData.readInt32(true);
+        ArrayList arrayList = new ArrayList(readInt322);
+        for (int i = 0; i < readInt322; i++) {
+            arrayList.add(TLRPC.InputUser.TLdeserialize(serializedData, serializedData.readInt32(true), true));
+        }
+        if (serializedData.readInt32(true) != 481674261) {
+            lm4.j("wrong Vector magic in TL_StoryPrivacy (2)");
+            return null;
+        }
+        int readInt323 = serializedData.readInt32(true);
+        ArrayList arrayList2 = new ArrayList(readInt323);
+        for (int i2 = 0; i2 < readInt323; i2++) {
+            arrayList2.add(Long.valueOf(serializedData.readInt64(true)));
+        }
+        if (serializedData.readInt32(true) != 481674261) {
+            lm4.j("wrong Vector magic in TL_StoryPrivacy (3)");
+            return null;
+        }
+        int readInt324 = serializedData.readInt32(true);
+        HashMap hashMap = new HashMap();
+        int i3 = 0;
+        while (i3 < readInt324) {
+            long readInt64 = serializedData.readInt64(z);
+            if (serializedData.readInt32(z) != 481674261) {
+                lm4.j("wrong Vector magic in TL_StoryPrivacy (4)");
+                return null;
+            }
+            int readInt325 = serializedData.readInt32(z);
+            ArrayList arrayList3 = new ArrayList(readInt325);
+            int i4 = 0;
+            while (i4 < readInt325) {
+                arrayList3.add(Long.valueOf(serializedData.readInt64(z)));
+                i4++;
+                z = true;
+            }
+            hashMap.put(Long.valueOf(readInt64), arrayList3);
+            i3++;
+            z = true;
+        }
+        HashSet hashSet = new HashSet();
+        hashSet.addAll(arrayList2);
+        Iterator it = hashMap.values().iterator();
+        while (it.hasNext()) {
+            hashSet.addAll((ArrayList) it.next());
+        }
+        zjb zjbVar = new zjb(readInt32, arrayList, 0);
+        ArrayList arrayList4 = zjbVar.c;
+        arrayList4.clear();
+        arrayList4.addAll(arrayList2);
+        HashMap hashMap2 = zjbVar.d;
+        hashMap2.clear();
+        hashMap2.putAll(hashMap);
+        return zjbVar;
+    }
+
+    public static void c(SerializedData serializedData, zjb zjbVar) {
+        int i = zjbVar.a;
+        HashMap hashMap = zjbVar.d;
+        ArrayList arrayList = zjbVar.c;
+        serializedData.writeInt32(i);
+        serializedData.writeInt32(Vector.constructor);
+        ArrayList arrayList2 = zjbVar.e;
+        serializedData.writeInt32(arrayList2.size());
+        int size = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            ((TLRPC.InputUser) obj).serializeToStream(serializedData);
+        }
+        serializedData.writeInt32(Vector.constructor);
+        serializedData.writeInt32(arrayList.size());
+        int size2 = arrayList.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList.get(i3);
+            i3++;
+            serializedData.writeInt64(((Long) obj2).longValue());
+        }
+        serializedData.writeInt32(Vector.constructor);
+        serializedData.writeInt32(hashMap.size());
+        for (Map.Entry entry : hashMap.entrySet()) {
+            serializedData.writeInt64(((Long) entry.getKey()).longValue());
+            serializedData.writeInt32(Vector.constructor);
+            serializedData.writeInt32(((ArrayList) entry.getValue()).size());
+            ArrayList arrayList3 = (ArrayList) entry.getValue();
+            int size3 = arrayList3.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj3 = arrayList3.get(i4);
+                i4++;
+                serializedData.writeInt64(((Long) obj3).longValue());
+            }
         }
     }
 }

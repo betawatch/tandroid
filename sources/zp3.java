@@ -34,16 +34,16 @@ import org.telegram.ui.Components.a;
 import org.telegram.ui.Components.d;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class zp3 implements ar3 {
+public final class zp3 implements br3 {
     public static final f73 J0 = new f73(0.3d, 0.0d, 0.2d, 1.0d);
     public static final HashMap K0 = new HashMap();
     public static final String[] L0;
     public ValueAnimator B0;
-    public gr3 F;
+    public hr3 F;
     public yu1 F0;
-    public br3 G;
+    public cr3 G;
     public float G0;
     public vo3 H;
     public ValueAnimator H0;
@@ -62,7 +62,7 @@ public final class zp3 implements ar3 {
     public long X;
     public boolean Y;
     public gn Z;
-    public pq3 a;
+    public qq3 a;
     public long b;
     public ac2 b0;
     public float c;
@@ -77,14 +77,14 @@ public final class zp3 implements ar3 {
     public float[] j0;
     public int k0;
     public String m0;
-    public final yxb n;
+    public final ayb n;
     public int o0;
     public boolean p0;
     public long q0;
     public long r0;
     public cq3 s;
     public long s0;
-    public oq3 w;
+    public pq3 w;
     public LinearGradient x0;
     public boolean y0;
     public float z0;
@@ -169,9 +169,9 @@ public final class zp3 implements ar3 {
             return;
         }
         if (tL_error == null) {
-            bg4.b("Dictation: style request failed (no error from the server)");
+            cg4.b("Dictation: style request failed (no error from the server)");
         } else if ("AICOMPOSE_FLOOD_PREMIUM".equalsIgnoreCase(tL_error.text) || "SUMMARY_FLOOD_PREMIUM".equalsIgnoreCase(tL_error.text)) {
-            Y.I(R.raw.star_premium_2, hi6.M0(2131754986, null), bm.V2(hi6.M0(2131754987, null))).j();
+            Y.I(R.raw.star_premium_2, ii6.M0(2131754986, null), bm.V2(ii6.M0(2131754987, null))).j();
         } else {
             Y.g0(tL_error, false);
         }
@@ -179,8 +179,8 @@ public final class zp3 implements ar3 {
 
     public static String L(String str) {
         String language = Locale.forLanguageTag(str.replace('_', '-')).getLanguage();
-        jp3 Y = DictationAsr.Y(language);
-        return (Y == null || Y.d(language).length < 2) ? t(str) : R(DictationAsr.z0(Y, language));
+        jp3 Z = DictationAsr.Z(language);
+        return (Z == null || Z.d(language).length < 2) ? t(str) : R(DictationAsr.A0(Z, language));
     }
 
     public static String R(String str) {
@@ -201,11 +201,11 @@ public final class zp3 implements ar3 {
         for (String str3 : split) {
             sb.append(f(str3));
         }
-        String K02 = hi6.K0(sb.toString());
+        String K02 = ii6.K0(sb.toString());
         if (!TextUtils.isEmpty(K02)) {
             return K02;
         }
-        Locale locale = hi6.D0().y;
+        Locale locale = ii6.D0().y;
         StringBuilder sb2 = new StringBuilder();
         StringBuilder sb3 = new StringBuilder();
         boolean z = true;
@@ -273,10 +273,10 @@ public final class zp3 implements ar3 {
 
     public static String t(String str) {
         String language = Locale.forLanguageTag(str.replace('_', '-')).getLanguage();
-        Locale locale = hi6.D0().y;
+        Locale locale = ii6.D0().y;
         String displayLanguage = locale != null ? new Locale(language).getDisplayLanguage(locale) : null;
         if (displayLanguage == null || displayLanguage.isEmpty() || displayLanguage.equalsIgnoreCase(language)) {
-            String G0 = xdc.G0(language);
+            String G0 = zdc.G0(language);
             return G0 != null ? G0 : language;
         }
         return displayLanguage.substring(0, 1).toUpperCase(locale) + displayLanguage.substring(1);
@@ -320,21 +320,21 @@ public final class zp3 implements ar3 {
     }
 
     public final void D(String str) {
-        br3 br3Var;
-        DictationAsr.q0(str);
-        DictationAsr.v(DictationAsr.Y(str), str);
+        cr3 cr3Var;
+        DictationAsr.r0(str);
+        DictationAsr.v(DictationAsr.Z(str), str);
         this.w.setLanguage(L(str));
-        if (this.r != 1 || (br3Var = this.G) == null) {
+        if (this.r != 1 || (cr3Var = this.G) == null) {
             return;
         }
-        br3Var.m(str);
+        cr3Var.m(str);
     }
 
     public final void E() {
-        bg4.b("Dictation: send from listening (" + z() + " chars)");
-        br3 br3Var = this.G;
-        if (br3Var != null) {
-            br3Var.c();
+        cg4.b("Dictation: send from listening (" + z() + " chars)");
+        cr3 cr3Var = this.G;
+        if (cr3Var != null) {
+            cr3Var.c();
         }
         this.G = null;
         bm.r(this.t0);
@@ -415,14 +415,14 @@ public final class zp3 implements ar3 {
             cq3Var.Z0 = f2;
             cq3Var.invalidate();
         }
-        oq3 oq3Var = this.w;
-        if (oq3Var != null) {
-            if (oq3Var.m0 == f && oq3Var.l0 == f2) {
+        pq3 pq3Var = this.w;
+        if (pq3Var != null) {
+            if (pq3Var.m0 == f && pq3Var.l0 == f2) {
                 return;
             }
-            oq3Var.m0 = f;
-            oq3Var.l0 = f2;
-            oq3Var.invalidate();
+            pq3Var.m0 = f;
+            pq3Var.l0 = f2;
+            pq3Var.invalidate();
         }
     }
 
@@ -464,9 +464,9 @@ public final class zp3 implements ar3 {
             this.w.setRevert(false);
             this.w.setSettings(false);
             H();
-            gr3 gr3Var = this.F;
-            if (gr3Var != null) {
-                gr3Var.f(false);
+            hr3 hr3Var = this.F;
+            if (hr3Var != null) {
+                hr3Var.f(false);
             }
         }
         this.J = null;
@@ -487,7 +487,7 @@ public final class zp3 implements ar3 {
         this.V = SystemClock.uptimeMillis();
         bm.r(this.l0);
         tp3 tp3Var = this.n0;
-        DictationAsr.h0(tp3Var);
+        DictationAsr.i0(tp3Var);
         DictationAsr.j(tp3Var);
         Q(true);
         if (!z) {
@@ -530,7 +530,7 @@ public final class zp3 implements ar3 {
         } else {
             str = ((int) this.j0[0]) + "," + ((int) this.j0[1]) + " r" + ((int) this.j0[2]);
         }
-        bg4.b("Dictation: commit morph from circle ".concat(str));
+        cg4.b("Dictation: commit morph from circle ".concat(str));
         this.j0 = null;
         this.i0 = null;
         if (!z) {
@@ -543,9 +543,9 @@ public final class zp3 implements ar3 {
         if (!z) {
             this.s.setStopIsland(true);
         }
-        String u0 = DictationAsr.u0();
-        this.w.setLanguage(u0 != null ? L(u0) : null);
-        this.w.setDetected(DictationAsr.N() ? L0 : null);
+        String v0 = DictationAsr.v0();
+        this.w.setLanguage(v0 != null ? L(v0) : null);
+        this.w.setDetected(DictationAsr.O() ? L0 : null);
         this.w.setSettings(true);
         long uptimeMillis = SystemClock.uptimeMillis();
         this.s0 = uptimeMillis;
@@ -555,15 +555,15 @@ public final class zp3 implements ar3 {
         if (!z) {
             bm.g3(this.t0, 300L);
         }
-        boolean z4 = lj7.e1().getInt("design_dictation_mode", 1) == 2;
+        boolean z4 = mj7.e1().getInt("design_dictation_mode", 1) == 2;
         ChatActivityEnterView chatActivityEnterView2 = dVar.a;
-        br3 br3Var = new br3(this.h, chatActivityEnterView2.R, chatActivityEnterView2.F3, z4, this);
-        this.G = br3Var;
-        br3Var.A = true;
-        bg4.b("Dictation: start simulated=" + z4);
-        br3 br3Var2 = this.G;
-        br3Var2.i();
-        bm.g3(new vj3(this, br3Var2, (byte) 16), (z4 || z) ? 120L : 420L);
+        cr3 cr3Var = new cr3(this.h, chatActivityEnterView2.R, chatActivityEnterView2.F3, z4, this);
+        this.G = cr3Var;
+        cr3Var.A = true;
+        cg4.b("Dictation: start simulated=" + z4);
+        cr3 cr3Var2 = this.G;
+        cr3Var2.i();
+        bm.g3(new vj3(this, cr3Var2, (byte) 16), (z4 || z) ? 120L : 420L);
     }
 
     public final ArrayList N() {
@@ -595,8 +595,8 @@ public final class zp3 implements ar3 {
             }
         }
         try {
-            mwa mwaVar = this.f.a.b2;
-            if ((mwaVar != null) && (backgroundImage = mwaVar.getBackgroundImage()) != null) {
+            nwa nwaVar = this.f.a.b2;
+            if ((nwaVar != null) && (backgroundImage = nwaVar.getBackgroundImage()) != null) {
                 Bitmap createBitmap = Bitmap.createBitmap(8, 8, Bitmap.Config.ARGB_8888);
                 Canvas canvas = new Canvas(createBitmap);
                 Rect rect = new Rect(backgroundImage.getBounds());
@@ -619,27 +619,27 @@ public final class zp3 implements ar3 {
             }
         } catch (Throwable unused) {
         }
-        int i3 = cyb.X5;
-        yxb yxbVar = this.n;
-        int u0 = cyb.u0(i3, yxbVar);
+        int i3 = eyb.X5;
+        ayb aybVar = this.n;
+        int u0 = eyb.u0(i3, aybVar);
         boolean c = dq3.c(u0);
         dq3 dq3Var = this.x;
         if (dq3Var.h != c) {
             dq3Var.h = c;
         }
-        int i4 = cyb.Je;
-        dq3.h(cyb.u0(i4, yxbVar));
-        dq3Var.g(this.e0, cyb.u0(i4, yxbVar));
+        int i4 = eyb.Je;
+        dq3.h(eyb.u0(i4, aybVar));
+        dq3Var.g(this.e0, eyb.u0(i4, aybVar));
         int[] iArr = dq3Var.B;
         int i5 = iArr[0];
         int i6 = iArr[1];
-        if (t45.e != i5 || t45.f != i6) {
-            t45.e = i5;
-            t45.f = i6;
-            Arrays.fill(t45.g[0], (Object) null);
+        if (u45.e != i5 || u45.f != i6) {
+            u45.e = i5;
+            u45.f = i6;
+            Arrays.fill(u45.g[0], (Object) null);
         }
         if (this.s != null) {
-            int u02 = cyb.u0(i4, yxbVar) | (-16777216);
+            int u02 = eyb.u0(i4, aybVar) | (-16777216);
             cq3 cq3Var = this.s;
             int f = hp2.f(0.1f, u02, iArr[6]);
             int i7 = iArr[4];
@@ -652,7 +652,7 @@ public final class zp3 implements ar3 {
                 cq3Var.s0 = null;
                 cq3Var.invalidate();
             }
-            this.s.setDayIconBase(cyb.u0(cyb.Fl, yxbVar));
+            this.s.setDayIconBase(eyb.u0(eyb.Fl, aybVar));
         }
         this.x0 = null;
         ac2 ac2Var = this.b0;
@@ -661,15 +661,15 @@ public final class zp3 implements ar3 {
         }
         cq3 cq3Var2 = this.s;
         if (cq3Var2 != null) {
-            int i8 = cyb.Fl;
-            int u03 = cyb.u0(i8, yxbVar);
-            int u04 = cyb.u0(i4, yxbVar);
+            int i8 = eyb.Fl;
+            int u03 = eyb.u0(i8, aybVar);
+            int u04 = eyb.u0(i4, aybVar);
             cq3Var2.d.setColor(u03);
             cq3Var2.e.setColor(u04);
             cq3Var2.f.setColor(u04);
             cq3Var2.invalidate();
             cq3 cq3Var3 = this.s;
-            int u05 = cyb.u0(i8, yxbVar);
+            int u05 = eyb.u0(i8, aybVar);
             Paint paint = cq3Var3.d0;
             Paint paint2 = cq3Var3.c0;
             cq3Var3.p0 = c;
@@ -684,28 +684,28 @@ public final class zp3 implements ar3 {
             paint.setShadowLayer(bm.O(1.0f), 0.0f, bm.O(0.33333334f), c ? 1711276032 : 855638016);
             cq3Var3.e0.setColor(u05);
             cq3Var3.invalidate();
-            this.s.setSendIconColor(cyb.u0(cyb.Nf, yxbVar));
+            this.s.setSendIconColor(eyb.u0(eyb.Nf, aybVar));
         }
-        gr3 gr3Var = this.F;
-        if (gr3Var != null) {
-            gr3Var.c(x(cyb.u0(i4, yxbVar), u0, c), cyb.u0(cyb.Fe, yxbVar), c);
+        hr3 hr3Var = this.F;
+        if (hr3Var != null) {
+            hr3Var.c(x(eyb.u0(i4, aybVar), u0, c), eyb.u0(eyb.Fe, aybVar), c);
         }
-        oq3 oq3Var = this.w;
-        if (oq3Var != null) {
-            oq3Var.f();
+        pq3 pq3Var = this.w;
+        if (pq3Var != null) {
+            pq3Var.f();
         }
     }
 
     public final void Q(boolean z) {
-        String concat = !DictationAsr.W(new long[2]) ? null : " ".concat(hi6.a0(null, null, 2131744888, Long.valueOf(Math.round(r1[0] / 1048576.0d)), Long.valueOf(Math.max(1L, Math.round(r1[1] / 1048576.0d)))));
+        String concat = !DictationAsr.X(new long[2]) ? null : " ".concat(ii6.a0(null, null, 2131744888, Long.valueOf(Math.round(r1[0] / 1048576.0d)), Long.valueOf(Math.max(1L, Math.round(r1[1] / 1048576.0d)))));
         if (z || !TextUtils.equals(concat, this.m0)) {
             this.m0 = concat;
             d dVar = this.f;
             if (concat == null) {
-                dVar.d(hi6.M0(2131744873, null));
+                dVar.d(ii6.M0(2131744873, null));
                 return;
             }
-            String M0 = hi6.M0(2131744887, null);
+            String M0 = ii6.M0(2131744887, null);
             ChatActivityEnterView chatActivityEnterView = dVar.a;
             chatActivityEnterView.V1("", true);
             az1 az1Var = chatActivityEnterView.F0;
@@ -715,7 +715,7 @@ public final class zp3 implements ar3 {
         }
     }
 
-    @Override // ar3
+    @Override // br3
     public final void a(String str, String str2) {
         if (s()) {
             byte b = 0;
@@ -727,10 +727,10 @@ public final class zp3 implements ar3 {
                     this.M = false;
                 }
             }
-            gr3 gr3Var = this.F;
-            Editable editableText = gr3Var.a.getEditableText();
+            hr3 hr3Var = this.F;
+            Editable editableText = hr3Var.a.getEditableText();
             if (editableText != null) {
-                gr3Var.d(editableText, editableText.length());
+                hr3Var.d(editableText, editableText.length());
             }
             d dVar = this.f;
             az1 az1Var = dVar.a.F0;
@@ -740,7 +740,7 @@ public final class zp3 implements ar3 {
             }
             this.G = null;
             if (str2 != null) {
-                bg4.b("Dictation: stopped with error: ".concat(str2));
+                cg4.b("Dictation: stopped with error: ".concat(str2));
             }
             if (z() <= 0 && (this.O <= 0 || dVar.a.F0.getText().toString().trim().length() <= 0)) {
                 m();
@@ -767,7 +767,7 @@ public final class zp3 implements ar3 {
             this.Q = 0.0f;
             bm.g3(this.u0, 460L);
             this.w.setStopMode(false);
-            this.w.e(hi6.M0(2131744885, null), false);
+            this.w.e(ii6.M0(2131744885, null), false);
             az1 az1Var2 = dVar.a.F0;
             az1Var2.setSelection(az1Var2.length());
             if (!this.p0) {
@@ -815,7 +815,7 @@ public final class zp3 implements ar3 {
             J(4);
             this.b = 0L;
             this.W = SystemClock.uptimeMillis();
-            this.w.e(uo3Var.d ? hi6.M0(2131744884, null) : hi6.a0(null, null, 2131744897, uo3Var.a()), true);
+            this.w.e(uo3Var.d ? ii6.M0(2131744884, null) : ii6.a0(null, null, 2131744897, uo3Var.a()), true);
             this.F.a();
             this.F.f(true);
             this.x.f();
@@ -851,15 +851,15 @@ public final class zp3 implements ar3 {
         }
     }
 
-    @Override // ar3
+    @Override // br3
     public final void d(String[] strArr, float[] fArr, int i) {
-        oq3 oq3Var = this.w;
-        if (oq3Var != null) {
-            oq3Var.setDetected(g(strArr, fArr, i));
+        pq3 pq3Var = this.w;
+        if (pq3Var != null) {
+            pq3Var.setDetected(g(strArr, fArr, i));
         }
     }
 
-    @Override // ar3
+    @Override // br3
     public final void e(float f) {
         ChatActivityEnterView chatActivityEnterView;
         ChatActivityEnterView.RecordCircle recordCircle;
@@ -886,7 +886,7 @@ public final class zp3 implements ar3 {
         }
     }
 
-    @Override // ar3
+    @Override // br3
     public final void h(String str) {
         k(-1, str);
     }
@@ -917,7 +917,7 @@ public final class zp3 implements ar3 {
         bm.g3(new tp3(this, (byte) 6), j + j2 + 60);
     }
 
-    @Override // ar3
+    @Override // br3
     public final void k(int i, String str) {
         if (s()) {
             this.r0 = SystemClock.uptimeMillis();
@@ -932,11 +932,11 @@ public final class zp3 implements ar3 {
         }
     }
 
-    @Override // ar3
+    @Override // br3
     public final void l(String str) {
-        oq3 oq3Var = this.w;
-        if (oq3Var != null) {
-            oq3Var.setLanguage(str == null ? null : L(str));
+        pq3 pq3Var = this.w;
+        if (pq3Var != null) {
+            pq3Var.setLanguage(str == null ? null : L(str));
         }
     }
 
@@ -975,7 +975,7 @@ public final class zp3 implements ar3 {
         rm0 rm0Var;
         jm0 jm0Var;
         d dVar = this.f;
-        mwa mwaVar = dVar.a.b2;
+        nwa nwaVar = dVar.a.b2;
         cq3 cq3Var = this.s;
         Context context = this.h;
         byte b = 0;
@@ -987,9 +987,9 @@ public final class zp3 implements ar3 {
         }
         ViewParent parent = this.s.getParent();
         cq3 cq3Var3 = this.s;
-        if (parent != mwaVar) {
+        if (parent != nwaVar) {
             bm.E2(cq3Var3);
-            mwaVar.addView(this.s, h3f.e(-1, -1, 80));
+            nwaVar.addView(this.s, j3f.e(-1, -1, 80));
         } else {
             cq3Var3.bringToFront();
         }
@@ -1001,18 +1001,18 @@ public final class zp3 implements ar3 {
         cq3Var4.c = aVar;
         byte b2 = 2;
         cq3Var4.setBubbleProvider(new pd3(this, b2));
-        oq3 oq3Var = this.w;
-        if (oq3Var == null) {
-            oq3Var = new oq3(context, this.n, this);
-            this.w = oq3Var;
+        pq3 pq3Var = this.w;
+        if (pq3Var == null) {
+            pq3Var = new pq3(context, this.n, this);
+            this.w = pq3Var;
         }
-        ViewParent parent2 = oq3Var.getParent();
-        oq3 oq3Var2 = this.w;
-        if (parent2 != mwaVar) {
-            bm.E2(oq3Var2);
-            mwaVar.addView(this.w, h3f.e(-1, -1, 80));
+        ViewParent parent2 = pq3Var.getParent();
+        pq3 pq3Var2 = this.w;
+        if (parent2 != nwaVar) {
+            bm.E2(pq3Var2);
+            nwaVar.addView(this.w, j3f.e(-1, -1, 80));
         } else {
-            oq3Var2.bringToFront();
+            pq3Var2.bringToFront();
         }
         ChatActivityEnterView chatActivityEnterView2 = dVar.a;
         int i = ChatActivityEnterView.U7;
@@ -1033,28 +1033,28 @@ public final class zp3 implements ar3 {
             if (tm0Var != null && (rm0Var = ac2Var2.r) != null && (jm0Var = rm0Var.w) != null) {
                 rm0 c = tm0Var.c(this.w, jm0Var, false);
                 rm0 c2 = tm0Var.c(this.w, this.b0.r.w, false);
-                oq3 oq3Var3 = this.w;
-                rm0 c3 = tm0Var.c(oq3Var3, this.b0.r.w, false);
-                oq3Var3.I = c;
-                oq3Var3.J = c2;
-                oq3Var3.K = c3;
+                pq3 pq3Var3 = this.w;
+                rm0 c3 = tm0Var.c(pq3Var3, this.b0.r.w, false);
+                pq3Var3.I = c;
+                pq3Var3.J = c2;
+                pq3Var3.K = c3;
                 c.s(bm.M(18.0f));
                 c2.s(bm.M(18.0f));
                 c3.s(bm.M(18.0f));
-                oq3 oq3Var4 = this.w;
-                oq3Var4.setGearGlass(tm0Var.c(oq3Var4, this.b0.r.w, false));
+                pq3 pq3Var4 = this.w;
+                pq3Var4.setGearGlass(tm0Var.c(pq3Var4, this.b0.r.w, false));
                 cq3 cq3Var5 = this.s;
                 if (cq3Var5 != null) {
-                    cq3Var5.setStopGlass(tm0Var.c(cq3Var5, new ule(), false));
+                    cq3Var5.setStopGlass(tm0Var.c(cq3Var5, new wle(), false));
                 }
             }
         }
         az1 az1Var = dVar.a.F0;
         if (this.F == null) {
-            gr3 gr3Var = new gr3(az1Var);
-            this.F = gr3Var;
-            gr3Var.h = new sp3(this, b2);
-            this.a = new pq3(az1Var);
+            hr3 hr3Var = new hr3(az1Var);
+            this.F = hr3Var;
+            hr3Var.h = new sp3(this, b2);
+            this.a = new qq3(az1Var);
             az1Var.addTextChangedListener(this.h0);
         }
         if (this.H == null) {
@@ -1064,9 +1064,9 @@ public final class zp3 implements ar3 {
     }
 
     public final void o() {
-        br3 br3Var = this.G;
-        if (br3Var != null) {
-            br3Var.c();
+        cr3 cr3Var = this.G;
+        if (cr3Var != null) {
+            cr3Var.c();
         }
         this.G = null;
         vo3 vo3Var = this.H;
@@ -1076,9 +1076,9 @@ public final class zp3 implements ar3 {
         if (s()) {
             m();
         }
-        oq3 oq3Var = this.w;
-        if (oq3Var != null) {
-            oq3Var.a();
+        pq3 pq3Var = this.w;
+        if (pq3Var != null) {
+            pq3Var.a();
             this.w.setIsland(false);
             this.w.setRevert(false);
             this.w.setSettings(false);
@@ -1086,9 +1086,9 @@ public final class zp3 implements ar3 {
         this.J = null;
         J(0);
         G(false);
-        pq3 pq3Var = this.a;
-        if (pq3Var != null) {
-            pq3Var.c();
+        qq3 qq3Var = this.a;
+        if (qq3Var != null) {
+            qq3Var.c();
         }
         d dVar = this.f;
         ChatActivityEnterView chatActivityEnterView = dVar.a;
@@ -1098,9 +1098,9 @@ public final class zp3 implements ar3 {
         if (cq3Var != null && cq3Var.getRightMode() == 3) {
             this.s.e();
         }
-        gr3 gr3Var = this.F;
-        if (gr3Var != null) {
-            gr3Var.f(false);
+        hr3 hr3Var = this.F;
+        if (hr3Var != null) {
+            hr3Var.f(false);
         }
         F(false);
         H();
@@ -1150,9 +1150,9 @@ public final class zp3 implements ar3 {
 
     public final void v() {
         if (s()) {
-            br3 br3Var = this.G;
-            if (br3Var != null) {
-                br3Var.c();
+            cr3 cr3Var = this.G;
+            if (cr3Var != null) {
+                cr3Var.c();
             }
             this.G = null;
             d dVar = this.f;
@@ -1182,9 +1182,9 @@ public final class zp3 implements ar3 {
             this.s.setStopIsland(false);
             this.s.setRightMode(1);
             this.s.setCancelShown(false);
-            br3 br3Var = this.G;
-            if (br3Var != null) {
-                br3Var.p();
+            cr3 cr3Var = this.G;
+            if (cr3Var != null) {
+                cr3Var.p();
             }
         }
     }
@@ -1199,7 +1199,7 @@ public final class zp3 implements ar3 {
         Editable editable;
         long j;
         rm0 rm0Var;
-        boolean c = dq3.c(cyb.u0(cyb.X5, this.n));
+        boolean c = dq3.c(eyb.u0(eyb.X5, this.n));
         boolean z2 = true;
         if (this.a != null && this.b0 != null) {
             float[] fArr = this.E0;
@@ -1219,10 +1219,10 @@ public final class zp3 implements ar3 {
                         int lineCount = layout != null ? layout.getLineCount() : 1;
                         int width = (az1Var.getWidth() - az1Var.getTotalPaddingLeft()) - az1Var.getTotalPaddingRight();
                         int lineCount2 = width <= 0 ? 1 : StaticLayout.Builder.obtain(str, 0, str.length(), az1Var.getPaint(), width).setLineSpacing(az1Var.getLineSpacingExtra(), az1Var.getLineSpacingMultiplier()).setIncludePad(az1Var.getIncludeFontPadding()).build().getLineCount();
-                        f73 f73Var = pq3.J;
+                        f73 f73Var = qq3.J;
                         long max = Math.max(800L, Math.min(1200L, (Math.max(lineCount, lineCount2) * 70) + 700));
                         long uptimeMillis = SystemClock.uptimeMillis();
-                        f73 f73Var2 = pq3.J;
+                        f73 f73Var2 = qq3.J;
                         ChatActivityEnterView chatActivityEnterView = dVar.a;
                         chatActivityEnterView.F1 = uptimeMillis + max;
                         chatActivityEnterView.G1 = f73Var2;
@@ -1240,8 +1240,8 @@ public final class zp3 implements ar3 {
                         this.a.a(max);
                         this.b = uptimeMillis + ((long) (max * 0.87f));
                         long min2 = Math.min(this.a.h(r0.w * 0.9f), max);
-                        pq3 pq3Var = this.a;
-                        this.a.H = new e40(this, min2, Math.min(pq3Var.h(((pq3Var.w + pq3Var.x) * 0.9f) + (pq3Var.b.getLayout() != null ? r5.getWidth() : 0.0f)) + ((long) (pq3Var.F * 1000.0f)), max), (byte) 3);
+                        qq3 qq3Var = this.a;
+                        this.a.H = new e40(this, min2, Math.min(qq3Var.h(((qq3Var.w + qq3Var.x) * 0.9f) + (qq3Var.b.getLayout() != null ? r5.getWidth() : 0.0f)) + ((long) (qq3Var.F * 1000.0f)), max), (byte) 3);
                         ac2 ac2Var = this.b0;
                         if (ac2Var != null) {
                             ac2Var.invalidate();
@@ -1257,9 +1257,9 @@ public final class zp3 implements ar3 {
                         this.M = true;
                         this.F.a();
                         text2.replace(min3, text2.length(), str);
-                        gr3 gr3Var = this.F;
+                        hr3 hr3Var = this.F;
                         int length = str.length() + min3;
-                        Editable editableText = gr3Var.a.getEditableText();
+                        Editable editableText = hr3Var.a.getEditableText();
                         if (editableText == null) {
                             editable = text2;
                             j = 45;
@@ -1277,9 +1277,9 @@ public final class zp3 implements ar3 {
                                         }
                                         boolean z3 = z2;
                                         long j2 = (i * 45) + uptimeMillis2;
-                                        dr3 dr3Var = new dr3(j2 + 260, gr3Var.b, gr3Var.c);
-                                        dr3Var.b = j2;
-                                        editableText.setSpan(dr3Var, min3, i2, 33);
+                                        er3 er3Var = new er3(j2 + 260, hr3Var.b, hr3Var.c);
+                                        er3Var.b = j2;
+                                        editableText.setSpan(er3Var, min3, i2, 33);
                                         i++;
                                         min3 = i2;
                                         z2 = z3;
@@ -1291,7 +1291,7 @@ public final class zp3 implements ar3 {
                             }
                             editable = text2;
                             j = 45;
-                            gr3Var.g();
+                            hr3Var.g();
                         }
                         this.X = (j * str.split("\\s+").length) + SystemClock.uptimeMillis() + 375;
                         ac2 ac2Var2 = this.b0;

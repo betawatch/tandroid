@@ -1,12 +1,18 @@
 // default package
 
-import android.graphics.Point;
-import android.view.Display;
+import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class w87 {
-    public static void a(Display display, Point point) {
-        display.getRealSize(point);
+public final class w87 implements PopupWindow.OnDismissListener {
+    public final /* synthetic */ y87 a;
+
+    public w87(y87 y87Var) {
+        this.a = y87Var;
+    }
+
+    @Override // android.widget.PopupWindow.OnDismissListener
+    public final void onDismiss() {
+        this.a.c();
     }
 }

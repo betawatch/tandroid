@@ -1,26 +1,28 @@
 // default package
 
-import android.app.Activity;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class mi5 extends bb6 {
-    public final /* synthetic */ ni5 O2;
+public final class mi5 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final /* synthetic */ FrameLayout a;
+    public final /* synthetic */ oi5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mi5(ni5 ni5Var, ni5 ni5Var2, Activity activity, int i, int i2, yxb yxbVar) {
-        super(i, i2, yxbVar, activity, ni5Var2);
-        this.O2 = ni5Var;
+    public mi5(oi5 oi5Var, FrameLayout frameLayout) {
+        this.b = oi5Var;
+        this.a = frameLayout;
     }
 
-    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
-    public final void dismiss() {
-        super.dismiss();
-        this.O2.C0 = false;
-    }
-
-    @Override // vy0
-    public final void i0() {
-        this.O2.C0 = false;
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
+        this.a.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+        oi5 oi5Var = this.b;
+        bj1 bj1Var = oi5Var.A0;
+        if (bj1Var == null) {
+            bj1Var = (bj1) oi5Var.D0(oi5Var.a0);
+            oi5Var.A0 = bj1Var;
+        }
+        bj1Var.f.setOnClickListener(new rg5(this, (byte) 6));
     }
 }

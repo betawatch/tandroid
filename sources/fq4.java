@@ -1,27 +1,99 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.animation.PathInterpolator;
+import android.widget.ListView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class fq4 {
-    public final LinearLayout a;
-    public final int b;
-    public final int c;
-    public final Context d;
-    public final /* synthetic */ gq4 e;
+public final class fq4 extends ListView {
+    public final hq4 a;
+    public final LinearGradient b;
+    public final Paint c;
+    public final Paint d;
+    public final Matrix e;
 
-    public fq4(gq4 gq4Var, Context context, int i) {
-        this.e = gq4Var;
-        this.d = context;
-        this.b = i;
-        int M = bm.M(18.0f);
-        this.c = M;
-        iq4 iq4Var = gq4Var.Q;
-        up4 up4Var = iq4.p;
-        LinearLayout b = iq4Var.b(context, null, true, false, false);
-        b.setPadding(M, 0, M, 0);
-        this.a = b;
+    public fq4(hq4 hq4Var) {
+        super(hq4Var.a);
+        float M = bm.M(16.0f);
+        int[] iArr = new int[8];
+        PathInterpolator pathInterpolator = j75.i;
+        j75.a(pathInterpolator, -16777216, iArr);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, M, 0.0f, 0.0f, iArr, (float[]) null, tileMode);
+        float M2 = bm.M(16.0f);
+        int[] iArr2 = new int[8];
+        j75.a(pathInterpolator, -16777216, iArr2);
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, M2, iArr2, (float[]) null, tileMode);
+        this.b = linearGradient2;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.e = new Matrix();
+        paint.setShader(linearGradient);
+        PorterDuff.Mode mode = PorterDuff.Mode.DST_IN;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        paint2.setShader(linearGradient2);
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        this.a = hq4Var;
+        setVerticalScrollBarEnabled(false);
+    }
+
+    @Override // android.view.View
+    public final boolean awakenScrollBars() {
+        return super.awakenScrollBars();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.a.d()) {
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.ListView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float y = view.getY();
+        float height = y + view.getHeight();
+        boolean z = y < ((float) bm.M(16.0f));
+        boolean z2 = height > ((float) (getHeight() - bm.M(16.0f)));
+        if (!z && !z2) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.saveLayer(0.0f, y, getWidth(), height, null);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        if (z) {
+            canvas.drawRect(0.0f, 0.0f, getWidth(), bm.M(16.0f), this.c);
+        }
+        if (z2) {
+            canvas.drawRect(0.0f, getHeight() - bm.M(16.0f), getWidth(), getHeight(), this.d);
+        }
+        canvas.restore();
+        return drawChild;
+    }
+
+    @Override // android.widget.ListView, android.widget.AbsListView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        hq4 hq4Var = this.a;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hq4Var.I.getHeight() - hq4Var.H.getHeight(), TLObject.FLAG_30));
+    }
+
+    @Override // android.widget.ListView, android.widget.AbsListView, android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        Matrix matrix = this.e;
+        matrix.reset();
+        matrix.postTranslate(0.0f, i2 - bm.M(16.0f));
+        this.b.setLocalMatrix(matrix);
     }
 }

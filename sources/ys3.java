@@ -1,48 +1,41 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ys3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ et3 b;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class ys3 extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
+    public final LimitPreviewView c;
 
-    public /* synthetic */ ys3(et3 et3Var, byte b) {
-        this.a = b;
-        this.b = et3Var;
+    public ys3(Context context, ayb aybVar) {
+        super(context);
+        setOrientation(1);
+        setPadding(bm.M(6.0f), 0, bm.M(6.0f), 0);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        zu2.r(textView, 1, 15.0f);
+        gzb.X(textView, eyb.A6, aybVar);
+        addView(textView, j3f.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        gzb.X(textView2, eyb.s6, aybVar);
+        textView2.setTextSize(1, 14.0f);
+        addView(textView2, j3f.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
+        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, aybVar);
+        this.c = limitPreviewView;
+        addView(limitPreviewView, j3f.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        et3 et3Var = this.b;
-        switch (b) {
-            case 0:
-                et3Var.b();
-                break;
-            case 1:
-                et3Var.e = false;
-                bt3 bt3Var = et3Var.s;
-                if (bt3Var != null) {
-                    bt3Var.a(true);
-                    et3Var.s = null;
-                }
-                dt3 dt3Var = et3Var.n;
-                if (dt3Var != null) {
-                    dt3Var.a();
-                }
-                et3Var.c = false;
-                et3Var.d();
-                break;
-            default:
-                if (et3Var.c && et3Var.r != null) {
-                    et3Var.n.b(R.raw.error, 3500, hi6.N0("VideoConvertFail"));
-                    et3Var.c = false;
-                    et3Var.d();
-                    break;
-                }
-                break;
-        }
+    public final void a(xs3 xs3Var) {
+        this.a.setText(xs3Var.a);
+        this.b.setText(xs3Var.b);
+        LimitPreviewView limitPreviewView = this.c;
+        limitPreviewView.w.setText(String.format("%d", Integer.valueOf(xs3Var.d)));
+        limitPreviewView.x.setText(String.format("%d", Integer.valueOf(xs3Var.c)));
     }
 }

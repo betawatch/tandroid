@@ -7,24 +7,24 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class vu1 extends gwb {
+public final class vu1 extends iwb {
     public gw1 w0;
 
-    @Override // rwb
-    public final void H(int i, int i2, ab7 ab7Var) {
+    @Override // twb
+    public final void H(int i, int i2, bb7 bb7Var) {
         a aVar;
         a aVar2;
-        va7 S6;
+        wa7 S6;
         gw1 gw1Var = this.w0;
         if (gw1Var != null) {
             int min = Math.min(i2, gw1Var.getMessagesController().n4.W1.f() + i);
-            if (ab7Var.d1() != 0 && (S6 = this.w0.S6(ab7Var.d1())) != null && !S6.i) {
-                ab7Var = S6.h;
+            if (bb7Var.d1() != 0 && (S6 = this.w0.S6(bb7Var.d1())) != null && !S6.i) {
+                bb7Var = S6.h;
             }
-            if (ab7Var != null) {
-                vv1 b = vv1.b(i, min, ab7Var);
+            if (bb7Var != null) {
+                vv1 b = vv1.b(i, min, bb7Var);
                 if (b.i != null) {
                     ws1 ws1Var = this.w0.a0;
                     if (ws1Var != null && ws1Var.getVisibility() == 0) {
@@ -35,7 +35,7 @@ public final class vu1 extends gwb {
                                 this.w0.K5(false);
                             }
                         }
-                        this.w0.dc(ab7Var, b);
+                        this.w0.dc(bb7Var, b);
                         ws1 ws1Var2 = this.w0.a0;
                         if (ws1Var2 != null) {
                             ws1Var2.n1();
@@ -45,11 +45,11 @@ public final class vu1 extends gwb {
                     }
                     gw1 gw1Var2 = this.w0;
                     gw1Var2.D5 = b;
-                    gw1Var2.F5 = ab7Var;
-                    gw1Var2.x5 = new eb7(gw1Var2.h != null, gw1Var2.W7(), bf2.p0(this.w0.e));
+                    gw1Var2.F5 = bb7Var;
+                    gw1Var2.x5 = new fb7(gw1Var2.h != null, gw1Var2.W7(), bf2.p0(this.w0.e));
                     gw1 gw1Var3 = this.w0;
-                    gw1Var3.x5.f(gw1Var3.F5, gw1Var3.S6(ab7Var.d1()), this.w0.a(), this.w0.D5);
-                    Bundle j = io4.j(3, "onlySelect", "dialogsType", true);
+                    gw1Var3.x5.f(gw1Var3.F5, gw1Var3.S6(bb7Var.d1()), this.w0.a(), this.w0.D5);
+                    Bundle j = jo4.j(3, "onlySelect", "dialogsType", true);
                     j.putBoolean("quote", true);
                     j.putInt("messagesCount", 1);
                     j.putBoolean("canSelectTopics", true);
@@ -62,7 +62,7 @@ public final class vu1 extends gwb {
         }
     }
 
-    @Override // rwb
+    @Override // twb
     public final boolean a() {
         gw1 gw1Var;
         gw1 gw1Var2 = this.w0;
@@ -72,8 +72,8 @@ public final class vu1 extends gwb {
         if (!si3.B(gw1Var.a()) && this.w0.W7()) {
             return false;
         }
-        mwb mwbVar = this.W;
-        return mwbVar == null || ((yd2) mwbVar).getMessageObject() == null || ((yd2) this.W).getMessageObject().k == null || !((yd2) this.W).getMessageObject().k.noforwards;
+        owb owbVar = this.W;
+        return owbVar == null || ((yd2) owbVar).getMessageObject() == null || ((yd2) this.W).getMessageObject().k == null || !((yd2) this.W).getMessageObject().k.noforwards;
     }
 
     public final void c0(gw1 gw1Var) {
@@ -96,26 +96,26 @@ public final class vu1 extends gwb {
     
         if (r3.w9.q0 == false) goto L42;
      */
-    @Override // rwb
+    @Override // twb
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final boolean d() {
-        mwb mwbVar;
+        owb owbVar;
         gw1 gw1Var;
         TLRPC.Chat chat;
         gw1 gw1Var2 = this.w0;
         if (gw1Var2 == null || gw1Var2.a() != 489000) {
             gw1 gw1Var3 = this.w0;
-            boolean z = (gw1Var3 != null && gw1Var3.W7()) || !((mwbVar = this.W) == null || ((yd2) mwbVar).getMessageObject() == null || ((yd2) this.W).getMessageObject().k == null || !((yd2) this.W).getMessageObject().k.noforwards);
+            boolean z = (gw1Var3 != null && gw1Var3.W7()) || !((owbVar = this.W) == null || ((yd2) owbVar).getMessageObject() == null || ((yd2) this.W).getMessageObject().k == null || !((yd2) this.W).getMessageObject().k.noforwards);
             if (!this.s0 && (gw1Var = this.w0) != null && gw1Var.h == null) {
-                mwb mwbVar2 = this.W;
-                if (mwbVar2 != null) {
-                    if (((yd2) mwbVar2).getMessageObject() != null && ((yd2) this.W).getMessageObject().D != 23 && !((yd2) this.W).getMessageObject().V4() && !((yd2) this.W).getMessageObject().B3() && (((yd2) this.W).getMessageObject().y2 == null || gu9.c(((yd2) this.W).getMessageObject()))) {
+                owb owbVar2 = this.W;
+                if (owbVar2 != null) {
+                    if (((yd2) owbVar2).getMessageObject() != null && ((yd2) this.W).getMessageObject().D != 23 && !((yd2) this.W).getMessageObject().V4() && !((yd2) this.W).getMessageObject().B3() && (((yd2) this.W).getMessageObject().y2 == null || hu9.c(((yd2) this.W).getMessageObject()))) {
                         gw1Var = this.w0;
                     }
                 }
-                if (!gw1Var.getMessagesController().l4.B(this.w0.l6) && !rlc.C(this.w0.l6) && (!z || (chat = this.w0.e) == null || bf2.B(chat))) {
+                if (!gw1Var.getMessagesController().l4.B(this.w0.l6) && !tlc.C(this.w0.l6) && (!z || (chat = this.w0.e) == null || bf2.B(chat))) {
                     return true;
                 }
             }
@@ -123,7 +123,7 @@ public final class vu1 extends gwb {
         return false;
     }
 
-    @Override // rwb
+    @Override // twb
     public final int n() {
         gw1 gw1Var = this.w0;
         if (gw1Var == null) {
@@ -132,7 +132,7 @@ public final class vu1 extends gwb {
         return gw1Var.db;
     }
 
-    @Override // rwb
+    @Override // twb
     public final int o() {
         gw1 gw1Var = this.w0;
         if (gw1Var == null) {
@@ -141,8 +141,8 @@ public final class vu1 extends gwb {
         return (int) gw1Var.R9;
     }
 
-    @Override // rwb
-    public final yxb p() {
+    @Override // twb
+    public final ayb p() {
         gw1 gw1Var = this.w0;
         if (gw1Var != null) {
             return gw1Var.Ga;
@@ -150,8 +150,8 @@ public final class vu1 extends gwb {
         return null;
     }
 
-    @Override // rwb
+    @Override // twb
     public final int s(int i) {
-        return cyb.u0(i, this.w0.Ga);
+        return eyb.u0(i, this.w0.Ga);
     }
 }

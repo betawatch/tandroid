@@ -1,82 +1,78 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.ViewGroup;
-import java.io.Serializable;
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e64 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class e64 extends yjc {
+    public final /* synthetic */ byte o3;
 
-    public /* synthetic */ e64(ViewGroup viewGroup, Serializable serializable, int i, byte b) {
-        this.a = b;
-        this.c = viewGroup;
-        this.d = serializable;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ e64(Context context, int i, int i2, boolean z, smc smcVar, xmc xmcVar, ymc ymcVar, ayb aybVar, int i3, int i4) {
+        super(context, i, i2, z, smcVar, xmcVar, ymcVar, aybVar, i3, i4);
+        this.o3 = (byte) 4;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = 0;
-        Object obj = this.d;
-        int i2 = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                g64 g64Var = (g64) obj2;
-                float[] fArr = (float[]) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                while (i < 3) {
-                    g64Var.f[i] = bm.U1(fArr[i], i == i2 ? 1.0f : 0.0f, floatValue);
-                    i++;
+    @Override // eg9
+    public final boolean B1(View view) {
+        switch (this.o3) {
+            case 4:
+                if (view instanceof tcc) {
+                    tcc tccVar = (tcc) view;
+                    if (tccVar.K > 0.0f || tccVar.N.d()) {
+                        return false;
+                    }
                 }
-                g64Var.a();
-                break;
-            case 1:
-                y05 y05Var = (y05) obj2;
-                int[] iArr = (int[]) obj;
-                int round = Math.round(((Float) valueAnimator.getAnimatedValue()).floatValue() * i2);
-                int i3 = iArr[0];
-                if (round != i3) {
-                    y05Var.q1.scrollBy(0, round - i3);
-                    iArr[0] = round;
+                return true;
+            default:
+                return super.B1(view);
+        }
+    }
+
+    @Override // eg9
+    public final Integer c1(int i) {
+        switch (this.o3) {
+            case 0:
+                iic G = this.h3.G(i);
+                if (G != null && G.d == 2) {
+                    break;
+                } else {
                     break;
                 }
+                break;
+        }
+        return super.c1(i);
+    }
+
+    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.o3) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (bm.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
                 break;
             case 2:
-                j56 j56Var = (j56) obj2;
-                j56Var.l1.a = hp2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i2);
-                f56 f56Var = j56Var.D0;
-                if (f56Var != null) {
-                    f56Var.invalidate();
-                    break;
-                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (bm.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
                 break;
             case 3:
-                r58 r58Var = (r58) obj2;
-                r58Var.b1.a = hp2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i2);
-                n58 n58Var = r58Var.u0;
-                if (n58Var != null) {
-                    n58Var.invalidate();
-                    break;
-                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (bm.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
                 break;
             default:
-                ((qqa) obj2).e.U1.put(i2, (Float) valueAnimator.getAnimatedValue());
-                ((tpa) obj).invalidate();
+                super.onMeasure(i, i2);
                 break;
         }
     }
 
-    public /* synthetic */ e64(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ e64(Context context, int i, int i2, boolean z, smc smcVar, xmc xmcVar, ymc ymcVar, ayb aybVar, byte b) {
+        super(context, i, i2, z, smcVar, xmcVar, ymcVar, aybVar);
+        this.o3 = b;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ e64(e eVar, smc smcVar, xmc xmcVar, ymc ymcVar) {
+        super(eVar, smcVar, xmcVar, ymcVar);
+        this.o3 = (byte) 0;
     }
 }

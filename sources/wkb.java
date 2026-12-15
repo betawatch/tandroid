@@ -1,48 +1,47 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class wkb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ulb b;
+public final /* synthetic */ class wkb implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ xkb b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ boolean d;
 
-    public /* synthetic */ wkb(ulb ulbVar, byte b) {
-        this.a = b;
-        this.b = ulbVar;
+    public /* synthetic */ wkb(xkb xkbVar, Runnable runnable, boolean z) {
+        this.b = xkbVar;
+        this.c = runnable;
+        this.d = z;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ulb ulbVar = this.b;
+        boolean z = this.d;
+        Runnable runnable = this.c;
+        xkb xkbVar = this.b;
         switch (b) {
             case 0:
-                ulbVar.k2 = null;
-                ulbVar.r.setTranslationY(0.0f);
-                ulbVar.r.b(0.0f);
-                break;
-            case 1:
-                ulbVar.n.removeView(ulbVar.N0);
-                ulbVar.N0 = null;
-                ulbVar.o2 = null;
-                ulbVar.q2 = null;
-                ulbVar.d1.M.b(ulbVar.g0 != 1);
+                xkbVar.g(runnable, z);
                 break;
             default:
-                elb elbVar = ulbVar.E2;
-                if (elbVar != null) {
-                    if (elbVar.getParent() != null) {
-                        ((ViewGroup) ulbVar.E2.getParent()).removeView(ulbVar.E2);
-                    }
-                    ulbVar.E2 = null;
-                }
-                ulbVar.G2 = null;
-                super.onAnimationEnd(animator);
+                runnable.run();
+                xlb xlbVar = xkbVar.a;
+                rm5 rm5Var = xlbVar.U0;
+                rm5Var.a.t(ii6.M0(z ? 2131744217 : 2131744218, null), false, true);
+                rm5Var.invalidate();
+                xlbVar.f(true, true);
+                xlbVar.d0(true);
+                xlbVar.J0.a(false, true);
+                xlbVar.K0.b(true, true);
+                xlbVar.i0(true, true);
                 break;
         }
+    }
+
+    public /* synthetic */ wkb(xkb xkbVar, boolean z, Runnable runnable) {
+        this.b = xkbVar;
+        this.d = z;
+        this.c = runnable;
     }
 }

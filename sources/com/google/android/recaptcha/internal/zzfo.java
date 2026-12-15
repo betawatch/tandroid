@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzfo extends zpb implements gw4 {
+final class zzfo extends dqb implements hw4 {
     int zza;
     final /* synthetic */ long zzb;
     final /* synthetic */ zzfp zzc;
@@ -22,9 +22,9 @@ final class zzfo extends zpb implements gw4 {
         return zzfoVar;
     }
 
-    @Override // gw4
+    @Override // hw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfo) create((zzgr) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((zzfo) create((zzgr) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     @Override // yg0
@@ -34,14 +34,14 @@ final class zzfo extends zpb implements gw4 {
         zzcg zzt3;
         try {
             if (this.zza != 0) {
-                a9f.b(obj);
+                c9f.b(obj);
             } else {
-                a9f.b(obj);
+                c9f.b(obj);
                 zzgr zzgrVar = (zzgr) this.zzd;
                 long j = this.zzb;
                 zzfn zzfnVar = new zzfn(zzgrVar, this.zzc, null);
                 this.zza = 1;
-                obj = qbf.a(j, zzfnVar, this);
+                obj = sbf.a(j, zzfnVar, this);
                 m03 m03Var = m03.a;
                 if (obj == m03Var) {
                     return m03Var;
@@ -49,12 +49,12 @@ final class zzfo extends zpb implements gw4 {
             }
             return (zzxn) obj;
         } catch (zzcg e) {
-            if (!dy5.a(e.zzb(), zzce.zzc)) {
+            if (!ey5.a(e.zzb(), zzce.zzc)) {
                 throw e;
             }
             zzt3 = this.zzc.zzt(e, e);
             throw zzt3;
-        } catch (u2c e2) {
+        } catch (w2c e2) {
             zzt2 = this.zzc.zzt(e2, new zzcg(zzce.zzc, zzcd.zzb, e2.getMessage(), null, 8, null));
             throw zzt2;
         } catch (Exception e3) {

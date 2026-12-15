@@ -1,84 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.LinearLayout;
+import android.widget.FrameLayout;
 import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public abstract class p26 extends vy0 {
-    public boolean h1;
+public final class p26 extends FrameLayout {
+    public View a;
+    public TextView b;
 
-    public p26(Context context, TLRPC.Chat chat) {
-        super(context, true);
-        this.u0 = false;
-        this.t0 = false;
-        LinearLayout i = ps9.i(context, 1);
-        this.N = i;
-        mf0 mf0Var = new mf0(context);
-        mf0Var.setRoundRadius(bm.M(45.0f));
-        i.addView(mf0Var, h3f.t(90, 90, 49, 0, 29, 0, 0));
-        mf0Var.g(chat, new ad0(chat));
-        TextView textView = new TextView(context);
-        ct8.w(textView, 1, 18.0f);
-        ezb.X(textView, cyb.d5, null);
-        textView.setGravity(1);
-        TextView m = ct8.m(i, textView, h3f.t(-2, -2, 49, 17, 24, 17, 0), context);
-        m.setTextSize(1, 14.0f);
-        ezb.X(m, cyb.l5, null);
-        m.setGravity(1);
-        i.addView(m, h3f.t(-2, -2, 49, 30, 8, 30, 0));
-        ze2 g1 = lj7.s1(k5.a(this.a).a).g1(chat.id, false, null);
-        if (g1 != null) {
-            if (TextUtils.isEmpty(g1.b.title)) {
-                textView.setText(chat.title);
-            } else {
-                textView.setText(g1.b.title);
-            }
-            int i2 = g1.b.participants_count;
-            if (i2 == 0) {
-                m.setText(hi6.M0(2131747832, null));
-            } else {
-                m.setText(hi6.G(i2, "Participants", new Object[0]));
-            }
-        } else {
-            textView.setText(chat.title);
-            m.setText(hi6.M0(2131747832, null));
-        }
-        o26 o26Var = new o26(context);
-        View view = new View(context);
-        o26Var.a = view;
-        view.setBackground(uxb.f(cyb.xi, 4.0f));
-        o26Var.addView(view, h3f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
-        TextView textView2 = new TextView(context);
-        o26Var.b = textView2;
-        textView2.setLines(1);
-        textView2.setSingleLine(true);
-        textView2.setGravity(1);
-        textView2.setEllipsize(TextUtils.TruncateAt.END);
-        textView2.setGravity(17);
-        zu2.s(textView2, cyb.Bi, null, 1, 14.0f);
-        o26Var.addView(textView2, h3f.e(-2, -2, 17));
-        o26Var.setBackground(null);
-        if (bf2.W(chat)) {
-            o26Var.setText(hi6.M0(2131743029, null));
-        } else {
-            o26Var.setText(hi6.M0(2131742919, null));
-        }
-        view.setOnClickListener(new qg5(this, (byte) 16));
-        i.addView(o26Var, h3f.t(-1, 50, 51, 0, 30, 0, 0));
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(80.0f), TLObject.FLAG_30));
     }
 
-    @Override // vy0
-    public final void F() {
-        super.F();
-        if (this.h1) {
-            y0();
-        }
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
-
-    public abstract void y0();
 }

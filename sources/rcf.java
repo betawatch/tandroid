@@ -1,13 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class rcf {
-    public final adf a;
-    public final zud b;
+import android.content.Context;
+import java.util.ArrayList;
 
-    public /* synthetic */ rcf(qgc qgcVar) {
-        this.a = (adf) qgcVar.b;
-        this.b = (zud) qgcVar.c;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class rcf implements hdf {
+    public final ArrayList a;
+
+    public rcf(Context context, zbf zbfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        zbfVar.getClass();
+        arrayList.add(new lef(context, zbfVar));
+    }
+
+    @Override // hdf
+    public final void a(oy oyVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((hdf) obj).a(oyVar);
+        }
     }
 }

@@ -1,41 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.io.Serializable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class kk5 {
-    public final dcc a;
-    public boolean b;
+    public static final byte[] f = {0, 0, 1};
+    public int a;
+    public int b;
     public boolean c;
-    public boolean d;
-    public int e;
-    public int f;
-    public long g;
-    public long h;
+    public byte d;
+    public Serializable e;
 
-    public kk5(dcc dccVar) {
-        this.a = dccVar;
+    public final ma0 a() {
+        String str;
+        if (this.d == 7 && (str = (String) this.e) != null) {
+            return new ma0(this.a, this.b, str, this.c);
+        }
+        StringBuilder sb = new StringBuilder();
+        if (((String) this.e) == null) {
+            sb.append(" processName");
+        }
+        if ((this.d & 1) == 0) {
+            sb.append(" pid");
+        }
+        if ((this.d & 2) == 0) {
+            sb.append(" importance");
+        }
+        if ((this.d & 4) == 0) {
+            sb.append(" defaultProcess");
+        }
+        trb.b(zu2.m("Missing required properties:", sb));
+        return null;
     }
 
-    public final void a(int i, int i2, byte[] bArr) {
+    /* JADX WARN: Type inference failed for: r0v4, types: [byte[], java.io.Serializable] */
+    public final void b(int i, int i2, byte[] bArr) {
         if (this.c) {
-            int i3 = this.f;
-            int i4 = (i + 1) - i3;
-            if (i4 >= i2) {
-                this.f = (i2 - i) + i3;
-            } else {
-                this.d = ((bArr[i4] & 192) >> 6) == 0;
-                this.c = false;
+            int i3 = i2 - i;
+            byte[] bArr2 = (byte[]) this.e;
+            int length = bArr2.length;
+            int i4 = this.a + i3;
+            byte[] bArr3 = bArr2;
+            if (length < i4) {
+                ?? copyOf = Arrays.copyOf(bArr2, i4 << 1);
+                this.e = copyOf;
+                bArr3 = copyOf;
             }
-        }
-    }
-
-    public final void b(int i, long j, boolean z) {
-        k7f.p(this.h != -9223372036854775807L);
-        if (this.e == 182 && z && this.b) {
-            this.a.a(this.h, this.d ? 1 : 0, (int) (j - this.g), i, null);
-        }
-        if (this.e != 179) {
-            this.g = j;
+            System.arraycopy(bArr, i, bArr3, this.a, i3);
+            this.a += i3;
         }
     }
 }

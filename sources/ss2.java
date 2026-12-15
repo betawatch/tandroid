@@ -4,9 +4,9 @@ import android.os.Bundle;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ss2 implements r2a {
+public final /* synthetic */ class ss2 implements s2a {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class ss2 implements r2a {
         this.b = obj;
     }
 
-    @Override // r2a
+    @Override // s2a
     public final Bundle c() {
         byte b = this.a;
         Object obj = this.b;
@@ -31,15 +31,15 @@ public final /* synthetic */ class ss2 implements r2a {
                 bundle.putBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT", (Bundle) us2Var.g.clone());
                 return bundle;
             case 1:
-                gt4 gt4Var = (gt4) obj;
-                while (gt4.u(gt4Var.t())) {
+                ht4 ht4Var = (ht4) obj;
+                while (ht4.u(ht4Var.t())) {
                 }
-                gt4Var.L.e(n96.ON_STOP);
+                ht4Var.L.e(o96.ON_STOP);
                 return new Bundle();
             case 2:
-                return ((hu4) obj).Y();
+                return ((iu4) obj).Y();
             default:
-                return l2a.a((l2a) obj);
+                return m2a.a((m2a) obj);
         }
     }
 }

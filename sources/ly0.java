@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ly0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -28,15 +28,15 @@ public final /* synthetic */ class ly0 implements ValueAnimator.AnimatorUpdateLi
                 ((vy0) obj).s0(i2, intValue, intValue);
                 break;
             case 1:
-                lx3 lx3Var = (lx3) obj;
+                mx3 mx3Var = (mx3) obj;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lx3Var.d.setTranslationY(floatValue);
+                mx3Var.d.setTranslationY(floatValue);
                 float f = 1.0f - (floatValue / i2);
-                lx3Var.V = f;
-                if (i2 > 0 && ((i = lx3Var.L) == 2 || i == 3)) {
-                    lx3Var.d.setAlpha(f);
+                mx3Var.V = f;
+                if (i2 > 0 && ((i = mx3Var.L) == 2 || i == 3)) {
+                    mx3Var.d.setAlpha(f);
                 }
-                lx3Var.c();
+                mx3Var.c();
                 break;
             case 2:
                 r rVar = (r) obj;
@@ -51,18 +51,18 @@ public final /* synthetic */ class ly0 implements ValueAnimator.AnimatorUpdateLi
                 break;
             case 3:
                 Float f2 = (Float) valueAnimator.getAnimatedValue();
-                hf9 hf9Var = (hf9) ((e52) obj).d;
-                hf9Var.b.put(i2, f2);
-                hf9Var.d = true;
-                hf9Var.a.invalidate();
+                if9 if9Var = (if9) ((e52) obj).d;
+                if9Var.b.put(i2, f2);
+                if9Var.d = true;
+                if9Var.a.invalidate();
                 break;
             case 4:
-                cza czaVar = (cza) obj;
+                dza dzaVar = (dza) obj;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                czaVar.n = floatValue3;
-                czaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
-                czaVar.p = true;
-                czaVar.invalidateSelf();
+                dzaVar.n = floatValue3;
+                dzaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
+                dzaVar.p = true;
+                dzaVar.invalidateSelf();
                 break;
             default:
                 yd2 yd2Var = (yd2) obj;

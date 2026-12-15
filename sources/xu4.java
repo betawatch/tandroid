@@ -1,31 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class xu4 {
-    public int a;
-    public dt4 b;
-    public boolean c = false;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public o96 h;
-    public o96 i;
+import android.util.Log;
 
-    public xu4(int i, dt4 dt4Var) {
-        this.a = i;
-        this.b = dt4Var;
-        o96 o96Var = o96.e;
-        this.h = o96Var;
-        this.i = o96Var;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public abstract class xu4 {
+    public static final wu4 a = wu4.a;
+
+    public static wu4 a(et4 et4Var) {
+        while (et4Var != null) {
+            if (et4Var.t()) {
+                et4Var.p();
+            }
+            et4Var = et4Var.N;
+        }
+        return a;
     }
 
-    public xu4(int i, dt4 dt4Var, int i2) {
-        this.a = i;
-        this.b = dt4Var;
-        o96 o96Var = o96.e;
-        this.h = o96Var;
-        this.i = o96Var;
+    public static void b(nu4 nu4Var) {
+        if (iu4.K(3)) {
+            Log.d("FragmentManager", "StrictMode violation in ".concat(nu4Var.a.getClass().getName()), nu4Var);
+        }
+    }
+
+    public static final void c(et4 et4Var, String str) {
+        str.getClass();
+        b(new nu4(et4Var, "Attempting to reuse fragment " + et4Var + " with previous ID " + str));
+        a(et4Var).getClass();
     }
 }

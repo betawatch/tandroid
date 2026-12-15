@@ -1,9 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public interface llb {
-    plb a(long j);
+import android.app.Activity;
+import android.widget.FrameLayout;
 
-    void b(long j, g0b g0bVar);
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class llb extends wn2 {
+    public final /* synthetic */ xlb y0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public llb(xlb xlbVar, Activity activity, cn0 cn0Var, FrameLayout frameLayout, s83 s83Var) {
+        super(activity, cn0Var, frameLayout, s83Var);
+        this.y0 = xlbVar;
+    }
 }

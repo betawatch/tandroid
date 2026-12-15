@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public final class fr2 extends ve3 {
     public final /* synthetic */ gr2 F;
@@ -28,7 +28,7 @@ public final class fr2 extends ve3 {
     }
 
     @Override // ve3
-    public final void P(eh9 eh9Var) {
+    public final void P(fh9 fh9Var) {
         gr2 gr2Var = this.F;
         ir2 ir2Var = gr2Var.f;
         int i = ir2.L1;
@@ -46,8 +46,8 @@ public final class fr2 extends ve3 {
         gr2Var.c.invalidate();
     }
 
-    @Override // tva
-    public final boolean t(eh9 eh9Var) {
+    @Override // uva
+    public final boolean t(fh9 fh9Var) {
         return true;
     }
 }

@@ -1,44 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.util.Map;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class li9 extends kv5 {
-    public final transient cv5 d;
-    public final transient mi9 e;
+public final class li9 extends lv5 {
+    public final transient dv5 d;
+    public final transient Object[] e;
+    public final transient boolean f;
+    public final transient int h;
 
-    public li9(cv5 cv5Var, mi9 mi9Var) {
-        this.d = cv5Var;
-        this.e = mi9Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public li9(dv5 dv5Var, Object[] objArr, int i, int i2) {
+        this.d = dv5Var;
+        this.e = objArr;
+        this.f = i;
+        this.h = i2;
     }
 
-    @Override // su5, java.util.AbstractCollection, java.util.Collection
+    @Override // tu5, java.util.AbstractCollection, java.util.Collection
     public final boolean contains(Object obj) {
-        return this.d.get(obj) != null;
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.d.get(key))) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // kv5, su5
-    public final yu5 h() {
-        return this.e;
-    }
-
-    @Override // su5
+    @Override // tu5
     public final int i(int i, Object[] objArr) {
-        return this.e.i(i, objArr);
+        return h().i(i, objArr);
     }
 
-    @Override // su5
+    @Override // tu5
     public final boolean m() {
         return true;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
     /* renamed from: n */
-    public final bkc iterator() {
-        return this.e.listIterator(0);
+    public final dkc iterator() {
+        return h().listIterator(0);
+    }
+
+    @Override // lv5
+    public final zu5 r() {
+        return new ki9(this);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final int size() {
-        return this.d.size();
+        return this.h;
     }
 }

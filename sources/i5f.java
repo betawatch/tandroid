@@ -1,151 +1,115 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
 public abstract class i5f {
-    public static un7 a(float[] fArr, float[] fArr2, float f, float f2, int[] iArr, float f3) {
-        int[][] iArr2;
-        float f4;
-        float f5;
-        int[][] iArr3;
-        int length = fArr.length;
-        un7 un7Var = new un7();
-        float f6 = 0.0f;
-        if (length == 0) {
-            un7Var.a = Math.max(f, Math.min(f2, f3 > 0.0f ? f3 : 1.0f));
-            un7Var.b = new float[0];
-            un7Var.c = new int[0];
-            un7Var.e = new int[0];
-            return un7Var;
+    public static jp a(t68 t68Var) {
+        int m = t68Var.m();
+        if (t68Var.m() != 1684108385) {
+            lqd.f("MetadataUtil", "Failed to parse cover art attribute");
+            return null;
         }
-        un7Var.f = Float.MAX_VALUE;
-        Integer[] numArr = new Integer[length];
-        for (int i = 0; i < length; i++) {
-            numArr[i] = Integer.valueOf(i);
+        int m2 = t68Var.m();
+        byte[] bArr = i01.a;
+        int i = m2 & 16777215;
+        String str = i == 13 ? "image/jpeg" : i == 14 ? "image/png" : null;
+        if (str == null) {
+            dt8.q(i, "Unrecognized cover art flags: ", "MetadataUtil");
+            return null;
         }
-        if (iArr != null) {
-            Arrays.sort(numArr, new s01(iArr, (byte) 7));
-        }
-        int[] iArr4 = new int[length];
-        for (int i2 = 0; i2 < length; i2++) {
-            iArr4[i2] = numArr[i2].intValue();
-        }
-        int i3 = 1;
-        if (length <= 1) {
-            iArr2 = new int[][]{iArr4};
-        } else {
-            Integer[] numArr2 = new Integer[length];
-            for (int i4 = 0; i4 < length; i4++) {
-                numArr2[i4] = Integer.valueOf(iArr4[i4]);
-            }
-            Arrays.sort(numArr2, new yo3(fArr, (byte) 3));
-            int[] iArr5 = new int[length];
-            int[] iArr6 = new int[length];
-            for (int i5 = 0; i5 < length; i5++) {
-                iArr5[i5] = numArr2[i5].intValue();
-                iArr6[(length - 1) - i5] = numArr2[i5].intValue();
-            }
-            iArr2 = Arrays.equals(iArr5, iArr4) ? new int[][]{iArr4, iArr6} : Arrays.equals(iArr6, iArr4) ? new int[][]{iArr4, iArr5} : new int[][]{iArr4, iArr5, iArr6};
-        }
-        int[][] iArr7 = iArr2;
-        if (length <= 8) {
-            int i6 = length - 1;
-            int i7 = 1 << i6;
-            iArr3 = new int[i7][];
-            int i8 = 0;
-            while (i8 < i7) {
-                int[] iArr8 = new int[Integer.bitCount(i8) + 1];
-                float f7 = f6;
-                int i9 = 0;
-                int i10 = 1;
-                for (int i11 = 0; i11 < i6; i11++) {
-                    if ((i8 & (1 << i11)) != 0) {
-                        iArr8[i9] = i10;
-                        i10 = 1;
-                        i9++;
-                    } else {
-                        i10++;
-                    }
+        t68Var.O(4);
+        int i2 = m - 16;
+        byte[] bArr2 = new byte[i2];
+        t68Var.k(0, i2, bArr2);
+        return new jp(3, str, null, bArr2);
+    }
+
+    public static pvb b(int i, t68 t68Var, String str) {
+        int m = t68Var.m();
+        if (t68Var.m() == 1684108385 && m >= 22) {
+            t68Var.O(10);
+            int H = t68Var.H();
+            if (H > 0) {
+                String valueOf = String.valueOf(H);
+                int H2 = t68Var.H();
+                if (H2 > 0) {
+                    valueOf = valueOf + "/" + H2;
                 }
-                iArr8[i9] = i10;
-                iArr3[i8] = iArr8;
-                i8++;
-                f6 = f7;
+                return new pvb(str, null, zu5.u(valueOf));
             }
-            f4 = f6;
-            f5 = 1.0f;
-        } else {
-            f4 = 0.0f;
-            ArrayList arrayList = new ArrayList();
-            int i12 = 1;
-            while (i12 <= length) {
-                int i13 = length / i12;
-                int i14 = length % i12;
-                int[] iArr9 = new int[i12];
-                int[] iArr10 = new int[i12];
-                int i15 = 0;
-                while (i15 < i12) {
-                    iArr9[i15] = i13 + (i15 < i14 ? i3 : 0);
-                    iArr10[i15] = (i15 >= i12 - i14 ? 1 : 0) + i13;
-                    i15++;
-                    i3 = 1;
-                }
-                arrayList.add(iArr9);
-                if (i14 != 0) {
-                    arrayList.add(iArr10);
-                }
-                i12++;
-                i3 = 1;
+        }
+        lqd.f("MetadataUtil", "Failed to parse index/count attribute: ".concat(w06.e(i)));
+        return null;
+    }
+
+    public static int c(t68 t68Var) {
+        int m = t68Var.m();
+        if (t68Var.m() == 1684108385) {
+            t68Var.O(8);
+            int i = m - 16;
+            if (i == 1) {
+                return t68Var.A();
             }
-            f5 = 1.0f;
-            iArr3 = (int[][]) arrayList.toArray(new int[0][]);
+            if (i == 2) {
+                return t68Var.H();
+            }
+            if (i == 3) {
+                return t68Var.D();
+            }
+            if (i == 4 && (t68Var.j() & 128) == 0) {
+                return t68Var.E();
+            }
         }
-        float[] fArr3 = new float[length];
-        for (int i16 = 0; i16 < length; i16++) {
-            float f8 = fArr[i16];
-            fArr3[i16] = f8 > f4 ? f5 / f8 : f4;
+        lqd.f("MetadataUtil", "Failed to parse data atom to int");
+        return -1;
+    }
+
+    public static hs5 d(int i, String str, t68 t68Var, boolean z, boolean z2) {
+        int c = c(t68Var);
+        if (z2) {
+            c = Math.min(1, c);
         }
-        float[] fArr4 = new float[length];
-        for (int i17 = 0; i17 < length; i17++) {
-            fArr4[i17] = fArr2[i17];
+        if (c >= 0) {
+            return z ? new pvb(str, null, zu5.u(Integer.toString(c))) : new pp2("und", str, Integer.toString(c));
         }
-        tn7 tn7Var = new tn7(fArr, fArr4, f, f2, f3);
-        tn7 tn7Var2 = new tn7(fArr3, fArr4, f5 / f2, f5 / f, f3 > f4 ? f5 / f3 : f4);
-        int length2 = iArr7.length;
-        int i18 = 0;
-        while (i18 < length2) {
-            int[] iArr11 = iArr7[i18];
-            int i19 = 0;
-            for (int i20 = 0; i20 < iArr11.length; i20++) {
-                if (iArr11[i20] != iArr4[i20]) {
-                    i19++;
+        lqd.f("MetadataUtil", "Failed to parse uint8 attribute: ".concat(w06.e(i)));
+        return null;
+    }
+
+    public static pvb e(int i, t68 t68Var, String str) {
+        int m = t68Var.m();
+        if (t68Var.m() == 1684108385) {
+            t68Var.O(8);
+            return new pvb(str, null, zu5.u(t68Var.w(m - 16)));
+        }
+        lqd.f("MetadataUtil", "Failed to parse text attribute: ".concat(w06.e(i)));
+        return null;
+    }
+
+    public static void f(int i, lm7 lm7Var, hs4 hs4Var, lm7 lm7Var2, lm7... lm7VarArr) {
+        if (lm7Var2 == null) {
+            lm7Var2 = new lm7(new jm7[0]);
+        }
+        if (lm7Var != null) {
+            wu5 p = zu5.p();
+            for (jm7 jm7Var : lm7Var.a) {
+                if (qs6.class.isAssignableFrom(jm7Var.getClass())) {
+                    p.c((jm7) qs6.class.cast(jm7Var));
                 }
             }
-            float f9 = i19 * 0.05f;
-            int length3 = iArr3.length;
-            int i21 = 0;
-            while (i21 < length3) {
-                int[] iArr12 = iArr3[i21];
-                tn7 tn7Var3 = tn7Var;
-                int[] iArr13 = iArr11;
-                float f10 = f9;
-                un7 un7Var2 = un7Var;
-                tn7Var3.a(iArr13, iArr12, f10, un7Var2, false);
-                if (iArr12.length > 1) {
-                    tn7Var2.a(iArr13, iArr12, f10, un7Var2, true);
+            xu5 listIterator = p.f().listIterator(0);
+            while (listIterator.hasNext()) {
+                qs6 qs6Var = (qs6) listIterator.next();
+                if (!qs6Var.a.equals("com.android.capture.fps") || i == 2) {
+                    lm7Var2 = lm7Var2.a(qs6Var);
                 }
-                i21++;
-                un7Var = un7Var2;
-                tn7Var = tn7Var3;
-                iArr11 = iArr13;
-                f9 = f10;
             }
-            i18++;
-            tn7Var = tn7Var;
         }
-        return un7Var;
+        for (lm7 lm7Var3 : lm7VarArr) {
+            lm7Var2 = lm7Var2.b(lm7Var3);
+        }
+        if (lm7Var2.a.length > 0) {
+            hs4Var.l = lm7Var2;
+        }
     }
 }

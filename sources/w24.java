@@ -1,79 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class w24 extends fg9 {
-    public boolean h3;
-    public final /* synthetic */ o54 i3;
+public final /* synthetic */ class w24 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j54 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w24(o54 o54Var, Context context) {
-        super(context, null);
-        this.i3 = o54Var;
+    public /* synthetic */ w24(j54 j54Var, byte b) {
+        this.a = b;
+        this.b = j54Var;
     }
 
-    @Override // fg9, dg9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        this.i3.n2.g();
-    }
-
-    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        o54 o54Var = this.i3;
-        if (o54Var.f) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        j54 j54Var = this.b;
+        byte b2 = 0;
+        switch (b) {
+            case 0:
+                b34 b34Var = j54Var.x.R.H0;
+                if (!b34Var.G) {
+                    b34Var.d(true);
+                    Utilities.B(new w24(j54Var, (byte) 1), new i54(j54Var, b2));
+                    break;
+                }
+                break;
+            default:
+                ArrayList arrayList = j54Var.r;
+                ArrayList arrayList2 = j54Var.h;
+                k54 k54Var = j54Var.x;
+                p54 p54Var = k54Var.R;
+                if (k54Var.N == j54Var.b) {
+                    arrayList2.remove(arrayList);
+                    k54Var.F = j54Var.c;
+                    k54Var.G = j54Var.d;
+                    k54Var.H = j54Var.e;
+                    k54Var.I = j54Var.f;
+                    k54Var.J = arrayList2;
+                    k54Var.K = j54Var.n;
+                    k54Var.L = new ArrayList(arrayList);
+                    p54Var.H0.d(false);
+                    jg9 adapter = p54Var.E0.getAdapter();
+                    k54 k54Var2 = p54Var.A0;
+                    if (adapter != k54Var2) {
+                        p54Var.E0.setAdapter(k54Var2);
+                    }
+                    k54Var.f();
+                    break;
+                }
+                break;
         }
-        iz2 e = iz2.e();
-        w24 w24Var = o54Var.E0;
-        o54Var.getMeasuredHeight();
-        return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, w24Var, o54Var.h2, this.o2);
-    }
-
-    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        o54 o54Var = this.i3;
-        if (o54Var.J0 && o54Var.z0.b() > 0) {
-            this.h3 = true;
-            o54Var.F0.g1(0, 0);
-            o54Var.J0 = false;
-            this.h3 = false;
-        }
-        super.onLayout(z, i, i2, i3, i4);
-        o54Var.n(true);
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void p0(int i) {
-        o54 o54Var = this.i3;
-        j54 j54Var = o54Var.A0;
-        byte b = 0;
-        if (o54Var.D0 != null) {
-            o54Var.C0.setUnderlineHeight(o54Var.E0.canScrollVertically(-1) ? bm.h1() : 0);
-        }
-        if (j54Var != null && getAdapter() == j54Var && j54Var.d == 0) {
-            j54 j54Var2 = j54Var.P.x;
-            if (j54Var2.R.H0.G || j54Var2.E) {
-                return;
-            }
-            if (o54Var.F0.M0() + 50 > j54Var.b()) {
-                i54 i54Var = j54Var.P;
-                Objects.requireNonNull(i54Var);
-                bm.f3(new v24(i54Var, b));
-            }
-        }
-    }
-
-    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h3) {
-            return;
-        }
-        super.requestLayout();
     }
 }

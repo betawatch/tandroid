@@ -8,25 +8,25 @@ import android.util.Property;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class lq1 extends AnimatorListenerAdapter {
     public final /* synthetic */ boolean a;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ mf0 c;
     public final /* synthetic */ fw1 d;
-    public final /* synthetic */ vva e;
+    public final /* synthetic */ wva e;
     public final /* synthetic */ boolean f;
     public final /* synthetic */ uv1 h;
     public final /* synthetic */ gw1 n;
 
-    public lq1(gw1 gw1Var, boolean z, boolean z2, mf0 mf0Var, fw1 fw1Var, vva vvaVar, boolean z3, uv1 uv1Var) {
+    public lq1(gw1 gw1Var, boolean z, boolean z2, mf0 mf0Var, fw1 fw1Var, wva wvaVar, boolean z3, uv1 uv1Var) {
         this.n = gw1Var;
         this.a = z;
         this.b = z2;
         this.c = mf0Var;
         this.d = fw1Var;
-        this.e = vvaVar;
+        this.e = wvaVar;
         this.f = z3;
         this.h = uv1Var;
     }
@@ -57,7 +57,7 @@ public final class lq1 extends AnimatorListenerAdapter {
                 arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<fw1, Float>) View.TRANSLATION_Y, 0.0f));
             }
             if (z) {
-                arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<vva, Float>) View.TRANSLATION_Y, 0.0f));
+                arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<wva, Float>) View.TRANSLATION_Y, 0.0f));
             }
             if (this.f) {
                 arrayList.add(ObjectAnimator.ofFloat(this.h, (Property<uv1, Float>) View.TRANSLATION_Y, 0.0f));

@@ -2,9 +2,9 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class ck2 implements x7a {
+public final class ck2 implements y7a {
     public final int a;
     public final int[] b;
     public final long[] c;
@@ -27,31 +27,31 @@ public final class ck2 implements x7a {
         }
     }
 
-    @Override // x7a
+    @Override // y7a
     public final boolean d() {
         return true;
     }
 
-    @Override // x7a
+    @Override // y7a
     public final boolean e() {
         return false;
     }
 
-    @Override // x7a
-    public final w7a f(long j) {
+    @Override // y7a
+    public final x7a f(long j) {
         long[] jArr = this.e;
-        int f = nmc.f(jArr, j, true);
+        int f = pmc.f(jArr, j, true);
         long j2 = jArr[f];
         long[] jArr2 = this.c;
-        z7a z7aVar = new z7a(j2, jArr2[f]);
+        a8a a8aVar = new a8a(j2, jArr2[f]);
         if (j2 >= j || f == this.a - 1) {
-            return new w7a(z7aVar, z7aVar);
+            return new x7a(a8aVar, a8aVar);
         }
         int i = f + 1;
-        return new w7a(z7aVar, new z7a(jArr[i], jArr2[i]));
+        return new x7a(a8aVar, new a8a(jArr[i], jArr2[i]));
     }
 
-    @Override // x7a
+    @Override // y7a
     public final long h() {
         return this.f;
     }

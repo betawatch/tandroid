@@ -1,84 +1,226 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.text.SpannableString;
+import android.app.Activity;
 import android.text.SpannableStringBuilder;
+import android.util.LongSparseArray;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.widget.TableRow;
+import android.widget.TextView;
+import java.util.ArrayList;
 import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.f0;
+import org.telegram.ui.Components.h0;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class nra extends FrameLayout implements vxb {
-    public final yxb a;
-    public final g49 b;
-    public final View c;
+public final /* synthetic */ class nra implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public nra(int i, Context context, boolean z, yxb yxbVar, zea zeaVar) {
-        super(context);
-        this.a = yxbVar;
-        g49 g49Var = new g49(context, yxbVar);
-        g49Var.F0 = true;
-        this.b = g49Var;
-        int i2 = cyb.c6;
-        wv9 c0 = cyb.c0(cyb.u0(i2, yxbVar), 2, -1);
-        azb M = ezb.M(i2);
-        g49Var.setBackground(c0);
-        ezb.j(g49Var, c0, null, M, yxbVar);
-        addView(g49Var, h3f.c(-2.0f, -1));
-        View view = new View(context);
-        this.c = view;
-        view.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{cyb.p1(0.4f, cyb.r0(yxbVar)), cyb.r0(yxbVar)}));
-        addView(view, h3f.c(60.0f, -1));
-        o61 o61Var = new o61(yxbVar, context, true);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) hi6.M0(z ? 2131748040 : 2131748038, null));
-        spannableStringBuilder.append((CharSequence) " ");
-        SpannableString spannableString = new SpannableString("l");
-        spannableString.setSpan(new ip2(R.drawable.msg_mini_lock2, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) spannableString);
-        o61Var.i(spannableStringBuilder, false, true);
-        addView(o61Var, h3f.d(-1, 48.0f, 48, 14.0f, 38.0f, 14.0f, 0.0f));
-        o61Var.setOnClickListener(new mra(zeaVar, (byte) 0));
-        fd6 fd6Var = new fd6(context, yxbVar);
-        fd6Var.setTextSize(1, 13.0f);
-        fd6Var.setTextAlignment(4);
-        fd6Var.setGravity(17);
-        ezb.X(fd6Var, cyb.A6, yxbVar);
-        ezb.G(fd6Var, cyb.h6, yxbVar);
-        fd6Var.setLineSpacing(bm.M(3.0f), 1.0f);
-        SpannableStringBuilder Q2 = bm.Q2(hi6.M0(z ? 2131748039 : 2131748037, null), -1, 2, new zea(zeaVar, (byte) 10), null);
-        SpannableString spannableString2 = new SpannableString(String.valueOf(lj7.s1(i).n4.a2.f()));
-        spannableString2.setSpan(new dic(bm.o()), 0, spannableString2.length(), 33);
-        fd6Var.setText(bm.J2(Q2, spannableString2, "%s"));
-        addView(fd6Var, h3f.d(-1, -2.0f, 49, 24.0f, 96.0f, 24.0f, 12.0f));
+    public /* synthetic */ nra(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // vxb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(cyb.X5));
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(145.0f), TLObject.FLAG_30));
-    }
-
-    @Override // vxb
-    public final void updateColors() {
-        yxb yxbVar = this.a;
-        View view = this.c;
-        if (view != null) {
-            try {
-                if (view.getBackground() instanceof GradientDrawable) {
-                    ((GradientDrawable) view.getBackground()).setColors(new int[]{cyb.p1(0.4f, cyb.r0(yxbVar)), cyb.r0(yxbVar)});
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        e Q;
+        TLRPC.Chat chat;
+        int i;
+        byte b = this.a;
+        byte b2 = 0;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((afa) obj).run();
+                break;
+            case 1:
+                vsa vsaVar = (vsa) obj;
+                if (vsaVar.d != null) {
+                    int intValue = ((Integer) view.getTag()).intValue();
+                    tsa tsaVar = vsaVar.d;
+                    int i2 = vsaVar.c[intValue];
+                    bb7 bb7Var = vsaVar.b[intValue];
+                    zk4 zk4Var = ((xk4) ((pd3) tsaVar).b).d;
+                    SpannableStringBuilder[] spannableStringBuilderArr = zk4.t0;
+                    zk4Var.e(i2, vsaVar, bb7Var, intValue);
+                    break;
                 }
-            } catch (Exception e) {
-                bg4.g(e, true);
-            }
+                break;
+            case 2:
+                fva fvaVar = (fva) obj;
+                if (!fvaVar.y.f && fvaVar.E.f) {
+                    if (fvaVar.x.f) {
+                        cva cvaVar = fvaVar.a;
+                        int i3 = fvaVar.b;
+                        d6 d6Var = cvaVar.k0;
+                        if (d6Var != null) {
+                            d6Var.b(i3);
+                            break;
+                        }
+                    } else if (fvaVar.c == eva.b) {
+                        bm.D3(4.0f, fvaVar, null);
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                ((y0b) obj).dismiss();
+                break;
+            case 4:
+                ((TableRow) obj).performClick();
+                break;
+            case 5:
+                ((c2b) obj).run();
+                break;
+            case 6:
+                ((c2b) obj).run();
+                break;
+            case 7:
+                x3b x3bVar = (x3b) obj;
+                new a9b(x3bVar.b, x3bVar.g).show();
+                break;
+            case 8:
+                ((r4b) obj).dismiss();
+                break;
+            case 9:
+                ((l7b) obj).run();
+                break;
+            case 10:
+                if (((x8b) ((ms0) obj).d).e > 0 && (Q = LaunchActivity.Q()) != null) {
+                    kh0 kh0Var = new kh0();
+                    kh0Var.a = true;
+                    Q.showAsSheet(new k9b(), kh0Var);
+                    break;
+                }
+                break;
+            case 11:
+                ((ccb) obj).dismiss();
+                e Q2 = LaunchActivity.Q();
+                if (Q2 != null) {
+                    Q2.showDialog(new st8(Q2, 14, false));
+                    break;
+                }
+                break;
+            case 12:
+                ((xcb) obj).b.getImageReceiver().w0(false);
+                break;
+            case 13:
+                bm.g3((jv9) obj, 100L);
+                break;
+            case 14:
+                odb odbVar = (odb) obj;
+                TextView textView = odbVar.F;
+                TextView textView2 = odbVar.E;
+                jt8 jt8Var = odbVar.G;
+                if (jt8Var.getVisibility() != 0 || !jt8Var.w.isEnabled()) {
+                    if (textView2.getVisibility() == 0 && textView2.isEnabled()) {
+                        textView2.performClick();
+                        break;
+                    } else if (textView.getVisibility() == 0 && textView.isEnabled()) {
+                        textView.performClick();
+                        break;
+                    }
+                } else {
+                    jt8Var.performClick();
+                    break;
+                }
+                break;
+            case 15:
+                yeb yebVar = (yeb) obj;
+                LongSparseArray longSparseArray = yebVar.n;
+                fc4 fc4Var = (fc4) view.getParent();
+                TLRPC.StickerSetCovered stickerSet = fc4Var.getStickerSet();
+                if (stickerSet != null && yebVar.h.indexOfKey(stickerSet.set.id) < 0 && longSparseArray.indexOfKey(stickerSet.set.id) < 0) {
+                    if (fc4Var.r) {
+                        longSparseArray.put(stickerSet.set.id, stickerSet);
+                        yebVar.e.a.h(fc4Var.getStickerSet());
+                        break;
+                    } else {
+                        yebVar.F(stickerSet, fc4Var);
+                        break;
+                    }
+                }
+                break;
+            case 16:
+                ((pib) obj).onBackPressed();
+                break;
+            case 17:
+                yib yibVar = (yib) obj;
+                yibVar.onClick(yibVar.b);
+                break;
+            case 18:
+                mjb mjbVar = (mjb) ((p78) obj).h;
+                if (mjbVar != null) {
+                    mjbVar.run();
+                    break;
+                }
+                break;
+            case 19:
+                zlb zlbVar = (zlb) obj;
+                zlbVar.b.u1.animate().alpha(0.0f).setDuration(150L).setListener(new jmb(zlbVar, b2)).start();
+                break;
+            case 20:
+                ((xrb) obj).dismiss();
+                break;
+            case 21:
+                f0 f0Var = ((h0) obj).b;
+                f0Var.setText("");
+                bm.H3(f0Var);
+                break;
+            case 22:
+                ((u3c) obj).b(true);
+                break;
+            case 23:
+                ((u3c) ((ko0) obj).c).b(true);
+                break;
+            case 24:
+                l7c l7cVar = (l7c) obj;
+                ArrayList arrayList = l7cVar.f;
+                HashSet hashSet = l7cVar.x;
+                if (!hashSet.isEmpty()) {
+                    TLRPC.User X1 = l7cVar.getMessagesController().X1(Long.valueOf(l7cVar.getUserConfig().e()));
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                        if (hashSet.contains(Long.valueOf(((TLRPC.Chat) arrayList.get(i4)).id))) {
+                            arrayList2.add((TLRPC.Chat) arrayList.get(i4));
+                        }
+                    }
+                    for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+                        TLRPC.Chat chat2 = (TLRPC.Chat) arrayList2.get(i5);
+                        l7cVar.getMessagesController().b4(chat2, false);
+                        l7cVar.getMessagesController().d0(chat2.id, X1);
+                    }
+                    l7cVar.finishFragment();
+                    break;
+                }
+                break;
+            case 25:
+                ((a8c) obj).b.getImageReceiver().w0(false);
+                break;
+            case 26:
+                ((zdc) obj).dismiss();
+                break;
+            case 27:
+                gw1 gw1Var = ((it1) obj).E;
+                if (gw1Var.getUserConfig().p() || ((chat = gw1Var.e) != null && chat.autotranslation)) {
+                    gw1Var.getMessagesController().l4.L(gw1Var.a(), !r8.B(r0));
+                } else {
+                    i = ((e) gw1Var).currentAccount;
+                    mj7.s1(i).Z3.edit().putInt("dialog_show_translate_count" + gw1Var.a(), 14).commit();
+                    gw1Var.showDialog(new st8((e) gw1Var, 13, false));
+                }
+                gw1Var.Ad(true);
+                break;
+            case 28:
+                v11.w((Activity) obj, "https://fragment.com/", false);
+                break;
+            default:
+                ((i0d) obj).dismiss();
+                break;
         }
     }
 }

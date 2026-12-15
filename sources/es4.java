@@ -1,34 +1,22 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public class es4 extends CharacterStyle implements UpdateAppearance {
-    public int a;
-    public int b;
-    public float c;
-    public final yxb d;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class es4 {
+    public final Uri a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final int e;
 
-    public es4(int i, yxb yxbVar) {
-        this.c = 1.0f;
+    public es4(Uri uri, int i, int i2, boolean z, int i3) {
+        uri.getClass();
+        this.a = uri;
         this.b = i;
-        this.d = yxbVar;
-    }
-
-    @Override // android.text.style.CharacterStyle
-    public void updateDrawState(TextPaint textPaint) {
-        this.a = cyb.p1(this.c, cyb.u0(this.b, this.d));
-        int color = textPaint.getColor();
-        int i = this.a;
-        if (color != i) {
-            textPaint.setColor(i);
-        }
-    }
-
-    public es4(int i) {
-        this(i, null);
+        this.c = i2;
+        this.d = z;
+        this.e = i3;
     }
 }

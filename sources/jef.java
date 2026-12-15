@@ -1,27 +1,28 @@
 // default package
 
-import android.content.Context;
+import android.os.Build;
+import android.webkit.WebView;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class jef implements fdf {
-    public final x86 a;
-    public final xbf b;
-
-    public jef(Context context, xbf xbfVar) {
-        this.b = xbfVar;
-        c71 c71Var = c71.e;
-        pfc.b(context);
-        mfc c = pfc.a().c(c71Var);
-        if (c71.d.contains(new n64("json"))) {
-            new x86(new zdf(c, (byte) 0));
+public abstract class jef {
+    public static InvocationHandler a() {
+        ClassLoader classLoader;
+        if (Build.VERSION.SDK_INT >= 28) {
+            classLoader = gp.v();
+        } else {
+            try {
+                Method declaredMethod = WebView.class.getDeclaredMethod("getFactory", null);
+                declaredMethod.setAccessible(true);
+                classLoader = declaredMethod.invoke(null, null).getClass().getClassLoader();
+            } catch (IllegalAccessException | NoSuchMethodException | InvocationTargetException e) {
+                trb.c(e);
+                return null;
+            }
         }
-        this.a = new x86(new zdf(c, (byte) 1));
-    }
-
-    @Override // fdf
-    public final void a(oy oyVar) {
-        this.b.getClass();
-        ((ofc) this.a.get()).a(oyVar.b ? ya0.a(oyVar.k()) : new ya0(null, oyVar.k(), mv8.b, null), new nfc((byte) 0));
+        return (InvocationHandler) Class.forName("org.chromium.support_lib_glue.SupportLibReflectionUtil", false, classLoader).getDeclaredMethod("createWebViewProviderFactory", null).invoke(null, null);
     }
 }

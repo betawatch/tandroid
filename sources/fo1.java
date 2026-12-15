@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fo1 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -52,7 +52,7 @@ public final /* synthetic */ class fo1 implements RequestDelegate {
                                             break;
                                         }
                                     } catch (Exception e) {
-                                        bg4.g(e, true);
+                                        cg4.g(e, true);
                                         return;
                                     }
                                 }
@@ -63,9 +63,9 @@ public final /* synthetic */ class fo1 implements RequestDelegate {
                                 gw1Var3.G5 = 0;
                                 if (tLObject3 == null && gw1Var3.getParentActivity() != null) {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, gw1Var3.Ga, gw1Var3.getParentActivity());
-                                    alertDialog$Builder.a.S = hi6.M0(R.string.AppName, null);
-                                    alertDialog$Builder.a.U = hi6.M0(2131751230, null);
-                                    alertDialog$Builder.j(hi6.M0(2131747473, null), null);
+                                    alertDialog$Builder.a.S = ii6.M0(R.string.AppName, null);
+                                    alertDialog$Builder.a.U = ii6.M0(2131751230, null);
+                                    alertDialog$Builder.j(ii6.M0(2131747473, null), null);
                                     gw1Var3.showDialog(alertDialog$Builder.a);
                                     ws1 ws1Var = gw1Var3.a0;
                                     if (ws1Var != null) {
@@ -108,7 +108,7 @@ public final /* synthetic */ class fo1 implements RequestDelegate {
                                             break;
                                         }
                                     } catch (Exception e) {
-                                        bg4.g(e, true);
+                                        cg4.g(e, true);
                                         return;
                                     }
                                 }
@@ -119,9 +119,9 @@ public final /* synthetic */ class fo1 implements RequestDelegate {
                                 gw1Var3.G5 = 0;
                                 if (tLObject3 == null && gw1Var3.getParentActivity() != null) {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, gw1Var3.Ga, gw1Var3.getParentActivity());
-                                    alertDialog$Builder.a.S = hi6.M0(R.string.AppName, null);
-                                    alertDialog$Builder.a.U = hi6.M0(2131751230, null);
-                                    alertDialog$Builder.j(hi6.M0(2131747473, null), null);
+                                    alertDialog$Builder.a.S = ii6.M0(R.string.AppName, null);
+                                    alertDialog$Builder.a.U = ii6.M0(2131751230, null);
+                                    alertDialog$Builder.j(ii6.M0(2131747473, null), null);
                                     gw1Var3.showDialog(alertDialog$Builder.a);
                                     ws1 ws1Var = gw1Var3.a0;
                                     if (ws1Var != null) {
@@ -172,7 +172,7 @@ public final /* synthetic */ class fo1 implements RequestDelegate {
                                             break;
                                         }
                                     } catch (Exception e) {
-                                        bg4.g(e, true);
+                                        cg4.g(e, true);
                                         return;
                                     }
                                 }
@@ -183,9 +183,9 @@ public final /* synthetic */ class fo1 implements RequestDelegate {
                                 gw1Var3.G5 = 0;
                                 if (tLObject3 == null && gw1Var3.getParentActivity() != null) {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, gw1Var3.Ga, gw1Var3.getParentActivity());
-                                    alertDialog$Builder.a.S = hi6.M0(R.string.AppName, null);
-                                    alertDialog$Builder.a.U = hi6.M0(2131751230, null);
-                                    alertDialog$Builder.j(hi6.M0(2131747473, null), null);
+                                    alertDialog$Builder.a.S = ii6.M0(R.string.AppName, null);
+                                    alertDialog$Builder.a.U = ii6.M0(2131751230, null);
+                                    alertDialog$Builder.j(ii6.M0(2131747473, null), null);
                                     gw1Var3.showDialog(alertDialog$Builder.a);
                                     ws1 ws1Var = gw1Var3.a0;
                                     if (ws1Var != null) {
@@ -230,7 +230,7 @@ public final /* synthetic */ class fo1 implements RequestDelegate {
                                             break;
                                         }
                                     } catch (Exception e) {
-                                        bg4.g(e, true);
+                                        cg4.g(e, true);
                                         return;
                                     }
                                 }
@@ -241,9 +241,9 @@ public final /* synthetic */ class fo1 implements RequestDelegate {
                                 gw1Var3.G5 = 0;
                                 if (tLObject3 == null && gw1Var3.getParentActivity() != null) {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, gw1Var3.Ga, gw1Var3.getParentActivity());
-                                    alertDialog$Builder.a.S = hi6.M0(R.string.AppName, null);
-                                    alertDialog$Builder.a.U = hi6.M0(2131751230, null);
-                                    alertDialog$Builder.j(hi6.M0(2131747473, null), null);
+                                    alertDialog$Builder.a.S = ii6.M0(R.string.AppName, null);
+                                    alertDialog$Builder.a.U = ii6.M0(2131751230, null);
+                                    alertDialog$Builder.j(ii6.M0(2131747473, null), null);
                                     gw1Var3.showDialog(alertDialog$Builder.a);
                                     ws1 ws1Var = gw1Var3.a0;
                                     if (ws1Var != null) {

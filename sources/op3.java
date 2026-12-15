@@ -7,7 +7,7 @@ import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class op3 {
     public final qp3 a;
@@ -28,7 +28,7 @@ public final class op3 {
     public volatile boolean p;
     public volatile int q;
     public volatile String r;
-    public sq3 s;
+    public tq3 s;
 
     public op3(qp3 qp3Var, lp3 lp3Var, np3 np3Var, wf wfVar) {
         StringBuilder sb = new StringBuilder();
@@ -46,7 +46,7 @@ public final class op3 {
             int length = iArr.length;
             int i = 0;
             while (i < length) {
-                i = io4.g(iArr[i], i, 1, this.f);
+                i = jo4.g(iArr[i], i, 1, this.f);
             }
             this.g = np3Var.b;
             this.h = np3Var;
@@ -81,7 +81,7 @@ public final class op3 {
                                 break;
                             } else {
                                 String optString2 = jSONObject.optString("lang");
-                                bg4.b("Dictation: tinyasr: language → " + optString2);
+                                cg4.b("Dictation: tinyasr: language → " + optString2);
                                 if (TextUtils.isEmpty(optString2)) {
                                     break;
                                 } else {
@@ -125,7 +125,7 @@ public final class op3 {
                 } catch (Exception e) {
                     e = e;
                     z2 = z;
-                    bg4.d("Dictation: tinyasr: unreadable events (" + str.length() + " chars): " + e.getClass().getSimpleName());
+                    cg4.d("Dictation: tinyasr: unreadable events (" + str.length() + " chars): " + e.getClass().getSimpleName());
                     z = z2;
                     if (z) {
                     }
@@ -172,23 +172,23 @@ public final class op3 {
                     op3Var.h = new np3(i3, str2, iArr2);
                 }
                 wf wfVar = op3Var.d;
-                br3 br3Var = (br3) wfVar.c;
+                cr3 cr3Var = (cr3) wfVar.c;
                 int i5 = wfVar.b;
                 lp3 lp3Var = (lp3) wfVar.d;
-                if (!br3Var.i && i5 == br3Var.s) {
+                if (!cr3Var.i && i5 == cr3Var.s) {
                     String q2 = DictationAsr.q(str3, str4, z2);
-                    br3Var.r = q2;
+                    cr3Var.r = q2;
                     if (!q2.trim().isEmpty()) {
-                        op3 op3Var2 = br3Var.o;
+                        op3 op3Var2 = cr3Var.o;
                         String str5 = op3Var2 != null ? op3Var2.r : null;
                         if (str5 == null) {
                             str5 = lp3Var.s();
                         }
-                        br3Var.n(str5);
+                        cr3Var.n(str5);
                     }
                     int length = i4 <= 0 ? str3.length() : DictationAsr.q(str3, str4.substring(0, i4), z2).length();
-                    if (!br3Var.h) {
-                        br3Var.d.k(length, br3Var.r);
+                    if (!cr3Var.h) {
+                        cr3Var.d.k(length, cr3Var.r);
                     }
                 }
                 if (runnable2 != null) {

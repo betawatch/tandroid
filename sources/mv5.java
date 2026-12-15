@@ -1,35 +1,25 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class mv5 extends FrameLayout {
-    public View a;
-    public TextView b;
-    public gb9 c;
-    public LinearLayout d;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class mv5 extends c4 {
+    public static final Parcelable.Creator<mv5> CREATOR = new p41((byte) 22);
+    public final Bundle a;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(80.0f), TLObject.FLAG_30));
+    public mv5(Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
     }
 
-    public void setGravity(int i) {
-        this.b.setGravity(i);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
-    }
-
-    public void setTextColor(int i) {
-        TextView textView = this.b;
-        ezb.q(textView);
-        textView.setTextColor(i);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = o9f.r(parcel, 20293);
+        o9f.b(parcel, 1, this.a);
+        o9f.s(parcel, r);
     }
 }

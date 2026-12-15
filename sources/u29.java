@@ -1,55 +1,80 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class u29 extends tna {
-    public final /* synthetic */ e Q2;
-    public final /* synthetic */ lpa R2;
+public final class u29 extends Drawable {
+    public final /* synthetic */ byte a;
+    public final ShapeDrawable b;
+    public final Rect c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u29(lpa lpaVar, Context context, String str, String str2, yxb yxbVar, e eVar) {
-        super(context, null, str, false, str2, false, yxbVar);
-        this.R2 = lpaVar;
-        this.Q2 = eVar;
+    public u29(ppa ppaVar) {
+        this.a = (byte) 1;
+        int M = bm.M(16.0f);
+        int M2 = bm.M(16.0f);
+        ayb aybVar = ppaVar.c;
+        this.b = eyb.Z(M, M2, eyb.s(eyb.r0(aybVar), eyb.p1(0.04f, eyb.u0(eyb.A6, aybVar))));
+        this.c = new Rect();
     }
 
-    @Override // tna
-    public final void G0(to6 to6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        m41 b0;
-        if (!z || (b0 = m41.b0(this.Q2)) == null) {
-            return;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        ShapeDrawable shapeDrawable = this.b;
+        Rect rect = this.c;
+        switch (b) {
+            case 0:
+                rect.set(getBounds());
+                rect.inset(bm.M(2.0f), bm.M(8.0f));
+                shapeDrawable.setBounds(rect);
+                shapeDrawable.draw(canvas);
+                break;
+            default:
+                rect.set(getBounds());
+                rect.inset(bm.M(2.0f), bm.M(8.0f));
+                shapeDrawable.setBounds(rect);
+                shapeDrawable.draw(canvas);
+                break;
         }
-        if (to6Var.m() == 1) {
-            long j = to6Var.j(0);
-            if (j == dlc.h(this.a).n) {
-                e41 G = b0.G(R.raw.saved_messages, 5000, bm.V2(hi6.a0(null, null, 2131749739, new Object[0])));
-                G.s = false;
-                G.j();
-            } else {
-                int i2 = this.a;
-                if (j < 0) {
-                    e41 G2 = b0.G(R.raw.forward, 5000, bm.V2(hi6.a0(null, null, 2131749743, tL_forumTopic != null ? tL_forumTopic.title : lj7.s1(i2).M0(Long.valueOf(-j)).title)));
-                    G2.s = false;
-                    G2.j();
-                } else {
-                    e41 G3 = b0.G(R.raw.forward, 5000, bm.V2(hi6.a0(null, null, 2131749743, lj7.s1(i2).X1(Long.valueOf(j)).first_name)));
-                    G3.s = false;
-                    G3.j();
-                }
-            }
-        } else {
-            e41 Q = b0.Q(R.raw.forward, 36, bm.V2(hi6.G(to6Var.m(), "GiftCollectionSharedToManyChats", Integer.valueOf(to6Var.m()))));
-            Q.s = false;
-            Q.j();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        byte b = this.a;
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                this.b.setAlpha(i);
+                break;
+            default:
+                this.b.setAlpha(i);
+                break;
         }
-        try {
-            this.R2.performHapticFeedback(3);
-        } catch (Exception unused) {
-        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    private final void a(ColorFilter colorFilter) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    public u29(mpa mpaVar) {
+        this.a = (byte) 0;
+        this.b = eyb.Z(bm.M(16.0f), bm.M(16.0f), 0);
+        this.c = new Rect();
     }
 }

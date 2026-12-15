@@ -1,140 +1,34 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class s29 extends vsc {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ yxb b;
-    public final /* synthetic */ lpa c;
+public final /* synthetic */ class s29 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g39 b;
+    public final /* synthetic */ int c;
 
-    public s29(lpa lpaVar, int i, yxb yxbVar) {
-        this.c = lpaVar;
-        this.a = i;
-        this.b = yxbVar;
+    public /* synthetic */ s29(g39 g39Var, int i, byte b) {
+        this.a = b;
+        this.b = g39Var;
+        this.c = i;
     }
 
-    @Override // vsc
-    public final void a(ArrayList arrayList) {
-        lpa lpaVar = this.c;
-        t6b t6bVar = lpaVar.e;
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Integer num = (Integer) obj;
-            int intValue = num.intValue();
-            if (intValue != -1 && intValue != -2) {
-                arrayList2.add(num);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        g39 g39Var = this.b;
+        switch (b) {
+            case 0:
+                g39Var.f.scrollBy(0, i);
+                break;
+            default:
+                za zaVar = g39Var.f;
+                if (zaVar != null) {
+                    zaVar.setSpanCount(i);
+                    break;
+                }
+                break;
         }
-        t6bVar.l(arrayList2);
-        f39 currentPage = lpaVar.getCurrentPage();
-        if (currentPage != null) {
-            int f = currentPage.d ? t6bVar.f(currentPage.e.d) + 1 : 0;
-            lpaVar.n.g(0.0f, f, f);
-        }
-    }
-
-    @Override // vsc
-    public final void b(View view, int i, int i2) {
-        u6b u6bVar;
-        boolean z;
-        f39 f39Var = (f39) view;
-        lpa lpaVar = this.c;
-        t6b t6bVar = lpaVar.e;
-        if (i2 == 0) {
-            u6bVar = lpaVar.d;
-            z = false;
-        } else {
-            int i3 = i - 1;
-            if (i3 < 0) {
-                t6bVar.getClass();
-            } else if (i3 < t6bVar.d().size()) {
-                u6bVar = t6bVar.e(((TL_stars.TL_starGiftCollection) t6bVar.d().get(i3)).collection_id);
-                z = true;
-            }
-            u6bVar = null;
-            z = true;
-        }
-        f39Var.d = z;
-        f39Var.e = u6bVar;
-        if (u6bVar != null) {
-            u6bVar.a();
-        }
-        f39Var.g(false);
-        LinearLayout linearLayout = f39Var.E;
-        if (linearLayout != null) {
-            linearLayout.setVisibility(f39Var.a.e.h() ? 0 : 8);
-        }
-        f39Var.setVisibleHeight(lpaVar.W);
-        f39Var.setHasTabs(!t6bVar.d().isEmpty());
-    }
-
-    @Override // vsc
-    public final boolean c(int i) {
-        return i != 0;
-    }
-
-    @Override // vsc
-    public final View d(int i) {
-        if (i == -1) {
-            return null;
-        }
-        int i2 = this.a;
-        yxb yxbVar = this.b;
-        lpa lpaVar = this.c;
-        f39 f39Var = new f39(lpaVar, i2, yxbVar);
-        l45 l45Var = lpaVar.P;
-        if (l45Var != null) {
-            l45Var.b(f39Var.f);
-        }
-        return f39Var;
-    }
-
-    @Override // vsc
-    public final int e() {
-        return this.c.e.d().size() + 1;
-    }
-
-    @Override // vsc
-    public final int f(int i) {
-        if (i == 0) {
-            return -2;
-        }
-        return ((TL_stars.TL_starGiftCollection) this.c.e.d().get(i - 1)).collection_id;
-    }
-
-    @Override // vsc
-    public final CharSequence g(int i) {
-        if (i == 0) {
-            return hi6.M0(2131750197, null);
-        }
-        TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) this.c.e.d().get(i - 1);
-        if (tL_starGiftCollection == null) {
-            return null;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(tL_starGiftCollection.title);
-        if (tL_starGiftCollection.icon != null) {
-            TextPaint textPaint = new TextPaint(1);
-            textPaint.setTextSize(bm.M(16.0f));
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("e ");
-            spannableStringBuilder2.setSpan(new bn(tL_starGiftCollection.icon, textPaint.getFontMetricsInt()), 0, 1, 33);
-            spannableStringBuilder.insert(0, (CharSequence) spannableStringBuilder2);
-        }
-        return spannableStringBuilder;
-    }
-
-    @Override // vsc
-    public final int h(int i) {
-        return i == 0 ? 0 : 1;
     }
 }

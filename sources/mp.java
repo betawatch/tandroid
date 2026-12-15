@@ -9,25 +9,25 @@ import android.util.AttributeSet;
 import android.widget.CheckBox;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class mp extends CheckBox implements i3c {
+public final class mp extends CheckBox implements k3c {
     public final op a;
-    public final qy4 b;
+    public final ry4 b;
     public final pr c;
     public iq d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public mp(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.checkboxStyle);
-        g3c.a(context);
-        j1c.a(getContext(), this);
+        i3c.a(context);
+        l1c.a(getContext(), this);
         op opVar = new op(this);
         this.a = opVar;
         opVar.e(attributeSet, R.attr.checkboxStyle);
-        qy4 qy4Var = new qy4(this);
-        this.b = qy4Var;
-        qy4Var.h(attributeSet, R.attr.checkboxStyle);
+        ry4 ry4Var = new ry4(this);
+        this.b = ry4Var;
+        ry4Var.h(attributeSet, R.attr.checkboxStyle);
         pr prVar = new pr(this);
         this.c = prVar;
         prVar.f(attributeSet, R.attr.checkboxStyle);
@@ -47,9 +47,9 @@ public final class mp extends CheckBox implements i3c {
     @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        qy4 qy4Var = this.b;
-        if (qy4Var != null) {
-            qy4Var.b();
+        ry4 ry4Var = this.b;
+        if (ry4Var != null) {
+            ry4Var.b();
         }
         pr prVar = this.c;
         if (prVar != null) {
@@ -68,17 +68,17 @@ public final class mp extends CheckBox implements i3c {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        qy4 qy4Var = this.b;
-        if (qy4Var != null) {
-            return qy4Var.f();
+        ry4 ry4Var = this.b;
+        if (ry4Var != null) {
+            return ry4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        qy4 qy4Var = this.b;
-        if (qy4Var != null) {
-            return qy4Var.g();
+        ry4 ry4Var = this.b;
+        if (ry4Var != null) {
+            return ry4Var.g();
         }
         return null;
     }
@@ -116,18 +116,18 @@ public final class mp extends CheckBox implements i3c {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        qy4 qy4Var = this.b;
-        if (qy4Var != null) {
-            qy4Var.i();
+        ry4 ry4Var = this.b;
+        if (ry4Var != null) {
+            ry4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        qy4 qy4Var = this.b;
-        if (qy4Var != null) {
-            qy4Var.j(i);
+        ry4 ry4Var = this.b;
+        if (ry4Var != null) {
+            ry4Var.j(i);
         }
     }
 
@@ -169,20 +169,20 @@ public final class mp extends CheckBox implements i3c {
 
     @Override // android.widget.TextView
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((jve) getEmojiTextViewHelper().b.a).a(inputFilterArr));
+        super.setFilters(((lve) getEmojiTextViewHelper().b.a).a(inputFilterArr));
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        qy4 qy4Var = this.b;
-        if (qy4Var != null) {
-            qy4Var.p(colorStateList);
+        ry4 ry4Var = this.b;
+        if (ry4Var != null) {
+            ry4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        qy4 qy4Var = this.b;
-        if (qy4Var != null) {
-            qy4Var.q(mode);
+        ry4 ry4Var = this.b;
+        if (ry4Var != null) {
+            ry4Var.q(mode);
         }
     }
 
@@ -204,14 +204,14 @@ public final class mp extends CheckBox implements i3c {
         }
     }
 
-    @Override // i3c
+    @Override // k3c
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         pr prVar = this.c;
         prVar.l(colorStateList);
         prVar.b();
     }
 
-    @Override // i3c
+    @Override // k3c
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         pr prVar = this.c;
         prVar.m(mode);
@@ -220,6 +220,6 @@ public final class mp extends CheckBox implements i3c {
 
     @Override // android.widget.CompoundButton
     public void setButtonDrawable(int i) {
-        setButtonDrawable(e2e.a(getContext(), i));
+        setButtonDrawable(g2e.a(getContext(), i));
     }
 }

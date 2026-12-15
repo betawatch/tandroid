@@ -7,31 +7,31 @@ import java.util.Iterator;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class ly implements Runnable {
     public static Handler f;
-    public final /* synthetic */ njd e;
+    public final /* synthetic */ pjd e;
     public volatile int b = 1;
     public final AtomicBoolean c = new AtomicBoolean();
     public final AtomicBoolean d = new AtomicBoolean();
-    public final jn7 a = new jn7(this, new in7(this, 0));
+    public final kn7 a = new kn7(this, new jn7(this, 0));
 
-    public ly(njd njdVar) {
-        this.e = njdVar;
+    public ly(pjd pjdVar) {
+        this.e = pjdVar;
     }
 
     public final void a() {
-        njd njdVar = this.e;
-        Iterator it = njdVar.j.iterator();
+        pjd pjdVar = this.e;
+        Iterator it = pjdVar.j.iterator();
         int i = 0;
         while (it.hasNext()) {
-            if (((h65) it.next()).b(njdVar)) {
+            if (((i65) it.next()).b(pjdVar)) {
                 i++;
             }
         }
         try {
-            njdVar.i.tryAcquire(i, 5L, TimeUnit.SECONDS);
+            pjdVar.i.tryAcquire(i, 5L, TimeUnit.SECONDS);
         } catch (InterruptedException e) {
             Log.i("GACSignInLoader", "Unexpected InterruptedException", e);
             Thread.currentThread().interrupt();
@@ -47,7 +47,7 @@ public final class ly implements Runnable {
                 f = handler;
             }
         }
-        handler.post(new l1e((Object) this, obj, false, (byte) 7));
+        handler.post(new n1e((Object) this, obj, false, (byte) 7));
     }
 
     @Override // java.lang.Runnable

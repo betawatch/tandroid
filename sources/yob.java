@@ -1,43 +1,22 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class yob extends dg9 {
-    public boolean g3;
-    public boolean h3;
-    public final /* synthetic */ bpb i3;
+public final class yob extends wl5 {
+    public final jo r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yob(bpb bpbVar, Context context) {
-        super(context, null);
-        this.i3 = bpbVar;
-    }
-
-    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        gz2 previewDelegate;
-        iz2 e = iz2.e();
-        bpb bpbVar = this.i3;
-        yob yobVar = bpbVar.e;
-        previewDelegate = bpbVar.getPreviewDelegate();
-        return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, yobVar, previewDelegate, this.o2);
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void p0(int i) {
-        boolean canScrollHorizontally = canScrollHorizontally(-1);
-        boolean canScrollHorizontally2 = canScrollHorizontally(1);
-        if (this.g3 == canScrollHorizontally && this.h3 == canScrollHorizontally2) {
-            return;
-        }
-        iib iibVar = this.i3.d;
-        if (iibVar != null) {
-            iibVar.invalidate();
-        }
-        this.g3 = canScrollHorizontally;
-        this.h3 = canScrollHorizontally2;
+    public yob(Context context, ayb aybVar) {
+        super(context, aybVar);
+        jo joVar = new jo(context, true, true, true);
+        this.r = joVar;
+        joVar.b(0.45f, 240L, f73.h);
+        joVar.setGravity(ii6.a0 ? 3 : 5);
+        joVar.setTextSize(bm.M(15.0f));
+        joVar.setTypeface(bm.o());
+        gzb.U(joVar, eyb.F6, aybVar);
+        addView(joVar, j3f.d(-2, 24.0f, (ii6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
+        gzb.h(eyb.b5, aybVar, this);
     }
 }

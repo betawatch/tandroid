@@ -1,57 +1,122 @@
 // default package
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
+import android.os.Looper;
+import android.util.Log;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class xqd extends Binder implements IInterface {
-    @Override // android.os.Binder
-    public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i <= 16777215) {
-            parcel.enforceInterface(getInterfaceDescriptor());
-        } else if (super.onTransact(i, parcel, parcel2, i2)) {
-            return true;
-        }
-        h3e h3eVar = (h3e) this;
-        if (i == 1) {
-            h3eVar.init(hz7.T(parcel.readStrongBinder()));
-            parcel2.writeNoException();
-            return true;
-        }
-        if (i == 2) {
-            String readString = parcel.readString();
-            int i3 = fwd.a;
-            boolean booleanFlagValue = h3eVar.getBooleanFlagValue(readString, parcel.readInt() != 0, parcel.readInt());
-            parcel2.writeNoException();
-            parcel2.writeInt(booleanFlagValue ? 1 : 0);
-            return true;
-        }
-        if (i == 3) {
-            int intFlagValue = h3eVar.getIntFlagValue(parcel.readString(), parcel.readInt(), parcel.readInt());
-            parcel2.writeNoException();
-            parcel2.writeInt(intFlagValue);
-            return true;
-        }
-        if (i == 4) {
-            long longFlagValue = h3eVar.getLongFlagValue(parcel.readString(), parcel.readLong(), parcel.readInt());
-            parcel2.writeNoException();
-            parcel2.writeLong(longFlagValue);
-            return true;
-        }
-        if (i != 5) {
-            return false;
-        }
-        String stringFlagValue = h3eVar.getStringFlagValue(parcel.readString(), parcel.readString(), parcel.readInt());
-        parcel2.writeNoException();
-        parcel2.writeString(stringFlagValue);
-        return true;
-    }
+public abstract class xqd {
+    public static ClassLoader a;
+    public static Thread b;
+    public static final String[] c = {"Ad", "what's this?", "Ad · what's this?", "Sponsored"};
+    public static long d = 1;
 
-    @Override // android.os.IInterface
-    public IBinder asBinder() {
-        return this;
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x00aa, code lost:
+    
+        if (r2 == null) goto L54;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static synchronized ClassLoader a() {
+        ClassLoader classLoader;
+        SecurityException e;
+        Thread thread;
+        ThreadGroup threadGroup;
+        synchronized (xqd.class) {
+            classLoader = a;
+            if (classLoader == null) {
+                Thread thread2 = b;
+                ClassLoader classLoader2 = null;
+                if (thread2 == null) {
+                    ThreadGroup threadGroup2 = Looper.getMainLooper().getThread().getThreadGroup();
+                    if (threadGroup2 == null) {
+                        thread2 = null;
+                    } else {
+                        synchronized (Void.class) {
+                            try {
+                                try {
+                                    int activeGroupCount = threadGroup2.activeGroupCount();
+                                    ThreadGroup[] threadGroupArr = new ThreadGroup[activeGroupCount];
+                                    threadGroup2.enumerate(threadGroupArr);
+                                    int i = 0;
+                                    int i2 = 0;
+                                    while (true) {
+                                        if (i2 >= activeGroupCount) {
+                                            threadGroup = null;
+                                            break;
+                                        }
+                                        threadGroup = threadGroupArr[i2];
+                                        if ("dynamiteLoader".equals(threadGroup.getName())) {
+                                            break;
+                                        }
+                                        i2++;
+                                    }
+                                    if (threadGroup == null) {
+                                        threadGroup = new ThreadGroup(threadGroup2, "dynamiteLoader");
+                                    }
+                                    int activeCount = threadGroup.activeCount();
+                                    Thread[] threadArr = new Thread[activeCount];
+                                    threadGroup.enumerate(threadArr);
+                                    while (true) {
+                                        if (i >= activeCount) {
+                                            thread = null;
+                                            break;
+                                        }
+                                        thread = threadArr[i];
+                                        if ("GmsDynamite".equals(thread.getName())) {
+                                            break;
+                                        }
+                                        i++;
+                                    }
+                                    if (thread == null) {
+                                        try {
+                                            ikd ikdVar = new ikd(threadGroup, "GmsDynamite");
+                                            try {
+                                                ikdVar.setContextClassLoader(null);
+                                                ikdVar.start();
+                                                thread = ikdVar;
+                                            } catch (SecurityException e2) {
+                                                e = e2;
+                                                thread = ikdVar;
+                                                String message = e.getMessage();
+                                                StringBuilder sb = new StringBuilder(String.valueOf(message).length() + 39);
+                                                sb.append("Failed to enumerate thread/threadgroup ");
+                                                sb.append(message);
+                                                Log.w("DynamiteLoaderV2CL", sb.toString());
+                                                thread2 = thread;
+                                                b = thread2;
+                                            }
+                                        } catch (SecurityException e3) {
+                                            e = e3;
+                                        }
+                                    }
+                                } catch (SecurityException e4) {
+                                    e = e4;
+                                    thread = null;
+                                }
+                            } finally {
+                            }
+                        }
+                        thread2 = thread;
+                    }
+                    b = thread2;
+                }
+                synchronized (thread2) {
+                    try {
+                        classLoader2 = b.getContextClassLoader();
+                    } catch (SecurityException e5) {
+                        String message2 = e5.getMessage();
+                        StringBuilder sb2 = new StringBuilder(String.valueOf(message2).length() + 41);
+                        sb2.append("Failed to get thread context classloader ");
+                        sb2.append(message2);
+                        Log.w("DynamiteLoaderV2CL", sb2.toString());
+                    }
+                }
+                classLoader = classLoader2;
+                a = classLoader;
+            }
+        }
+        return classLoader;
     }
 }

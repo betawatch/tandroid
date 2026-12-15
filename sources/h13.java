@@ -4,38 +4,38 @@ import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class h13 extends fic {
+public final class h13 extends hic {
     public static final /* synthetic */ int b = 0;
 
     static {
-        fic.h(new h13());
+        hic.h(new h13());
     }
 
-    @Override // fic
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
-        tba tbaVar = (tba) view;
-        tbaVar.w = (TLRPC.TL_help_country) gicVar.H;
-        tbaVar.f();
-        tbaVar.setDivider(z);
-        tbaVar.c(gicVar.e, false);
+    @Override // hic
+    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+        uba ubaVar = (uba) view;
+        ubaVar.w = (TLRPC.TL_help_country) iicVar.H;
+        ubaVar.f();
+        ubaVar.setDivider(z);
+        ubaVar.c(iicVar.e, false);
     }
 
-    @Override // fic
-    public final boolean c(gic gicVar, gic gicVar2) {
-        return gicVar.K(gicVar2);
+    @Override // hic
+    public final boolean c(iic iicVar, iic iicVar2) {
+        return iicVar.K(iicVar2);
     }
 
-    @Override // fic
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        tba tbaVar = new tba(context, yxbVar);
-        tbaVar.setBackground(null);
-        return tbaVar;
+    @Override // hic
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        uba ubaVar = new uba(context, aybVar);
+        ubaVar.setBackground(null);
+        return ubaVar;
     }
 
-    @Override // fic
-    public final boolean e(gic gicVar, gic gicVar2) {
-        return gicVar.L(gicVar2);
+    @Override // hic
+    public final boolean e(iic iicVar, iic iicVar2) {
+        return iicVar.L(iicVar2);
     }
 }

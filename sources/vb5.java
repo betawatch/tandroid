@@ -1,69 +1,136 @@
 // default package
 
-import android.os.Bundle;
-import java.io.Serializable;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vb5 implements vd, vmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xb5 b;
+public final class vb5 extends FrameLayout implements xxb {
+    public static final /* synthetic */ int h = 0;
+    public final an a;
+    public final mj b;
+    public final FrameLayout.LayoutParams c;
+    public final ayb d;
+    public int e;
+    public boolean f;
 
-    public /* synthetic */ vb5(xb5 xb5Var, byte b) {
-        this.a = b;
-        this.b = xb5Var;
+    public vb5(int i, ayb aybVar, Context context) {
+        super(context);
+        this.e = 32;
+        this.d = aybVar;
+        gzb.h(eyb.Y6, aybVar, this);
+        an anVar = new an(getContext());
+        this.a = anVar;
+        boolean z = true;
+        anVar.setTextSize(1, 14.0f);
+        anVar.setTypeface(bm.o());
+        int i2 = eyb.Z6;
+        gzb.X(anVar, i2, aybVar);
+        anVar.setGravity((ii6.a0 ? 5 : 3) | 16);
+        float f = i;
+        addView(anVar, j3f.d(-1, -1.0f, (ii6.a0 ? 5 : 3) | 48, f, 0.0f, f, 0.0f));
+        mj mjVar = new mj(getContext(), z, z, z, (byte) 2);
+        this.b = mjVar;
+        mjVar.setPadding(bm.M(2.0f), 0, bm.M(2.0f), 0);
+        mjVar.b(0.9f, 420L, f73.h);
+        mjVar.setTextSize(bm.M(14.0f));
+        gzb.U(mjVar, i2, aybVar);
+        mjVar.setGravity(ii6.a0 ? 3 : 5);
+        FrameLayout.LayoutParams d = j3f.d(-2, -1.0f, (ii6.a0 ? 3 : 5) | 48, f, 0.0f, f, 0.0f);
+        this.c = d;
+        addView(mjVar, d);
+        WeakHashMap weakHashMap = trc.a;
+        new hrc(R.id.tag_accessibility_heading, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
     }
 
-    @Override // vmc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        gic gicVar = (gic) obj;
-        xb5 xb5Var = this.b;
-        if (xb5Var.c.h(gicVar)) {
-            return;
-        }
-        int i = gicVar.d;
-        if (i == 2 || gicVar.a == 17) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("user_id", xb5Var.getUserConfig().e());
-            bundle.putInt("chatMode", 5);
-            bundle.putString("quick_reply", "hello");
-            xb5Var.presentFragment(new gw1(bundle));
-            return;
-        }
-        if (i == 1) {
-            xb5Var.r = !xb5Var.r;
-            xb5Var.b.h3.O(true);
-            xb5Var.a0(true);
-        } else {
-            if (i == 3) {
-                d61 d61Var = xb5Var.c;
-                xb5Var.s = true;
-                d61Var.h = true;
-                xb5Var.b.h3.O(true);
-                xb5Var.a0(true);
-                return;
-            }
-            if (i == 4) {
-                d61 d61Var2 = xb5Var.c;
-                xb5Var.s = false;
-                d61Var2.h = false;
-                xb5Var.b.h3.O(true);
-                xb5Var.a0(true);
-            }
-        }
+    public final void a(CharSequence charSequence, View.OnClickListener onClickListener) {
+        mj mjVar = this.b;
+        mjVar.c(charSequence, true, true);
+        mjVar.setOnClickListener(onClickListener);
+        mjVar.setVisibility(0);
     }
 
-    @Override // vd
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        xb5 xb5Var = this.b;
-        switch (b) {
-            case 0:
-                xb5Var.d0();
-                break;
-            default:
-                xb5Var.finishFragment();
-                break;
-        }
+    public final void b(CharSequence charSequence, CharSequence charSequence2, View.OnClickListener onClickListener) {
+        this.a.setText(charSequence);
+        mj mjVar = this.b;
+        mjVar.c(charSequence2, false, true);
+        mjVar.setOnClickListener(onClickListener);
+        mjVar.setVisibility(0);
+    }
+
+    public CharSequence getText() {
+        return this.a.getText();
+    }
+
+    public TextView getTextView() {
+        return this.a;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(this.e), TLObject.FLAG_30));
+    }
+
+    public void setLayerHeight(int i) {
+        this.e = i;
+        requestLayout();
+    }
+
+    public void setNoBackground(boolean z) {
+        this.f = z;
+        updateColors();
+    }
+
+    public void setRightText(CharSequence charSequence) {
+        mj mjVar = this.b;
+        mjVar.c(charSequence, true, true);
+        mjVar.setVisibility(0);
+    }
+
+    public void setRightTextMargin(int i) {
+        float f = i;
+        int M = bm.M(f);
+        FrameLayout.LayoutParams layoutParams = this.c;
+        layoutParams.leftMargin = M;
+        layoutParams.rightMargin = bm.M(f);
+        this.b.setLayoutParams(layoutParams);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.a.setText(charSequence);
+        mj mjVar = this.b;
+        mjVar.setVisibility(8);
+        mjVar.setOnClickListener(null);
+    }
+
+    public void setTextColor(int i) {
+        an anVar = this.a;
+        ayb aybVar = this.d;
+        gzb.X(anVar, i, aybVar);
+        gzb.U(this.b, i, aybVar);
+    }
+
+    @Override // xxb
+    public final void updateColors() {
+        boolean z = this.f;
+        ayb aybVar = this.d;
+        setBackgroundColor(z ? 0 : eyb.u0(eyb.Y6, aybVar));
+        int i = eyb.Z6;
+        this.a.setTextColor(eyb.u0(i, aybVar));
+        this.b.setTextColor(eyb.u0(i, aybVar));
+    }
+
+    @Override // xxb
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public vb5(Context context, ayb aybVar) {
+        this(16, aybVar, context);
     }
 }

@@ -1,136 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Handler;
-import android.os.HandlerThread;
 import android.os.IBinder;
 import android.os.IInterface;
 import android.os.RemoteException;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class xed {
-    public static final HashMap o = new HashMap();
-    public final Context a;
-    public final ggd b;
-    public final String c;
-    public boolean g;
-    public final Intent h;
-    public final ogd i;
-    public wha m;
-    public IInterface n;
-    public final ArrayList d = new ArrayList();
-    public final HashSet e = new HashSet();
-    public final Object f = new Object();
-    public final kgd k = new IBinder.DeathRecipient() { // from class: kgd
-        @Override // android.os.IBinder.DeathRecipient
-        public final void binderDied() {
-            xed xedVar = xed.this;
-            int i = 0;
-            xedVar.b.b("reportBinderDeath", new Object[0]);
-            if (xedVar.j.get() != null) {
-                nfc.e();
-                return;
-            }
-            xedVar.b.b("%s : Binder has died.", xedVar.c);
-            ArrayList arrayList = xedVar.d;
-            int size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((igd) obj).a(new RemoteException(String.valueOf(xedVar.c).concat(" : Binder has died.")));
-            }
-            xedVar.d.clear();
-            synchronized (xedVar.f) {
-                xedVar.e();
-            }
-        }
-    };
-    public final AtomicInteger l = new AtomicInteger(0);
-    public final WeakReference j = new WeakReference(null);
+public final class xed extends kgd {
+    public final /* synthetic */ IBinder h;
+    public final /* synthetic */ xha n;
 
-    /* JADX WARN: Type inference failed for: r0v3, types: [kgd] */
-    public xed(Context context, ggd ggdVar, String str, Intent intent, ogd ogdVar) {
-        this.a = context;
-        this.b = ggdVar;
-        this.c = str;
-        this.h = intent;
-        this.i = ogdVar;
+    public xed(xha xhaVar, IBinder iBinder) {
+        this.h = iBinder;
+        this.n = xhaVar;
     }
 
-    public static void b(xed xedVar, igd igdVar) {
-        IInterface iInterface = xedVar.n;
-        ggd ggdVar = xedVar.b;
-        ArrayList arrayList = xedVar.d;
+    @Override // kgd
+    public final void b() {
+        zed zedVar = (zed) this.n.b;
+        zedVar.n = (IInterface) zedVar.i.a(this.h);
+        igd igdVar = zedVar.b;
         int i = 0;
-        if (iInterface != null || xedVar.g) {
-            if (!xedVar.g) {
-                igdVar.run();
-                return;
-            } else {
-                ggdVar.b("Waiting to bind to the service.", new Object[0]);
-                arrayList.add(igdVar);
-                return;
-            }
+        igdVar.b("linkToDeath", new Object[0]);
+        try {
+            zedVar.n.asBinder().linkToDeath(zedVar.k, 0);
+        } catch (RemoteException e) {
+            igdVar.a(e, "linkToDeath failed", new Object[0]);
         }
-        ggdVar.b("Initiate binding to the service.", new Object[0]);
-        arrayList.add(igdVar);
-        wha whaVar = new wha(xedVar, (byte) 1);
-        xedVar.m = whaVar;
-        xedVar.g = true;
-        if (xedVar.a.bindService(xedVar.h, whaVar, 1)) {
-            return;
-        }
-        ggdVar.b("Failed to bind to the service.", new Object[0]);
-        xedVar.g = false;
+        zedVar.g = false;
+        ArrayList arrayList = zedVar.d;
         int size = arrayList.size();
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((igd) obj).a(new yed("Failed to bind to the service."));
+            ((Runnable) obj).run();
         }
-        arrayList.clear();
-    }
-
-    public final Handler a() {
-        Handler handler;
-        HashMap hashMap = o;
-        synchronized (hashMap) {
-            if (!hashMap.containsKey(this.c)) {
-                HandlerThread handlerThread = new HandlerThread(this.c, 10);
-                handlerThread.start();
-                hashMap.put(this.c, new Handler(handlerThread.getLooper()));
-            }
-            handler = (Handler) hashMap.get(this.c);
-        }
-        return handler;
-    }
-
-    public final void c(igd igdVar, TaskCompletionSource taskCompletionSource) {
-        a().post(new mgd(this, igdVar.c(), taskCompletionSource, igdVar));
-    }
-
-    public final void d(TaskCompletionSource taskCompletionSource) {
-        synchronized (this.f) {
-            this.e.remove(taskCompletionSource);
-        }
-        a().post(new wed(this, (byte) 1));
-    }
-
-    public final void e() {
-        HashSet hashSet = this.e;
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            ((TaskCompletionSource) it.next()).trySetException(new RemoteException(String.valueOf(this.c).concat(" : Binder has died.")));
-        }
-        hashSet.clear();
+        zedVar.d.clear();
     }
 }

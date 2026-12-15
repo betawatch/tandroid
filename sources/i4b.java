@@ -1,102 +1,31 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.text.SpannableStringBuilder;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class i4b extends FrameLayout {
-    public final g1b a;
-    public final h4b b;
-    public final h4b c;
-    public final h4b d;
-    public boolean e;
-    public final lp3 f;
-    public final RectF h;
+public final class i4b extends k61 {
+    public final ayb Q;
+    public String R;
+    public int S;
 
-    public i4b(Context context, yxb yxbVar, g1b g1bVar) {
+    public i4b(Context context, ayb aybVar) {
         super(context);
-        this.f = new lp3((byte) 8);
-        this.h = new RectF();
-        this.a = g1bVar;
-        h4b h4bVar = new h4b(context, yxbVar);
-        this.b = h4bVar;
-        h4b h4bVar2 = new h4b(context, yxbVar);
-        this.c = h4bVar2;
-        h4b h4bVar3 = new h4b(context, yxbVar);
-        this.d = h4bVar3;
-        addView(h4bVar, h3f.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
-        addView(h4bVar2, h3f.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
-        addView(h4bVar3, h3f.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
+        this.Q = aybVar;
+        gzb.X(this, eyb.A6, aybVar);
+        setTextSize(1, 14.0f);
+        setPadding(0, bm.M(4.0f), 0, bm.M(4.0f));
     }
 
-    public final void a(y3b y3bVar, float f, boolean z, y3b y3bVar2, float f2, boolean z2, y3b y3bVar3, float f3, boolean z3) {
-        g1b g1bVar = this.a;
-        h4b h4bVar = this.b;
-        if (y3bVar != null) {
-            if (z) {
-                f = Math.max(0.5f, f);
-            }
-            h4bVar.setVisibility(0);
-            h4bVar.e(y3bVar.a, y3bVar.b, g1bVar);
-            h4bVar.setTranslationY(bm.M(36.0f) * ((f - 0.5f) / 1.5f));
-        } else {
-            h4bVar.setVisibility(4);
-        }
-        h4b h4bVar2 = this.c;
-        if (y3bVar2 != null) {
-            float max = ((z2 ? Math.max(0.5f, f2) : f2) - 0.5f) / 1.5f;
-            h4bVar2.setVisibility(0);
-            h4bVar2.e(y3bVar2.a, y3bVar2.b, g1bVar);
-            h4bVar2.setTranslationY(bm.M(36.0f) * max);
-            if (z2 && max <= 0.0f && !this.e) {
-                this.e = true;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.addUpdateListener(new il(h4bVar2, (byte) 1));
-                ofFloat.setDuration(180L);
-                ofFloat.start();
-            }
-        } else {
-            h4bVar2.setVisibility(4);
-        }
-        h4b h4bVar3 = this.d;
-        if (y3bVar3 == null) {
-            h4bVar3.setVisibility(4);
+    public final void e(String str, int i, h1b h1bVar) {
+        if (str == this.R && this.S == i) {
             return;
         }
-        float f4 = f3;
-        if (z3) {
-            f4 = Math.max(0.5f, f4);
-        }
-        h4bVar3.setVisibility(0);
-        h4bVar3.e(y3bVar3.a, y3bVar3.b, g1bVar);
-        h4bVar3.setTranslationY(bm.M(36.0f) * ((f4 - 0.5f) / 1.5f));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), rv7.d4, 31);
-        super.dispatchDraw(canvas);
-        canvas.save();
-        float width = getWidth();
-        float M = bm.M(8.0f);
-        RectF rectF = this.h;
-        rectF.set(0.0f, 0.0f, width, M);
-        lp3 lp3Var = this.f;
-        lp3Var.q(canvas, rectF, 1, 1.0f);
-        rectF.set(0.0f, getHeight() - bm.M(8.0f), getWidth(), getHeight());
-        lp3Var.q(canvas, rectF, 3, 1.0f);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(37.66f), TLObject.FLAG_30));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ry3.m(str, getPaint().getFontMetricsInt(), false, null, 0));
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) l61.b(fc.K0(i), h1bVar != null ? new jy8(this, h1bVar, i, (byte) 17) : null, this.Q, null));
+        setText(spannableStringBuilder);
+        this.R = str;
+        this.S = i;
     }
 }

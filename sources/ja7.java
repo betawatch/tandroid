@@ -1,111 +1,170 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ja7 extends f74 {
-    public final Paint n;
-    private Path r;
+public final class ja7 implements ayb {
+    public final TextPaint a = new TextPaint();
+    public final TextPaint b = new TextPaint();
+    public final TextPaint c = new TextPaint();
+    public final wha d = new wha();
+    public final /* synthetic */ j58 e;
 
-    public ja7(ka7 ka7Var, Context context) {
-        super(ka7Var, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public ja7(j58 j58Var) {
+        this.e = j58Var;
+        for (int i : dt8.G(3)) {
+            this.d.i(i).c.a(-16777216);
+        }
+        this.a.setTextSize(bm.M(Math.max(16, hoa.S0) - 2));
+        this.b.setTextSize(bm.M(Math.max(16, hoa.S0) - 2));
+        this.c.setTextSize(bm.M(15.0f));
+        this.c.setTypeface(bm.o());
     }
 
-    @Override // f74
-    public final int a(float f, float f2) {
-        float M = bm.M(1.0f);
-        float M2 = bm.M(19.5f);
-        float f3 = M + M2;
-        float f4 = f3 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f4;
-        float measuredHeight = getMeasuredHeight() - f4;
-        float f5 = (measuredHeight / 2.0f) + f3;
-        if (f > f3 - M2 && f2 > f5 - M2 && f < f3 + M2 && f2 < f5 + M2) {
-            return 1;
-        }
-        float f6 = f3 + measuredWidth;
-        if (f <= f6 - M2 || f2 <= f5 - M2 || f >= f6 + M2 || f2 >= f5 + M2) {
-            return (f <= f3 || f >= measuredWidth || f2 <= f3 || f2 >= measuredHeight) ? 0 : 3;
-        }
-        return 2;
+    @Override // ayb
+    public final boolean a() {
+        return this.e.D0;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
-            return;
+    @Override // ayb
+    public final ColorFilter b() {
+        return eyb.p3;
+    }
+
+    @Override // ayb
+    public final Paint c(String str) {
+        str.getClass();
+        switch (str) {
+            case "paintChatActionText2":
+                return this.b;
+            case "paintChatBotButton":
+                return this.c;
+            case "paintChatActionText":
+                return this.a;
+            default:
+                return eyb.U0(str);
         }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
-        } else {
-            canvas2 = canvas;
+    }
+
+    @Override // ayb
+    public final wha d() {
+        return this.d;
+    }
+
+    @Override // ayb
+    public final boolean e() {
+        return hoa.C0;
+    }
+
+    @Override // ayb
+    public final int f(int i) {
+        return i(i);
+    }
+
+    @Override // ayb
+    public final boolean g() {
+        return false;
+    }
+
+    @Override // ayb
+    public final Drawable getDrawable(String str) {
+        j58 j58Var = this.e;
+        ja7 ja7Var = j58Var.F0;
+        if (str.equals("drawableMsgIn")) {
+            aa7 aa7Var = j58Var.G0;
+            if (aa7Var != null) {
+                return aa7Var;
+            }
+            aa7 aa7Var2 = new aa7(0, false, false, ja7Var);
+            j58Var.G0 = aa7Var2;
+            return aa7Var2;
         }
-        float M = bm.M(2.0f);
-        float O = bm.O(5.66f);
-        float M2 = M + O + bm.M(15.0f);
-        float f = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = bm.P;
-        float f2 = M2 + measuredWidth;
-        float f3 = M2 + measuredHeight;
-        rectF.set(M2, M2, f2, f3);
-        float M3 = bm.M(12.0f);
-        float min = Math.min(M3, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M3, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M2 + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M2 + f7;
-        rectF.set(M2, M2, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M2, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M2, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M2 + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M2, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M2, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), rv7.d4, 31);
-        float f12 = M2 + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M2, f12, M2, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (bm.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M2, f11, (O + bm.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+        if (str.equals("drawableMsgInSelected")) {
+            aa7 aa7Var3 = j58Var.H0;
+            if (aa7Var3 != null) {
+                return aa7Var3;
+            }
+            aa7 aa7Var4 = new aa7(0, false, true, ja7Var);
+            j58Var.H0 = aa7Var4;
+            return aa7Var4;
+        }
+        if (str.equals("drawableMsgOut")) {
+            aa7 aa7Var5 = j58Var.I0;
+            if (aa7Var5 != null) {
+                return aa7Var5;
+            }
+            aa7 aa7Var6 = new aa7(0, true, false, ja7Var);
+            j58Var.I0 = aa7Var6;
+            return aa7Var6;
+        }
+        if (str.equals("drawableMsgOutSelected")) {
+            aa7 aa7Var7 = j58Var.J0;
+            if (aa7Var7 != null) {
+                return aa7Var7;
+            }
+            aa7 aa7Var8 = new aa7(0, true, true, ja7Var);
+            j58Var.J0 = aa7Var8;
+            return aa7Var8;
+        }
+        if (str.equals("drawableMsgInMedia")) {
+            aa7 aa7Var9 = j58Var.K0;
+            if (aa7Var9 == null) {
+                aa7Var9 = new aa7(1, false, false, ja7Var);
+                j58Var.K0 = aa7Var9;
+            }
+            aa7Var9.invalidateSelf();
+            return j58Var.K0;
+        }
+        if (str.equals("drawableMsgInMediaSelected")) {
+            aa7 aa7Var10 = j58Var.L0;
+            if (aa7Var10 != null) {
+                return aa7Var10;
+            }
+            aa7 aa7Var11 = new aa7(1, false, true, ja7Var);
+            j58Var.L0 = aa7Var11;
+            return aa7Var11;
+        }
+        if (str.equals("drawableMsgOutMedia")) {
+            aa7 aa7Var12 = j58Var.M0;
+            if (aa7Var12 != null) {
+                return aa7Var12;
+            }
+            aa7 aa7Var13 = new aa7(1, true, false, ja7Var);
+            j58Var.M0 = aa7Var13;
+            return aa7Var13;
+        }
+        if (!str.equals("drawableMsgOutMediaSelected")) {
+            return eyb.P0(str);
+        }
+        aa7 aa7Var14 = j58Var.N0;
+        if (aa7Var14 != null) {
+            return aa7Var14;
+        }
+        aa7 aa7Var15 = new aa7(1, true, true, ja7Var);
+        j58Var.N0 = aa7Var15;
+        return aa7Var15;
+    }
+
+    @Override // ayb
+    public final int i(int i) {
+        return this.e.E0.get(i, eyb.v0(null, i, false));
+    }
+
+    @Override // ayb
+    public final int k(int i) {
+        return i(i);
+    }
+
+    @Override // ayb
+    public final ayb h() {
+        return this;
+    }
+
+    @Override // ayb
+    public final void j(int i, int i2) {
     }
 }

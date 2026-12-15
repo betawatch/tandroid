@@ -1,192 +1,55 @@
 // default package
 
-import android.graphics.RectF;
-import android.os.Bundle;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PrivacyControlActivity;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.UserInfoActivity;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PasskeysActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pc6 implements Runnable {
+public final /* synthetic */ class pc6 implements smc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
+    public final /* synthetic */ vc6 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ pc6(ProfileActivity profileActivity, byte b) {
+    public /* synthetic */ pc6(vc6 vc6Var, String str, byte b) {
         this.a = b;
-        this.b = profileActivity;
+        this.b = vc6Var;
+        this.c = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        y09 y09Var;
+    @Override // smc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        byte b2 = 3;
-        byte b3 = 1;
-        byte b4 = 0;
-        ProfileActivity profileActivity = this.b;
+        String str = this.c;
+        vc6 vc6Var = this.b;
         switch (b) {
             case 0:
-                wy8 wy8Var = profileActivity.O;
-                if (wy8Var != null) {
-                    wy8Var.j1(14);
-                    profileActivity.v3(false);
-                    break;
+                TL_account.Passkeys passkeys = (TL_account.Passkeys) obj;
+                vc6Var.c();
+                if (passkeys != null) {
+                    vc6Var.v(new PasskeysActivity(passkeys.passkeys), false);
+                    if ("create".equalsIgnoreCase(str)) {
+                        vc6Var.y("addPasskeyRow");
+                        break;
+                    }
                 }
-                break;
-            case 1:
-                wy8 wy8Var2 = profileActivity.O;
-                if (wy8Var2 != null) {
-                    wy8Var2.j1(14);
-                    profileActivity.v3(false);
-                    break;
-                }
-                break;
-            case 2:
-                bm.g3(new pc6(profileActivity, b4), 200L);
-                break;
-            case 3:
-                bm.g3(new pc6(profileActivity, b3), 200L);
-                break;
-            case 4:
-                RectF rectF = ProfileActivity.s7;
-                profileActivity.v3(true);
-                break;
-            case 5:
-                RectF rectF2 = ProfileActivity.s7;
-                TLRPC.UserFull userFull = profileActivity.w2;
-                if (userFull != null) {
-                    bm.g(ab7.h0(userFull.note, false));
-                    m41.b0(profileActivity).i(hi6.M0(2131743750, null)).j();
-                    break;
-                }
-                break;
-            case 6:
-                RectF rectF3 = ProfileActivity.s7;
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", profileActivity.e1);
-                bundle.putBoolean("focus_notes", true);
-                profileActivity.presentFragment(new tw2(bundle, profileActivity.A0));
-                break;
-            case 7:
-                RectF rectF4 = ProfileActivity.s7;
-                profileActivity.o3(false);
-                break;
-            case 8:
-                RectF rectF5 = ProfileActivity.s7;
-                profileActivity.presentFragment(new UserInfoActivity());
-                break;
-            case 9:
-                RectF rectF6 = ProfileActivity.s7;
-                profileActivity.o3(true);
-                break;
-            case 10:
-                RectF rectF7 = ProfileActivity.s7;
-                profileActivity.presentFragment(new i28());
-                break;
-            case 11:
-                RectF rectF8 = ProfileActivity.s7;
-                profileActivity.presentFragment(new mj6());
-                break;
-            case 12:
-                RectF rectF9 = ProfileActivity.s7;
-                profileActivity.presentFragment(new ig1(null));
-                break;
-            case 13:
-                RectF rectF10 = ProfileActivity.s7;
-                profileActivity.presentFragment(new UserInfoActivity());
-                break;
-            case 14:
-                RectF rectF11 = ProfileActivity.s7;
-                profileActivity.presentFragment(new x8(3));
-                break;
-            case 15:
-                RectF rectF12 = ProfileActivity.s7;
-                kh0 kh0Var = new kh0();
-                kh0Var.a = true;
-                profileActivity.showAsSheet(new PrivacyControlActivity(11, false), kh0Var);
-                break;
-            case 16:
-                RectF rectF13 = ProfileActivity.s7;
-                profileActivity.Z2(true);
-                if (profileActivity.k2.isRunning()) {
-                    profileActivity.k2.cancel();
-                }
-                profileActivity.z3(1.0f);
-                break;
-            case 17:
-                RectF rectF14 = ProfileActivity.s7;
-                profileActivity.E5.setVisibility(8);
-                break;
-            case 18:
-                RectF rectF15 = ProfileActivity.s7;
-                lj7 messagesController = profileActivity.getMessagesController();
-                long a = profileActivity.a();
-                messagesController.getClass();
-                TLRPC.TL_users_getUsers tL_users_getUsers = new TLRPC.TL_users_getUsers();
-                tL_users_getUsers.id.add(messagesController.o1(a));
-                ConnectionsManager.getInstance(messagesController.currentAccount).sendRequest(tL_users_getUsers, new wd7(messagesController, b2));
-                break;
-            case 19:
-                RectF rectF16 = ProfileActivity.s7;
-                profileActivity.k4(false, false);
-                break;
-            case 20:
-                RectF rectF17 = ProfileActivity.s7;
-                profileActivity.T1();
-                break;
-            case 21:
-                RectF rectF18 = ProfileActivity.s7;
-                wy8 wy8Var3 = profileActivity.O;
-                if (wy8Var3 != null) {
-                    wy8Var3.S1(true);
-                    profileActivity.O.H1();
-                    break;
-                }
-                break;
-            case 22:
-                RectF rectF19 = ProfileActivity.s7;
-                if (!profileActivity.a.f0() && (y09Var = profileActivity.d) != null) {
-                    y09Var.f();
-                    break;
-                }
-                break;
-            case 23:
-                RectF rectF20 = ProfileActivity.s7;
-                profileActivity.F1();
-                break;
-            case 24:
-                RectF rectF21 = ProfileActivity.s7;
-                profileActivity.k4(false, false);
-                break;
-            case 25:
-                RectF rectF22 = ProfileActivity.s7;
-                profileActivity.R2();
-                break;
-            case 26:
-                RectF rectF23 = ProfileActivity.s7;
-                profileActivity.getClass();
-                Bundle bundle2 = new Bundle();
-                bundle2.putLong("chat_id", profileActivity.f1);
-                bundle2.putLong("user_id", profileActivity.e1);
-                profileActivity.presentFragment(new v89(bundle2));
-                break;
-            case 27:
-                RectF rectF24 = ProfileActivity.s7;
-                profileActivity.getClass();
-                profileActivity.presentFragment(new ig1(null));
-                break;
-            case 28:
-                RectF rectF25 = ProfileActivity.s7;
-                profileActivity.getSendMessagesHelper().q0(oga.b("/start", profileActivity.e1, null, null, null, false, null, null, null, true, 0, 0, null, false));
                 break;
             default:
-                wy8 wy8Var4 = profileActivity.O;
-                if (wy8Var4 != null) {
-                    wy8Var4.j1(14);
-                    profileActivity.v3(false);
+                ab5 ab5Var = (ab5) obj;
+                String str2 = (String) obj2;
+                vc6Var.c();
+                if (ab5Var != null) {
+                    e S = LaunchActivity.S();
+                    if (S != null && S.getContext() != null) {
+                        fb5.D(S.getContext(), vc6Var.b, ab5Var, null, S.getResourceProvider(), null, new oc6(vc6Var, str, (byte) 3));
+                        break;
+                    }
+                } else {
+                    if (str2 == null) {
+                        str2 = ii6.M0(2131742462, null);
+                    }
+                    m41.c0(str2);
                     break;
                 }
                 break;

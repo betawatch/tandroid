@@ -1,102 +1,276 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.os.SystemClock;
 import android.text.Layout;
-import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.TextUtils;
 import android.text.style.CharacterStyle;
-import android.text.style.ClickableSpan;
-import android.view.MotionEvent;
+import android.util.Pair;
+import android.view.View;
+import java.io.Serializable;
+import java.net.IDN;
+import java.util.ArrayList;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class dd6 extends vva {
-    public final yxb O0;
-    public final cd6 P0;
-    public gd6 Q0;
+public final class dd6 {
+    public Object c;
+    public Object d;
+    public Serializable e = new ArrayList();
+    public int a = 0;
+    public Serializable f = new ArrayList();
+    public int b = 0;
 
-    public dd6(Context context, yxb yxbVar) {
-        super(context);
-        this.P0 = new cd6(this);
-        this.O0 = yxbVar;
+    public dd6(View view) {
+        this.c = view;
     }
 
-    @Override // vva, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getLayoutX(), getLayoutY());
-        if (this.P0.g(canvas)) {
-            invalidate();
+    public static oh6 j(Layout layout, CharacterStyle characterStyle, float f) {
+        if (layout == null || characterStyle == null || !(layout.getText() instanceof Spanned)) {
+            return null;
         }
-        canvas.restore();
+        Spanned spanned = (Spanned) layout.getText();
+        wc6 wc6Var = new wc6(true);
+        int spanStart = spanned.getSpanStart(characterStyle);
+        int spanEnd = spanned.getSpanEnd(characterStyle);
+        wc6Var.d(layout, spanStart, f);
+        layout.getSelectionPath(spanStart, spanEnd, wc6Var);
+        oh6 oh6Var = new oh6();
+        oh6Var.m(wc6Var);
+        oh6Var.D = true;
+        oh6Var.k(4.0f);
+        oh6Var.l();
+        return oh6Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00b4  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00d4  */
-    @Override // vva, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ClickableSpan clickableSpan;
-        CharacterStyle characterStyle;
-        cd6 cd6Var = this.P0;
-        if (cd6Var != null) {
-            Layout layout = getLayout();
-            int x = (int) motionEvent.getX();
-            int y = (int) motionEvent.getY();
-            Layout layout2 = getLayout();
-            if (layout2 != null) {
-                int layoutX = (int) (x - getLayoutX());
-                int layoutY = (int) (y - getLayoutY());
-                int lineForVertical = layout2.getLineForVertical(layoutY);
-                float f = layoutX;
-                int offsetForHorizontal = layout2.getOffsetForHorizontal(lineForVertical, f);
-                float lineLeft = layout2.getLineLeft(lineForVertical);
-                if (lineLeft <= f && layout2.getLineWidth(lineForVertical) + lineLeft >= f && layoutY >= 0 && layoutY <= layout2.getHeight()) {
-                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout2.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
-                    if (clickableSpanArr.length != 0 && !bm.D1()) {
-                        clickableSpan = clickableSpanArr[0];
-                        if (clickableSpan == null && motionEvent.getAction() == 0) {
-                            gd6 gd6Var = new gd6(clickableSpan, this.O0, motionEvent.getX(), motionEvent.getY(), 0);
-                            this.Q0 = gd6Var;
-                            cd6Var.a(gd6Var, null);
-                            SpannableString spannableString = new SpannableString(layout.getText());
-                            int spanStart = spannableString.getSpanStart(this.Q0.i);
-                            int spanEnd = spannableString.getSpanEnd(this.Q0.i);
-                            vc6 b = this.Q0.b();
-                            b.d(layout, spanStart, 0.0f);
-                            layout.getSelectionPath(spanStart, spanEnd, b);
-                            return true;
+    public final void a(hd6 hd6Var, Object obj) {
+        ((ArrayList) this.e).add(new Pair(hd6Var, obj));
+        this.a++;
+        i(obj, true);
+    }
+
+    public final void b(oh6 oh6Var, Object obj) {
+        ((ArrayList) this.f).add(new Pair(oh6Var, obj));
+        this.b++;
+        i(obj, true);
+    }
+
+    public final p69 c() {
+        String str;
+        String str2;
+        if (this.a == 3) {
+            String str3 = (String) this.c;
+            if (TextUtils.isEmpty(str3)) {
+                str3 = "";
+            } else {
+                int indexOf = str3.indexOf(47);
+                if (indexOf >= 0) {
+                    str2 = str3.substring(0, indexOf);
+                    str = str3.substring(indexOf + 1);
+                } else {
+                    str = null;
+                    str2 = str3;
+                }
+                if (!TextUtils.isEmpty(str2) && str2.indexOf(58) < 0 && str2.indexOf(63) < 0 && str2.indexOf(35) < 0 && (str == null || (str.length() <= 128 && p69.g.matcher(str).matches()))) {
+                    try {
+                        String lowerCase = IDN.toASCII(str2, 3).toLowerCase(Locale.US);
+                        if (str == null) {
+                            str3 = lowerCase;
+                        } else {
+                            str3 = lowerCase + '/' + str;
                         }
-                        if (motionEvent.getAction() == 1) {
-                            cd6Var.e(true);
-                            gd6 gd6Var2 = this.Q0;
-                            if (gd6Var2 != null && (characterStyle = gd6Var2.i) == clickableSpan) {
-                                if (characterStyle instanceof ClickableSpan) {
-                                    ((ClickableSpan) characterStyle).onClick(this);
-                                }
-                                this.Q0 = null;
-                                return true;
-                            }
-                            this.Q0 = null;
-                        }
-                        if (motionEvent.getAction() == 3) {
-                            cd6Var.e(true);
-                            this.Q0 = null;
-                        }
+                    } catch (IllegalArgumentException unused) {
                     }
                 }
             }
-            clickableSpan = null;
-            if (clickableSpan == null) {
-            }
-            if (motionEvent.getAction() == 1) {
-            }
-            if (motionEvent.getAction() == 3) {
+            this.c = str3;
+            boolean z = str3 != null && str3.indexOf(47) >= 0;
+            String str4 = (String) this.f;
+            if (z) {
+                String b = p69.b(str4);
+                if (b == null) {
+                    b = ((String) this.f).toLowerCase(Locale.US);
+                }
+                this.f = b;
+            } else {
+                this.f = str4.toLowerCase(Locale.US);
             }
         }
-        return this.Q0 != null || super.onTouchEvent(motionEvent);
+        return new p69(this);
+    }
+
+    public final void d() {
+        e(true);
+    }
+
+    public final void e(boolean z) {
+        ArrayList arrayList = (ArrayList) this.e;
+        if (z) {
+            for (int i = 0; i < this.a; i++) {
+                k(i);
+            }
+        } else if (this.a > 0) {
+            for (int i2 = 0; i2 < this.a; i2++) {
+                ((hd6) ((Pair) arrayList.get(i2)).first).c();
+                i(((Pair) arrayList.get(i2)).second, false);
+            }
+            arrayList.clear();
+            this.a = 0;
+            i(null, true);
+        }
+    }
+
+    public final void f() {
+        for (int i = 0; i < this.b; i++) {
+            n(i, true);
+        }
+    }
+
+    public final boolean g(Canvas canvas) {
+        int i = 0;
+        boolean z = false;
+        while (i < this.b) {
+            ((oh6) ((Pair) ((ArrayList) this.f).get(i)).first).draw(canvas);
+            i++;
+            z = true;
+        }
+        for (int i2 = 0; i2 < this.a; i2++) {
+            z = ((hd6) ((Pair) ((ArrayList) this.e).get(i2)).first).a(canvas) || z;
+        }
+        return z;
+    }
+
+    public final boolean h(Canvas canvas, Object obj) {
+        ArrayList arrayList = (ArrayList) this.e;
+        ArrayList arrayList2 = (ArrayList) this.f;
+        boolean z = false;
+        for (int i = 0; i < this.b; i++) {
+            if (((Pair) arrayList2.get(i)).second == obj) {
+                ((oh6) ((Pair) arrayList2.get(i)).first).draw(canvas);
+                z = true;
+            }
+        }
+        for (int i2 = 0; i2 < this.a; i2++) {
+            if (((Pair) arrayList.get(i2)).second == obj) {
+                z = ((hd6) ((Pair) arrayList.get(i2)).first).a(canvas) || z;
+            }
+        }
+        i(obj, false);
+        return z;
+    }
+
+    public final void i(Object obj, boolean z) {
+        View view;
+        View view2;
+        if (obj instanceof View) {
+            ((View) obj).invalidate();
+        } else if (obj instanceof yw) {
+            yw ywVar = (yw) obj;
+            if (!ywVar.c && (view2 = ywVar.b) != null) {
+                view2.invalidate();
+            }
+        } else if (z && (view = (View) this.c) != null) {
+            view.invalidate();
+        }
+        id2 id2Var = (id2) this.d;
+        if (id2Var != null) {
+            id2Var.run();
+        }
+    }
+
+    public final void k(int i) {
+        ArrayList arrayList = (ArrayList) this.e;
+        if (i < 0 || i >= this.a) {
+            return;
+        }
+        Pair pair = (Pair) arrayList.get(i);
+        hd6 hd6Var = (hd6) pair.first;
+        if (hd6Var.p < 0) {
+            hd6Var.p = Math.max(hd6Var.o + hd6Var.q, SystemClock.elapsedRealtime());
+            i(pair.second, true);
+            bm.g3(new cd6(this, hd6Var, (byte) 1), Math.max(0L, (hd6Var.p - SystemClock.elapsedRealtime()) + 175));
+        }
+    }
+
+    public final void l(hd6 hd6Var, boolean z) {
+        Pair pair;
+        ArrayList arrayList = (ArrayList) this.e;
+        if (hd6Var != null) {
+            int i = 0;
+            while (true) {
+                if (i >= this.a) {
+                    pair = null;
+                    break;
+                } else {
+                    if (((Pair) arrayList.get(i)).first == hd6Var) {
+                        pair = (Pair) arrayList.get(i);
+                        break;
+                    }
+                    i++;
+                }
+            }
+            if (pair != null) {
+                if (!z) {
+                    arrayList.remove(pair);
+                    hd6Var.c();
+                    this.a = arrayList.size();
+                    i(pair.second, true);
+                    return;
+                }
+                if (hd6Var.p < 0) {
+                    hd6Var.p = Math.max(hd6Var.o + hd6Var.q, SystemClock.elapsedRealtime());
+                    i(pair.second, true);
+                    bm.g3(new cd6(this, hd6Var, (byte) 0), Math.max(0L, (hd6Var.p - SystemClock.elapsedRealtime()) + 175));
+                }
+            }
+        }
+    }
+
+    public final void m(oh6 oh6Var, boolean z) {
+        if (oh6Var != null) {
+            for (int i = 0; i < this.b; i++) {
+                if (((Pair) ((ArrayList) this.f).get(i)).first == oh6Var) {
+                    n(i, z);
+                    return;
+                }
+            }
+        }
+    }
+
+    public final void n(int i, boolean z) {
+        Pair pair;
+        ArrayList arrayList = (ArrayList) this.f;
+        if (i < 0 || i >= this.b || (pair = (Pair) arrayList.get(i)) == null) {
+            return;
+        }
+        oh6 oh6Var = (oh6) pair.first;
+        if (!z) {
+            arrayList.remove(pair);
+            oh6Var.b = -1L;
+            oh6Var.c = -1L;
+            this.b = arrayList.size();
+            i(pair.second, true);
+            return;
+        }
+        if (oh6Var.c()) {
+            m(oh6Var, false);
+            return;
+        }
+        if (!oh6Var.d()) {
+            oh6Var.a();
+        }
+        bm.g3(new a86(this, oh6Var, (byte) 8), oh6Var.c > 0 ? 320 - (SystemClock.elapsedRealtime() - oh6Var.c) : 0L);
+    }
+
+    public final void o(int i) {
+        if (i == 0) {
+            i = 1;
+        }
+        this.a = i;
+    }
+
+    public dd6() {
     }
 }

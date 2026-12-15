@@ -1,37 +1,89 @@
 // default package
 
 import android.text.InputFilter;
+import android.text.method.PasswordTransformationMethod;
+import android.text.method.TransformationMethod;
+import android.util.SparseArray;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class z14 extends jve {
-    public final y14 a;
+public final class z14 extends lve {
+    public final TextView a;
+    public final p04 b;
+    public boolean c = true;
 
     public z14(TextView textView) {
-        this.a = new y14(textView);
+        this.a = textView;
+        this.b = new p04(textView);
     }
 
-    @Override // jve
+    @Override // lve
     public final InputFilter[] a(InputFilter[] inputFilterArr) {
-        return !(h04.j != null) ? inputFilterArr : this.a.a(inputFilterArr);
+        if (!this.c) {
+            SparseArray sparseArray = new SparseArray(1);
+            for (int i = 0; i < inputFilterArr.length; i++) {
+                InputFilter inputFilter = inputFilterArr[i];
+                if (inputFilter instanceof p04) {
+                    sparseArray.put(i, inputFilter);
+                }
+            }
+            if (sparseArray.size() == 0) {
+                return inputFilterArr;
+            }
+            int length = inputFilterArr.length;
+            InputFilter[] inputFilterArr2 = new InputFilter[inputFilterArr.length - sparseArray.size()];
+            int i2 = 0;
+            for (int i3 = 0; i3 < length; i3++) {
+                if (sparseArray.indexOfKey(i3) < 0) {
+                    inputFilterArr2[i2] = inputFilterArr[i3];
+                    i2++;
+                }
+            }
+            return inputFilterArr2;
+        }
+        int length2 = inputFilterArr.length;
+        int i4 = 0;
+        while (true) {
+            p04 p04Var = this.b;
+            if (i4 >= length2) {
+                InputFilter[] inputFilterArr3 = new InputFilter[inputFilterArr.length + 1];
+                System.arraycopy(inputFilterArr, 0, inputFilterArr3, 0, length2);
+                inputFilterArr3[length2] = p04Var;
+                return inputFilterArr3;
+            }
+            if (inputFilterArr[i4] == p04Var) {
+                return inputFilterArr;
+            }
+            i4++;
+        }
     }
 
-    @Override // jve
+    @Override // lve
     public final void b(boolean z) {
-        if (h04.j != null) {
-            this.a.b(z);
+        if (z) {
+            d();
         }
     }
 
-    @Override // jve
+    @Override // lve
     public final void c(boolean z) {
-        boolean z2 = h04.j != null;
-        y14 y14Var = this.a;
-        if (z2) {
-            y14Var.c(z);
-        } else {
-            y14Var.c = z;
+        this.c = z;
+        d();
+        TextView textView = this.a;
+        textView.setFilters(a(textView.getFilters()));
+    }
+
+    public final void d() {
+        TextView textView = this.a;
+        TransformationMethod transformationMethod = textView.getTransformationMethod();
+        if (this.c) {
+            if (!(transformationMethod instanceof g24) && !(transformationMethod instanceof PasswordTransformationMethod)) {
+                transformationMethod = new g24(transformationMethod);
+            }
+        } else if (transformationMethod instanceof g24) {
+            transformationMethod = ((g24) transformationMethod).a;
         }
+        textView.setTransformationMethod(transformationMethod);
     }
 }

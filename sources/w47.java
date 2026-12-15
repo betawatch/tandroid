@@ -3,27 +3,25 @@
 import android.os.Build;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class w47 {
-    public a57 a;
+    public z47 a;
 
     public w47(String str, int i, int i2) {
         if (str == null) {
-            xad.f("package shouldn't be null");
+            zad.f("package shouldn't be null");
             throw null;
         }
         if (TextUtils.isEmpty(str)) {
-            gi6.j("packageName should be nonempty");
+            hi6.j("packageName should be nonempty");
             throw null;
         }
-        if (Build.VERSION.SDK_INT < 28) {
-            this.a = new a57(str, i, i2);
-            return;
+        if (Build.VERSION.SDK_INT >= 28) {
+            this.a = new y47(str, i, i2);
+        } else {
+            this.a = new z47(str, i, i2);
         }
-        z47 z47Var = new z47(str, i, i2);
-        q95.b(i, i2, str);
-        this.a = z47Var;
     }
 
     public final boolean equals(Object obj) {

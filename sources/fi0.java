@@ -4,37 +4,37 @@ import android.os.SystemClock;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class fi0 implements ca4 {
+public abstract class fi0 implements da4 {
     public static final wa g = new wa(7);
-    public final zbc a;
+    public final bcc a;
     public final int b;
     public final int[] c;
-    public final hs4[] d;
+    public final is4[] d;
     public final long[] e;
     public int f;
 
-    public fi0(int i, zbc zbcVar, int[] iArr) {
-        hs4[] hs4VarArr;
+    public fi0(int i, bcc bccVar, int[] iArr) {
+        is4[] is4VarArr;
         int i2 = 0;
-        k7f.p(iArr.length > 0);
-        zbcVar.getClass();
-        this.a = zbcVar;
+        m7f.p(iArr.length > 0);
+        bccVar.getClass();
+        this.a = bccVar;
         int length = iArr.length;
         this.b = length;
-        this.d = new hs4[length];
+        this.d = new is4[length];
         int i3 = 0;
         while (true) {
             int length2 = iArr.length;
-            hs4VarArr = this.d;
+            is4VarArr = this.d;
             if (i3 >= length2) {
                 break;
             }
-            hs4VarArr[i3] = zbcVar.d[iArr[i3]];
+            is4VarArr[i3] = bccVar.d[iArr[i3]];
             i3++;
         }
-        Arrays.sort(hs4VarArr, g);
+        Arrays.sort(is4VarArr, g);
         this.c = new int[this.b];
         while (true) {
             int i4 = this.b;
@@ -42,26 +42,26 @@ public abstract class fi0 implements ca4 {
                 this.e = new long[i4];
                 return;
             } else {
-                this.c[i2] = zbcVar.a(this.d[i2]);
+                this.c[i2] = bccVar.a(this.d[i2]);
                 i2++;
             }
         }
     }
 
-    @Override // ca4
+    @Override // da4
     public final boolean a(int i, long j) {
         return this.e[i] > j;
     }
 
-    @Override // ca4
-    public final zbc c() {
+    @Override // da4
+    public final bcc c() {
         return this.a;
     }
 
-    @Override // ca4
-    public final int e(hs4 hs4Var) {
+    @Override // da4
+    public final int e(is4 is4Var) {
         for (int i = 0; i < this.b; i++) {
-            if (this.d[i] == hs4Var) {
+            if (this.d[i] == is4Var) {
                 return i;
             }
         }
@@ -81,12 +81,12 @@ public abstract class fi0 implements ca4 {
         return false;
     }
 
-    @Override // ca4
+    @Override // da4
     public final void f() {
         Arrays.fill(this.e, 0L);
     }
 
-    @Override // ca4
+    @Override // da4
     public final boolean g(long j, bk2 bk2Var, List list) {
         return false;
     }
@@ -101,37 +101,37 @@ public abstract class fi0 implements ca4 {
         return hashCode;
     }
 
-    @Override // ca4
-    public final hs4 i(int i) {
+    @Override // da4
+    public final is4 i(int i) {
         return this.d[i];
     }
 
-    @Override // ca4
+    @Override // da4
     public final int j(int i) {
         return this.c[i];
     }
 
-    @Override // ca4
+    @Override // da4
     public int k(long j, List list) {
         return list.size();
     }
 
-    @Override // ca4
+    @Override // da4
     public final int length() {
         return this.c.length;
     }
 
-    @Override // ca4
+    @Override // da4
     public final int m() {
         return this.c[d()];
     }
 
-    @Override // ca4
-    public final hs4 n() {
+    @Override // da4
+    public final is4 n() {
         return this.d[d()];
     }
 
-    @Override // ca4
+    @Override // da4
     public final boolean p(int i, long j) {
         long elapsedRealtime = SystemClock.elapsedRealtime();
         boolean a = a(i, elapsedRealtime);
@@ -144,11 +144,11 @@ public abstract class fi0 implements ca4 {
             return false;
         }
         long[] jArr = this.e;
-        jArr[i] = Math.max(jArr[i], nmc.a(elapsedRealtime, j));
+        jArr[i] = Math.max(jArr[i], pmc.a(elapsedRealtime, j));
         return true;
     }
 
-    @Override // ca4
+    @Override // da4
     public final int u(int i) {
         for (int i2 = 0; i2 < this.b; i2++) {
             if (this.c[i2] == i) {
@@ -158,27 +158,27 @@ public abstract class fi0 implements ca4 {
         return -1;
     }
 
-    @Override // ca4
+    @Override // da4
     public void enable() {
     }
 
-    @Override // ca4
+    @Override // da4
     public void l() {
     }
 
-    @Override // ca4
+    @Override // da4
     public final void s() {
     }
 
-    @Override // ca4
+    @Override // da4
     public final void t() {
     }
 
-    @Override // ca4
+    @Override // da4
     public final void h(boolean z) {
     }
 
-    @Override // ca4
+    @Override // da4
     public void q(float f) {
     }
 }

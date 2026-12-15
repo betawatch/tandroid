@@ -1,61 +1,49 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class wmd extends c4 {
-    public static final Parcelable.Creator<wmd> CREATOR = new mkd((byte) 19);
-    public final gqe a;
-    public final gqe b;
-    public final gqe c;
-    public final int d;
+public final class wmd implements dod {
+    public final byte a;
 
-    public wmd(gqe gqeVar, gqe gqeVar2, gqe gqeVar3, int i) {
-        this.a = gqeVar;
-        this.b = gqeVar2;
-        this.c = gqeVar3;
-        this.d = i;
+    /* JADX WARN: Multi-variable type inference failed */
+    public wmd(int i) {
+        this.a = i;
     }
 
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return dod.class;
+    }
+
+    @Override // java.lang.annotation.Annotation
     public final boolean equals(Object obj) {
-        if (!(obj instanceof wmd)) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof dod)) {
             return false;
         }
-        wmd wmdVar = (wmd) obj;
-        return h6f.a(this.a, wmdVar.a) && h6f.a(this.b, wmdVar.b) && h6f.a(this.c, wmdVar.c) && this.d == wmdVar.d;
+        dod dodVar = (dod) obj;
+        return this.a == dodVar.zza() && xnd.a.equals(dodVar.zzb());
     }
 
+    @Override // java.lang.annotation.Annotation
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Integer.valueOf(this.d)});
+        return (this.a ^ 14552422) + (xnd.a.hashCode() ^ 2041407134);
     }
 
+    @Override // java.lang.annotation.Annotation
     public final String toString() {
-        gqe gqeVar = this.a;
-        String b = s3e.b(gqeVar == null ? null : gqeVar.p());
-        gqe gqeVar2 = this.b;
-        String b2 = s3e.b(gqeVar2 == null ? null : gqeVar2.p());
-        gqe gqeVar3 = this.c;
-        String b3 = s3e.b(gqeVar3 != null ? gqeVar3.p() : null);
-        StringBuilder l = j4c.l("HmacSecretExtension{coseKeyAgreement=", b, ", saltEnc=", b2, ", saltAuth=");
-        l.append(b3);
-        l.append(", getPinUvAuthProtocol=");
-        return ps9.k(l, this.d, "}");
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + xnd.a + ')';
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        gqe gqeVar = this.a;
-        m9f.c(parcel, 1, gqeVar == null ? null : gqeVar.p());
-        gqe gqeVar2 = this.b;
-        m9f.c(parcel, 2, gqeVar2 == null ? null : gqeVar2.p());
-        gqe gqeVar3 = this.c;
-        m9f.c(parcel, 3, gqeVar3 != null ? gqeVar3.p() : null);
-        m9f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        m9f.s(parcel, r);
+    @Override // dod
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // dod
+    public final xnd zzb() {
+        return xnd.a;
     }
 }

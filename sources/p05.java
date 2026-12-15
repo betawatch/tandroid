@@ -1,42 +1,42 @@
 // default package
 
-import android.graphics.drawable.ColorDrawable;
-import android.view.View;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class p05 extends ve3 {
-    public final ColorDrawable F;
-    public final /* synthetic */ y05 G;
+public final /* synthetic */ class p05 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z05 b;
 
-    public p05(y05 y05Var) {
-        this.G = y05Var;
-        this.F = new ColorDrawable(y05Var.z1);
+    public /* synthetic */ p05(z05 z05Var, byte b) {
+        this.a = b;
+        this.b = z05Var;
     }
 
-    @Override // ve3, ng9
-    public final void m() {
-        this.G.m1 = false;
-        super.m();
-    }
-
-    @Override // ve3, tva
-    public final boolean r(eh9 eh9Var, o99 o99Var, int i, int i2, int i3, int i4) {
-        if (this.G.m1) {
-            v(eh9Var);
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        z05 z05Var = this.b;
+        switch (b) {
+            case 0:
+                z05Var.m1 = false;
+                break;
+            default:
+                Object obj = z05.N1;
+                if (!z05Var.I && z05Var.I1 > 0) {
+                    ValueAnimator valueAnimator = z05Var.M1;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                    }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                    z05Var.M1 = ofFloat;
+                    ofFloat.addUpdateListener(new f64((Object) z05Var, z05Var.I1, (Object) new int[1], (byte) 1));
+                    z05Var.M1.setDuration(250L);
+                    z05Var.M1.setInterpolator(kb.w);
+                    z05Var.M1.start();
+                    break;
+                }
+                break;
         }
-        View view = eh9Var.a;
-        if (view instanceof v05) {
-            view.setBackground(this.F);
-            view.setTranslationZ(Math.abs(i4 - i2) / bm.M(44.0f));
-        }
-        return super.r(eh9Var, o99Var, i, i2, i3, i4);
-    }
-
-    @Override // tva
-    public final void x(eh9 eh9Var) {
-        eh9Var.a.setTranslationZ(0.0f);
-        eh9Var.a.setBackground(null);
     }
 }

@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /* loaded from: classes.dex */
-public abstract class st extends o2e {
+public abstract class st extends q2e {
     public static boolean a(Object[] objArr, Object obj) {
         int i;
         objArr.getClass();
@@ -66,7 +66,7 @@ public abstract class st extends o2e {
             if (i > 1) {
                 sb.append((CharSequence) ",");
             }
-            gnb.a(sb, obj, null);
+            jnb.a(sb, obj, null);
         }
         sb.append((CharSequence) "]");
         return sb.toString();
@@ -76,7 +76,7 @@ public abstract class st extends o2e {
         jArr.getClass();
         int length = jArr.length;
         if (length == 0) {
-            return x54.a;
+            return y54.a;
         }
         int i = 0;
         if (length == 1) {
@@ -85,7 +85,7 @@ public abstract class st extends o2e {
         ArrayList arrayList = new ArrayList(jArr.length);
         int length2 = jArr.length;
         while (i < length2) {
-            i = caf.c(i, 1, jArr[i], arrayList);
+            i = eaf.c(i, 1, jArr[i], arrayList);
         }
         return arrayList;
     }
@@ -93,6 +93,6 @@ public abstract class st extends o2e {
     public static List h(Object[] objArr) {
         objArr.getClass();
         int length = objArr.length;
-        return length != 0 ? length != 1 ? new ArrayList(new jt(objArr)) : fo2.a(objArr[0]) : x54.a;
+        return length != 0 ? length != 1 ? new ArrayList(new jt(objArr)) : fo2.a(objArr[0]) : y54.a;
     }
 }

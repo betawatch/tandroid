@@ -1,69 +1,39 @@
 // default package
 
-import android.view.MotionEvent;
+import android.content.Context;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class j34 extends hgc {
-    public final /* synthetic */ o54 b;
+public final class j34 extends m14 {
+    public final /* synthetic */ TLRPC.StickerSet M1;
+    public final /* synthetic */ p54 N1;
 
-    public j34(o54 o54Var) {
-        this.b = o54Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j34(p54 p54Var, e eVar, Context context, ayb aybVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
+        super(eVar, context, aybVar, arrayList);
+        this.N1 = p54Var;
+        this.M1 = stickerSet;
     }
 
-    @Override // hgc
-    public final boolean a() {
-        return this.b.u1.b();
-    }
-
-    @Override // hgc
-    public final String[] b() {
-        return this.b.X0;
-    }
-
-    @Override // hgc
-    public final boolean c() {
-        return this.b.u1.c();
-    }
-
-    @Override // hgc
-    public final boolean d(agc agcVar, MotionEvent motionEvent) {
-        iz2 e = iz2.e();
-        o54 o54Var = this.b;
-        o54Var.getMeasuredHeight();
-        return e.h(motionEvent, agcVar, o54Var.h2, o54Var.a2);
-    }
-
-    @Override // hgc
-    public final boolean e(agc agcVar, gc9 gc9Var, MotionEvent motionEvent) {
-        iz2 e = iz2.e();
-        o54 o54Var = this.b;
-        o54Var.getMeasuredHeight();
-        return e.i(motionEvent, agcVar, gc9Var, o54Var.h2, o54Var.a2);
-    }
-
-    @Override // hgc
-    public final void f(int i, Object obj, TLRPC.Document document, boolean z) {
-        this.b.u1.x(null, document, null, obj, null, z, i);
-    }
-
-    @Override // hgc
-    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
-        o54 o54Var = this.b;
-        o54Var.u1.q(stickerSetCovered);
-        if (z) {
-            o54Var.Y(true);
+    @Override // m14
+    public final void A0(boolean z) {
+        p54 p54Var = this.N1;
+        ArrayList arrayList = p54Var.q1;
+        TLRPC.StickerSet stickerSet = this.M1;
+        if (!z) {
+            arrayList.remove(Long.valueOf(stickerSet.id));
+        } else if (!arrayList.contains(Long.valueOf(stickerSet.id))) {
+            arrayList.add(Long.valueOf(stickerSet.id));
         }
+        p54Var.U();
     }
 
-    @Override // hgc
-    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
-        this.b.u1.i(stickerSetCovered);
-    }
-
-    @Override // hgc
-    public final void i(String[] strArr) {
-        this.b.X0 = strArr;
+    @Override // m14, vy0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        this.N1.w2 = false;
+        super.dismiss();
     }
 }

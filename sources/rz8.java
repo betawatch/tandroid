@@ -1,119 +1,105 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.RectF;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class rz8 extends maa {
-    public final /* synthetic */ baa[] f2;
-    public final /* synthetic */ ProfileActivity g2;
+public final class rz8 implements um0 {
+    public final /* synthetic */ ProfileActivity a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rz8(ProfileActivity profileActivity, ProfileActivity profileActivity2, Activity activity, Integer num, int i, yxb yxbVar, int i2, baa[] baaVarArr) {
-        super(profileActivity2, activity, true, num, i, true, yxbVar, i2);
-        this.g2 = profileActivity;
-        this.f2 = baaVarArr;
+    public rz8(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
-    @Override // maa
-    public final boolean F(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        int i;
-        if (tL_starGiftUnique == null) {
-            return true;
-        }
-        i = ((e) this.g2).currentAccount;
-        return d7b.v(i, false).k(tL_starGiftUnique.id) == null || lj7.e1().getInt("statusgiftpage", 0) >= 2;
+    @Override // jm0
+    public final int A0() {
+        int A0 = a().A0();
+        RectF rectF = ProfileActivity.s7;
+        return hp2.f(this.a.g2(), A0, 352321535);
     }
 
-    @Override // maa
-    public final long getDialogId() {
-        return this.g2.a();
+    @Override // jm0
+    public final float J0() {
+        return -1.0f;
     }
 
-    @Override // maa
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        TLRPC.EmojiStatus emojiStatus;
-        int i;
-        int i2;
-        int i3;
-        baa[] baaVarArr = this.f2;
-        ProfileActivity profileActivity = this.g2;
-        if (tL_starGiftUnique != null) {
-            i = ((e) profileActivity).currentAccount;
-            TL_stars.SavedStarGift k = d7b.v(i, false).k(tL_starGiftUnique.id);
-            if (k != null && lj7.e1().getInt("statusgiftpage", 0) < 2) {
-                lj7.e1().edit().putInt("statusgiftpage", lj7.e1().getInt("statusgiftpage", 0) + 1).apply();
-                Context context = getContext();
-                i2 = ((e) profileActivity).currentAccount;
-                i3 = ((e) profileActivity).currentAccount;
-                s4b s4bVar = new s4b(context, i2, dlc.h(i3).e(), profileActivity.A0, null);
-                s4bVar.j2(k, null);
-                s4bVar.p2();
-                s4bVar.show();
-                baa baaVar = baaVarArr[0];
-                if (baaVar != null) {
-                    profileActivity.k6 = null;
-                    baaVar.dismiss();
-                    return;
-                }
-                return;
-            }
-            TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible = new TLRPC.TL_inputEmojiStatusCollectible();
-            tL_inputEmojiStatusCollectible.collectible_id = tL_starGiftUnique.id;
-            emojiStatus = tL_inputEmojiStatusCollectible;
-            if (num != null) {
-                tL_inputEmojiStatusCollectible.flags |= 1;
-                tL_inputEmojiStatusCollectible.until = num.intValue();
-                emojiStatus = tL_inputEmojiStatusCollectible;
-            }
-        } else if (l == null) {
-            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
-        } else {
-            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-            tL_emojiStatus.document_id = l.longValue();
-            emojiStatus = tL_emojiStatus;
-            if (num != null) {
-                tL_emojiStatus.flags |= 1;
-                tL_emojiStatus.until = num.intValue();
-                emojiStatus = tL_emojiStatus;
-            }
+    @Override // jm0
+    public final float K0() {
+        return -1.0f;
+    }
+
+    @Override // jm0
+    public final int K1() {
+        xm0 xm0Var = (xm0) a();
+        int a = xm0Var.a(xm0Var.e);
+        RectF rectF = ProfileActivity.s7;
+        return eyb.p1(1.0f - this.a.g2(), a);
+    }
+
+    @Override // jm0
+    public final int M() {
+        int M = a().M();
+        RectF rectF = ProfileActivity.s7;
+        return hp2.f(this.a.g2(), M, 553648127);
+    }
+
+    @Override // um0
+    public final float O() {
+        return ((xm0) a()).h;
+    }
+
+    @Override // um0
+    public final float T() {
+        ((xm0) a()).getClass();
+        return 0.0f;
+    }
+
+    @Override // um0
+    public final float W0() {
+        return a().W0();
+    }
+
+    public final um0 a() {
+        ProfileActivity profileActivity = this.a;
+        xm0 xm0Var = profileActivity.d6;
+        if (xm0Var != null) {
+            return xm0Var;
         }
-        TLRPC.EmojiStatus emojiStatus2 = emojiStatus;
-        profileActivity.F = tL_starGiftUnique != null ? Long.valueOf(tL_starGiftUnique.id) : null;
-        lj7 messagesController = profileActivity.getMessagesController();
-        TLRPC.Chat chat = profileActivity.F2;
-        messagesController.v5(chat == null ? 0L : -chat.id, emojiStatus2, tL_starGiftUnique, null);
-        om omVar = profileActivity.G;
-        if (omVar != null) {
-            if (l != null) {
-                omVar.j(l.longValue(), true);
-            } else if (profileActivity.F2 == null) {
-                omVar.g(profileActivity.s2(), true);
-            } else {
-                omVar.g(null, true);
-            }
-            profileActivity.G.m(tL_starGiftUnique != null, true);
-        }
-        if (l != null) {
-            yn ynVar = profileActivity.e0;
-            xd9 xd9Var = new xd9();
-            long longValue = l.longValue();
-            xd9Var.g = longValue;
-            xd9Var.h = longValue;
-            ynVar.a(xd9Var);
-        }
-        profileActivity.X3();
-        profileActivity.Z3();
-        baa baaVar2 = baaVarArr[0];
-        if (baaVar2 != null) {
-            profileActivity.k6 = null;
-            baaVar2.dismiss();
-        }
+        xm0 l = s4e.l(profileActivity.A0);
+        profileActivity.d6 = l;
+        return l;
+    }
+
+    @Override // jm0
+    public final float c1() {
+        return 0.0f;
+    }
+
+    @Override // jm0
+    public final int g1() {
+        return 0;
+    }
+
+    @Override // jm0
+    public final int h1() {
+        int h1 = a().h1();
+        RectF rectF = ProfileActivity.s7;
+        return eyb.p1(1.0f - this.a.g2(), h1);
+    }
+
+    @Override // um0
+    public final float i0() {
+        return ((xm0) a()).f;
+    }
+
+    @Override // jm0
+    public final int j0() {
+        return 0;
+    }
+
+    @Override // um0
+    public final float r0() {
+        return a().r0();
     }
 }

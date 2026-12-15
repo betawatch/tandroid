@@ -1,27 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class ic9 extends dg9 {
-    public final /* synthetic */ qc9 g3;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ic9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rc9 b;
+    public final /* synthetic */ TLObject c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ic9(qc9 qc9Var, Context context, yxb yxbVar) {
-        super(context, yxbVar);
-        this.g3 = qc9Var;
+    public /* synthetic */ ic9(rc9 rc9Var, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = rc9Var;
+        this.c = tLObject;
     }
 
-    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        qc9 qc9Var = this.g3;
-        v97 v97Var = qc9Var.K;
-        if (v97Var != null) {
-            v97Var.measure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 0));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLObject tLObject = this.c;
+        rc9 rc9Var = this.b;
+        switch (b) {
+            case 0:
+                sv7.f(rc9Var.b).d(new ic9(rc9Var, tLObject, (byte) 1));
+                break;
+            default:
+                rc9Var.b(tLObject);
+                break;
         }
-        super.onMeasure(i, i2);
-        qc9Var.f();
     }
 }

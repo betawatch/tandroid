@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzan extends zpb implements gw4 {
+final class zzan extends dqb implements hw4 {
     int zza;
     final /* synthetic */ zzar zzb;
     final /* synthetic */ String zzc;
@@ -22,9 +22,9 @@ final class zzan extends zpb implements gw4 {
         return zzanVar;
     }
 
-    @Override // gw4
+    @Override // hw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzan) create((zzgr) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((zzan) create((zzgr) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0029, code lost:
@@ -40,7 +40,7 @@ final class zzan extends zpb implements gw4 {
         int i = this.zza;
         m03 m03Var = m03.a;
         if (i == 0) {
-            a9f.b(obj);
+            c9f.b(obj);
             zzgrVar = (zzgr) this.zzd;
             zzar zzarVar = this.zzb;
             String str = this.zzc;
@@ -49,11 +49,11 @@ final class zzan extends zpb implements gw4 {
             obj = zzarVar.zze(str, this);
         } else {
             if (i != 1) {
-                a9f.b(obj);
+                c9f.b(obj);
                 return obj;
             }
             zzgrVar = (zzgr) this.zzd;
-            a9f.b(obj);
+            c9f.b(obj);
         }
         this.zzd = null;
         this.zza = 2;

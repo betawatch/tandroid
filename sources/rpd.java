@@ -1,7 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public abstract class rpd {
-    public static final String[] a = {"Hello", "Привіт", "Привет", "Bonjour", "Hola", "Ciao", "Olá", "여보세요", "你好", "Salve", "Sveiki", "Halo", "გამარჯობა", "Hallå", "Salam", "Tere", "Dia dhuit", "こんにちは", "Сайн уу", "Bongu", "Ahoj", "γεια", "Zdravo", "नमस्ते", "Habari", "Hallo", "ជំរាបសួរ", "مرحبًا", "ನಮಸ್ಕಾರ", "Салам", "Silav li wir", "سڵاو", "Kif inti", "Talofa", "Thobela", "हॅलो", "ሰላም", "Здраво", "ഹലോ", "ہیلو", "ꯍꯦꯜꯂꯣ", "Alô", "வணக்கம்", "Mhoro", "Moni", "Alo", "สวัสดี", "Salom", "Բարեւ"};
+import android.content.Context;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class rpd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nqd b;
+
+    public /* synthetic */ rpd(nqd nqdVar, byte b) {
+        this.a = b;
+        this.b = nqdVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        nqd nqdVar = this.b;
+        switch (b) {
+            case 0:
+                fza fzaVar = nqdVar.e;
+                p27 p27Var = (p27) fzaVar.c;
+                if (p27Var == null) {
+                    p27Var = p27.d((Context) fzaVar.b);
+                    fzaVar.c = p27Var;
+                }
+                p27Var.h(nqdVar);
+                break;
+            default:
+                nqdVar.n();
+                break;
+        }
+    }
 }

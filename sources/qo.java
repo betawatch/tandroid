@@ -3,7 +3,7 @@
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class qo {
     public final /* synthetic */ byte a;
@@ -52,11 +52,11 @@ public final class qo {
 
     public final void b(int i, int i2) {
         if (i < 0) {
-            gi6.j("Layout positions must be non-negative");
+            hi6.j("Layout positions must be non-negative");
             return;
         }
         if (i2 < 0) {
-            gi6.j("Pixel distance must be non-negative");
+            hi6.j("Pixel distance must be non-negative");
             return;
         }
         int i3 = this.e;
@@ -85,27 +85,27 @@ public final class qo {
         if (iArr != null) {
             Arrays.fill(iArr, -1);
         }
-        pg9 pg9Var = recyclerView.y;
-        if (recyclerView.x == null || pg9Var == null || !pg9Var.h) {
+        qg9 qg9Var = recyclerView.y;
+        if (recyclerView.x == null || qg9Var == null || !qg9Var.h) {
             return;
         }
         if (z) {
             if (!recyclerView.d.g()) {
                 int b = recyclerView.x.b();
-                nb6 nb6Var = (nb6) pg9Var;
-                mb6 mb6Var = nb6Var.B;
-                if (mb6Var == null || (i = mb6Var.a) < 0) {
-                    nb6Var.e1();
-                    z2 = nb6Var.v;
-                    i = nb6Var.y;
+                ob6 ob6Var = (ob6) qg9Var;
+                nb6 nb6Var = ob6Var.B;
+                if (nb6Var == null || (i = nb6Var.a) < 0) {
+                    ob6Var.e1();
+                    z2 = ob6Var.v;
+                    i = ob6Var.y;
                     if (i == -1) {
                         i = z2 ? b - 1 : 0;
                     }
                 } else {
-                    z2 = mb6Var.c;
+                    z2 = nb6Var.c;
                 }
                 int i2 = z2 ? -1 : 1;
-                for (int i3 = 0; i3 < nb6Var.E && i >= 0 && i < b; i3++) {
+                for (int i3 = 0; i3 < ob6Var.E && i >= 0 && i < b; i3++) {
                     b(i, 0);
                     i += i2;
                 }
@@ -113,40 +113,40 @@ public final class qo {
         } else if (!recyclerView.c0()) {
             int i4 = this.c;
             int i5 = this.d;
-            bh9 bh9Var = recyclerView.v0;
-            nb6 nb6Var2 = (nb6) pg9Var;
-            if (nb6Var2.o) {
+            ch9 ch9Var = recyclerView.v0;
+            ob6 ob6Var2 = (ob6) qg9Var;
+            if (ob6Var2.o) {
                 i4 = i5;
             }
-            if (nb6Var2.r() != 0 && i4 != 0) {
-                nb6Var2.F0();
-                nb6Var2.l1(i4 > 0 ? 1 : -1, Math.abs(i4), true, bh9Var);
-                nb6Var2.z0(bh9Var, nb6Var2.p, this);
+            if (ob6Var2.r() != 0 && i4 != 0) {
+                ob6Var2.F0();
+                ob6Var2.l1(i4 > 0 ? 1 : -1, Math.abs(i4), true, ch9Var);
+                ob6Var2.z0(ch9Var, ob6Var2.p, this);
             }
         }
         int i6 = this.e;
-        if (i6 > pg9Var.i) {
-            pg9Var.i = i6;
-            pg9Var.j = z;
+        if (i6 > qg9Var.i) {
+            qg9Var.i = i6;
+            qg9Var.j = z;
             recyclerView.b.m();
         }
     }
 
     public final void d() {
         int[] iArr = this.b;
-        int i = dlc.t0;
+        int i = glc.t0;
         if (this.c != i) {
-            rv7.f(i).j(this.d);
+            sv7.f(i).j(this.d);
             this.d = -1;
             this.c = i;
         }
-        this.d = rv7.f(i).p(iArr, this.d, true);
-        this.e = rv7.e().p(iArr, this.e, true);
+        this.d = sv7.f(i).p(iArr, this.d, true);
+        this.e = sv7.e().p(iArr, this.e, true);
     }
 
     public final void e() {
-        rv7.f(this.c).j(this.d);
-        rv7.e().j(this.e);
+        sv7.f(this.c).j(this.d);
+        sv7.e().j(this.e);
     }
 
     public final String toString() {
@@ -173,7 +173,7 @@ public final class qo {
 
     public qo(int[] iArr) {
         this.a = (byte) 0;
-        this.c = dlc.t0;
+        this.c = glc.t0;
         this.d = -1;
         this.e = -1;
         this.b = iArr;

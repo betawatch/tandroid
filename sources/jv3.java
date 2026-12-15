@@ -1,13 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class jv3 {
     public final int a;
-    public final int b;
+    public final boolean b;
+    public final byte[] c;
+    public final byte[] d;
 
-    public jv3(int i, int i2) {
+    public jv3(int i, boolean z, byte[] bArr, byte[] bArr2) {
         this.a = i;
-        this.b = i2;
+        this.b = z;
+        this.c = bArr;
+        this.d = bArr2;
     }
 }

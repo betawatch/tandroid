@@ -2,44 +2,47 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pi5 implements View.OnClickListener {
+public final /* synthetic */ class pi5 implements qu4, vd, wz7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bj5 b;
+    public final /* synthetic */ cj5 b;
 
-    public /* synthetic */ pi5(bj5 bj5Var, byte b) {
+    public /* synthetic */ pi5(cj5 cj5Var, byte b) {
         this.a = b;
-        this.b = bj5Var;
+        this.b = cj5Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // qu4
+    public final void a(int i) {
+        this.b.b.a(Math.min(i, r1.d0));
+    }
+
+    @Override // vd
+    public final void o(de deVar, int i) {
         byte b = this.a;
-        bj5 bj5Var = this.b;
+        cj5 cj5Var = this.b;
         switch (b) {
-            case 0:
-                bj5Var.Y = null;
-                bj5Var.a0.b();
-                bj5Var.h.b();
-                bj5Var.n0();
-                bj5Var.x0();
-                bj5Var.y0();
-                break;
             case 1:
-                bj5Var.f.r.clearFocus();
-                bj5Var.f.r.requestFocus();
-                bm.H3(bj5Var.f.r);
-                break;
-            case 2:
-                bj5Var.t0();
-                break;
-            case 3:
-                bj5Var.s0(bj5Var.p0());
+                cj5Var.t0();
                 break;
             default:
-                bj5Var.s0(bj5Var.p0());
+                cj5Var.finishFragment();
                 break;
         }
+    }
+
+    @Override // wz7
+    public final pdd r1(View view, pdd pddVar) {
+        int i = bm.I0(pddVar, false).d;
+        cj5 cj5Var = this.b;
+        cj5Var.n0 = i;
+        p91 p91Var = cj5Var.G;
+        if (p91Var != null) {
+            p91Var.setPadding(0, 0, 0, i);
+        }
+        cj5Var.m0();
+        cj5Var.k0();
+        return pdd.b;
     }
 }

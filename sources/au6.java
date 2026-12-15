@@ -1,93 +1,100 @@
 // default package
 
 import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
+import java.util.ArrayList;
 import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class au6 implements Runnable {
-    public final /* synthetic */ MediaController a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ yu6 d;
-    public final /* synthetic */ File e;
-    public final /* synthetic */ float f;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ boolean n;
-    public final /* synthetic */ long r;
+public final /* synthetic */ class au6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ov7 d;
 
-    public /* synthetic */ au6(MediaController mediaController, boolean z, boolean z2, yu6 yu6Var, File file, float f, long j, boolean z3, long j2) {
-        this.a = mediaController;
-        this.b = z;
-        this.c = z2;
-        this.d = yu6Var;
-        this.e = file;
-        this.f = f;
-        this.h = j;
-        this.n = z3;
-        this.r = j2;
+    public /* synthetic */ au6(ov7 ov7Var, int i, int i2, byte b) {
+        this.a = b;
+        this.d = ov7Var;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        VideoEncodingService videoEncodingService;
-        char c;
-        MediaController mediaController = this.a;
-        boolean z = this.b;
-        boolean z2 = this.c;
-        yu6 yu6Var = this.d;
-        File file = this.e;
-        float f = this.f;
-        long j = this.h;
-        boolean z3 = this.n;
-        long j2 = this.r;
-        ConcurrentHashMap concurrentHashMap = MediaController.K1;
-        if (z || z2) {
-            boolean z4 = yu6Var.b.V;
-            synchronized (mediaController.b) {
-                yu6Var.b.V = false;
-            }
-            mediaController.c0.remove(yu6Var);
-            mediaController.a0.remove(yu6Var);
-            mediaController.e(z4 || z);
-            if (yu6Var.d && (videoEncodingService = VideoEncodingService.e) != null && videoEncodingService.b == yu6Var) {
-                yu6 yu6Var2 = MediaController.y().b0;
-                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
-                if (yu6Var2 != null) {
-                    videoEncodingService2.a(yu6Var2);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        ov7 ov7Var = this.d;
+        switch (b) {
+            case 0:
+                ConcurrentHashMap concurrentHashMap = MediaController.K1;
+                bm.f3(new q01((MediaController) ov7Var, this.b, tL_error, tLObject, this.c));
+                break;
+            case 1:
+                mj7 mj7Var = (mj7) ov7Var;
+                LongSparseIntArray longSparseIntArray = mj7Var.R0;
+                int i = 0;
+                if (tL_error == null) {
+                    TLRPC.updates_Difference updates_difference = (TLRPC.updates_Difference) tLObject;
+                    if (updates_difference instanceof TLRPC.TL_updates_differenceTooLong) {
+                        bm.f3(new ir1((Object) mj7Var, (Object) updates_difference, this.b, this.c, (byte) 7));
+                        break;
+                    } else {
+                        if (updates_difference instanceof TLRPC.TL_updates_differenceSlice) {
+                            TLRPC.TL_updates_state tL_updates_state = updates_difference.intermediate_state;
+                            mj7Var.Y0(tL_updates_state.pts, tL_updates_state.date, tL_updates_state.qts, true);
+                        }
+                        uo6 uo6Var = new uo6();
+                        uo6 uo6Var2 = new uo6();
+                        for (int i2 = 0; i2 < updates_difference.users.size(); i2++) {
+                            TLRPC.User user = updates_difference.users.get(i2);
+                            uo6Var.k(user.id, user);
+                        }
+                        for (int i3 = 0; i3 < updates_difference.chats.size(); i3++) {
+                            TLRPC.Chat chat = updates_difference.chats.get(i3);
+                            uo6Var2.k(chat.id, chat);
+                        }
+                        ArrayList arrayList = new ArrayList();
+                        if (!updates_difference.other_updates.isEmpty()) {
+                            while (i < updates_difference.other_updates.size()) {
+                                TLRPC.Update update = updates_difference.other_updates.get(i);
+                                if (update instanceof TL_update.TL_updateMessageID) {
+                                    arrayList.add((TL_update.TL_updateMessageID) update);
+                                    updates_difference.other_updates.remove(i);
+                                } else {
+                                    if (mj7.V1(update) == 2) {
+                                        long S1 = mj7.S1(update);
+                                        int i4 = longSparseIntArray.get(S1);
+                                        if (i4 == 0 && (i4 = mj7Var.getMessagesStorage().O(S1)) != 0) {
+                                            longSparseIntArray.put(S1, i4);
+                                        }
+                                        if (i4 != 0 && mj7.T1(update) <= i4) {
+                                            updates_difference.other_updates.remove(i);
+                                        }
+                                    }
+                                    i++;
+                                }
+                                i--;
+                                i++;
+                            }
+                        }
+                        bm.f3(new bf7(mj7Var, updates_difference, (byte) 15));
+                        mj7Var.getMessagesStorage().a.b(new m25((Object) mj7Var, (Object) updates_difference, (Object) arrayList, (Object) uo6Var, (Object) uo6Var2, (byte) 23));
+                        break;
+                    }
                 } else {
-                    videoEncodingService2.stopSelf();
+                    mj7Var.a2 = false;
+                    mj7Var.getConnectionsManager().setIsUpdating(false);
+                    cg4.b("received: isUpdating = false");
+                    break;
                 }
-            }
-            mediaController.x0();
+                break;
+            default:
+                bm.f3(new soa((rsa) ov7Var, tL_error, this.b, this.c, tLObject, (byte) 0));
+                break;
         }
-        if (z) {
-            rv7.f(yu6Var.c).k(rv7.e2, yu6Var.a, file.toString(), Float.valueOf(f), Long.valueOf(j));
-            return;
-        }
-        if (z3) {
-            c = 1;
-            rv7.f(yu6Var.c).k(rv7.c2, yu6Var.a, file.toString(), Float.valueOf(f), Long.valueOf(j));
-        } else {
-            c = 1;
-        }
-        rv7 f2 = rv7.f(yu6Var.c);
-        int i = rv7.d2;
-        ab7 ab7Var = yu6Var.a;
-        String file2 = file.toString();
-        Long valueOf = Long.valueOf(j2);
-        Long valueOf2 = Long.valueOf(z2 ? file.length() : 0L);
-        Float valueOf3 = Float.valueOf(f);
-        Long valueOf4 = Long.valueOf(j);
-        Object[] objArr = new Object[6];
-        objArr[0] = ab7Var;
-        objArr[c] = file2;
-        objArr[2] = valueOf;
-        objArr[3] = valueOf2;
-        objArr[4] = valueOf3;
-        objArr[5] = valueOf4;
-        f2.k(i, objArr);
     }
 }

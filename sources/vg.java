@@ -7,9 +7,9 @@ import java.io.IOException;
 import java.util.Calendar;
 import java.util.ConcurrentModificationException;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vg implements ky7, vd, my7, mg3, dz4, OnSuccessListener {
+public final /* synthetic */ class vg implements ly7, vd, ny7, mg3, ez4, OnSuccessListener {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ vg(nk nkVar) {
@@ -28,7 +28,7 @@ public final /* synthetic */ class vg implements ky7, vd, my7, mg3, dz4, OnSucce
         throw new IOException(str + obj);
     }
 
-    @Override // ky7
+    @Override // ly7
     public final String c(int i) {
         switch (this.a) {
             case 1:
@@ -89,7 +89,7 @@ public final /* synthetic */ class vg implements ky7, vd, my7, mg3, dz4, OnSucce
                 }
                 break;
             case 9:
-                boolean z = hi6.c0;
+                boolean z = ii6.c0;
                 String format = String.format("%02d", Integer.valueOf((i % 12 != 0 || z) ? i % (z ? 24 : 12) : 12));
                 if (i >= 24) {
                     break;
@@ -103,15 +103,15 @@ public final /* synthetic */ class vg implements ky7, vd, my7, mg3, dz4, OnSucce
     }
 
     @Override // mg3
-    public final void d(a69 a69Var) {
+    public final void d(b69 b69Var) {
         if (Log.isLoggable("FirebaseCrashlytics", 3)) {
             Log.d("FirebaseCrashlytics", "AnalyticsConnector now available.", null);
         }
-        a69Var.get().getClass();
+        b69Var.get().getClass();
         throw new ClassCastException();
     }
 
-    @Override // dz4
+    @Override // ez4
     public final Object n(Object obj) {
         Integer num = (Integer) obj;
         switch (this.a) {
@@ -140,14 +140,14 @@ public final /* synthetic */ class vg implements ky7, vd, my7, mg3, dz4, OnSucce
     @Override // com.google.android.gms.tasks.OnSuccessListener
     public final void onSuccess(Object obj) {
         boolean z = o21.a;
-        bg4.b("sms listener registered");
+        cg4.b("sms listener registered");
     }
 
     public /* synthetic */ vg(byte b) {
         this.a = b;
     }
 
-    @Override // my7
-    public final void k(oy7 oy7Var, int i) {
+    @Override // ny7
+    public final void k(py7 py7Var, int i) {
     }
 }

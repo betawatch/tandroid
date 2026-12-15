@@ -1,14 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class n2 implements Runnable {
     public final u2 a;
-    public final ne6 b;
+    public final oe6 b;
 
-    public n2(u2 u2Var, ne6 ne6Var) {
+    public n2(u2 u2Var, oe6 oe6Var) {
         this.a = u2Var;
-        this.b = ne6Var;
+        this.b = oe6Var;
     }
 
     @Override // java.lang.Runnable

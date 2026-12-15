@@ -1,28 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.beta.R;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class cz5 extends zb6 {
-    public final /* synthetic */ gz5 N;
+public final /* synthetic */ class cz5 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLRPC.User b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ dg9 h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cz5(gz5 gz5Var, Context context, e eVar, vy0 vy0Var, boolean z) {
-        super(context, eVar, vy0Var, false, z);
-        this.N = gz5Var;
+    public /* synthetic */ cz5(dg9 dg9Var, TLRPC.User user, String str, boolean z, boolean z2, boolean z3, byte b) {
+        this.a = b;
+        this.h = dg9Var;
+        this.b = user;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
     }
 
-    @Override // zb6
-    public final void f(SpannableStringBuilder spannableStringBuilder) {
-        lz5 lz5Var = this.N.c;
-        my0 my0Var = lz5Var.c;
-        int i = lz5.d2;
-        e41 Q = new m41(my0Var, lz5Var.H0).Q(R.raw.forward, 36, spannableStringBuilder);
-        Q.s = false;
-        Q.k(true);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        int i;
+        ayb aybVar;
+        byte b = this.a;
+        dg9 dg9Var = this.h;
+        switch (b) {
+            case 0:
+                mz5 mz5Var = ((hz5) dg9Var).c;
+                wtb.b(mz5Var.getContext(), mz5Var.a, -mz5Var.W1, this.b, this.c, this.d, this.e, this.f, mz5Var.H0);
+                break;
+            case 1:
+                ProfileActivity profileActivity = ((z09) dg9Var).f;
+                Activity parentActivity = profileActivity.getParentActivity();
+                i = ((e) profileActivity).currentAccount;
+                long a = profileActivity.a();
+                aybVar = ((e) profileActivity).resourceProvider;
+                wtb.b(parentActivity, i, a, this.b, this.c, this.d, this.e, this.f, aybVar);
+                break;
+            default:
+                rsa rsaVar = ((dra) dg9Var).f;
+                wtb.b(rsaVar.getContext(), rsaVar.y1.getCurrentAccount(), rsaVar.m1, this.b, this.c, this.d, this.e, this.f, rsaVar.I1);
+                break;
+        }
     }
 }

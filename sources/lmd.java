@@ -1,35 +1,60 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class lmd extends c4 {
-    public static final Parcelable.Creator<lmd> CREATOR = new mkd((byte) 18);
-    public final String a;
+public final class lmd extends vmd {
+    public final transient vmd r;
 
-    public lmd(String str) {
-        j7f.h(str);
-        this.a = str;
+    public lmd(vmd vmdVar) {
+        super((byte) 3);
+        this.r = vmdVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof lmd) {
-            return this.a.equals(((lmd) obj).a);
+    @Override // vmd, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        vmd vmdVar = this.r;
+        jkf.a(i, vmdVar.size());
+        return vmdVar.get((vmdVar.size() - 1) - i);
+    }
+
+    @Override // vmd, java.util.List
+    public final int indexOf(Object obj) {
+        int lastIndexOf = this.r.lastIndexOf(obj);
+        if (lastIndexOf >= 0) {
+            return (r1.size() - 1) - lastIndexOf;
         }
-        return false;
+        return -1;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    @Override // vmd, java.util.List
+    public final int lastIndexOf(Object obj) {
+        int indexOf = this.r.indexOf(obj);
+        if (indexOf >= 0) {
+            return (r1.size() - 1) - indexOf;
+        }
+        return -1;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.l(parcel, 1, this.a);
-        m9f.s(parcel, r);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.size();
+    }
+
+    @Override // vmd
+    public final vmd y() {
+        return this.r;
+    }
+
+    @Override // vmd, java.util.List
+    /* renamed from: z */
+    public final vmd subList(int i, int i2) {
+        vmd vmdVar = this.r;
+        jkf.b(i, i2, vmdVar.size());
+        return vmdVar.subList(vmdVar.size() - i2, vmdVar.size() - i).y();
     }
 }

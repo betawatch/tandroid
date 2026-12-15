@@ -2,7 +2,7 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class ks0 extends os0 {
     public final /* synthetic */ ps0 w;
@@ -13,17 +13,17 @@ public final class ks0 extends os0 {
         this.w = ps0Var;
     }
 
-    @Override // os0, ig9
+    @Override // os0, jg9
     public final void f() {
         super.f();
         ps0 ps0Var = this.w;
         if (ps0Var.r.getVisibility() == 0) {
             ps0Var.x.f();
         }
-        wcb wcbVar = ps0Var.E;
-        if (wcbVar != null) {
-            ofb ofbVar = this.e;
-            wcbVar.e(ofbVar != null && ofbVar.C, true);
+        xcb xcbVar = ps0Var.E;
+        if (xcbVar != null) {
+            pfb pfbVar = this.e;
+            xcbVar.e(pfbVar != null && pfbVar.C, true);
         }
     }
 }

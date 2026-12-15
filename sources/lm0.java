@@ -11,7 +11,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class lm0 extends ViewOutlineProvider {
     public final /* synthetic */ byte a;
@@ -32,9 +32,9 @@ public final class lm0 extends ViewOutlineProvider {
                 ((rm0) obj).getOutline(outline);
                 break;
             case 1:
-                m7a m7aVar = (m7a) obj;
-                zs0 zs0Var = (zs0) m7aVar.c;
-                RectF rectF = (RectF) m7aVar.b;
+                n7a n7aVar = (n7a) obj;
+                zs0 zs0Var = (zs0) n7aVar.c;
+                RectF rectF = (RectF) n7aVar.b;
                 f73 f73Var = zs0.F;
                 zs0Var.j0(rectF);
                 eq eqVar = zs0Var.s;
@@ -77,7 +77,7 @@ public final class lm0 extends ViewOutlineProvider {
                 boolean z = chatAttachAlertPhotoLayout.p0;
                 if (z) {
                     RectF rectF2 = bm.P;
-                    rectF2.set(io4.z(1.0f, chatAttachAlertPhotoLayout.q0, 0.0f, chatAttachAlertPhotoLayout.S1), Math.max(chatAttachAlertPhotoLayout.P1, chatAttachAlertPhotoLayout.w0(view)), chatAttachAlertPhotoLayout.R1, Math.min(chatAttachAlertPhotoLayout.Q1, chatAttachAlertPhotoLayout.v0(view)));
+                    rectF2.set(jo4.z(1.0f, chatAttachAlertPhotoLayout.q0, 0.0f, chatAttachAlertPhotoLayout.S1), Math.max(chatAttachAlertPhotoLayout.P1, chatAttachAlertPhotoLayout.w0(view)), chatAttachAlertPhotoLayout.R1, Math.min(chatAttachAlertPhotoLayout.Q1, chatAttachAlertPhotoLayout.v0(view)));
                     outline.setRect((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, Math.min(min, (int) rectF2.bottom));
                     break;
                 } else if (!z && !chatAttachAlertPhotoLayout.n0) {
@@ -100,7 +100,7 @@ public final class lm0 extends ViewOutlineProvider {
                 }
                 break;
             case 6:
-                outline.setRoundRect(0, ((wb7) obj).U + 1, view.getMeasuredWidth(), view.getMeasuredHeight(), bm.M(8.0f));
+                outline.setRoundRect(0, ((xb7) obj).U + 1, view.getMeasuredWidth(), view.getMeasuredHeight(), bm.M(8.0f));
                 break;
             case 7:
                 int M3 = bm.M(12.0f);
@@ -108,32 +108,32 @@ public final class lm0 extends ViewOutlineProvider {
                 outline.setRoundRect(M3, bm.M(12.0f) + aVar.getBottom(), view.getWidth() - bm.M(12.0f), bm.M(16.0f) + view.getMeasuredHeight(), bm.M(16.0f));
                 break;
             case 8:
-                euc eucVar = (euc) obj;
-                float f2 = eucVar.R;
+                guc gucVar = (guc) obj;
+                float f2 = gucVar.R;
                 if (f2 >= 0.0f) {
                     if (f2 < 1.0f) {
                         outline.setRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
                         break;
                     } else {
-                        outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), eucVar.R);
+                        outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), gucVar.R);
                         break;
                     }
-                } else if (eucVar.N) {
-                    outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), eucVar.N ? bm.M(4.0f) : 0.0f);
+                } else if (gucVar.N) {
+                    outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), gucVar.N ? bm.M(4.0f) : 0.0f);
                     break;
                 } else {
                     outline.setRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
                     break;
                 }
             default:
-                qwc qwcVar = (qwc) obj;
-                float f3 = qwcVar.b;
-                float f4 = qwcVar.P;
+                twc twcVar = (twc) obj;
+                float f3 = twcVar.b;
+                float f4 = twcVar.P;
                 if (f3 < 1.0f) {
-                    outline.setRect((int) f4, (int) qwcVar.O, (int) (view.getMeasuredWidth() - qwcVar.P), (int) (view.getMeasuredHeight() - qwcVar.O));
+                    outline.setRect((int) f4, (int) twcVar.O, (int) (view.getMeasuredWidth() - twcVar.P), (int) (view.getMeasuredHeight() - twcVar.O));
                     break;
                 } else {
-                    outline.setRoundRect((int) f4, (int) qwcVar.O, (int) (view.getMeasuredWidth() - qwcVar.P), (int) (view.getMeasuredHeight() - qwcVar.O), qwcVar.b);
+                    outline.setRoundRect((int) f4, (int) twcVar.O, (int) (view.getMeasuredWidth() - twcVar.P), (int) (view.getMeasuredHeight() - twcVar.O), twcVar.b);
                     break;
                 }
         }

@@ -1,16 +1,82 @@
 // default package
 
-import org.webrtc.RendererCommon;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.transition.TransitionSet;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class lvc implements RendererCommon.RendererEvents {
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        bm.f3(new gxa((byte) 14));
+public final class lvc extends LinearLayout {
+    public HashMap a;
+    public ArrayList b;
+    public ArrayList c;
+    public TransitionSet d;
+    public boolean e;
+    public boolean f;
+    public Runnable h;
+    public utc n;
+    public TextPaint r;
+
+    public final void a(int i, String str, String str2) {
+        HashMap hashMap = this.a;
+        if (hashMap.get(str2) != null) {
+            return;
+        }
+        kvc kvcVar = new kvc(getContext(), this.n, i);
+        kvcVar.a = str2;
+        int M = bm.q.x - bm.M(120.0f);
+        TextView textView = kvcVar.c;
+        StaticLayout c = lab.c(str, textView.getPaint(), M, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, M, 10, true);
+        if (c != null) {
+            M = 0;
+            for (int i2 = 0; i2 < c.getLineCount(); i2++) {
+                M = (int) Math.max(M, Math.ceil(c.getLineWidth(i2)));
+            }
+        }
+        textView.setMaxWidth(M);
+        textView.setText(str);
+        kvcVar.b.setImageResource(i);
+        hashMap.put(str2, kvcVar);
+        if (this.e) {
+            this.b.add(kvcVar);
+        } else {
+            this.f = true;
+            addView(kvcVar, j3f.t(-2, -2, 1, 4, 0, 0, 4));
+        }
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
+    public final CharSequence b(String str) {
+        return str == null ? "" : TextUtils.ellipsize(str, this.r, bm.M(300.0f), TextUtils.TruncateAt.END);
+    }
+
+    public final void c(String str) {
+        kvc kvcVar = (kvc) this.a.remove(str);
+        this.n.m.remove(kvcVar);
+        if (kvcVar != null) {
+            if (!this.e) {
+                this.f = true;
+                removeView(kvcVar);
+            } else {
+                if (this.b.remove(kvcVar)) {
+                    return;
+                }
+                this.c.add(kvcVar);
+            }
+        }
+    }
+
+    public int getChildsHight() {
+        int childCount = getChildCount();
+        return qs9.x(32.0f, childCount, childCount > 0 ? bm.M(16.0f) : 0);
+    }
+
+    public void setOnViewsUpdated(Runnable runnable) {
+        this.h = runnable;
     }
 }

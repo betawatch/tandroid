@@ -2,55 +2,37 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class oea implements Runnable {
-    public final /* synthetic */ pd7 E;
-    public final /* synthetic */ er8 F;
-    public final /* synthetic */ ArrayList G;
-    public final /* synthetic */ ArrayList H;
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ k5 c;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rga b;
+    public final /* synthetic */ long c;
     public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ ab7 f;
-    public final /* synthetic */ ab7 h;
-    public final /* synthetic */ vv1 n;
-    public final /* synthetic */ boolean r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ aea w;
-    public final /* synthetic */ long x;
-    public final /* synthetic */ long y;
 
-    public /* synthetic */ oea(ArrayList arrayList, ArrayList arrayList2, k5 k5Var, ArrayList arrayList3, long j, ab7 ab7Var, ab7 ab7Var2, vv1 vv1Var, boolean z, int i, aea aeaVar, long j2, long j3, pd7 pd7Var, er8 er8Var, ArrayList arrayList4, ArrayList arrayList5) {
-        this.a = arrayList;
-        this.b = arrayList2;
-        this.c = k5Var;
-        this.d = arrayList3;
-        this.e = j;
-        this.f = ab7Var;
-        this.h = ab7Var2;
-        this.n = vv1Var;
-        this.r = z;
-        this.s = i;
-        this.w = aeaVar;
-        this.x = j2;
-        this.y = j3;
-        this.E = pd7Var;
-        this.F = er8Var;
-        this.G = arrayList4;
-        this.H = arrayList5;
+    public /* synthetic */ oea(rga rgaVar, long j, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = rgaVar;
+        this.c = j;
+        this.d = arrayList;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        ArrayList arrayList = this.a;
-        boolean isEmpty = arrayList.isEmpty();
-        ArrayList arrayList2 = this.b;
-        if (isEmpty && arrayList2.isEmpty()) {
-            return;
+        byte b = this.a;
+        ArrayList arrayList = this.d;
+        long j = this.c;
+        rga rgaVar = this.b;
+        switch (b) {
+            case 0:
+                rgaVar.getMessagesController().t3(arrayList, j);
+                break;
+            case 1:
+                rgaVar.getMessagesController().t3(arrayList, j);
+                break;
+            default:
+                rgaVar.getMessagesController().t3(arrayList, j);
+                break;
         }
-        qga.U(this.s, this.e, 0L, this.x, this.y, this.c, this.n, null, this.f, this.h, null, this.E, this.F, this.w, null, null, arrayList, this.d, arrayList2, null, this.G, this.H, null, this.r, false);
     }
 }

@@ -1,46 +1,166 @@
 // default package
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import android.os.Bundle;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class gmd extends y55 {
-    public final Context F;
+public abstract class gmd extends ved {
+    public final /* synthetic */ byte b;
 
-    public gmd(gh4 gh4Var, f65 f65Var, g65 g65Var, Context context, Looper looper) {
-        super(45, gh4Var, f65Var, g65Var, context, looper);
-        this.F = context;
-    }
-
-    @Override // rh0
-    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gmd(byte b) {
+        super("com.google.android.gms.cast.internal.IBundleCallback", (byte) 4);
+        this.b = b;
+        switch (b) {
+            case 1:
+                super("com.google.android.gms.cast.internal.ICastDeviceControllerListener", (byte) 4);
+                break;
+            default:
+                break;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
-        return queryLocalInterface instanceof xre ? (xre) queryLocalInterface : new xre(iBinder);
     }
 
-    @Override // rh0
-    public final int i() {
-        return 12200000;
+    public abstract void T(vs vsVar, String str, String str2, boolean z);
+
+    public abstract void U(Bundle bundle);
+
+    public abstract void V(int i);
+
+    public abstract void W(int i);
+
+    public abstract void X(int i);
+
+    public abstract void Y(vkd vkdVar);
+
+    public abstract void Z(int i);
+
+    public void a0(String str, byte[] bArr) {
+        uud.H.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
     }
 
-    @Override // rh0
-    public final String l() {
-        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
-    }
+    public abstract void c0(hld hldVar);
 
-    @Override // rh0
-    public final String n() {
-        return "com.google.android.gms.safetynet.service.START";
-    }
-
-    @Override // rh0
-    public final boolean x() {
+    @Override // ved
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        switch (this.b) {
+            case 0:
+                if (i == 1) {
+                    Bundle bundle = (Bundle) cwd.a(parcel, Bundle.CREATOR);
+                    cwd.b(parcel);
+                    U(bundle);
+                    break;
+                }
+                break;
+            default:
+                switch (i) {
+                    case 1:
+                        int readInt = parcel.readInt();
+                        cwd.b(parcel);
+                        d0(readInt);
+                        break;
+                    case 2:
+                        vs vsVar = (vs) cwd.a(parcel, vs.CREATOR);
+                        String readString = parcel.readString();
+                        String readString2 = parcel.readString();
+                        boolean z = parcel.readInt() != 0;
+                        cwd.b(parcel);
+                        T(vsVar, readString, readString2, z);
+                        break;
+                    case 3:
+                        int readInt2 = parcel.readInt();
+                        cwd.b(parcel);
+                        V(readInt2);
+                        break;
+                    case 4:
+                        parcel.readString();
+                        parcel.readDouble();
+                        int i2 = cwd.a;
+                        parcel.readInt();
+                        cwd.b(parcel);
+                        g0();
+                        break;
+                    case 5:
+                        String readString3 = parcel.readString();
+                        String readString4 = parcel.readString();
+                        cwd.b(parcel);
+                        i0(readString3, readString4);
+                        break;
+                    case 6:
+                        String readString5 = parcel.readString();
+                        byte[] createByteArray = parcel.createByteArray();
+                        cwd.b(parcel);
+                        a0(readString5, createByteArray);
+                        break;
+                    case 7:
+                        int readInt3 = parcel.readInt();
+                        cwd.b(parcel);
+                        X(readInt3);
+                        break;
+                    case 8:
+                        int readInt4 = parcel.readInt();
+                        cwd.b(parcel);
+                        Z(readInt4);
+                        break;
+                    case 9:
+                        int readInt5 = parcel.readInt();
+                        cwd.b(parcel);
+                        W(readInt5);
+                        break;
+                    case 10:
+                        parcel.readString();
+                        long readLong = parcel.readLong();
+                        int readInt6 = parcel.readInt();
+                        cwd.b(parcel);
+                        f0(readInt6, readLong);
+                        break;
+                    case 11:
+                        parcel.readString();
+                        long readLong2 = parcel.readLong();
+                        cwd.b(parcel);
+                        e0(readLong2);
+                        break;
+                    case 12:
+                        vkd vkdVar = (vkd) cwd.a(parcel, vkd.CREATOR);
+                        cwd.b(parcel);
+                        Y(vkdVar);
+                        break;
+                    case 13:
+                        hld hldVar = (hld) cwd.a(parcel, hld.CREATOR);
+                        cwd.b(parcel);
+                        c0(hldVar);
+                        break;
+                    case 14:
+                        int readInt7 = parcel.readInt();
+                        cwd.b(parcel);
+                        b0(readInt7);
+                        break;
+                    case 15:
+                        int readInt8 = parcel.readInt();
+                        cwd.b(parcel);
+                        h0(readInt8);
+                        break;
+                }
+                break;
+        }
         return true;
+    }
+
+    public abstract void d0(int i);
+
+    public abstract void e0(long j);
+
+    public abstract void f0(int i, long j);
+
+    public void g0() {
+        uud.H.b("Deprecated callback: \"onStatusReceived\"", new Object[0]);
+    }
+
+    public abstract void i0(String str, String str2);
+
+    public void b0(int i) {
+    }
+
+    public void h0(int i) {
     }
 }

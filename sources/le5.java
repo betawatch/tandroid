@@ -1,31 +1,43 @@
 // default package
 
-import android.view.TextureView;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class le5 implements um8 {
-    public final /* synthetic */ uf5 a;
+public final class le5 extends ym8 {
+    public final /* synthetic */ vf5 T;
 
-    public le5(uf5 uf5Var) {
-        this.a = uf5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public le5(vf5 vf5Var, ViewGroup viewGroup, ViewGroup viewGroup2) {
+        super(viewGroup, viewGroup2);
+        this.T = vf5Var;
     }
 
-    @Override // um8
-    public final void h(ab7 ab7Var) {
-        uf5 uf5Var = this.a;
-        uf5Var.F1.O0(true);
-        uf5Var.R3.f.r0(bm.M(13.0f), bm.M(13.0f), 0, 0);
-        uf5Var.b.invalidate();
+    @Override // ym8
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        vf5 vf5Var = this.T;
+        td5 td5Var = vf5Var.h1;
+        vd5 vd5Var = vf5Var.o4;
+        if (f > 0.0f) {
+            float x = vf5Var.b.getX() + vd5Var.getX();
+            float y = vf5Var.b.getY() + vd5Var.getY();
+            RectF rectF = bm.P;
+            rectF.set(x, y, td5Var.getMeasuredWidth() + x, td5Var.getMeasuredHeight() + y);
+            canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
+            canvas.translate(x, y);
+            vd5Var.draw(canvas);
+            canvas.restore();
+        }
     }
 
-    @Override // um8
-    public final TextureView m0() {
-        return null;
-    }
-
-    @Override // um8
-    public final void w0(ab7 ab7Var) {
-        this.a.b.invalidate();
+    @Override // ym8
+    public final void f() {
+        td5 td5Var = this.T.h1;
+        super.f();
+        for (int i = 0; i < td5Var.getChildCount(); i++) {
+            td5Var.getChildAt(i).invalidate();
+        }
     }
 }

@@ -1,19 +1,43 @@
 // default package
 
-import com.google.android.gms.common.api.Scope;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class did {
-    public static final ay5 a;
-    public static final ap b;
+public final class did extends bi9 {
+    public final Context a;
+    public final /* synthetic */ e65 b;
 
-    static {
-        yo yoVar = new yo();
-        ay5 ay5Var = new ay5((byte) 2);
-        a = ay5Var;
-        new Scope(1, "profile");
-        new Scope(1, "email");
-        b = new ap("SignIn.API", ay5Var, yoVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public did(e65 e65Var, Context context) {
+        super(Looper.myLooper() == null ? Looper.getMainLooper() : Looper.myLooper(), (byte) 1);
+        this.b = e65Var;
+        this.a = context.getApplicationContext();
+    }
+
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        int i = message.what;
+        if (i != 1) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
+            sb.append("Don't know how to handle this message: ");
+            sb.append(i);
+            Log.w("GoogleApiAvailability", sb.toString());
+            return;
+        }
+        int i2 = f65.a;
+        e65 e65Var = this.b;
+        Context context = this.a;
+        int c = e65Var.c(context, i2);
+        int i3 = y65.e;
+        if (c == 1 || c == 2 || c == 3 || c == 9) {
+            Intent a = e65Var.a(c, context, "n");
+            e65Var.g(context, c, a == null ? null : PendingIntent.getActivity(context, 0, a, 201326592));
+        }
     }
 }

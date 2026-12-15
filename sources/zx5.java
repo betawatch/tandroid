@@ -1,36 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class zx5 extends gs5 {
-    public final String b;
-    public final String c;
-    public final String d;
+public abstract class zx5 {
+    public static final Charset a;
+    public static final byte[] b;
 
-    public zx5(String str, String str2, String str3) {
-        super("----");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    static {
+        Charset.forName("US-ASCII");
+        a = Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        try {
+            new fn2(bArr, 0, 0, false).e(0);
+        } catch (my5 e) {
+            throw new IllegalArgumentException(e);
         }
-        if (obj == null || zx5.class != obj.getClass()) {
-            return false;
+    }
+
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
         }
-        zx5 zx5Var = (zx5) obj;
-        return this.c.equals(zx5Var.c) && this.b.equals(zx5Var.b) && this.d.equals(zx5Var.d);
+        zad.f(str);
     }
 
-    public final int hashCode() {
-        return this.d.hashCode() + zu2.h(zu2.h(527, 31, this.b), 31, this.c);
-    }
-
-    @Override // gs5
-    public final String toString() {
-        return this.a + ": domain=" + this.b + ", description=" + this.c;
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

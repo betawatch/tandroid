@@ -6,7 +6,7 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class jt2 extends Drawable {
     public final Drawable a;
@@ -16,7 +16,7 @@ public final class jt2 extends Drawable {
     public final ArrayList c = new ArrayList();
     public boolean f = false;
     public final gn g = new gn(new pe2(this, 14), 420, f73.h);
-    public int h = rv7.d4;
+    public int h = sv7.d4;
 
     public jt2(Drawable drawable, Drawable drawable2) {
         this.a = drawable;

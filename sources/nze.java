@@ -1,18 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class nze implements fz7 {
-    public static final nze a = new nze();
+public final class nze extends vhe {
+    private static final nze zzb;
 
     static {
-        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)), 3)));
+        nze nzeVar = new nze();
+        zzb = nzeVar;
+        vhe.k(nze.class, nzeVar);
     }
 
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static nze n() {
+        return zzb;
+    }
+
+    @Override // vhe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new nqe(zzb, "\u0004\u0000", null);
+        }
+        if (i2 == 3) {
+            return new nze();
+        }
+        if (i2 == 4) {
+            return new x4e(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
         }
         throw null;
     }

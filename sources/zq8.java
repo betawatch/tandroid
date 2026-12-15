@@ -1,71 +1,31 @@
 // default package
 
-import android.os.Bundle;
 import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class zq8 implements View.OnClickListener {
-    public final /* synthetic */ lc7 a;
-    public final /* synthetic */ gw1 b;
-    public final /* synthetic */ dg9 c;
-    public final /* synthetic */ LinearLayout d;
-    public final /* synthetic */ s06 e;
-    public final /* synthetic */ s06 f;
-    public final /* synthetic */ dr8 h;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t06 b;
 
-    public zq8(dr8 dr8Var, lc7 lc7Var, gw1 gw1Var, dg9 dg9Var, LinearLayout linearLayout, s06 s06Var, s06 s06Var2) {
-        this.h = dr8Var;
-        this.a = lc7Var;
-        this.b = gw1Var;
-        this.c = dg9Var;
-        this.d = linearLayout;
-        this.e = s06Var;
-        this.f = s06Var2;
+    public /* synthetic */ zq8(t06 t06Var, byte b) {
+        this.a = b;
+        this.b = t06Var;
     }
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
-        lc7 lc7Var = this.a;
-        ArrayList arrayList = lc7Var.b;
-        ArrayList arrayList2 = lc7Var.c;
-        if (arrayList2.isEmpty()) {
-            return;
+        byte b = this.a;
+        t06 t06Var = this.b;
+        switch (b) {
+            case 0:
+                e41.e();
+                t06Var.s();
+                break;
+            default:
+                e41.e();
+                t06Var.s();
+                break;
         }
-        int size = arrayList2.size();
-        dr8 dr8Var = this.h;
-        gw1 gw1Var = this.b;
-        if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-            TLObject tLObject = (TLObject) arrayList2.get(0);
-            if (tLObject == null) {
-                return;
-            }
-            Bundle bundle = new Bundle();
-            if (tLObject instanceof TLRPC.User) {
-                bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
-            } else if (tLObject instanceof TLRPC.Chat) {
-                bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
-            }
-            gw1Var.presentFragment(new ProfileActivity(bundle, null));
-            dr8Var.b(false);
-            return;
-        }
-        if (goa.Y0 > 0 && gw1Var.m1.getKeyboardHeight() < bm.M(20.0f)) {
-            e41 t = new m41(x21.a(dr8Var.getContext()), dr8Var.b).t(bm.V2(hi6.M0(2131748206, null)), null);
-            gw1Var.C1 = t;
-            t.j = 4000;
-            t.j();
-            goa.O(goa.Y0 - 1);
-        }
-        dg9 dg9Var = this.c;
-        dg9Var.requestLayout();
-        this.d.requestLayout();
-        dg9Var.getAdapter().f();
-        this.e.N(this.f);
     }
 }

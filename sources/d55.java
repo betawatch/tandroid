@@ -1,9 +1,30 @@
 // default package
 
-import android.graphics.Canvas;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public interface d55 {
-    void J(float f, float f2, float f3, float f4, Canvas canvas);
+public final class d55 {
+    public final boolean a;
+    public final boolean b;
+
+    public d55(boolean z, boolean z2) {
+        this.a = z;
+        this.b = z2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof d55)) {
+            return false;
+        }
+        d55 d55Var = (d55) obj;
+        return this.a == d55Var.a && this.b == d55Var.b;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b));
+    }
 }

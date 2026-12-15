@@ -1,26 +1,22 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class acb extends BasePendingResult {
-    public final /* synthetic */ byte o;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ acb(nhd nhdVar, byte b) {
-        super(nhdVar);
-        this.o = b;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public abstract class acb extends Drawable {
+    public final void a() {
+        tj2 d = tj2.d();
+        tj2.c();
+        d.d.add(this);
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* synthetic */ dn9 d(Status status) {
-        switch (this.o) {
-            case 0:
-                return status;
-            default:
-                return new psd(status, (byte) 0);
-        }
+    public abstract void c(boolean z);
+
+    public abstract void d();
+
+    public abstract void e();
+
+    public void b(int i) {
     }
 }

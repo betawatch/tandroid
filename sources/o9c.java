@@ -1,67 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.content.Context;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class o9c extends ve3 {
-    public Runnable F;
-    public int G;
-    public final /* synthetic */ z9c H;
+public final class o9c extends z9c {
+    public final /* synthetic */ bac q3;
 
-    public o9c(z9c z9cVar) {
-        this.H = z9cVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o9c(bac bacVar, Context context) {
+        super(bacVar, context);
+        this.q3 = bacVar;
     }
 
-    @Override // ve3
-    public final void F() {
-        if (this.G == -1) {
-            this.G = this.H.getNotificationCenter().p(null, this.G, false);
-            Runnable runnable = this.F;
-            if (runnable != null) {
-                bm.r(runnable);
-                this.F = null;
-            }
-        }
+    @Override // eg9
+    public final boolean Y0() {
+        ArrayList arrayList = this.q3.b;
+        return (getAdapter() == null || this.W1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((u9c) arrayList.get(0)).c == null || ((u9c) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) ? false : true;
     }
 
-    @Override // ve3
-    public final void N() {
-        Runnable runnable = this.F;
-        if (runnable != null) {
-            bm.r(runnable);
-            this.F = null;
-        }
-        n9c n9cVar = new n9c(this, (byte) 0);
-        this.F = n9cVar;
-        bm.f3(n9cVar);
-    }
-
-    @Override // ve3, ng9
-    public final void g() {
-        super.g();
-        Runnable runnable = this.F;
-        if (runnable != null) {
-            bm.r(runnable);
-        }
-        n9c n9cVar = new n9c(this, (byte) 1);
-        this.F = n9cVar;
-        bm.f3(n9cVar);
-    }
-
-    @Override // ve3
-    public final void z(eh9 eh9Var) {
-        z9c z9cVar = this.H;
-        w9c w9cVar = z9cVar.d1;
-        if (w9cVar == eh9Var.a) {
-            w9cVar.setTranslationX(0.0f);
-            f9c f9cVar = z9cVar.P;
-            if (f9cVar != null) {
-                f9cVar.G.clear();
-            }
-            w9c w9cVar2 = z9cVar.d1;
-            if (ct8.B(w9cVar2)) {
-                w9cVar2.setTopicIcon(w9cVar2.c5);
-            }
-            z9cVar.d1 = null;
-        }
+    @Override // eg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.q3.A0();
     }
 }

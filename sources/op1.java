@@ -4,9 +4,9 @@ import android.text.style.URLSpan;
 import android.view.View;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class op1 implements ymc {
+public final /* synthetic */ class op1 implements anc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -17,7 +17,7 @@ public final /* synthetic */ class op1 implements ymc {
         this.c = obj2;
     }
 
-    @Override // ymc
+    @Override // anc
     public final Object a(Object obj) {
         byte b = this.a;
         Object obj2 = this.c;
@@ -29,23 +29,23 @@ public final /* synthetic */ class op1 implements ymc {
                 gw1Var.l6((URLSpan) obj, false, gw1Var.v5, view instanceof yd2 ? (yd2) view : null);
                 return Boolean.TRUE;
             case 1:
-                return wp8.d((View) obj, (String) obj3, (String) obj2, null, null);
+                return xp8.d((View) obj, (String) obj3, (String) obj2, null, null);
             default:
                 TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
-                ((xmc) obj2).a(starGift);
-                q3b q3bVar = ((s4b) obj3).W1.N;
-                for (o3b o3bVar : q3bVar.n) {
-                    if (o3bVar != null) {
-                        TL_stars.StarGift starGift2 = o3bVar.r;
+                ((zmc) obj2).a(starGift);
+                r3b r3bVar = ((t4b) obj3).W1.N;
+                for (p3b p3bVar : r3bVar.n) {
+                    if (p3bVar != null) {
+                        TL_stars.StarGift starGift2 = p3bVar.r;
                         if (starGift2 == null) {
                             starGift2 = null;
                         }
                         if (starGift2 == starGift) {
-                            o3bVar.c(true);
+                            p3bVar.c(true);
                         }
                     }
                 }
-                return new to9(q3bVar, starGift, (byte) 14);
+                return new uo9(r3bVar, starGift, (byte) 14);
         }
     }
 }

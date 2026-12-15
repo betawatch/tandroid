@@ -1,26 +1,36 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class xv5 extends zu5 {
+    public final /* synthetic */ iv5 c;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class xv5 {
-    public long a;
-    public float b;
-    public float c;
-    public boolean d;
-    public float e;
-    public final RectF f = new RectF();
-    public int g;
-    public final Paint h;
-    public final int i;
+    public xv5(iv5 iv5Var) {
+        this.c = iv5Var;
+    }
 
-    public xv5(int i) {
-        this.i = i;
-        Paint paint = new Paint(1);
-        this.h = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    @Override // java.util.List
+    public final Object get(int i) {
+        iv5 iv5Var = this.c;
+        switch (iv5Var.d) {
+            case 0:
+                dz7 dz7Var = ((pi9) iv5Var.e).e;
+                m7f.j(i, dz7Var.c);
+                return new cz7(dz7Var, i);
+            default:
+                dz7 dz7Var2 = ((pi9) iv5Var.e).e;
+                m7f.j(i, dz7Var2.c);
+                return dz7Var2.a[i];
+        }
+    }
+
+    @Override // tu5
+    public final boolean m() {
+        return this.c.m();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c.size();
     }
 }

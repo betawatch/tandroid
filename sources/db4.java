@@ -1,13 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public interface db4 {
-    public static final yhf v = new yhf((byte) 19);
+public interface db4 extends u93 {
+    void b(int i, int i2, byte[] bArr);
 
-    void C();
+    boolean d(byte[] bArr, int i, int i2, boolean z);
 
-    dcc m0(int i, int i2);
+    boolean f(byte[] bArr, int i, int i2, boolean z);
 
-    void w0(x7a x7aVar);
+    long g();
+
+    long getLength();
+
+    long getPosition();
+
+    void h(int i);
+
+    void i();
+
+    void o(int i);
+
+    void readFully(byte[] bArr, int i, int i2);
 }

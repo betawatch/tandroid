@@ -1,23 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class it6 {
-    public static final it6 i = new it6(-9223372036854775807L, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, 0);
-    public final long a;
-    public final long b;
-    public final long c;
-    public long e;
-    public int f;
-    public boolean g;
-    public final ir d = new ir();
-    public long h = -9223372036854775807L;
+public final class it6 extends Exception {
+    public final String a;
+    public final boolean b;
+    public final gt6 c;
+    public final String d;
 
-    public it6(long j, long j2, long j3, long j4, int i2) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.e = j4;
-        this.f = i2;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public it6(is4 is4Var, mt6 mt6Var, boolean z, int i) {
+        this(r3, mt6Var, r5, z, null, r10.toString());
+        String str = "Decoder init failed: [" + i + "], " + is4Var;
+        String str2 = is4Var.t;
+        StringBuilder m = o40.m("androidx.media3.exoplayer.mediacodec.MediaCodecRenderer_", i < 0 ? "neg_" : "");
+        m.append(Math.abs(i));
+    }
+
+    public it6(String str, Throwable th, String str2, boolean z, gt6 gt6Var, String str3) {
+        super(str, th);
+        this.a = str2;
+        this.b = z;
+        this.c = gt6Var;
+        this.d = str3;
     }
 }

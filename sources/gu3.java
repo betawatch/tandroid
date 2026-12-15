@@ -3,38 +3,32 @@
 import android.os.Parcel;
 import android.os.Parcelable;
 import j$.util.Objects;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.UUID;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class gu3 implements Comparator, Parcelable {
-    public static final Parcelable.Creator<gu3> CREATOR = new p41(15);
-    public final fu3[] a;
-    public int b;
+public final class gu3 implements Parcelable {
+    public static final Parcelable.Creator<gu3> CREATOR = new p41((byte) 16);
+    public int a;
+    public final UUID b;
     public final String c;
-    public final int d;
+    public final String d;
+    public final byte[] e;
 
     public gu3(Parcel parcel) {
+        this.b = new UUID(parcel.readLong(), parcel.readLong());
         this.c = parcel.readString();
-        fu3[] fu3VarArr = (fu3[]) parcel.createTypedArray(fu3.CREATOR);
-        String str = nmc.a;
-        this.a = fu3VarArr;
-        this.d = fu3VarArr.length;
+        String readString = parcel.readString();
+        String str = pmc.a;
+        this.d = readString;
+        this.e = parcel.createByteArray();
     }
 
-    public final gu3 a(String str) {
-        return Objects.equals(this.c, str) ? this : new gu3(str, false, this.a);
-    }
-
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        fu3 fu3Var = (fu3) obj;
-        fu3 fu3Var2 = (fu3) obj2;
-        UUID uuid = a71.b;
-        return uuid.equals(fu3Var.b) ? uuid.equals(fu3Var2.b) ? 0 : 1 : fu3Var.b.compareTo(fu3Var2.b);
+    public final boolean a(UUID uuid) {
+        UUID uuid2 = a71.b;
+        UUID uuid3 = this.b;
+        return uuid2.equals(uuid3) || uuid.equals(uuid3);
     }
 
     @Override // android.os.Parcelable
@@ -42,46 +36,45 @@ public final class gu3 implements Comparator, Parcelable {
         return 0;
     }
 
-    @Override // java.util.Comparator
     public final boolean equals(Object obj) {
-        if (this == obj) {
+        if (!(obj instanceof gu3)) {
+            return false;
+        }
+        if (obj == this) {
             return true;
         }
-        if (obj != null && gu3.class == obj.getClass()) {
-            gu3 gu3Var = (gu3) obj;
-            if (Objects.equals(this.c, gu3Var.c) && Arrays.equals(this.a, gu3Var.a)) {
-                return true;
-            }
-        }
-        return false;
+        gu3 gu3Var = (gu3) obj;
+        return Objects.equals(this.c, gu3Var.c) && Objects.equals(this.d, gu3Var.d) && Objects.equals(this.b, gu3Var.b) && Arrays.equals(this.e, gu3Var.e);
     }
 
     public final int hashCode() {
-        int i = this.b;
+        int i = this.a;
         if (i != 0) {
             return i;
         }
+        int hashCode = this.b.hashCode() * 31;
         String str = this.c;
-        int hashCode = ((str == null ? 0 : str.hashCode()) * 31) + Arrays.hashCode(this.a);
-        this.b = hashCode;
-        return hashCode;
+        int hashCode2 = Arrays.hashCode(this.e) + zu2.h((hashCode + (str == null ? 0 : str.hashCode())) * 31, 31, this.d);
+        this.a = hashCode2;
+        return hashCode2;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
+        UUID uuid = this.b;
+        parcel.writeLong(uuid.getMostSignificantBits());
+        parcel.writeLong(uuid.getLeastSignificantBits());
         parcel.writeString(this.c);
-        parcel.writeTypedArray(this.a, 0);
+        parcel.writeString(this.d);
+        parcel.writeByteArray(this.e);
     }
 
-    public gu3(String str, boolean z, fu3... fu3VarArr) {
+    public gu3(UUID uuid, String str, String str2, byte[] bArr) {
+        uuid.getClass();
+        this.b = uuid;
         this.c = str;
-        fu3VarArr = z ? (fu3[]) fu3VarArr.clone() : fu3VarArr;
-        this.a = fu3VarArr;
-        this.d = fu3VarArr.length;
-        Arrays.sort(fu3VarArr, this);
-    }
-
-    public gu3(String str, ArrayList arrayList) {
-        this(str, false, (fu3[]) arrayList.toArray(new fu3[0]));
+        str2.getClass();
+        this.d = um7.n(str2);
+        this.e = bArr;
     }
 }

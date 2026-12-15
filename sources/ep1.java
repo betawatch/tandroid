@@ -2,9 +2,9 @@
 
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ep1 implements xmc {
+public final /* synthetic */ class ep1 implements zmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ long b;
     public final /* synthetic */ long c;
@@ -19,7 +19,7 @@ public final /* synthetic */ class ep1 implements xmc {
         this.d = l;
     }
 
-    @Override // xmc
+    @Override // zmc
     public final void a(Object obj) {
         int i;
         byte b = this.a;
@@ -32,7 +32,7 @@ public final /* synthetic */ class ep1 implements xmc {
                 Boolean bool = (Boolean) obj;
                 i = ((e) ((wr1) obj2).b).currentAccount;
                 boolean z = false;
-                d7b v = d7b.v(i, false);
+                e7b v = e7b.v(i, false);
                 if (this.d.longValue() > 0 && bool.booleanValue()) {
                     z = true;
                 }

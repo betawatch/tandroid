@@ -4,49 +4,33 @@ import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class xpa extends og9 {
-    public final /* synthetic */ qpa a;
-    public final /* synthetic */ qsa b;
+public final class xpa extends pg9 {
+    public final /* synthetic */ rpa a;
 
-    public xpa(qsa qsaVar, qpa qpaVar) {
-        this.b = qsaVar;
-        this.a = qpaVar;
+    public xpa(rpa rpaVar) {
+        this.a = rpaVar;
     }
 
-    @Override // og9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, bh9 bh9Var) {
-        qpa qpaVar = this.a;
-        if (qpaVar.h.getAdapter() == this.b.R) {
-            int T = RecyclerView.T(view);
-            rect.left = 0;
-            rect.bottom = 0;
-            rpa rpaVar = qpaVar.x;
-            rpaVar.z1();
-            if (T <= rpaVar.U) {
-                rect.top = 0;
-            } else {
-                rect.top = bm.M(2.0f);
-            }
-            rect.right = qpaVar.x.C1(T) ? 0 : bm.M(2.0f);
-            return;
-        }
-        if (!(view instanceof tsa)) {
+    @Override // pg9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, ch9 ch9Var) {
+        if (!(view instanceof usa)) {
             rect.left = 0;
             rect.top = 0;
             rect.bottom = 0;
             rect.right = 0;
             return;
         }
-        tsa tsaVar = (tsa) view;
-        qpaVar.h.getClass();
-        int T2 = RecyclerView.T(tsaVar);
-        int i = qpaVar.x.J;
-        tsaVar.b0 = T2 < i;
-        int i2 = T2 % i;
-        tsaVar.W = i2 == 0;
-        tsaVar.a0 = i2 == i - 1;
+        usa usaVar = (usa) view;
+        rpa rpaVar = this.a;
+        rpaVar.n.getClass();
+        int T = RecyclerView.T(usaVar);
+        int i = rpaVar.r.J;
+        usaVar.b0 = T < i;
+        int i2 = T % i;
+        usaVar.W = i2 == 0;
+        usaVar.a0 = i2 == i - 1;
         rect.left = 0;
         rect.top = 0;
         rect.bottom = 0;

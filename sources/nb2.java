@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class nb2 implements yb6 {
+public final class nb2 implements zb6 {
     public final /* synthetic */ Context a;
     public final /* synthetic */ ub2 b;
 
@@ -13,24 +13,24 @@ public final class nb2 implements yb6 {
         this.a = context;
     }
 
-    @Override // yb6
+    @Override // zb6
     public final void e() {
         this.b.e0(true);
     }
 
-    @Override // yb6
+    @Override // zb6
     public final void g() {
         ub2 ub2Var = this.b;
-        lz5 lz5Var = new lz5(this.a, ub2Var.m0, ub2Var.Z, ub2Var.p0, ub2Var, ub2Var.a0, true, bf2.T(ub2Var.Y));
-        ub2Var.q0 = lz5Var;
-        lz5Var.show();
+        mz5 mz5Var = new mz5(this.a, ub2Var.m0, ub2Var.Z, ub2Var.p0, ub2Var, ub2Var.a0, true, bf2.T(ub2Var.Y));
+        ub2Var.q0 = mz5Var;
+        mz5Var.show();
     }
 
-    @Override // yb6
+    @Override // zb6
     public final void a() {
     }
 
-    @Override // yb6
+    @Override // zb6
     public final void h() {
     }
 }

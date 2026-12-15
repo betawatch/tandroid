@@ -1,25 +1,11 @@
 // default package
 
-import com.google.android.gms.maps.model.LatLng;
-import com.google.android.gms.maps.model.LatLngBounds;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class q65 implements dq5 {
-    public LatLngBounds a;
+public final class q65 implements cq5 {
+    public final el0 a;
 
-    public final jq5 a() {
-        LatLngBounds latLngBounds = this.a;
-        LatLng latLng = latLngBounds.a;
-        double d = latLng.a;
-        LatLng latLng2 = latLngBounds.b;
-        double d2 = (d + latLng2.a) / 2.0d;
-        double d3 = latLng2.b;
-        double d4 = latLng.b;
-        if (d4 > d3) {
-            d3 += 360.0d;
-        }
-        LatLng latLng3 = new LatLng(d2, (d3 + d4) / 2.0d);
-        return new jq5(latLng3.a, latLng3.b);
+    public q65(el0 el0Var) {
+        this.a = el0Var;
     }
 }

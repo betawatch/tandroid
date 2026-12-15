@@ -1,33 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nb7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wb7 b;
+    public final /* synthetic */ xb7 b;
+    public final /* synthetic */ Context c;
 
-    public /* synthetic */ nb7(wb7 wb7Var, byte b) {
+    public /* synthetic */ nb7(xb7 xb7Var, Context context, byte b) {
         this.a = b;
-        this.b = wb7Var;
+        this.b = xb7Var;
+        this.c = context;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        wb7 wb7Var = this.b;
+        Context context = this.c;
+        xb7 xb7Var = this.b;
         switch (b) {
             case 0:
-                boolean z = wb7Var.d0.d.r;
-                cv cvVar = wb7Var.f;
-                if (!z) {
-                    cvVar.C0(cvVar.computeVerticalScrollRange() - (cvVar.computeVerticalScrollExtent() + cvVar.computeVerticalScrollOffset()), rv7.Y3, cd2.V);
-                    break;
-                } else {
-                    cvVar.C0(-cvVar.computeVerticalScrollOffset(), rv7.Y3, cd2.V);
+                xb7Var.d0.a(false);
+                bm.f3(new nb7(xb7Var, context, (byte) 1));
+                break;
+            default:
+                if (bm.F1(context)) {
+                    new st8(43, xb7Var.d0.G, context).show();
                     break;
                 }
-            default:
-                wb7Var.g(true, false);
                 break;
         }
     }

@@ -5,36 +5,36 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 import com.google.android.gms.identity.intents.model.UserAddress;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class FullWallet extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<FullWallet> CREATOR = new hxe((byte) 22);
+    public static final Parcelable.Creator<FullWallet> CREATOR = new jxe((byte) 22);
     public String a;
     public String b;
-    public end c;
+    public gnd c;
     public String d;
-    public okd e;
-    public okd f;
+    public qkd e;
+    public qkd f;
     public String[] h;
     public UserAddress n;
     public UserAddress r;
-    public mx5[] s;
-    public sb8 w;
+    public nx5[] s;
+    public tb8 w;
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.l(parcel, 2, this.a);
-        m9f.l(parcel, 3, this.b);
-        m9f.k(parcel, 4, this.c, i);
-        m9f.l(parcel, 5, this.d);
-        m9f.k(parcel, 6, this.e, i);
-        m9f.k(parcel, 7, this.f, i);
-        m9f.m(parcel, 8, this.h);
-        m9f.k(parcel, 9, this.n, i);
-        m9f.k(parcel, 10, this.r, i);
-        m9f.o(parcel, 11, this.s, i);
-        m9f.k(parcel, 12, this.w, i);
-        m9f.s(parcel, r);
+        int r = o9f.r(parcel, 20293);
+        o9f.l(parcel, 2, this.a);
+        o9f.l(parcel, 3, this.b);
+        o9f.k(parcel, 4, this.c, i);
+        o9f.l(parcel, 5, this.d);
+        o9f.k(parcel, 6, this.e, i);
+        o9f.k(parcel, 7, this.f, i);
+        o9f.m(parcel, 8, this.h);
+        o9f.k(parcel, 9, this.n, i);
+        o9f.k(parcel, 10, this.r, i);
+        o9f.o(parcel, 11, this.s, i);
+        o9f.k(parcel, 12, this.w, i);
+        o9f.s(parcel, r);
     }
 }

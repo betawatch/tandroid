@@ -1,177 +1,154 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public abstract class di5 extends FrameLayout implements vxb {
-    public vva a;
-    public vva b;
-    public ImageView c;
-    public ImageView d;
-    public byte e;
-    public boolean f;
-    public int h;
-    public byte n;
-    public Paint r;
+public final class di5 extends dg9 {
+    public ze2 c;
+    public final int d;
+    public ArrayList f;
+    public rd5 h;
+    public final vf5 n;
+    public final ArrayList e = new ArrayList();
+    public boolean r = false;
 
-    public final void a(int i, int i2) {
-        vva vvaVar = this.a;
-        ezb.q(vvaVar);
-        ImageView imageView = this.c;
-        ezb.q(imageView);
-        vvaVar.setTextColor(i2);
-        vvaVar.setTag(null);
-        imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
-        imageView.setTag(null);
+    public di5(ze2 ze2Var, int i, vf5 vf5Var) {
+        this.c = ze2Var;
+        this.d = i;
+        this.n = vf5Var;
     }
 
-    public final void b(int i, String str, boolean z) {
-        this.a.l(str, false);
-        vva vvaVar = this.b;
-        vvaVar.l(null, false);
-        ImageView imageView = this.c;
-        imageView.setImageResource(i);
-        imageView.setVisibility(0);
-        vvaVar.setVisibility(8);
-        this.d.setVisibility(8);
-        imageView.setPadding(0, bm.M(7.0f), 0, 0);
-        this.f = z;
-        setWillNotDraw(!z);
+    @Override // dg9
+    public final boolean D(fh9 fh9Var) {
+        return false;
     }
 
-    public vva getTextView() {
-        return this.a;
-    }
-
-    public ImageView getValueImageView() {
-        return this.d;
-    }
-
-    public vva getValueTextView() {
-        return this.b;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        ImageView imageView = this.c;
-        if (this.f) {
-            if (hi6.a0) {
-                M = 0.0f;
-            } else {
-                M = bm.M(imageView.getVisibility() == 0 ? 68.0f : 20.0f);
+    public final void E(cg5 cg5Var, boolean z) {
+        if (z) {
+            if (cg5Var.getRenderer() == null) {
+                cg5Var.setRenderer(wg5.c(this.f, this.h, null, null, cg5Var, cg5Var.getParticipant(), this.c, this.n));
             }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (hi6.a0) {
-                i = bm.M(imageView.getVisibility() == 0 ? 68.0f : 20.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.r);
+        } else if (cg5Var.getRenderer() != null) {
+            cg5Var.getRenderer().setTabletGridView(null);
+            cg5Var.setRenderer(null);
         }
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        CharSequence text = this.a.getText();
-        if (TextUtils.isEmpty(text)) {
+    public final int F() {
+        eg9 eg9Var = this.n.b4;
+        int size = this.e.size();
+        return size <= 1 ? eg9Var.getMeasuredHeight() : size <= 4 ? eg9Var.getMeasuredHeight() / 2 : (int) (eg9Var.getMeasuredHeight() / 2.5f);
+    }
+
+    public final void G(ArrayList arrayList, rd5 rd5Var) {
+        this.f = arrayList;
+        this.h = rd5Var;
+    }
+
+    public final void H(eg9 eg9Var, boolean z, boolean z2) {
+        this.r = z;
+        if (z2) {
+            for (int i = 0; i < eg9Var.getChildCount(); i++) {
+                View childAt = eg9Var.getChildAt(i);
+                if (childAt instanceof cg5) {
+                    cg5 cg5Var = (cg5) childAt;
+                    if (cg5Var.getParticipant() != null) {
+                        E(cg5Var, z);
+                    }
+                }
+            }
+        }
+    }
+
+    public final void I(eg9 eg9Var, boolean z) {
+        if (this.c == null) {
             return;
         }
-        CharSequence text2 = this.b.getText();
-        if (TextUtils.isEmpty(text2)) {
-            accessibilityNodeInfo.setText(text);
-            return;
-        }
-        accessibilityNodeInfo.setText(((Object) text) + ": " + ((Object) text2));
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M;
-        byte b = this.n;
-        byte b2 = this.e;
-        vva vvaVar = this.a;
-        ImageView imageView = this.d;
-        ImageView imageView2 = this.c;
-        int i5 = i4 - i2;
-        int i6 = i3 - i;
-        vva vvaVar2 = this.b;
-        int textHeight = (i5 - vvaVar2.getTextHeight()) / 2;
-        int M2 = hi6.a0 ? bm.M(b2) : 0;
-        vvaVar2.layout(M2, textHeight, vvaVar2.getMeasuredWidth() + M2, vvaVar2.getMeasuredHeight() + textHeight);
-        int textHeight2 = (i5 - vvaVar.getTextHeight()) / 2;
-        if (hi6.a0) {
-            M = (getMeasuredWidth() - vvaVar.getMeasuredWidth()) - bm.M(imageView2.getVisibility() == 0 ? this.h : b2);
+        ArrayList arrayList = this.e;
+        if (!z) {
+            arrayList.clear();
+            arrayList.addAll(this.c.f);
+            f();
         } else {
-            M = bm.M(imageView2.getVisibility() == 0 ? this.h : b2);
-        }
-        vvaVar.layout(M, textHeight2, vvaVar.getMeasuredWidth() + M, vvaVar.getMeasuredHeight() + textHeight2);
-        if (imageView2.getVisibility() == 0) {
-            int M3 = bm.M(5.0f);
-            int M4 = !hi6.a0 ? bm.M(b) : (i6 - imageView2.getMeasuredWidth()) - bm.M(b);
-            imageView2.layout(M4, M3, imageView2.getMeasuredWidth() + M4, imageView2.getMeasuredHeight() + M3);
-        }
-        if (imageView.getVisibility() == 0) {
-            int measuredHeight = (i5 - imageView.getMeasuredHeight()) / 2;
-            int M5 = hi6.a0 ? bm.M(23.0f) : (i6 - imageView.getMeasuredWidth()) - bm.M(23.0f);
-            imageView.layout(M5, measuredHeight, imageView.getMeasuredWidth() + M5, imageView.getMeasuredHeight() + measuredHeight);
+            ArrayList arrayList2 = new ArrayList();
+            arrayList2.addAll(arrayList);
+            arrayList.clear();
+            arrayList.addAll(this.c.f);
+            r68.a(new z62(this, arrayList2, (byte) 4), true).c(this);
+            bm.Y3(eg9Var);
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public void onMeasure(int i, int i2) {
-        ImageView imageView = this.d;
-        int size = View.MeasureSpec.getSize(i);
-        int M = bm.M(48.0f);
-        vva vvaVar = this.b;
-        vvaVar.measure(ct8.f(this.e, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(bm.M(20.0f), TLObject.FLAG_30));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec((size - bm.M(r2 + 71)) - vvaVar.getTextWidth(), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(bm.M(20.0f), TLObject.FLAG_30));
-        ImageView imageView2 = this.c;
-        if (imageView2.getVisibility() == 0) {
-            imageView2.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
+    @Override // jg9
+    public final int b() {
+        return this.e.size();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0027, code lost:
+    
+        if (r7 != 1) goto L10;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0038  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0066  */
+    /* JADX WARN: Removed duplicated region for block: B:27:? A[RETURN, SYNTHETIC] */
+    @Override // jg9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(fh9 fh9Var, int i) {
+        int i2;
+        cg5 cg5Var = (cg5) fh9Var.a;
+        af2 participant = cg5Var.getParticipant();
+        ArrayList arrayList = this.e;
+        af2 af2Var = (af2) arrayList.get(i);
+        TLRPC.GroupCallParticipant groupCallParticipant = ((af2) arrayList.get(i)).a;
+        int size = arrayList.size();
+        if (size > 1 && size != 2) {
+            i2 = 3;
+            if (size == 3) {
+                if (i != 0) {
+                }
+            }
+            cg5Var.a = i2;
+            cg5Var.b = this;
+            if (cg5Var.getMeasuredHeight() != F()) {
+                cg5Var.requestLayout();
+            }
+            k5.a(this.d);
+            TLRPC.Peer peer = this.c.J;
+            cg5Var.d = af2Var;
+            if (participant == null && !participant.equals(af2Var) && cg5Var.e && cg5Var.getRenderer() != null) {
+                E(cg5Var, false);
+                E(cg5Var, true);
+                return;
+            } else {
+                if (cg5Var.getRenderer() == null) {
+                    cg5Var.getRenderer().j(true);
+                    return;
+                }
+                return;
+            }
         }
-        if (imageView.getVisibility() == 0) {
-            imageView.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
+        i2 = 6;
+        cg5Var.a = i2;
+        cg5Var.b = this;
+        if (cg5Var.getMeasuredHeight() != F()) {
         }
-        setMeasuredDimension(size, bm.M(50.0f) + (this.f ? 1 : 0));
-    }
-
-    public void setOffsetFromImage(int i) {
-        this.h = i;
-    }
-
-    public void setTextColor(int i) {
-        vva vvaVar = this.a;
-        ezb.q(vvaVar);
-        vvaVar.setTextColor(i);
-    }
-
-    @Override // vxb
-    public final void updateColors() {
-        try {
-            this.r.setColor(cyb.v0(null, cyb.Pg, false));
-            invalidate();
-        } catch (Exception e) {
-            bg4.g(e, true);
+        k5.a(this.d);
+        TLRPC.Peer peer2 = this.c.J;
+        cg5Var.d = af2Var;
+        if (participant == null) {
+        }
+        if (cg5Var.getRenderer() == null) {
         }
     }
 
-    @Override // vxb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // jg9
+    public final fh9 x(ViewGroup viewGroup, int i) {
+        return new of9(new pf5(this, viewGroup.getContext()));
     }
 }

@@ -1,276 +1,39 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.view.MotionEvent;
-import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class nxc extends View {
-    public ValueAnimator E;
-    public final stc F;
-    public ValueAnimator G;
-    public float H;
-    public float I;
-    public float J;
-    public db9 a;
-    public db9 b;
-    public db9 c;
-    public final Paint d;
-    public final Paint e;
-    public final Paint f;
-    private final Path h;
-    public final int n;
-    public int r;
-    public int s;
-    public boolean w;
-    public int x;
-    public mxc y;
+public final /* synthetic */ class nxc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qxc b;
 
-    public nxc(Context context, stc stcVar) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Paint paint2 = new Paint(1);
-        this.e = paint2;
-        Paint paint3 = new Paint(1);
-        this.f = paint3;
-        this.h = new Path();
-        int M = bm.M(26.0f);
-        this.n = M;
-        this.r = M;
-        this.s = 0;
-        this.w = false;
-        this.x = 0;
-        this.H = 1.0f;
-        this.F = stcVar;
-        stcVar.a(this);
-        setLayerType(1, null);
-        paint2.setColor(-1);
-        paint.setColor(-16777216);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        paint3.setColor(-16777216);
-        paint3.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP));
-        paint3.setAlpha(35);
+    public /* synthetic */ nxc(qxc qxcVar, byte b) {
+        this.a = b;
+        this.b = qxcVar;
     }
 
-    private void setPressedBtn(boolean z) {
-        ValueAnimator valueAnimator = this.G;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        qxc qxcVar = this.b;
+        switch (b) {
+            case 0:
+                qxcVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qxcVar.invalidate();
+                break;
+            case 1:
+                qxcVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                qxcVar.invalidate();
+                break;
+            case 2:
+                qxcVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                qxcVar.invalidate();
+                break;
+            default:
+                qxcVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                qxcVar.invalidate();
+                break;
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.H, z ? 0.8f : 1.0f);
-        this.G = ofFloat;
-        ofFloat.addUpdateListener(new kxc(this, (byte) 0));
-        this.G.setDuration(150L);
-        this.G.start();
-    }
-
-    public final void a(int i, boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.E;
-        if (valueAnimator != null && valueAnimator.isRunning()) {
-            this.E.removeAllUpdateListeners();
-            this.E.cancel();
-            z2 = false;
-        }
-        int i2 = this.n;
-        if (z2) {
-            db9 db9Var = this.c;
-            ValueAnimator valueAnimator2 = this.E;
-            if (db9Var != null) {
-                if (valueAnimator2 != null) {
-                    valueAnimator2.removeAllUpdateListeners();
-                    this.E.cancel();
-                }
-                ValueAnimator ofInt = z ? ValueAnimator.ofInt(20, 100) : ValueAnimator.ofInt(100, 20);
-                this.E = ofInt;
-                ofInt.addUpdateListener(new kxc(this, (byte) 1));
-                this.E.setDuration(200L);
-                this.E.start();
-                if (i == 2) {
-                    this.c.J(0, false, false);
-                    this.c.start();
-                }
-            } else {
-                if (valueAnimator2 != null) {
-                    valueAnimator2.removeAllUpdateListeners();
-                    this.E.cancel();
-                }
-                ValueAnimator ofInt2 = ValueAnimator.ofInt(0, i2);
-                this.E = ofInt2;
-                if (z) {
-                    this.r = i2;
-                    ofInt2.addUpdateListener(new kxc(this, (byte) 2));
-                    this.E.addListener(new lxc(this, (byte) 0));
-                    this.E.setDuration(200L);
-                    this.E.start();
-                    this.b.J(0, false, false);
-                    this.b.start();
-                } else {
-                    this.s = i2;
-                    ofInt2.addUpdateListener(new kxc(this, (byte) 3));
-                    this.E.setDuration(200L);
-                    this.E.addListener(new lxc(this, (byte) 1));
-                    this.E.start();
-                }
-            }
-        } else if (z) {
-            this.s = i2;
-            this.r = 0;
-            this.x = 100;
-            if (i == 3 || i == 1) {
-                db9 db9Var2 = this.b;
-                db9Var2.J(db9Var2.e[0] - 1, false, false);
-            }
-        } else {
-            this.s = 0;
-            this.r = i2;
-            this.x = 20;
-        }
-        this.w = z;
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i;
-        canvas.save();
-        float f = this.H;
-        canvas.scale(f, f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float x = ((View) getParent()).getX() + getX();
-        float y = ((View) ((View) getParent()).getParent()).getY() + getY();
-        stc stcVar = this.F;
-        int i2 = stcVar.g;
-        Paint paint = stcVar.j;
-        eq eqVar = stcVar.a;
-        float f2 = stcVar.g;
-        float f3 = 1.12f * f2;
-        float f4 = (f3 - stcVar.f) / 2.0f;
-        float f5 = (f3 - f2) / 2.0f;
-        float f6 = -x;
-        float f7 = f6 - f4;
-        float f8 = -y;
-        eqVar.l(f7, f8 - f5, (i2 * 1.12f) / ((Bitmap) eqVar.c).getHeight(), stcVar.h);
-        stcVar.c.j(f6, f8, stcVar.f - x, stcVar.g - y);
-        db9 db9Var = this.c;
-        Paint paint2 = this.e;
-        Paint paint3 = this.d;
-        int i3 = this.n;
-        if (db9Var != null) {
-            if (this.x > 20) {
-                Paint paint4 = this.f;
-                paint4.setAlpha((int) ((r1 * 35) / 100.0f));
-                paint2.setAlpha((int) ((this.x * rv7.d4) / 100.0f));
-                canvas.drawCircle(width, height, i3, paint2);
-                this.c.m(canvas, paint3, false, 0L, 0);
-                this.c.m(canvas, paint4, false, 0L, 0);
-                return;
-            }
-            float f9 = i3;
-            if (!stcVar.i) {
-                paint = (Paint) eqVar.a;
-            }
-            canvas.drawCircle(width, height, f9, paint);
-            if (stcVar.e) {
-                canvas.drawCircle(width, height, f9, (Paint) stcVar.c.a);
-            }
-            this.c.draw(canvas);
-            return;
-        }
-        if (this.b == null || this.a == null) {
-            return;
-        }
-        int i4 = this.r;
-        boolean z = i4 == i3 && this.s == 0;
-        int i5 = this.s;
-        boolean z2 = i5 == i3 && i4 == 0;
-        if (i5 != i3 || i4 <= 0 || i4 == i3) {
-            i = i3;
-        } else {
-            canvas.drawCircle(width, height, i5, paint2);
-            canvas.drawCircle(width, height, this.r, paint3);
-            this.b.setAlpha(rv7.d4);
-            i = i3;
-            this.b.m(canvas, paint3, false, 0L, 0);
-            this.b.setAlpha(35);
-            this.b.draw(canvas);
-            this.h.reset();
-            this.h.addCircle(width, height, this.r, Path.Direction.CW);
-            canvas.clipPath(this.h);
-            canvas.drawCircle(width, height, this.r, paint3);
-        }
-        if (z || this.r > 0) {
-            float f10 = this.r;
-            if (!stcVar.i) {
-                paint = (Paint) eqVar.a;
-            }
-            canvas.drawCircle(width, height, f10, paint);
-            if (stcVar.e) {
-                canvas.drawCircle(width, height, this.r, (Paint) stcVar.c.a);
-            }
-            this.a.draw(canvas);
-        }
-        if (z2 || (this.s > 0 && this.r == i)) {
-            this.h.reset();
-            this.h.addCircle(width, height, this.s, Path.Direction.CW);
-            canvas.clipPath(this.h);
-            canvas.drawCircle(width, height, this.s, paint2);
-            this.b.setAlpha(rv7.d4);
-            this.b.m(canvas, paint3, false, 0L, 0);
-            this.b.setAlpha(35);
-            this.b.draw(canvas);
-        }
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        mxc mxcVar;
-        int action = motionEvent.getAction();
-        if (action == 0) {
-            setPressedBtn(true);
-            this.I = motionEvent.getX();
-            this.J = motionEvent.getY();
-            return true;
-        }
-        boolean z = false;
-        if (action == 1) {
-            setPressedBtn(false);
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            float f = this.I;
-            float f2 = this.J;
-            float abs = Math.abs(f - x);
-            float abs2 = Math.abs(f2 - y);
-            if (abs <= bm.M(48.0f) && abs2 <= bm.M(48.0f)) {
-                int i = this.r;
-                int i2 = this.n;
-                boolean z2 = i == i2 && this.s == 0;
-                if (this.s == i2 && i == 0) {
-                    z = true;
-                }
-                if ((z2 || z) && (mxcVar = this.y) != null) {
-                    mxcVar.c(this);
-                }
-            }
-        } else if (action == 3) {
-            setPressedBtn(false);
-            return true;
-        }
-        return true;
-    }
-
-    public void setOnBtnClickedListener(mxc mxcVar) {
-        this.y = mxcVar;
     }
 }

@@ -1,37 +1,43 @@
 // default package
 
-import org.telegram.messenger.LocationSharingService;
-import org.telegram.messenger.Utilities;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class kk6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ LocationSharingService b;
+public final class kk6 extends c4 {
+    public static final Parcelable.Creator<kk6> CREATOR = new okd((byte) 8);
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
 
-    public /* synthetic */ kk6(LocationSharingService locationSharingService, byte b) {
-        this.a = b;
-        this.b = locationSharingService;
+    public kk6(boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6) {
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
+        this.e = z5;
+        this.f = z6;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        LocationSharingService locationSharingService = this.b;
-        switch (b) {
-            case 0:
-                int i = LocationSharingService.d;
-                locationSharingService.b.postDelayed(locationSharingService.c, 1000L);
-                Utilities.d.b(new fp3((byte) 27));
-                break;
-            default:
-                if (!LocationSharingService.a().isEmpty()) {
-                    locationSharingService.c(true);
-                    break;
-                } else {
-                    locationSharingService.stopSelf();
-                    break;
-                }
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        o9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        o9f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        o9f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        o9f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        o9f.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        o9f.s(parcel, r);
     }
 }

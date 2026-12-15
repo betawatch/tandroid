@@ -1,19 +1,123 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class jge implements fz7 {
-    public static final jge a = new jge();
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.text.TextUtils;
+import com.google.android.gms.common.api.Status;
 
-    static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class jge extends th0 {
+    public final /* synthetic */ byte q = 0;
+    public final /* synthetic */ byte[] r;
+    public final /* synthetic */ String s;
+    public final Object t;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jge(phd phdVar, byte[] bArr, String str) {
+        super(q1a.a, phdVar);
+        this.r = bArr;
+        this.s = str;
+        this.t = new wof(this);
     }
 
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult, uh0
+    public final /* bridge */ /* synthetic */ void a(en9 en9Var) {
+        switch (this.q) {
+            case 0:
+                a(en9Var);
+                break;
+            default:
+                a(en9Var);
+                break;
         }
-        throw null;
+    }
+
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult
+    public final /* bridge */ /* synthetic */ en9 d(Status status) {
+        switch (this.q) {
+            case 0:
+                return new fie(status, -1);
+            default:
+                return new anf(status, null);
+        }
+    }
+
+    @Override // th0
+    public final void n(z55 z55Var) {
+        Parcel obtain;
+        Parcel obtain2;
+        ApplicationInfo applicationInfo;
+        Bundle bundle;
+        byte b = this.q;
+        String str = this.s;
+        byte[] bArr = this.r;
+        Object obj = this.t;
+        switch (b) {
+            case 0:
+                efe efeVar = (efe) ((b0f) z55Var).k();
+                yye yyeVar = new yye();
+                yyeVar.b = this;
+                obtain = Parcel.obtain();
+                obtain.writeInterfaceToken(efeVar.c);
+                int i = uwd.a;
+                obtain.writeStrongBinder(yyeVar);
+                obtain.writeString(str);
+                obtain.writeString((String) obj);
+                obtain.writeByteArray(bArr);
+                obtain2 = Parcel.obtain();
+                try {
+                    efeVar.b.transact(12, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return;
+                } finally {
+                }
+            default:
+                imd imdVar = (imd) z55Var;
+                wof wofVar = (wof) obj;
+                if (TextUtils.isEmpty(str)) {
+                    Context context = imdVar.F;
+                    str = "";
+                    try {
+                        PackageManager packageManager = context.getPackageManager();
+                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null) {
+                            String str2 = (String) bundle.get("com.google.android.safetynet.ATTEST_API_KEY");
+                            if (str2 != null) {
+                                str = str2;
+                            }
+                        }
+                    } catch (PackageManager.NameNotFoundException unused) {
+                    }
+                }
+                zre zreVar = (zre) imdVar.k();
+                obtain = Parcel.obtain();
+                obtain.writeInterfaceToken("com.google.android.gms.safetynet.internal.ISafetyNetService");
+                int i2 = swd.a;
+                if (wofVar == null) {
+                    obtain.writeStrongBinder(null);
+                } else {
+                    obtain.writeStrongBinder(wofVar);
+                }
+                obtain.writeByteArray(bArr);
+                obtain.writeString(str);
+                obtain2 = Parcel.obtain();
+                try {
+                    zreVar.a.transact(7, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return;
+                } finally {
+                }
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jge(phd phdVar, String str, String str2, byte[] bArr) {
+        super(r7d.a, phdVar);
+        this.s = str;
+        this.t = str2;
+        this.r = bArr;
     }
 }

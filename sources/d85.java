@@ -1,105 +1,35 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.c;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class d85 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ c b;
-    public final /* synthetic */ boolean[] c;
-    public final /* synthetic */ qmc d;
-    public final /* synthetic */ db5 e;
+    public final /* synthetic */ smc b;
+    public final /* synthetic */ Exception c;
 
-    public /* synthetic */ d85(c cVar, boolean[] zArr, qmc qmcVar, db5 db5Var, byte b) {
+    public /* synthetic */ d85(smc smcVar, Exception exc, byte b) {
         this.a = b;
-        this.b = cVar;
-        this.c = zArr;
-        this.d = qmcVar;
-        this.e = db5Var;
+        this.b = smcVar;
+        this.c = exc;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        db5 db5Var = this.e;
-        final qmc qmcVar = this.d;
-        final boolean[] zArr = this.c;
-        c cVar = this.b;
-        final byte b2 = 0;
+        Exception exc = this.c;
+        smc smcVar = this.b;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    WalletEngine2 walletEngine2 = cVar.b;
-                    if (walletEngine2 != null) {
-                        walletEngine2.previewTonConnect(db5Var, new qmc() { // from class: i85
-                            @Override // qmc
-                            public final void a(Object obj, Object obj2) {
-                                byte b3 = b2;
-                                qmc qmcVar2 = qmcVar;
-                                boolean[] zArr2 = zArr;
-                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                                String str = (String) obj2;
-                                switch (b3) {
-                                    case 0:
-                                        if (!zArr2[0]) {
-                                            qmcVar2.a(wallettransaction, str);
-                                            break;
-                                        }
-                                        break;
-                                    default:
-                                        if (!zArr2[0]) {
-                                            qmcVar2.a(wallettransaction, str);
-                                            break;
-                                        }
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    } else {
-                        qmcVar.a(null, "NULL_ENGINE");
-                        break;
-                    }
-                }
+                smcVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
+                break;
+            case 1:
+                smcVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
+                break;
+            case 2:
+                smcVar.a(null, exc.getMessage());
                 break;
             default:
-                if (!zArr[0]) {
-                    WalletEngine2 walletEngine22 = cVar.b;
-                    if (walletEngine22 != null) {
-                        final byte b3 = 1;
-                        walletEngine22.previewTonConnect(db5Var, new qmc() { // from class: i85
-                            @Override // qmc
-                            public final void a(Object obj, Object obj2) {
-                                byte b32 = b3;
-                                qmc qmcVar2 = qmcVar;
-                                boolean[] zArr2 = zArr;
-                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                                String str = (String) obj2;
-                                switch (b32) {
-                                    case 0:
-                                        if (!zArr2[0]) {
-                                            qmcVar2.a(wallettransaction, str);
-                                            break;
-                                        }
-                                        break;
-                                    default:
-                                        if (!zArr2[0]) {
-                                            qmcVar2.a(wallettransaction, str);
-                                            break;
-                                        }
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    } else {
-                        qmcVar.a(null, "NULL_ENGINE");
-                        break;
-                    }
-                }
+                smcVar.a(null, exc.getMessage());
                 break;
         }
     }

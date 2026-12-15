@@ -1,108 +1,147 @@
 // default package
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.text.TextUtils;
-import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-import java.io.IOException;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.widget.SeekBar;
+import j$.util.DesugarCollections;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class r07 extends ArrayAdapter implements AdapterView.OnItemClickListener {
-    public final LayoutInflater a;
-    public final Drawable b;
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
+public final class r07 extends i27 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dq b;
 
-    public r07(Context context, ArrayList arrayList) {
-        super(context, 0, arrayList);
-        this.a = LayoutInflater.from(context);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{R.attr.mediaRouteDefaultIconDrawable, R.attr.mediaRouteTvIconDrawable, R.attr.mediaRouteSpeakerIconDrawable, R.attr.mediaRouteSpeakerGroupIconDrawable});
-        this.b = e2e.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        this.c = e2e.a(context, obtainStyledAttributes.getResourceId(1, 0));
-        this.d = e2e.a(context, obtainStyledAttributes.getResourceId(2, 0));
-        this.e = e2e.a(context, obtainStyledAttributes.getResourceId(3, 0));
-        obtainStyledAttributes.recycle();
+    public /* synthetic */ r07(dq dqVar, byte b) {
+        this.a = b;
+        this.b = dqVar;
     }
 
-    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
-    public final boolean areAllItemsEnabled() {
-        return false;
+    @Override // i27
+    public final void d(n27 n27Var) {
+        byte b = this.a;
+        dq dqVar = this.b;
+        switch (b) {
+            case 0:
+                ((u07) dqVar).f();
+                break;
+            case 2:
+                ((q17) dqVar).e();
+                break;
+            case 3:
+                ((b27) dqVar).n();
+                break;
+        }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0079, code lost:
-    
-        if (r0 != null) goto L31;
-     */
-    @Override // android.widget.ArrayAdapter, android.widget.Adapter
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        Drawable createFromStream;
-        if (view == null) {
-            view = this.a.inflate(R.layout.mr_chooser_list_item, viewGroup, false);
-        }
-        m27 m27Var = (m27) getItem(i);
-        TextView textView = (TextView) view.findViewById(R.id.mr_chooser_route_name);
-        TextView textView2 = (TextView) view.findViewById(R.id.mr_chooser_route_desc);
-        textView.setText(m27Var.d);
-        String str = m27Var.e;
-        int i2 = m27Var.i;
-        if ((i2 == 2 || i2 == 1) && !TextUtils.isEmpty(str)) {
-            textView.setGravity(80);
-            textView2.setVisibility(0);
-            textView2.setText(str);
-        } else {
-            textView.setGravity(16);
-            textView2.setVisibility(8);
-            textView2.setText("");
-        }
-        view.setEnabled(m27Var.g);
-        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
-        if (imageView != null) {
-            Uri uri = m27Var.f;
-            if (uri != null) {
-                try {
-                    createFromStream = Drawable.createFromStream(getContext().getContentResolver().openInputStream(uri), null);
-                } catch (IOException e) {
-                    Log.w("MediaRouteChooserDialog", "Failed to load " + uri, e);
+    @Override // i27
+    public final void e(n27 n27Var) {
+        pd3 b;
+        d27 d27Var;
+        byte b2 = this.a;
+        dq dqVar = this.b;
+        switch (b2) {
+            case 0:
+                ((u07) dqVar).f();
+                break;
+            case 1:
+                ((g17) dqVar).q(true);
+                break;
+            case 2:
+                ((q17) dqVar).e();
+                break;
+            default:
+                b27 b27Var = (b27) dqVar;
+                if (n27Var == b27Var.r && n27.a() != null) {
+                    m27 m27Var = n27Var.a;
+                    p27.b();
+                    for (n27 n27Var2 : DesugarCollections.unmodifiableList(m27Var.b)) {
+                        if (!DesugarCollections.unmodifiableList(b27Var.r.v).contains(n27Var2) && (b = b27Var.r.b(n27Var2)) != null && (d27Var = (d27) b.b) != null && d27Var.d && !b27Var.w.contains(n27Var2)) {
+                            b27Var.o();
+                            b27Var.l();
+                            break;
+                        }
+                    }
                 }
-            }
-            int i3 = m27Var.n;
-            createFromStream = i3 != 1 ? i3 != 2 ? m27Var.e() ? this.e : this.b : this.d : this.c;
-            imageView.setImageDrawable(createFromStream);
+                b27Var.n();
+                break;
         }
-        return view;
     }
 
-    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
-    public final boolean isEnabled(int i) {
-        return ((m27) getItem(i)).g;
+    @Override // i27
+    public final void f(n27 n27Var) {
+        byte b = this.a;
+        dq dqVar = this.b;
+        switch (b) {
+            case 0:
+                ((u07) dqVar).f();
+                break;
+            case 2:
+                ((q17) dqVar).e();
+                break;
+            case 3:
+                ((b27) dqVar).n();
+                break;
+        }
     }
 
-    @Override // android.widget.AdapterView.OnItemClickListener
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        m27 m27Var = (m27) getItem(i);
-        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_chooser_route_progress_bar);
-        if (imageView != null && progressBar != null) {
-            imageView.setVisibility(8);
-            progressBar.setVisibility(0);
+    @Override // i27
+    public final void g(n27 n27Var) {
+        byte b = this.a;
+        dq dqVar = this.b;
+        switch (b) {
+            case 0:
+                ((u07) dqVar).dismiss();
+                break;
+            case 2:
+                ((q17) dqVar).dismiss();
+                break;
+            case 3:
+                b27 b27Var = (b27) dqVar;
+                b27Var.r = n27Var;
+                b27Var.o();
+                b27Var.l();
+                break;
         }
-        m27Var.l();
+    }
+
+    @Override // i27
+    public final void i() {
+        byte b = this.a;
+        dq dqVar = this.b;
+        switch (b) {
+            case 1:
+                ((g17) dqVar).q(false);
+                break;
+            case 3:
+                ((b27) dqVar).n();
+                break;
+        }
+    }
+
+    @Override // i27
+    public final void k(n27 n27Var) {
+        t17 t17Var;
+        byte b = this.a;
+        dq dqVar = this.b;
+        switch (b) {
+            case 1:
+                g17 g17Var = (g17) dqVar;
+                SeekBar seekBar = (SeekBar) g17Var.i0.get(n27Var);
+                int i = n27Var.p;
+                short s = g17.G0;
+                if (seekBar != null && g17Var.d0 != n27Var) {
+                    seekBar.setProgress(i);
+                    break;
+                }
+                break;
+            case 3:
+                int i2 = b27.k0;
+                b27 b27Var = (b27) dqVar;
+                if (b27Var.N != n27Var && (t17Var = (t17) b27Var.M.get(n27Var.c)) != null) {
+                    int i3 = t17Var.v.p;
+                    t17Var.u(i3 == 0);
+                    t17Var.x.setProgress(i3);
+                    break;
+                }
+                break;
+        }
     }
 }

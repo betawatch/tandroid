@@ -30,10 +30,10 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public abstract class h61 implements q8 {
-    public tub A;
+    public vub A;
     public StaticLayout B;
     public boolean C;
     public boolean D;
@@ -44,36 +44,36 @@ public abstract class h61 implements q8 {
     public int I;
     public int J;
     public int K;
-    public tub L;
+    public vub L;
     public StaticLayout M;
     public float N;
     public boolean O;
-    public g35 P;
+    public h35 P;
     public boolean Q;
     public ColorMatrixColorFilter R;
     public CornerPathEffect S;
     private Path T;
-    public tub U;
+    public vub U;
     private final Path V;
-    public y4b W;
+    public z4b W;
     public int X;
     public RadialProgressView Y;
     public float Z;
     public final ea2 a;
-    public nh6 a0;
+    public oh6 a0;
     public final Paint b = new Paint(1);
     public boolean b0;
     public final int c;
     public boolean c0;
-    public final yxb d;
+    public final ayb d;
     public boolean d0;
     public final ImageReceiver e;
-    public cza e0;
+    public dza e0;
     public final TextPaint f;
     public boolean f0;
     public final TextPaint g;
     public final TextPaint h;
-    public ab7 i;
+    public bb7 i;
     public boolean j;
     public float k;
     public float l;
@@ -92,7 +92,7 @@ public abstract class h61 implements q8 {
     public StaticLayout y;
     public Paint z;
 
-    public h61(ea2 ea2Var, int i, yxb yxbVar) {
+    public h61(ea2 ea2Var, int i, ayb aybVar) {
         TextPaint textPaint = new TextPaint(1);
         this.f = textPaint;
         TextPaint textPaint2 = new TextPaint(1);
@@ -107,7 +107,7 @@ public abstract class h61 implements q8 {
         this.V = new Path();
         this.a = ea2Var;
         this.c = i;
-        this.d = yxbVar;
+        this.d = aybVar;
         this.e = ea2Var.getPhotoImage();
         this.F = new gn(ea2Var, 0L, 320L, f73.h);
         textPaint.setTextSize(TypedValue.applyDimension(1, 16.0f, ea2Var.getResources().getDisplayMetrics()));
@@ -135,7 +135,7 @@ public abstract class h61 implements q8 {
     }
 
     public boolean C() {
-        return this instanceof nz7;
+        return this instanceof oz7;
     }
 
     public boolean D() {
@@ -146,27 +146,27 @@ public abstract class h61 implements q8 {
         return false;
     }
 
-    public boolean F(ab7 ab7Var) {
-        return ab7Var.D == 31;
+    public boolean F(bb7 bb7Var) {
+        return bb7Var.D == 31;
     }
 
     public boolean G() {
         return false;
     }
 
-    public abstract void I(ab7 ab7Var, im1 im1Var);
+    public abstract void I(bb7 bb7Var, im1 im1Var);
 
     public boolean J(float f, float f2, MotionEvent motionEvent) {
         return false;
     }
 
-    public void K(ab7 ab7Var, im1 im1Var) {
-        iu5 iu5Var;
+    public void K(bb7 bb7Var, im1 im1Var) {
+        ju5 ju5Var;
         if (im1Var == null) {
             return;
         }
-        if (ab7Var.D == 21 && (iu5Var = (iu5) lj7.s1(this.c).p4.get(ab7Var.k.local_id)) != null && iu5Var.X != 1.0f) {
-            iu5Var.a();
+        if (bb7Var.D == 21 && (ju5Var = (ju5) mj7.s1(this.c).p4.get(bb7Var.k.local_id)) != null && ju5Var.X != 1.0f) {
+            ju5Var.a();
             return;
         }
         ea2 ea2Var = this.a;
@@ -175,7 +175,7 @@ public abstract class h61 implements q8 {
     }
 
     public boolean L() {
-        return !(this instanceof nz7);
+        return !(this instanceof oz7);
     }
 
     public final void M(boolean z) {
@@ -187,26 +187,26 @@ public abstract class h61 implements q8 {
     }
 
     public final void N(TL_stars.StarGift starGift) {
-        g35 g35Var = this.P;
-        if (g35Var == null) {
-            g35Var = new g35(this.d, this.a, false);
-            this.P = g35Var;
+        h35 h35Var = this.P;
+        if (h35Var == null) {
+            h35Var = new h35(this.d, this.a, false);
+            this.P = h35Var;
         }
-        g35Var.e((TL_stars.starGiftAttributeBackdrop) d7b.i(starGift.attributes, TL_stars.starGiftAttributeBackdrop.class));
-        this.P.f((TL_stars.starGiftAttributePattern) d7b.i(starGift.attributes, TL_stars.starGiftAttributePattern.class));
+        h35Var.e((TL_stars.starGiftAttributeBackdrop) e7b.i(starGift.attributes, TL_stars.starGiftAttributeBackdrop.class));
+        this.P.f((TL_stars.starGiftAttributePattern) e7b.i(starGift.attributes, TL_stars.starGiftAttributePattern.class));
     }
 
-    public final void O(ab7 ab7Var, TLRPC.Document document, Object obj) {
+    public final void O(bb7 bb7Var, TLRPC.Document document, Object obj) {
         ImageReceiver imageReceiver = this.e;
         imageReceiver.v0 = true;
-        hqb f = ks3.f(document, cyb.U6, 0.3f, null);
+        lqb f = ls3.f(document, eyb.U6, 0.3f, null);
         imageReceiver.M(0);
-        st5 b = st5.b(document);
+        tt5 b = tt5.b(document);
         Locale locale = Locale.US;
-        this.e.d0(b, ps9.j(ab7Var.m1, "160_160_nr_messageId="), f, "tgs", obj, 1);
+        this.e.d0(b, qs9.j(bb7Var.m1, "160_160_nr_messageId="), f, "tgs", obj, 1);
     }
 
-    public abstract void P(ab7 ab7Var, boolean z);
+    public abstract void P(bb7 bb7Var, boolean z);
 
     public final void Q(float f, float f2, float f3) {
         this.u = f;
@@ -217,18 +217,18 @@ public abstract class h61 implements q8 {
     }
 
     public final void R(boolean z) {
-        y4b y4bVar = this.W;
-        if (y4bVar == null || z == y4bVar.g) {
+        z4b z4bVar = this.W;
+        if (z4bVar == null || z == z4bVar.g) {
             return;
         }
-        y4bVar.g = z;
+        z4bVar.g = z;
         if (z) {
-            y4bVar.Q = System.currentTimeMillis();
+            z4bVar.Q = System.currentTimeMillis();
             return;
         }
         for (int i = 0; i < this.W.n.size(); i++) {
-            x4b x4bVar = (x4b) this.W.n.get(i);
-            x4bVar.a = (System.currentTimeMillis() - this.W.Q) + x4bVar.a;
+            y4b y4bVar = (y4b) this.W.n.get(i);
+            y4bVar.a = (System.currentTimeMillis() - this.W.Q) + y4bVar.a;
         }
         this.a.invalidate();
     }
@@ -237,8 +237,8 @@ public abstract class h61 implements q8 {
         return false;
     }
 
-    public void T(ab7 ab7Var) {
-        if (ab7Var.D == 31) {
+    public void T(bb7 bb7Var) {
+        if (bb7Var.D == 31) {
             this.n = Math.min(this.n, bm.M(192.0f));
             this.o = bm.M(78.0f);
         }
@@ -294,12 +294,12 @@ public abstract class h61 implements q8 {
         boolean z2;
         float i4;
         g61 g61Var;
-        tub tubVar;
-        tub tubVar2;
+        vub vubVar;
+        vub vubVar2;
         Paint paint;
         Canvas canvas2 = canvas;
-        ab7 ab7Var = this.i;
-        if (ab7Var != null) {
+        bb7 bb7Var = this.i;
+        if (bb7Var != null) {
             float d = this.F.d(!this.D);
             d(this.s);
             float f7 = -(this.j ? bm.M(4.0f) : bm.M(12.0f));
@@ -313,17 +313,17 @@ public abstract class h61 implements q8 {
                 f = 2.0f;
                 f2 = 10.0f;
                 f3 = 1.0f;
-                if (ab7Var.D == 25) {
+                if (bb7Var.D == 25) {
                     i5 = (int) (M5 * (bm.R1() ? 1.0f : 1.2f));
                     Q((r3 - i5) / 2.0f, ((this.n * 0.075f) + f7) - bm.M(22.0f), i5);
-                } else if (ab7Var.t4()) {
+                } else if (bb7Var.t4()) {
                     Q((r3 - i5) / 2.0f, (this.n * 0.075f) + f7 + bm.M(2.0f), i5);
                 } else {
-                    int i6 = ab7Var.D;
+                    int i6 = bb7Var.D;
                     i2 = this.o;
                     if (i6 == 30) {
                         i5 = (int) (i2 * 1.1f);
-                        TLRPC.Message message = ab7Var.k;
+                        TLRPC.Message message = bb7Var.k;
                         if (message == null || (message.action instanceof TLRPC.TL_messageActionStarGift)) {
                             Q((r3 - i5) / 2.0f, ((this.n * 0.075f) + f7) - bm.M(12.0f), i5);
                         } else {
@@ -341,8 +341,8 @@ public abstract class h61 implements q8 {
                 if (this.P == null) {
                 }
                 f4 = 14.0f;
-                q(canvas2, ab7Var);
-                r(canvas2, ab7Var);
+                q(canvas2, bb7Var);
+                r(canvas2, bb7Var);
                 if (!G()) {
                 }
                 if (this.j) {
@@ -358,13 +358,13 @@ public abstract class h61 implements q8 {
                 staticLayout = this.y;
                 int i7 = TLObject.FLAG_28;
                 if (staticLayout != null) {
-                    float j = tubVar2.j() + bm.M(12.0f);
+                    float j = vubVar2.j() + bm.M(12.0f);
                     float y = ds1.y(this.n - bm.M(16.0f), j, f, M);
                     float height = M2 + this.y.getHeight() + bm.M(f4);
                     paint = this.z;
                     if (paint == null) {
                     }
-                    paint.setColor(!cyb.I.o() ? 285212671 : 268435456);
+                    paint.setColor(!eyb.I.o() ? 285212671 : 268435456);
                     RectF rectF2 = bm.P;
                     rectF2.set(y, height - bm.M(8.0f), j + y, bm.M(8.0f) + height);
                     canvas2.drawRoundRect(rectF2, bm.M(8.0f), bm.M(8.0f), this.z);
@@ -372,11 +372,11 @@ public abstract class h61 implements q8 {
                     f5 += bm.M(24.0f);
                 }
                 M4 = f5 + bm.M(4.0f);
-                if (ab7Var.D == 18) {
+                if (bb7Var.D == 18) {
                 }
                 canvas2.save();
                 canvas2.translate(M, M4);
-                if (p(canvas2, ab7Var, M, M4)) {
+                if (p(canvas2, bb7Var, M, M4)) {
                 }
                 i3 = 2;
                 ea2Var = ea2Var2;
@@ -389,10 +389,10 @@ public abstract class h61 implements q8 {
                 rectF = this.t;
                 canvas2.scale(a, a, rectF.centerX(), rectF.centerY());
                 staticLayout2 = this.M;
-                yxb yxbVar = this.d;
+                ayb aybVar = this.d;
                 if (staticLayout2 != null) {
                 }
-                z2 = ab7Var.q;
+                z2 = bb7Var.q;
                 float f8 = this.Z;
                 if (z2) {
                 }
@@ -409,13 +409,13 @@ public abstract class h61 implements q8 {
                     this.M.draw(canvas2);
                     canvas2.restore();
                 }
-                if (ab7Var.r) {
+                if (bb7Var.r) {
                 }
                 if (this.a0 == null) {
                 }
-                nh6 nh6Var = this.a0;
-                nh6Var.c = -1L;
-                nh6Var.f(rectF);
+                oh6 oh6Var = this.a0;
+                oh6Var.c = -1L;
+                oh6Var.f(rectF);
                 this.a0.k(16.0f);
                 this.a0.draw(canvas2);
                 canvas2.restore();
@@ -425,7 +425,7 @@ public abstract class h61 implements q8 {
                     return;
                 }
             }
-            i5 = t(ab7Var);
+            i5 = t(bb7Var);
             float f10 = (this.n - i5) / 2.0f;
             float M6 = bm.M(16.0f);
             f2 = 10.0f;
@@ -471,14 +471,14 @@ public abstract class h61 implements q8 {
             } else {
                 f4 = 14.0f;
             }
-            q(canvas2, ab7Var);
-            r(canvas2, ab7Var);
+            q(canvas2, bb7Var);
+            r(canvas2, bb7Var);
             M = !G() ? 0.0f : bm.M(8.0f);
             if (this.j) {
                 M2 = bm.M(4.0f) + (this.n * 0.075f) + f7 + this.o;
-                if (ab7Var.t4()) {
+                if (bb7Var.t4()) {
                     M2 += bm.M(12.0f);
-                } else if (ab7Var.D == 30) {
+                } else if (bb7Var.D == 30) {
                     M2 -= bm.M(3.66f);
                 }
             } else {
@@ -506,7 +506,7 @@ public abstract class h61 implements q8 {
                     canvas2.restore();
                     height2 += bm.M(f2) + this.B.getHeight();
                 }
-                M3 = height2 + bm.M(ab7Var.D == 25 ? 6.0f : 0.0f);
+                M3 = height2 + bm.M(bb7Var.D == 25 ? 6.0f : 0.0f);
             } else {
                 M3 = M2 - bm.M(4.0f);
             }
@@ -514,8 +514,8 @@ public abstract class h61 implements q8 {
             canvas2.restore();
             staticLayout = this.y;
             int i72 = TLObject.FLAG_28;
-            if (staticLayout != null && (tubVar2 = this.A) != null) {
-                float j2 = tubVar2.j() + bm.M(12.0f);
+            if (staticLayout != null && (vubVar2 = this.A) != null) {
+                float j2 = vubVar2.j() + bm.M(12.0f);
                 float y2 = ds1.y(this.n - bm.M(16.0f), j2, f, M);
                 float height3 = M2 + this.y.getHeight() + bm.M(f4);
                 paint = this.z;
@@ -523,7 +523,7 @@ public abstract class h61 implements q8 {
                     paint = new Paint(i);
                     this.z = paint;
                 }
-                paint.setColor(!cyb.I.o() ? 285212671 : 268435456);
+                paint.setColor(!eyb.I.o() ? 285212671 : 268435456);
                 RectF rectF22 = bm.P;
                 rectF22.set(y2, height3 - bm.M(8.0f), j2 + y2, bm.M(8.0f) + height3);
                 canvas2.drawRoundRect(rectF22, bm.M(8.0f), bm.M(8.0f), this.z);
@@ -531,12 +531,12 @@ public abstract class h61 implements q8 {
                 f5 += bm.M(24.0f);
             }
             M4 = f5 + bm.M(4.0f);
-            if (ab7Var.D == 18) {
+            if (bb7Var.D == 18) {
                 M4 += bm.M(2.0f);
             }
             canvas2.save();
             canvas2.translate(M, M4);
-            if (!p(canvas2, ab7Var, M, M4) || (g61Var = this.H) == null) {
+            if (!p(canvas2, bb7Var, M, M4) || (g61Var = this.H) == null) {
                 i3 = 2;
                 ea2Var = ea2Var2;
                 f6 = 8.0f;
@@ -547,7 +547,7 @@ public abstract class h61 implements q8 {
                     height4 = bm.U1(this.E, height4, d);
                     RectF rectF4 = bm.P;
                     rectF4.set(0.0f, -bm.M(20.0f), ea2Var2.getWidth(), height4);
-                    canvas2.saveLayerAlpha(rectF4, rv7.d4, 31);
+                    canvas2.saveLayerAlpha(rectF4, sv7.d4, 31);
                 } else {
                     canvas2.save();
                 }
@@ -559,7 +559,7 @@ public abstract class h61 implements q8 {
                 g61 g61Var3 = this.H;
                 f6 = 8.0f;
                 float f14 = height4;
-                cza.g(ea2Var2, false, color, 0, g61Var3.g, 1, g61Var3.d, g61Var3.f, canvas, false);
+                dza.g(ea2Var2, false, color, 0, g61Var3.g, 1, g61Var3.d, g61Var3.f, canvas, false);
                 g61 g61Var4 = this.H;
                 StaticLayout staticLayout3 = g61Var4.d;
                 xm xmVar = g61Var4.h;
@@ -598,8 +598,8 @@ public abstract class h61 implements q8 {
                     canvas2.restore();
                 }
                 canvas2.restore();
-                if (d < f3 && (tubVar = this.L) != null) {
-                    tubVar.c((this.I - tubVar.c) + bm.M(5.0f), (this.J - (this.K / 2.0f)) - bm.M(f3), f3 - d, this.H.e.getColor(), canvas2);
+                if (d < f3 && (vubVar = this.L) != null) {
+                    vubVar.c((this.I - vubVar.c) + bm.M(5.0f), (this.J - (this.K / 2.0f)) - bm.M(f3), f3 - d, this.H.e.getColor(), canvas2);
                 }
             }
             canvas2.restore();
@@ -609,7 +609,7 @@ public abstract class h61 implements q8 {
             rectF = this.t;
             canvas2.scale(a2, a2, rectF.centerX(), rectF.centerY());
             staticLayout2 = this.M;
-            yxb yxbVar2 = this.d;
+            ayb aybVar2 = this.d;
             if (staticLayout2 != null) {
                 canvas2.drawRoundRect(rectF, bm.M(15.0f), bm.M(15.0f), ea2Var.S(f3, i3));
                 Paint dimPaint = ea2Var.getDimPaint();
@@ -617,7 +617,7 @@ public abstract class h61 implements q8 {
                     canvas2.drawRoundRect(rectF, bm.M(15.0f), bm.M(15.0f), dimPaint);
                 }
                 if (A()) {
-                    if (yxbVar2 != null ? yxbVar2.a() : cyb.I.o()) {
+                    if (aybVar2 != null ? aybVar2.a() : eyb.I.o()) {
                         i72 = 620756991;
                     }
                     Paint paint3 = this.b;
@@ -630,30 +630,30 @@ public abstract class h61 implements q8 {
                     canvas2.save();
                     canvas2.clipPath(this.V);
                     if (this.W == null) {
-                        y4b y4bVar = new y4b(10);
-                        this.W = y4bVar;
-                        y4bVar.N = 100;
-                        y4bVar.I = z;
-                        y4bVar.L = true;
-                        y4bVar.G = z;
-                        y4bVar.J = true;
-                        y4bVar.H = true;
-                        y4bVar.r = (byte) 1;
-                        y4bVar.w = 0.98f;
-                        y4bVar.v = 0.98f;
-                        y4bVar.u = 0.98f;
-                        y4bVar.g = z;
-                        y4bVar.o = 0.0f;
-                        y4bVar.x = (short) 750;
-                        y4bVar.y = (short) 750;
-                        y4bVar.c();
+                        z4b z4bVar = new z4b(10);
+                        this.W = z4bVar;
+                        z4bVar.N = 100;
+                        z4bVar.I = z;
+                        z4bVar.L = true;
+                        z4bVar.G = z;
+                        z4bVar.J = true;
+                        z4bVar.H = true;
+                        z4bVar.r = (byte) 1;
+                        z4bVar.w = 0.98f;
+                        z4bVar.v = 0.98f;
+                        z4bVar.u = 0.98f;
+                        z4bVar.g = z;
+                        z4bVar.o = 0.0f;
+                        z4bVar.x = (short) 750;
+                        z4bVar.y = (short) 750;
+                        z4bVar.c();
                         this.W.a.set(rectF);
                         this.W.b.set(rectF);
                         this.W.f();
                     }
-                    y4b y4bVar2 = this.W;
-                    y4bVar2.d(canvas2);
-                    if (!y4bVar2.g) {
+                    z4b z4bVar2 = this.W;
+                    z4bVar2.d(canvas2);
+                    if (!z4bVar2.g) {
                         ea2Var.invalidate();
                     }
                     canvas2.restore();
@@ -661,7 +661,7 @@ public abstract class h61 implements q8 {
                     ea2Var.invalidate();
                 }
             }
-            z2 = ab7Var.q;
+            z2 = bb7Var.q;
             float f82 = this.Z;
             if (z2) {
                 if (f82 != 0.0f) {
@@ -683,7 +683,7 @@ public abstract class h61 implements q8 {
                 float f16 = this.Z;
                 canvas2.scale(f16, f16, rectF.centerX(), rectF.centerY());
                 this.Y.setSize(M8);
-                this.Y.setProgressColor(cyb.v0(null, cyb.Tc, z));
+                this.Y.setProgressColor(eyb.v0(null, eyb.Tc, z));
                 this.Y.a(canvas2, rectF.centerX(), rectF.centerY());
                 canvas2.restore();
             }
@@ -696,26 +696,26 @@ public abstract class h61 implements q8 {
                 this.M.draw(canvas2);
                 canvas2.restore();
             }
-            if (!ab7Var.r || D()) {
+            if (!bb7Var.r || D()) {
                 if (this.a0 == null) {
-                    nh6 nh6Var2 = new nh6(yxbVar2);
-                    this.a0 = nh6Var2;
-                    nh6Var2.setCallback(ea2Var);
-                    nh6 nh6Var3 = this.a0;
-                    nh6Var3.t = 2.0f;
-                    nh6Var3.D = true;
-                    nh6Var3.h(cyb.p1(0.08f, -1), cyb.p1(0.2f, -1), cyb.p1(0.2f, -1), cyb.p1(0.7f, -1));
+                    oh6 oh6Var2 = new oh6(aybVar2);
+                    this.a0 = oh6Var2;
+                    oh6Var2.setCallback(ea2Var);
+                    oh6 oh6Var3 = this.a0;
+                    oh6Var3.t = 2.0f;
+                    oh6Var3.D = true;
+                    oh6Var3.h(eyb.p1(0.08f, -1), eyb.p1(0.2f, -1), eyb.p1(0.2f, -1), eyb.p1(0.7f, -1));
                     this.a0.x.setStrokeWidth(bm.M(1.0f));
                 }
-                nh6 nh6Var4 = this.a0;
-                nh6Var4.c = -1L;
-                nh6Var4.f(rectF);
+                oh6 oh6Var4 = this.a0;
+                oh6Var4.c = -1L;
+                oh6Var4.f(rectF);
                 this.a0.k(16.0f);
                 this.a0.draw(canvas2);
             } else {
-                nh6 nh6Var5 = this.a0;
-                if (nh6Var5 != null) {
-                    nh6Var5.f(rectF);
+                oh6 oh6Var5 = this.a0;
+                if (oh6Var5 != null) {
+                    oh6Var5.f(rectF);
                     this.a0.k(16.0f);
                     this.a0.a();
                     this.a0.draw(canvas2);
@@ -736,7 +736,7 @@ public abstract class h61 implements q8 {
             canvas2.translate(M9, f17);
             ColorFilter colorFilter = S.getColorFilter();
             PathEffect pathEffect = S.getPathEffect();
-            boolean a3 = yxbVar2 != null ? yxbVar2.a() : cyb.I.o();
+            boolean a3 = aybVar2 != null ? aybVar2.a() : eyb.I.o();
             ColorMatrixColorFilter colorMatrixColorFilter = this.R;
             if (colorMatrixColorFilter == null || this.Q != a3) {
                 ColorMatrix colorMatrix = new ColorMatrix();
@@ -771,8 +771,8 @@ public abstract class h61 implements q8 {
     public final void d(RectF rectF) {
         g61 g61Var;
         rectF.set(0.0f, 0.0f, this.n, getHeight());
-        ab7 ab7Var = this.i;
-        if (ab7Var != null && ab7Var.D == 18 && !this.D && (g61Var = this.H) != null && this.E > 0) {
+        bb7 bb7Var = this.i;
+        if (bb7Var != null && bb7Var.D == 18 && !this.D && (g61Var = this.H) != null && this.E > 0) {
             rectF.bottom -= (1.0f - this.F.d(!this.D)) * (g61Var.d.getHeight() - this.E);
         }
         this.s.set(rectF);
@@ -809,9 +809,9 @@ public abstract class h61 implements q8 {
     public final boolean g(float f, float f2, MotionEvent motionEvent) {
         ?? r1;
         boolean z;
-        ab7 ab7Var = this.i;
+        bb7 bb7Var = this.i;
         byte b = 0;
-        if (ab7Var == null) {
+        if (bb7Var == null) {
             return false;
         }
         float x = motionEvent.getX() - f;
@@ -884,8 +884,8 @@ public abstract class h61 implements q8 {
                     this.c0 = false;
                     view.setPressed(false);
                     ea2Var.getBounce().c(false);
-                    if (delegate != null && ab7Var.C != null && m()) {
-                        delegate.z(ea2Var, ab7Var.O1());
+                    if (delegate != null && bb7Var.C != null && m()) {
+                        delegate.z(ea2Var, bb7Var.O1());
                     } else if (this.D && !this.C && this.H != null) {
                         s(bm.M(24.0f));
                         return true;
@@ -912,7 +912,7 @@ public abstract class h61 implements q8 {
                 if (action3 == 1) {
                     this.b0 = false;
                     M(false);
-                    I(ab7Var, delegate);
+                    I(bb7Var, delegate);
                 } else if (action3 != 2) {
                     if (action3 == 3) {
                         this.b0 = false;
@@ -929,7 +929,7 @@ public abstract class h61 implements q8 {
                         s(bm.M(16.0f));
                         return true;
                     }
-                    K(ab7Var, delegate);
+                    K(bb7Var, delegate);
                 } else if (action4 != 2) {
                     if (action4 == 3) {
                         this.b0 = false;
@@ -956,18 +956,18 @@ public abstract class h61 implements q8 {
                     }
                     Object obj = arrayList.get(i);
                     i++;
-                    cza czaVar = (cza) obj;
-                    Rect bounds = czaVar.getBounds();
+                    dza dzaVar = (dza) obj;
+                    Rect bounds = dzaVar.getBounds();
                     g61 g61Var4 = this.H;
                     if (bounds.contains((int) (x - g61Var4.a), (int) (y - g61Var4.b))) {
                         if (motionEvent.getAction() == 0) {
-                            this.e0 = czaVar;
+                            this.e0 = dzaVar;
                         } else {
-                            cza czaVar2 = this.e0;
-                            if (czaVar == czaVar2) {
+                            dza dzaVar2 = this.e0;
+                            if (dzaVar == dzaVar2) {
                                 this.f0 = true;
                                 g61 g61Var5 = this.H;
-                                czaVar2.q = new f61(this, g61Var5, b);
+                                dzaVar2.q = new f61(this, g61Var5, b);
                                 this.e0.j((int) (x - g61Var5.a), (int) (y - g61Var5.b), (float) Math.sqrt(Math.pow(g61Var5.d.getHeight(), 2.0d) + Math.pow(g61Var5.d.getWidth(), 2.0d)), false);
                                 ea2Var.invalidate();
                             }
@@ -1029,16 +1029,16 @@ public abstract class h61 implements q8 {
             TextPaint textPaint = this.f;
             textPaint.setTextSize(M);
             SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(charSequence);
-            valueOf.setSpan(new dic(bm.o()), 0, valueOf.length(), 33);
+            valueOf.setSpan(new fic(bm.o()), 0, valueOf.length(), 33);
             this.y = new StaticLayout(valueOf, textPaint, x, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
         } else {
             this.y = null;
         }
         this.B = null;
         if (spannableStringBuilder != null) {
-            tub tubVar = new tub(spannableStringBuilder, 10.0f, null);
-            this.A = tubVar;
-            tubVar.a.linkColor = -1;
+            vub vubVar = new vub(spannableStringBuilder, 10.0f, null);
+            this.A = vubVar;
+            vubVar.a.linkColor = -1;
         } else {
             this.A = null;
         }
@@ -1058,7 +1058,7 @@ public abstract class h61 implements q8 {
                 this.H = new g61(this);
             }
             try {
-                charSequence4 = qy3.m(charSequence4, textPaint2.getFontMetricsInt(), false, null, 0);
+                charSequence4 = ry3.m(charSequence4, textPaint2.getFontMetricsInt(), false, null, 0);
             } catch (Exception unused) {
             }
             this.H.a(a, textPaint2, charSequence4);
@@ -1069,7 +1069,7 @@ public abstract class h61 implements q8 {
             } else {
                 this.D = !this.C;
                 this.E = this.H.d.getLineBottom(2);
-                this.L = new tub(hi6.M0(2131750214, null), textPaint2.getTextSize() / bm.p, bm.o());
+                this.L = new vub(ii6.M0(2131750214, null), textPaint2.getTextSize() / bm.p, bm.o());
                 int lineBottom = this.H.d.getLineBottom(2);
                 this.J = lineBottom;
                 this.K = lineBottom - this.H.d.getLineTop(2);
@@ -1086,7 +1086,7 @@ public abstract class h61 implements q8 {
         }
         if (charSequence3 != null) {
             SpannableStringBuilder valueOf2 = SpannableStringBuilder.valueOf(charSequence3);
-            valueOf2.setSpan(new dic(bm.o()), 0, valueOf2.length(), 33);
+            valueOf2.setSpan(new fic(bm.o()), 0, valueOf2.length(), 33);
             StaticLayout staticLayout = new StaticLayout(valueOf2, (TextPaint) this.a.U("paintChatActionText"), x, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
             this.M = staticLayout;
             this.O = z2 && !this.D;
@@ -1107,18 +1107,18 @@ public abstract class h61 implements q8 {
         if (this.T == null) {
             Path path = new Path();
             this.T = path;
-            m35.d(path, 1.35f, false);
+            n35.d(path, 1.35f, false);
         }
-        tub tubVar2 = new tub(str, i, bm.o());
-        this.U = tubVar2;
-        tubVar2.p = bm.M(62.0f);
+        vub vubVar2 = new vub(str, i, bm.o());
+        this.U = vubVar2;
+        vubVar2.p = bm.M(62.0f);
     }
 
-    public boolean p(Canvas canvas, ab7 ab7Var, float f, float f2) {
+    public boolean p(Canvas canvas, bb7 bb7Var, float f, float f2) {
         return false;
     }
 
-    public void q(Canvas canvas, ab7 ab7Var) {
+    public void q(Canvas canvas, bb7 bb7Var) {
         canvas.save();
         canvas.translate(-this.k, -this.l);
         this.e.h(canvas, null);
@@ -1132,13 +1132,13 @@ public abstract class h61 implements q8 {
         im1 delegate = lm1Var.getDelegate();
         if (delegate != null) {
             delegate.n(lm1Var);
-            if (lm1Var.getParent() instanceof dg9) {
-                ((dg9) lm1Var.getParent()).B0(0, height + i, null);
+            if (lm1Var.getParent() instanceof eg9) {
+                ((eg9) lm1Var.getParent()).B0(0, height + i, null);
             }
         }
     }
 
-    public int t(ab7 ab7Var) {
+    public int t(bb7 bb7Var) {
         return this.j ? bm.M(78.0f) : this.o;
     }
 
@@ -1153,11 +1153,11 @@ public abstract class h61 implements q8 {
         return 0.0f;
     }
 
-    public float w(ab7 ab7Var) {
+    public float w(bb7 bb7Var) {
         if (bm.R1()) {
             return 1.0f;
         }
-        int i = ab7Var.D;
+        int i = bb7Var.D;
         return (i == 18 || i == 30) ? 1.2f : 1.0f;
     }
 
@@ -1184,6 +1184,6 @@ public abstract class h61 implements q8 {
         return i;
     }
 
-    public void r(Canvas canvas, ab7 ab7Var) {
+    public void r(Canvas canvas, bb7 bb7Var) {
     }
 }

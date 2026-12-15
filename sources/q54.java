@@ -1,28 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class q54 implements qv5 {
-    public final boolean a;
+public final class q54 extends sp6 {
+    public final /* synthetic */ byte g;
 
-    public q54(boolean z) {
-        this.a = z;
-    }
-
-    @Override // qv5
-    public final xu7 b() {
-        return null;
-    }
-
-    @Override // qv5
-    public final boolean isActive() {
-        return this.a;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Empty{");
-        sb.append(this.a ? "Active" : "New");
-        sb.append('}');
-        return sb.toString();
+    @Override // sp6
+    public final void a(l1e l1eVar) {
+        switch (this.g) {
+            case 0:
+                l1eVar.e(this);
+                break;
+            case 1:
+                l1eVar.r(this);
+                break;
+            case 2:
+                l1eVar.t(this);
+                break;
+            default:
+                l1eVar.u(this);
+                break;
+        }
     }
 }

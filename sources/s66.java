@@ -2,32 +2,33 @@
 
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s66 implements qb8 {
+public final /* synthetic */ class s66 implements zmc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pda b;
+    public final /* synthetic */ qda b;
 
-    public /* synthetic */ s66(pda pdaVar, byte b) {
+    public /* synthetic */ s66(qda qdaVar, byte b) {
         this.a = b;
-        this.b = pdaVar;
+        this.b = qdaVar;
     }
 
-    @Override // qb8
-    public final void c(int i) {
+    @Override // zmc
+    public final void a(Object obj) {
         byte b = this.a;
-        pda pdaVar = this.b;
+        qda qdaVar = this.b;
+        String str = (String) obj;
         switch (b) {
             case 0:
-                String str = LaunchActivity.D1;
-                if (i == 1) {
-                    pdaVar.run();
+                String str2 = LaunchActivity.D1;
+                if (qdaVar != null && "paid".equals(str)) {
+                    qdaVar.run();
                     break;
                 }
                 break;
             default:
-                if (i == 1) {
-                    pdaVar.run();
+                if (qdaVar != null && "paid".equals(str)) {
+                    qdaVar.run();
                     break;
                 }
                 break;

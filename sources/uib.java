@@ -1,44 +1,99 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.SpannableString;
 import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.tgnet.tl.TL_stories;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public final class uib extends FrameLayout {
-    public final TL_stories.MediaArea a;
-    public final ek6 b;
+    public final Paint a;
+    public final ImageView b;
+    public final ImageView c;
+    public final jo d;
+    public final jo e;
+    public final ImageView f;
+    public final SpannableString h;
+    public final SpannableString n;
 
-    public uib(Context context, ek6 ek6Var, TL_stories.MediaArea mediaArea) {
+    public uib(Context context) {
         super(context);
-        this.a = mediaArea;
-        this.b = ek6Var;
-        addView(ek6Var);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        setWillNotDraw(false);
+        paint.setColor(-16777216);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(R.drawable.filled_link);
+        imageView.setColorFilter(new PorterDuffColorFilter(-15033089, PorterDuff.Mode.SRC_IN));
+        addView(imageView, j3f.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setBackground(new vi2(bm.M(20.0f), bm.M(2.4f), -15033089));
+        addView(imageView2, j3f.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
+        jo joVar = new jo(context, false, false, false);
+        this.d = joVar;
+        joVar.setTextColor(-15033089);
+        joVar.setTextSize(bm.M(14.21f));
+        joVar.setTypeface(bm.o());
+        joVar.setEllipsizeByGradient(true);
+        io drawable = joVar.getDrawable();
+        Point point = bm.q;
+        drawable.N = point.x;
+        addView(joVar, j3f.d(-1, 24.0f, 55, 57.0f, 2.33f, 48.0f, 0.0f));
+        jo joVar2 = new jo(context, false, false, false);
+        this.e = joVar2;
+        joVar2.setTextColor(-8355712);
+        joVar2.setTextSize(bm.M(14.21f));
+        joVar2.setEllipsizeByGradient(true);
+        joVar2.getDrawable().N = point.x;
+        addView(joVar2, j3f.d(-1, 24.0f, 55, 57.0f, 20.66f, 48.0f, 0.0f));
+        int textColor = joVar.getTextColor();
+        SpannableString spannableString = new SpannableString("x");
+        this.h = spannableString;
+        rh6 rh6Var = new rh6(bm.M(200.0f), joVar);
+        rh6Var.e = 0.8f;
+        rh6Var.a(eyb.p1(0.4f, textColor), eyb.p1(0.08f, textColor));
+        spannableString.setSpan(rh6Var, 0, spannableString.length(), 33);
+        int textColor2 = joVar2.getTextColor();
+        SpannableString spannableString2 = new SpannableString("x");
+        this.n = spannableString2;
+        rh6 rh6Var2 = new rh6(bm.M(140.0f), joVar2);
+        rh6Var2.e = 0.8f;
+        rh6Var2.a(eyb.p1(0.4f, textColor2), eyb.p1(0.08f, textColor2));
+        spannableString2.setSpan(rh6Var2, 0, spannableString2.length(), 33);
+        ImageView imageView3 = new ImageView(context);
+        this.f = imageView3;
+        imageView3.setColorFilter(new PorterDuffColorFilter(1694498815, PorterDuff.Mode.MULTIPLY));
+        imageView3.setImageResource(R.drawable.input_clear);
+        imageView3.setScaleType(scaleType);
+        imageView3.setBackground(eyb.c0(436207615, 1, bm.M(18.0f)));
+        addView(imageView3, j3f.d(48, 48.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float width = getWidth();
+        float h1 = bm.h1();
+        Paint paint = this.a;
+        canvas.drawRect(0.0f, 0.0f, width, h1, paint);
+        canvas.drawRect(0.0f, getHeight() - bm.h1(), getWidth(), getHeight(), paint);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        ek6 ek6Var = this.b;
-        ek6Var.measure(i, i2);
-        int measuredWidth = (ek6Var.getMeasuredWidth() - ek6Var.getPaddingLeft()) - ek6Var.getPaddingRight();
-        int measuredHeight = (ek6Var.getMeasuredHeight() - ek6Var.getPaddingTop()) - ek6Var.getPaddingBottom();
-        float f = measuredWidth;
-        float f2 = f / 2.0f;
-        ek6Var.setPivotX(ek6Var.getPaddingLeft() + f2);
-        float f3 = measuredHeight;
-        float f4 = f3 / 2.0f;
-        ek6Var.setPivotY(ek6Var.getPaddingTop() + f4);
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        float f5 = size;
-        float f6 = size2;
-        float min = Math.min(f5 / f, f6 / f3);
-        ek6Var.setTranslationX((f5 / 2.0f) - (f2 + ek6Var.getPaddingLeft()));
-        ek6Var.setTranslationY((f6 / 2.0f) - (f4 + ek6Var.getPaddingTop()));
-        ek6Var.setScaleX(min);
-        ek6Var.setScaleY(min);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), TLObject.FLAG_30));
     }
 }

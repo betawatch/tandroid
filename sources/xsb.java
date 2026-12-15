@@ -1,37 +1,22 @@
 // default package
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class xsb extends ViewGroup.MarginLayoutParams {
-    public zsb a;
-    public zsb b;
+public interface xsb extends rwb {
+    int b();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xsb() {
-        super(-2, -2);
-        zsb zsbVar = zsb.e;
-        this.a = zsbVar;
-        this.b = zsbVar;
-        setMargins(TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31);
-        this.a = zsbVar;
-        this.b = zsbVar;
-    }
+    void d(Canvas canvas, View view);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || xsb.class != obj.getClass()) {
-            return false;
-        }
-        xsb xsbVar = (xsb) obj;
-        return this.b.equals(xsbVar.b) && this.a.equals(xsbVar.a);
-    }
+    void h(View view);
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
-    }
+    void i(int i);
+
+    void j(int i);
+
+    void k(View view);
+
+    void l(int i);
 }

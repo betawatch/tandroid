@@ -7,9 +7,9 @@ import java.io.File;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class t30 implements guf {
+public final class t30 implements iuf {
     public long a;
     public Object b;
     public Object c;
@@ -52,30 +52,30 @@ public final class t30 implements guf {
 
     public final u30 a() {
         Object obj;
-        if (!((h2c) this.b).p() && (obj = this.c) != null) {
-            k7f.f(((h2c) this.b).b(obj) != -1);
+        if (!((j2c) this.b).p() && (obj = this.c) != null) {
+            m7f.f(((j2c) this.b).b(obj) != -1);
         }
         return new u30(this);
     }
 
-    @Override // guf
+    @Override // iuf
     public final oy zza() {
-        l2f l2fVar = (l2f) this.b;
-        clf clfVar = (clf) this.c;
+        n2f n2fVar = (n2f) this.b;
+        elf elfVar = (elf) this.c;
         long j = this.a;
-        gh4 gh4Var = new gh4();
-        gh4Var.c = lkf.b;
-        zxd zxdVar = new zxd((byte) 13);
-        zxdVar.d = l2fVar.e.a();
-        zxdVar.b = clfVar;
-        zxdVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
-        gh4Var.e = new crf(zxdVar);
-        return new oy(gh4Var, 0);
+        hh4 hh4Var = new hh4();
+        hh4Var.c = nkf.b;
+        byd bydVar = new byd((byte) 13);
+        bydVar.d = n2fVar.e.a();
+        bydVar.b = elfVar;
+        bydVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        hh4Var.e = new erf(bydVar);
+        return new oy(hh4Var, 0);
     }
 
     public t30() {
         this.a = 0L;
-        this.b = h2c.a;
+        this.b = j2c.a;
         this.c = null;
     }
 

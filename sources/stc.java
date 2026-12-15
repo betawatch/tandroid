@@ -1,158 +1,56 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
-import java.util.ArrayList;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class stc {
-    public final eq a;
-    public final eq b;
-    public eq c;
-    public eq d;
-    public boolean e;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class stc extends d4 {
     public int f;
-    public int g;
     public int h;
-    public boolean i;
-    public final Paint j;
-    public final Paint k;
-    public final Paint l;
-    public final ArrayList m;
+    public String n;
+    public final long[] r;
 
-    public stc() {
-        eq eqVar = new eq(80, 80);
-        this.a = eqVar;
-        eq eqVar2 = new eq(80, 80);
-        this.b = eqVar2;
-        this.f = 0;
-        this.g = 0;
-        Paint paint = new Paint(1);
-        this.j = paint;
-        Paint paint2 = new Paint(1);
-        this.k = paint2;
-        Paint paint3 = new Paint(1);
-        this.l = paint3;
-        this.m = new ArrayList();
-        eqVar2.j(0.0f, 0.0f, 80.0f, 80.0f);
-        eqVar.j(0.0f, 0.0f, 80.0f, 80.0f);
-        paint.setColor(-1);
-        paint.setAlpha(35);
-        paint2.setColor(-16777216);
-        paint2.setAlpha(rv7.m1);
-        paint3.setColor(-16777216);
-        paint3.setAlpha(35);
-        ((Paint) eqVar2.a).setAlpha(rv7.J2);
+    public stc(String str) {
+        super(str);
+        this.n = "";
+        this.r = new long[3];
     }
 
-    public final void a(View view) {
-        this.m.add(view);
-    }
-
-    public final Paint b() {
-        return this.i ? this.k : (Paint) this.b.a;
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).invalidate();
+    @Override // b2, zz0
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(d());
+        ByteBuffer allocate = ByteBuffer.allocate(78);
+        allocate.position(6);
+        j1f.d(1, allocate);
+        j1f.d(0, allocate);
+        j1f.d(0, allocate);
+        long[] jArr = this.r;
+        allocate.putInt((int) jArr[0]);
+        allocate.putInt((int) jArr[1]);
+        allocate.putInt((int) jArr[2]);
+        j1f.d(this.f, allocate);
+        j1f.d(this.h, allocate);
+        j1f.b(allocate, 72.0d);
+        j1f.b(allocate, 72.0d);
+        allocate.putInt(0);
+        j1f.d(1, allocate);
+        allocate.put((byte) (vdf.b(this.n) & sv7.d4));
+        allocate.put(vdf.a(this.n));
+        int b = vdf.b(this.n);
+        while (b < 31) {
+            b++;
+            allocate.put((byte) 0);
         }
+        j1f.d(24, allocate);
+        j1f.d(65535, allocate);
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        c(writableByteChannel);
     }
 
-    public final void d(float f, float f2) {
-        float f3 = this.g * 1.12f;
-        float f4 = -f;
-        float f5 = -f2;
-        this.b.l(f4 - ((f3 - this.f) / 2.0f), f5 - ((f3 - this.g) / 2.0f), f3 / ((Bitmap) r1.c).getHeight(), this.h);
-        this.d.j(f4, f5, this.f - f, this.g - f2);
-    }
-
-    public final void e(boolean z) {
-        if (!this.i || z) {
-            this.i = z;
-        } else {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
-            final byte b = 0;
-            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: rtc
-                public final /* synthetic */ stc b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b2 = b;
-                    stc stcVar = this.b;
-                    stcVar.getClass();
-                    switch (b2) {
-                        case 0:
-                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            int i = (int) (35.0f * floatValue);
-                            stcVar.l.setAlpha(i);
-                            stcVar.k.setAlpha((int) (floatValue * 102.0f));
-                            stcVar.j.setAlpha(i);
-                            stcVar.c();
-                            break;
-                        default:
-                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            ((Paint) stcVar.b.a).setAlpha((int) (180.0f * floatValue2));
-                            ((Paint) stcVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
-                            stcVar.c();
-                            break;
-                    }
-                }
-            });
-            ofFloat.setInterpolator(new LinearInterpolator());
-            ofFloat.setDuration(80L);
-            ofFloat.addListener(new hcb(this, (byte) 26));
-            ofFloat.start();
-            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-            final byte b2 = 1;
-            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: rtc
-                public final /* synthetic */ stc b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b22 = b2;
-                    stc stcVar = this.b;
-                    stcVar.getClass();
-                    switch (b22) {
-                        case 0:
-                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            int i = (int) (35.0f * floatValue);
-                            stcVar.l.setAlpha(i);
-                            stcVar.k.setAlpha((int) (floatValue * 102.0f));
-                            stcVar.j.setAlpha(i);
-                            stcVar.c();
-                            break;
-                        default:
-                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            ((Paint) stcVar.b.a).setAlpha((int) (180.0f * floatValue2));
-                            ((Paint) stcVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
-                            stcVar.c();
-                            break;
-                    }
-                }
-            });
-            ofFloat2.setInterpolator(new LinearInterpolator());
-            ofFloat2.setStartDelay(80L);
-            ofFloat2.setDuration(80L);
-            ofFloat2.start();
-        }
-        c();
+    @Override // b2, zz0
+    public final long getSize() {
+        long b = b();
+        return 78 + b + (b + 86 >= 4294967296L ? 16 : 8);
     }
 }

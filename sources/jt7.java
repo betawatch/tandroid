@@ -1,65 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_feed;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class jt7 {
-    public float a;
-    public float b;
-    public mza c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public final /* synthetic */ mt7 g;
-
-    public jt7(mt7 mt7Var, float f, float f2) {
-        this.g = mt7Var;
-        this.a = f;
-        this.b = f2;
-    }
-
-    public final void a(float f) {
-        this.f = false;
-        this.b = f;
-        if (this.c == null) {
-            mza mzaVar = new mza(new uo4(this.a));
-            this.c = mzaVar;
-            mzaVar.m = ds1.n(f, 460.0f, 1.0f);
-            this.c.f(0.001f);
-            this.c.b(new p20(this, (byte) 7));
-            this.c.a(new qx0(this, (byte) 6));
-        }
-        mza mzaVar2 = this.c;
-        if (!mzaVar2.f) {
-            float f2 = this.a;
-            if (f2 == f) {
-                return;
-            }
-            mzaVar2.b = f2;
-            mzaVar2.c = true;
-        }
-        boolean z = f > this.a;
-        this.d = z;
-        mzaVar2.c(z ? f + 0.004f : f - 0.004f);
-    }
-
-    public final boolean b() {
-        if (this.f) {
-            return true;
-        }
-        mza mzaVar = this.c;
-        return mzaVar != null && mzaVar.f;
-    }
-
-    public final void c(float f) {
-        this.f = true;
-        mza mzaVar = this.c;
-        if (mzaVar != null && mzaVar.f) {
-            mzaVar.d();
-        }
-        if (this.a == f) {
-            return;
-        }
-        this.a = f;
-        this.g.y1();
-    }
+    public boolean A;
+    public boolean B;
+    public boolean C;
+    public boolean D;
+    public boolean E;
+    public long F;
+    public TL_feed.FeedPosition G;
+    public TL_feed.FeedPosition H;
+    public vs7 I;
+    public it7 g;
+    public l27 h;
+    public ct7 i;
+    public FrameLayout j;
+    public lt7 k;
+    public LinearLayout l;
+    public ImageView m;
+    public TextView n;
+    public Boolean o;
+    public ViewGroup p;
+    public ro4 q;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+    public boolean z;
+    public final ArrayList a = new ArrayList();
+    public final HashSet b = new HashSet();
+    public final IdentityHashMap c = new IdentityHashMap();
+    public final HashMap d = new HashMap();
+    public final HashMap e = new HashMap();
+    public final HashSet f = new HashSet();
+    public int r = Utilities.b.nextInt(3);
+    public final HashMap J = new HashMap();
 }

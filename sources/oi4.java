@@ -1,26 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class oi4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mj4 b;
+import org.telegram.tgnet.tl.TL_chatlists;
 
-    public /* synthetic */ oi4(mj4 mj4Var, byte b) {
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class oi4 implements zmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nj4 b;
+
+    public /* synthetic */ oi4(nj4 nj4Var, byte b) {
         this.a = b;
-        this.b = mj4Var;
+        this.b = nj4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // zmc
+    public final void a(Object obj) {
         byte b = this.a;
-        mj4 mj4Var = this.b;
+        nj4 nj4Var = this.b;
         switch (b) {
             case 0:
-                mj4Var.q0();
+                nj4Var.finishFragment();
                 break;
+            case 1:
+            case 3:
+                nj4Var.t0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                break;
+            case 2:
             default:
-                mj4Var.p0();
+                nj4Var.s0((TL_chatlists.TL_exportedChatlistInvite) obj);
                 break;
         }
     }

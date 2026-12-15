@@ -1,9 +1,15 @@
 // default package
 
-import java.util.EnumMap;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class led {
+    public final int a;
+    public final byte[] b;
+    public final boolean c;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public interface led {
-    bl0 i(String str, kg0 kg0Var, EnumMap enumMap);
+    public led(int i, boolean z, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = z;
+    }
 }

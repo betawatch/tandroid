@@ -1,6 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class l5f extends v4f {
+public final class l5f {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
+
+    public /* synthetic */ l5f(z4f z4fVar) {
+        this.a = z4fVar.a;
+        this.b = z4fVar.b;
+        this.c = z4fVar.c;
+        this.d = z4fVar.d;
+        this.e = z4fVar.e;
+        this.f = z4fVar.f;
+    }
 }

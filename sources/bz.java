@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class bz extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -45,7 +45,7 @@ public final class bz extends AnimatorListenerAdapter {
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        mza mzaVar;
+        nza nzaVar;
         byte b = this.a;
         b32 b32Var = this.b;
         switch (b) {
@@ -56,7 +56,7 @@ public final class bz extends AnimatorListenerAdapter {
                     b32Var.E = (byte) 0;
                     bm.f3(new c1(this, (byte) 29));
                 }
-                rv7.e().k(rv7.m1, 512);
+                sv7.e().k(sv7.m1, 512);
                 break;
             case 1:
                 if (b32Var.A3 == animator) {
@@ -66,7 +66,7 @@ public final class bz extends AnimatorListenerAdapter {
                 break;
             default:
                 AnimatorSet animatorSet2 = b32Var.y;
-                if (animatorSet2 != null && animatorSet2.equals(animator) && (mzaVar = b32Var.R3) != null && !mzaVar.f) {
+                if (animatorSet2 != null && animatorSet2.equals(animator) && (nzaVar = b32Var.R3) != null && !nzaVar.f) {
                     ip1 ip1Var = b32Var.T3;
                     b32Var.T3 = null;
                     if (ip1Var != null) {

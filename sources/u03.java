@@ -12,7 +12,7 @@ import android.text.TextUtils;
 import android.view.View;
 import android.view.animation.OvershootInterpolator;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class u03 {
     public float A;
@@ -21,7 +21,7 @@ public final class u03 {
     public final boolean D;
     public boolean E;
     public View F;
-    public final yxb H;
+    public final ayb H;
     public boolean a;
     public Paint d;
     public int g;
@@ -45,14 +45,14 @@ public final class u03 {
     public TextPaint e = new TextPaint(1);
     public final RectF f = new RectF();
     public float k = 1.0f;
-    public int u = cyb.dg;
-    public int v = cyb.eg;
+    public int u = eyb.dg;
+    public int v = eyb.eg;
     public int y = 17;
     public byte G = 0;
 
-    public u03(yxb yxbVar, View view, boolean z) {
+    public u03(ayb aybVar, View view, boolean z) {
         this.F = view;
-        this.H = yxbVar;
+        this.H = aybVar;
         this.D = z;
         if (z) {
             Paint paint = new Paint(1);
@@ -70,9 +70,9 @@ public final class u03 {
         byte b = this.G;
         if (b != 1 && b != 2) {
             int i = this.u;
-            yxb yxbVar = this.H;
-            int u0 = cyb.u0(i, yxbVar);
-            int u02 = cyb.u0(this.v, yxbVar);
+            ayb aybVar = this.H;
+            int u0 = eyb.u0(i, aybVar);
+            int u02 = eyb.u0(this.v, aybVar);
             if (this.t != u0) {
                 this.t = u0;
                 this.e.setColor(u0);
@@ -111,7 +111,7 @@ public final class u03 {
         float M = (this.w - bm.M(23.0f)) / 2.0f;
         int i4 = this.r;
         int i5 = this.q;
-        float z2 = i4 == i5 ? i4 : io4.z(1.0f, f6, i5, i4 * f6);
+        float z2 = i4 == i5 ? i4 : jo4.z(1.0f, f6, i5, i4 * f6);
         e(z2);
         if (this.i) {
             float f7 = this.k;
@@ -149,7 +149,7 @@ public final class u03 {
             if (!z3) {
                 M3 = -M3;
             }
-            canvas.translate(f11, io4.z(1.0f, f6, M3, M2));
+            canvas.translate(f11, jo4.z(1.0f, f6, M3, M2));
             this.e.setAlpha((int) (f6 * 255.0f));
             this.p.draw(canvas);
             canvas.restore();
@@ -161,7 +161,7 @@ public final class u03 {
             if (!z3) {
                 M5 = -M5;
             }
-            canvas.translate(f12, io4.z(1.0f, f6, M5, M4));
+            canvas.translate(f12, jo4.z(1.0f, f6, M5, M4));
             this.e.setAlpha((int) (f6 * 255.0f));
             this.m.draw(canvas);
             canvas.restore();
@@ -176,11 +176,11 @@ public final class u03 {
         if (this.o != null) {
             canvas.save();
             canvas.translate(this.z, M + bm.M(4.0f));
-            this.e.setAlpha(rv7.d4);
+            this.e.setAlpha(sv7.d4);
             this.o.draw(canvas);
             canvas.restore();
         }
-        this.e.setAlpha(rv7.d4);
+        this.e.setAlpha(sv7.d4);
         canvas.restore();
     }
 

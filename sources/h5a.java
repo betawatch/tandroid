@@ -1,33 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class h5a extends bue {
-    public final /* synthetic */ l5a a;
+public final class h5a implements TextView.OnEditorActionListener {
+    public final /* synthetic */ g5a a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ TLRPC.Reaction c;
+    public final /* synthetic */ de[] d;
+    public final /* synthetic */ View e;
 
-    public h5a(l5a l5aVar) {
-        this.a = l5aVar;
+    public h5a(g5a g5aVar, int i, TLRPC.Reaction reaction, de[] deVarArr, View view) {
+        this.a = g5aVar;
+        this.b = i;
+        this.c = reaction;
+        this.d = deVarArr;
+        this.e = view;
     }
 
-    @Override // bue
-    public final boolean a(int i, int i2) {
-        l5a l5aVar = this.a;
-        return ((i5a) l5aVar.n.get(i)).equals(l5aVar.r.get(i2));
-    }
-
-    @Override // bue
-    public final boolean b(int i, int i2) {
-        l5a l5aVar = this.a;
-        return ((i5a) l5aVar.n.get(i)).a.h == ((i5a) l5aVar.r.get(i2)).a.h;
-    }
-
-    @Override // bue
-    public final int c() {
-        return this.a.r.size();
-    }
-
-    @Override // bue
-    public final int d() {
-        return this.a.n.size();
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
+        }
+        g5a g5aVar = this.a;
+        String obj = g5aVar.getText().toString();
+        if (obj.length() > 12) {
+            bm.C3(g5aVar);
+            return true;
+        }
+        mj7.s1(this.b).x4(yd9.d(this.c), obj);
+        de[] deVarArr = this.d;
+        de deVar = deVarArr[0];
+        if (deVar != null) {
+            deVar.dismiss();
+        }
+        if (deVarArr[0] == m5a.I) {
+            m5a.I = null;
+        }
+        View view = this.e;
+        if (view != null) {
+            view.requestFocus();
+        }
+        return true;
     }
 }

@@ -1,98 +1,30 @@
 // default package
 
-import android.graphics.Paint;
-import android.os.Build;
-import android.text.TextDirectionHeuristic;
-import android.text.TextDirectionHeuristics;
-import android.text.TextPaint;
-import android.text.method.PasswordTransformationMethod;
-import android.view.ActionMode;
+import android.content.Context;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
 public abstract class mbf {
-    public static hs8 a(sr srVar) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 28) {
-            return new hs8(gp.r(srVar));
+    public static gd6 a(Context context, float f, int i, boolean z, ayb aybVar) {
+        int i2 = eyb.Rc;
+        gd6 gd6Var = new gd6(context, null);
+        gd6Var.setTextSize(1, f);
+        gzb.X(gd6Var, i, aybVar);
+        gzb.G(gd6Var, i2, aybVar);
+        if (z) {
+            gd6Var.setTypeface(bm.o());
         }
-        TextPaint textPaint = new TextPaint(srVar.getPaint());
-        TextDirectionHeuristic textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_LTR;
-        int breakStrategy = srVar.getBreakStrategy();
-        int hyphenationFrequency = srVar.getHyphenationFrequency();
-        if (srVar.getTransformationMethod() instanceof PasswordTransformationMethod) {
-            textDirectionHeuristic = TextDirectionHeuristics.LTR;
-        } else {
-            if (i < 28 || (srVar.getInputType() & 15) != 3) {
-                boolean z = srVar.getLayoutDirection() == 1;
-                switch (srVar.getTextDirection()) {
-                    case 2:
-                        textDirectionHeuristic = TextDirectionHeuristics.ANYRTL_LTR;
-                        break;
-                    case 3:
-                        textDirectionHeuristic = TextDirectionHeuristics.LTR;
-                        break;
-                    case 4:
-                        textDirectionHeuristic = TextDirectionHeuristics.RTL;
-                        break;
-                    case 5:
-                        textDirectionHeuristic = TextDirectionHeuristics.LOCALE;
-                        break;
-                    case 6:
-                        break;
-                    case 7:
-                        textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_RTL;
-                        break;
-                    default:
-                        if (z) {
-                            textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_RTL;
-                            break;
-                        }
-                        break;
-                }
-            } else {
-                byte directionality = Character.getDirectionality(gp.h(ui0.i(srVar.getTextLocale()))[0].codePointAt(0));
-                textDirectionHeuristic = (directionality == 1 || directionality == 2) ? TextDirectionHeuristics.RTL : TextDirectionHeuristics.LTR;
-            }
-        }
-        return new hs8(textPaint, textDirectionHeuristic, breakStrategy, hyphenationFrequency);
+        return gd6Var;
     }
 
-    public static void b(TextView textView, int i) {
-        if (i < 0) {
-            id8.h();
-            return;
+    public static TextView b(Context context, float f, int i, boolean z, ayb aybVar) {
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, f);
+        gzb.X(textView, i, aybVar);
+        if (z) {
+            textView.setTypeface(bm.o());
         }
-        if (Build.VERSION.SDK_INT >= 28) {
-            gp.y(textView, i);
-            return;
-        }
-        Paint.FontMetricsInt fontMetricsInt = textView.getPaint().getFontMetricsInt();
-        int i2 = textView.getIncludeFontPadding() ? fontMetricsInt.top : fontMetricsInt.ascent;
-        if (i > Math.abs(i2)) {
-            textView.setPadding(textView.getPaddingLeft(), i + i2, textView.getPaddingRight(), textView.getPaddingBottom());
-        }
-    }
-
-    public static void c(TextView textView, int i) {
-        if (i < 0) {
-            id8.h();
-            return;
-        }
-        Paint.FontMetricsInt fontMetricsInt = textView.getPaint().getFontMetricsInt();
-        int i2 = textView.getIncludeFontPadding() ? fontMetricsInt.bottom : fontMetricsInt.descent;
-        if (i > Math.abs(i2)) {
-            textView.setPadding(textView.getPaddingLeft(), textView.getPaddingTop(), textView.getPaddingRight(), i - i2);
-        }
-    }
-
-    public static ActionMode.Callback d(ActionMode.Callback callback) {
-        return (!(callback instanceof ywb) || Build.VERSION.SDK_INT < 26) ? callback : ((ywb) callback).a;
-    }
-
-    public static ActionMode.Callback e(ActionMode.Callback callback, TextView textView) {
-        int i = Build.VERSION.SDK_INT;
-        return (i < 26 || i > 27 || (callback instanceof ywb) || callback == null) ? callback : new ywb(callback, textView);
+        return textView;
     }
 }

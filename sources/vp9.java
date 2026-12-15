@@ -1,31 +1,18 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
 public final class vp9 {
+    public static final vp9 e = new vp9(-1, 0, 0, -1);
     public final long a;
-    public final byte[] b;
+    public final int b;
     public final int c;
     public final int d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final u67 h;
-    public final ArrayList i;
-    public final ArrayList j;
 
-    public vp9(long j, byte[] bArr, int i, int i2, boolean z, boolean z2, boolean z3, u67 u67Var, ArrayList arrayList, ArrayList arrayList2) {
+    public vp9(int i, int i2, int i3, long j) {
         this.a = j;
-        this.b = bArr;
-        this.c = i;
-        this.d = i2;
-        this.e = z;
-        this.f = z2;
-        this.g = z3;
-        this.h = u67Var;
-        this.i = arrayList;
-        this.j = arrayList2;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 }

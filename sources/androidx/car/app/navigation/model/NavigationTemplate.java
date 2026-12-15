@@ -5,15 +5,15 @@ import androidx.car.app.model.CarColor;
 import androidx.car.app.model.Toggle;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class NavigationTemplate implements oub {
+public final class NavigationTemplate implements qub {
     private final ActionStrip mActionStrip;
     private final CarColor mBackgroundColor;
     private final TravelEstimate mDestinationTravelEstimate;
     private final ActionStrip mMapActionStrip;
-    private final ir7 mNavigationInfo;
-    private final k68 mPanModeDelegate;
+    private final jr7 mNavigationInfo;
+    private final l68 mPanModeDelegate;
     private final Toggle mPanModeToggle;
 
     private NavigationTemplate() {
@@ -60,11 +60,11 @@ public final class NavigationTemplate implements oub {
         return this.mMapActionStrip;
     }
 
-    public ir7 getNavigationInfo() {
+    public jr7 getNavigationInfo() {
         return this.mNavigationInfo;
     }
 
-    public k68 getPanModeDelegate() {
+    public l68 getPanModeDelegate() {
         return this.mPanModeDelegate;
     }
 
@@ -81,7 +81,7 @@ public final class NavigationTemplate implements oub {
         return "NavigationTemplate";
     }
 
-    public NavigationTemplate(hr7 hr7Var) {
+    public NavigationTemplate(ir7 ir7Var) {
         throw null;
     }
 }

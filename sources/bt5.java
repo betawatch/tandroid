@@ -1,31 +1,55 @@
 // default package
 
-import android.os.SystemClock;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class bt5 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ rt5 b;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bt5 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
 
-    public bt5(rt5 rt5Var, int i) {
-        this.b = rt5Var;
-        this.a = i;
+    public /* synthetic */ bt5(int i, String str, boolean z) {
+        this.c = i;
+        this.b = str;
+        this.d = z;
     }
 
-    public final void a(nh4 nh4Var, final String str, final long j, final long j2, final boolean z) {
-        this.b.u.put(str, new long[]{j, j2});
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j3 = nh4Var.S;
-        if (j3 == 0 || j3 < elapsedRealtime - 100 || j == j2) {
-            nh4Var.S = elapsedRealtime;
-            final int i = this.a;
-            bm.f3(new Runnable() { // from class: zs5
-                @Override // java.lang.Runnable
-                public final void run() {
-                    rv7.f(i).k(rv7.Y1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        int i = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                sv7.f(i).k(sv7.X1, str, Boolean.valueOf(z));
+                break;
+            default:
+                mbd mbdVar = (mbd) pbd.a.get(str);
+                if (mbdVar != null && mbdVar.v != null) {
+                    if (!pbd.g.contains(mbdVar)) {
+                        mbdVar.M = i;
+                        mbdVar.N = z;
+                        ArrayList arrayList = pbd.f;
+                        arrayList.remove(mbdVar);
+                        arrayList.add(mbdVar);
+                        pbd.o();
+                        break;
+                    } else {
+                        mbdVar.M = i;
+                        mbdVar.v.m(i);
+                        break;
+                    }
                 }
-            });
+                break;
         }
+    }
+
+    public /* synthetic */ bt5(String str, int i, boolean z) {
+        this.b = str;
+        this.c = i;
+        this.d = z;
     }
 }

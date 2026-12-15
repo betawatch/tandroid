@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public interface e93 {
     long A0(long j, long j2);
@@ -11,7 +11,7 @@ public interface e93 {
 
     long T(long j, long j2);
 
-    pb9 V(long j);
+    qb9 V(long j);
 
     long Z1(long j);
 

@@ -16,7 +16,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class km implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -42,48 +42,48 @@ public final /* synthetic */ class km implements RequestDelegate {
         switch (this.a) {
             case 0:
                 mm mmVar = (mm) this.b;
-                rv7.f(mmVar.e).d(new lm(mmVar, (ArrayList) this.c, tLObject, null == true ? 1 : 0));
+                sv7.f(mmVar.e).d(new lm(mmVar, (ArrayList) this.c, tLObject, null == true ? 1 : 0));
                 break;
             case 1:
-                bm.f3(new iy6((p30) this.b, (de) this.c, tLObject, b));
+                bm.f3(new jy6((p30) this.b, (de) this.c, tLObject, b));
                 break;
             case 2:
-                bm.f3(new iy6(tLObject, (lj7) this.b, (pba) this.c));
+                bm.f3(new jy6(tLObject, (mj7) this.b, (qba) this.c));
                 break;
             case 3:
-                lj7 lj7Var = (lj7) this.b;
-                l85 l85Var = (l85) this.c;
+                mj7 mj7Var = (mj7) this.b;
+                m85 m85Var = (m85) this.c;
                 if (tLObject instanceof TLRPC.TL_contacts_found) {
                     TLRPC.TL_contacts_found tL_contacts_found = (TLRPC.TL_contacts_found) tLObject;
-                    lj7Var.k4(tL_contacts_found.users, false);
+                    mj7Var.k4(tL_contacts_found.users, false);
                     ArrayList arrayList = new ArrayList();
                     for (int i = 0; i < tL_contacts_found.users.size(); i++) {
                         TLRPC.User user = tL_contacts_found.users.get(i);
-                        if (!user.self && !rlc.z(user) && !rlc.C(user.id)) {
+                        if (!user.self && !tlc.z(user) && !tlc.C(user.id)) {
                             arrayList.add(user);
                         }
                     }
-                    bm.f3(new d40(l85Var, arrayList, (byte) 12));
+                    bm.f3(new d40(m85Var, arrayList, (byte) 12));
                     break;
                 }
                 break;
             case 4:
-                bm.f3(new bg7(tLObject, (ArrayList) this.c, (String) this.b, tL_error, (byte) 12));
+                bm.f3(new cg7(tLObject, (ArrayList) this.c, (String) this.b, tL_error, (byte) 12));
                 break;
             case 5:
-                bm.f3(new iy6((byte) 25, this.b, this.c, tLObject));
+                bm.f3(new jy6((byte) 25, this.b, this.c, tLObject));
                 break;
             case 6:
-                bm.f3(new bg7((iu0) this.b, tLObject, (String) this.c, tL_error, (byte) 13));
+                bm.f3(new cg7((iu0) this.b, tLObject, (String) this.c, tL_error, (byte) 13));
                 break;
             case 7:
-                bm.f3(new iy6((byte) 26, this.b, this.c, tLObject));
+                bm.f3(new jy6((byte) 26, this.b, this.c, tLObject));
                 break;
             case 8:
                 bm.f3(new xw0((a61) this.b, tLObject, (TL_account.TL_businessChatLink) this.c, b2));
                 break;
             case 9:
-                bm.f3(new bg7((y91) this.b, tL_error, tLObject, (Calendar) this.c, (byte) 19));
+                bm.f3(new cg7((y91) this.b, tL_error, tLObject, (Calendar) this.c, (byte) 19));
                 break;
             case 10:
                 zh1 zh1Var = (zh1) this.b;
@@ -92,7 +92,7 @@ public final /* synthetic */ class km implements RequestDelegate {
                 bm.f3(new xw0(zh1Var, tLObject, deVar, (byte) 17));
                 break;
             case 11:
-                bm.f3(new xw0((gj1) this.b, tLObject, (byb) this.c, b4));
+                bm.f3(new xw0((gj1) this.b, tLObject, (dyb) this.c, b4));
                 break;
             case 12:
                 bm.f3(new xw0((vk1) this.b, tLObject, (Activity) this.c, (byte) 21));
@@ -124,10 +124,10 @@ public final /* synthetic */ class km implements RequestDelegate {
                 }
                 break;
             case 16:
-                bm.f3(new kp1((gw1) this.b, tLObject, tL_error, (zl7) this.c, (byte) 0));
+                bm.f3(new kp1((gw1) this.b, tLObject, tL_error, (am7) this.c, (byte) 0));
                 break;
             case 17:
-                bm.f3(new ip1((ju1) this.b, tLObject, (ab7) this.c, b3));
+                bm.f3(new ip1((ju1) this.b, tLObject, (bb7) this.c, b3));
                 break;
             case 18:
                 bm.f3(new kz1((b32) this.b, (q22) this.c, b2));
@@ -155,17 +155,17 @@ public final /* synthetic */ class km implements RequestDelegate {
                 bm.f3(new kp1(xf2Var, tL_error, tLObject, twoStepVerificationActivity, false, (byte) 9));
                 break;
             case 23:
-                bm.f3(new ip1((tg2) this.b, tLObject, (byb) this.c, b4));
+                bm.f3(new ip1((tg2) this.b, tLObject, (dyb) this.c, b4));
                 break;
             case 24:
-                bm.f3(new kc2((ni2) this.b, (ji7) this.c, (byte) 15));
+                bm.f3(new kc2((ni2) this.b, (ki7) this.c, (byte) 15));
                 break;
             case 25:
-                ConnectionsManager.lambda$sendRequestTyped$3((Executor) this.b, (qmc) this.c, tLObject, tL_error);
+                ConnectionsManager.lambda$sendRequestTyped$3((Executor) this.b, (smc) this.c, tLObject, tL_error);
                 break;
             case 26:
                 by2 by2Var = (by2) this.b;
-                kw8 kw8Var = (kw8) this.c;
+                lw8 lw8Var = (lw8) this.c;
                 if (tL_error == null) {
                     by2Var.a0.clear();
                     by2Var.Z.clear();
@@ -176,10 +176,10 @@ public final /* synthetic */ class km implements RequestDelegate {
                     by2Var.b = false;
                     by2Var.r = false;
                     by2Var.w = "";
-                    bm.f3(new kc2(by2Var, kw8Var, b6));
+                    bm.f3(new kc2(by2Var, lw8Var, b6));
                     break;
                 } else {
-                    bm.f3(kw8Var);
+                    bm.f3(lw8Var);
                     break;
                 }
             case 27:
@@ -228,7 +228,7 @@ public final /* synthetic */ class km implements RequestDelegate {
                 }
                 break;
             default:
-                bm.f3(new g33((uy3) this.b, tLObject, (ab7) this.c, (byte) 16));
+                bm.f3(new g33((vy3) this.b, tLObject, (bb7) this.c, (byte) 16));
                 break;
         }
     }

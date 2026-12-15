@@ -1,16 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.os.SystemClock;
+import j$.util.Collection;
+import java.util.WeakHashMap;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class x1d {
-    public boolean a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public long h;
-    public long i;
-    public long j;
+public final class x1d implements Runnable {
+    public final /* synthetic */ y1d a;
+
+    public x1d(y1d y1dVar) {
+        this.a = y1dVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        y1d y1dVar = this.a;
+        WeakHashMap weakHashMap = y1dVar.e;
+        Collection.-EL.removeIf(weakHashMap.entrySet(), new bi((byte) 3, uptimeMillis));
+        if (weakHashMap.isEmpty()) {
+            y1dVar.a();
+        } else {
+            y1dVar.d.postDelayed(this, 250L);
+        }
+    }
 }

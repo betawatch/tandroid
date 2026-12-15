@@ -4,54 +4,54 @@ import android.graphics.drawable.Drawable;
 import org.telegram.ui.Components.FragmentContextView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class oh implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ um5 b;
+    public final /* synthetic */ vm5 b;
 
-    public /* synthetic */ oh(um5 um5Var, byte b) {
+    public /* synthetic */ oh(vm5 vm5Var, byte b) {
         this.a = b;
-        this.b = um5Var;
+        this.b = vm5Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        um5 um5Var = this.b;
+        vm5 vm5Var = this.b;
         switch (b) {
             case 0:
-                bm.E2(um5Var);
+                bm.E2(vm5Var);
                 break;
             case 1:
-                bm.E2(um5Var);
+                bm.E2(vm5Var);
                 break;
             case 2:
-                bm.E2(um5Var);
+                bm.E2(vm5Var);
                 break;
             case 3:
                 float[] fArr = FragmentContextView.W0;
-                bm.E2(um5Var);
+                bm.E2(vm5Var);
                 break;
             case 4:
             case 7:
-                um5Var.f(true);
+                vm5Var.f(true);
                 break;
             case 5:
-                um5Var.z();
+                vm5Var.z();
                 break;
             case 6:
                 Drawable[] drawableArr = PhotoViewer.f9;
-                bm.E2(um5Var);
+                bm.E2(vm5Var);
                 break;
             case 8:
-                bm.E2(um5Var);
+                bm.E2(vm5Var);
                 break;
             case 9:
-                bm.E2(um5Var);
+                bm.E2(vm5Var);
                 break;
             default:
-                bm.E2(um5Var);
+                bm.E2(vm5Var);
                 break;
         }
     }

@@ -1,6 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class e79 extends Exception {
+public final class e79 extends c4 {
+    public static final Parcelable.Creator<e79> CREATOR = new okd((byte) 29);
+    public final String a;
+    public final String b;
+    public final String c;
+
+    public e79(String str, String str2, String str3) {
+        l7f.h(str);
+        this.a = str;
+        l7f.h(str2);
+        this.b = str2;
+        this.c = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof e79)) {
+            return false;
+        }
+        e79 e79Var = (e79) obj;
+        return j6f.a(this.a, e79Var.a) && j6f.a(this.b, e79Var.b) && j6f.a(this.c, e79Var.c);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("PublicKeyCredentialRpEntity{\n id='");
+        sb.append(this.a);
+        sb.append("', \n name='");
+        sb.append(this.b);
+        sb.append("', \n icon='");
+        return o40.l(sb, this.c, "'}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.l(parcel, 2, this.a);
+        o9f.l(parcel, 3, this.b);
+        o9f.l(parcel, 4, this.c);
+        o9f.s(parcel, r);
+    }
 }

@@ -20,7 +20,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class j81 extends oa {
     public final /* synthetic */ byte d;
@@ -33,19 +33,19 @@ public final class j81 extends oa {
         this.e = context;
     }
 
-    @Override // cg9
-    public final boolean D(eh9 eh9Var) {
+    @Override // dg9
+    public final boolean D(fh9 fh9Var) {
         int i;
         switch (this.d) {
             case 0:
-                long b = eh9Var.b();
+                long b = fh9Var.b();
                 l81 l81Var = (l81) this.f;
-                if (b == l81Var.K || (((i = eh9Var.f) == 2 && l81Var.H > 0 && !l81Var.L) || i == 5 || i == 7 || i == 11)) {
+                if (b == l81Var.K || (((i = fh9Var.f) == 2 && l81Var.H > 0 && !l81Var.L) || i == 5 || i == 7 || i == 11)) {
                     break;
                 }
                 break;
             default:
-                int i2 = eh9Var.f;
+                int i2 = fh9Var.f;
                 if (i2 != 0 && i2 != 4) {
                     break;
                 }
@@ -54,7 +54,7 @@ public final class j81 extends oa {
         return true;
     }
 
-    @Override // ig9
+    @Override // jg9
     public final int b() {
         byte b = this.d;
         e eVar = this.f;
@@ -66,7 +66,7 @@ public final class j81 extends oa {
         }
     }
 
-    @Override // ig9
+    @Override // jg9
     public final int d(int i) {
         byte b = this.d;
         e eVar = this.f;
@@ -78,14 +78,14 @@ public final class j81 extends oa {
                 if (i < 0 || i >= arrayList.size()) {
                     return 5;
                 }
-                return ((xx7) arrayList.get(i)).a;
+                return ((yx7) arrayList.get(i)).a;
         }
     }
 
-    @Override // ig9
-    public final void t(eh9 eh9Var, int i) {
+    @Override // jg9
+    public final void t(fh9 fh9Var, int i) {
         int i2;
-        wub wubVar;
+        yub yubVar;
         byte b = this.d;
         e eVar = this.f;
         switch (b) {
@@ -93,36 +93,36 @@ public final class j81 extends oa {
                 l81 l81Var = (l81) eVar;
                 ArrayList arrayList = l81Var.g0;
                 h81 h81Var = (h81) arrayList.get(i);
-                int i3 = eh9Var.f;
-                View view = eh9Var.a;
+                int i3 = fh9Var.f;
+                View view = fh9Var.a;
                 if (i3 == 0) {
-                    uwb uwbVar = (uwb) view;
+                    wwb wwbVar = (wwb) view;
                     if (i == l81Var.K) {
-                        uwbVar.c(hi6.M0(2131748145, null), null, false, false);
+                        wwbVar.c(ii6.M0(2131748145, null), null, false, false);
                         break;
                     }
                 } else if (i3 == 1) {
-                    ((mvb) view).setText(bm.V2(h81Var.e));
+                    ((ovb) view).setText(bm.V2(h81Var.e));
                     break;
                 } else if (i3 == 2) {
-                    final dfb dfbVar = (dfb) view;
+                    final efb efbVar = (efb) view;
                     boolean z = l81Var.L;
                     long j = l81Var.e;
                     long j2 = l81Var.H;
                     long j3 = l81Var.J;
                     long j4 = l81Var.I;
-                    vl4 vl4Var = dfbVar.J;
-                    View view2 = dfbVar.x;
-                    TextView textView = dfbVar.n;
-                    TextView textView2 = dfbVar.h;
-                    TextView textView3 = dfbVar.w;
-                    uwb uwbVar2 = dfbVar.E;
-                    dfbVar.e = z;
-                    TextView textView4 = dfbVar.r;
-                    textView4.setText(hi6.a0("TotalDeviceFreeSize", null, 2131743531, bm.j0(j3, false, false)));
-                    TextView textView5 = dfbVar.s;
+                    wl4 wl4Var = efbVar.J;
+                    View view2 = efbVar.x;
+                    TextView textView = efbVar.n;
+                    TextView textView2 = efbVar.h;
+                    TextView textView3 = efbVar.w;
+                    wwb wwbVar2 = efbVar.E;
+                    efbVar.e = z;
+                    TextView textView4 = efbVar.r;
+                    textView4.setText(ii6.a0("TotalDeviceFreeSize", null, 2131743531, bm.j0(j3, false, false)));
+                    TextView textView5 = efbVar.s;
                     long j5 = j4 - j3;
-                    textView5.setText(hi6.a0("TotalDeviceSize", null, 2131743530, bm.j0(j5, false, false)));
+                    textView5.setText(ii6.a0("TotalDeviceSize", null, 2131743530, bm.j0(j5, false, false)));
                     if (z) {
                         textView3.setVisibility(0);
                         textView2.setVisibility(8);
@@ -130,32 +130,32 @@ public final class j81 extends oa {
                         textView5.setVisibility(8);
                         textView.setVisibility(8);
                         view2.setVisibility(8);
-                        uwbVar2.setVisibility(8);
-                        dfbVar.F = 0.0f;
-                        dfbVar.G = 0.0f;
-                        if (vl4Var != null) {
-                            vl4Var.c(textView3);
+                        wwbVar2.setVisibility(8);
+                        efbVar.F = 0.0f;
+                        efbVar.G = 0.0f;
+                        if (wl4Var != null) {
+                            wl4Var.c(textView3);
                         }
                     } else {
-                        if (vl4Var != null) {
-                            vl4Var.F(textView3);
+                        if (wl4Var != null) {
+                            wl4Var.F(textView3);
                         }
                         textView3.setVisibility(8);
                         if (j2 > 0) {
                             i2 = 0;
                             view2.setVisibility(0);
-                            uwbVar2.setVisibility(0);
+                            wwbVar2.setVisibility(0);
                             textView2.setVisibility(0);
                             textView.setVisibility(8);
-                            uwbVar2.c(hi6.M0(2131752006, null), bm.j0(j2, false, false), false, true);
-                            textView2.setText(hi6.a0("TelegramCacheSize", null, 2131743802, bm.j0(j2 + j, false, false)));
+                            wwbVar2.c(ii6.M0(2131752006, null), bm.j0(j2, false, false), false, true);
+                            textView2.setText(ii6.a0("TelegramCacheSize", null, 2131743802, bm.j0(j2 + j, false, false)));
                         } else {
                             i2 = 0;
                             textView2.setVisibility(8);
                             textView.setVisibility(0);
-                            textView.setText(hi6.a0("LocalDatabaseSize", null, 2131748487, bm.j0(j, false, false)));
+                            textView.setText(ii6.a0("LocalDatabaseSize", null, 2131748487, bm.j0(j, false, false)));
                             view2.setVisibility(8);
-                            uwbVar2.setVisibility(8);
+                            wwbVar2.setVisibility(8);
                         }
                         textView4.setVisibility(i2);
                         textView5.setVisibility(i2);
@@ -163,95 +163,95 @@ public final class j81 extends oa {
                         float f2 = j4;
                         float f3 = f / f2;
                         float f4 = j5 / f2;
-                        if (dfbVar.F != f3) {
-                            ValueAnimator valueAnimator = dfbVar.H;
+                        if (efbVar.F != f3) {
+                            ValueAnimator valueAnimator = efbVar.H;
                             if (valueAnimator != null) {
                                 valueAnimator.cancel();
                             }
                             final byte b2 = 0;
-                            ValueAnimator ofFloat = ValueAnimator.ofFloat(dfbVar.F, f3);
-                            dfbVar.H = ofFloat;
-                            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: cfb
+                            ValueAnimator ofFloat = ValueAnimator.ofFloat(efbVar.F, f3);
+                            efbVar.H = ofFloat;
+                            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: dfb
                                 @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                                 public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
                                     byte b3 = b2;
-                                    dfb dfbVar2 = dfbVar;
-                                    dfbVar2.getClass();
+                                    efb efbVar2 = efbVar;
+                                    efbVar2.getClass();
                                     switch (b3) {
                                         case 0:
-                                            dfbVar2.F = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                            dfbVar2.invalidate();
+                                            efbVar2.F = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                            efbVar2.invalidate();
                                             break;
                                         default:
-                                            dfbVar2.G = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                            dfbVar2.invalidate();
+                                            efbVar2.G = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                            efbVar2.invalidate();
                                             break;
                                     }
                                 }
                             });
-                            dfbVar.H.start();
+                            efbVar.H.start();
                         }
-                        if (dfbVar.G != f4) {
-                            ValueAnimator valueAnimator2 = dfbVar.I;
+                        if (efbVar.G != f4) {
+                            ValueAnimator valueAnimator2 = efbVar.I;
                             if (valueAnimator2 != null) {
                                 valueAnimator2.cancel();
                             }
                             final byte b3 = 1;
-                            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(dfbVar.G, f4);
-                            dfbVar.I = ofFloat2;
-                            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: cfb
+                            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(efbVar.G, f4);
+                            efbVar.I = ofFloat2;
+                            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: dfb
                                 @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                                 public final void onAnimationUpdate(ValueAnimator valueAnimator22) {
                                     byte b32 = b3;
-                                    dfb dfbVar2 = dfbVar;
-                                    dfbVar2.getClass();
+                                    efb efbVar2 = efbVar;
+                                    efbVar2.getClass();
                                     switch (b32) {
                                         case 0:
-                                            dfbVar2.F = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
-                                            dfbVar2.invalidate();
+                                            efbVar2.F = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
+                                            efbVar2.invalidate();
                                             break;
                                         default:
-                                            dfbVar2.G = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
-                                            dfbVar2.invalidate();
+                                            efbVar2.G = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
+                                            efbVar2.invalidate();
                                             break;
                                     }
                                 }
                             });
-                            dfbVar.I.start();
+                            efbVar.I.start();
                         }
                     }
-                    ezb.X(uwbVar2.getTextView(), cyb.A6, null);
-                    dfbVar.requestLayout();
+                    gzb.X(wwbVar2.getTextView(), eyb.A6, null);
+                    efbVar.requestLayout();
                     break;
                 } else if (i3 == 3) {
-                    vl5 vl5Var = (vl5) view;
-                    vl5Var.setText(((h81) arrayList.get(i)).d);
+                    wl5 wl5Var = (wl5) view;
+                    wl5Var.setText(((h81) arrayList.get(i)).d);
                     ((h81) arrayList.get(i)).getClass();
-                    vl5Var.setTopMargin(15);
+                    wl5Var.setTopMargin(15);
                     ((h81) arrayList.get(i)).getClass();
-                    vl5Var.setBottomMargin(0);
+                    wl5Var.setBottomMargin(0);
                     break;
                 } else if (i3 == 7) {
-                    wub wubVar2 = (wub) view;
+                    yub yubVar2 = (yub) view;
                     i71 i71Var = l81Var.getMessagesController().k4;
                     int i4 = h81Var.c;
                     int size = i71Var.d(((h81) arrayList.get(i)).c).size();
-                    String G = size > 0 ? hi6.G(size, "ExceptionShort", Integer.valueOf(size)) : null;
+                    String G = size > 0 ? ii6.G(size, "ExceptionShort", Integer.valueOf(size)) : null;
                     String f5 = i71.f(i71Var.c(i4));
                     if (((h81) arrayList.get(i)).c == 0) {
-                        wubVar = wubVar2;
-                        wubVar.r(hi6.M0(2131746397, null), f5, true, R.drawable.msg_filled_menu_users, -11565578, -13276952, true);
+                        yubVar = yubVar2;
+                        yubVar.r(ii6.M0(2131746397, null), f5, true, R.drawable.msg_filled_menu_users, -11565578, -13276952, true);
                     } else {
-                        wubVar = wubVar2;
+                        yubVar = yubVar2;
                         if (((h81) arrayList.get(i)).c == 1) {
-                            wubVar.r(hi6.M0(2131749178, null), f5, true, R.drawable.msg_filled_menu_groups, -11154873, -14175180, true);
+                            yubVar.r(ii6.M0(2131749178, null), f5, true, R.drawable.msg_filled_menu_groups, -11154873, -14175180, true);
                         } else if (((h81) arrayList.get(i)).c == 2) {
-                            wubVar.r(hi6.M0(2131752625, null), f5, true, R.drawable.msg_filled_menu_channels, -1007845, -1996271, true);
+                            yubVar.r(ii6.M0(2131752625, null), f5, true, R.drawable.msg_filled_menu_channels, -1007845, -1996271, true);
                         } else if (((h81) arrayList.get(i)).c == 3) {
-                            wubVar.r(hi6.M0(2131752621, null), f5, false, R.drawable.msg_filled_stories, -765355, -2148011, false);
+                            yubVar.r(ii6.M0(2131752621, null), f5, false, R.drawable.msg_filled_stories, -765355, -2148011, false);
                         }
                     }
-                    wubVar.setSubtitle(G);
+                    yubVar.setSubtitle(G);
                     break;
                 } else {
                     switch (i3) {
@@ -281,13 +281,13 @@ public final class j81 extends oa {
                             int i7 = iArr[i6];
                             SpannableString spannableString = new SpannableString(i7 <= 0 ? String.format("<%.1f%%", Float.valueOf(1.0f)) : String.format("%d%%", Integer.valueOf(i7)));
                             spannableString.setSpan(new RelativeSizeSpan(0.834f), 0, spannableString.length(), 33);
-                            spannableString.setSpan(new dic(bm.o()), 0, spannableString.length(), 33);
+                            spannableString.setSpan(new fic(bm.o()), 0, spannableString.length(), 33);
                             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
                             spannableStringBuilder.append((CharSequence) "  ");
                             spannableStringBuilder.append((CharSequence) spannableString);
                             dj2Var.e(spannableStringBuilder, bm.j0(h81Var.g, false, false), p0, h81Var.f >= 0 ? !h81Var.j : !l81Var.M, false);
                             int i8 = h81Var.h;
-                            int i9 = cyb.e7;
+                            int i9 = eyb.e7;
                             yi2 yi2Var = dj2Var.r;
                             if (yi2Var != null) {
                                 yi2Var.b(i8, i8, i9);
@@ -306,61 +306,61 @@ public final class j81 extends oa {
             default:
                 ArrayList arrayList2 = ((NotificationsCustomSettingsActivity) eVar).J;
                 if (i >= 0 && i < arrayList2.size()) {
-                    xx7 xx7Var = (xx7) arrayList2.get(i);
+                    yx7 yx7Var = (yx7) arrayList2.get(i);
                     int i10 = i + 1;
-                    boolean z3 = i10 < arrayList2.size() && ((xx7) arrayList2.get(i10)).a != 4;
-                    int i11 = eh9Var.f;
-                    View view3 = eh9Var.a;
+                    boolean z3 = i10 < arrayList2.size() && ((yx7) arrayList2.get(i10)).a != 4;
+                    int i11 = fh9Var.f;
+                    View view3 = fh9Var.a;
                     switch (i11) {
                         case 0:
-                            ((vl5) view3).setText(xx7Var.e);
+                            ((wl5) view3).setText(yx7Var.e);
                             break;
                         case 1:
-                            ((avb) view3).f(String.valueOf(xx7Var.e), xx7Var.i, z3);
+                            ((cvb) view3).f(String.valueOf(yx7Var.e), yx7Var.i, z3);
                             break;
                         case 2:
-                            ((alc) view3).f(xx7Var.g, null, z3);
+                            ((clc) view3).f(yx7Var.g, null, z3);
                             break;
                         case 3:
-                            ((cvb) view3).b(xx7Var.h, String.valueOf(xx7Var.e), z3);
+                            ((evb) view3).b(yx7Var.h, String.valueOf(yx7Var.e), z3);
                             break;
                         case 4:
-                            mvb mvbVar = (mvb) view3;
-                            if (xx7Var.e != null) {
-                                mvbVar.setFixedSize(0);
-                                mvbVar.setText(xx7Var.e);
+                            ovb ovbVar = (ovb) view3;
+                            if (yx7Var.e != null) {
+                                ovbVar.setFixedSize(0);
+                                ovbVar.setText(yx7Var.e);
                                 break;
                             } else {
-                                mvbVar.setFixedSize(12);
-                                mvbVar.setText(null);
+                                ovbVar.setFixedSize(12);
+                                ovbVar.setText(null);
                                 break;
                             }
                         case 5:
-                            ((uwb) view3).c(xx7Var.e, xx7Var.f, false, z3);
+                            ((wwb) view3).c(yx7Var.e, yx7Var.f, false, z3);
                             break;
                         case 6:
-                            cx7 cx7Var = (cx7) view3;
-                            cx7Var.setDrawLine(true);
-                            cx7Var.setChecked(xx7Var.i);
-                            cx7Var.b(xx7Var.e, xx7Var.f, xx7Var.d, xx7Var.i, 0, false, z3, true);
+                            dx7 dx7Var = (dx7) view3;
+                            dx7Var.setDrawLine(true);
+                            dx7Var.setChecked(yx7Var.i);
+                            dx7Var.b(yx7Var.e, yx7Var.f, yx7Var.d, yx7Var.i, 0, false, z3, true);
                             break;
                         case 7:
-                            wub wubVar3 = (wub) view3;
-                            if (xx7Var.d != 0) {
-                                wubVar3.g(cyb.p6, cyb.o6);
-                                wubVar3.o(xx7Var.d, String.valueOf(xx7Var.e), z3);
+                            yub yubVar3 = (yub) view3;
+                            if (yx7Var.d != 0) {
+                                yubVar3.g(eyb.p6, eyb.o6);
+                                yubVar3.o(yx7Var.d, String.valueOf(yx7Var.e), z3);
                                 break;
                             } else {
-                                wubVar3.g(-1, cyb.j7);
-                                wubVar3.k(String.valueOf(xx7Var.e), z3);
+                                yubVar3.g(-1, eyb.j7);
+                                yubVar3.k(String.valueOf(yx7Var.e), z3);
                                 break;
                             }
                         case 8:
-                            wx7 wx7Var = (wx7) view3;
-                            wx7Var.g(cyb.p6, cyb.o6);
-                            String str2 = xx7Var.e;
-                            ct8.u(wx7Var.b0.animate().rotation(xx7Var.d == 1 ? 0.0f : 180.0f), f73.h, 340L);
-                            wx7Var.k(str2, z3);
+                            xx7 xx7Var = (xx7) view3;
+                            xx7Var.g(eyb.p6, eyb.o6);
+                            String str2 = yx7Var.e;
+                            dt8.u(xx7Var.b0.animate().rotation(yx7Var.d == 1 ? 0.0f : 180.0f), f73.h, 340L);
+                            xx7Var.k(str2, z3);
                             break;
                     }
                 }
@@ -368,12 +368,12 @@ public final class j81 extends oa {
         }
     }
 
-    @Override // ig9
-    public final eh9 x(ViewGroup viewGroup, int i) {
+    @Override // jg9
+    public final fh9 x(ViewGroup viewGroup, int i) {
         View view;
         View view2;
-        yxb yxbVar;
-        FrameLayout cx7Var;
+        ayb aybVar;
+        FrameLayout dx7Var;
         byte b = this.d;
         Context context = this.e;
         e eVar = this.f;
@@ -383,18 +383,18 @@ public final class j81 extends oa {
                 if (i != 0) {
                     switch (i) {
                         case 2:
-                            dfb dfbVar = new dfb(context);
+                            efb efbVar = new efb(context);
                             Paint paint = new Paint(1);
-                            dfbVar.a = paint;
+                            efbVar.a = paint;
                             Paint paint2 = new Paint(1);
                             Paint paint3 = new Paint(1);
-                            dfbVar.b = paint3;
+                            efbVar.b = paint3;
                             Paint paint4 = new Paint(1);
-                            dfbVar.c = paint4;
-                            dfbVar.d = new Paint();
-                            tf1 tf1Var = new tf1(rv7.w3, rv7.d4);
-                            dfbVar.M = tf1Var;
-                            dfbVar.setWillNotDraw(false);
+                            efbVar.c = paint4;
+                            efbVar.d = new Paint();
+                            tf1 tf1Var = new tf1(sv7.w3, sv7.d4);
+                            efbVar.M = tf1Var;
+                            efbVar.setWillNotDraw(false);
                             tf1Var.k = false;
                             paint.setStrokeWidth(bm.M(6.0f));
                             paint2.setStrokeWidth(bm.M(6.0f));
@@ -405,100 +405,100 @@ public final class j81 extends oa {
                             paint2.setStrokeCap(cap);
                             paint3.setStrokeCap(cap);
                             paint4.setStrokeCap(cap);
-                            pz8 pz8Var = new pz8((byte) 12, context, dfbVar);
-                            dfbVar.f = pz8Var;
-                            dfbVar.addView(pz8Var, h3f.c(-2.0f, -1));
+                            qz8 qz8Var = new qz8((byte) 12, context, efbVar);
+                            efbVar.f = qz8Var;
+                            efbVar.addView(qz8Var, j3f.c(-2.0f, -1));
                             LinearLayout linearLayout = new LinearLayout(context);
                             linearLayout.setOrientation(1);
-                            dfbVar.addView(linearLayout, h3f.c(-2.0f, -1));
-                            j09 j09Var = new j09(context, (byte) 14);
-                            linearLayout.addView(j09Var, h3f.k(21.0f, 40.0f, 21.0f, 16.0f, -1, -2));
+                            efbVar.addView(linearLayout, j3f.c(-2.0f, -1));
+                            k09 k09Var = new k09(context, (byte) 14);
+                            linearLayout.addView(k09Var, j3f.k(21.0f, 40.0f, 21.0f, 16.0f, -1, -2));
                             TextView textView = new TextView(context);
-                            dfbVar.w = textView;
-                            int i2 = cyb.s6;
-                            ezb.X(textView, i2, null);
-                            String M0 = hi6.M0(2131752618, "CalculatingSize");
+                            efbVar.w = textView;
+                            int i2 = eyb.s6;
+                            gzb.X(textView, i2, null);
+                            String M0 = ii6.M0(2131752618, "CalculatingSize");
                             int indexOf = M0.indexOf("...");
                             if (indexOf >= 0) {
                                 SpannableString spannableString = new SpannableString(M0);
-                                vl4 vl4Var = new vl4(textView);
-                                dfbVar.J = vl4Var;
-                                vl4Var.M(spannableString, indexOf);
+                                wl4 wl4Var = new wl4(textView);
+                                efbVar.J = wl4Var;
+                                wl4Var.M(spannableString, indexOf);
                                 textView.setText(spannableString);
                             } else {
                                 textView.setText(M0);
                             }
                             TextView textView2 = new TextView(context);
-                            dfbVar.h = textView2;
+                            efbVar.h = textView2;
                             textView2.setCompoundDrawablePadding(bm.M(6.0f));
-                            ezb.X(textView2, i2, null);
+                            gzb.X(textView2, i2, null);
                             TextView textView3 = new TextView(context);
-                            dfbVar.n = textView3;
+                            efbVar.n = textView3;
                             textView3.setCompoundDrawablePadding(bm.M(6.0f));
-                            ezb.X(textView3, i2, null);
+                            gzb.X(textView3, i2, null);
                             TextView textView4 = new TextView(context);
-                            dfbVar.r = textView4;
+                            efbVar.r = textView4;
                             textView4.setCompoundDrawablePadding(bm.M(6.0f));
-                            ezb.X(textView4, i2, null);
+                            gzb.X(textView4, i2, null);
                             TextView textView5 = new TextView(context);
-                            dfbVar.s = textView5;
+                            efbVar.s = textView5;
                             textView5.setCompoundDrawablePadding(bm.M(6.0f));
-                            ezb.X(textView5, i2, null);
-                            dfbVar.y = cyb.v0(null, cyb.Ej, false);
-                            textView2.setCompoundDrawablesWithIntrinsicBounds(cyb.H(bm.M(10.0f), dfbVar.y), (Drawable) null, (Drawable) null, (Drawable) null);
+                            gzb.X(textView5, i2, null);
+                            efbVar.y = eyb.v0(null, eyb.Ej, false);
+                            textView2.setCompoundDrawablesWithIntrinsicBounds(eyb.H(bm.M(10.0f), efbVar.y), (Drawable) null, (Drawable) null, (Drawable) null);
                             textView2.setCompoundDrawablePadding(bm.M(6.0f));
-                            textView4.setCompoundDrawablesWithIntrinsicBounds(cyb.H(bm.M(10.0f), hp2.o(dfbVar.y, 64)), (Drawable) null, (Drawable) null, (Drawable) null);
+                            textView4.setCompoundDrawablesWithIntrinsicBounds(eyb.H(bm.M(10.0f), hp2.o(efbVar.y, 64)), (Drawable) null, (Drawable) null, (Drawable) null);
                             textView4.setCompoundDrawablePadding(bm.M(6.0f));
-                            textView5.setCompoundDrawablesWithIntrinsicBounds(cyb.H(bm.M(10.0f), hp2.o(dfbVar.y, rv7.K1)), (Drawable) null, (Drawable) null, (Drawable) null);
+                            textView5.setCompoundDrawablesWithIntrinsicBounds(eyb.H(bm.M(10.0f), hp2.o(efbVar.y, sv7.K1)), (Drawable) null, (Drawable) null, (Drawable) null);
                             textView5.setCompoundDrawablePadding(bm.M(6.0f));
-                            textView3.setCompoundDrawablesWithIntrinsicBounds(cyb.H(bm.M(10.0f), dfbVar.y), (Drawable) null, (Drawable) null, (Drawable) null);
+                            textView3.setCompoundDrawablesWithIntrinsicBounds(eyb.H(bm.M(10.0f), efbVar.y), (Drawable) null, (Drawable) null, (Drawable) null);
                             textView3.setCompoundDrawablePadding(bm.M(6.0f));
-                            j09Var.addView(textView, h3f.c(-2.0f, -2));
-                            j09Var.addView(textView3, h3f.c(-2.0f, -2));
-                            j09Var.addView(textView2, h3f.c(-2.0f, -2));
-                            j09Var.addView(textView5, h3f.c(-2.0f, -2));
-                            j09Var.addView(textView4, h3f.c(-2.0f, -2));
-                            View view3 = new View(dfbVar.getContext());
-                            dfbVar.x = view3;
-                            linearLayout.addView(view3, h3f.t(-1, -2, 0, 21, 0, 0, 0));
+                            k09Var.addView(textView, j3f.c(-2.0f, -2));
+                            k09Var.addView(textView3, j3f.c(-2.0f, -2));
+                            k09Var.addView(textView2, j3f.c(-2.0f, -2));
+                            k09Var.addView(textView5, j3f.c(-2.0f, -2));
+                            k09Var.addView(textView4, j3f.c(-2.0f, -2));
+                            View view3 = new View(efbVar.getContext());
+                            efbVar.x = view3;
+                            linearLayout.addView(view3, j3f.t(-1, -2, 0, 21, 0, 0, 0));
                             view3.getLayoutParams().height = 1;
-                            ezb.h(cyb.X6, null, view3);
-                            uwb uwbVar = new uwb(dfbVar.getContext());
-                            dfbVar.E = uwbVar;
-                            linearLayout.addView(uwbVar, h3f.o(-1, -2));
-                            view = dfbVar;
+                            gzb.h(eyb.X6, null, view3);
+                            wwb wwbVar = new wwb(efbVar.getContext());
+                            efbVar.E = wwbVar;
+                            linearLayout.addView(wwbVar, j3f.o(-1, -2));
+                            view = efbVar;
                             break;
                         case 3:
-                            view = new vl5(context);
+                            view = new wl5(context);
                             break;
                         case 4:
-                            pwa pwaVar = new pwa(context, null);
-                            pwaVar.setCallback(new ao0((byte) 15));
-                            int i3 = goa.F;
-                            pwaVar.b(i3 == 3 ? 0 : i3 + 1, null, hi6.G(3, "Days", new Object[0]), hi6.G(1, "Weeks", new Object[0]), hi6.G(1, "Months", new Object[0]), hi6.M0(2131748780, null));
-                            view = pwaVar;
+                            qwa qwaVar = new qwa(context, null);
+                            qwaVar.setCallback(new ao0((byte) 15));
+                            int i3 = hoa.F;
+                            qwaVar.b(i3 == 3 ? 0 : i3 + 1, null, ii6.G(3, "Days", new Object[0]), ii6.G(1, "Weeks", new Object[0]), ii6.G(1, "Months", new Object[0]), ii6.M0(2131748780, null));
+                            view = qwaVar;
                             break;
                         case 5:
                             view = new k81(l81Var.getParentActivity(), l81Var.getResourceProvider());
                             break;
                         case 6:
-                            qo4 qo4Var = new qo4(l81Var.getParentActivity(), null);
-                            qo4Var.setIsSingleCell(true);
-                            qo4Var.setItemsCount(3);
-                            qo4Var.setIgnoreHeightCheck(true);
-                            qo4Var.setViewType(25);
-                            view = qo4Var;
+                            ro4 ro4Var = new ro4(l81Var.getParentActivity(), null);
+                            ro4Var.setIsSingleCell(true);
+                            ro4Var.setItemsCount(3);
+                            ro4Var.setIgnoreHeightCheck(true);
+                            ro4Var.setViewType(25);
+                            view = ro4Var;
                             break;
                         case 7:
-                            view = new wub(context);
+                            view = new yub(context);
                             break;
                         case 8:
-                            hua huaVar = l81Var.c0;
-                            huaVar.getClass();
-                            View pz8Var2 = new pz8((byte) 9, context, huaVar);
-                            pz8Var2.setTag(-33024);
-                            pz8Var2.setLayoutParams(new qg9(-1, -1));
-                            view2 = pz8Var2;
+                            iua iuaVar = l81Var.c0;
+                            iuaVar.getClass();
+                            View qz8Var2 = new qz8((byte) 9, context, iuaVar);
+                            qz8Var2.setTag(-33024);
+                            qz8Var2.setLayoutParams(new rg9(-1, -1));
+                            view2 = qz8Var2;
                             view = view2;
                             break;
                         case 9:
@@ -519,12 +519,12 @@ public final class j81 extends oa {
                             view = view2;
                             break;
                         case 12:
-                            qo4 qo4Var2 = new qo4(l81Var.getParentActivity(), null);
-                            qo4Var2.setIsSingleCell(true);
-                            qo4Var2.setItemsCount(1);
-                            qo4Var2.setIgnoreHeightCheck(true);
-                            qo4Var2.setViewType(26);
-                            view = qo4Var2;
+                            ro4 ro4Var2 = new ro4(l81Var.getParentActivity(), null);
+                            ro4Var2.setIsSingleCell(true);
+                            ro4Var2.setItemsCount(1);
+                            ro4Var2.setIgnoreHeightCheck(true);
+                            ro4Var2.setViewType(26);
+                            view = ro4Var2;
                             break;
                         case 13:
                             d81 d81Var = new d81(l81Var, context);
@@ -532,7 +532,7 @@ public final class j81 extends oa {
                             view = d81Var;
                             break;
                         case 14:
-                            pwa pwaVar2 = new pwa(context, null);
+                            qwa qwaVar2 = new qwa(context, null);
                             float f = ((int) ((l81Var.I / 1024) / 1024)) / 1000.0f;
                             ArrayList arrayList = new ArrayList();
                             if (f <= 17.0f) {
@@ -553,73 +553,73 @@ public final class j81 extends oa {
                                 if (((Integer) arrayList.get(i4)).intValue() == 1) {
                                     strArr[i4] = "300 MB";
                                 } else if (((Integer) arrayList.get(i4)).intValue() == Integer.MAX_VALUE) {
-                                    strArr[i4] = hi6.M0(2131747848, null);
+                                    strArr[i4] = ii6.M0(2131747848, null);
                                 } else {
                                     strArr[i4] = String.format("%d GB", arrayList.get(i4));
                                 }
                             }
-                            pwaVar2.setCallback(new mh0(arrayList, (byte) 24));
-                            int indexOf2 = arrayList.indexOf(Integer.valueOf(goa.q().getInt("cache_limit", ConnectionsManager.DEFAULT_DATACENTER_ID)));
+                            qwaVar2.setCallback(new mh0(arrayList, (byte) 24));
+                            int indexOf2 = arrayList.indexOf(Integer.valueOf(hoa.q().getInt("cache_limit", ConnectionsManager.DEFAULT_DATACENTER_ID)));
                             if (indexOf2 < 0) {
                                 indexOf2 = arrayList.size() - 1;
                             }
-                            pwaVar2.b(indexOf2, null, strArr);
-                            view = pwaVar2;
+                            qwaVar2.b(indexOf2, null, strArr);
+                            view = qwaVar2;
                             break;
                         default:
-                            view = new mvb(context);
+                            view = new ovb(context);
                             break;
                     }
                 } else {
-                    view = new uwb(context);
+                    view = new wwb(context);
                 }
-                return new nf9(view);
+                return new of9(view);
             default:
                 NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = (NotificationsCustomSettingsActivity) eVar;
                 switch (i) {
                     case 0:
-                        cx7Var = new vl5(context);
+                        dx7Var = new wl5(context);
                         break;
                     case 1:
-                        cx7Var = new avb(context);
+                        dx7Var = new cvb(context);
                         break;
                     case 2:
-                        cx7Var = new alc(context, 6, 0, false);
+                        dx7Var = new clc(context, 6, 0, false);
                         break;
                     case 3:
-                        cx7Var = new cvb(context, null);
+                        dx7Var = new evb(context, null);
                         break;
                     case 4:
-                        cx7Var = new mvb(context);
+                        dx7Var = new ovb(context);
                         break;
                     case 5:
-                        cx7Var = new uwb(context);
+                        dx7Var = new wwb(context);
                         break;
                     case 6:
-                        yxbVar = ((e) notificationsCustomSettingsActivity).resourceProvider;
-                        cx7Var = new cx7(this.e, 21, 64, true, yxbVar);
+                        aybVar = ((e) notificationsCustomSettingsActivity).resourceProvider;
+                        dx7Var = new dx7(this.e, 21, 64, true, aybVar);
                         break;
                     case 7:
                     default:
-                        cx7Var = new wub(context);
+                        dx7Var = new yub(context);
                         break;
                     case 8:
-                        wx7 wx7Var = new wx7(context);
+                        xx7 xx7Var = new xx7(context);
                         ImageView imageView = new ImageView(context);
-                        wx7Var.b0 = imageView;
+                        xx7Var.b0 = imageView;
                         imageView.setScaleType(ImageView.ScaleType.CENTER);
-                        ezb.s(imageView, cyb.p6, notificationsCustomSettingsActivity.getResourceProvider(), PorterDuff.Mode.SRC_IN);
+                        gzb.s(imageView, eyb.p6, notificationsCustomSettingsActivity.getResourceProvider(), PorterDuff.Mode.SRC_IN);
                         imageView.setImageResource(R.drawable.msg_expand);
-                        wx7Var.addView(imageView, h3f.d(24, 24.0f, (hi6.a0 ? 3 : 5) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
-                        cx7Var = wx7Var;
+                        xx7Var.addView(imageView, j3f.d(24, 24.0f, (ii6.a0 ? 3 : 5) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
+                        dx7Var = xx7Var;
                         break;
                 }
-                return new nf9(cx7Var);
+                return new of9(dx7Var);
         }
     }
 
-    @Override // ig9
-    public final void y(eh9 eh9Var) {
+    @Override // jg9
+    public final void y(fh9 fh9Var) {
         boolean v;
         ArrayList arrayList;
         ArrayList arrayList2;
@@ -635,22 +635,22 @@ public final class j81 extends oa {
                     } else {
                         v = notificationsCustomSettingsActivity.getNotificationsController().v(i);
                     }
-                    int b = eh9Var.b();
-                    View view = eh9Var.a;
-                    xx7 xx7Var = (b < 0 || b >= arrayList3.size()) ? null : (xx7) arrayList3.get(b);
-                    if (xx7Var == null || xx7Var.c != 102) {
-                        int i2 = eh9Var.f;
+                    int b = fh9Var.b();
+                    View view = fh9Var.a;
+                    yx7 yx7Var = (b < 0 || b >= arrayList3.size()) ? null : (yx7) arrayList3.get(b);
+                    if (yx7Var == null || yx7Var.c != 102) {
+                        int i2 = fh9Var.f;
                         if (i2 == 0) {
-                            ((vl5) view).a(null, v);
+                            ((wl5) view).a(null, v);
                             break;
                         } else if (i2 == 1) {
-                            ((avb) view).e(null, v);
+                            ((cvb) view).e(null, v);
                             break;
                         } else if (i2 == 3) {
-                            ((cvb) view).a(null, v);
+                            ((evb) view).a(null, v);
                             break;
                         } else if (i2 == 5) {
-                            ((uwb) view).a(null, v);
+                            ((wwb) view).a(null, v);
                             break;
                         }
                     }

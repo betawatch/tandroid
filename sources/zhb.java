@@ -1,70 +1,61 @@
 // default package
 
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
-import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class zhb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dib b;
-    public final /* synthetic */ lb7 c;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class zhb extends TLObject {
+    public final TL_stories.StoryItem a;
+    public int b;
 
-    public /* synthetic */ zhb(dib dibVar, lb7 lb7Var, byte b) {
-        this.a = b;
-        this.b = dibVar;
-        this.c = lb7Var;
+    public zhb(TL_stories.StoryItem storyItem) {
+        this.b = 0;
+        this.a = storyItem;
+        boolean z = storyItem.translated;
+        this.b = z ? 1 : 0;
+        int i = (z ? 1 : 0) + (storyItem.detectedLng != null ? 2 : 0);
+        this.b = i;
+        int i2 = i + (storyItem.translatedText != null ? 4 : 0);
+        this.b = i2;
+        this.b = i2 + (storyItem.translatedLng != null ? 8 : 0);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        zhb zhbVar;
-        byte b = this.a;
-        lb7 lb7Var = this.c;
-        dib dibVar = this.b;
-        switch (b) {
-            case 0:
-                lb7Var.a(dibVar.d1);
-                return;
-            default:
-                dibVar.getClass();
-                byte b2 = 0;
-                try {
-                    try {
-                        cib cibVar = dibVar.d1;
-                        if (cibVar == null) {
-                            cibVar = new cib();
-                            dibVar.d1 = cibVar;
-                        }
-                        MediaExtractor mediaExtractor = new MediaExtractor();
-                        mediaExtractor.setDataSource(dibVar.L.getAbsolutePath());
-                        int s = MediaController.s(mediaExtractor, false);
-                        mediaExtractor.selectTrack(s);
-                        MediaFormat trackFormat = mediaExtractor.getTrackFormat(s);
-                        if (trackFormat.containsKey("color-transfer")) {
-                            cibVar.b = trackFormat.getInteger("color-transfer");
-                        }
-                        if (trackFormat.containsKey("color-standard")) {
-                            cibVar.a = trackFormat.getInteger("color-standard");
-                        }
-                        if (trackFormat.containsKey("color-range")) {
-                            trackFormat.getInteger("color-range");
-                        }
-                        dibVar.d1 = dibVar.d1;
-                        zhbVar = new zhb(dibVar, lb7Var, b2);
-                    } catch (Exception e) {
-                        bg4.g(e, true);
-                        dibVar.d1 = dibVar.d1;
-                        zhbVar = new zhb(dibVar, lb7Var, b2);
-                    }
-                    bm.f3(zhbVar);
-                    return;
-                } catch (Throwable th) {
-                    dibVar.d1 = dibVar.d1;
-                    bm.f3(new zhb(dibVar, lb7Var, b2));
-                    throw th;
-                }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(true);
+        this.b = readInt32;
+        boolean z2 = (readInt32 & 1) != 0;
+        TL_stories.StoryItem storyItem = this.a;
+        storyItem.translated = z2;
+        if ((readInt32 & 2) != 0) {
+            storyItem.detectedLng = inputSerializedData.readString(z);
+        }
+        if ((this.b & 4) != 0) {
+            storyItem.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if ((this.b & 8) != 0) {
+            storyItem.translatedLng = inputSerializedData.readString(z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1);
+        outputSerializedData.writeInt32(this.b);
+        int i = this.b & 2;
+        TL_stories.StoryItem storyItem = this.a;
+        if (i != 0) {
+            outputSerializedData.writeString(storyItem.detectedLng);
+        }
+        if ((this.b & 4) != 0) {
+            storyItem.translatedText.serializeToStream(outputSerializedData);
+        }
+        if ((this.b & 8) != 0) {
+            outputSerializedData.writeString(storyItem.translatedLng);
         }
     }
 }

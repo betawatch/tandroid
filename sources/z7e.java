@@ -1,32 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class z7e {
-    public final clf a;
-    public final Boolean b;
-    public final esf c;
+public final class z7e implements gz7 {
+    public static final z7e a = new z7e();
 
-    public /* synthetic */ z7e(zxd zxdVar) {
-        this.a = (clf) zxdVar.b;
-        this.b = (Boolean) zxdVar.c;
-        this.c = (esf) zxdVar.d;
+    static {
+        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)), 4)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (!(obj instanceof z7e)) {
-            return false;
-        }
-        z7e z7eVar = (z7e) obj;
-        return h6f.a(this.a, z7eVar.a) && h6f.a(this.b, z7eVar.b) && h6f.a(null, null) && h6f.a(this.c, z7eVar.c);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        throw null;
     }
 }

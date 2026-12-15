@@ -3,7 +3,7 @@
 import org.json.JSONObject;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class kv0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -63,7 +63,7 @@ public final /* synthetic */ class kv0 implements Runnable {
                         }
                     }
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                 }
                 zw0Var.u(ww0Var, "location_checked", jSONObject);
                 break;

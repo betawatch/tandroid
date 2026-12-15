@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import android.app.Application;
 import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzs extends zpb implements gw4 {
+final class zzs extends dqb implements hw4 {
     final /* synthetic */ zzu zza;
     final /* synthetic */ zzxn zzb;
 
@@ -21,36 +21,36 @@ final class zzs extends zpb implements gw4 {
         return new zzs(this.zza, this.zzb, qz2Var);
     }
 
-    @Override // gw4
+    @Override // hw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzs) create((zzhk) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((zzs) create((zzhk) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
         zzcz zzczVar;
-        a9f.b(obj);
+        c9f.b(obj);
         zzu zzuVar = this.zza;
         zzczVar = zzuVar.zza;
         if (!zzczVar.zzb(zzu.zzl(zzuVar))) {
-            return new cn9(new an9(new zzcg(zzce.zzb, zzcd.zzar, null, null, 12, null)));
+            return new dn9(new bn9(new zzcg(zzce.zzb, zzcd.zzar, null, null, 12, null)));
         }
         zzxn zzxnVar = this.zzb;
         if (!zzxnVar.zzR() || zzxnVar.zzg().zzf().zzn()) {
-            return new cn9(new an9(new zzcg(zzce.zzb, zzcd.zzaD, null, null, 12, null)));
+            return new dn9(new bn9(new zzcg(zzce.zzb, zzcd.zzaD, null, null, 12, null)));
         }
         zzuVar.zzb = zzxnVar.zzg().zzf().zzm();
-        yv5 yv5Var = new yv5();
+        zv5 zv5Var = new zv5();
         Application zzl = zzu.zzl(zzuVar);
         zzl.getClass();
-        pe4 pe4Var = new pe4(zzl, pe4.s, xo.g, b65.c);
-        xtb b = ytb.b();
-        b.c = new xb4[]{oud.b};
-        b.a = new ajd(yv5Var, (byte) 8);
+        qe4 qe4Var = new qe4(zzl, qe4.s, xo.g, c65.c);
+        aub b = bub.b();
+        b.c = new yb4[]{qud.b};
+        b.a = new cjd(zv5Var, (byte) 8);
         b.d = (char) 34001;
-        Task e = pe4Var.e(0, b.a());
+        Task e = qe4Var.e(0, b.a());
         e.getClass();
         zzuVar.zzc = zzdf.zza(e);
-        return new cn9(mjc.a);
+        return new dn9(ojc.a);
     }
 }

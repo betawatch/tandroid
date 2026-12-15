@@ -1,38 +1,33 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class lx6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ my6 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ String d;
+    public final /* synthetic */ qy6 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ byte c;
 
-    public /* synthetic */ lx6(my6 my6Var, ArrayList arrayList, String str, byte b) {
-        this.a = b;
-        this.b = my6Var;
-        this.c = arrayList;
-        this.d = str;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ lx6(qy6 qy6Var, long j, int i) {
+        this.a = qy6Var;
+        this.b = j;
+        this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        ArrayList arrayList = this.c;
-        my6 my6Var = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new lx6(my6Var, arrayList, str, (byte) 2));
-                break;
-            case 1:
-                my6Var.i(str, arrayList);
-                break;
-            default:
-                my6Var.i(str, arrayList);
-                break;
+        qy6 qy6Var = this.a;
+        long j = this.b;
+        byte b = this.c;
+        try {
+            SQLiteDatabase sQLiteDatabase = qy6Var.getMessagesStorage().b;
+            Locale locale = Locale.US;
+            sQLiteDatabase.executeFast("DELETE FROM chat_hints WHERE did = " + j + " AND type = " + ((int) b)).stepThis().dispose();
+        } catch (Exception e) {
+            cg4.g(e, true);
         }
     }
 }

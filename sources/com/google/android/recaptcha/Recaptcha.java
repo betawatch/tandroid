@@ -6,7 +6,7 @@ import com.google.android.recaptcha.internal.zzdz;
 import com.google.android.recaptcha.internal.zzeq;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class Recaptcha {
     public static final Recaptcha INSTANCE = new Recaptcha();
@@ -50,7 +50,7 @@ public final class Recaptcha {
                     Object obj = recaptcha$getClient$1.zza;
                     i = recaptcha$getClient$1.zzc;
                     if (i != 0) {
-                        a9f.b(obj);
+                        c9f.b(obj);
                         recaptcha$getClient$1.zzc = 1;
                         obj = zzdz.zzb(application, str, j, recaptcha$getClient$1);
                         m03 m03Var = m03.a;
@@ -59,10 +59,10 @@ public final class Recaptcha {
                         }
                     } else {
                         if (i != 1) {
-                            prb.b("call to 'resume' before 'invoke' with coroutine");
+                            trb.b("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        a9f.b(obj);
+                        c9f.b(obj);
                     }
                     return (zzeq) obj;
                 }
@@ -71,7 +71,7 @@ public final class Recaptcha {
             }
             return (zzeq) obj;
         } catch (Throwable th) {
-            return new an9(th);
+            return new bn9(th);
         }
         recaptcha$getClient$1 = new Recaptcha$getClient$1(this, qz2Var);
         Object obj2 = recaptcha$getClient$1.zza;

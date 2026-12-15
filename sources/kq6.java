@@ -1,37 +1,44 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kq6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vq6 b;
-    public final /* synthetic */ TLRPC.TL_chatInviteExported c;
-    public final /* synthetic */ TLRPC.TL_error d;
-    public final /* synthetic */ TLObject e;
-    public final /* synthetic */ boolean f;
+public final /* synthetic */ class kq6 implements uf9, vd {
+    public final /* synthetic */ wq6 a;
 
-    public /* synthetic */ kq6(vq6 vq6Var, TLRPC.TL_chatInviteExported tL_chatInviteExported, TLRPC.TL_error tL_error, TLObject tLObject, boolean z, byte b) {
-        this.a = b;
-        this.b = vq6Var;
-        this.c = tL_chatInviteExported;
-        this.d = tL_error;
-        this.e = tLObject;
-        this.f = z;
+    public /* synthetic */ kq6(wq6 wq6Var) {
+        this.a = wq6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                vq6 vq6Var = this.b;
-                vq6Var.getNotificationCenter().d(new kq6(vq6Var, this.c, this.d, this.e, this.f, (byte) 1));
-                break;
-            default:
-                this.b.i0(this.c, this.d, this.e, this.f);
-                break;
+    @Override // uf9
+    public final boolean c(int i, View view) {
+        wq6 wq6Var = this.a;
+        if ((i < wq6Var.E || i >= wq6Var.F) && (i < wq6Var.I || i >= wq6Var.J)) {
+            return false;
         }
+        ((tq6) view).y.callOnClick();
+        try {
+            view.performHapticFeedback(0, 2);
+            return true;
+        } catch (Exception unused) {
+            return true;
+        }
+    }
+
+    @Override // vd
+    public final void o(de deVar, int i) {
+        TLRPC.TL_messages_deleteRevokedExportedChatInvites tL_messages_deleteRevokedExportedChatInvites = new TLRPC.TL_messages_deleteRevokedExportedChatInvites();
+        wq6 wq6Var = this.a;
+        tL_messages_deleteRevokedExportedChatInvites.peer = wq6Var.getMessagesController().j1(-wq6Var.n);
+        long j = wq6Var.f;
+        if (j == wq6Var.getUserConfig().e()) {
+            tL_messages_deleteRevokedExportedChatInvites.admin_id = wq6Var.getMessagesController().q1(wq6Var.getUserConfig().f());
+        } else {
+            tL_messages_deleteRevokedExportedChatInvites.admin_id = wq6Var.getMessagesController().o1(j);
+        }
+        wq6Var.d0 = true;
+        wq6Var.getConnectionsManager().sendRequest(tL_messages_deleteRevokedExportedChatInvites, new hq6(wq6Var, (byte) 0));
     }
 }

@@ -1,24 +1,45 @@
 // default package
 
-import android.content.Context;
+import android.util.Pair;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class qba extends zba {
-    public final /* synthetic */ rba L;
+public final /* synthetic */ class qba implements zmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sba b;
+    public final /* synthetic */ boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qba(rba rbaVar, Context context, yxb yxbVar) {
-        super(context, yxbVar);
-        this.L = rbaVar;
+    public /* synthetic */ qba(sba sbaVar, boolean z, byte b) {
+        this.a = b;
+        this.b = sbaVar;
+        this.c = z;
     }
 
-    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int M = bm.M(78.0f) + getMeasuredHeight();
-        rba rbaVar = this.L;
-        rbaVar.g2 = M;
-        rbaVar.f2.G();
+    @Override // zmc
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = this.c;
+        sba sbaVar = this.b;
+        switch (b) {
+            case 0:
+                List list = (List) obj;
+                ArrayList arrayList = sbaVar.X1;
+                if (z) {
+                    sbaVar.Y1.addAll(list);
+                }
+                if (sbaVar.i2 == 1) {
+                    arrayList.clear();
+                    arrayList.addAll(list);
+                    sbaVar.d1(true, true);
+                    sbaVar.Z0(true);
+                    break;
+                }
+                break;
+            default:
+                sbaVar.U0(z, (Pair) obj);
+                break;
+        }
     }
 }

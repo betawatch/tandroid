@@ -1,45 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class t49 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x49 b;
+import android.animation.ValueAnimator;
 
-    public /* synthetic */ t49(x49 x49Var, byte b) {
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class t49 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y49 b;
+
+    public /* synthetic */ t49(y49 y49Var, byte b) {
         this.a = b;
-        this.b = x49Var;
+        this.b = y49Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        x49 x49Var = this.b;
+        y49 y49Var = this.b;
         switch (b) {
             case 0:
-                if (!x49Var.T && !x49Var.S) {
-                    x49Var.a(1.0f);
-                    break;
-                }
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                y49Var.R = floatValue;
+                y49Var.r.setUseGyroscope(floatValue);
                 break;
             default:
-                if (!x49Var.T && !x49Var.S) {
-                    em0.d(x49Var.F, x49Var.h);
-                    x49Var.G.d();
-                    u1d u1dVar = x49Var.r;
-                    t49 t49Var = new t49(x49Var, (byte) 0);
-                    o1d o1dVar = u1dVar.E;
-                    if (o1dVar == null) {
-                        t49Var.run();
-                        break;
-                    } else if (o1dVar.b == null) {
-                        o1dVar.d = t49Var;
-                        break;
-                    } else {
-                        t49Var.run();
-                        break;
-                    }
-                }
+                y49Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                y49Var.e();
                 break;
         }
     }

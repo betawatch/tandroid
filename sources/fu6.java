@@ -1,29 +1,19 @@
 // default package
 
-import org.telegram.messenger.a;
+import android.telephony.PhoneStateListener;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fu6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ float c;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class fu6 extends PhoneStateListener {
+    public final /* synthetic */ MediaController a;
 
-    public /* synthetic */ fu6(String str, float f, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = f;
+    public fu6(MediaController mediaController) {
+        this.a = mediaController;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
-                break;
-            default:
-                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
-                break;
-        }
+    @Override // android.telephony.PhoneStateListener
+    public final void onCallStateChanged(int i, String str) {
+        bm.f3(new f33(this, i, (byte) 24));
     }
 }

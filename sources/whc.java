@@ -1,200 +1,186 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Trace;
-import android.util.Log;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.ArrayList;
+import android.text.SpannableStringBuilder;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
+import android.text.style.TypefaceSpan;
+import android.text.style.UnderlineSpan;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class whc {
-    public static final gdf a;
-    public static final dp6 b;
+public final class whc implements wob {
+    public final t68 a = new t68();
+    public final boolean b;
+    public final int c;
+    public final int d;
+    public final String e;
+    public final float f;
+    public final int h;
 
-    static {
-        wcf.a("TypefaceCompat static init");
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 29) {
-            a = new bic();
-        } else if (i >= 28) {
-            a = new aic();
-        } else if (i >= 26) {
-            a = new zhc();
-        } else {
-            if (i >= 24) {
-                if (yhc.c == null) {
-                    Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
-                } else {
-                    a = new yhc();
-                }
-            }
-            a = new xhc();
+    public whc(List list) {
+        if (list.size() != 1 || (((byte[]) list.get(0)).length != 48 && ((byte[]) list.get(0)).length != 53)) {
+            this.c = 0;
+            this.d = -1;
+            this.e = "sans-serif";
+            this.b = false;
+            this.f = 0.85f;
+            this.h = -1;
+            return;
         }
-        b = new dp6(16);
-        Trace.endSection();
+        byte[] bArr = (byte[]) list.get(0);
+        this.c = bArr[24];
+        this.d = ((bArr[26] & 255) << 24) | ((bArr[27] & 255) << 16) | ((bArr[28] & 255) << 8) | (bArr[29] & 255);
+        this.e = "Serif".equals(new String(bArr, 43, bArr.length - 43, StandardCharsets.UTF_8)) ? "serif" : "sans-serif";
+        int i = bArr[25] * 20;
+        this.h = i;
+        boolean z = (bArr[0] & 32) != 0;
+        this.b = z;
+        if (z) {
+            this.f = pmc.h((((bArr[10] & 255) << 8) | (bArr[11] & 255)) / i, 0.0f, 0.95f);
+        } else {
+            this.f = 0.85f;
+        }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0029, code lost:
-    
-        if (r2.equals(r7) == false) goto L13;
-     */
+    public static void a(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
+        if (i != i2) {
+            spannableStringBuilder.setSpan(new ForegroundColorSpan(((i & sv7.d4) << 24) | (i >>> 8)), i3, i4, i5 | 33);
+        }
+    }
+
+    public static void b(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
+        if (i != i2) {
+            int i6 = i5 | 33;
+            boolean z = (i & 1) != 0;
+            boolean z2 = (i & 2) != 0;
+            if (z) {
+                if (z2) {
+                    spannableStringBuilder.setSpan(new StyleSpan(3), i3, i4, i6);
+                } else {
+                    spannableStringBuilder.setSpan(new StyleSpan(1), i3, i4, i6);
+                }
+            } else if (z2) {
+                spannableStringBuilder.setSpan(new StyleSpan(2), i3, i4, i6);
+            }
+            if ((i & 4) != 0) {
+                spannableStringBuilder.setSpan(new UnderlineSpan(), i3, i4, i6);
+            } else {
+                if (z || z2) {
+                    return;
+                }
+                spannableStringBuilder.setSpan(new StyleSpan(0), i3, i4, i6);
+            }
+        }
+    }
+
+    @Override // wob
+    public final /* synthetic */ mob j(int i, int i2, byte[] bArr) {
+        return qs9.c(this, bArr, i2);
+    }
+
     /* JADX WARN: Multi-variable type inference failed */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static Typeface a(Context context, yr4 yr4Var, Resources resources, int i, String str, int i2, int i3, ir irVar) {
-        Typeface a2;
-        Typeface typeface;
-        List unmodifiableList;
-        byte b2 = 11;
-        if (yr4Var instanceof bs4) {
-            bs4 bs4Var = (bs4) yr4Var;
-            String str2 = bs4Var.e;
-            Typeface typeface2 = null;
-            boolean z = false;
-            Object[] objArr = 0;
-            if (str2 != null && !str2.isEmpty()) {
-                typeface = Typeface.create(str2, 0);
-                Typeface create = Typeface.create(Typeface.DEFAULT, 0);
-                if (typeface != null) {
-                }
-            }
-            typeface = null;
-            if (typeface != null) {
-                new Handler(Looper.getMainLooper()).post(new dk9(irVar, typeface, b2));
-                return typeface;
-            }
-            byte b3 = 1;
-            Object[] objArr2 = bs4Var.d == 0;
-            int i4 = bs4Var.c;
-            Handler handler = new Handler(Looper.getMainLooper());
-            zz8 zz8Var = new zz8((byte) 21);
-            zz8Var.b = irVar;
-            rr4 rr4Var = bs4Var.b;
-            rr4 rr4Var2 = bs4Var.a;
-            if (rr4Var != null) {
-                Object[] objArr3 = {rr4Var2, rr4Var};
-                ArrayList arrayList = new ArrayList(2);
-                for (int i5 = 0; i5 < 2; i5++) {
-                    Object obj = objArr3[i5];
-                    Objects.requireNonNull(obj);
-                    arrayList.add(obj);
-                }
-                unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
-            } else {
-                Object[] objArr4 = {rr4Var2};
-                ArrayList arrayList2 = new ArrayList(1);
-                Object obj2 = objArr4[0];
-                Objects.requireNonNull(obj2);
-                arrayList2.add(obj2);
-                unmodifiableList = DesugarCollections.unmodifiableList(arrayList2);
-            }
-            byte b4 = 3;
-            jk0 jk0Var = new jk0(handler, (byte) 3);
-            u37 u37Var = new u37(zz8Var, jk0Var, z, b2);
-            if (objArr2 != true) {
-                String a3 = xr4.a(i3, unmodifiableList);
-                Typeface typeface3 = (Typeface) xr4.a.a(a3);
-                if (typeface3 != null) {
-                    jk0Var.execute(new l1e(zz8Var, typeface3, b4));
-                    typeface2 = typeface3;
-                } else {
-                    vr4 vr4Var = new vr4((Object) u37Var, (byte) (objArr == true ? 1 : 0));
-                    synchronized (xr4.c) {
-                        lva lvaVar = xr4.d;
-                        ArrayList arrayList3 = (ArrayList) lvaVar.get(a3);
-                        if (arrayList3 != null) {
-                            arrayList3.add(vr4Var);
-                        } else {
-                            ArrayList arrayList4 = new ArrayList();
-                            arrayList4.add(vr4Var);
-                            lvaVar.put(a3, arrayList4);
-                            ur4 ur4Var = new ur4(a3, context, unmodifiableList, i3, (byte) 1);
-                            ThreadPoolExecutor threadPoolExecutor = xr4.b;
-                            vr4 vr4Var2 = new vr4(a3, b3);
-                            Handler handler2 = Looper.myLooper() == null ? new Handler(Looper.getMainLooper()) : new Handler();
-                            b02 b02Var = new b02();
-                            b02Var.b = ur4Var;
-                            b02Var.c = vr4Var2;
-                            b02Var.d = handler2;
-                            threadPoolExecutor.execute(b02Var);
-                        }
-                    }
-                }
-            } else {
-                if (unmodifiableList.size() > 1) {
-                    gi6.j("Fallbacks with blocking fetches are not supported for performance reasons");
-                    return null;
-                }
-                rr4 rr4Var3 = (rr4) unmodifiableList.get(0);
-                dp6 dp6Var = xr4.a;
-                ArrayList arrayList5 = new ArrayList(1);
-                Object obj3 = new Object[]{rr4Var3}[0];
-                Objects.requireNonNull(obj3);
-                arrayList5.add(obj3);
-                String a4 = xr4.a(i3, DesugarCollections.unmodifiableList(arrayList5));
-                Typeface typeface4 = (Typeface) xr4.a.a(a4);
-                if (typeface4 != null) {
-                    jk0Var.execute(new l1e(zz8Var, typeface4, b4));
-                    typeface2 = typeface4;
-                } else if (i4 == -1) {
-                    ArrayList arrayList6 = new ArrayList(1);
-                    Object obj4 = new Object[]{rr4Var3}[0];
-                    Objects.requireNonNull(obj4);
-                    arrayList6.add(obj4);
-                    wr4 b5 = xr4.b(a4, context, DesugarCollections.unmodifiableList(arrayList6), i3);
-                    u37Var.M(b5);
-                    typeface2 = b5.a;
-                } else {
-                    try {
-                        try {
-                            try {
-                                try {
-                                    wr4 wr4Var = (wr4) xr4.b.submit(new ur4(a4, context, rr4Var3, i3, (byte) 0)).get(i4, TimeUnit.MILLISECONDS);
-                                    u37Var.M(wr4Var);
-                                    typeface2 = wr4Var.a;
-                                } catch (ExecutionException e) {
-                                    throw new RuntimeException(e);
-                                }
-                            } catch (TimeoutException unused) {
-                                throw new InterruptedException("timeout");
-                            }
-                        } catch (InterruptedException e2) {
-                            throw e2;
-                        }
-                    } catch (InterruptedException unused2) {
-                        ((jk0) u37Var.c).execute(new pw((zz8) u37Var.b, -3));
-                    }
-                }
-            }
-            a2 = typeface2;
+    @Override // wob
+    public final void m(byte[] bArr, int i, int i2, vob vobVar, ew2 ew2Var) {
+        String y;
+        int i3;
+        int i4;
+        t68 t68Var = this.a;
+        t68Var.L(i + i2, bArr);
+        t68Var.N(i);
+        int i5 = 1;
+        int i6 = 0;
+        int i7 = 2;
+        m7f.f(t68Var.a() >= 2);
+        int H = t68Var.H();
+        if (H == 0) {
+            y = "";
         } else {
-            a2 = a.a(context, (zr4) yr4Var, resources, i3);
-            if (a2 != null) {
-                new Handler(Looper.getMainLooper()).post(new dk9(irVar, a2, b2));
-            } else {
-                irVar.e();
+            int i8 = t68Var.b;
+            Charset J = t68Var.J();
+            int i9 = H - (t68Var.b - i8);
+            if (J == null) {
+                J = StandardCharsets.UTF_8;
             }
+            y = t68Var.y(i9, J);
         }
-        if (a2 != null) {
-            b.b(b(resources, i, str, i2, i3), a2);
+        if (y.isEmpty()) {
+            xu5 xu5Var = zu5.b;
+            ew2Var.accept(new k73(-9223372036854775807L, -9223372036854775807L, ji9.e));
+            return;
         }
-        return a2;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(y);
+        b(spannableStringBuilder, this.c, 0, 0, spannableStringBuilder.length(), 16711680);
+        a(spannableStringBuilder, this.d, -1, 0, spannableStringBuilder.length(), 16711680);
+        int length = spannableStringBuilder.length();
+        String str = this.e;
+        if (str != "sans-serif") {
+            spannableStringBuilder.setSpan(new TypefaceSpan(str), 0, length, 16711713);
+        }
+        float f = this.f;
+        while (t68Var.a() >= 8) {
+            int i10 = t68Var.b;
+            int m = t68Var.m();
+            int m2 = t68Var.m();
+            if (m2 == 1937013100) {
+                m7f.f(t68Var.a() >= i7 ? i5 : i6);
+                int H2 = t68Var.H();
+                int i11 = i6;
+                while (i11 < H2) {
+                    m7f.f(t68Var.a() >= 12 ? i5 : i6);
+                    int H3 = t68Var.H();
+                    int H4 = t68Var.H();
+                    t68Var.O(i7);
+                    int i12 = i11;
+                    int A = t68Var.A();
+                    t68Var.O(i5);
+                    int m3 = t68Var.m();
+                    if (H4 > spannableStringBuilder.length()) {
+                        StringBuilder l = qs9.l(H4, "Truncating styl end (", ") to cueText.length() (");
+                        l.append(spannableStringBuilder.length());
+                        l.append(").");
+                        lqd.f("Tx3gParser", l.toString());
+                        H4 = spannableStringBuilder.length();
+                    }
+                    if (H3 >= H4) {
+                        lqd.f("Tx3gParser", "Ignoring styl with start (" + H3 + ") >= end (" + H4 + ").");
+                        i4 = i12;
+                    } else {
+                        i4 = i12;
+                        int i13 = H4;
+                        b(spannableStringBuilder, A, this.c, H3, i13, 0);
+                        a(spannableStringBuilder, m3, this.d, H3, i13, 0);
+                    }
+                    i11 = i4 + 1;
+                    i5 = 1;
+                    i6 = 0;
+                    i7 = 2;
+                }
+                i3 = i7;
+            } else if (m2 == 1952608120 && this.b) {
+                i3 = 2;
+                m7f.f(t68Var.a() >= 2);
+                f = pmc.h(t68Var.H() / this.h, 0.0f, 0.95f);
+            } else {
+                i3 = 2;
+            }
+            t68Var.N(i10 + m);
+            i7 = i3;
+            i5 = 1;
+            i6 = 0;
+        }
+        ew2Var.accept(new k73(-9223372036854775807L, -9223372036854775807L, zu5.u(new h73(spannableStringBuilder, null, null, null, f, 0, 0, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0))));
     }
 
-    public static String b(Resources resources, int i, String str, int i2, int i3) {
-        return resources.getResourcePackageName(i) + '-' + str + '-' + i2 + '-' + i + '-' + i3;
+    @Override // wob
+    public final int p() {
+        return 2;
+    }
+
+    @Override // wob
+    public final void reset() {
     }
 }

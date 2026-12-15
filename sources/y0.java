@@ -34,9 +34,9 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y0 implements xmc {
+public final /* synthetic */ class y0 implements zmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -53,13 +53,13 @@ public final /* synthetic */ class y0 implements xmc {
     /* JADX WARN: Removed duplicated region for block: B:212:0x053f  */
     /* JADX WARN: Removed duplicated region for block: B:223:0x052c  */
     /* JADX WARN: Removed duplicated region for block: B:224:0x04cf  */
-    @Override // xmc
+    @Override // zmc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void a(Object obj) {
         TLRPC.Document document;
-        s8d s8dVar;
+        u8d u8dVar;
         String str;
         String str2;
         File file;
@@ -107,7 +107,7 @@ public final /* synthetic */ class y0 implements xmc {
                     }
                     document = null;
                     if (document != null) {
-                        z0Var.h.k(st5.b(document), "24_24", st5.c(wf4.x(document.thumbs, 24, false, null, false), document), "24_24", qy3.g(str5), null);
+                        z0Var.h.k(tt5.b(document), "24_24", tt5.c(xf4.x(document.thumbs, 24, false, null, false), document), "24_24", ry3.g(str5), null);
                         break;
                     }
                 }
@@ -157,7 +157,7 @@ public final /* synthetic */ class y0 implements xmc {
                             str4 = oVar.v0[0].getWebView().getUrl();
                         }
                         String r = zw0.r(str4);
-                        oVar.Y(new tna(oVar.M, null, r, false, r, false, bm.B(oVar.i0.getBackgroundColor()) < 0.721f ? new s83() : null));
+                        oVar.Y(new una(oVar.M, null, r, false, r, false, bm.B(oVar.i0.getBackgroundColor()) < 0.721f ? new s83() : null));
                         break;
                     } else if (num.intValue() == 6) {
                         boolean e2 = oVar.v0[0].e();
@@ -190,7 +190,7 @@ public final /* synthetic */ class y0 implements xmc {
                             kh0Var2.a = true;
                             e S2 = LaunchActivity.S();
                             if (S2 != null) {
-                                S2.showAsSheet(new xm5(pxVar != null ? new xt(oVar, b4) : null, new ut(oVar, b4)), kh0Var2);
+                                S2.showAsSheet(new ym5(pxVar != null ? new xt(oVar, b4) : null, new ut(oVar, b4)), kh0Var2);
                                 break;
                             }
                         } else if (num.intValue() == 9) {
@@ -206,47 +206,47 @@ public final /* synthetic */ class y0 implements xmc {
                                     if (S3 != null) {
                                         kh0 kh0Var3 = new kh0();
                                         kh0Var3.a = true;
-                                        S3.showAsSheet(new j8d(new ut(oVar, b4)), kh0Var3);
+                                        S3.showAsSheet(new m8d(new ut(oVar, b4)), kh0Var3);
                                         break;
                                     }
                                 } else {
-                                    vy0 i6 = ct8.i(oVar.M, false, 1, null);
+                                    vy0 i6 = dt8.i(oVar.M, false, 1, null);
                                     i6.t0 = false;
                                     LinearLayout linearLayout = new LinearLayout(oVar.M);
                                     linearLayout.setPadding(0, 0, 0, bm.M(4.0f));
                                     linearLayout.setOrientation(1);
-                                    vl5 vl5Var = new vl5(oVar.M, (yxb) null);
-                                    vl5Var.setText(hi6.M0(2131750563, null));
-                                    linearLayout.addView(vl5Var, h3f.t(-2, -2, 51, 3, 1, 3, 0));
-                                    linearLayout.addView(new yx(oVar, oVar.M), h3f.t(-1, -2, 51, 3, 0, 3, 0));
-                                    vl5 vl5Var2 = new vl5(oVar.M, (yxb) null);
-                                    vl5Var2.setText(hi6.M0(2131750558, null));
-                                    linearLayout.addView(vl5Var2, h3f.t(-2, -2, 51, 3, 4, 3, 2));
+                                    wl5 wl5Var = new wl5(oVar.M, (ayb) null);
+                                    wl5Var.setText(ii6.M0(2131750563, null));
+                                    linearLayout.addView(wl5Var, j3f.t(-2, -2, 51, 3, 1, 3, 0));
+                                    linearLayout.addView(new yx(oVar, oVar.M), j3f.t(-1, -2, 51, 3, 0, 3, 0));
+                                    wl5 wl5Var2 = new wl5(oVar.M, (ayb) null);
+                                    wl5Var2.setText(ii6.M0(2131750558, null));
+                                    linearLayout.addView(wl5Var2, j3f.t(-2, -2, 51, 3, 4, 3, 2));
                                     int i7 = 0;
                                     while (i7 < b3) {
                                         Activity activity2 = oVar.M;
                                         kd kdVar = new kd((Context) activity2, (byte) (z ? 1 : 0));
-                                        int i8 = cyb.c6;
-                                        wv9 c0 = cyb.c0(cyb.v0(null, i8, false), b3, -1);
-                                        azb M2 = ezb.M(i8);
+                                        int i8 = eyb.c6;
+                                        xv9 c0 = eyb.c0(eyb.v0(null, i8, false), b3, -1);
+                                        czb M2 = gzb.M(i8);
                                         kdVar.setBackground(c0);
-                                        ezb.j(kdVar, c0, null, M2, null);
+                                        gzb.j(kdVar, c0, null, M2, null);
                                         RadioButton radioButton = new RadioButton(activity2);
                                         kdVar.b = radioButton;
                                         radioButton.setSize(bm.M(20.0f));
-                                        ezb.O(radioButton, cyb.x5, cyb.y5, null);
-                                        boolean z4 = hi6.a0;
-                                        kdVar.addView(radioButton, h3f.d(22, 22.0f, (z4 ? 5 : 3) | 48, z4 ? 0 : 22, 13.0f, z4 ? 22 : 0, 0.0f));
+                                        gzb.O(radioButton, eyb.x5, eyb.y5, null);
+                                        boolean z4 = ii6.a0;
+                                        kdVar.addView(radioButton, j3f.d(22, 22.0f, (z4 ? 5 : 3) | 48, z4 ? 0 : 22, 13.0f, z4 ? 22 : 0, 0.0f));
                                         TextView textView = new TextView(activity2);
-                                        ezb.X(textView, cyb.A6, null);
-                                        ct8.x(textView, 1, 16.0f, 1, 1);
+                                        gzb.X(textView, eyb.A6, null);
+                                        dt8.x(textView, 1, 16.0f, 1, 1);
                                         textView.setSingleLine(true);
-                                        textView.setGravity((hi6.a0 ? 5 : 3) | 16);
-                                        boolean z5 = hi6.a0;
-                                        kdVar.addView(textView, h3f.d(-1, -1.0f, (z5 ? 5 : 3) | 48, z5 ? 17 : 62, 0.0f, z5 ? 62 : 17, 0.0f));
+                                        textView.setGravity((ii6.a0 ? 5 : 3) | 16);
+                                        boolean z5 = ii6.a0;
+                                        kdVar.addView(textView, j3f.d(-1, -1.0f, (z5 ? 5 : 3) | 48, z5 ? 17 : 62, 0.0f, z5 ? 62 : 17, 0.0f));
                                         kdVarArr[i7] = kdVar;
                                         if (i7 == 0) {
-                                            String M0 = hi6.M0(2131751559, null);
+                                            String M0 = ii6.M0(2131751559, null);
                                             Typeface typeface = Typeface.DEFAULT;
                                             textView.setText(M0);
                                             textView.setTypeface(typeface);
@@ -262,7 +262,7 @@ public final /* synthetic */ class y0 implements xmc {
                                         ((RadioButton) kdVarArr[i7].b).a(i7 == oVar.a, false);
                                         kdVarArr[i7].setTag(Integer.valueOf(i7));
                                         kdVarArr[i7].setOnClickListener(new vt(oVar, b5));
-                                        linearLayout.addView(kdVarArr[i7], h3f.o(-1, 50));
+                                        linearLayout.addView(kdVarArr[i7], j3f.o(-1, 50));
                                         i7++;
                                         b3 = 2;
                                     }
@@ -272,8 +272,8 @@ public final /* synthetic */ class y0 implements xmc {
                                     break;
                                 }
                             } else if (num.intValue() != 5) {
-                                if (num.intValue() == 10 && (s8dVar = oVar.v0[0].F) != null && s8dVar.b() != null) {
-                                    oVar.e(s8dVar.b(), null, 1);
+                                if (num.intValue() == 10 && (u8dVar = oVar.v0[0].F) != null && u8dVar.b() != null) {
+                                    oVar.e(u8dVar.b(), null, 1);
                                     break;
                                 }
                             } else if (oVar.v0[0].e() && oVar.v0[0].getWebView() != null) {
@@ -306,8 +306,8 @@ public final /* synthetic */ class y0 implements xmc {
                             Activity activity3 = oVar.M;
                             if (activity3 != null && !activity3.isFinishing()) {
                                 if (file != null) {
-                                    String E = wf4.E(file);
-                                    Pattern pattern = ur6.a;
+                                    String E = xf4.E(file);
+                                    Pattern pattern = vr6.a;
                                     bm.v2(file, null, ("diff".equalsIgnoreCase(E) || "patch".equalsIgnoreCase(E)) ? "text/x-diff" : "text/markdown", oVar.M, null, true);
                                     break;
                                 } else if (str != null) {
@@ -315,7 +315,7 @@ public final /* synthetic */ class y0 implements xmc {
                                     String K02 = bm.K0(str, true);
                                     eu euVar = new eu(oVar, str, z3 ? 1 : 0);
                                     rd rdVar = new rd(oVar, K02, K0, b3);
-                                    if (!oVar.v0[0].e() || !lj7.s1(oVar.Y).T2(K02) || lj7.s1(oVar.Y).R2(true)) {
+                                    if (!oVar.v0[0].e() || !mj7.s1(oVar.Y).T2(K02) || mj7.s1(oVar.Y).R2(true)) {
                                         euVar.run();
                                         break;
                                     } else {
@@ -353,7 +353,7 @@ public final /* synthetic */ class y0 implements xmc {
                         if ((uRLSpanArr.length <= 0 || length != 0 || i9 <= 0) && (uri == null || uri.getScheme() == null)) {
                             ib.b(activity4, str7);
                             uw0 webView = mVar2.getWebView();
-                            String str8 = y4a.a().b;
+                            String str8 = z4a.a().b;
                             webView.loadUrl(str8 != null ? str8 + URLEncoder.encode(str7) : null);
                             break;
                         } else {
@@ -367,7 +367,7 @@ public final /* synthetic */ class y0 implements xmc {
                 }
                 break;
             case 4:
-                bm.f3(new iy6(obj3, obj, obj2, (byte) 15));
+                bm.f3(new jy6(obj3, obj, obj2, (byte) 15));
                 break;
             case 5:
                 cs0 cs0Var = (cs0) obj3;
@@ -392,7 +392,7 @@ public final /* synthetic */ class y0 implements xmc {
                 break;
             case 6:
                 cs0 cs0Var2 = (cs0) obj3;
-                el8 el8Var = (el8) obj2;
+                fl8 fl8Var = (fl8) obj2;
                 int[] iArr2 = (int[]) obj;
                 boolean z7 = false;
                 while (i3 < iArr2.length) {
@@ -408,8 +408,8 @@ public final /* synthetic */ class y0 implements xmc {
                 while (it2.hasNext()) {
                     ((Runnable) it2.next()).run();
                 }
-                if (el8Var != null) {
-                    el8Var.run();
+                if (fl8Var != null) {
+                    fl8Var.run();
                     break;
                 }
                 break;
@@ -444,9 +444,9 @@ public final /* synthetic */ class y0 implements xmc {
                             } else {
                                 int i10 = gz0Var.p;
                                 if (i10 < 0) {
-                                    i10 = cyb.X5;
+                                    i10 = eyb.X5;
                                 }
-                                i = cyb.u0(i10, fy0Var.G);
+                                i = eyb.u0(i10, fy0Var.G);
                             }
                             fy0Var.y(i, gz0Var.n, false);
                             fy0Var.D(gz0Var.s, false);
@@ -524,8 +524,8 @@ public final /* synthetic */ class y0 implements xmc {
                                             by0Var.d.a(i11, true);
                                         }
                                         fy0Var.C(gz0Var.z, false, gz0Var.A);
-                                        iad iadVar = gz0Var.a;
-                                        fy0Var.I = iadVar == null ? iadVar.a : dlc.t0;
+                                        kad kadVar = gz0Var.a;
+                                        fy0Var.I = kadVar == null ? kadVar.a : glc.t0;
                                         uw0Var = gz0Var.b;
                                         if (uw0Var == null) {
                                             uw0Var.onResume();
@@ -535,12 +535,12 @@ public final /* synthetic */ class y0 implements xmc {
                                             xx0Var.e("setState(" + z11 + ", " + str9 + ")");
                                             xx0Var.O = z11;
                                             xx0Var.b = str9;
-                                            if (cyb.I.o() != gz0Var.D) {
+                                            if (eyb.I.o() != gz0Var.D) {
                                                 xx0Var.w();
                                             }
                                         } else {
-                                            iadVar.q = null;
-                                            iadVar.r = 0L;
+                                            kadVar.q = null;
+                                            kadVar.r = 0L;
                                         }
                                         fy0Var.x(eVar, gz0Var.a);
                                         fy0Var.d0 = gz0Var.v;
@@ -548,7 +548,7 @@ public final /* synthetic */ class y0 implements xmc {
                                             fy0Var.X0 = true;
                                             fy0Var.j();
                                             zw zwVar = fy0Var.Z0;
-                                            String r2 = fy0Var.o() ? fy0Var.x0.e : rlc.r(lj7.s1(fy0Var.I).X1(Long.valueOf(fy0Var.J)));
+                                            String r2 = fy0Var.o() ? fy0Var.x0.e : tlc.r(mj7.s1(fy0Var.I).X1(Long.valueOf(fy0Var.J)));
                                             String str10 = gz0Var.H;
                                             fy0Var.Y0 = str10;
                                             zwVar.a(r2, str10);
@@ -571,8 +571,8 @@ public final /* synthetic */ class y0 implements xmc {
                             if (kqVar != null) {
                             }
                             fy0Var.C(gz0Var.z, false, gz0Var.A);
-                            iad iadVar2 = gz0Var.a;
-                            fy0Var.I = iadVar2 == null ? iadVar2.a : dlc.t0;
+                            kad kadVar2 = gz0Var.a;
+                            fy0Var.I = kadVar2 == null ? kadVar2.a : glc.t0;
                             uw0Var = gz0Var.b;
                             if (uw0Var == null) {
                             }
@@ -626,7 +626,7 @@ public final /* synthetic */ class y0 implements xmc {
                 break;
             case 14:
                 ii1 ii1Var = (ii1) obj3;
-                xmc xmcVar = (xmc) obj2;
+                zmc zmcVar = (zmc) obj2;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
                 boolean startsWith = tL_error.text.startsWith("FLOOD_WAIT");
                 String str11 = tL_error.text;
@@ -636,7 +636,7 @@ public final /* synthetic */ class y0 implements xmc {
                     ii1Var.b = true;
                 }
                 ii1Var.a = false;
-                xmcVar.a(ii1Var);
+                zmcVar.a(ii1Var);
                 break;
             case 15:
                 ij1 ij1Var = (ij1) obj3;
@@ -660,17 +660,17 @@ public final /* synthetic */ class y0 implements xmc {
                 break;
             case 16:
                 zi1 zi1Var = (zi1) obj3;
-                bj7 bj7Var = (bj7) obj2;
+                cj7 cj7Var = (cj7) obj2;
                 View view2 = (View) obj;
                 if (view2 instanceof yi1) {
                     yi1 yi1Var = (yi1) view2;
-                    yi1Var.setBackgroundColor(cyb.u0(cyb.X5, zi1Var.a));
+                    yi1Var.setBackgroundColor(eyb.u0(eyb.X5, zi1Var.a));
                     zi1Var.b.getClass();
                     int T = RecyclerView.T(view2);
-                    if (bj7Var != null) {
-                        ArrayList arrayList = bj7Var.c;
+                    if (cj7Var != null) {
+                        ArrayList arrayList = cj7Var.c;
                         if (T >= 0 && T < arrayList.size()) {
-                            yi1Var.a((aj7) arrayList.get(T));
+                            yi1Var.a((bj7) arrayList.get(T));
                         }
                     }
                     view2.invalidate();
@@ -678,19 +678,19 @@ public final /* synthetic */ class y0 implements xmc {
                 }
                 break;
             case 17:
-                bb6 bb6Var = (bb6) obj2;
-                bb6Var.m1((ii1) obj);
-                ((vk1) obj3).m0.showDialog(bb6Var);
+                cb6 cb6Var = (cb6) obj2;
+                cb6Var.m1((ii1) obj);
+                ((vk1) obj3).m0.showDialog(cb6Var);
                 break;
             case 18:
-                ((gw1) obj3).M9((gk5[]) obj2, (s06) obj);
+                ((gw1) obj3).M9((hk5[]) obj2, (t06) obj);
                 break;
             case 19:
                 gw1 gw1Var2 = (gw1) obj3;
                 gw1Var2.getClass();
                 TLRPC.TL_messages_sendQuickReplyMessages tL_messages_sendQuickReplyMessages = new TLRPC.TL_messages_sendQuickReplyMessages();
                 tL_messages_sendQuickReplyMessages.peer = gw1Var2.getMessagesController().j1(gw1Var2.l6);
-                tL_messages_sendQuickReplyMessages.shortcut_id = ((ca9) obj2).a;
+                tL_messages_sendQuickReplyMessages.shortcut_id = ((da9) obj2).a;
                 gw1Var2.getConnectionsManager().sendRequest(tL_messages_sendQuickReplyMessages, null);
                 ws1 ws1Var2 = gw1Var2.a0;
                 if (ws1Var2 != null) {
@@ -701,7 +701,7 @@ public final /* synthetic */ class y0 implements xmc {
             case 20:
                 gw1 gw1Var3 = (gw1) obj3;
                 gw1Var3.getClass();
-                oga b6 = oga.b((String) obj2, gw1Var3.l6, gw1Var3.F5, gw1Var3.m4, null, false, null, null, null, true, 0, 0, null, false);
+                pga b6 = pga.b((String) obj2, gw1Var3.l6, gw1Var3.F5, gw1Var3.m4, null, false, null, null, null, true, 0, 0, null, false);
                 b6.K = gw1Var3.W6();
                 b6.S = ((Long) obj).longValue();
                 b6.T = gw1Var3.i7();
@@ -735,17 +735,17 @@ public final /* synthetic */ class y0 implements xmc {
                         zu2.u(null, 2131746799, m41.b0(gw1Var5), R.raw.timer_toast, 24);
                         break;
                     } else {
-                        new gr8(gw1Var5.getParentActivity(), gw1Var5.Ga, tL_statsPollStats).show();
+                        new hr8(gw1Var5.getParentActivity(), gw1Var5.Ga, tL_statsPollStats).show();
                         break;
                     }
                 }
                 break;
             case 23:
                 gw1 gw1Var6 = (gw1) obj3;
-                ab7 ab7Var = (ab7) obj2;
-                TLRPC.SuggestedPost c = ((pd7) obj).c();
-                if (ab7Var != null && ab7Var.k != null) {
-                    gw1Var6.getMessagesController().e(ab7Var, c);
+                bb7 bb7Var = (bb7) obj2;
+                TLRPC.SuggestedPost c = ((qd7) obj).c();
+                if (bb7Var != null && bb7Var.k != null) {
+                    gw1Var6.getMessagesController().e(bb7Var, c);
                     break;
                 }
                 break;
@@ -754,22 +754,22 @@ public final /* synthetic */ class y0 implements xmc {
                 ((hk1) obj2).run();
                 break;
             case 25:
-                ca9 ca9Var = (ca9) obj2;
+                da9 da9Var = (da9) obj2;
                 String str12 = (String) obj;
                 gw1 gw1Var7 = ((wr1) obj3).b;
-                if (ca9Var != null) {
+                if (da9Var != null) {
                     i2 = ((e) gw1Var7).currentAccount;
-                    da9.f(i2).k(ca9Var.a, str12);
+                    ea9.f(i2).k(da9Var.a, str12);
                 }
                 gw1Var7.f4 = str12;
                 gw1Var7.p1.setTitle(str12);
                 break;
             case 26:
-                ab7 ab7Var2 = (ab7) obj2;
+                bb7 bb7Var2 = (bb7) obj2;
                 Long l2 = (Long) obj;
                 gw1 gw1Var8 = ((qv1) obj3).a;
                 if (gw1Var8.q5()) {
-                    oga b7 = oga.b(ab7Var2.C0(), gw1Var8.l6, gw1Var8.F5, gw1Var8.m4, null, false, null, null, null, true, 0, 0, null, false);
+                    pga b7 = pga.b(bb7Var2.C0(), gw1Var8.l6, gw1Var8.F5, gw1Var8.m4, null, false, null, null, null, true, 0, 0, null, false);
                     b7.K = gw1Var8.W6();
                     b7.Y = l2.longValue();
                     gw1Var8.getSendMessagesHelper().q0(b7);
@@ -806,11 +806,11 @@ public final /* synthetic */ class y0 implements xmc {
                 gw1 gw1Var10 = qv1Var.a;
                 if (booleanValue) {
                     gw1Var10.getMessagesController().T4(true);
-                    m41.b0(gw1Var10).P(R.raw.chats_infotip, bm.G2(bm.Q2(hi6.M0(2131745208, null), -1, 2, new zu1(qv1Var, b2), null), true)).k(true);
+                    m41.b0(gw1Var10).P(R.raw.chats_infotip, bm.G2(bm.Q2(ii6.M0(2131745208, null), -1, 2, new zu1(qv1Var, b2), null), true)).k(true);
                     y0Var.a(Boolean.TRUE);
                     break;
                 } else {
-                    m41.b0(gw1Var10).I(R.raw.error, hi6.M0(2131754296, null), hi6.M0(2131754297, null)).j();
+                    m41.b0(gw1Var10).I(R.raw.error, ii6.M0(2131754296, null), ii6.M0(2131754297, null)).j();
                     break;
                 }
         }

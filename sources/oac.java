@@ -1,28 +1,53 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.widget.EditText;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class oac {
-    public TLRPC.TL_forumTopic a;
-    public j2a b;
-    public final /* synthetic */ sac c;
+public final class oac extends vg9 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ uac c;
 
-    public oac(sac sacVar) {
-        this.c = sacVar;
+    public oac(uac uacVar, int i, long j) {
+        this.c = uacVar;
+        this.a = i;
+        this.b = j;
     }
 
-    public final long a() {
-        j2a j2aVar = this.b;
-        if (j2aVar != null) {
-            return j2aVar.a;
+    @Override // vg9
+    public final void a(RecyclerView recyclerView, int i) {
+        EditText editText = this.c.w;
+        if (i == 1 && editText.hasFocus()) {
+            bm.w1(editText);
+            editText.clearFocus();
         }
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        if (tL_forumTopic == null) {
-            return 0L;
+    }
+
+    @Override // vg9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        uac uacVar = this.c;
+        uacVar.o();
+        ob6 ob6Var = (ob6) recyclerView.getLayoutManager();
+        if (ob6Var == null || ob6Var.M0() < uacVar.s.c.size() - 3) {
+            return;
         }
-        int i = sac.r0;
-        return this.c.c ? si3.n(tL_forumTopic.from_id) : tL_forumTopic.id;
+        if (uacVar.i()) {
+            uacVar.j();
+            return;
+        }
+        boolean z = uacVar.d;
+        int i3 = this.a;
+        if (z) {
+            mj7.s1(i3).F1().g(false);
+            return;
+        }
+        b9c b9cVar = mj7.s1(i3).j4;
+        long j = -this.b;
+        if (b9cVar.e(j)) {
+            return;
+        }
+        b9cVar.o(j);
     }
 }

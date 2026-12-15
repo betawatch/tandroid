@@ -1,29 +1,23 @@
 // default package
 
 import android.media.metrics.LogSessionId;
-import android.os.Build;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class cp8 {
-    public static final cp8 c;
-    public final String a;
-    public final bp8 b;
+    public LogSessionId a;
 
-    static {
-        new cp8("");
-        c = new cp8("preload");
+    public cp8() {
+        LogSessionId logSessionId;
+        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
+        this.a = logSessionId;
     }
 
-    public cp8(String str) {
-        this.a = str;
-        this.b = Build.VERSION.SDK_INT >= 31 ? new bp8() : null;
-    }
-
-    public final synchronized LogSessionId a() {
-        bp8 bp8Var;
-        bp8Var = this.b;
-        bp8Var.getClass();
-        return bp8Var.a;
+    public final void a(LogSessionId logSessionId) {
+        LogSessionId logSessionId2;
+        LogSessionId logSessionId3 = this.a;
+        logSessionId2 = LogSessionId.LOG_SESSION_ID_NONE;
+        m7f.p(logSessionId3.equals(logSessionId2));
+        this.a = logSessionId;
     }
 }

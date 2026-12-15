@@ -1,62 +1,78 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class vv5 implements c8a {
-    public final long a;
-    public final long b;
-    public final int c;
-    public final uv5 d;
+public final class vv5 implements y7a {
+    public final qd a;
+    public final qd b;
+    public long c;
 
-    public vv5(long j, long j2, long j3) {
-        this.d = new uv5(j, new long[]{j2}, new long[]{0});
-        this.a = j2;
-        this.b = j3;
-        this.c = m5f.a(j3 - j2, j);
-    }
-
-    @Override // c8a
-    public final long a() {
-        return this.b;
-    }
-
-    @Override // c8a
-    public final long b() {
-        return this.a;
-    }
-
-    @Override // c8a
-    public final long c(long j) {
-        uv5 uv5Var = this.d;
-        qd qdVar = uv5Var.b;
-        if (qdVar.b == 0) {
-            return -9223372036854775807L;
+    public vv5(long j, long[] jArr, long[] jArr2) {
+        qd qdVar;
+        qd qdVar2;
+        m7f.f(jArr.length == jArr2.length);
+        int length = jArr2.length;
+        if (length <= 0 || jArr2[0] <= 0) {
+            qdVar = new qd(length, (byte) 9);
+            this.a = qdVar;
+            qdVar2 = new qd(length, (byte) 9);
+            this.b = qdVar2;
+        } else {
+            int i = length + 1;
+            qdVar = new qd(i, (byte) 9);
+            this.a = qdVar;
+            qdVar2 = new qd(i, (byte) 9);
+            this.b = qdVar2;
+            qdVar.W(0L);
+            qdVar2.W(0L);
         }
-        return qdVar.g0(nmc.c(uv5Var.a, j));
+        qdVar.X(jArr);
+        qdVar2.X(jArr2);
+        this.c = j;
     }
 
-    @Override // x7a
+    @Override // y7a
     public final boolean d() {
-        return this.d.d();
+        return this.b.b > 0;
     }
 
-    @Override // x7a
+    @Override // y7a
     public final boolean e() {
         return false;
     }
 
-    @Override // x7a
-    public final w7a f(long j) {
-        return this.d.f(j);
+    @Override // y7a
+    public final x7a f(long j) {
+        qd qdVar = this.b;
+        if (qdVar.b == 0) {
+            a8a a8aVar = a8a.c;
+            return new x7a(a8aVar, a8aVar);
+        }
+        int c = pmc.c(qdVar, j);
+        long g0 = qdVar.g0(c);
+        qd qdVar2 = this.a;
+        a8a a8aVar2 = new a8a(g0, qdVar2.g0(c));
+        if (g0 == j || c == qdVar.b - 1) {
+            return new x7a(a8aVar2, a8aVar2);
+        }
+        int i = c + 1;
+        return new x7a(a8aVar2, new a8a(qdVar.g0(i), qdVar2.g0(i)));
     }
 
-    @Override // c8a
-    public final int g() {
+    @Override // y7a
+    public final long h() {
         return this.c;
     }
 
-    @Override // x7a
-    public final long h() {
-        return this.d.c;
+    public final void i(long j, long j2) {
+        qd qdVar = this.b;
+        int i = qdVar.b;
+        qd qdVar2 = this.a;
+        if (i == 0 && j > 0) {
+            qdVar2.W(0L);
+            qdVar.W(0L);
+        }
+        qdVar2.W(j2);
+        qdVar.W(j);
     }
 }

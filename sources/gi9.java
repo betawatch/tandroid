@@ -1,16 +1,22 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class gi9 extends c4 {
-    public static final Parcelable.Creator<gi9> CREATOR = new q37((byte) 16);
+public final class gi9 {
+    public si9 a;
+    public si9 b;
+    public re6 c;
+    public yb4[] d;
+    public boolean e;
+    public short f;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        m9f.s(parcel, m9f.r(parcel, 20293));
+    public final rq4 a() {
+        boolean z = false;
+        l7f.a("Must set register function", this.a != null);
+        l7f.a("Must set unregister function", this.b != null);
+        l7f.a("Must set holder", this.c != null);
+        pe6 pe6Var = this.c.b;
+        l7f.i(pe6Var, "Key must not be null");
+        return new rq4(new zhd(this, this.c, this.d, this.e, this.f), new fza(this, pe6Var, z, (byte) 10), (byte) 20);
     }
 }

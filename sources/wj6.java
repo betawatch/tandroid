@@ -1,52 +1,33 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class wj6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bk6 b;
-    public final /* synthetic */ ak6 c;
+    public final /* synthetic */ ck6 b;
+    public final /* synthetic */ Integer c;
 
-    public /* synthetic */ wj6(bk6 bk6Var, ak6 ak6Var, byte b) {
+    public /* synthetic */ wj6(ck6 ck6Var, Integer num, byte b) {
         this.a = b;
-        this.b = bk6Var;
-        this.c = ak6Var;
+        this.b = ck6Var;
+        this.c = num;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ak6 ak6Var = this.c;
-        bk6 bk6Var = this.b;
+        byte b2 = 1;
+        Integer num = this.c;
+        ck6 ck6Var = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = bk6Var.J;
-                arrayList.remove(ak6Var);
-                bk6Var.K.l(ak6Var.a);
-                if (arrayList.isEmpty()) {
-                    bk6.s();
+                if (!ck6Var.b.isEmpty()) {
+                    bm.f3(new wj6(ck6Var, num, b2));
+                    break;
                 }
-                rv7.e().k(rv7.I4, new Object[0]);
-                break;
-            case 1:
-                ArrayList arrayList2 = bk6Var.J;
-                arrayList2.remove(ak6Var);
-                bk6Var.K.l(ak6Var.a);
-                if (arrayList2.isEmpty()) {
-                    bk6.s();
-                }
-                rv7.e().k(rv7.I4, new Object[0]);
                 break;
             default:
-                ArrayList arrayList3 = bk6Var.J;
-                arrayList3.remove(ak6Var);
-                bk6Var.K.l(ak6Var.a);
-                if (arrayList3.isEmpty()) {
-                    bk6.s();
-                }
-                rv7.e().k(rv7.I4, new Object[0]);
+                ck6Var.getNotificationCenter().k(79, num);
                 break;
         }
     }

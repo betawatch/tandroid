@@ -8,7 +8,7 @@ import org.telegram.ui.Components.d;
 import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class tp3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -37,36 +37,36 @@ public final /* synthetic */ class tp3 implements Runnable {
                 break;
             case 1:
                 zp3Var.getClass();
-                DictationAsr.r0(true);
+                DictationAsr.s0(true);
                 if (zp3Var.r == 1 && zp3Var.G != null) {
                     zp3Var.w.setLanguage(null);
-                    br3 br3Var = zp3Var.G;
-                    zq3 zq3Var = br3Var.I;
-                    Handler handler = br3Var.f;
-                    if (!br3Var.i && !br3Var.h && br3Var.n && br3Var.l != null) {
-                        br3Var.t = true;
-                        br3Var.x = false;
-                        br3Var.w = false;
-                        br3Var.H = null;
-                        br3Var.G = null;
-                        br3Var.D = 0;
-                        br3Var.E = 0;
-                        br3Var.z = 0;
-                        br3Var.y = 0;
-                        br3Var.F = 0L;
-                        br3Var.C = null;
-                        boolean z2 = br3Var.A;
-                        Context context = br3Var.a;
+                    cr3 cr3Var = zp3Var.G;
+                    ar3 ar3Var = cr3Var.I;
+                    Handler handler = cr3Var.f;
+                    if (!cr3Var.i && !cr3Var.h && cr3Var.n && cr3Var.l != null) {
+                        cr3Var.t = true;
+                        cr3Var.x = false;
+                        cr3Var.w = false;
+                        cr3Var.H = null;
+                        cr3Var.G = null;
+                        cr3Var.D = 0;
+                        cr3Var.E = 0;
+                        cr3Var.z = 0;
+                        cr3Var.y = 0;
+                        cr3Var.F = 0L;
+                        cr3Var.C = null;
+                        boolean z2 = cr3Var.A;
+                        Context context = cr3Var.a;
                         if (!z2) {
                             ExecutorService executorService = DictationLid.a;
-                            if (DictationAsr.G()) {
-                                jp3[] Z = DictationAsr.Z();
-                                int length = Z.length;
+                            if (DictationAsr.H()) {
+                                jp3[] a0 = DictationAsr.a0();
+                                int length = a0.length;
                                 int i = 0;
                                 while (true) {
                                     if (i < length) {
-                                        jp3 jp3Var = Z[i];
-                                        if (DictationAsr.C(jp3Var) && DictationAsr.K(jp3Var)) {
+                                        jp3 jp3Var = a0[i];
+                                        if (DictationAsr.D(jp3Var) && DictationAsr.L(jp3Var)) {
                                             z = true;
                                         } else {
                                             i++;
@@ -80,9 +80,9 @@ public final /* synthetic */ class tp3 implements Runnable {
                         } else {
                             DictationLid.a(context, true, true);
                         }
-                        bg4.b("Dictation: tinyasr: Auto-Detect picked, tinylid on (route " + br3Var.m + ")");
-                        handler.removeCallbacks(zq3Var);
-                        handler.post(zq3Var);
+                        cg4.b("Dictation: tinyasr: Auto-Detect picked, tinylid on (route " + cr3Var.m + ")");
+                        handler.removeCallbacks(ar3Var);
+                        handler.post(ar3Var);
                         break;
                     }
                 }

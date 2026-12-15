@@ -1,43 +1,46 @@
 // default package
 
-import android.location.Location;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class uj6 implements fw2 {
+public final /* synthetic */ class uj6 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bk6 b;
+    public final /* synthetic */ ck6 b;
 
-    public /* synthetic */ uj6(bk6 bk6Var, byte b) {
+    public /* synthetic */ uj6(ck6 ck6Var, byte b) {
         this.a = b;
-        this.b = bk6Var;
+        this.b = ck6Var;
     }
 
-    @Override // fw2
-    public final void accept(Object obj) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        bk6 bk6Var = this.b;
+        ck6 ck6Var = this.b;
         switch (b) {
             case 0:
-                bk6Var.m((Location) obj);
-                break;
-            default:
-                Integer num = (Integer) obj;
-                bk6Var.getClass();
-                int intValue = num.intValue();
-                boolean z = true;
-                if (intValue == 0) {
-                    Utilities.d.b(new clc((byte) 25, bk6Var, z));
-                    break;
-                } else if (intValue == 1) {
-                    Utilities.d.b(new vj6(bk6Var, num, (byte) 0));
-                    break;
-                } else if (intValue == 2) {
-                    Utilities.d.b(new sj6(bk6Var, (byte) 3));
+                if (tL_error == null) {
+                    ck6Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
                     break;
                 }
                 break;
+            case 1:
+                if (tL_error == null) {
+                    ck6Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+                break;
+            default:
+                if (!(tLObject instanceof TLRPC.TL_messages_affectedMessages)) {
+                    ck6Var.getClass();
+                    break;
+                } else {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    ck6Var.getMessagesController().X3(tL_messages_affectedMessages.pts, -1, tL_messages_affectedMessages.pts_count);
+                    break;
+                }
         }
     }
 }

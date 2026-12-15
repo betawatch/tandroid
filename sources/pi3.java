@@ -14,9 +14,9 @@ import android.view.ViewGroup;
 import android.view.Window;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public class pi3 extends dt4 implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener {
+public class pi3 extends et4 implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener {
     public Handler l0;
     public boolean u0;
     public Dialog w0;
@@ -34,7 +34,7 @@ public class pi3 extends dt4 implements DialogInterface.OnCancelListener, Dialog
     public final pv2 v0 = new pv2(this);
     public boolean A0 = false;
 
-    @Override // dt4
+    @Override // et4
     public final void B() {
         this.V = true;
         Dialog dialog = this.w0;
@@ -50,7 +50,7 @@ public class pi3 extends dt4 implements DialogInterface.OnCancelListener, Dialog
         }
     }
 
-    @Override // dt4
+    @Override // et4
     public final void C() {
         this.V = true;
         if (!this.z0 && !this.y0) {
@@ -60,7 +60,7 @@ public class pi3 extends dt4 implements DialogInterface.OnCancelListener, Dialog
     }
 
     /* JADX WARN: Removed duplicated region for block: B:22:0x0042 A[Catch: all -> 0x0067, TryCatch #0 {all -> 0x0067, blocks: (B:10:0x0017, B:12:0x0023, B:17:0x002c, B:19:0x0032, B:20:0x003a, B:22:0x0042, B:23:0x0049, B:25:0x0037, B:26:0x0061), top: B:9:0x0017 }] */
-    @Override // dt4
+    @Override // et4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -107,14 +107,14 @@ public class pi3 extends dt4 implements DialogInterface.OnCancelListener, Dialog
                     this.u0 = false;
                 }
             }
-            if (hu4.K(2)) {
+            if (iu4.K(2)) {
                 Log.d("FragmentManager", "get layout inflater for DialogFragment " + this + " from dialog context");
             }
             Dialog dialog = this.w0;
             if (dialog != null) {
                 return D.cloneInContext(dialog.getContext());
             }
-        } else if (hu4.K(2)) {
+        } else if (iu4.K(2)) {
             String str = "getting layout inflater for DialogFragment " + this;
             if (!this.s0) {
                 Log.d("FragmentManager", "mShowsDialog = false: ".concat(str));
@@ -125,7 +125,7 @@ public class pi3 extends dt4 implements DialogInterface.OnCancelListener, Dialog
         return D;
     }
 
-    @Override // dt4
+    @Override // et4
     public final void G(Bundle bundle) {
         Dialog dialog = this.w0;
         if (dialog != null) {
@@ -155,7 +155,7 @@ public class pi3 extends dt4 implements DialogInterface.OnCancelListener, Dialog
         }
     }
 
-    @Override // dt4
+    @Override // et4
     public final void H() {
         this.V = true;
         Dialog dialog = this.w0;
@@ -170,7 +170,7 @@ public class pi3 extends dt4 implements DialogInterface.OnCancelListener, Dialog
         }
     }
 
-    @Override // dt4
+    @Override // et4
     public void I() {
         this.V = true;
         Dialog dialog = this.w0;
@@ -179,7 +179,7 @@ public class pi3 extends dt4 implements DialogInterface.OnCancelListener, Dialog
         }
     }
 
-    @Override // dt4
+    @Override // et4
     public final void J(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         Bundle bundle2;
         super.J(layoutInflater, viewGroup, bundle);
@@ -215,25 +215,25 @@ public class pi3 extends dt4 implements DialogInterface.OnCancelListener, Dialog
             te0Var.e(true, true);
             return;
         }
-        hu4 p = p();
+        iu4 p = p();
         int i = this.t0;
         if (i < 0) {
-            gi6.j(ps9.j(i, "Bad id: "));
+            hi6.j(qs9.j(i, "Bad id: "));
         } else {
-            p.y(new fu4(p, i), true);
+            p.y(new gu4(p, i), true);
             this.t0 = -1;
         }
     }
 
     public Dialog P() {
-        if (hu4.K(3)) {
+        if (iu4.K(3)) {
             Log.d("FragmentManager", "onCreateDialog called for DialogFragment " + this);
         }
         return new ct2(K(), this.q0);
     }
 
-    @Override // dt4
-    public final mye h() {
+    @Override // et4
+    public final oye h() {
         return new oi3(this, new oi3(this));
     }
 
@@ -242,51 +242,51 @@ public class pi3 extends dt4 implements DialogInterface.OnCancelListener, Dialog
         if (this.x0) {
             return;
         }
-        if (hu4.K(3)) {
+        if (iu4.K(3)) {
             Log.d("FragmentManager", "onDismiss called for DialogFragment " + this);
         }
         O(true);
     }
 
-    @Override // dt4
+    @Override // et4
     public final void w() {
         this.V = true;
     }
 
-    @Override // dt4
+    @Override // et4
     public final void y(Context context) {
         Object obj;
         super.y(context);
-        cq7 cq7Var = this.f0;
-        cq7Var.getClass();
-        cq7.a("observeForever");
+        dq7 dq7Var = this.f0;
+        dq7Var.getClass();
+        dq7.a("observeForever");
         pv2 pv2Var = this.v0;
-        ig6 ig6Var = new ig6(cq7Var, pv2Var);
-        l1a l1aVar = cq7Var.b;
-        i1a h = l1aVar.h(pv2Var);
+        jg6 jg6Var = new jg6(dq7Var, pv2Var);
+        m1a m1aVar = dq7Var.b;
+        j1a h = m1aVar.h(pv2Var);
         if (h != null) {
             obj = h.b;
         } else {
-            i1a i1aVar = new i1a(pv2Var, ig6Var);
-            l1aVar.d++;
-            i1a i1aVar2 = l1aVar.b;
-            if (i1aVar2 == null) {
-                l1aVar.a = i1aVar;
-                l1aVar.b = i1aVar;
+            j1a j1aVar = new j1a(pv2Var, jg6Var);
+            m1aVar.d++;
+            j1a j1aVar2 = m1aVar.b;
+            if (j1aVar2 == null) {
+                m1aVar.a = j1aVar;
+                m1aVar.b = j1aVar;
             } else {
-                i1aVar2.c = i1aVar;
-                i1aVar.d = i1aVar2;
-                l1aVar.b = i1aVar;
+                j1aVar2.c = j1aVar;
+                j1aVar.d = j1aVar2;
+                m1aVar.b = j1aVar;
             }
             obj = null;
         }
-        kg6 kg6Var = (kg6) obj;
-        if (kg6Var instanceof jg6) {
-            gi6.j("Cannot add the same observer with different lifecycles");
+        lg6 lg6Var = (lg6) obj;
+        if (lg6Var instanceof kg6) {
+            hi6.j("Cannot add the same observer with different lifecycles");
             return;
         }
-        if (kg6Var == null) {
-            ig6Var.a(true);
+        if (lg6Var == null) {
+            jg6Var.a(true);
         }
         if (this.z0) {
             return;
@@ -294,7 +294,7 @@ public class pi3 extends dt4 implements DialogInterface.OnCancelListener, Dialog
         this.y0 = false;
     }
 
-    @Override // dt4
+    @Override // et4
     public void z(Bundle bundle) {
         super.z(bundle);
         this.l0 = new Handler();

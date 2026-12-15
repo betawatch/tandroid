@@ -1,98 +1,38 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class j76 implements Runnable {
-    public final /* synthetic */ LaunchActivity a;
-    public final /* synthetic */ e b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ TLRPC.User d;
-    public final /* synthetic */ TLRPC.TL_messages_botApp e;
-    public final /* synthetic */ AtomicBoolean f;
-    public final /* synthetic */ String h;
-    public final /* synthetic */ boolean n;
-    public final /* synthetic */ boolean r;
-    public final /* synthetic */ boolean s;
-    public final /* synthetic */ boolean w;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gw1 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ TLRPC.Chat d;
 
-    public /* synthetic */ j76(LaunchActivity launchActivity, e eVar, int i, TLRPC.User user, TLRPC.TL_messages_botApp tL_messages_botApp, AtomicBoolean atomicBoolean, String str, boolean z, boolean z2, boolean z3, boolean z4) {
-        this.a = launchActivity;
-        this.b = eVar;
-        this.c = i;
-        this.d = user;
-        this.e = tL_messages_botApp;
-        this.f = atomicBoolean;
-        this.h = str;
-        this.n = z;
-        this.r = z2;
-        this.s = z3;
-        this.w = z4;
+    public /* synthetic */ j76(gw1 gw1Var, long j, TLRPC.Chat chat, byte b) {
+        this.a = b;
+        this.b = gw1Var;
+        this.c = j;
+        this.d = chat;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        TLRPC.TL_attachMenuBot tL_attachMenuBot;
-        String str = LaunchActivity.D1;
-        e eVar = this.b;
-        if (eVar == null || !LaunchActivity.F1) {
-            return;
-        }
-        LaunchActivity launchActivity = this.a;
-        if (launchActivity.isFinishing() || launchActivity.isDestroyed()) {
-            return;
-        }
-        TLRPC.User user = this.d;
-        long j = user.id;
-        TLRPC.TL_messages_botApp tL_messages_botApp = this.e;
-        TLRPC.BotApp botApp = tL_messages_botApp.app;
-        boolean z = this.f.get();
-        int i = this.c;
-        String str2 = this.h;
-        boolean z2 = this.n;
-        boolean z3 = this.r;
-        iad b = iad.b(i, j, j, null, null, 3, 0, 0L, botApp, z, str2, user, 0, z2, z3);
-        if (launchActivity.O() == null || launchActivity.O().l(b) == null) {
-            eaf.c(launchActivity.P, user.id);
-            fy0 fy0Var = new fy0(launchActivity, eVar.getResourceProvider());
-            xx0 xx0Var = fy0Var.E;
-            if (xx0Var != null) {
-                xx0Var.setWasOpenedByLinkIntent(this.s);
-            }
-            fy0Var.B(!z2);
-            if (z3) {
-                fy0Var.C(true, false, fy0Var.g0);
-            }
-            fy0Var.C0 = false;
-            fy0Var.m0 = launchActivity;
-            fy0Var.x(eVar, b);
-            fy0Var.show();
-            if (tL_messages_botApp.inactive || this.w) {
-                TLRPC.User X1 = lj7.s1(fy0Var.I).X1(Long.valueOf(fy0Var.J));
-                ArrayList<TLRPC.TL_attachMenuBot> arrayList = py6.d0(fy0Var.I).b.bots;
-                int size = arrayList.size();
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= size) {
-                        tL_attachMenuBot = null;
-                        break;
-                    }
-                    TLRPC.TL_attachMenuBot tL_attachMenuBot2 = arrayList.get(i2);
-                    i2++;
-                    tL_attachMenuBot = tL_attachMenuBot2;
-                    if (tL_attachMenuBot.bot_id == fy0Var.J) {
-                        break;
-                    }
-                }
-                if (tL_attachMenuBot != null) {
-                    bm.g3(new d40(fy0Var, tL_attachMenuBot.show_in_side_menu ? tL_attachMenuBot.show_in_attach_menu ? hi6.a0(null, null, 2131753125, X1.first_name) : hi6.a0(null, null, 2131753124, X1.first_name) : hi6.a0(null, null, 2131753126, X1.first_name), (byte) 23), 200L);
-                }
-            }
+        byte b = this.a;
+        TLRPC.Chat chat = this.d;
+        long j = this.c;
+        gw1 gw1Var = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.D1;
+                m41.b0(gw1Var).I(R.raw.stars_send, ii6.M0(2131744554, null), bm.V2(ii6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
+                break;
+            default:
+                m41.b0(gw1Var).I(R.raw.stars_send, ii6.M0(2131744554, null), bm.V2(ii6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
+                break;
         }
     }
 }

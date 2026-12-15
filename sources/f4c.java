@@ -1,14 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class f4c {
-    public static final wva b = new wva(null, 0, 0);
-    public final f4c a;
-
-    public f4c(f4c f4cVar) {
-        this.a = f4cVar;
+public final class f4c extends g4c {
+    @Override // g4c
+    /* renamed from: B */
+    public final g4c s() {
+        super.s();
+        this.m = new pz();
+        return this;
     }
 
-    public abstract void a(al0 al0Var, byte[] bArr);
+    @Override // g4c, w06
+    public final /* bridge */ /* synthetic */ w06 s() {
+        s();
+        return this;
+    }
+
+    @Override // w06
+    public final String toString() {
+        pz pzVar = this.m;
+        if (pzVar == null || pzVar.a <= 0) {
+            return "<" + z() + ">";
+        }
+        return "<" + z() + " " + this.m.toString() + ">";
+    }
 }

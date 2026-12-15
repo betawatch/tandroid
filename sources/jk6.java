@@ -2,42 +2,30 @@
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class jk6 extends c4 {
-    public static final Parcelable.Creator<jk6> CREATOR = new mkd((byte) 8);
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
+public final class jk6 extends c4 implements en9 {
+    public static final Parcelable.Creator<jk6> CREATOR = new okd((byte) 3);
+    public final Status a;
+    public final kk6 b;
 
-    public jk6(boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = z4;
-        this.e = z5;
-        this.f = z6;
+    public jk6(Status status, kk6 kk6Var) {
+        this.a = status;
+        this.b = kk6Var;
+    }
+
+    @Override // en9
+    public final Status a() {
+        return this.a;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        m9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        m9f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        m9f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        m9f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        m9f.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        m9f.s(parcel, r);
+        int r = o9f.r(parcel, 20293);
+        o9f.k(parcel, 1, this.a, i);
+        o9f.k(parcel, 2, this.b, i);
+        o9f.s(parcel, r);
     }
 }

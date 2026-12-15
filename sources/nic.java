@@ -2,36 +2,17 @@
 
 import android.text.TextPaint;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class nic extends kic {
-    public final int e;
-    public final vwb f;
-
-    public nic(String str, int i, vwb vwbVar) {
-        super(str, (vwb) null);
-        this.e = i;
-        this.f = vwbVar;
+public final class nic extends mic {
+    public nic(String str) {
+        super(str.replace((char) 8238, ' '), (xwb) null);
     }
 
-    @Override // kic, android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    @Override // mic, android.text.style.ClickableSpan, android.text.style.CharacterStyle
     public final void updateDrawState(TextPaint textPaint) {
         super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 3) {
-            textPaint.setColor(cyb.v0(null, cyb.D6, false));
-        } else if (i == 2) {
-            textPaint.setColor(-1);
-        } else if (i == 1) {
-            textPaint.setColor(cyb.v0(null, cyb.Sc, false));
-        } else {
-            textPaint.setColor(cyb.v0(null, cyb.Rc, false));
-        }
-        vwb vwbVar = this.f;
-        if (vwbVar != null) {
-            vwbVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
-        }
+        textPaint.setTypeface(bm.o());
+        textPaint.setUnderlineText(false);
     }
 }

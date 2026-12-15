@@ -1,15 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class xx9 {
-    public final yx9 a;
-    public final int b;
-    public final float c;
+import android.content.Context;
+import java.io.File;
 
-    public xx9(yx9 yx9Var, yx9 yx9Var2, int i, float f) {
-        this.a = yx9Var;
-        this.b = i;
-        this.c = f;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class xx9 {
+    public final Context a;
+    public final ex5 b;
+    public File c;
+    public zx9 d;
+    public ey9 e;
+    public ay9 f;
+    public by9 g;
+    public int h;
+    public boolean i = true;
+    public boolean j;
+    public xl4 k;
+    public nub l;
+    public a65 m;
+
+    public xx9(Context context, ex5 ex5Var) {
+        this.a = context;
+        this.b = ex5Var;
     }
 }

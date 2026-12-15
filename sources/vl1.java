@@ -3,7 +3,7 @@
 import java.nio.charset.Charset;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public enum vl1 {
     /* JADX INFO: Fake field, exist only in values array */
@@ -53,7 +53,7 @@ public enum vl1 {
     /* JADX INFO: Fake field, exist only in values array */
     EF412(26, "UTF-8"),
     /* JADX INFO: Fake field, exist only in values array */
-    EF437(new int[]{27, rv7.z2}, "US-ASCII"),
+    EF437(new int[]{27, sv7.z2}, "US-ASCII"),
     /* JADX INFO: Fake field, exist only in values array */
     EF457(new int[]{28}, new String[0]),
     /* JADX INFO: Fake field, exist only in values array */

@@ -1,90 +1,48 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import java.nio.ByteBuffer;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.webrtc.JavaI420Buffer;
+import android.os.SystemClock;
 import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final class e0a {
-    public final ImageReceiver a;
-    public VideoFrame b;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class e0a implements VideoSink {
+    public volatile fn8 a;
+    public volatile swc b;
+    public volatile int c;
+    public volatile int d;
+    public volatile long e;
+    public final jv9 f = new jv9(this, 8);
+    public final /* synthetic */ h0a h;
 
-    public e0a() {
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.a = imageReceiver;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        TLRPC.Chat chat = sharedInstance != null ? sharedInstance.getChat() : null;
-        ad0 ad0Var = new ad0((yxb) null);
-        if (chat != null) {
-            sharedInstance.getAccount();
-            ad0Var.p(chat);
-            imageReceiver.d = sharedInstance.getAccount();
-        }
-        imageReceiver.q0(60);
-        imageReceiver.h1 = new tn9(this, (byte) 13);
-        imageReceiver.I();
-        imageReceiver.d0(chat != null ? st5.a(1, chat) : null, "100_100", ad0Var, null, chat, 0);
-        a();
+    public e0a(h0a h0aVar) {
+        this.h = h0aVar;
     }
 
-    public final void a() {
-        ByteBuffer byteBuffer;
-        Bitmap createBitmap = Bitmap.createBitmap(640, 360, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        canvas.drawColor(-14999773);
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(260.0f, 120.0f, 120.0f, 120.0f);
-        imageReceiver.h(canvas, null);
-        int width = createBitmap.getWidth();
-        int height = createBitmap.getHeight();
-        int[] iArr = new int[width * height];
-        createBitmap.getPixels(iArr, 0, width, 0, 0, width, height);
-        JavaI420Buffer allocate = JavaI420Buffer.allocate(width, height);
-        ByteBuffer dataY = allocate.getDataY();
-        ByteBuffer dataU = allocate.getDataU();
-        ByteBuffer dataV = allocate.getDataV();
-        int strideY = allocate.getStrideY();
-        int strideU = allocate.getStrideU();
-        int strideV = allocate.getStrideV();
-        for (int i = 0; i < height; i++) {
-            int i2 = 0;
-            while (i2 < width) {
-                int i3 = iArr[(i * width) + i2];
-                Bitmap bitmap = createBitmap;
-                int i4 = (i3 >> 16) & rv7.d4;
-                int i5 = (i3 >> 8) & rv7.d4;
-                int i6 = i3 & rv7.d4;
-                int[] iArr2 = iArr;
-                int i7 = width;
-                dataY.put((i * strideY) + i2, (byte) (((((i6 * 25) + ((i5 * rv7.M1) + (i4 * 66))) + 128) >> 8) + 16));
-                if ((i & 1) == 0 && (i2 & 1) == 0) {
-                    int i8 = i >> 1;
-                    int i9 = i2 >> 1;
-                    byteBuffer = dataY;
-                    dataU.put((i8 * strideU) + i9, (byte) (((((i6 * rv7.w1) + ((i4 * (-38)) - (i5 * 74))) + 128) >> 8) + 128));
-                    dataV.put((i8 * strideV) + i9, (byte) ((((((i4 * rv7.w1) - (i5 * 94)) - (i6 * 18)) + 128) >> 8) + 128));
-                } else {
-                    byteBuffer = dataY;
-                }
-                i2++;
-                createBitmap = bitmap;
-                iArr = iArr2;
-                width = i7;
-                dataY = byteBuffer;
-            }
+    public final boolean a(long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        return this.e < j ? elapsedRealtime - j < 700 : elapsedRealtime - this.e < 5000;
+    }
+
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = elapsedRealtime - this.e > 5000;
+        this.e = elapsedRealtime;
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
+            this.c = rotatedWidth;
+            this.d = rotatedHeight;
+            bm.f3(this.f);
         }
-        VideoFrame videoFrame = new VideoFrame(allocate, 0, 0L);
-        createBitmap.recycle();
-        VideoFrame videoFrame2 = this.b;
-        if (videoFrame2 != null) {
-            videoFrame2.release();
+        fn8 fn8Var = this.a;
+        swc swcVar = this.b;
+        if (fn8Var != null) {
+            fn8Var.onFrame(videoFrame);
         }
-        this.b = videoFrame;
+        if (swcVar != null) {
+            swcVar.onFrame(videoFrame);
+        }
     }
 }

@@ -2,64 +2,52 @@
 
 import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.SystemClock;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class sp4 extends ViewGroup {
-    public final /* synthetic */ tp4 a;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class sp4 extends View {
+    public final RectF a;
+    public final ll4 b;
+    public long c;
+    public final /* synthetic */ up4 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sp4(tp4 tp4Var, Activity activity) {
+    public sp4(up4 up4Var, Activity activity) {
         super(activity);
-        this.a = tp4Var;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        tp4 tp4Var = this.a;
-        boolean z = tp4Var.d;
-        if (z && cyb.e3 != null) {
-            int M = z ? bm.M(3.0f) : 0;
-            cyb.e3.setAlpha(rv7.d4);
-            cyb.e3.setBounds(M - bm.M(2.0f), M - bm.M(1.0f), bm.M(2.0f) + (tp4Var.A - M), bm.M(2.0f) + (tp4Var.B - M));
-            cyb.e3.draw(canvas);
-            Paint paint = cyb.Q1;
-            if (paint != null) {
-                paint.setColor(cyb.v0(null, cyb.la, false));
-                canvas.drawCircle(tp4Var.A / 2.0f, tp4Var.B / 2.0f, ((r2 - (M << 1)) / 2.0f) - bm.M(0.5f), cyb.Q1);
-            }
-        }
-        super.dispatchDraw(canvas);
+        this.d = up4Var;
+        this.a = new RectF();
+        this.b = new ll4(this, (byte) 5);
     }
 
     @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        if (this.a.d) {
-            super.draw(canvas);
+    public final void onDraw(Canvas canvas) {
+        up4 up4Var = this.d;
+        en8 en8Var = up4Var.b;
+        long duration = en8Var.getDuration();
+        if (duration > 0 && eyb.e2 != null) {
+            float a = o4f.a(en8Var.n() / duration, 0.0f, 1.0f);
+            float O = bm.O(1.5f);
+            RectF rectF = this.a;
+            rectF.set(O, O, getWidth() - O, getHeight() - O);
+            canvas.drawArc(rectF, -90.0f, a * 360.0f, false, eyb.e2);
+        }
+        ll4 ll4Var = this.b;
+        removeCallbacks(ll4Var);
+        if (up4Var.N) {
             return;
         }
-        canvas.save();
-        canvas.scale(r0.A / r0.k.getWidth(), r0.B / r0.k.getHeight());
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        tp4 tp4Var = this.a;
-        int M = tp4Var.d ? bm.M(3.0f) : 0;
-        tp4Var.k.layout(M, M, tp4Var.A - M, tp4Var.B - M);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        tp4 tp4Var = this.a;
-        int M = (tp4Var.d ? bm.M(3.0f) : 0) << 1;
-        tp4Var.k.measure(View.MeasureSpec.makeMeasureSpec(tp4Var.A - M, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(tp4Var.B - M, TLObject.FLAG_30));
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (elapsedRealtime - this.c > 500) {
+            this.c = elapsedRealtime;
+            up4Var.u();
+        }
+        if (en8Var.k()) {
+            postInvalidateOnAnimation();
+        } else {
+            postDelayed(ll4Var, 250L);
+        }
     }
 }

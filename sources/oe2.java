@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class oe2 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -37,13 +37,13 @@ public final /* synthetic */ class oe2 implements View.OnClickListener {
         switch (b) {
             case 0:
                 ((se2) obj4).a();
-                dk.D((Context) obj3, (yxb) obj2, new qh(this.b, (re2) obj, (byte) 4));
+                dk.D((Context) obj3, (ayb) obj2, new qh(this.b, (re2) obj, (byte) 4));
                 break;
             case 1:
                 zp3 zp3Var = (zp3) obj4;
                 String str = (String) obj3;
                 uo3 uo3Var = (uo3) obj2;
-                o15 o15Var = (o15) obj;
+                p15 p15Var = (p15) obj;
                 zp3Var.getClass();
                 ArrayList arrayList = new ArrayList();
                 ArrayList arrayList2 = new ArrayList();
@@ -55,28 +55,28 @@ public final /* synthetic */ class oe2 implements View.OnClickListener {
                     arrayList3.add(str);
                     arrayList4.add(uo3Var.a());
                 }
-                ArrayList o = hfc.o(null);
+                ArrayList o = jfc.o(null);
                 int size = o.size();
                 int i = 0;
                 while (i < size) {
                     Object obj5 = o.get(i);
                     i++;
-                    zec zecVar = (zec) obj5;
-                    if (zecVar != null && hashSet.add(zecVar.a)) {
-                        arrayList3.add(zecVar.a);
-                        arrayList4.add(zecVar.b);
+                    bfc bfcVar = (bfc) obj5;
+                    if (bfcVar != null && hashSet.add(bfcVar.a)) {
+                        arrayList3.add(bfcVar.a);
+                        arrayList4.add(bfcVar.b);
                     }
                 }
-                ArrayList n = hfc.n();
+                ArrayList n = jfc.n();
                 int size2 = n.size();
                 int i2 = 0;
                 while (i2 < size2) {
                     Object obj6 = n.get(i2);
                     i2++;
-                    zec zecVar2 = (zec) obj6;
-                    if (zecVar2 != null && hashSet.add(zecVar2.a)) {
-                        arrayList3.add(zecVar2.a);
-                        arrayList4.add(zecVar2.b);
+                    bfc bfcVar2 = (bfc) obj6;
+                    if (bfcVar2 != null && hashSet.add(bfcVar2.a)) {
+                        arrayList3.add(bfcVar2.a);
+                        arrayList4.add(bfcVar2.b);
                     }
                 }
                 uo3 uo3Var2 = zp3Var.K;
@@ -86,7 +86,7 @@ public final /* synthetic */ class oe2 implements View.OnClickListener {
                     arrayList.add(new m7(zp3Var.h, (CharSequence) arrayList4.get(i3), null, this.b, z && str2.equals(zp3Var.K.e)));
                     arrayList2.add(new up3(zp3Var, str2, (byte) 1));
                 }
-                o15Var.h(arrayList, arrayList2);
+                p15Var.h(arrayList, arrayList2);
                 break;
             default:
                 yi2 yi2Var = (yi2) obj2;
@@ -94,8 +94,8 @@ public final /* synthetic */ class oe2 implements View.OnClickListener {
                 ((vy0) obj4).dismiss();
                 Activity X = bm.X((Activity) obj3);
                 if (X != null) {
-                    lj7.e1().edit().putBoolean("callmiconstart", yi2Var.a.q).apply();
-                    hvc.g(X, this.b, tL_inputGroupCallSlug, false, null, null);
+                    mj7.e1().edit().putBoolean("callmiconstart", yi2Var.a.q).apply();
+                    jvc.g(X, this.b, tL_inputGroupCallSlug, false, null, null);
                     break;
                 }
                 break;

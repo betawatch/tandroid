@@ -1,17 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class bn5 {
-    public final mn5 a;
-    public final long b;
-    public final int c;
-    public final boolean d;
+import android.os.SystemClock;
+import java.util.List;
 
-    public bn5(mn5 mn5Var, long j, int i) {
-        this.a = mn5Var;
-        this.b = j;
-        this.c = i;
-        this.d = (mn5Var instanceof jn5) && ((jn5) mn5Var).y;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class bn5 extends fi0 {
+    public int h;
+
+    @Override // da4
+    public final void b(long j, long j2, long j3, List list, zs6[] zs6VarArr) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (a(this.h, elapsedRealtime)) {
+            for (int i = this.b - 1; i >= 0; i--) {
+                if (!a(i, elapsedRealtime)) {
+                    this.h = i;
+                    return;
+                }
+            }
+            trb.a();
+        }
+    }
+
+    @Override // da4
+    public final int d() {
+        return this.h;
+    }
+
+    @Override // da4
+    public final int o() {
+        return 0;
+    }
+
+    @Override // da4
+    public final Object r() {
+        return null;
     }
 }

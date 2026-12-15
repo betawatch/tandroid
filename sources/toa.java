@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class toa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qsa b;
+    public final /* synthetic */ lra b;
     public final /* synthetic */ int c;
 
-    public /* synthetic */ toa(qsa qsaVar, int i, byte b) {
+    public /* synthetic */ toa(lra lraVar, int i, byte b) {
         this.a = b;
-        this.b = qsaVar;
+        this.b = lraVar;
         this.c = i;
     }
 
@@ -17,22 +17,16 @@ public final /* synthetic */ class toa implements Runnable {
     public final void run() {
         byte b = this.a;
         int i = this.c;
-        qsa qsaVar = this.b;
+        lra lraVar = this.b;
         switch (b) {
             case 0:
-                qsaVar.Y0(i, qsaVar.m1, qsaVar.y1);
+                lraVar.h.scrollBy(0, i);
                 break;
             case 1:
-                qsaVar.r1(i, false);
-                break;
-            case 2:
-                qsaVar.s1(i);
-                break;
-            case 3:
-                qsaVar.Z0(i, qsaVar.m1, qsaVar.y1);
+                lraVar.h.scrollBy(0, i);
                 break;
             default:
-                qsaVar.s1(i);
+                lraVar.h.scrollBy(0, i);
                 break;
         }
     }

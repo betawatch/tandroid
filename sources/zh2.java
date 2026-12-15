@@ -5,7 +5,7 @@ import java.util.Collections;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class zh2 implements ci2 {
     public final /* synthetic */ ji2 a;
@@ -22,23 +22,23 @@ public final class zh2 implements ci2 {
     @Override // ci2
     public final void b(long j) {
         ji2 ji2Var = this.a;
-        lj7 messagesController = ji2Var.getMessagesController();
+        mj7 messagesController = ji2Var.getMessagesController();
         ArrayList arrayList = ji2Var.F;
-        to6 to6Var = ji2Var.K;
+        uo6 uo6Var = ji2Var.K;
         TLRPC.User X1 = messagesController.X1(Long.valueOf(j));
         if (X1 != null) {
             bm.g3(new kc2(this, X1, (byte) 14), 200L);
         }
-        if (to6Var.f(j) == null) {
+        if (uo6Var.f(j) == null) {
             di2 B0 = ji2Var.B0();
             TLRPC.TL_channelParticipantAdmin tL_channelParticipantAdmin = new TLRPC.TL_channelParticipantAdmin();
             TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
             tL_channelParticipantAdmin.peer = tL_peerUser;
             tL_peerUser.user_id = X1.id;
             tL_channelParticipantAdmin.date = ji2Var.getConnectionsManager().getCurrentTime();
-            tL_channelParticipantAdmin.promoted_by = dlc.h(ji2Var.getAccountInstance().a).n;
+            tL_channelParticipantAdmin.promoted_by = glc.h(ji2Var.getAccountInstance().a).n;
             arrayList.add(tL_channelParticipantAdmin);
-            to6Var.k(X1.id, tL_channelParticipantAdmin);
+            uo6Var.k(X1.id, tL_channelParticipantAdmin);
             Collections.sort(arrayList, new wa((byte) 26));
             ji2Var.E0(B0);
         }
@@ -48,9 +48,9 @@ public final class zh2 implements ci2 {
     public final void c(long j, TLObject tLObject) {
         if (tLObject != null) {
             ji2 ji2Var = this.a;
-            to6 to6Var = ji2Var.K;
+            uo6 uo6Var = ji2Var.K;
             ArrayList arrayList = ji2Var.F;
-            if (to6Var.f(j) == null) {
+            if (uo6Var.f(j) == null) {
                 di2 B0 = ji2Var.B0();
                 arrayList.add(tLObject);
                 ji2Var.K.k(j, tLObject);

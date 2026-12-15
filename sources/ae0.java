@@ -2,7 +2,7 @@
 
 import android.opengl.GLES20;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public class ae0 {
     public int a;
@@ -10,9 +10,9 @@ public class ae0 {
     public int c;
 
     public ae0(String str, String str2) {
-        int l = fx9.l(35633, str);
+        int l = gx9.l(35633, str);
         this.b = l;
-        int l2 = fx9.l(35632, str2);
+        int l2 = gx9.l(35632, str2);
         this.c = l2;
         int glCreateProgram = GLES20.glCreateProgram();
         GLES20.glAttachShader(glCreateProgram, l);
@@ -25,7 +25,7 @@ public class ae0 {
         if (iArr[0] == 0) {
             String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
             GLES20.glDeleteProgram(glCreateProgram);
-            prb.b(o40.j("Unable to link program: ", glGetProgramInfoLog));
+            trb.b(o40.j("Unable to link program: ", glGetProgramInfoLog));
             throw null;
         }
         this.a = glCreateProgram;
@@ -35,26 +35,26 @@ public class ae0 {
     }
 
     public static ae0 a(int i, byte[] bArr) {
-        hk5 hk5Var = new hk5();
-        hk5Var.a = bArr;
-        hk5Var.b = Math.min(i, bArr.length);
-        if (hk5Var.b() != -1590787827) {
+        ik5 ik5Var = new ik5();
+        ik5Var.a = bArr;
+        ik5Var.b = Math.min(i, bArr.length);
+        if (ik5Var.b() != -1590787827) {
             return null;
         }
-        hk5Var.c();
-        hk5Var.b();
-        int b = hk5Var.b();
-        if (hk5Var.d || b <= 0) {
+        ik5Var.c();
+        ik5Var.b();
+        int b = ik5Var.b();
+        if (ik5Var.d || b <= 0) {
             return null;
         }
-        int b2 = hk5Var.b();
-        hk5Var.c();
-        int b3 = hk5Var.b();
-        hk5Var.b();
-        if (hk5Var.d || b2 < 0) {
+        int b2 = ik5Var.b();
+        ik5Var.c();
+        int b3 = ik5Var.b();
+        ik5Var.b();
+        if (ik5Var.d || b2 < 0) {
             return null;
         }
-        long j = hk5Var.c + b2;
+        long j = ik5Var.c + b2;
         if (j > i) {
             return null;
         }

@@ -3,9 +3,9 @@
 import android.view.View;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m62 implements bk, tf9, ped {
+public final /* synthetic */ class m62 implements bk, uf9, red {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ChatAttachAlertPhotoLayout b;
 
@@ -34,7 +34,7 @@ public final /* synthetic */ class m62 implements bk, tf9, ped {
         }
     }
 
-    @Override // ped
+    @Override // red
     public final void b(float f) {
         boolean z = ChatAttachAlertPhotoLayout.W1;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
@@ -46,7 +46,7 @@ public final /* synthetic */ class m62 implements bk, tf9, ped {
         chatAttachAlertPhotoLayout.T0(true);
     }
 
-    @Override // tf9
+    @Override // uf9
     public final boolean c(int i, View view) {
         boolean z = ChatAttachAlertPhotoLayout.W1;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
@@ -59,11 +59,11 @@ public final /* synthetic */ class m62 implements bk, tf9, ped {
                 }
                 return true;
             }
-            if (view instanceof tg8) {
-                ih9 ih9Var = chatAttachAlertPhotoLayout.U;
-                boolean z2 = !((tg8) view).c();
+            if (view instanceof ug8) {
+                jh9 jh9Var = chatAttachAlertPhotoLayout.U;
+                boolean z2 = !((ug8) view).c();
                 chatAttachAlertPhotoLayout.W = z2;
-                ih9Var.d(i, view, z2);
+                jh9Var.d(i, view, z2);
             }
         }
         return false;

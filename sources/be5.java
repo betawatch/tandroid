@@ -1,39 +1,70 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class be5 implements TextWatcher {
-    public final /* synthetic */ uf5 a;
+public final class be5 extends mx3 {
+    public final /* synthetic */ vf5 d0;
 
-    public be5(uf5 uf5Var) {
-        this.a = uf5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public be5(vf5 vf5Var, LaunchActivity launchActivity, cf5 cf5Var, e eVar, ayb aybVar) {
+        super(launchActivity, cf5Var, eVar, 5, true, aybVar);
+        this.d0 = vf5Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        uf5 uf5Var = this.a;
-        jo joVar = uf5Var.B1;
-        uf5Var.l5.a(TextUtils.isEmpty(editable), true);
-        int codePointCount = Character.codePointCount(editable, 0, editable.length());
-        int i = uf5Var.S1;
-        String valueOf = codePointCount + 25 > i ? String.valueOf(i - codePointCount) : null;
-        joVar.a();
-        joVar.setText(valueOf);
-        joVar.setTextColor(codePointCount >= i ? -1280137 : -1);
-        if (codePointCount > i) {
-            gy0.E.a();
+    @Override // mx3
+    public final void C() {
+        this.d0.b.requestApplyInsets();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view != getEditText()) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.save();
+        vf5 vf5Var = this.d0;
+        vf5Var.w1.getEditText().setTranslationY(view.getMeasuredHeight() - vf5Var.m5.f);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
+    }
+
+    @Override // mx3
+    public final void g() {
+        super.g();
+        p54 emojiView = getEmojiView();
+        if (emojiView != null) {
+            emojiView.x0 = false;
+            emojiView.x2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(this.d0.b.getPaddingBottom());
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        rb4 rb4Var = this.d0.m5;
+        if (rb4Var.f == 0.0f) {
+            rb4Var.c(getMeasuredHeight());
+        } else {
+            rb4Var.a(getMeasuredHeight());
+        }
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // mx3
+    public final void r() {
+        int max = this.e ? Math.max(0, getEmojiPadding()) : this.N ? Math.max(0, getKeyboardHeight()) : 0;
+        xdd xddVar = this.d0.s3;
+        if (max > 0) {
+            xddVar.g(max);
+        } else {
+            xddVar.i(false);
+        }
     }
 }

@@ -1,37 +1,123 @@
 // default package
 
+import android.os.Bundle;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r66 implements xmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pda b;
+public final /* synthetic */ class r66 implements Runnable {
+    public final /* synthetic */ Object E;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ Bundle c;
+    public final /* synthetic */ Long d;
+    public final /* synthetic */ a86 e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ u11 h;
+    public final /* synthetic */ Long n;
+    public final /* synthetic */ Integer r;
+    public final /* synthetic */ Integer s;
+    public final /* synthetic */ byte[] w;
+    public final /* synthetic */ e x;
+    public final /* synthetic */ int y;
 
-    public /* synthetic */ r66(pda pdaVar, byte b) {
-        this.a = b;
-        this.b = pdaVar;
+    public /* synthetic */ r66(LaunchActivity launchActivity, a86 a86Var, TLObject tLObject, boolean z, Long l, u11 u11Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
+        this.b = launchActivity;
+        this.e = a86Var;
+        this.E = tLObject;
+        this.f = z;
+        this.d = l;
+        this.h = u11Var;
+        this.n = l2;
+        this.r = num;
+        this.s = num2;
+        this.w = bArr;
+        this.x = eVar;
+        this.y = i;
+        this.c = bundle;
     }
 
-    @Override // xmc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        pda pdaVar = this.b;
-        String str = (String) obj;
+        Object obj = this.E;
         switch (b) {
             case 0:
-                String str2 = LaunchActivity.D1;
-                if (pdaVar != null && "paid".equals(str)) {
-                    pdaVar.run();
-                    break;
+                a86 a86Var = this.e;
+                TLObject tLObject = (TLObject) obj;
+                String str = LaunchActivity.D1;
+                try {
+                    a86Var.run();
+                } catch (Exception e) {
+                    cg4.g(e, true);
                 }
+                boolean z = tLObject instanceof TLRPC.TL_messages_chats;
+                LaunchActivity launchActivity = this.b;
+                if (z) {
+                    TLRPC.TL_messages_chats tL_messages_chats = (TLRPC.TL_messages_chats) tLObject;
+                    if (!tL_messages_chats.chats.isEmpty()) {
+                        mj7.s1(launchActivity.P).d4(tL_messages_chats.chats, false);
+                        TLRPC.Chat chat = tL_messages_chats.chats.get(0);
+                        Long l = this.d;
+                        if (chat != null && this.f && bf2.R(chat)) {
+                            launchActivity.w0(Long.valueOf(-l.longValue()), null, this.h, null);
+                        } else if (chat != null && chat.forum) {
+                            Long l2 = this.n;
+                            Integer num = this.s;
+                            byte[] bArr = this.w;
+                            if (l2 != null) {
+                                launchActivity.l0(-l.longValue(), this.r, null, num, bArr, null, 0, -1);
+                            } else {
+                                launchActivity.l0(-l.longValue(), null, null, num, bArr, null, 0, -1);
+                            }
+                        }
+                        e eVar = this.x;
+                        Bundle bundle = this.c;
+                        if (eVar == null || mj7.s1(this.y).C(bundle, eVar, null, null)) {
+                            ((ActionBarLayout) launchActivity.N()).R(new gw1(bundle));
+                            break;
+                        }
+                    }
+                }
+                launchActivity.F0(dk.E(launchActivity, ii6.M0(2131751413, null), ii6.M0(2131748613, null)));
                 break;
             default:
-                if (pdaVar != null && "paid".equals(str)) {
-                    pdaVar.run();
+                int[] iArr = (int[]) obj;
+                String str2 = LaunchActivity.D1;
+                LaunchActivity launchActivity2 = this.b;
+                gr5 N = launchActivity2.N();
+                Bundle bundle2 = this.c;
+                if (!((ActionBarLayout) N).R(new gw1(bundle2))) {
+                    TLRPC.TL_channels_getChannels tL_channels_getChannels = new TLRPC.TL_channels_getChannels();
+                    TLRPC.TL_inputChannel tL_inputChannel = new TLRPC.TL_inputChannel();
+                    Long l3 = this.d;
+                    tL_inputChannel.channel_id = l3.longValue();
+                    tL_channels_getChannels.id.add(tL_inputChannel);
+                    iArr[0] = ConnectionsManager.getInstance(launchActivity2.P).sendRequest(tL_channels_getChannels, new mx2(launchActivity2, this.e, this.f, l3, this.h, this.n, this.r, this.s, this.w, this.x, this.y, bundle2));
                     break;
                 }
                 break;
         }
+    }
+
+    public /* synthetic */ r66(LaunchActivity launchActivity, Bundle bundle, Long l, int[] iArr, a86 a86Var, boolean z, u11 u11Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i) {
+        this.b = launchActivity;
+        this.c = bundle;
+        this.d = l;
+        this.E = iArr;
+        this.e = a86Var;
+        this.f = z;
+        this.h = u11Var;
+        this.n = l2;
+        this.r = num;
+        this.s = num2;
+        this.w = bArr;
+        this.x = eVar;
+        this.y = i;
     }
 }

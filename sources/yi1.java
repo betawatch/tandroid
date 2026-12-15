@@ -7,7 +7,7 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class yi1 extends View {
     public final Paint a;
@@ -39,21 +39,21 @@ public final class yi1 extends View {
         paint.setStyle(Paint.Style.STROKE);
     }
 
-    public final void a(aj7 aj7Var) {
-        yxb yxbVar = this.x.a;
-        boolean a = yxbVar != null ? yxbVar.a() : cyb.I.o();
+    public final void a(bj7 bj7Var) {
+        ayb aybVar = this.x.a;
+        boolean a = aybVar != null ? aybVar.a() : eyb.I.o();
         Paint paint = this.c;
         Paint paint2 = this.b;
-        if (a && aj7Var.g() != aj7Var.f() && aj7Var.i() == aj7Var.f()) {
-            paint2.setColor(aj7Var.e(1, yxbVar));
-            paint.setColor(aj7Var.e(0, yxbVar));
+        if (a && bj7Var.g() != bj7Var.f() && bj7Var.i() == bj7Var.f()) {
+            paint2.setColor(bj7Var.e(1, aybVar));
+            paint.setColor(bj7Var.e(0, aybVar));
         } else {
-            paint2.setColor(aj7Var.e(0, yxbVar));
-            paint.setColor(aj7Var.e(1, yxbVar));
+            paint2.setColor(bj7Var.e(0, aybVar));
+            paint.setColor(bj7Var.e(1, aybVar));
         }
-        this.d.setColor(aj7Var.e(2, yxbVar));
-        this.h = aj7Var.g() != aj7Var.f();
-        this.n = aj7Var.i() != aj7Var.f();
+        this.d.setColor(bj7Var.e(2, aybVar));
+        this.h = bj7Var.g() != bj7Var.f();
+        this.n = bj7Var.i() != bj7Var.f();
     }
 
     @Override // android.view.View

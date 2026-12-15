@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n32 implements vd, u32, dz4 {
+public final /* synthetic */ class n32 implements vd, u32, ez4 {
     public final /* synthetic */ w32 a;
 
     public /* synthetic */ n32(w32 w32Var) {
@@ -18,7 +18,7 @@ public final /* synthetic */ class n32 implements vd, u32, dz4 {
         w32Var.U.d(0.0f);
     }
 
-    @Override // dz4
+    @Override // ez4
     public final Object n(Object obj) {
         return Boolean.valueOf(this.a.d.y2.getKeyboardHeight() >= bm.M(20.0f));
     }

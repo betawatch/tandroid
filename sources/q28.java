@@ -1,13 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class q28 extends sd6 {
-    public int g;
-    public char h;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-    @Override // sd6, rp6
-    public final void a(j1e j1eVar) {
-        j1eVar.m(this);
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class q28 extends zmb {
+    public static final byte[] o = {79, 112, 117, 115, 72, 101, 97, 100};
+    public static final byte[] p = {79, 112, 117, 115, 84, 97, 103, 115};
+    public boolean n;
+
+    public static boolean e(t68 t68Var, byte[] bArr) {
+        if (t68Var.a() < bArr.length) {
+            return false;
+        }
+        int i = t68Var.b;
+        byte[] bArr2 = new byte[bArr.length];
+        t68Var.k(0, bArr.length, bArr2);
+        t68Var.N(i);
+        return Arrays.equals(bArr2, bArr);
+    }
+
+    @Override // zmb
+    public final long b(t68 t68Var) {
+        byte[] bArr = t68Var.a;
+        return (this.i * p6f.b(bArr[0], bArr.length > 1 ? bArr[1] : (byte) 0)) / 1000000;
+    }
+
+    @Override // zmb
+    public final boolean c(t68 t68Var, long j, rq4 rq4Var) {
+        if (e(t68Var, o)) {
+            byte[] copyOf = Arrays.copyOf(t68Var.a, t68Var.c);
+            int i = copyOf[9] & 255;
+            ArrayList a = p6f.a(copyOf);
+            if (((is4) rq4Var.b) == null) {
+                hs4 hs4Var = new hs4();
+                hs4Var.r = um7.n("audio/ogg");
+                hs4Var.s = um7.n("audio/opus");
+                hs4Var.M = i;
+                hs4Var.O = 48000;
+                hs4Var.v = a;
+                rq4Var.b = new is4(hs4Var);
+                return true;
+            }
+        } else {
+            boolean e = e(t68Var, p);
+            is4 is4Var = (is4) rq4Var.b;
+            if (!e) {
+                is4Var.getClass();
+                return false;
+            }
+            is4Var.getClass();
+            if (!this.n) {
+                this.n = true;
+                t68Var.O(8);
+                lm7 a2 = bzc.a(zu5.r((String[]) fef.b(t68Var, false, false).b));
+                if (a2 != null) {
+                    hs4 a3 = ((is4) rq4Var.b).a();
+                    a3.l = a2.b(((is4) rq4Var.b).m);
+                    rq4Var.b = new is4(a3);
+                    return true;
+                }
+            }
+        }
+        return true;
+    }
+
+    @Override // zmb
+    public final void d(boolean z) {
+        super.d(z);
+        if (z) {
+            this.n = false;
+        }
     }
 }

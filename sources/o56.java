@@ -1,15 +1,24 @@
 // default package
 
-import android.graphics.PointF;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class o56 {
-    public final PointF a;
-    public final int b;
+public abstract class o56 implements rw4, Serializable {
+    public final byte a;
 
-    public o56(PointF pointF, int i) {
-        this.a = pointF;
-        this.b = i;
+    /* JADX WARN: Multi-variable type inference failed */
+    public o56(int i) {
+        this.a = i;
+    }
+
+    @Override // rw4
+    public final int getArity() {
+        return this.a;
+    }
+
+    public final String toString() {
+        sh9.a.getClass();
+        return th9.a(this);
     }
 }

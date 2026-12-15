@@ -5,7 +5,7 @@ import android.util.Base64;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class v93 extends ah0 {
     public ia3 a;
@@ -40,12 +40,12 @@ public final class v93 extends ah0 {
         long j = ia3Var.f;
         Uri normalizeScheme = uri.normalizeScheme();
         String scheme = normalizeScheme.getScheme();
-        k7f.h("data".equals(scheme), "Unsupported scheme: %s", scheme);
+        m7f.h("data".equals(scheme), "Unsupported scheme: %s", scheme);
         String schemeSpecificPart = normalizeScheme.getSchemeSpecificPart();
-        String str = nmc.a;
+        String str = pmc.a;
         String[] split = schemeSpecificPart.split(",", -1);
         if (split.length != 2) {
-            throw new v68("Unexpected URI format: " + normalizeScheme, null, true, 0);
+            throw new w68("Unexpected URI format: " + normalizeScheme, null, true, 0);
         }
         String str2 = split[1];
         if (split[0].contains(";base64")) {
@@ -53,7 +53,7 @@ public final class v93 extends ah0 {
                 decode = Base64.decode(str2, 0);
                 this.b = decode;
             } catch (IllegalArgumentException e) {
-                throw new v68(o40.j("Error while parsing Base64 encoded string: ", str2), e, true, 0);
+                throw new w68(o40.j("Error while parsing Base64 encoded string: ", str2), e, true, 0);
             }
         } else {
             decode = URLDecoder.decode(str2, StandardCharsets.US_ASCII.name()).getBytes(StandardCharsets.UTF_8);
@@ -86,7 +86,7 @@ public final class v93 extends ah0 {
         }
         int min = Math.min(i2, i3);
         byte[] bArr2 = this.b;
-        String str = nmc.a;
+        String str = pmc.a;
         System.arraycopy(bArr2, this.c, bArr, i, min);
         this.c += min;
         this.d -= min;

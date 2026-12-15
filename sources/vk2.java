@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class vk2 {
     public final HashMap a = new HashMap();
@@ -16,17 +16,17 @@ public final class vk2 {
     public vk2(HashMap hashMap) {
         this.b = hashMap;
         for (Map.Entry entry : hashMap.entrySet()) {
-            n96 n96Var = (n96) entry.getValue();
-            List list = (List) this.a.get(n96Var);
+            o96 o96Var = (o96) entry.getValue();
+            List list = (List) this.a.get(o96Var);
             if (list == null) {
                 list = new ArrayList();
-                this.a.put(n96Var, list);
+                this.a.put(o96Var, list);
             }
             list.add((wk2) entry.getKey());
         }
     }
 
-    public static void a(List list, x96 x96Var, n96 n96Var, Object obj) {
+    public static void a(List list, y96 y96Var, o96 o96Var, Object obj) {
         if (list != null) {
             for (int size = list.size() - 1; size >= 0; size--) {
                 wk2 wk2Var = (wk2) list.get(size);
@@ -36,15 +36,15 @@ public final class vk2 {
                     if (b == 0) {
                         method.invoke(obj, null);
                     } else if (b == 1) {
-                        method.invoke(obj, x96Var);
+                        method.invoke(obj, y96Var);
                     } else if (b == 2) {
-                        method.invoke(obj, x96Var, n96Var);
+                        method.invoke(obj, y96Var, o96Var);
                     }
                 } catch (IllegalAccessException e) {
-                    prb.c(e);
+                    trb.c(e);
                     return;
                 } catch (InvocationTargetException e2) {
-                    nfc.h("Failed to call observer method", e2.getCause());
+                    pfc.h("Failed to call observer method", e2.getCause());
                     return;
                 }
             }

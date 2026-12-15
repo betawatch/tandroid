@@ -1,56 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class p1f extends c4 {
-    public static final Parcelable.Creator<p1f> CREATOR = new hee((byte) 4);
-    public final String a;
-    public final int b;
-    public final int c;
+public final class p1f extends vhe {
+    private static final p1f zzb;
+    private int zzd;
+    private boolean zze;
+    private boolean zzf;
 
-    public p1f(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
+    static {
+        p1f p1fVar = new p1f();
+        zzb = p1fVar;
+        vhe.k(p1f.class, p1fVar);
     }
 
-    public final boolean equals(Object obj) {
-        Object obj2;
-        String str;
-        if (this == obj) {
-            return true;
+    @Override // vhe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (obj != null && p1f.class == obj.getClass()) {
-            p1f p1fVar = (p1f) obj;
-            if (this.b == p1fVar.b && this.c == p1fVar.c && ((str = this.a) == (obj2 = p1fVar.a) || (str != null && str.equals(obj2)))) {
-                return true;
-            }
+        if (i2 == 2) {
+            return new nqe(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Integer.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        Locale locale = Locale.US;
-        return o40.l(zu2.n("WebIconParcelable{", this.b, "x", this.c, " - "), this.a, "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.l(parcel, 1, this.a);
-        m9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        m9f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        m9f.s(parcel, r);
+        if (i2 == 3) {
+            return new p1f();
+        }
+        if (i2 == 4) {
+            return new x4e(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

@@ -1,137 +1,178 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.LayerDrawable;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.graphics.Paint;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.HashMap;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class s15 extends LinearLayout {
-    public final pd3 a;
-    public final rm0 b;
-    public final int c;
-    public final yxb d;
-    public int e;
-    public int f;
-    public final TextView h;
-    public final r15 n;
-    public boolean r;
-    public float s;
-    public ValueAnimator w;
-    public kl4 x;
+public final class s15 extends ViewGroup {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final Object c;
+    public Object d;
 
-    public s15(Context context, yxb yxbVar, pd3 pd3Var, tm0 tm0Var, int i) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s15(Context context, byte b) {
         super(context);
-        this.s = -1.0f;
-        this.a = pd3Var;
-        this.c = i;
-        rm0 c = tm0Var.c(this, q4e.l(yxbVar), false);
-        c.s(bm.M(18.0f));
-        c.r(i);
-        this.b = c;
-        setOrientation(1);
-        setWillNotDraw(false);
-        setPadding(bm.M(7.0f) + i, bm.M(2.0f) + i, bm.M(7.0f) + i, bm.M(7.0f) + i);
-        setClickable(true);
-        this.d = yxbVar;
-        this.e = cyb.u0(cyb.A6, yxbVar);
-        this.f = cyb.u0(cyb.s6, yxbVar);
-        FrameLayout frameLayout = new FrameLayout(context);
-        TextView textView = new TextView(context);
-        this.h = textView;
-        zu2.r(textView, 1, 13.0f);
-        textView.setTextColor(this.f);
-        textView.setText(hi6.M0(2131746012, null));
-        frameLayout.addView(textView, h3f.d(-2, -2.0f, 19, 5.0f, 0.0f, 0.0f, 0.0f));
-        addView(frameLayout, h3f.o(-1, 30));
-        r15 r15Var = new r15(context, (byte) 0);
-        this.n = r15Var;
-        addView(r15Var, h3f.o(-1, -2));
+        this.a = b;
+        switch (b) {
+            case 1:
+                super(context);
+                this.c = new Paint(1);
+                setClipToPadding(false);
+                break;
+            default:
+                this.c = new HashMap();
+                this.d = f73.h;
+                break;
+        }
     }
 
-    public final LinearLayout a() {
-        LinearLayout linearLayout = new LinearLayout(getContext());
-        linearLayout.setOrientation(0);
-        linearLayout.setGravity(16);
-        linearLayout.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
-        linearLayout.setBackground(b());
-        r9f.b(linearLayout, 0.04f, 1.5f);
-        return linearLayout;
-    }
-
-    public final LayerDrawable b() {
-        return new LayerDrawable(new Drawable[]{cyb.Y(bm.M(14.0f), cyb.p1(0.06f, this.e)), cyb.V(cyb.p1(0.1f, this.e), bm.M(14.0f), bm.M(14.0f))});
-    }
-
-    public final q15 c(String str) {
-        q15 q15Var = new q15(getContext());
-        q15Var.setTextSize(1, 14.0f);
-        q15Var.setTypeface(bm.o());
-        q15Var.setTextColor(this.e);
-        q15Var.setText(str);
-        return q15Var;
+    public final boolean a() {
+        View view = (View) this.d;
+        return view != null && view.getVisibility() == 0;
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        float width = getWidth();
-        float f = this.s;
-        if (f < 0.0f) {
-            f = getHeight();
+        switch (this.a) {
+            case 1:
+                float U1 = bm.U1(0.1f, 0.75f, bm.S0(getPaddingBottom()));
+                int v0 = eyb.v0(null, eyb.xi, false);
+                int k = hp2.k(eyb.p1(U1, eyb.v0(null, eyb.X5, false)), v0);
+                Paint paint = (Paint) this.c;
+                paint.setColor(v0);
+                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - r0, paint);
+                paint.setColor(k);
+                canvas.drawRect(0.0f, getMeasuredHeight() - r0, getMeasuredWidth(), getMeasuredHeight(), paint);
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
         }
-        canvas.clipRect(0.0f, 0.0f, width, f);
-        super.dispatchDraw(canvas);
-        canvas.restore();
     }
 
     @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getActionMasked() != 0 || xye.a(this, motionEvent, this.c)) {
-            return super.dispatchTouchEvent(motionEvent);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        switch (this.a) {
+            case 0:
+                HashMap hashMap = (HashMap) this.c;
+                int i6 = i3 - i;
+                int M = bm.M(6.0f);
+                int M2 = bm.M(28.0f);
+                boolean z2 = this.b;
+                this.b = false;
+                int i7 = 0;
+                int i8 = 0;
+                for (int i9 = 0; i9 < getChildCount(); i9++) {
+                    View childAt = getChildAt(i9);
+                    int measuredWidth = childAt.getMeasuredWidth();
+                    if (i7 > 0 && i7 + measuredWidth > i6) {
+                        i8 += M2 + M;
+                        i7 = 0;
+                    }
+                    if (childAt.getVisibility() != 8) {
+                        int[] iArr = (int[]) hashMap.get(childAt);
+                        childAt.layout(i7, i8, i7 + measuredWidth, i8 + M2);
+                        if (z2 && iArr != null && ((i5 = iArr[0]) != i7 || iArr[1] != i8)) {
+                            childAt.setTranslationX(childAt.getTranslationX() + (i5 - i7));
+                            childAt.setTranslationY(childAt.getTranslationY() + (iArr[1] - i8));
+                            childAt.animate().translationX(0.0f).translationY(0.0f).setStartDelay(0L).setDuration(240L).setInterpolator((f73) this.d).start();
+                        }
+                        hashMap.put(childAt, new int[]{i7, i8});
+                    }
+                    i7 += measuredWidth + M;
+                }
+                break;
+            default:
+                int childCount = getChildCount();
+                for (int i10 = 0; i10 < childCount; i10++) {
+                    View childAt2 = getChildAt(i10);
+                    childAt2.layout(0, 0, childAt2.getMeasuredWidth(), childAt2.getMeasuredHeight());
+                }
+                break;
         }
-        return false;
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int width = getWidth();
-        float f = this.s;
-        int height = f < 0.0f ? getHeight() : Math.round(f);
-        rm0 rm0Var = this.b;
-        rm0Var.setBounds(0, 0, width, height);
-        rm0Var.draw(canvas);
     }
 
     @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        ValueAnimator valueAnimator = this.w;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                int M = bm.M(6.0f);
+                int M2 = bm.M(28.0f);
+                int i3 = 0;
+                int i4 = 0;
+                for (int i5 = 0; i5 < getChildCount(); i5++) {
+                    View childAt = getChildAt(i5);
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M2, TLObject.FLAG_30));
+                    int measuredWidth = childAt.getMeasuredWidth();
+                    if (i3 > 0 && i3 + measuredWidth > size) {
+                        i4++;
+                        i3 = 0;
+                    }
+                    childAt.setVisibility(i4 < 3 ? 0 : 8);
+                    i3 += measuredWidth + M;
+                }
+                int min = Math.min(3, getChildCount() == 0 ? 0 : i4 + 1);
+                setMeasuredDimension(size, min != 0 ? ds1.l(min, 1, M, M2 * min) : 0);
+                break;
+            default:
+                boolean a = a();
+                int size2 = View.MeasureSpec.getSize(i);
+                int paddingBottom = a ? getPaddingBottom() + bm.M(44.0f) : 0;
+                setMeasuredDimension(size2, paddingBottom);
+                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30);
+                int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(paddingBottom, TLObject.FLAG_30);
+                int childCount = getChildCount();
+                while (r0 < childCount) {
+                    getChildAt(r0).measure(makeMeasureSpec, makeMeasureSpec2);
+                    r0++;
+                }
+                if (this.b != a) {
+                    this.b = a;
+                    WeakHashMap weakHashMap = trc.a;
+                    jrc.c(this);
+                    break;
+                }
+                break;
         }
-        if (this.r && i4 > 0) {
-            float f = this.s;
-            if (f >= 0.0f) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, i2);
-                this.w = ofFloat;
-                ofFloat.addUpdateListener(new md4((Object) this, (byte) 13));
-                this.w.setDuration(240L);
-                this.w.setInterpolator(f73.h);
-                this.w.start();
-                return;
-            }
+    }
+
+    @Override // android.view.ViewGroup
+    public final void onViewAdded(View view) {
+        switch (this.a) {
+            case 1:
+                super.onViewAdded(view);
+                this.d = view;
+                break;
+            default:
+                super.onViewAdded(view);
+                break;
         }
-        this.s = i2;
-        kl4 kl4Var = this.x;
-        if (kl4Var != null) {
-            kl4Var.run();
+    }
+
+    @Override // android.view.View
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                super.setPadding(i, i2, i3, i4);
+                int childCount = getChildCount();
+                for (int i5 = 0; i5 < childCount; i5++) {
+                    getChildAt(i5).setPadding(i, i2, i3, i4);
+                }
+                break;
+            default:
+                super.setPadding(i, i2, i3, i4);
+                break;
         }
     }
 }

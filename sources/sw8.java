@@ -1,54 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class sw8 implements lsc {
-    public int a = 0;
-    public byte b;
-    public final /* synthetic */ uw8 c;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class sw8 extends sya {
+    public final /* synthetic */ byte a;
+    public final long b;
+    public final long c;
 
-    public sw8(uw8 uw8Var) {
-        this.c = uw8Var;
-    }
-
-    /* JADX WARN: Type inference failed for: r2v0, types: [boolean] */
-    @Override // lsc
-    public final void a(int i) {
-        int i2 = this.a;
-        uw8 uw8Var = this.c;
-        ?? r2 = uw8Var.E;
-        if (i2 == 0) {
-            if (i <= r2) {
-                uw8Var.n = (byte) 1;
-            } else {
-                uw8Var.n = (byte) 2;
-            }
-            uw8Var.b();
-            return;
-        }
-        if (i <= r2) {
-            this.b = (byte) 1;
-        } else {
-            this.b = (byte) 2;
+    public sw8(long j, long j2, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = j;
+                this.c = j2;
+                break;
+            default:
+                this.b = j2;
+                this.c = j;
+                break;
         }
     }
 
-    @Override // lsc
-    public final void b(float f, int i, int i2) {
-        uw8 uw8Var = this.c;
-        uw8Var.y = i;
-        uw8Var.x = f;
-        uw8Var.d();
+    public static long d(long j, t68 t68Var) {
+        long A = t68Var.A();
+        if ((128 & A) != 0) {
+            return ((((A & 1) << 32) | t68Var.C()) + j) & 8589934591L;
+        }
+        return -9223372036854775807L;
     }
 
-    @Override // lsc
-    public final void c(int i) {
-        this.a = i;
-        if (i == 0) {
-            byte b = this.b;
-            uw8 uw8Var = this.c;
-            uw8Var.n = b;
-            uw8Var.b();
+    @Override // sya
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("SCTE-35 PrivateCommand { ptsAdjustment=");
+                sb.append(this.b);
+                sb.append(", identifier= ");
+                return e37.p(sb, this.c, " }");
+            default:
+                StringBuilder sb2 = new StringBuilder("SCTE-35 TimeSignalCommand { ptsTime=");
+                sb2.append(this.b);
+                sb2.append(", playbackPositionUs= ");
+                return e37.p(sb2, this.c, " }");
         }
     }
 }

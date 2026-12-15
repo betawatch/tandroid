@@ -2,9 +2,9 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mh2 implements tl7, vd, sf9, tf9 {
+public final /* synthetic */ class mh2 implements ul7, vd, tf9, uf9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ji2 b;
 
@@ -13,11 +13,11 @@ public final /* synthetic */ class mh2 implements tl7, vd, sf9, tf9 {
         this.b = ji2Var;
     }
 
-    @Override // tf9
+    @Override // uf9
     public final boolean c(int i, View view) {
         ji2 ji2Var = this.b;
         if (ji2Var.getParentActivity() != null) {
-            ig9 adapter = ji2Var.c.getAdapter();
+            jg9 adapter = ji2Var.c.getAdapter();
             fi2 fi2Var = ji2Var.a;
             if (adapter == fi2Var) {
                 return ji2Var.j0(fi2Var.E(i), false, view);
@@ -26,7 +26,7 @@ public final /* synthetic */ class mh2 implements tl7, vd, sf9, tf9 {
         return false;
     }
 
-    @Override // sf9
+    @Override // tf9
     public final void g(float f, float f2, int i, View view) {
         this.b.t0(i, view);
     }
@@ -45,17 +45,17 @@ public final /* synthetic */ class mh2 implements tl7, vd, sf9, tf9 {
         }
     }
 
-    @Override // tl7
+    @Override // ul7
     public final void run(long j) {
         this.b.u0(j);
     }
 
-    @Override // sf9
+    @Override // tf9
     public final boolean z(View view) {
         return false;
     }
 
-    @Override // sf9
+    @Override // tf9
     public final void l(View view, float f, float f2) {
     }
 }

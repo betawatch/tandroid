@@ -1,19 +1,17 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class msf implements IInterface {
-    public final IBinder a;
+public final class msf extends qkf {
+    public final /* synthetic */ auf n;
 
-    public msf(IBinder iBinder) {
-        this.a = iBinder;
+    public msf(auf aufVar) {
+        this.n = aufVar;
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    @Override // qkf
+    public final String a() {
+        zmf zmfVar = (zmf) this.n.a.get();
+        return zmfVar == null ? "Completer object has been garbage collected, future will fail soon" : jo4.x("tag=[", String.valueOf(zmfVar.a), "]");
     }
 }

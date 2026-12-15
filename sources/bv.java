@@ -25,14 +25,14 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class bv extends FrameLayout implements ewb, vxb {
+public final class bv extends FrameLayout implements gwb, xxb {
     public AnimatorSet E;
     public final boolean F;
     public TL_iv.pageBlockChannel G;
     public int a;
-    public final gp5 b;
+    public final hp5 b;
     public final ay c;
     public final nz2 d;
     public final TextView e;
@@ -46,11 +46,11 @@ public final class bv extends FrameLayout implements ewb, vxb {
     public final Paint y;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public bv(Context context, gp5 gp5Var, ay ayVar, int i) {
+    public bv(Context context, hp5 hp5Var, ay ayVar, int i) {
         super(context);
         this.s = bm.M(18.0f);
         this.w = bm.M(11.0f);
-        this.b = gp5Var;
+        this.b = hp5Var;
         this.c = ayVar;
         setWillNotDraw(false);
         this.y = new Paint();
@@ -59,18 +59,18 @@ public final class bv extends FrameLayout implements ewb, vxb {
         this.e = textView;
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(bm.o());
-        textView.setText(hi6.M0(2131752363, null));
+        textView.setText(ii6.M0(2131752363, null));
         textView.setGravity(19);
-        addView(textView, h3f.e(-2, 39, 53));
-        textView.setOnClickListener(new t(this, gp5Var, (byte) 18));
+        addView(textView, j3f.e(-2, 39, 53));
+        textView.setOnClickListener(new t(this, hp5Var, (byte) 18));
         ImageView imageView = new ImageView(context);
         this.f = imageView;
         imageView.setImageResource(R.drawable.list_check);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, h3f.e(39, 39, 53));
+        addView(imageView, j3f.e(39, 39, 53));
         nz2 nz2Var = new nz2(context, 0);
         this.d = nz2Var;
-        addView(nz2Var, h3f.e(39, 39, 53));
+        addView(nz2Var, j3f.e(39, 39, 53));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -110,14 +110,14 @@ public final class bv extends FrameLayout implements ewb, vxb {
         this.E.start();
     }
 
-    @Override // vxb
+    @Override // xxb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(cyb.G6));
-        hashSet.add(Integer.valueOf(cyb.D6));
-        hashSet.add(Integer.valueOf(cyb.s6));
+        hashSet.add(Integer.valueOf(eyb.G6));
+        hashSet.add(Integer.valueOf(eyb.D6));
+        hashSet.add(Integer.valueOf(eyb.s6));
     }
 
-    @Override // ewb
+    @Override // gwb
     public final void j(ArrayList arrayList) {
         yw ywVar = this.n;
         if (ywVar != null) {
@@ -204,7 +204,7 @@ public final class bv extends FrameLayout implements ewb, vxb {
             String str = pageblockchannel.channel.title;
             int M = (size - bm.M(52.0f)) - this.r;
             TL_iv.pageBlockChannel pageblockchannel2 = this.G;
-            Layout.Alignment[] alignmentArr = kab.a;
+            Layout.Alignment[] alignmentArr = lab.a;
             this.n = o.n(this.b, this, str, null, M, this.w, pageblockchannel2, alignmentArr.length >= 5 ? alignmentArr[3] : Layout.Alignment.ALIGN_NORMAL, 1, this.c);
             int i3 = this.s;
             ay ayVar = this.c;
@@ -236,42 +236,42 @@ public final class bv extends FrameLayout implements ewb, vxb {
         ImageView imageView = this.f;
         Paint paint = this.y;
         TextView textView = this.e;
-        gp5 gp5Var = this.b;
+        hp5 hp5Var = this.b;
         if (z) {
             textView.setTextColor(-1);
             paint.setColor(2130706432);
             imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
         } else {
-            int i = cyb.G6;
-            o oVar = (o) gp5Var;
+            int i = eyb.G6;
+            o oVar = (o) hp5Var;
             oVar.getClass();
-            int v0 = cyb.v0(null, i, false);
+            int v0 = eyb.v0(null, i, false);
             int red = Color.red(v0);
             int green = Color.green(v0);
             int blue = Color.blue(v0);
             oVar.getClass();
-            textView.setTextColor(cyb.v0(null, cyb.D6, false));
+            textView.setTextColor(eyb.v0(null, eyb.D6, false));
             paint.setColor(Color.argb(34, red, green, blue));
             oVar.getClass();
-            this.a = cyb.v0(null, cyb.s6, false);
+            this.a = eyb.v0(null, eyb.s6, false);
             imageView.setColorFilter(new PorterDuffColorFilter(this.a, PorterDuff.Mode.MULTIPLY));
         }
-        TLRPC.Chat M0 = lj7.s1(((o) gp5Var).Y).M0(Long.valueOf(pageblockchannel.channel.id));
+        TLRPC.Chat M0 = mj7.s1(((o) hp5Var).Y).M0(Long.valueOf(pageblockchannel.channel.id));
         if (M0 == null || M0.min) {
             TLRPC.Chat chat = pageblockchannel.channel;
-            if (gp5Var.r || !bf2.t0(chat)) {
+            if (hp5Var.r || !bf2.t0(chat)) {
                 bvVar = this;
             } else {
-                gp5Var.r = true;
-                int i2 = ((o) gp5Var).Y;
+                hp5Var.r = true;
+                int i2 = ((o) hp5Var).Y;
                 TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
                 tL_contacts_resolveUsername.username = chat.username;
                 bvVar = this;
-                ConnectionsManager.getInstance(i2).sendRequest(tL_contacts_resolveUsername, new fi((Object) gp5Var, (Object) this.c, i2, (Object) bvVar, (byte) 1));
+                ConnectionsManager.getInstance(i2).sendRequest(tL_contacts_resolveUsername, new fi((Object) hp5Var, (Object) this.c, i2, (Object) bvVar, (byte) 1));
             }
             bvVar.a(1, false);
         } else {
-            gp5Var.n = M0;
+            hp5Var.n = M0;
             if (!M0.left || M0.kicked) {
                 a(4, false);
             } else {
@@ -282,7 +282,7 @@ public final class bv extends FrameLayout implements ewb, vxb {
         bvVar.requestLayout();
     }
 
-    @Override // vxb
+    @Override // xxb
     public final void updateColors() {
         TextView textView;
         ImageView imageView;
@@ -291,17 +291,17 @@ public final class bv extends FrameLayout implements ewb, vxb {
             if (this.F || this.G == null || this.b == null || (textView = this.e) == null || (imageView = this.f) == null || (paint = this.y) == null) {
                 return;
             }
-            int v0 = cyb.v0(null, cyb.G6, false);
-            textView.setTextColor(cyb.v0(null, cyb.D6, false));
+            int v0 = eyb.v0(null, eyb.G6, false);
+            textView.setTextColor(eyb.v0(null, eyb.D6, false));
             paint.setColor(Color.argb(34, Color.red(v0), Color.green(v0), Color.blue(v0)));
-            int v02 = cyb.v0(null, cyb.s6, false);
+            int v02 = eyb.v0(null, eyb.s6, false);
             if (v02 != this.a) {
                 this.a = v02;
                 imageView.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.MULTIPLY));
             }
             invalidate();
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 }

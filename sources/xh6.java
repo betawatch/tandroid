@@ -1,35 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class xh6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hi6 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ w56 d;
+    public final /* synthetic */ ii6 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ xh6(hi6 hi6Var, String str, w56 w56Var, byte b) {
+    public /* synthetic */ xh6(ii6 ii6Var, int i, byte b) {
         this.a = b;
-        this.b = hi6Var;
-        this.c = str;
-        this.d = w56Var;
+        this.b = ii6Var;
+        this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        byte b2 = 1;
-        w56 w56Var = this.d;
-        String str = this.c;
-        hi6 hi6Var = this.b;
+        int i = this.c;
+        ii6 ii6Var = this.b;
         switch (b) {
             case 0:
-                bm.f3(new xh6(hi6Var, str, w56Var, b2));
+                ii6Var.P = false;
+                ii6Var.j(i);
+                break;
+            case 1:
+                ii6Var.P = false;
+                ii6Var.j(i);
+                break;
+            case 2:
+                ii6Var.Z0(i, null, true, null);
                 break;
             default:
-                lj7.e1().edit().putBoolean("langpack_patched" + str, true).apply();
-                w56Var.run();
-                hi6Var.Q = false;
+                ii6Var.Z0(i, null, true, null);
                 break;
         }
     }

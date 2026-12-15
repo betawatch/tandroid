@@ -1,66 +1,32 @@
 // default package
 
-import java.util.Comparator;
-import java.util.List;
+import org.telegram.ui.LanguageSelectActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x56 implements Comparator {
+public final /* synthetic */ class x56 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ei6 b;
+    public final /* synthetic */ LanguageSelectActivity b;
 
-    public /* synthetic */ x56(ei6 ei6Var, byte b) {
+    public /* synthetic */ x56(LanguageSelectActivity languageSelectActivity, byte b) {
         this.a = b;
-        this.b = ei6Var;
+        this.b = languageSelectActivity;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ei6 ei6Var = this.b;
-        ei6 ei6Var2 = (ei6) obj;
-        ei6 ei6Var3 = (ei6) obj2;
+        LanguageSelectActivity languageSelectActivity = this.b;
         switch (b) {
             case 0:
-                if (ei6Var2 != ei6Var) {
-                    if (ei6Var3 != ei6Var) {
-                        int i = ei6Var2.k;
-                        int i2 = ei6Var3.k;
-                        if (i == i2) {
-                            break;
-                        } else if (i <= i2) {
-                            if (i >= i2) {
-                            }
-                        }
-                    }
-                    break;
-                }
+                languageSelectActivity.m0();
+                break;
+            case 1:
+                languageSelectActivity.a.f();
                 break;
             default:
-                if (ei6Var2 != ei6Var) {
-                    if (ei6Var3 != ei6Var) {
-                        List list = hfc.O;
-                        int indexOf = list.indexOf(ei6Var2.f);
-                        int indexOf2 = list.indexOf(ei6Var3.f);
-                        if (indexOf >= 0) {
-                            if (indexOf2 >= 0) {
-                                break;
-                            }
-                        } else if (indexOf2 < 0) {
-                            int i3 = ei6Var2.k;
-                            int i4 = ei6Var3.k;
-                            if (i3 == i4) {
-                                break;
-                            } else if (i3 <= i4) {
-                                if (i3 >= i4) {
-                                }
-                            }
-                        }
-                    }
-                    break;
-                }
+                languageSelectActivity.i0();
                 break;
         }
-        return -1;
     }
 }

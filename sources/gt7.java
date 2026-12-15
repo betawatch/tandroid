@@ -1,20 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class gt7 extends nb6 {
-    public final /* synthetic */ int I;
-    public final /* synthetic */ ht7 J;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gt7(ht7 ht7Var, int i) {
-        super(1, false);
-        this.J = ht7Var;
-        this.I = i;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class gt7 extends Drawable {
+    public final Paint a;
+    public final RectF b;
+    public final float c;
+    public float d;
+    public final float e;
+
+    public gt7(float f, float f2, int i) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new RectF();
+        paint.setColor(i);
+        this.c = f;
+        this.e = f2;
     }
 
-    @Override // nb6, pg9
-    public final boolean e() {
-        return !this.J.F3.X0(this.I) && super.e();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float M = bm.M(4.0f) / this.e;
+        int p1 = eyb.p1(this.d, 318767104);
+        Paint paint = this.a;
+        paint.setShadowLayer(M, 0.0f, 0.0f, p1);
+        float f = this.d;
+        float f2 = this.c;
+        canvas.drawRoundRect(rectF, f2 * f, f2 * f, paint);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i / 255.0f;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

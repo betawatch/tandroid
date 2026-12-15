@@ -1,33 +1,156 @@
 // default package
 
-import java.util.AbstractMap;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class zvf extends vmf {
-    public final /* synthetic */ lwf h;
+public final class zvf extends gmd {
+    public final AtomicReference c;
+    public final bi9 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zvf(lwf lwfVar) {
-        super((byte) 2);
-        this.h = lwfVar;
+    public zvf(qwf qwfVar) {
+        super((byte) 1);
+        this.c = new AtomicReference(qwfVar);
+        this.d = new bi9(qwfVar.i, (byte) 3);
     }
 
-    @Override // java.util.List
-    public final /* synthetic */ Object get(int i) {
-        lwf lwfVar = this.h;
-        phf.a(i, lwfVar.r ? 1 : 0);
-        Object[] objArr = lwfVar.n;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    @Override // gmd
+    public final void T(vs vsVar, String str, String str2, boolean z) {
+        qwf qwfVar = (qwf) this.c.get();
+        if (qwfVar == null) {
+            return;
+        }
+        qwfVar.F = vsVar;
+        qwfVar.T = vsVar.a;
+        qwfVar.U = str2;
+        qwfVar.L = str;
+        synchronized (qwf.Y) {
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    @Override // gmd
+    public final void V(int i) {
+        if (((qwf) this.c.get()) == null) {
+            return;
+        }
+        synchronized (qwf.Y) {
+        }
+    }
+
+    @Override // gmd
+    public final void W(int i) {
+        qwf qwfVar = (qwf) this.c.get();
+        if (qwfVar != null) {
+            qwfVar.T = null;
+            qwfVar.U = null;
+            qwfVar.D(i);
+            if (qwfVar.H != null) {
+                this.d.post(new pg0(qwfVar, i, (byte) 6));
+            }
+        }
+    }
+
+    @Override // gmd
+    public final void X(int i) {
+        qwf qwfVar = (qwf) this.c.get();
+        if (qwfVar == null) {
+            return;
+        }
+        qwfVar.D(i);
+    }
+
+    @Override // gmd
+    public final void Y(vkd vkdVar) {
+        qwf qwfVar = (qwf) this.c.get();
+        if (qwfVar == null) {
+            return;
+        }
+        qwf.X.b("onApplicationStatusChanged", new Object[0]);
+        this.d.post(new n1e(qwfVar, vkdVar, (byte) 22));
+    }
+
+    @Override // gmd
+    public final void Z(int i) {
+        qwf qwfVar = (qwf) this.c.get();
+        if (qwfVar == null) {
+            return;
+        }
+        qwfVar.D(i);
+    }
+
+    @Override // gmd
+    public final void a0(String str, byte[] bArr) {
+        if (((qwf) this.c.get()) == null) {
+            return;
+        }
+        qwf.X.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
+    }
+
+    @Override // gmd
+    public final void c0(hld hldVar) {
+        qwf qwfVar = (qwf) this.c.get();
+        if (qwfVar == null) {
+            return;
+        }
+        qwf.X.b("onDeviceStatusChanged", new Object[0]);
+        this.d.post(new n1e(qwfVar, hldVar, (byte) 21));
+    }
+
+    @Override // gmd
+    public final void d0(int i) {
+        qwf qwfVar = null;
+        qwf qwfVar2 = (qwf) this.c.getAndSet(null);
+        if (qwfVar2 != null) {
+            qwfVar2.R = -1;
+            qwfVar2.S = -1;
+            qwfVar2.F = null;
+            qwfVar2.L = null;
+            qwfVar2.P = 0.0d;
+            qwfVar2.E();
+            qwfVar2.M = false;
+            qwfVar2.Q = null;
+            qwfVar = qwfVar2;
+        }
+        if (qwfVar != null) {
+            qwf.X.b("ICastDeviceControllerListener.onDisconnected: %d", Integer.valueOf(i));
+            if (i != 0) {
+                int i2 = qwfVar.C.get();
+                lrd lrdVar = qwfVar.k;
+                lrdVar.sendMessage(lrdVar.obtainMessage(6, i2, 2));
+            }
+        }
+    }
+
+    @Override // gmd
+    public final void e0(long j) {
+        qwf qwfVar = (qwf) this.c.get();
+        if (qwfVar == null) {
+            return;
+        }
+        qwfVar.C(0, j);
+    }
+
+    @Override // gmd
+    public final void f0(int i, long j) {
+        qwf qwfVar = (qwf) this.c.get();
+        if (qwfVar == null) {
+            return;
+        }
+        qwfVar.C(i, j);
+    }
+
+    @Override // gmd
+    public final void g0() {
+        qwf.X.b("Deprecated callback: \"onStatusreceived\"", new Object[0]);
+    }
+
+    @Override // gmd
+    public final void i0(String str, String str2) {
+        qwf qwfVar = (qwf) this.c.get();
+        if (qwfVar == null) {
+            return;
+        }
+        qwf.X.b("Receive (type=text, ns=%s) %s", str, str2);
+        this.d.post(new b02(qwfVar, str, str2, false, (byte) 10));
     }
 }

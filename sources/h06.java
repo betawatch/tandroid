@@ -1,69 +1,34 @@
 // default package
 
-import android.view.View;
+import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h06 implements View.OnClickListener {
+public final /* synthetic */ class h06 implements m8 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ s06 b;
-    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ t06 b;
 
-    public /* synthetic */ h06(s06 s06Var, Runnable runnable, byte b) {
+    public /* synthetic */ h06(t06 t06Var, byte b) {
         this.a = b;
-        this.b = s06Var;
-        this.c = runnable;
+        this.b = t06Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // m8
+    public final void n(KeyEvent keyEvent) {
+        m06 m06Var;
+        m06 m06Var2;
         byte b = this.a;
-        Runnable runnable = this.c;
-        s06 s06Var = this.b;
+        t06 t06Var = this.b;
         switch (b) {
             case 0:
-                runnable.run();
-                if (s06Var.Q) {
-                    s06Var.v();
-                    break;
-                }
-                break;
-            case 1:
-                s06Var.v();
-                runnable.run();
-                break;
-            case 2:
-                if (runnable != null) {
-                    int i = -s06Var.R;
-                    s06Var.R = i;
-                    bm.D3(i, view, null);
-                    gy0.E.a();
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 3:
-                runnable.run();
-                if (s06Var.Q) {
-                    s06Var.v();
-                    break;
-                }
-                break;
-            case 4:
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (s06Var.Q) {
-                    s06Var.v();
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m06Var = t06Var.m) != null && m06Var.isShowing()) {
+                    t06Var.v();
                     break;
                 }
                 break;
             default:
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (s06Var.Q) {
-                    s06Var.v();
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m06Var2 = t06Var.m) != null && m06Var2.isShowing()) {
+                    t06Var.v();
                     break;
                 }
                 break;

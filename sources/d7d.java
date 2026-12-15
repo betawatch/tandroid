@@ -1,193 +1,187 @@
 // default package
 
-import java.math.RoundingMode;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class d7d implements e7d {
-    public static final int[] m = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
-    public static final int[] n = {7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, rv7.r1, rv7.C1, rv7.N1, rv7.Y1, rv7.m2, rv7.C2, rv7.T2, rv7.m3, rv7.G3, rv7.b4, rv7.B4, rv7.d5, rv7.H5, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767};
-    public final db4 a;
-    public final dcc b;
-    public final ex9 c;
-    public final int d;
-    public final byte[] e;
-    public final s68 f;
-    public final int g;
-    public final hs4 h;
-    public int i;
-    public long j;
-    public int k;
-    public long l;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class d7d extends dg9 {
+    public final Context c;
+    public final /* synthetic */ WallpapersListActivity d;
 
-    public d7d(db4 db4Var, dcc dccVar, ex9 ex9Var) {
-        this.a = db4Var;
-        this.b = dccVar;
-        this.c = ex9Var;
-        int i = ex9Var.b;
-        int max = Math.max(1, i / 10);
-        this.g = max;
-        s68 s68Var = new s68((byte[]) ex9Var.f);
-        s68Var.t();
-        int t = s68Var.t();
-        this.d = t;
-        int i2 = ex9Var.a;
-        int i3 = ex9Var.c;
-        int i4 = (((i3 - (i2 << 2)) << 3) / (ex9Var.d * i2)) + 1;
-        if (t != i4) {
-            throw v68.a("Expected frames per block: " + i4 + "; got: " + t, null);
-        }
-        int g = nmc.g(max, t);
-        this.e = new byte[g * i3];
-        this.f = new s68((t << 1) * i2 * g);
-        int i5 = ((i3 * i) << 3) / t;
-        gs4 gs4Var = new gs4();
-        gs4Var.s = tm7.n("audio/raw");
-        gs4Var.i = i5;
-        gs4Var.j = i5;
-        gs4Var.t = (max << 1) * i2;
-        gs4Var.M = i2;
-        int i6 = ex9Var.e;
-        gs4Var.N = i6 == 0 ? -1 : i6 << 2;
-        gs4Var.O = i;
-        gs4Var.P = 2;
-        this.h = new hs4(gs4Var);
+    public d7d(WallpapersListActivity wallpapersListActivity, Context context) {
+        this.d = wallpapersListActivity;
+        this.c = context;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:56:0x0021, code lost:
+    @Override // dg9
+    public final boolean D(fh9 fh9Var) {
+        return fh9Var.f == 0;
+    }
+
+    @Override // jg9
+    public final int b() {
+        return this.d.a;
+    }
+
+    @Override // jg9
+    public final int d(int i) {
+        int i2;
+        WallpapersListActivity wallpapersListActivity = this.d;
+        i2 = wallpapersListActivity.uploadImageRow;
+        if (i == i2 || i == wallpapersListActivity.h || i == wallpapersListActivity.b || i == wallpapersListActivity.e) {
+            return 0;
+        }
+        return (i == wallpapersListActivity.f || i == wallpapersListActivity.n) ? 3 : 2;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:102:0x014c, code lost:
     
-        r9 = true;
+        if (((int) (r6.h * 100.0f)) == ((int) (r13.V * 100.0f))) goto L89;
      */
-    @Override // e7d
+    /* JADX WARN: Code restructure failed: missing block: B:92:0x0122, code lost:
+    
+        if (r6.f == r13.U) goto L79;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:96:0x0130, code lost:
+    
+        if (r6.a == null) goto L83;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:81:0x0155  */
+    @Override // jg9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean a(yd3 yd3Var, long j) {
-        boolean z;
-        byte[] bArr;
-        int i;
-        s68 s68Var;
+    public final void t(fh9 fh9Var, int i) {
         int i2;
-        int i3 = this.k;
-        ex9 ex9Var = this.c;
-        boolean z2 = true;
-        int i4 = i3 / (ex9Var.a << 1);
-        int i5 = this.g;
-        int i6 = this.d;
-        int g = nmc.g(i5 - i4, i6);
-        int i7 = ex9Var.c;
-        int i8 = g * i7;
-        if (j != 0) {
-            z = false;
-            while (true) {
-                bArr = this.e;
-                if (z || (i2 = this.i) >= i8) {
-                    break;
+        long j;
+        Object obj;
+        TLRPC.WallPaper wallPaper;
+        String str;
+        cva cvaVar;
+        TLRPC.WallPaperSettings wallPaperSettings;
+        WallpapersListActivity wallpapersListActivity = this.d;
+        ArrayList arrayList = wallpapersListActivity.b0;
+        int i3 = fh9Var.f;
+        View view = fh9Var.a;
+        if (i3 == 0) {
+            yub yubVar = (yub) view;
+            i2 = wallpapersListActivity.uploadImageRow;
+            if (i == i2) {
+                yubVar.o(R.drawable.msg_photos, ii6.M0(2131745290, null), true);
+                return;
+            }
+            if (i == wallpapersListActivity.b) {
+                yubVar.o(R.drawable.msg_palette, ii6.M0(2131745172, null), false);
+                return;
+            }
+            if (i == wallpapersListActivity.e) {
+                yubVar.k(ii6.M0(2131745747, null), false);
+                return;
+            } else {
+                if (i == wallpapersListActivity.h) {
+                    yubVar.o(R.drawable.msg_background, "Choose from gallery", false);
+                    yubVar.j(10);
+                    return;
                 }
-                int read = yd3Var.read(bArr, this.i, (int) Math.min(i8 - i2, j));
-                if (read != -1) {
-                    this.i += read;
+                return;
+            }
+        }
+        if (i3 != 2) {
+            if (i3 == 3) {
+                ovb ovbVar = (ovb) view;
+                if (i == wallpapersListActivity.f) {
+                    ovbVar.setText(ii6.M0(2131745744, null));
+                    return;
+                } else {
+                    if (i == wallpapersListActivity.n) {
+                        ovbVar.setText("Upload your own background for the channel.");
+                        return;
+                    }
+                    return;
                 }
             }
-            int i9 = this.i / i7;
-            if (i9 > 0) {
-                int i10 = 0;
-                while (true) {
-                    s68Var = this.f;
-                    if (i10 >= i9) {
-                        break;
-                    }
-                    int i11 = 0;
-                    while (true) {
-                        int i12 = ex9Var.a;
-                        if (i11 < i12) {
-                            byte[] bArr2 = s68Var.a;
-                            int i13 = (i10 * i7) + (i11 << 2);
-                            int i14 = i13 + (i12 << 2);
-                            int i15 = (i7 / i12) - 4;
-                            boolean z3 = z2;
-                            int i16 = (short) (((bArr[i13 + 1] & 255) << 8) | (bArr[i13] & 255));
-                            int min = Math.min(bArr[i13 + 2] & 255, 88);
-                            int[] iArr = n;
-                            int i17 = iArr[min];
-                            int i18 = (((i10 * i6) * i12) + i11) << 1;
-                            bArr2[i18] = (byte) (i16 & rv7.d4);
-                            int i19 = i9;
-                            bArr2[i18 + 1] = (byte) (i16 >> 8);
-                            int i20 = 0;
-                            while (i20 < (i15 << 1)) {
-                                byte b = bArr[i14 + (((i20 / 8) * i12) << 2) + ((i20 / 2) % 4)];
-                                int i21 = i20;
-                                int i22 = i21 % 2 == 0 ? b & 15 : (b & 255) >> 4;
-                                int i23 = ((((i22 & 7) << 1) + 1) * i17) >> 3;
-                                if ((i22 & 8) != 0) {
-                                    i23 = -i23;
+            return;
+        }
+        d6d d6dVar = (d6d) view;
+        int i4 = i - wallpapersListActivity.c;
+        byte b = wallpapersListActivity.O;
+        int i5 = i4 * b;
+        d6dVar.d(b, i5 == 0, i5 / b == wallpapersListActivity.d - 1);
+        for (int i6 = 0; i6 < wallpapersListActivity.O; i6++) {
+            int i7 = i5 + i6;
+            Object obj2 = i7 < arrayList.size() ? arrayList.get(i7) : null;
+            if (obj2 instanceof TLRPC.TL_wallPaper) {
+                TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) obj2;
+                zxb zxbVar = eyb.I.j0;
+                obj = (wallpapersListActivity.P.equals(tL_wallPaper.slug) && (!wallpapersListActivity.P.equals(tL_wallPaper.slug) || (wallPaperSettings = tL_wallPaper.settings) == null || (wallpapersListActivity.Q == eyb.Y0(wallPaperSettings.background_color) && wallpapersListActivity.R == eyb.Y0(tL_wallPaper.settings.second_background_color) && wallpapersListActivity.S == eyb.Y0(tL_wallPaper.settings.third_background_color) && wallpapersListActivity.T == eyb.Y0(tL_wallPaper.settings.fourth_background_color) && (wallpapersListActivity.R == 0 || wallpapersListActivity.S != 0 || wallpapersListActivity.U == bm.t1(tL_wallPaper.settings.rotation, false) || !tL_wallPaper.pattern || Math.abs(eyb.S0(((float) tL_wallPaper.settings.intensity) / 100.0f) - wallpapersListActivity.V) <= 0.001f)))) ? tL_wallPaper : null;
+                j = tL_wallPaper.id;
+            } else {
+                j = 0;
+                if (obj2 instanceof b7d) {
+                    b7d b7dVar = (b7d) obj2;
+                    if (!"d".equals(b7dVar.a) || (str = wallpapersListActivity.P) == null || !str.equals(b7dVar.a)) {
+                        if (b7dVar.b == wallpapersListActivity.Q) {
+                            int i8 = b7dVar.c;
+                            int i9 = wallpapersListActivity.R;
+                            if (i8 == i9) {
+                                if (b7dVar.d == wallpapersListActivity.S) {
+                                    if (b7dVar.e == wallpapersListActivity.T) {
+                                        if (i9 != 0) {
+                                        }
+                                        if ("c".equals(wallpapersListActivity.P)) {
+                                        }
+                                        if (!"c".equals(wallpapersListActivity.P)) {
+                                            if (TextUtils.equals(wallpapersListActivity.P, b7dVar.a)) {
+                                            }
+                                        }
+                                    }
                                 }
-                                i16 = nmc.i(i16 + i23, -32768, 32767);
-                                i18 += i12 << 1;
-                                bArr2[i18] = (byte) (i16 & rv7.d4);
-                                bArr2[i18 + 1] = (byte) (i16 >> 8);
-                                min = nmc.i(min + m[i22], 0, 88);
-                                i10 = i10;
-                                i17 = iArr[min];
-                                i20 = i21 + 1;
                             }
-                            i11++;
-                            i9 = i19;
-                            z2 = z3;
+                        }
+                        obj = null;
+                        wallPaper = b7dVar.k;
+                        if (wallPaper != null) {
+                            j = wallPaper.id;
                         }
                     }
-                    i10++;
-                }
-                int i24 = i9;
-                int i25 = ((i6 * i24) << 1) * ex9Var.a;
-                s68Var.N(0);
-                s68Var.M(i25);
-                this.i -= i24 * i7;
-                int i26 = s68Var.c;
-                this.b.e(i26, s68Var);
-                int i27 = this.k + i26;
-                this.k = i27;
-                if (i27 / (ex9Var.a << 1) >= i5) {
-                    d(i5);
+                    obj = obj2;
+                    wallPaper = b7dVar.k;
+                    if (wallPaper != null) {
+                    }
+                } else {
+                    obj = ((obj2 instanceof c7d) && wallpapersListActivity.P.equals(((c7d) obj2).a)) ? obj2 : null;
                 }
             }
-            if (z && (i = this.k / (ex9Var.a << 1)) > 0) {
-                d(i);
+            d6dVar.e(obj2, wallpapersListActivity.r ? 1 : 0, i6, obj);
+            cvaVar = ((e) wallpapersListActivity).simpleActionBar;
+            if (cvaVar.M()) {
+                d6dVar.c(i6, wallpapersListActivity.f0.indexOfKey(j) >= 0, !wallpapersListActivity.g0);
+            } else {
+                d6dVar.c(i6, false, !wallpapersListActivity.g0);
             }
-            return z;
         }
-        z = true;
     }
 
-    @Override // e7d
-    public final void b(long j) {
-        this.i = 0;
-        this.j = j;
-        this.k = 0;
-        this.l = 0L;
-    }
-
-    @Override // e7d
-    public final void c(int i, long j) {
-        i7d i7dVar = new i7d(this.c, this.d, i, j);
-        this.a.w0(i7dVar);
-        hs4 hs4Var = this.h;
-        dcc dccVar = this.b;
-        dccVar.g(hs4Var);
-        dccVar.d(i7dVar.e);
-    }
-
-    public final void d(int i) {
-        long j = this.j;
-        long j2 = this.l;
-        ex9 ex9Var = this.c;
-        long j3 = ex9Var.b;
-        String str = nmc.a;
-        long b0 = j + nmc.b0(j2, 1000000L, j3, RoundingMode.DOWN);
-        int i2 = (i << 1) * ex9Var.a;
-        this.b.a(b0, 1, i2, this.k - i2, null);
-        this.l += i;
-        this.k -= i2;
+    @Override // jg9
+    public final fh9 x(ViewGroup viewGroup, int i) {
+        View yubVar;
+        Context context = this.c;
+        if (i == 0) {
+            yubVar = new yub(context);
+        } else if (i != 3) {
+            yubVar = new y32(this, context, (byte) 1);
+            yubVar.setTag(-33024);
+        } else {
+            yubVar = new ovb(context);
+        }
+        return new of9(yubVar);
     }
 }

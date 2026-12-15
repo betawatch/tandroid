@@ -17,8 +17,8 @@ import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class kc2 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
@@ -31,13 +31,13 @@ public final /* synthetic */ class kc2 implements Runnable {
     }
 
     private final void a() {
-        z86 z86Var = (z86) this.b;
-        a69 a69Var = (a69) this.c;
-        synchronized (z86Var) {
-            if (z86Var.b == null) {
-                z86Var.a.add(a69Var);
+        a96 a96Var = (a96) this.b;
+        b69 b69Var = (b69) this.c;
+        synchronized (a96Var) {
+            if (a96Var.b == null) {
+                a96Var.a.add(b69Var);
             } else {
-                z86Var.b.add(a69Var.get());
+                a96Var.b.add(b69Var.get());
             }
         }
     }
@@ -51,9 +51,9 @@ public final /* synthetic */ class kc2 implements Runnable {
         switch (this.a) {
             case 0:
                 lc2 lc2Var = (lc2) this.b;
-                y26 y26Var = (y26) this.c;
+                z26 z26Var = (z26) this.c;
                 lc2Var.y.d.P = false;
-                y26Var.run();
+                z26Var.run();
                 return;
             case 1:
                 lc2 lc2Var2 = (lc2) this.b;
@@ -71,9 +71,9 @@ public final /* synthetic */ class kc2 implements Runnable {
                 return;
             case 3:
                 yd2 yd2Var = (yd2) this.b;
-                ab7 ab7Var = (ab7) this.c;
-                if (yd2Var.T5 == ab7Var && yd2Var.G8 && yd2Var.kb != null) {
-                    if (((kn8) pn8.b.get(Long.valueOf(ab7Var.F0().id))) == null) {
+                bb7 bb7Var = (bb7) this.c;
+                if (yd2Var.T5 == bb7Var && yd2Var.G8 && yd2Var.kb != null) {
+                    if (((ln8) qn8.b.get(Long.valueOf(bb7Var.F0().id))) == null) {
                         yd2Var.kb.Q0(yd2Var, false);
                         return;
                     }
@@ -115,7 +115,7 @@ public final /* synthetic */ class kc2 implements Runnable {
             case 12:
                 zu0 zu0Var = (zu0) this.b;
                 Bitmap bitmap = (Bitmap) this.c;
-                zu0Var.a(bitmap != null ? new x5d(bitmap, 0, null) : null);
+                zu0Var.a(bitmap != null ? new z5d(bitmap, 0, null) : null);
                 return;
             case 13:
                 ((ji2) this.b).getMessagesController().e3(0, ((TLRPC.Updates) this.c).chats.get(0).id, true);
@@ -131,9 +131,9 @@ public final /* synthetic */ class kc2 implements Runnable {
                 return;
             case 15:
                 ni2 ni2Var = (ni2) this.b;
-                ji7 ji7Var = (ji7) this.c;
+                ki7 ki7Var = (ki7) this.c;
                 h51.a(ni2Var.a).b();
-                ji7Var.run();
+                ki7Var.run();
                 ni2Var.dismiss();
                 return;
             case 16:
@@ -171,18 +171,18 @@ public final /* synthetic */ class kc2 implements Runnable {
                 ((ir2) this.b).p1.presentFragment(gw1.da(((oq2) this.c).b.id));
                 return;
             case 21:
-                n28 n28Var = (n28) this.b;
-                a69 a69Var = (a69) this.c;
-                if (n28Var.b != n28.d) {
-                    prb.b("provide() can be called only once.");
+                o28 o28Var = (o28) this.b;
+                b69 b69Var = (b69) this.c;
+                if (o28Var.b != o28.d) {
+                    trb.b("provide() can be called only once.");
                     return;
                 }
-                synchronized (n28Var) {
-                    mg3Var = n28Var.a;
-                    n28Var.a = null;
-                    n28Var.b = a69Var;
+                synchronized (o28Var) {
+                    mg3Var = o28Var.a;
+                    o28Var.a = null;
+                    o28Var.b = b69Var;
                 }
-                mg3Var.d(a69Var);
+                mg3Var.d(b69Var);
                 return;
             case 22:
                 a();
@@ -191,7 +191,7 @@ public final /* synthetic */ class kc2 implements Runnable {
                 ((ConferenceCall) this.b).lambda$processUpdates$4((TLRPC.Updates) this.c);
                 return;
             case 24:
-                ((v37) this.b).E((kv2) this.c);
+                ((w37) this.b).E((kv2) this.c);
                 return;
             case 25:
                 ((by2) this.b).j(((Long) this.c).longValue());
@@ -206,14 +206,14 @@ public final /* synthetic */ class kc2 implements Runnable {
                     by2Var.g0.put(Long.valueOf(user2.id), tL_contact);
                 }
                 by2Var.d(true);
-                rv7 notificationCenter = by2Var.getNotificationCenter();
-                int i5 = lj7.w5;
+                sv7 notificationCenter = by2Var.getNotificationCenter();
+                int i5 = mj7.w5;
                 notificationCenter.k(2, 1);
                 by2Var.getNotificationCenter().k(25, new Object[0]);
                 return;
             case 27:
                 by2 by2Var2 = (by2) this.b;
-                kw8 kw8Var = (kw8) this.c;
+                lw8 lw8Var = (lw8) this.c;
                 AccountManager accountManager = AccountManager.get(a.b);
                 try {
                     Account[] accountsByType = accountManager.getAccountsByType("org.telegram.messenger");
@@ -226,7 +226,7 @@ public final /* synthetic */ class kc2 implements Runnable {
                             if (i7 >= i2) {
                                 i = i2;
                             } else {
-                                TLRPC.User f = dlc.h(i7).f();
+                                TLRPC.User f = glc.h(i7).f();
                                 if (f != null) {
                                     i = i2;
                                     if (account.name.equals("" + f.id)) {
@@ -268,7 +268,7 @@ public final /* synthetic */ class kc2 implements Runnable {
                 by2Var2.m0.clear();
                 by2Var2.getNotificationCenter().k(25, new Object[0]);
                 by2Var2.A(0L, false);
-                kw8Var.run();
+                lw8Var.run();
                 return;
             case 28:
                 ((by2) this.b).a((TLRPC.User) this.c);
@@ -307,7 +307,7 @@ public final /* synthetic */ class kc2 implements Runnable {
                     }
                 }
                 if (o21.a) {
-                    bg4.b("migrated contacts " + hashMap.size() + " of " + sparseArray.size());
+                    cg4.b("migrated contacts " + hashMap.size() + " of " + sparseArray.size());
                 }
                 by2Var3.getMessagesStorage().d1(hashMap, true, false);
                 return;

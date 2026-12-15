@@ -8,12 +8,12 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class qt0 implements sd2 {
     @Override // sd2
-    public final /* synthetic */ boolean A1(ab7 ab7Var) {
-        return ds1.a(ab7Var);
+    public final /* synthetic */ boolean A1(bb7 bb7Var) {
+        return ds1.a(bb7Var);
     }
 
     @Override // sd2
@@ -22,7 +22,7 @@ public final class qt0 implements sd2 {
     }
 
     @Override // sd2
-    public final gwb B2() {
+    public final iwb B2() {
         return null;
     }
 
@@ -92,7 +92,7 @@ public final class qt0 implements sd2 {
     }
 
     @Override // sd2
-    public final xm8 Y1() {
+    public final ym8 Y1() {
         return null;
     }
 
@@ -122,7 +122,7 @@ public final class qt0 implements sd2 {
     }
 
     @Override // sd2
-    public final boolean f2(ab7 ab7Var) {
+    public final boolean f2(bb7 bb7Var) {
         return true;
     }
 
@@ -172,7 +172,7 @@ public final class qt0 implements sd2 {
     }
 
     @Override // sd2
-    public final boolean y2(yd2 yd2Var, ab7 ab7Var) {
+    public final boolean y2(yd2 yd2Var, bb7 bb7Var) {
         return false;
     }
 
@@ -219,7 +219,7 @@ public final class qt0 implements sd2 {
     }
 
     @Override // sd2
-    public final void E1(xa7 xa7Var) {
+    public final void E1(ya7 ya7Var) {
     }
 
     @Override // sd2
@@ -259,7 +259,7 @@ public final class qt0 implements sd2 {
     }
 
     @Override // sd2
-    public final void b0(ab7 ab7Var) {
+    public final void b0(bb7 bb7Var) {
     }
 
     @Override // sd2
@@ -275,7 +275,7 @@ public final class qt0 implements sd2 {
     }
 
     @Override // sd2
-    public final void l0(ab7 ab7Var) {
+    public final void l0(bb7 bb7Var) {
     }
 
     @Override // sd2
@@ -343,7 +343,7 @@ public final class qt0 implements sd2 {
     }
 
     @Override // sd2
-    public final void c2(yd2 yd2Var, hc8 hc8Var) {
+    public final void c2(yd2 yd2Var, ic8 ic8Var) {
     }
 
     @Override // sd2
@@ -431,6 +431,6 @@ public final class qt0 implements sd2 {
     }
 
     @Override // sd2
-    public final void I1(ab7 ab7Var, String str, String str2, String str3, String str4, int i, int i2) {
+    public final void I1(bb7 bb7Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

@@ -19,20 +19,20 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class od3 implements iu3 {
+public final class od3 implements ju3 {
     public final List a;
-    public final b94 b;
+    public final c94 b;
     public final vj2 c;
     public final pv2 d;
     public final boolean e;
     public final boolean f;
     public final HashMap g;
     public final vz2 h;
-    public final yhf i;
-    public final cp8 j;
-    public final vl4 k;
+    public final aif i;
+    public final dp8 j;
+    public final wl4 k;
     public final UUID l;
     public final Looper m;
     public final d1 n;
@@ -41,19 +41,19 @@ public final class od3 implements iu3 {
     public int q;
     public HandlerThread r;
     public md3 s;
-    public mv4 t;
-    public hu3 u;
+    public nv4 t;
+    public iu3 u;
     public byte[] v;
     public byte[] w;
-    public z84 x;
-    public xl4 y;
-    public a94 z;
+    public a94 x;
+    public yl4 y;
+    public b94 z;
 
-    public od3(UUID uuid, b94 b94Var, vj2 vj2Var, pv2 pv2Var, List list, boolean z, boolean z2, byte[] bArr, HashMap hashMap, vl4 vl4Var, Looper looper, yhf yhfVar, cp8 cp8Var) {
+    public od3(UUID uuid, c94 c94Var, vj2 vj2Var, pv2 pv2Var, List list, boolean z, boolean z2, byte[] bArr, HashMap hashMap, wl4 wl4Var, Looper looper, aif aifVar, dp8 dp8Var) {
         this.l = uuid;
         this.c = vj2Var;
         this.d = pv2Var;
-        this.b = b94Var;
+        this.b = c94Var;
         this.e = z;
         this.f = z2;
         if (bArr != null) {
@@ -64,34 +64,34 @@ public final class od3 implements iu3 {
             this.a = DesugarCollections.unmodifiableList(list);
         }
         this.g = hashMap;
-        this.k = vl4Var;
+        this.k = wl4Var;
         this.h = new vz2();
-        this.i = yhfVar;
-        this.j = cp8Var;
+        this.i = aifVar;
+        this.j = dp8Var;
         this.p = (byte) 2;
         this.m = looper;
         this.n = new d1(this, looper, (byte) 2);
         this.o = new Object();
     }
 
-    @Override // iu3
+    @Override // ju3
     public final UUID a() {
         p();
         return this.l;
     }
 
-    @Override // iu3
+    @Override // ju3
     public final boolean b() {
         p();
         return this.e;
     }
 
-    @Override // iu3
-    public final void c(lu3 lu3Var) {
+    @Override // ju3
+    public final void c(mu3 mu3Var) {
         p();
         int i = this.q;
         if (i <= 0) {
-            jqd.c("DefaultDrmSession", "release() called on a session that's already fully released.");
+            lqd.c("DefaultDrmSession", "release() called on a session that's already fully released.");
             return;
         }
         int i2 = i - 1;
@@ -99,7 +99,7 @@ public final class od3 implements iu3 {
         if (i2 == 0) {
             this.p = (byte) 0;
             d1 d1Var = this.n;
-            String str = nmc.a;
+            String str = pmc.a;
             d1Var.removeCallbacksAndMessages(null);
             this.s.b();
             this.s = null;
@@ -118,10 +118,10 @@ public final class od3 implements iu3 {
                 this.v = null;
             }
         }
-        if (lu3Var != null) {
-            this.h.i(lu3Var);
-            if (this.h.h(lu3Var) == 0) {
-                lu3Var.e();
+        if (mu3Var != null) {
+            this.h.i(mu3Var);
+            if (this.h.h(mu3Var) == 0) {
+                mu3Var.e();
             }
         }
         pv2 pv2Var = this.d;
@@ -148,13 +148,13 @@ public final class od3 implements iu3 {
                 if (!hashSet.isEmpty()) {
                     od3 od3Var = (od3) hashSet.iterator().next();
                     vj2Var.c = od3Var;
-                    a94 e = od3Var.b.e();
+                    b94 e = od3Var.b.e();
                     od3Var.z = e;
                     md3 md3Var = od3Var.s;
-                    String str2 = nmc.a;
+                    String str2 = pmc.a;
                     e.getClass();
                     md3Var.getClass();
-                    md3Var.obtainMessage(1, new nd3(bh6.h.getAndIncrement(), true, SystemClock.elapsedRealtime(), e)).sendToTarget();
+                    md3Var.obtainMessage(1, new nd3(ch6.h.getAndIncrement(), true, SystemClock.elapsedRealtime(), e)).sendToTarget();
                 }
             }
             if (sd3Var.w != -9223372036854775807L) {
@@ -167,32 +167,32 @@ public final class od3 implements iu3 {
         sd3Var.i();
     }
 
-    @Override // iu3
-    public final void d(lu3 lu3Var) {
+    @Override // ju3
+    public final void d(mu3 mu3Var) {
         p();
         if (this.q < 0) {
-            jqd.c("DefaultDrmSession", "Session reference count less than zero: " + this.q);
+            lqd.c("DefaultDrmSession", "Session reference count less than zero: " + this.q);
             this.q = 0;
         }
-        if (lu3Var != null) {
+        if (mu3Var != null) {
             vz2 vz2Var = this.h;
             synchronized (vz2Var.a) {
                 ArrayList arrayList = new ArrayList(vz2Var.d);
-                arrayList.add(lu3Var);
+                arrayList.add(mu3Var);
                 vz2Var.d = DesugarCollections.unmodifiableList(arrayList);
-                Integer num = (Integer) vz2Var.b.get(lu3Var);
+                Integer num = (Integer) vz2Var.b.get(mu3Var);
                 if (num == null) {
                     HashSet hashSet = new HashSet(vz2Var.c);
-                    hashSet.add(lu3Var);
+                    hashSet.add(mu3Var);
                     vz2Var.c = DesugarCollections.unmodifiableSet(hashSet);
                 }
-                vz2Var.b.put(lu3Var, Integer.valueOf(num != null ? num.intValue() + 1 : 1));
+                vz2Var.b.put(mu3Var, Integer.valueOf(num != null ? num.intValue() + 1 : 1));
             }
         }
         int i = this.q + 1;
         this.q = i;
         if (i == 1) {
-            k7f.p(this.p == 2);
+            m7f.p(this.p == 2);
             HandlerThread handlerThread = new HandlerThread("ExoPlayer:DrmRequestHandler");
             this.r = handlerThread;
             handlerThread.start();
@@ -200,8 +200,8 @@ public final class od3 implements iu3 {
             if (n()) {
                 j(true);
             }
-        } else if (lu3Var != null && k() && this.h.h(lu3Var) == 1) {
-            lu3Var.c(this.p);
+        } else if (mu3Var != null && k() && this.h.h(mu3Var) == 1) {
+            mu3Var.c(this.p);
         }
         sd3 sd3Var = (sd3) this.d.a;
         if (sd3Var.w != -9223372036854775807L) {
@@ -212,13 +212,13 @@ public final class od3 implements iu3 {
         }
     }
 
-    @Override // iu3
+    @Override // ju3
     public final int e() {
         p();
         return this.p;
     }
 
-    @Override // iu3
+    @Override // ju3
     public final boolean f(String str) {
         p();
         byte[] bArr = this.v;
@@ -226,8 +226,8 @@ public final class od3 implements iu3 {
         return this.b.x(str, bArr);
     }
 
-    @Override // iu3
-    public final hu3 g() {
+    @Override // ju3
+    public final iu3 g() {
         p();
         if (this.p == 1) {
             return this.u;
@@ -235,8 +235,8 @@ public final class od3 implements iu3 {
         return null;
     }
 
-    @Override // iu3
-    public final mv4 h() {
+    @Override // ju3
+    public final nv4 h() {
         p();
         return this.t;
     }
@@ -249,7 +249,7 @@ public final class od3 implements iu3 {
         }
         Iterator it = set.iterator();
         while (it.hasNext()) {
-            ew2Var.accept((lu3) it.next());
+            ew2Var.accept((mu3) it.next());
         }
     }
 
@@ -268,7 +268,7 @@ public final class od3 implements iu3 {
             return;
         }
         byte[] bArr = this.v;
-        String str3 = nmc.a;
+        String str3 = pmc.a;
         boolean z2 = true;
         if (this.w == null) {
             o(1, z, bArr);
@@ -318,12 +318,12 @@ public final class od3 implements iu3 {
             min = Long.MAX_VALUE;
         }
         if (min <= 60) {
-            jqd.b("DefaultDrmSession", "Offline license has expired or will expire soon. Remaining seconds: " + min);
+            lqd.b("DefaultDrmSession", "Offline license has expired or will expire soon. Remaining seconds: " + min);
             o(2, z, bArr);
             return;
         }
         if (min <= 0) {
-            l(2, new g46());
+            l(2, new h46());
             return;
         }
         this.p = (byte) 4;
@@ -333,7 +333,7 @@ public final class od3 implements iu3 {
         }
         Iterator it = set.iterator();
         while (it.hasNext()) {
-            ((lu3) it.next()).b();
+            ((mu3) it.next()).b();
         }
     }
 
@@ -346,23 +346,23 @@ public final class od3 implements iu3 {
         int i2;
         Set set;
         if (th instanceof MediaDrm.MediaDrmStateException) {
-            i2 = nmc.A(nmc.B(((MediaDrm.MediaDrmStateException) th).getDiagnosticInfo()));
+            i2 = pmc.A(pmc.B(((MediaDrm.MediaDrmStateException) th).getDiagnosticInfo()));
         } else {
             if (!(th instanceof MediaDrmResetException)) {
-                if (!(th instanceof NotProvisionedException) && !uue.b(th)) {
+                if (!(th instanceof NotProvisionedException) && !wue.b(th)) {
                     if (th instanceof DeniedByServerException) {
                         i2 = 6007;
-                    } else if (th instanceof mkc) {
+                    } else if (th instanceof okc) {
                         i2 = 6001;
                     } else if (th instanceof qd3) {
                         i2 = 6003;
-                    } else if (th instanceof g46) {
+                    } else if (th instanceof h46) {
                         i2 = 6008;
                     } else if (i != 1) {
                         if (i == 2) {
                             i2 = 6004;
                         } else if (i != 3) {
-                            id8.h();
+                            jd8.h();
                             return;
                         }
                     }
@@ -371,8 +371,8 @@ public final class od3 implements iu3 {
             }
             i2 = 6006;
         }
-        this.u = new hu3(i2, th);
-        jqd.d("DefaultDrmSession", "DRM session error", th);
+        this.u = new iu3(i2, th);
+        lqd.d("DefaultDrmSession", "DRM session error", th);
         if (th instanceof Exception) {
             vz2 vz2Var = this.h;
             synchronized (vz2Var.a) {
@@ -380,12 +380,12 @@ public final class od3 implements iu3 {
             }
             Iterator it = set.iterator();
             while (it.hasNext()) {
-                ((lu3) it.next()).d((Exception) th);
+                ((mu3) it.next()).d((Exception) th);
             }
         } else if (!(th instanceof Error)) {
-            vu3.f("Unexpected Throwable subclass", th);
+            wu3.f("Unexpected Throwable subclass", th);
             return;
-        } else if (!uue.c(th) && !uue.b(th)) {
+        } else if (!wue.c(th) && !wue.b(th)) {
             throw ((Error) th);
         }
         if (this.p != 4) {
@@ -394,7 +394,7 @@ public final class od3 implements iu3 {
     }
 
     public final void m(Throwable th, boolean z) {
-        if ((th instanceof NotProvisionedException) || uue.b(th)) {
+        if ((th instanceof NotProvisionedException) || wue.b(th)) {
             this.c.L(this);
         } else {
             l(z ? 1 : 2, th);
@@ -423,7 +423,7 @@ public final class od3 implements iu3 {
             }
             Iterator it = set.iterator();
             while (it.hasNext()) {
-                ((lu3) it.next()).c(3);
+                ((mu3) it.next()).c(3);
             }
             this.v.getClass();
             return true;
@@ -432,7 +432,7 @@ public final class od3 implements iu3 {
             return false;
         } catch (Exception e) {
             e = e;
-            if (uue.b(e)) {
+            if (wue.b(e)) {
                 l(1, e);
                 return false;
             }
@@ -440,7 +440,7 @@ public final class od3 implements iu3 {
             return false;
         } catch (NoSuchMethodError e2) {
             e = e2;
-            if (uue.b(e)) {
+            if (wue.b(e)) {
             }
         }
     }
@@ -448,19 +448,19 @@ public final class od3 implements iu3 {
     public final void o(int i, boolean z, byte[] bArr) {
         try {
             synchronized (this.o) {
-                this.y = new xl4((byte) 11);
+                this.y = new yl4((byte) 11);
                 List list = this.a;
                 if (list != null) {
-                    yu5.q(list);
+                    zu5.q(list);
                 }
             }
-            z84 u = this.b.u(bArr, this.a, i, this.g);
+            a94 u = this.b.u(bArr, this.a, i, this.g);
             this.x = u;
             md3 md3Var = this.s;
-            String str = nmc.a;
+            String str = pmc.a;
             u.getClass();
             md3Var.getClass();
-            md3Var.obtainMessage(2, new nd3(bh6.h.getAndIncrement(), z, SystemClock.elapsedRealtime(), u)).sendToTarget();
+            md3Var.obtainMessage(2, new nd3(ch6.h.getAndIncrement(), z, SystemClock.elapsedRealtime(), u)).sendToTarget();
         } catch (Exception | NoSuchMethodError e) {
             m(e, true);
         }
@@ -470,7 +470,7 @@ public final class od3 implements iu3 {
         Thread currentThread = Thread.currentThread();
         Looper looper = this.m;
         if (currentThread != looper.getThread()) {
-            jqd.g("DefaultDrmSession", "DefaultDrmSession accessed on the wrong thread.\nCurrent thread: " + Thread.currentThread().getName() + "\nExpected thread: " + looper.getThread().getName(), new IllegalStateException());
+            lqd.g("DefaultDrmSession", "DefaultDrmSession accessed on the wrong thread.\nCurrent thread: " + Thread.currentThread().getName() + "\nExpected thread: " + looper.getThread().getName(), new IllegalStateException());
         }
     }
 }

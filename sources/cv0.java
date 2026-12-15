@@ -7,7 +7,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cv0 implements vd {
     public final /* synthetic */ byte a = 1;
@@ -17,12 +17,12 @@ public final /* synthetic */ class cv0 implements vd {
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ cv0(long j, xmc xmcVar, int i, long j2, j18 j18Var) {
+    public /* synthetic */ cv0(long j, zmc zmcVar, int i, long j2, k18 k18Var) {
         this.b = j;
-        this.e = xmcVar;
+        this.e = zmcVar;
         this.c = i;
         this.d = j2;
-        this.f = j18Var;
+        this.f = k18Var;
     }
 
     @Override // vd
@@ -40,41 +40,41 @@ public final /* synthetic */ class cv0 implements vd {
                     setcustomverification.enabled = false;
                     setcustomverification.flags |= 1;
                     int i2 = this.c;
-                    setcustomverification.bot = lj7.s1(i2).o1(this.b);
-                    setcustomverification.peer = lj7.s1(i2).j1(this.d);
+                    setcustomverification.bot = mj7.s1(i2).o1(this.b);
+                    setcustomverification.peer = mj7.s1(i2).j1(this.d);
                     ConnectionsManager.getInstance(i2).sendRequest(setcustomverification, new km(zArr, zu0Var, (byte) 7));
                     break;
                 }
                 break;
             default:
-                final xmc xmcVar = (xmc) obj2;
-                final j18 j18Var = (j18) obj;
+                final zmc zmcVar = (zmc) obj2;
+                final k18 k18Var = (k18) obj;
                 final e S = LaunchActivity.S();
                 if (S != null) {
                     final TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
                     final long j = this.b;
                     final int i3 = this.c;
                     final long j2 = this.d;
-                    jhc jhcVar = new jhc() { // from class: q75
-                        @Override // jhc
+                    lhc lhcVar = new lhc() { // from class: r75
+                        @Override // lhc
                         public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-                            xmc xmcVar2 = xmcVar;
+                            zmc zmcVar2 = zmcVar;
                             int i4 = i3;
                             long j3 = j2;
                             e eVar = e.this;
-                            g00 g00Var = new g00(xmcVar2, i4, j3, eVar, j18Var, (byte) 4);
+                            g00 g00Var = new g00(zmcVar2, i4, j3, eVar, k18Var, (byte) 4);
                             int currentAccount = eVar.getCurrentAccount();
-                            boolean[] zArr2 = u75.a;
+                            boolean[] zArr2 = v75.a;
                             if (zArr2[currentAccount]) {
                                 return;
                             }
                             zArr2[currentAccount] = true;
-                            u75.b(eVar, j, tL_inputCheckPasswordSRP, twoStepVerificationActivity, null, g00Var);
+                            v75.b(eVar, j, tL_inputCheckPasswordSRP, twoStepVerificationActivity, null, g00Var);
                         }
                     };
                     twoStepVerificationActivity.Z = (byte) 1;
-                    twoStepVerificationActivity.b0 = jhcVar;
-                    twoStepVerificationActivity.y0(new k75(S, twoStepVerificationActivity, (byte) 1));
+                    twoStepVerificationActivity.b0 = lhcVar;
+                    twoStepVerificationActivity.y0(new l75(S, twoStepVerificationActivity, (byte) 1));
                     break;
                 }
                 break;

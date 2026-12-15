@@ -4,21 +4,21 @@ import android.content.res.TypedArray;
 import android.util.AttributeSet;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class iq {
     public final TextView a;
-    public final xi9 b;
+    public final yi9 b;
 
     public iq(TextView textView) {
         this.a = textView;
-        xi9 xi9Var = new xi9();
-        xi9Var.a = new z14(textView);
-        this.b = xi9Var;
+        yi9 yi9Var = new yi9();
+        yi9Var.a = new a24(textView);
+        this.b = yi9Var;
     }
 
     public final void a(AttributeSet attributeSet, int i) {
-        TypedArray obtainStyledAttributes = this.a.getContext().obtainStyledAttributes(attributeSet, ya9.i, i, 0);
+        TypedArray obtainStyledAttributes = this.a.getContext().obtainStyledAttributes(attributeSet, za9.i, i, 0);
         try {
             boolean z = obtainStyledAttributes.hasValue(14) ? obtainStyledAttributes.getBoolean(14, true) : true;
             obtainStyledAttributes.recycle();
@@ -30,10 +30,10 @@ public final class iq {
     }
 
     public final void b(boolean z) {
-        ((jve) this.b.a).b(z);
+        ((lve) this.b.a).b(z);
     }
 
     public final void c(boolean z) {
-        ((jve) this.b.a).c(z);
+        ((lve) this.b.a).c(z);
     }
 }

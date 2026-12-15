@@ -1,52 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class lc8 extends b1c {
-    public final /* synthetic */ byte K = 1;
+public final class lc8 extends vg9 {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ rc8 b;
 
-    public /* synthetic */ lc8(Context context, fr5 fr5Var, int i) {
-        super(context, fr5Var, i);
+    /* JADX WARN: Multi-variable type inference failed */
+    public lc8(rc8 rc8Var, int i) {
+        this.b = rc8Var;
+        this.a = i;
     }
 
-    public final /* synthetic */ void c(Canvas canvas) {
-        super.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.K) {
-            case 0:
-                if (!canvas.isHardwareAccelerated()) {
-                    hsc.a(canvas, this, new lb7(this, (byte) 12));
-                    break;
-                } else {
-                    super.draw(canvas);
-                    break;
-                }
-            default:
-                super.draw(canvas);
-                break;
+    @Override // vg9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        rc8 rc8Var = this.b;
+        rc8Var.h();
+        if (rc8Var.L != null) {
+            if (rc8Var.K == null || !rc8Var.b()) {
+                return;
+            }
+            rc8Var.K.q(false);
+            return;
         }
-    }
-
-    @Override // b1c, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.K) {
-            case 1:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                break;
+        yc8 yc8Var = rc8Var.q0;
+        v6b v6bVar = this.a ? yc8Var.c : yc8Var.b;
+        if (v6bVar == null || !rc8Var.b()) {
+            return;
         }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    public /* synthetic */ lc8(Context context, fr5 fr5Var, int i, long j, yxb yxbVar) {
-        super(context, fr5Var, i, j, yxbVar);
+        v6bVar.a();
     }
 }

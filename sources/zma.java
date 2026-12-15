@@ -1,42 +1,79 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class zma implements jo3 {
-    public final /* synthetic */ tna a;
+public final class zma implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ una b;
 
-    public zma(tna tnaVar) {
-        this.a = tnaVar;
+    public /* synthetic */ zma(una unaVar, byte b) {
+        this.a = b;
+        this.b = unaVar;
     }
 
-    @Override // jo3
-    public final void a(to6 to6Var, ArrayList arrayList) {
-        int i = 0;
-        while (i < arrayList.size()) {
-            TLObject tLObject = ((ko3) arrayList.get(i)).a;
-            if ((tLObject instanceof TLRPC.Chat) && !bf2.B((TLRPC.Chat) tLObject)) {
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        switch (this.a) {
+            case 0:
+                bm.f3(new afa(this, (byte) 4));
+                break;
+            default:
+                una unaVar = this.b;
+                mna mnaVar = unaVar.B1;
+                xcb xcbVar = unaVar.H1;
+                pu4 pu4Var = unaVar.p2;
+                if (!TextUtils.isEmpty(pu4Var.r.getText())) {
+                    unaVar.y0(false);
+                }
+                if (unaVar.r2) {
+                    String obj = pu4Var.r.getText().toString();
+                    if (obj.length() != 0) {
+                        if (xcbVar != null) {
+                            xcbVar.d.setText(ii6.M0(2131747813, null));
+                        }
+                    } else if (unaVar.w1.getAdapter() != mnaVar) {
+                        int C0 = unaVar.C0();
+                        xcbVar.d.setText(ii6.M0(2131747813, null));
+                        xcbVar.e(false, true);
+                        unaVar.y0(false);
+                        mnaVar.f();
+                        if (C0 > 0) {
+                            unaVar.y1.g1(0, -C0);
+                        }
+                    }
+                    rna rnaVar = unaVar.D1;
+                    if (rnaVar != null) {
+                        rnaVar.E(obj);
+                        break;
+                    }
+                }
+                break;
         }
-        tna tnaVar = this.a;
-        tnaVar.v2 = arrayList;
-        for (int i2 = 0; i2 < tnaVar.v2.size(); i2++) {
-            ko3 ko3Var = (ko3) tnaVar.v2.get(i2);
-            TLObject tLObject2 = ko3Var.a;
-            if (tLObject2 instanceof TLRPC.User) {
-                lj7.s1(tnaVar.a).j4((TLRPC.User) ko3Var.a, true, false);
-            } else if (tLObject2 instanceof TLRPC.Chat) {
-                lj7.s1(tnaVar.a).b4((TLRPC.Chat) ko3Var.a, true);
-            } else if (tLObject2 instanceof TLRPC.EncryptedChat) {
-                lj7.s1(tnaVar.a).g4((TLRPC.EncryptedChat) ko3Var.a, true);
-            }
-        }
-        tnaVar.D1.f();
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

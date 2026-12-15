@@ -2,21 +2,26 @@
 
 import java.util.Map;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class ir6 implements cw4 {
-    public final /* synthetic */ kr6 a;
+public final class ir6 extends n3 {
+    public final /* synthetic */ Map.Entry b;
+    public final /* synthetic */ lr6 c;
 
-    public ir6(kr6 kr6Var) {
-        this.a = kr6Var;
+    public ir6(Map.Entry entry, lr6 lr6Var) {
+        super((byte) 0, false);
+        this.b = entry;
+        this.c = lr6Var;
     }
 
-    @Override // cw4
-    public final Object apply(Object obj) {
-        Map.Entry entry = (Map.Entry) obj;
-        kr6 kr6Var = this.a;
-        kr6Var.getClass();
-        entry.getClass();
-        return new hr6(entry, kr6Var);
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b.getKey();
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        Map.Entry entry = this.b;
+        return this.c.e(entry.getKey(), entry.getValue());
     }
 }

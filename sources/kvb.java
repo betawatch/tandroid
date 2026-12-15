@@ -1,25 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class kvb {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final int b;
-    public final int c;
-
-    static {
-        String str = nmc.a;
-        d = "0";
-        e = "1";
-        f = "2";
-    }
-
-    public kvb(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-    }
+public abstract class kvb {
+    public static final w41 a = new w41((bm2) null, false);
+    public static final w41 b = new w41((bm2) null, true);
+    public static final w41 c = new w41(bm2.d, false);
 }

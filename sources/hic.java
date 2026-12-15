@@ -1,39 +1,61 @@
 // default package
 
-import android.text.TextPaint;
+import android.content.Context;
+import android.util.LongSparseArray;
+import android.view.View;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class hic extends kic {
-    public static boolean h = true;
-    public final int e;
-    public final vwb f;
+public abstract class hic {
+    public final int a;
 
-    public hic(String str, int i, vwb vwbVar) {
-        super(str, (vwb) null);
-        this.e = i;
-        this.f = vwbVar;
+    public hic() {
+        int i = iic.K;
+        iic.K = i + 1;
+        this.a = i;
     }
 
-    @Override // kic, android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 2) {
-            textPaint.setColor(-1);
-        } else {
-            boolean z = h;
-            if (i == 1) {
-                textPaint.setColor(cyb.v0(null, z ? cyb.Sc : cyb.Qc, false));
-            } else {
-                textPaint.setColor(cyb.v0(null, z ? cyb.Rc : cyb.Pc, false));
-            }
+    public static void h(hic hicVar) {
+        if (iic.M == null) {
+            iic.M = new HashMap();
         }
-        vwb vwbVar = this.f;
-        if (vwbVar != null) {
-            vwbVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
+        if (iic.L == null) {
+            iic.L = new LongSparseArray();
         }
+        Class<?> cls = hicVar.getClass();
+        if (iic.M.containsKey(cls)) {
+            return;
+        }
+        iic.M.put(cls, hicVar);
+        iic.L.put(hicVar.a, hicVar);
+    }
+
+    public boolean c(iic iicVar, iic iicVar2) {
+        return iicVar.K(iicVar2);
+    }
+
+    public View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        o5 o5Var = new o5(i, aybVar, context);
+        o5Var.setLayoutParams(j3f.c(-2.0f, -1));
+        return o5Var;
+    }
+
+    public boolean e(iic iicVar, iic iicVar2) {
+        return iicVar.L(iicVar2);
+    }
+
+    public boolean f() {
+        return !(this instanceof us9);
+    }
+
+    public boolean g() {
+        return this instanceof j32;
+    }
+
+    public void a(eg9 eg9Var, View view, iic iicVar) {
+    }
+
+    public void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
     }
 }

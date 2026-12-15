@@ -1,47 +1,39 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class qsf extends dsf implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
+public final class qsf extends c4 {
+    public static final Parcelable.Creator<qsf> CREATOR = new uff((byte) 25);
+    public final ArrayList a;
 
-    public qsf(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    public qsf(ArrayList arrayList) {
+        l7f.h(arrayList);
+        this.a = arrayList;
     }
 
-    @Override // dsf, java.lang.AutoCloseable
-    public final /* synthetic */ void close() {
-        a3.j(this);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof qsf)) {
+            return false;
+        }
+        ArrayList arrayList = ((qsf) obj).a;
+        ArrayList arrayList2 = this.a;
+        return arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
     }
 
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        usf usfVar = new usf(Executors.callable(runnable, null));
-        return new fsf(usfVar, this.b.schedule(usfVar, j, timeUnit));
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{new HashSet(this.a)});
     }
 
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        psf psfVar = new psf(runnable);
-        return new fsf(psfVar, this.b.scheduleAtFixedRate(psfVar, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        psf psfVar = new psf(runnable);
-        return new fsf(psfVar, this.b.scheduleWithFixedDelay(psfVar, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        usf usfVar = new usf(callable);
-        return new fsf(usfVar, this.b.schedule(usfVar, j, timeUnit));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.p(parcel, 1, this.a);
+        o9f.s(parcel, r);
     }
 }

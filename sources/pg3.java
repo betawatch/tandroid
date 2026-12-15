@@ -3,10 +3,10 @@
 import java.nio.ByteBuffer;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public abstract class pg3 {
-    public static final yk9 a = new yk9("CLOSED", (byte) 1);
+    public static final zk9 a = new zk9("CLOSED", (byte) 1);
 
     public static void a(qd qdVar, qd qdVar2) {
         boolean i0;
@@ -30,7 +30,7 @@ public abstract class pg3 {
                 qdVar2.b += e0;
                 iArr[0] = (i2 + e0) << 3;
             } else if (o0 == 1) {
-                c(qdVar, iArr, qdVar2, yn4.e, tn4.e);
+                c(qdVar, iArr, qdVar2, zn4.e, un4.e);
             } else {
                 if (o0 != 2) {
                     throw new e50(String.format("[%s] Bad compression type '11' at the bit index '%d'.", pg3.class.getSimpleName(), Integer.valueOf(iArr[0])));
@@ -45,30 +45,30 @@ public abstract class pg3 {
         } while (!i0);
     }
 
-    public static final Object b(f8a f8aVar, long j, gw4 gw4Var) {
+    public static final Object b(g8a g8aVar, long j, hw4 hw4Var) {
         while (true) {
-            f8a f8aVar2 = f8aVar;
+            g8a g8aVar2 = g8aVar;
             while (true) {
-                if (f8aVar2.d >= j && !f8aVar2.d()) {
-                    return f8aVar2;
+                if (g8aVar2.d >= j && !g8aVar2.d()) {
+                    return g8aVar2;
                 }
-                Object objectVolatile = cy.a.getObjectVolatile(f8aVar2, du2.a);
-                yk9 yk9Var = a;
-                if (objectVolatile == yk9Var) {
-                    return yk9Var;
+                Object objectVolatile = cy.a.getObjectVolatile(g8aVar2, du2.a);
+                zk9 zk9Var = a;
+                if (objectVolatile == zk9Var) {
+                    return zk9Var;
                 }
-                f8aVar = (f8a) ((du2) objectVolatile);
-                if (f8aVar == null) {
-                    f8a f8aVar3 = (f8a) gw4Var.invoke(Long.valueOf(f8aVar2.d + 1), f8aVar2);
+                g8aVar = (g8a) ((du2) objectVolatile);
+                if (g8aVar == null) {
+                    g8a g8aVar3 = (g8a) hw4Var.invoke(Long.valueOf(g8aVar2.d + 1), g8aVar2);
                     while (true) {
                         Unsafe unsafe = cy.a;
                         long j2 = du2.a;
-                        if (unsafe.compareAndSwapObject(f8aVar2, j2, (Object) null, f8aVar3)) {
-                            if (f8aVar2.d()) {
-                                f8aVar2.e();
+                        if (unsafe.compareAndSwapObject(g8aVar2, j2, (Object) null, g8aVar3)) {
+                            if (g8aVar2.d()) {
+                                g8aVar2.e();
                             }
-                            f8aVar2 = f8aVar3;
-                        } else if (unsafe.getObjectVolatile(f8aVar2, j2) != null) {
+                            g8aVar2 = g8aVar3;
+                        } else if (unsafe.getObjectVolatile(g8aVar2, j2) != null) {
                             break;
                         }
                     }

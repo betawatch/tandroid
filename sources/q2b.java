@@ -1,114 +1,76 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q2b implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s4b b;
+public final /* synthetic */ class q2b implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ t4b b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ TwoStepVerificationActivity d;
+    public final /* synthetic */ TLObject e;
+    public final /* synthetic */ boolean f;
 
-    public /* synthetic */ q2b(s4b s4bVar, byte b) {
-        this.a = b;
-        this.b = s4bVar;
+    public /* synthetic */ q2b(t4b t4bVar, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, TLRPC.TL_error tL_error) {
+        this.b = t4bVar;
+        this.e = tLObject;
+        this.d = twoStepVerificationActivity;
+        this.f = z;
+        this.c = tL_error;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        final s4b s4bVar = this.b;
+        byte b2 = 0;
+        boolean z = this.f;
+        TLObject tLObject = this.e;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        t4b t4bVar = this.b;
         switch (b) {
             case 0:
-                s4bVar.getClass();
-                final byte b2 = 1;
-                bm.f3(new Runnable() { // from class: m1b
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TLObject tLObject2 = tLObject;
-                        s4b s4bVar2 = s4bVar;
-                        switch (b3) {
-                            case 0:
-                                a1b a1bVar = s4bVar2.s3;
-                                s4bVar2.p3 = false;
-                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
-                                    e41 Z = s4bVar2.j().Z(tL_error2);
-                                    Z.u = true;
-                                    Z.j();
-                                    break;
-                                } else {
-                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
-                                    lj7.s1(s4bVar2.a).k4(paymentForm.users, false);
-                                    s4bVar2.q3 = paymentForm;
-                                    bm.r(a1bVar);
-                                    bm.f3(a1bVar);
-                                    break;
-                                }
-                            default:
-                                s4bVar2.p3 = false;
-                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
-                                    e41 Z2 = s4bVar2.j().Z(tL_error2);
-                                    Z2.u = true;
-                                    Z2.j();
-                                    break;
-                                } else {
-                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
-                                    lj7.s1(s4bVar2.a).k4(paymentForm2.users, false);
-                                    s4bVar2.q3 = paymentForm2;
-                                    s4bVar2.b2();
-                                    break;
-                                }
-                        }
-                    }
-                });
-                break;
+                if (!(tLObject instanceof TL_account.tmpPassword)) {
+                    t4bVar.M1(tL_error, twoStepVerificationActivity, z);
+                    break;
+                } else {
+                    TL_account.tmpPassword tmppassword = (TL_account.tmpPassword) tLObject;
+                    glc.h(t4bVar.a).y = tmppassword;
+                    glc.h(t4bVar.a).u(false);
+                    t4bVar.z1(tmppassword.tmp_password, twoStepVerificationActivity, z, null);
+                    break;
+                }
             default:
-                final byte b3 = 0;
-                bm.f3(new Runnable() { // from class: m1b
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TLObject tLObject2 = tLObject;
-                        s4b s4bVar2 = s4bVar;
-                        switch (b32) {
-                            case 0:
-                                a1b a1bVar = s4bVar2.s3;
-                                s4bVar2.p3 = false;
-                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
-                                    e41 Z = s4bVar2.j().Z(tL_error2);
-                                    Z.u = true;
-                                    Z.j();
-                                    break;
-                                } else {
-                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
-                                    lj7.s1(s4bVar2.a).k4(paymentForm.users, false);
-                                    s4bVar2.q3 = paymentForm;
-                                    bm.r(a1bVar);
-                                    bm.f3(a1bVar);
-                                    break;
-                                }
-                            default:
-                                s4bVar2.p3 = false;
-                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
-                                    e41 Z2 = s4bVar2.j().Z(tL_error2);
-                                    Z2.u = true;
-                                    Z2.j();
-                                    break;
-                                } else {
-                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
-                                    lj7.s1(s4bVar2.a).k4(paymentForm2.users, false);
-                                    s4bVar2.q3 = paymentForm2;
-                                    s4bVar2.b2();
-                                    break;
-                                }
-                        }
+                if (tL_error == null && twoStepVerificationActivity != null) {
+                    TL_account.Password password = (TL_account.Password) tLObject;
+                    twoStepVerificationActivity.E = password;
+                    TwoStepVerificationActivity.g0(password);
+                    TLRPC.TL_inputCheckPasswordSRP f0 = twoStepVerificationActivity.f0();
+                    TL_account.getTmpPassword gettmppassword = new TL_account.getTmpPassword();
+                    gettmppassword.password = f0;
+                    gettmppassword.period = 600;
+                    ConnectionsManager.getInstance(t4bVar.a).sendRequest(gettmppassword, new i2b(t4bVar, twoStepVerificationActivity, z, b2));
+                    break;
+                } else {
+                    if (twoStepVerificationActivity != null) {
+                        twoStepVerificationActivity.u0();
                     }
-                });
-                break;
+                    m41.c0(tL_error != null ? tL_error.text : "NULL_ERROR");
+                    break;
+                }
         }
+    }
+
+    public /* synthetic */ q2b(t4b t4bVar, TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity, TLObject tLObject, boolean z) {
+        this.b = t4bVar;
+        this.c = tL_error;
+        this.d = twoStepVerificationActivity;
+        this.e = tLObject;
+        this.f = z;
     }
 }

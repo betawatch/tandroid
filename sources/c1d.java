@@ -1,27 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class c1d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d1d b;
+import android.content.Context;
+import android.view.View;
 
-    public /* synthetic */ c1d(d1d d1dVar, byte b) {
-        this.a = b;
-        this.b = d1dVar;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class c1d extends hic {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        hic.h(new c1d());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        d1d d1dVar = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new c1d(d1dVar, (byte) 1));
-                break;
-            default:
-                d1dVar.a();
-                break;
-        }
+    @Override // hic
+    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+        ((d1d) view).a(iicVar.k, iicVar.m, iicVar.n);
+    }
+
+    @Override // hic
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        return new d1d(context, aybVar);
+    }
+
+    @Override // hic
+    public final boolean f() {
+        return false;
+    }
+
+    @Override // hic
+    public final boolean g() {
+        return true;
     }
 }

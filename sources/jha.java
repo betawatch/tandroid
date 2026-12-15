@@ -1,17 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class jha extends u2 {
-    public final int n;
-    public final mja r;
+public interface jha {
+    boolean d();
 
-    public jha(int i, mja mjaVar) {
-        this.n = i;
-        this.r = mjaVar;
-    }
+    long g();
 
-    public final void o() {
-        super.l(this.r);
-    }
+    boolean u(qh6 qh6Var);
+
+    long v();
+
+    void w(long j);
 }

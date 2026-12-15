@@ -1,100 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.os.Build;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class b1f extends the {
-    private static final b1f zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
-    private String zzg = "";
-    private int zzh;
-    private long zzi;
-    private long zzj;
-    private boolean zzk;
-    private int zzl;
-    private int zzm;
-    private long zzn;
-
-    static {
-        b1f b1fVar = new b1f();
-        zzb = b1fVar;
-        the.k(b1f.class, b1fVar);
-    }
-
-    public static /* synthetic */ void n(b1f b1fVar, int i) {
-        b1fVar.zzd |= 128;
-        b1fVar.zzl = i;
-    }
-
-    public static /* synthetic */ void o(b1f b1fVar, int i) {
-        b1fVar.zzd |= 256;
-        b1fVar.zzm = i;
-    }
-
-    public static /* synthetic */ void p(b1f b1fVar, int i) {
-        b1fVar.zzd |= 8;
-        b1fVar.zzh = i;
-    }
-
-    public static /* synthetic */ void q(b1f b1fVar, long j) {
-        b1fVar.zzd |= 16;
-        b1fVar.zzi = j;
-    }
-
-    public static /* synthetic */ void r(b1f b1fVar, long j) {
-        b1fVar.zzd |= 32;
-        b1fVar.zzj = j;
-    }
-
-    public static /* synthetic */ void s(b1f b1fVar) {
-        b1fVar.zzd |= 512;
-        b1fVar.zzn = 772604006L;
-    }
-
-    public static /* synthetic */ void t(b1f b1fVar, String str) {
-        str.getClass();
-        b1fVar.zzd |= 4;
-        b1fVar.zzg = str;
-    }
-
-    public static /* synthetic */ void u(b1f b1fVar) {
-        b1fVar.zzd |= 64;
-        b1fVar.zzk = false;
-    }
-
-    public static /* synthetic */ void v(b1f b1fVar) {
-        b1fVar.zzd |= 1;
-        b1fVar.zze = "8.0.0";
-    }
-
-    public static /* synthetic */ void w(b1f b1fVar, String str) {
-        b1fVar.zzd |= 2;
-        b1fVar.zzf = str;
-    }
-
-    public static q0f x() {
-        return (q0f) zzb.f();
-    }
-
-    @Override // the
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class b1f {
+    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, qw5 qw5Var) {
+        if (editorInfo != null) {
+            return Build.VERSION.SDK_INT >= 25 ? new ow5(inputConnection, qw5Var) : vx3.a(editorInfo).length == 0 ? inputConnection : new pw5(inputConnection, qw5Var);
         }
-        if (i2 == 2) {
-            return new lqe(zzb, "\u0004\n\u0000\u0001\u0001\n\n\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0002\u0003င\u0003\u0004ဂ\u0004\u0005ဈ\u0001\u0006ဂ\u0005\u0007ဇ\u0006\bင\u0007\tင\b\nဂ\t", new Object[]{"zzd", "zze", "zzg", "zzh", "zzi", "zzf", "zzj", "zzk", "zzl", "zzm", "zzn"});
-        }
-        if (i2 == 3) {
-            return new b1f();
-        }
-        if (i2 == 4) {
-            return new q0f(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        zad.f("editorInfo must be non-null");
+        return null;
     }
 }

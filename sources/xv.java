@@ -15,13 +15,13 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class xv extends ViewGroup implements ewb, ax {
-    public final gp5 a;
+public final class xv extends ViewGroup implements gwb, ax {
+    public final hp5 a;
     public final ay b;
     public yw c;
-    public nf9 d;
+    public of9 d;
     public int e;
     public int f;
     public int h;
@@ -32,9 +32,9 @@ public final class xv extends ViewGroup implements ewb, ax {
     public ux x;
     public CheckBoxBase y;
 
-    public xv(Activity activity, gp5 gp5Var, ay ayVar) {
+    public xv(Activity activity, hp5 hp5Var, ay ayVar) {
         super(activity);
-        this.a = gp5Var;
+        this.a = hp5Var;
         this.b = ayVar;
         setWillNotDraw(false);
     }
@@ -44,13 +44,13 @@ public final class xv extends ViewGroup implements ewb, ax {
         if ((uxVar != null ? uxVar.i : null) == null) {
             return 0;
         }
-        gp5 gp5Var = this.a;
+        hp5 hp5Var = this.a;
         ay ayVar = this.b;
         if (ayVar == null || !ayVar.H) {
-            gp5Var.getClass();
-            return ps9.x(20.0f, this.x.c.e, (bm.M(18.0f) + this.x.c.b) - ((int) Math.ceil(r0.d.getLineWidth(0))));
+            hp5Var.getClass();
+            return qs9.x(20.0f, this.x.c.e, (bm.M(18.0f) + this.x.c.b) - ((int) Math.ceil(r0.d.getLineWidth(0))));
         }
-        int h = ct8.h(gp5Var, 18.0f, getMeasuredWidth());
+        int h = dt8.h(hp5Var, 18.0f, getMeasuredWidth());
         vx vxVar = this.x.c;
         return (h - vxVar.b) - (bm.M(20.0f) * vxVar.e);
     }
@@ -66,9 +66,9 @@ public final class xv extends ViewGroup implements ewb, ax {
         if (ywVar != null) {
             min = Math.min(min, (ywVar.m() + ywVar.s) - M);
         }
-        nf9 nf9Var = this.d;
-        if (nf9Var != null) {
-            KeyEvent.Callback callback = nf9Var.a;
+        of9 of9Var = this.d;
+        if (of9Var != null) {
+            KeyEvent.Callback callback = of9Var.a;
             if ((callback instanceof ax) && (boundLeft = ((ax) callback).getBoundLeft()) != -1) {
                 min = Math.min(min, this.n + boundLeft);
             }
@@ -90,9 +90,9 @@ public final class xv extends ViewGroup implements ewb, ax {
         if (ywVar != null) {
             max = Math.max(max, ywVar.n() + ywVar.s + M);
         }
-        nf9 nf9Var = this.d;
-        if (nf9Var != null) {
-            KeyEvent.Callback callback = nf9Var.a;
+        of9 of9Var = this.d;
+        if (of9Var != null) {
+            KeyEvent.Callback callback = of9Var.a;
             if ((callback instanceof ax) && (boundRight = ((ax) callback).getBoundRight()) != -1) {
                 max = Math.max(max, this.n + boundRight);
             }
@@ -108,11 +108,11 @@ public final class xv extends ViewGroup implements ewb, ax {
         int lastLineBoundRight;
         yw ywVar = this.c;
         if (ywVar != null) {
-            return ct8.D(this.a, 18.0f, ywVar.o() + ywVar.s);
+            return dt8.D(this.a, 18.0f, ywVar.o() + ywVar.s);
         }
-        nf9 nf9Var = this.d;
-        if (nf9Var != null) {
-            KeyEvent.Callback callback = nf9Var.a;
+        of9 of9Var = this.d;
+        if (of9Var != null) {
+            KeyEvent.Callback callback = of9Var.a;
             if ((callback instanceof ax) && (lastLineBoundRight = ((ax) callback).getLastLineBoundRight()) != -1) {
                 return this.n + lastLineBoundRight;
             }
@@ -121,25 +121,25 @@ public final class xv extends ViewGroup implements ewb, ax {
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return ct8.a(this);
+        return dt8.a(this);
     }
 
-    @Override // android.view.View, mwb
+    @Override // android.view.View, owb
     public final void invalidate() {
         super.invalidate();
-        nf9 nf9Var = this.d;
-        if (nf9Var != null) {
-            nf9Var.a.invalidate();
+        of9 of9Var = this.d;
+        if (of9Var != null) {
+            of9Var.a.invalidate();
         }
     }
 
-    @Override // ewb
+    @Override // gwb
     public final void j(ArrayList arrayList) {
-        nf9 nf9Var = this.d;
-        if (nf9Var != null) {
-            KeyEvent.Callback callback = nf9Var.a;
-            if (callback instanceof ewb) {
-                ((ewb) callback).j(arrayList);
+        of9 of9Var = this.d;
+        if (of9Var != null) {
+            KeyEvent.Callback callback = of9Var.a;
+            if (callback instanceof gwb) {
+                ((gwb) callback).j(arrayList);
             }
         }
         yw ywVar = this.c;
@@ -171,17 +171,17 @@ public final class xv extends ViewGroup implements ewb, ax {
         if (this.x != null) {
             int measuredWidth = getMeasuredWidth();
             yw ywVar = this.x.i;
-            gp5 gp5Var = this.a;
+            hp5 hp5Var = this.a;
             if (ywVar != null) {
                 canvas.save();
                 ay ayVar = this.b;
                 if (ayVar == null || !ayVar.H) {
-                    gp5Var.getClass();
+                    hp5Var.getClass();
                     int M = bm.M(18.0f);
                     ux uxVar = this.x;
-                    canvas.translate(ps9.x(20.0f, this.x.c.e, (M + uxVar.c.b) - ((int) Math.ceil(uxVar.i.d.getLineWidth(0)))), this.f + this.h);
+                    canvas.translate(qs9.x(20.0f, this.x.c.e, (M + uxVar.c.b) - ((int) Math.ceil(uxVar.i.d.getLineWidth(0)))), this.f + this.h);
                 } else {
-                    int h = ct8.h(gp5Var, 18.0f, measuredWidth);
+                    int h = dt8.h(hp5Var, 18.0f, measuredWidth);
                     vx vxVar = this.x.c;
                     canvas.translate((h - vxVar.b) - (bm.M(20.0f) * vxVar.e), this.f + this.h);
                 }
@@ -196,7 +196,7 @@ public final class xv extends ViewGroup implements ewb, ax {
             if (this.c != null) {
                 canvas.save();
                 canvas.translate(this.e, this.f);
-                o.s(gp5Var, canvas, this, 0);
+                o.s(hp5Var, canvas, this, 0);
                 this.c.d(canvas, this);
                 canvas.restore();
             }
@@ -217,9 +217,9 @@ public final class xv extends ViewGroup implements ewb, ax {
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        nf9 nf9Var = this.d;
-        if (nf9Var != null) {
-            View view = nf9Var.a;
+        of9 of9Var = this.d;
+        if (of9Var != null) {
+            View view = of9Var.a;
             int i5 = this.n;
             view.layout(i5, this.r, view.getMeasuredWidth() + i5, this.d.a.getMeasuredHeight() + this.r);
         }
@@ -236,7 +236,7 @@ public final class xv extends ViewGroup implements ewb, ax {
     */
     public final void onMeasure(int i, int i2) {
         ux uxVar;
-        gp5 gp5Var;
+        hp5 hp5Var;
         int i3;
         int M;
         int M2;
@@ -245,8 +245,8 @@ public final class xv extends ViewGroup implements ewb, ax {
         yv yvVar;
         yw ywVar2;
         yw ywVar3;
-        nf9 nf9Var;
-        fwb fwbVar;
+        of9 of9Var;
+        hwb hwbVar;
         int size;
         int size2 = View.MeasureSpec.getSize(i);
         ux uxVar2 = this.x;
@@ -258,10 +258,10 @@ public final class xv extends ViewGroup implements ewb, ax {
             this.h = 0;
             vx vxVar = this.x.c;
             int i7 = vxVar.c;
-            gp5 gp5Var2 = this.a;
-            if (i7 != size2 || vxVar.d != goa.V0) {
+            hp5 hp5Var2 = this.a;
+            if (i7 != size2 || vxVar.d != hoa.V0) {
                 vxVar.c = size2;
-                vxVar.d = goa.V0;
+                vxVar.d = hoa.V0;
                 vxVar.b = 0;
                 int size3 = vxVar.a.size();
                 int i8 = 0;
@@ -273,9 +273,9 @@ public final class xv extends ViewGroup implements ewb, ax {
                     ux uxVar3 = (ux) uxVar.c.a.get(i8);
                     String str = uxVar3.f;
                     if (str != null) {
-                        gp5 gp5Var3 = gp5Var2;
-                        yw m = o.m(gp5Var3, this, str, null, ct8.h(gp5Var2, 54.0f, size2), this.f, this.x, this.b);
-                        gp5Var2 = gp5Var3;
+                        hp5 hp5Var3 = hp5Var2;
+                        yw m = o.m(hp5Var3, this, str, null, dt8.h(hp5Var2, 54.0f, size2), this.f, this.x, this.b);
+                        hp5Var2 = hp5Var3;
                         uxVar3.i = m;
                         vx vxVar2 = this.x.c;
                         vxVar2.b = Math.max(vxVar2.b, (int) Math.ceil(m.d.getLineWidth(0)));
@@ -287,10 +287,10 @@ public final class xv extends ViewGroup implements ewb, ax {
             }
             if (this.x.a) {
                 if (this.y == null) {
-                    gp5Var2.getClass();
+                    hp5Var2.getClass();
                     CheckBoxBase checkBoxBase = new CheckBoxBase(20, null, this);
                     this.y = checkBoxBase;
-                    checkBoxBase.h(cyb.Ql, cyb.t5, cyb.e7);
+                    checkBoxBase.h(eyb.Ql, eyb.t5, eyb.e7);
                     this.y.d(10);
                     this.y.k(true);
                     this.y.i(bm.M(5.0f));
@@ -301,27 +301,27 @@ public final class xv extends ViewGroup implements ewb, ax {
             }
             ay ayVar = this.b;
             if (ayVar == null || !ayVar.H) {
-                gp5Var2.getClass();
+                hp5Var2.getClass();
                 int M3 = bm.M((this.y == null ? 0 : 26) + 24);
                 vx vxVar4 = this.x.c;
-                this.e = ps9.x(20.0f, vxVar4.e, M3 + vxVar4.b);
+                this.e = qs9.x(20.0f, vxVar4.e, M3 + vxVar4.b);
             } else {
-                gp5Var2.getClass();
+                hp5Var2.getClass();
                 this.e = bm.M(18 + (this.y == null ? 0 : 26));
             }
             this.w = false;
-            int h = ct8.h(gp5Var2, 18.0f, size2) - this.e;
+            int h = dt8.h(hp5Var2, 18.0f, size2) - this.e;
             if (ayVar != null && ayVar.H) {
                 int M4 = bm.M(6.0f);
                 vx vxVar5 = this.x.c;
                 h -= (bm.M(20.0f) * vxVar5.e) + (M4 + vxVar5.b);
             }
             ux uxVar4 = this.x;
-            gp5 gp5Var4 = gp5Var2;
+            hp5 hp5Var4 = hp5Var2;
             TL_iv.RichText richText = uxVar4.e;
             if (richText != null) {
-                gp5Var = gp5Var4;
-                yw n = o.n(this.a, this, null, richText, h, 0, uxVar4, (ayVar == null || !ayVar.H) ? Layout.Alignment.ALIGN_NORMAL : kab.a(), 0, this.b);
+                hp5Var = hp5Var4;
+                yw n = o.n(this.a, this, null, richText, h, 0, uxVar4, (ayVar == null || !ayVar.H) ? Layout.Alignment.ALIGN_NORMAL : lab.a(), 0, this.b);
                 this.c = n;
                 if (n != null && n.d.getLineCount() > 0) {
                     yw ywVar4 = this.x.i;
@@ -343,18 +343,18 @@ public final class xv extends ViewGroup implements ewb, ax {
                             ywVar3.y = ywVar5.d.getText();
                         }
                     }
-                    nf9Var = this.d;
-                    if (nf9Var != null && (nf9Var.a instanceof ewb) && (fwbVar = ((o) gp5Var).Q0) != null) {
-                        ArrayList arrayList = fwbVar.A0;
+                    of9Var = this.d;
+                    if (of9Var != null && (of9Var.a instanceof gwb) && (hwbVar = ((o) hp5Var).Q0) != null) {
+                        ArrayList arrayList = hwbVar.A0;
                         arrayList.clear();
-                        ((ewb) this.d.a).j(arrayList);
+                        ((gwb) this.d.a).j(arrayList);
                         size = arrayList.size();
                         while (i6 < size) {
                             Object obj = arrayList.get(i6);
                             i6++;
-                            pwb pwbVar = (pwb) obj;
-                            if (pwbVar instanceof yw) {
-                                yw ywVar6 = (yw) pwbVar;
+                            rwb rwbVar = (rwb) obj;
+                            if (rwbVar instanceof yw) {
+                                yw ywVar6 = (yw) rwbVar;
                                 ywVar6.s += this.n;
                                 ywVar6.w += this.r;
                             }
@@ -370,26 +370,26 @@ public final class xv extends ViewGroup implements ewb, ax {
                 ywVar3 = this.c;
                 if (ywVar3 != null) {
                 }
-                nf9Var = this.d;
-                if (nf9Var != null) {
-                    ArrayList arrayList2 = fwbVar.A0;
+                of9Var = this.d;
+                if (of9Var != null) {
+                    ArrayList arrayList2 = hwbVar.A0;
                     arrayList2.clear();
-                    ((ewb) this.d.a).j(arrayList2);
+                    ((gwb) this.d.a).j(arrayList2);
                     size = arrayList2.size();
                     while (i6 < size) {
                     }
                 }
             } else {
-                gp5Var = gp5Var4;
+                hp5Var = hp5Var4;
                 TL_iv.PageBlock pageBlock = uxVar4.d;
                 if (pageBlock != null) {
                     int i9 = this.e;
                     this.n = i9;
                     int i10 = this.f;
                     this.r = i10;
-                    nf9 nf9Var2 = this.d;
-                    if (nf9Var2 != null) {
-                        View view = nf9Var2.a;
+                    of9 of9Var2 = this.d;
+                    if (of9Var2 != null) {
+                        View view = of9Var2.a;
                         if (view instanceof yv) {
                             this.r = i10 - bm.M(8.0f);
                             if (ayVar == null || !ayVar.H) {
@@ -451,8 +451,8 @@ public final class xv extends ViewGroup implements ewb, ax {
                     ywVar3 = this.c;
                     if (ywVar3 != null) {
                     }
-                    nf9Var = this.d;
-                    if (nf9Var != null) {
+                    of9Var = this.d;
+                    if (of9Var != null) {
                     }
                 }
                 M = 0;
@@ -464,8 +464,8 @@ public final class xv extends ViewGroup implements ewb, ax {
                 ywVar3 = this.c;
                 if (ywVar3 != null) {
                 }
-                nf9Var = this.d;
-                if (nf9Var != null) {
+                of9Var = this.d;
+                if (of9Var != null) {
                 }
             }
         }
@@ -485,17 +485,17 @@ public final class xv extends ViewGroup implements ewb, ax {
         ay ayVar = this.b;
         if (uxVar2 != uxVar) {
             this.x = uxVar;
-            nf9 nf9Var = this.d;
-            if (nf9Var != null) {
-                removeView(nf9Var.a);
+            of9 of9Var = this.d;
+            if (of9Var != null) {
+                removeView(of9Var.a);
                 this.d = null;
             }
             TL_iv.PageBlock pageBlock = this.x.d;
             if (pageBlock != null && ayVar != null) {
                 int I = ay.I(pageBlock);
                 this.s = I;
-                eh9 x = ayVar.x(this, I);
-                this.d = (nf9) x;
+                fh9 x = ayVar.x(this, I);
+                this.d = (of9) x;
                 addView(x.a);
             }
         }

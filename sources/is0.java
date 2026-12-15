@@ -4,9 +4,9 @@ import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class is0 extends og9 {
+public final class is0 extends pg9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ps0 b;
 
@@ -15,27 +15,27 @@ public final class is0 extends og9 {
         this.b = ps0Var;
     }
 
-    @Override // og9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, bh9 bh9Var) {
+    @Override // pg9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, ch9 ch9Var) {
         byte b = this.a;
         ps0 ps0Var = this.b;
         switch (b) {
             case 0:
-                if (!(view instanceof tsa)) {
+                if (!(view instanceof usa)) {
                     rect.left = 0;
                     rect.top = 0;
                     rect.bottom = 0;
                     rect.right = 0;
                     break;
                 } else {
-                    tsa tsaVar = (tsa) view;
+                    usa usaVar = (usa) view;
                     ps0Var.f.getClass();
-                    int T = RecyclerView.T(tsaVar);
+                    int T = RecyclerView.T(usaVar);
                     int i = ps0Var.h.J;
-                    tsaVar.b0 = T < i;
+                    usaVar.b0 = T < i;
                     int i2 = T % i;
-                    tsaVar.W = i2 == 0;
-                    tsaVar.a0 = i2 == i - 1;
+                    usaVar.W = i2 == 0;
+                    usaVar.a0 = i2 == i - 1;
                     rect.left = 0;
                     rect.top = 0;
                     rect.bottom = 0;
@@ -43,21 +43,21 @@ public final class is0 extends og9 {
                     break;
                 }
             default:
-                if (!(view instanceof tsa)) {
+                if (!(view instanceof usa)) {
                     rect.left = 0;
                     rect.top = 0;
                     rect.bottom = 0;
                     rect.right = 0;
                     break;
                 } else {
-                    tsa tsaVar2 = (tsa) view;
+                    usa usaVar2 = (usa) view;
                     ps0Var.r.getClass();
-                    int T2 = RecyclerView.T(tsaVar2);
+                    int T2 = RecyclerView.T(usaVar2);
                     int i3 = ps0Var.s.J;
-                    tsaVar2.b0 = T2 < i3;
+                    usaVar2.b0 = T2 < i3;
                     int i4 = T2 % i3;
-                    tsaVar2.W = i4 == 0;
-                    tsaVar2.a0 = i4 == i3 - 1;
+                    usaVar2.W = i4 == 0;
+                    usaVar2.a0 = i4 == i3 - 1;
                     rect.left = 0;
                     rect.top = 0;
                     rect.bottom = 0;

@@ -2,35 +2,34 @@
 
 import java.util.concurrent.Executor;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class nr3 implements Executor {
-    public static final nr3 a;
-    public static final /* synthetic */ nr3[] b;
+    public static final nr3 b = new nr3(0);
+    public static final /* synthetic */ nr3 c = new nr3(1);
+    public static final /* synthetic */ nr3 d = new nr3(2);
+    public static final /* synthetic */ nr3 e = new nr3(3);
+    public final /* synthetic */ byte a;
 
-    static {
-        nr3 nr3Var = new nr3("INSTANCE", 0);
-        a = nr3Var;
-        b = new nr3[]{nr3Var};
-    }
-
-    public static nr3 valueOf(String str) {
-        return (nr3) Enum.valueOf(nr3.class, str);
-    }
-
-    public static nr3[] values() {
-        return (nr3[]) b.clone();
+    public /* synthetic */ nr3(byte b2) {
+        this.a = b2;
     }
 
     @Override // java.util.concurrent.Executor
     public final void execute(Runnable runnable) {
-        runnable.run();
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "DirectExecutor";
+        switch (this.a) {
+            case 0:
+                runnable.run();
+                break;
+            case 1:
+                runnable.run();
+                break;
+            case 2:
+                runnable.run();
+                break;
+            default:
+                runnable.run();
+                break;
+        }
     }
 }

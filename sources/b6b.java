@@ -1,43 +1,40 @@
 // default package
 
-import android.content.DialogInterface;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b6b implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class b6b implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qmc b;
-    public final /* synthetic */ boolean[] c;
+    public final /* synthetic */ e7b b;
+    public final /* synthetic */ TLRPC.TL_payments_paymentResult c;
 
-    public /* synthetic */ b6b(byte b, qmc qmcVar, boolean[] zArr) {
+    public /* synthetic */ b6b(e7b e7bVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
         this.a = b;
-        this.b = qmcVar;
-        this.c = zArr;
+        this.b = e7bVar;
+        this.c = tL_payments_paymentResult;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        boolean[] zArr = this.c;
-        qmc qmcVar = this.b;
+        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
+        e7b e7bVar = this.b;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    qmcVar.a(0L, Boolean.FALSE);
-                    break;
-                }
+                mj7.s1(e7bVar.a).Z3(tL_payments_paymentResult.updates, false);
                 break;
             case 1:
-                if (!zArr[0]) {
-                    qmcVar.a(Boolean.FALSE, null);
-                    break;
-                }
+                mj7.s1(e7bVar.a).Z3(tL_payments_paymentResult.updates, false);
+                break;
+            case 2:
+                mj7.s1(e7bVar.a).Z3(tL_payments_paymentResult.updates, false);
+                break;
+            case 3:
+                mj7.s1(e7bVar.a).Z3(tL_payments_paymentResult.updates, false);
                 break;
             default:
-                if (!zArr[0]) {
-                    qmcVar.a(Boolean.FALSE, null);
-                    break;
-                }
+                mj7.s1(e7bVar.a).Z3(tL_payments_paymentResult.updates, false);
                 break;
         }
     }

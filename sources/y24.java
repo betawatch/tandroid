@@ -1,34 +1,43 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class y24 extends yp {
-    public final /* synthetic */ o54 c;
+public final class y24 extends bc5 {
+    public final /* synthetic */ p54 Q;
 
-    public y24(o54 o54Var) {
-        this.c = o54Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y24(p54 p54Var) {
+        super(5);
+        this.Q = p54Var;
     }
 
-    @Override // yp
-    public final int i(int i) {
-        o54 o54Var = this.c;
-        j54 j54Var = o54Var.A0;
-        ig9 adapter = o54Var.E0.getAdapter();
-        g54 g54Var = o54Var.z0;
-        if (adapter != g54Var) {
-            if (i == j54Var.y || !(j54Var.r.get(i) == null || (j54Var.r.get(i) instanceof TLRPC.Document))) {
-                return g54Var.d;
-            }
-            return 1;
+    @Override // bc5, ob6, qg9
+    public final int n0(int i, yj2 yj2Var, ch9 ch9Var) {
+        int n0 = super.n0(i, yj2Var, ch9Var);
+        p54 p54Var = this.Q;
+        if (n0 != 0 && p54Var.E0.getScrollState() == 1) {
+            p54Var.Y1 = false;
+            p54Var.Z();
         }
-        if (i == 0) {
-            return g54Var.d;
+        if (p54Var.U0 == null) {
+            i34 i34Var = new i34(p54Var, p54Var.d1, p54Var.u1.a(), p54Var.u1.f(), (byte) 0);
+            p54Var.U0 = i34Var;
+            i34Var.a();
         }
-        if (i == g54Var.s || !(g54Var.h.get(i) == null || (g54Var.h.get(i) instanceof TLRPC.Document))) {
-            return g54Var.d;
+        p54Var.U0.b();
+        return n0;
+    }
+
+    @Override // qg9
+    public final void u0(RecyclerView recyclerView, ch9 ch9Var, int i) {
+        try {
+            qb6 qb6Var = new qb6(recyclerView.getContext(), 2);
+            qb6Var.a = i;
+            v0(qb6Var);
+        } catch (Exception e) {
+            cg4.g(e, true);
         }
-        return 1;
     }
 }

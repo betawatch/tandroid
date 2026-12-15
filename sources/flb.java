@@ -1,15 +1,22 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class flb extends g63 {
-    public final /* synthetic */ ulb F;
+public final class flb implements oo4 {
+    public final /* synthetic */ xlb a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public flb(ulb ulbVar, Context context, jlb jlbVar) {
-        super(context, jlbVar);
-        this.F = ulbVar;
+    public flb(xlb xlbVar) {
+        this.a = xlbVar;
+    }
+
+    @Override // oo4
+    public final void setInvert(float f) {
+        xlb xlbVar = this.a;
+        bm.m3(xlbVar.n, f > 0.5f);
+        bm.p3(xlbVar.n, f > 0.5f);
+    }
+
+    @Override // oo4
+    public final void invalidate() {
     }
 }

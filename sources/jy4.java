@@ -1,54 +1,84 @@
 // default package
 
-import java.util.Arrays;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class jy4 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final kx4 d;
-    public kx4[] e;
-    public int f;
-    public int g = -1;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final class jy4 extends vy0 {
+    public final iy4 h1;
+    public ValueAnimator i1;
+    public nza j1;
+    public Boolean k1;
+    public zmc l1;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public jy4(int i, int i2, String str, kx4 kx4Var, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = kx4Var;
-        this.e = new kx4[Math.max(1, i3)];
+    public jy4(Context context, ayb aybVar, String str, float f) {
+        super(1, aybVar, context, false);
+        H(-14737633);
+        iy4 iy4Var = new iy4(glc.t0, context, new s83(), f, str);
+        this.h1 = iy4Var;
+        iy4Var.H.setVisibility(8);
+        iy4Var.setMultipleOnClick(false);
+        iy4Var.setOnBackClickListener(new gy4(this, (byte) 0));
+        iy4Var.setOnSelectListener(new hy4((Object) this, (byte) 0));
+        nwa nwaVar = new nwa(context, null);
+        this.b = nwaVar;
+        int i = this.s0;
+        nwaVar.setPadding(i, 0, i, 0);
+        this.b.addView(iy4Var);
     }
 
-    public final void a(kx4 kx4Var) {
-        if (kx4Var.c && this.g < 0) {
-            this.g = this.f;
-        }
-        int i = this.f;
-        kx4[] kx4VarArr = this.e;
-        if (i == kx4VarArr.length) {
-            kx4VarArr = (kx4[]) Arrays.copyOf(kx4VarArr, i << 1);
-            this.e = kx4VarArr;
-        }
-        int i2 = this.f;
-        this.f = i2 + 1;
-        kx4VarArr[i2] = kx4Var;
+    @Override // vy0
+    public final boolean A() {
+        return !this.h1.x;
     }
 
-    public final hx4 b(boolean z) {
-        kx4[] kx4VarArr;
-        int i;
-        int i2;
-        if (!z || (i = this.g) <= 0 || i >= (i2 = this.f)) {
-            int i3 = this.f;
-            kx4[] kx4VarArr2 = this.e;
-            kx4VarArr = i3 == kx4VarArr2.length ? kx4VarArr2 : (kx4[]) Arrays.copyOf(kx4VarArr2, i3);
-        } else {
-            kx4[] kx4VarArr3 = this.e;
-            kx4VarArr = ly4.e(kx4VarArr3, i, kx4VarArr3, i, i2);
+    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        y0(false, new gy4(this, (byte) 1));
+        super.dismiss();
+    }
+
+    @Override // vy0, android.app.Dialog, android.view.Window.Callback
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.h1.h()) {
+            return super.dispatchTouchEvent(motionEvent);
         }
-        return new hx4(this.a, this.b, this.c, this.d, kx4VarArr);
+        dismiss();
+        return true;
+    }
+
+    @Override // vy0, android.app.Dialog
+    public final void show() {
+        super.show();
+        y0(true, null);
+    }
+
+    public final void y0(boolean z, gy4 gy4Var) {
+        iy4 iy4Var = this.h1;
+        float translationY = iy4Var.getTranslationY();
+        float height = z ? 0.0f : (this.b.getHeight() - iy4Var.h()) + (bm.n * 2.5f);
+        this.k1 = Boolean.valueOf(z);
+        if (z) {
+            nza nzaVar = new nza(iy4Var, nza.p, height);
+            this.j1 = nzaVar;
+            nzaVar.m.a(0.75f);
+            this.j1.m.b(350.0f);
+            this.j1.a(new el(this, height, gy4Var));
+            this.j1.h();
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(translationY, height);
+        this.i1 = ofFloat;
+        ofFloat.addUpdateListener(new nd4((Object) this, (byte) 10));
+        this.i1.addListener(new v5(this, gy4Var, (byte) 27));
+        this.i1.setDuration(450L);
+        this.i1.setInterpolator(f73.h);
+        this.i1.start();
+    }
+
+    public final /* synthetic */ void z0() {
+        super.dismiss();
     }
 }

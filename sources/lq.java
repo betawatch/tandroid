@@ -10,22 +10,22 @@ import android.net.Uri;
 import android.util.AttributeSet;
 import android.widget.ImageView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public class lq extends ImageView {
-    public final qy4 a;
+    public final ry4 a;
     public final kq b;
     public boolean c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public lq(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        g3c.a(context);
+        i3c.a(context);
         this.c = false;
-        j1c.a(getContext(), this);
-        qy4 qy4Var = new qy4(this);
-        this.a = qy4Var;
-        qy4Var.h(attributeSet, i);
+        l1c.a(getContext(), this);
+        ry4 ry4Var = new ry4(this);
+        this.a = ry4Var;
+        ry4Var.h(attributeSet, i);
         kq kqVar = new kq(this);
         this.b = kqVar;
         kqVar.t(attributeSet, i);
@@ -34,9 +34,9 @@ public class lq extends ImageView {
     @Override // android.widget.ImageView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        qy4 qy4Var = this.a;
-        if (qy4Var != null) {
-            qy4Var.b();
+        ry4 ry4Var = this.a;
+        if (ry4Var != null) {
+            ry4Var.b();
         }
         kq kqVar = this.b;
         if (kqVar != null) {
@@ -45,37 +45,37 @@ public class lq extends ImageView {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        qy4 qy4Var = this.a;
-        if (qy4Var != null) {
-            return qy4Var.f();
+        ry4 ry4Var = this.a;
+        if (ry4Var != null) {
+            return ry4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        qy4 qy4Var = this.a;
-        if (qy4Var != null) {
-            return qy4Var.g();
+        ry4 ry4Var = this.a;
+        if (ry4Var != null) {
+            return ry4Var.g();
         }
         return null;
     }
 
     public ColorStateList getSupportImageTintList() {
-        c64 c64Var;
+        d64 d64Var;
         kq kqVar = this.b;
-        if (kqVar == null || (c64Var = (c64) kqVar.d) == null) {
+        if (kqVar == null || (d64Var = (d64) kqVar.d) == null) {
             return null;
         }
-        return (ColorStateList) c64Var.c;
+        return (ColorStateList) d64Var.c;
     }
 
     public PorterDuff.Mode getSupportImageTintMode() {
-        c64 c64Var;
+        d64 d64Var;
         kq kqVar = this.b;
-        if (kqVar == null || (c64Var = (c64) kqVar.d) == null) {
+        if (kqVar == null || (d64Var = (d64) kqVar.d) == null) {
             return null;
         }
-        return (PorterDuff.Mode) c64Var.d;
+        return (PorterDuff.Mode) d64Var.d;
     }
 
     @Override // android.widget.ImageView, android.view.View
@@ -86,18 +86,18 @@ public class lq extends ImageView {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        qy4 qy4Var = this.a;
-        if (qy4Var != null) {
-            qy4Var.i();
+        ry4 ry4Var = this.a;
+        if (ry4Var != null) {
+            ry4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        qy4 qy4Var = this.a;
-        if (qy4Var != null) {
-            qy4Var.j(i);
+        ry4 ry4Var = this.a;
+        if (ry4Var != null) {
+            ry4Var.j(i);
         }
     }
 
@@ -141,9 +141,9 @@ public class lq extends ImageView {
         if (kqVar != null) {
             ImageView imageView = (ImageView) kqVar.c;
             if (i != 0) {
-                Drawable a = e2e.a(imageView.getContext(), i);
+                Drawable a = g2e.a(imageView.getContext(), i);
                 if (a != null) {
-                    bu3.a(a);
+                    cu3.a(a);
                 }
                 imageView.setImageDrawable(a);
             } else {
@@ -163,29 +163,29 @@ public class lq extends ImageView {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        qy4 qy4Var = this.a;
-        if (qy4Var != null) {
-            qy4Var.p(colorStateList);
+        ry4 ry4Var = this.a;
+        if (ry4Var != null) {
+            ry4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        qy4 qy4Var = this.a;
-        if (qy4Var != null) {
-            qy4Var.q(mode);
+        ry4 ry4Var = this.a;
+        if (ry4Var != null) {
+            ry4Var.q(mode);
         }
     }
 
     public void setSupportImageTintList(ColorStateList colorStateList) {
         kq kqVar = this.b;
         if (kqVar != null) {
-            c64 c64Var = (c64) kqVar.d;
-            if (c64Var == null) {
-                c64Var = new c64();
-                kqVar.d = c64Var;
+            d64 d64Var = (d64) kqVar.d;
+            if (d64Var == null) {
+                d64Var = new d64();
+                kqVar.d = d64Var;
             }
-            c64Var.c = colorStateList;
-            c64Var.b = true;
+            d64Var.c = colorStateList;
+            d64Var.b = true;
             kqVar.c();
         }
     }
@@ -193,13 +193,13 @@ public class lq extends ImageView {
     public void setSupportImageTintMode(PorterDuff.Mode mode) {
         kq kqVar = this.b;
         if (kqVar != null) {
-            c64 c64Var = (c64) kqVar.d;
-            if (c64Var == null) {
-                c64Var = new c64();
-                kqVar.d = c64Var;
+            d64 d64Var = (d64) kqVar.d;
+            if (d64Var == null) {
+                d64Var = new d64();
+                kqVar.d = d64Var;
             }
-            c64Var.d = mode;
-            c64Var.a = true;
+            d64Var.d = mode;
+            d64Var.a = true;
             kqVar.c();
         }
     }

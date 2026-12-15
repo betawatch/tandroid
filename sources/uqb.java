@@ -1,43 +1,49 @@
 // default package
 
-import java.io.Serializable;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class uqb implements w86, Serializable {
-    public qv4 a;
-    public volatile Object b;
-    public final Object c;
+public final class uqb extends h2 {
+    public static final /* synthetic */ yl4 f;
+    public static final /* synthetic */ yl4 h;
+    public long[] e;
 
-    public uqb(qv4 qv4Var) {
-        qv4Var.getClass();
-        this.a = qv4Var;
-        this.b = zl5.d;
-        this.c = this;
+    static {
+        sb4 sb4Var = new sb4(uqb.class, "SyncSampleBox.java");
+        sb4Var.e(sb4Var.d("getSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "[J"));
+        f = sb4Var.e(sb4Var.d("toString", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "java.lang.String"));
+        h = sb4Var.e(sb4Var.d("setSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "[J", "sampleNumber", "void"));
     }
 
-    @Override // w86
-    public final Object getValue() {
-        Object obj;
-        Object obj2 = this.b;
-        zl5 zl5Var = zl5.d;
-        if (obj2 != zl5Var) {
-            return obj2;
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = p6e.a(i1f.g(byteBuffer));
+        this.e = new long[a];
+        for (int i = 0; i < a; i++) {
+            this.e[i] = i1f.g(byteBuffer);
         }
-        synchronized (this.c) {
-            obj = this.b;
-            if (obj == zl5Var) {
-                qv4 qv4Var = this.a;
-                qv4Var.getClass();
-                obj = qv4Var.invoke();
-                this.b = obj;
-                this.a = null;
-            }
+    }
+
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.length);
+        for (long j : this.e) {
+            byteBuffer.putInt((int) j);
         }
-        return obj;
+    }
+
+    @Override // z1
+    public final long getContentSize() {
+        return (this.e.length << 2) + 8;
     }
 
     public final String toString() {
-        return this.b != zl5.d ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
+        aia b = sb4.b(f, this, this);
+        cl9.a().getClass();
+        cl9.b(b);
+        return qs9.k(new StringBuilder("SyncSampleBox[entryCount="), this.e.length, "]");
     }
 }

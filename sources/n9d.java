@@ -1,18 +1,61 @@
 // default package
 
-import org.telegram.tgnet.RequestTimeDelegate;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class n9d {
-    public final ff1 a;
-    public final o69 b;
-    public final RequestTimeDelegate c;
-    public int d;
+public final /* synthetic */ class n9d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q9d b;
+    public final /* synthetic */ p9d c;
 
-    public n9d(ff1 ff1Var, o69 o69Var, RequestTimeDelegate requestTimeDelegate) {
-        this.a = ff1Var;
-        this.b = o69Var;
-        this.c = requestTimeDelegate;
+    public /* synthetic */ n9d(q9d q9dVar, p9d p9dVar, byte b) {
+        this.a = b;
+        this.b = q9dVar;
+        this.c = p9dVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        p9d p9dVar = this.c;
+        q9d q9dVar = this.b;
+        switch (b) {
+            case 0:
+                if (((p9d) q9dVar.b) == p9dVar) {
+                    q9dVar.c = null;
+                    q9dVar.f(p9dVar);
+                    break;
+                }
+                break;
+            case 1:
+                if (((p9d) q9dVar.b) == p9dVar) {
+                    n9d n9dVar = (n9d) q9dVar.c;
+                    if (n9dVar != null) {
+                        bm.r(n9dVar);
+                        q9dVar.c = null;
+                    }
+                    int i = p9dVar.d;
+                    if (i != 0) {
+                        n9d n9dVar2 = new n9d(q9dVar, p9dVar, (byte) 2);
+                        q9dVar.d = n9dVar2;
+                        bm.g3(n9dVar2, 20000L);
+                        ff1 ff1Var = p9dVar.a;
+                        ((ConnectionsManager) ff1Var.b).checkWebProxyInternal(p9dVar.b, i, new o9d(q9dVar, p9dVar));
+                        break;
+                    } else {
+                        q9dVar.f(p9dVar);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (((p9d) q9dVar.b) == p9dVar) {
+                    q9dVar.d = null;
+                    q9dVar.f(p9dVar);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,56 +1,27 @@
 // default package
 
-import java.io.File;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class pu7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qu7 b;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class pu7 {
+    public final ArrayList a;
+    public final String[] b;
+    public final HashSet c = new HashSet();
+    public int d;
+    public boolean e;
 
-    public /* synthetic */ pu7(qu7 qu7Var, byte b) {
-        this.a = b;
-        this.b = qu7Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qu7 qu7Var = this.b;
-        switch (b) {
-            case 0:
-                qu7Var.f = null;
-                Utilities.e.b(new fl7(qu7Var, new ArrayList(qu7Var.b.entrySet()), (byte) 18));
-                break;
-            default:
-                LinkedHashMap linkedHashMap = new LinkedHashMap();
-                try {
-                    File a = qu7Var.a();
-                    if (a.exists()) {
-                        SerializedData serializedData = new SerializedData(a);
-                        int readInt32 = serializedData.readInt32(false) == 1 ? serializedData.readInt32(false) : 0;
-                        for (int i = 0; i < readInt32; i++) {
-                            String readString = serializedData.readString(false);
-                            ru7 ru7Var = new ru7();
-                            ru7Var.a = serializedData.readString(false);
-                            TLRPC.TL_textWithEntities TLdeserialize = TLRPC.TL_textWithEntities.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-                            ru7Var.b = TLdeserialize;
-                            if (readString != null && TLdeserialize != null) {
-                                linkedHashMap.put(readString, ru7Var);
-                            }
-                        }
-                        serializedData.cleanup();
-                    }
-                } catch (Exception e) {
-                    bg4.g(e, true);
-                }
-                bm.f3(new fl7(qu7Var, linkedHashMap, (byte) 19));
-                break;
+    public pu7(String str, ArrayList arrayList) {
+        this.a = arrayList;
+        this.b = new String[arrayList.size()];
+        for (int i = 0; i < arrayList.size(); i++) {
+            HashSet hashSet = this.c;
+            String[] strArr = this.b;
+            String a = tu7.a((TLRPC.Message) arrayList.get(i), str);
+            strArr[i] = a;
+            hashSet.add(a);
         }
     }
 }

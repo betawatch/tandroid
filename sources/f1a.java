@@ -1,13 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class f1a {
-    public static final iw4 a;
+public final /* synthetic */ class f1a extends tw4 implements jw4 {
+    public static final f1a a = new f1a(3, lq4.class, "emit", "emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
 
-    static {
-        e1a e1aVar = e1a.a;
-        vhc.a(3, e1aVar);
-        a = e1aVar;
+    @Override // jw4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        return ((lq4) obj).c(obj2, (qz2) obj3);
     }
 }

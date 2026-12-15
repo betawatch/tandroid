@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class l80 implements Runnable {
     public final /* synthetic */ byte a;
@@ -25,9 +25,9 @@ public final /* synthetic */ class l80 implements Runnable {
     public final /* synthetic */ int e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ l80(int i, int i2, long j, zl7 zl7Var, ArrayList arrayList) {
+    public /* synthetic */ l80(int i, int i2, long j, am7 am7Var, ArrayList arrayList) {
         this.a = (byte) 5;
-        this.b = zl7Var;
+        this.b = am7Var;
         this.d = j;
         this.f = arrayList;
         this.c = i;
@@ -55,7 +55,7 @@ public final /* synthetic */ class l80 implements Runnable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        lp3 o0;
+        lp3 p0;
         String nativeSessionPush;
         SQLiteCursor sQLiteCursor;
         SQLitePreparedStatement executeFast;
@@ -76,136 +76,136 @@ public final /* synthetic */ class l80 implements Runnable {
         switch (b) {
             case 0:
                 int i5 = AutoMessageHeardReceiver.a;
-                lj7.s1(((k5) obj2).a).j4((TLRPC.User) obj, true, false);
-                lj7 s1 = lj7.s1(i4);
+                mj7.s1(((k5) obj2).a).j4((TLRPC.User) obj, true, false);
+                mj7 s1 = mj7.s1(i4);
                 long j2 = this.d;
                 int i6 = this.e;
                 s1.r3(j2, i6, i6, 0, false, 0L, 0, true, 0);
-                lj7.s1(i4).B3(j2, 0L);
+                mj7.s1(i4).B3(j2, 0L);
                 return;
             case 1:
                 int i7 = AutoMessageHeardReceiver.a;
-                lj7.s1(((k5) obj2).a).b4((TLRPC.Chat) obj, true);
-                lj7 s12 = lj7.s1(i4);
+                mj7.s1(((k5) obj2).a).b4((TLRPC.Chat) obj, true);
+                mj7 s12 = mj7.s1(i4);
                 long j3 = this.d;
                 int i8 = this.e;
                 s12.r3(j3, i8, i8, 0, false, 0L, 0, true, 0);
-                lj7.s1(i4).B3(j3, 0L);
+                mj7.s1(i4).B3(j3, 0L);
                 return;
             case 2:
-                jf6 jf6Var = (jf6) obj2;
+                kf6 kf6Var = (kf6) obj2;
                 float[] fArr = (float[]) obj;
-                ByteArrayOutputStream byteArrayOutputStream = jf6Var.q;
+                ByteArrayOutputStream byteArrayOutputStream = kf6Var.q;
                 boolean z = false;
-                jf6Var.u = false;
-                if (i4 != jf6Var.r || jf6Var.d == null || fArr == null) {
+                kf6Var.u = false;
+                if (i4 != kf6Var.r || kf6Var.d == null || fArr == null) {
                     return;
                 }
                 int i9 = 0;
                 while (true) {
-                    int[] iArr = DictationLid.j;
+                    int[] iArr = DictationLid.m;
                     if (i9 >= iArr.length) {
                         i9 = -1;
                     } else if (iArr[i9] <= i3) {
                         i9++;
                     }
                 }
-                jf6Var.s = i9;
+                kf6Var.s = i9;
                 if (i9 < 0) {
-                    jf6Var.p.reset();
+                    kf6Var.p.reset();
                     byteArrayOutputStream.reset();
                 }
-                jq3 l = DictationLid.l(DictationLid.h(i3), fArr);
-                lp3 lp3Var = (lp3) jf6Var.d.d;
+                kq3 n = DictationLid.n(DictationLid.i(i3), fArr);
+                lp3 lp3Var = (lp3) kf6Var.d.d;
                 StringBuilder sb = new StringBuilder("Dictation: live captions ");
-                int i10 = jf6Var.a;
+                int i10 = kf6Var.a;
                 zu2.v(sb, i10, ": tinylid ", i3, " ms speech in ");
                 sb.append(j);
                 sb.append(" ms: ");
-                sb.append(l);
+                sb.append(n);
                 sb.append(" (");
                 sb.append(lp3Var);
                 sb.append(")");
-                bg4.b(sb.toString());
-                if (l != null) {
-                    String str = l.a;
-                    if (!l.c || (o0 = DictationAsr.o0(str, lp3Var, false)) == null) {
+                cg4.b(sb.toString());
+                if (n != null) {
+                    String str = n.a;
+                    if (!n.c || (p0 = DictationAsr.p0(str, lp3Var, false)) == null) {
                         return;
                     }
-                    jp3 jp3Var = (jp3) o0.b;
-                    int max = Math.max(0, i3 - jf6Var.o);
-                    jf6Var.o = Math.max(jf6Var.o, i3);
-                    if (jp3Var == ((jp3) lp3Var.b) && ((String) o0.c).equals((String) lp3Var.c)) {
-                        jf6Var.v = true;
-                        if (!str.equals(jf6Var.k)) {
-                            jf6Var.l = 0;
+                    jp3 jp3Var = (jp3) p0.b;
+                    int max = Math.max(0, i3 - kf6Var.o);
+                    kf6Var.o = Math.max(kf6Var.o, i3);
+                    if (jp3Var == ((jp3) lp3Var.b) && ((String) p0.c).equals((String) lp3Var.c)) {
+                        kf6Var.v = true;
+                        if (!str.equals(kf6Var.k)) {
+                            kf6Var.l = 0;
                         }
-                        jf6Var.k = str;
-                        jf6Var.l = Math.min(30000, jf6Var.l + max);
-                        jf6Var.m = null;
-                        jf6Var.n = 0;
+                        kf6Var.k = str;
+                        kf6Var.l = Math.min(30000, kf6Var.l + max);
+                        kf6Var.m = null;
+                        kf6Var.n = 0;
                         return;
                     }
-                    if (!jf6Var.v || l.b >= 0.8f) {
-                        if (!str.equals(jf6Var.m)) {
-                            jf6Var.m = str;
-                            jf6Var.n = 0;
+                    if (!kf6Var.v || n.b >= 0.8f) {
+                        if (!str.equals(kf6Var.m)) {
+                            kf6Var.m = str;
+                            kf6Var.n = 0;
                         }
-                        int min = Math.min(30000, jf6Var.n + max);
-                        jf6Var.n = min;
-                        if (min < jf6Var.l / 4) {
-                            StringBuilder l2 = ps9.l(i10, "Dictation: live captions ", ": staying in ");
-                            l2.append(jf6Var.k);
-                            l2.append(" (");
-                            l2.append(jf6Var.l);
-                            l2.append(" ms), ");
-                            l2.append(jf6Var.m);
-                            l2.append(" has ");
-                            l2.append(jf6Var.n);
-                            l2.append(" ms");
-                            bg4.b(l2.toString());
+                        int min = Math.min(30000, kf6Var.n + max);
+                        kf6Var.n = min;
+                        if (min < kf6Var.l / 4) {
+                            StringBuilder l = qs9.l(i10, "Dictation: live captions ", ": staying in ");
+                            l.append(kf6Var.k);
+                            l.append(" (");
+                            l.append(kf6Var.l);
+                            l.append(" ms), ");
+                            l.append(kf6Var.m);
+                            l.append(" has ");
+                            l.append(kf6Var.n);
+                            l.append(" ms");
+                            cg4.b(l.toString());
                             return;
                         }
-                        if (!DictationAsr.H(jp3Var)) {
-                            bm.f3(new zo3(o0, b2));
+                        if (!DictationAsr.I(jp3Var)) {
+                            bm.f3(new zo3(p0, b2));
                             return;
                         }
-                        pp3 c = pp3.c(o0, jf6Var);
+                        pp3 c = pp3.c(p0, kf6Var);
                         if (c != null) {
-                            jf6Var.v = true;
-                            jf6Var.k = str;
-                            jf6Var.l = jf6Var.n;
-                            jf6Var.m = null;
-                            jf6Var.n = 0;
-                            StringBuilder l3 = ps9.l(i10, "Dictation: live captions ", ": replaying ");
-                            l3.append(byteArrayOutputStream.size() / 32);
-                            l3.append(" ms in ");
-                            l3.append(o0);
-                            bg4.b(l3.toString());
-                            pp3 pp3Var = jf6Var.d;
+                            kf6Var.v = true;
+                            kf6Var.k = str;
+                            kf6Var.l = kf6Var.n;
+                            kf6Var.m = null;
+                            kf6Var.n = 0;
+                            StringBuilder l2 = qs9.l(i10, "Dictation: live captions ", ": replaying ");
+                            l2.append(byteArrayOutputStream.size() / 32);
+                            l2.append(" ms in ");
+                            l2.append(p0);
+                            cg4.b(l2.toString());
+                            pp3 pp3Var = kf6Var.d;
                             long j4 = pp3Var.c;
                             if (j4 != 0) {
                                 DictationAsr.nativeSessionFree(j4);
                                 pp3Var.c = 0L;
-                                DictationAsr.g0((jp3) pp3Var.e);
+                                DictationAsr.h0((jp3) pp3Var.e);
                             }
-                            jf6Var.d = c;
-                            jf6Var.h = 0;
-                            jf6Var.g = 0;
-                            int i11 = jf6Var.w;
+                            kf6Var.d = c;
+                            kf6Var.h = 0;
+                            kf6Var.g = 0;
+                            int i11 = kf6Var.w;
                             byte[] byteArray = byteArrayOutputStream.toByteArray();
-                            pp3 pp3Var2 = jf6Var.d;
+                            pp3 pp3Var2 = kf6Var.d;
                             int length = byteArray.length;
                             long j5 = pp3Var2.c;
                             if (j5 != 0) {
                                 nativeSessionPush = DictationAsr.nativeSessionPush(j5, byteArray, 0, length);
                                 pp3Var2.b(nativeSessionPush);
                             }
-                            if (jf6Var.w != i11 || jf6Var.j.isEmpty()) {
+                            if (kf6Var.w != i11 || kf6Var.j.isEmpty()) {
                                 return;
                             }
-                            jf6Var.j = "";
-                            bm.f3(new v71((Object) jf6Var, jf6Var.f, (Object) "", z, (byte) 2));
+                            kf6Var.j = "";
+                            bm.f3(new v71((Object) kf6Var, kf6Var.f, (Object) "", z, (byte) 2));
                             return;
                         }
                         return;
@@ -214,18 +214,18 @@ public final /* synthetic */ class l80 implements Runnable {
                 }
                 return;
             case 3:
-                py6 py6Var = (py6) obj2;
+                qy6 qy6Var = (qy6) obj2;
                 ArrayList arrayList = (ArrayList) obj;
                 try {
                     if (arrayList == null) {
-                        SQLitePreparedStatement executeFast2 = py6Var.getMessagesStorage().b.executeFast("UPDATE stickers_v2 SET date = ?");
+                        SQLitePreparedStatement executeFast2 = qy6Var.getMessagesStorage().b.executeFast("UPDATE stickers_v2 SET date = ?");
                         executeFast2.requery();
                         executeFast2.bindLong(1, i3);
                         executeFast2.step();
                         executeFast2.dispose();
                         return;
                     }
-                    SQLitePreparedStatement executeFast3 = py6Var.getMessagesStorage().b.executeFast("REPLACE INTO stickers_v2 VALUES(?, ?, ?, ?)");
+                    SQLitePreparedStatement executeFast3 = qy6Var.getMessagesStorage().b.executeFast("REPLACE INTO stickers_v2 VALUES(?, ?, ?, ?)");
                     executeFast3.requery();
                     int i12 = 4;
                     for (int i13 = 0; i13 < arrayList.size(); i13++) {
@@ -246,30 +246,30 @@ public final /* synthetic */ class l80 implements Runnable {
                     executeFast3.dispose();
                     return;
                 } catch (Exception e) {
-                    bg4.g(e, true);
+                    cg4.g(e, true);
                     return;
                 }
             case 4:
-                zl7 zl7Var = (zl7) obj2;
+                am7 am7Var = (am7) obj2;
                 TLRPC.TL_forumTopic tL_forumTopic2 = (TLRPC.TL_forumTopic) obj;
                 int i14 = this.c;
                 int i15 = i14 & 16;
                 long j6 = this.d;
                 if (i15 != 0) {
                     try {
-                        executeFast = zl7Var.b.executeFast("UPDATE topics SET total_messages_count = ? WHERE did = ? AND topic_id = ?");
+                        executeFast = am7Var.b.executeFast("UPDATE topics SET total_messages_count = ? WHERE did = ? AND topic_id = ?");
                     } catch (Exception e2) {
                         e = e2;
                         sQLiteCursor = null;
                         try {
-                            zl7Var.p(e, true);
+                            am7Var.p(e, true);
                             if (sQLitePreparedStatement != null) {
                                 sQLitePreparedStatement.dispose();
                             }
                             if (sQLiteCursor != null) {
                                 sQLiteCursor.dispose();
                             }
-                            zl7Var.b.commitTransaction();
+                            am7Var.b.commitTransaction();
                             return;
                         } catch (Throwable th) {
                             th = th;
@@ -279,7 +279,7 @@ public final /* synthetic */ class l80 implements Runnable {
                             if (sQLiteCursor != null) {
                                 sQLiteCursor.dispose();
                             }
-                            zl7Var.b.commitTransaction();
+                            am7Var.b.commitTransaction();
                             throw th;
                         }
                     } catch (Throwable th2) {
@@ -289,14 +289,14 @@ public final /* synthetic */ class l80 implements Runnable {
                         }
                         if (sQLiteCursor != null) {
                         }
-                        zl7Var.b.commitTransaction();
+                        am7Var.b.commitTransaction();
                         throw th;
                     }
                     try {
                         executeFast.requery();
                         executeFast.bindInteger(1, tL_forumTopic2.totalMessagesCount);
                         executeFast.bindLong(2, j6);
-                        executeFast.bindLong(3, zl7Var.u0(4, j6) ? si3.n(tL_forumTopic2.from_id) : tL_forumTopic2.id);
+                        executeFast.bindLong(3, am7Var.u0(4, j6) ? si3.n(tL_forumTopic2.from_id) : tL_forumTopic2.id);
                         executeFast.step();
                         executeFast.dispose();
                         break;
@@ -304,12 +304,12 @@ public final /* synthetic */ class l80 implements Runnable {
                         e = e3;
                         sQLiteCursor = null;
                         sQLitePreparedStatement = executeFast;
-                        zl7Var.p(e, true);
+                        am7Var.p(e, true);
                         if (sQLitePreparedStatement != null) {
                         }
                         if (sQLiteCursor != null) {
                         }
-                        zl7Var.b.commitTransaction();
+                        am7Var.b.commitTransaction();
                         return;
                     } catch (Throwable th3) {
                         th = th3;
@@ -319,13 +319,13 @@ public final /* synthetic */ class l80 implements Runnable {
                         }
                         if (sQLiteCursor != null) {
                         }
-                        zl7Var.b.commitTransaction();
+                        am7Var.b.commitTransaction();
                         throw th;
                     }
                 } else {
                     executeFast = null;
                 }
-                SQLiteDatabase sQLiteDatabase = zl7Var.b;
+                SQLiteDatabase sQLiteDatabase = am7Var.b;
                 Locale locale = Locale.US;
                 sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT data, edit_date FROM topics WHERE did = " + j6 + " AND topic_id = " + tL_forumTopic2.id, new Object[0]);
                 try {
@@ -366,9 +366,9 @@ public final /* synthetic */ class l80 implements Runnable {
                         if ((i14 & 32) != 0) {
                             tL_forumTopic.hidden = tL_forumTopic2.hidden;
                         }
-                        SQLitePreparedStatement executeFast4 = zl7Var.b.executeFast("UPDATE topics SET data = ?, pinned = ?, hidden = ?, edit_date = ? WHERE did = ? AND topic_id = ?");
+                        SQLitePreparedStatement executeFast4 = am7Var.b.executeFast("UPDATE topics SET data = ?, pinned = ?, hidden = ?, edit_date = ? WHERE did = ? AND topic_id = ?");
                         try {
-                            zl7Var.b.beginTransaction();
+                            am7Var.b.beginTransaction();
                             NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(tL_forumTopic.getObjectSize());
                             tL_forumTopic.serializeToStream(nativeByteBuffer2);
                             executeFast4.bindByteBuffer(1, nativeByteBuffer2);
@@ -379,19 +379,19 @@ public final /* synthetic */ class l80 implements Runnable {
                             executeFast4.bindLong(6, tL_forumTopic.id);
                             executeFast4.step();
                             nativeByteBuffer2.reuse();
-                            bm.f3(new ge7((Object) zl7Var, j6, (Object) tL_forumTopic2, i14, (byte) 11));
+                            bm.f3(new he7((Object) am7Var, j6, (Object) tL_forumTopic2, i14, (byte) 11));
                             executeFast = executeFast4;
                             break;
                         } catch (Exception e4) {
                             e = e4;
                             sQLitePreparedStatement = executeFast4;
                             sQLiteCursor = null;
-                            zl7Var.p(e, true);
+                            am7Var.p(e, true);
                             if (sQLitePreparedStatement != null) {
                             }
                             if (sQLiteCursor != null) {
                             }
-                            zl7Var.b.commitTransaction();
+                            am7Var.b.commitTransaction();
                             return;
                         } catch (Throwable th4) {
                             th = th4;
@@ -401,19 +401,19 @@ public final /* synthetic */ class l80 implements Runnable {
                             }
                             if (sQLiteCursor != null) {
                             }
-                            zl7Var.b.commitTransaction();
+                            am7Var.b.commitTransaction();
                             throw th;
                         }
                     }
                 } catch (Exception e5) {
                     e = e5;
                     sQLitePreparedStatement = executeFast;
-                    zl7Var.p(e, true);
+                    am7Var.p(e, true);
                     if (sQLitePreparedStatement != null) {
                     }
                     if (sQLiteCursor != null) {
                     }
-                    zl7Var.b.commitTransaction();
+                    am7Var.b.commitTransaction();
                     return;
                 } catch (Throwable th5) {
                     th = th5;
@@ -422,22 +422,22 @@ public final /* synthetic */ class l80 implements Runnable {
                     }
                     if (sQLiteCursor != null) {
                     }
-                    zl7Var.b.commitTransaction();
+                    am7Var.b.commitTransaction();
                     throw th;
                 }
                 break;
             default:
-                zl7 zl7Var2 = (zl7) obj2;
+                am7 am7Var2 = (am7) obj2;
                 ArrayList arrayList2 = (ArrayList) obj;
                 try {
                     if (j != 0) {
-                        zl7Var2.W0(i3, j, arrayList2);
+                        am7Var2.W0(i3, j, arrayList2);
                         return;
                     }
                     try {
-                        to6 to6Var = new to6();
-                        to6 to6Var2 = new to6();
-                        SQLiteDatabase sQLiteDatabase2 = zl7Var2.b;
+                        uo6 uo6Var = new uo6();
+                        uo6 uo6Var2 = new uo6();
+                        SQLiteDatabase sQLiteDatabase2 = am7Var2.b;
                         Locale locale2 = Locale.US;
                         SQLiteCursor queryFinalized = sQLiteDatabase2.queryFinalized("SELECT uid, mid, ttl FROM messages_v2 WHERE mid IN (" + TextUtils.join(",", arrayList2) + ") AND is_channel = 0", new Object[0]);
                         while (queryFinalized.next()) {
@@ -446,17 +446,17 @@ public final /* synthetic */ class l80 implements Runnable {
                                 int intValue = queryFinalized.intValue(1);
                                 int intValue2 = queryFinalized.intValue(2);
                                 if (intValue2 <= 0 || intValue2 == Integer.MAX_VALUE || i4 == 0 || (i2 = intValue2 + i4) < i3) {
-                                    ArrayList arrayList3 = (ArrayList) to6Var.f(longValue);
+                                    ArrayList arrayList3 = (ArrayList) uo6Var.f(longValue);
                                     if (arrayList3 == null) {
                                         arrayList3 = new ArrayList();
-                                        to6Var.k(longValue, arrayList3);
+                                        uo6Var.k(longValue, arrayList3);
                                     }
                                     arrayList3.add(Integer.valueOf(intValue));
                                 } else {
-                                    SparseArray sparseArray = (SparseArray) to6Var2.f(longValue);
+                                    SparseArray sparseArray = (SparseArray) uo6Var2.f(longValue);
                                     if (sparseArray == null) {
                                         sparseArray = new SparseArray();
-                                        to6Var2.k(longValue, sparseArray);
+                                        uo6Var2.k(longValue, sparseArray);
                                     }
                                     ArrayList arrayList4 = (ArrayList) sparseArray.get(i2);
                                     if (arrayList4 == null) {
@@ -468,7 +468,7 @@ public final /* synthetic */ class l80 implements Runnable {
                             } catch (Exception e6) {
                                 e = e6;
                                 sQLiteCursor2 = queryFinalized;
-                                zl7Var2.p(e, true);
+                                am7Var2.p(e, true);
                                 if (sQLiteCursor2 != null) {
                                     sQLiteCursor2.dispose();
                                     return;
@@ -484,13 +484,13 @@ public final /* synthetic */ class l80 implements Runnable {
                             }
                         }
                         queryFinalized.dispose();
-                        int m = to6Var.m();
+                        int m = uo6Var.m();
                         for (int i17 = 0; i17 < m; i17++) {
-                            zl7Var2.W0(i3, to6Var.j(i17), (ArrayList) to6Var.n(i17));
+                            am7Var2.W0(i3, uo6Var.j(i17), (ArrayList) uo6Var.n(i17));
                         }
-                        int m2 = to6Var2.m();
+                        int m2 = uo6Var2.m();
                         while (r10 < m2) {
-                            zl7Var2.C(to6Var2.j(r10), (SparseArray) to6Var2.n(r10));
+                            am7Var2.C(uo6Var2.j(r10), (SparseArray) uo6Var2.n(r10));
                             r10++;
                         }
                         return;
@@ -513,27 +513,27 @@ public final /* synthetic */ class l80 implements Runnable {
         this.e = i2;
     }
 
-    public /* synthetic */ l80(jf6 jf6Var, int i, float[] fArr, int i2, long j) {
+    public /* synthetic */ l80(kf6 kf6Var, int i, float[] fArr, int i2, long j) {
         this.a = (byte) 2;
-        this.b = jf6Var;
+        this.b = kf6Var;
         this.c = i;
         this.f = fArr;
         this.e = i2;
         this.d = j;
     }
 
-    public /* synthetic */ l80(py6 py6Var, ArrayList arrayList, int i, int i2, long j) {
+    public /* synthetic */ l80(qy6 qy6Var, ArrayList arrayList, int i, int i2, long j) {
         this.a = (byte) 3;
-        this.b = py6Var;
+        this.b = qy6Var;
         this.f = arrayList;
         this.c = i;
         this.e = i2;
         this.d = j;
     }
 
-    public /* synthetic */ l80(zl7 zl7Var, int i, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2) {
+    public /* synthetic */ l80(am7 am7Var, int i, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2) {
         this.a = (byte) 4;
-        this.b = zl7Var;
+        this.b = am7Var;
         this.c = i;
         this.f = tL_forumTopic;
         this.d = j;

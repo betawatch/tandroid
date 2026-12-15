@@ -6,7 +6,7 @@ import android.text.TextWatcher;
 import android.text.style.ImageSpan;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class c22 implements TextWatcher {
     public boolean a;
@@ -24,7 +24,7 @@ public final class c22 implements TextWatcher {
         boolean z;
         int i;
         b32 b32Var = this.d;
-        yxb yxbVar = b32Var.a;
+        ayb aybVar = b32Var.a;
         jo joVar = b32Var.A0;
         b22 b22Var = b32Var.Y1;
         int i2 = b32Var.N2;
@@ -41,7 +41,7 @@ public final class c22 implements TextWatcher {
             for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
                 editable.removeSpan(imageSpan);
             }
-            qy3.l(editable, b22Var.getEditText().getPaint().getFontMetricsInt(), false);
+            ry3.l(editable, b22Var.getEditText().getPaint().getFontMetricsInt(), false);
             this.a = false;
         }
         int codePointCount = Character.codePointCount(editable, 0, editable.length());
@@ -57,7 +57,7 @@ public final class c22 implements TextWatcher {
                 i = -9999;
             }
             long j = i;
-            joVar2.c(hi6.E(j, ','), joVar2.getVisibility() == 0, true);
+            joVar2.c(ii6.E(j, ','), joVar2.getVisibility() == 0, true);
             if (joVar2.getVisibility() != 0) {
                 joVar2.setVisibility(0);
                 joVar2.setAlpha(0.0f);
@@ -67,20 +67,20 @@ public final class c22 implements TextWatcher {
             joVar2.animate().setListener(null).cancel();
             joVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
             if (i < 0) {
-                ezb.U(joVar2, cyb.j7, yxbVar);
+                gzb.U(joVar2, eyb.j7, aybVar);
                 z = false;
             } else {
-                ezb.U(joVar2, cyb.s6, yxbVar);
+                gzb.U(joVar2, eyb.s6, aybVar);
                 z = true;
             }
-            joVar.c(hi6.E(j, ','), false, true);
+            joVar.c(ii6.E(j, ','), false, true);
             joVar.setAlpha(1.0f);
         }
         if (b32Var.d2 != z) {
             b32Var.d2 = z;
             b32Var.R1.invalidate();
         }
-        if (!b32Var.i3 && !lj7.s1(i2).N3() && !dlc.h(i2).p() && b32Var.M0 > lj7.s1(i2).n4.p1.f() && b32Var.M0 < lj7.s1(i2).n4.q1.f()) {
+        if (!b32Var.i3 && !mj7.s1(i2).N3() && !glc.h(i2).p() && b32Var.M0 > mj7.s1(i2).n4.p1.f() && b32Var.M0 < mj7.s1(i2).n4.q1.f()) {
             b32Var.i3 = true;
             b32Var.b1(this.c);
         }

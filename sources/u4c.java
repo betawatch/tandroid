@@ -1,14 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public enum u4c extends a7c {
+public enum u4c extends c7c {
     public u4c() {
-        super("ScriptDataEndTagName", 18);
+        super("ScriptDataLessthanSign", 16);
     }
 
-    @Override // a7c
-    public final void c(k4c k4cVar, ul1 ul1Var) {
-        a7c.b(k4cVar, ul1Var, a7c.f);
+    @Override // c7c
+    public final void c(m4c m4cVar, ul1 ul1Var) {
+        char d = ul1Var.d();
+        if (d == '!') {
+            m4cVar.h("<!");
+            m4cVar.c = c7c.J;
+        } else if (d == '/') {
+            m4cVar.e();
+            m4cVar.c = c7c.H;
+        } else {
+            m4cVar.h("<");
+            ul1Var.q();
+            m4cVar.c = c7c.f;
+        }
     }
 }

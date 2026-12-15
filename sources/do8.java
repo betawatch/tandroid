@@ -2,14 +2,15 @@
 
 import android.media.MediaRouter;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class do8 {
-    public final m27 a;
-    public final MediaRouter.UserRouteInfo b;
+    public final MediaRouter.RouteInfo a;
+    public final String b;
+    public j17 c;
 
-    public do8(m27 m27Var, MediaRouter.UserRouteInfo userRouteInfo) {
-        this.a = m27Var;
-        this.b = userRouteInfo;
+    public do8(MediaRouter.RouteInfo routeInfo, String str) {
+        this.a = routeInfo;
+        this.b = str;
     }
 }

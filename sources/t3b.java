@@ -1,42 +1,126 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class t3b {
-    public final byte a;
-    public final byte b;
-    public float c;
+public final class t3b extends View implements xxb {
+    public final g4b a;
+    public final ImageReceiver b;
+    private final Path c;
+    public final Paint d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public t3b(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public t3b(Context context, TL_stars.StarGift starGift, TLObject tLObject) {
+        super(context);
+        Path path = new Path();
+        this.c = path;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        fzb fzbVar = gzb.a;
+        g4b g4bVar = new g4b(this, starGift, 60, 0.27f);
+        this.a = g4bVar;
+        g4bVar.L = (byte) 3;
+        ad0 ad0Var = new ad0((ayb) null);
+        ad0Var.k(tLObject);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        imageReceiver.q0(bm.M(30.0f));
+        imageReceiver.U(tLObject, ad0Var, null);
+        paint.setColor(eyb.v0(null, eyb.y6, false));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(bm.M(2.0f));
+        path.rewind();
+        path.moveTo(0.0f, -bm.M(8.0f));
+        path.lineTo(bm.M(6.166f), 0.0f);
+        path.lineTo(0.0f, bm.M(8.0f));
     }
 
-    public final float a(int i) {
-        byte b = this.b;
-        byte b2 = this.a;
-        if (b == i) {
-            if (b2 == i) {
-                return 1.0f;
-            }
-            return this.c;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.I();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.b.K();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int width = (getWidth() / 2) - (bm.M(156.0f) / 2);
+        int height = (getHeight() / 2) - bm.M(30.0f);
+        int M = bm.M(60.0f) + width;
+        int M2 = bm.M(60.0f) + height;
+        g4b g4bVar = this.a;
+        g4bVar.setBounds(width, height, M, M2);
+        g4bVar.draw(canvas);
+        canvas.save();
+        canvas.translate((getWidth() / 2.0f) - (bm.M(6.166f) / 2.0f), getHeight() / 2.0f);
+        canvas.drawPath(this.c, this.d);
+        canvas.restore();
+        float M3 = bm.M(60.0f);
+        float M4 = bm.M(60.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.i0(bm.M(96.0f) + width, height, M3, M4);
+        imageReceiver.h(canvas, null);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), TLObject.FLAG_30));
+    }
+
+    @Override // xxb
+    public final void updateColors() {
+        Paint paint = this.d;
+        try {
+            int i = eyb.y6;
+            paint.setColor(eyb.v0(null, i, false));
+            paint.setColor(eyb.v0(null, i, false));
+            invalidate();
+        } catch (Exception e) {
+            cg4.g(e, true);
         }
-        if (b2 == i) {
-            return 1.0f - this.c;
-        }
-        return 0.0f;
     }
 
-    public final boolean b(int i) {
-        return this.a == i || this.b == i;
+    @Override // xxb
+    public final void addColorKeys(HashSet hashSet) {
     }
 
-    public final boolean c(int i) {
-        return this.b == i;
-    }
-
-    public final boolean d(int i) {
-        return this.b == i;
+    public t3b(Context context, TL_stars.StarGift starGift) {
+        super(context);
+        Path path = new Path();
+        this.c = path;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        fzb fzbVar = gzb.a;
+        g4b g4bVar = new g4b(this, starGift, 60, 0.27f);
+        this.a = g4bVar;
+        g4bVar.L = (byte) 3;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        imageReceiver.q0(bm.M(30.0f));
+        imageReceiver.g0(mia.a(60, "fragment"));
+        paint.setColor(eyb.v0(null, eyb.y6, false));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(bm.M(2.33f));
+        path.rewind();
+        path.moveTo(0.0f, -bm.M(8.0f));
+        path.lineTo(bm.M(6.166f), 0.0f);
+        path.lineTo(0.0f, bm.M(8.0f));
     }
 }

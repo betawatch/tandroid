@@ -6,9 +6,9 @@ import android.graphics.RectF;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class e81 extends View implements vxb {
+public final class e81 extends View implements xxb {
     public Paint a;
     public Paint b;
     public float c;
@@ -24,20 +24,20 @@ public final class e81 extends View implements vxb {
         canvas.drawRoundRect(rectF, bm.M(3.0f), bm.M(3.0f), this.a);
     }
 
-    @Override // vxb
+    @Override // xxb
     public final void updateColors() {
         try {
             Paint paint = this.a;
-            int i = cyb.H6;
-            paint.setColor(cyb.v0(null, i, false));
-            this.b.setColor(cyb.p1(0.2f, cyb.v0(null, i, false)));
+            int i = eyb.H6;
+            paint.setColor(eyb.v0(null, i, false));
+            this.b.setColor(eyb.p1(0.2f, eyb.v0(null, i, false)));
             invalidate();
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 
-    @Override // vxb
+    @Override // xxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

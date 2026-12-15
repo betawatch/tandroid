@@ -1,7 +1,265 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.RemoteException;
+import com.google.android.gms.maps.model.CameraPosition;
+import com.google.android.gms.maps.model.LatLng;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class t65 implements fq5 {
-    public dr6 a;
+public final class t65 {
+    public yt4 a;
+    public HashMap b;
+    public HashMap c;
+
+    public final s65 a(yl4 yl4Var) {
+        dld jxfVar;
+        yt4 yt4Var = this.a;
+        xr6 xr6Var = (xr6) yl4Var.b;
+        yt4Var.getClass();
+        try {
+            l7f.i(xr6Var, "MarkerOptions must not be null.");
+            ule uleVar = (ule) yt4Var.b;
+            Parcel R = uleVar.R();
+            lwd.b(R, xr6Var);
+            Parcel Q = uleVar.Q(R, 11);
+            IBinder readStrongBinder = Q.readStrongBinder();
+            int i = qxf.b;
+            if (readStrongBinder == null) {
+                jxfVar = null;
+            } else {
+                IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IMarkerDelegate");
+                jxfVar = queryLocalInterface instanceof dld ? (dld) queryLocalInterface : new jxf(readStrongBinder, "com.google.android.gms.maps.model.internal.IMarkerDelegate", (byte) 6);
+            }
+            Q.recycle();
+            wr6 wr6Var = jxfVar != null ? new wr6(jxfVar) : null;
+            s65 s65Var = new s65(wr6Var);
+            this.b.put(wr6Var, s65Var);
+            return s65Var;
+        } catch (RemoteException e) {
+            zad.g(e);
+            return null;
+        }
+    }
+
+    public final void b(cq5 cq5Var) {
+        yt4 yt4Var = this.a;
+        el0 el0Var = ((q65) cq5Var).a;
+        yt4Var.getClass();
+        try {
+            l7f.i(el0Var, "CameraUpdate must not be null.");
+            ule uleVar = (ule) yt4Var.b;
+            kr5 kr5Var = el0Var.a;
+            Parcel R = uleVar.R();
+            lwd.c(R, kr5Var);
+            uleVar.V(R, 5);
+        } catch (RemoteException e) {
+            zad.g(e);
+        }
+    }
+
+    public final void c(cq5 cq5Var) {
+        yt4 yt4Var = this.a;
+        el0 el0Var = ((q65) cq5Var).a;
+        yt4Var.getClass();
+        try {
+            l7f.i(el0Var, "CameraUpdate must not be null.");
+            ule uleVar = (ule) yt4Var.b;
+            kr5 kr5Var = el0Var.a;
+            Parcel R = uleVar.R();
+            lwd.c(R, kr5Var);
+            R.writeInt(500);
+            lwd.c(R, null);
+            uleVar.V(R, 7);
+        } catch (RemoteException e) {
+            zad.g(e);
+        }
+    }
+
+    public final i15 d() {
+        yt4 yt4Var = this.a;
+        yt4Var.getClass();
+        try {
+            ule uleVar = (ule) yt4Var.b;
+            Parcel Q = uleVar.Q(uleVar.R(), 1);
+            Parcelable.Creator<CameraPosition> creator = CameraPosition.CREATOR;
+            int i = lwd.a;
+            CameraPosition createFromParcel = Q.readInt() == 0 ? null : creator.createFromParcel(Q);
+            Q.recycle();
+            LatLng latLng = createFromParcel.a;
+            return new i15(new kq5(latLng.a, latLng.b), createFromParcel.b);
+        } catch (RemoteException e) {
+            zad.g(e);
+            return null;
+        }
+    }
+
+    public final float e() {
+        yt4 yt4Var = this.a;
+        yt4Var.getClass();
+        try {
+            ule uleVar = (ule) yt4Var.b;
+            Parcel Q = uleVar.Q(uleVar.R(), 2);
+            float readFloat = Q.readFloat();
+            Q.recycle();
+            return readFloat;
+        } catch (RemoteException e) {
+            zad.g(e);
+            return 0.0f;
+        }
+    }
+
+    public final float f() {
+        yt4 yt4Var = this.a;
+        yt4Var.getClass();
+        try {
+            ule uleVar = (ule) yt4Var.b;
+            Parcel Q = uleVar.Q(uleVar.R(), 3);
+            float readFloat = Q.readFloat();
+            Q.recycle();
+            return readFloat;
+        } catch (RemoteException e) {
+            zad.g(e);
+            return 0.0f;
+        }
+    }
+
+    public final w64 g() {
+        awd awdVar;
+        yt4 yt4Var = this.a;
+        yt4Var.getClass();
+        try {
+            s89 s89Var = (s89) yt4Var.c;
+            if (s89Var == null) {
+                ule uleVar = (ule) yt4Var.b;
+                Parcel Q = uleVar.Q(uleVar.R(), 25);
+                IBinder readStrongBinder = Q.readStrongBinder();
+                if (readStrongBinder == null) {
+                    awdVar = null;
+                } else {
+                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.IUiSettingsDelegate");
+                    awdVar = queryLocalInterface instanceof awd ? (awd) queryLocalInterface : new awd(readStrongBinder, "com.google.android.gms.maps.internal.IUiSettingsDelegate", (byte) 6);
+                }
+                Q.recycle();
+                s89Var = new s89((Object) awdVar, (byte) 19);
+                yt4Var.c = s89Var;
+            }
+            w64 w64Var = new w64();
+            w64Var.a = s89Var;
+            return w64Var;
+        } catch (RemoteException e) {
+            zad.g(e);
+            return null;
+        }
+    }
+
+    public final void h(cq5 cq5Var) {
+        yt4 yt4Var = this.a;
+        el0 el0Var = ((q65) cq5Var).a;
+        yt4Var.getClass();
+        try {
+            l7f.i(el0Var, "CameraUpdate must not be null.");
+            ule uleVar = (ule) yt4Var.b;
+            kr5 kr5Var = el0Var.a;
+            Parcel R = uleVar.R();
+            lwd.c(R, kr5Var);
+            uleVar.V(R, 4);
+        } catch (RemoteException e) {
+            zad.g(e);
+        }
+    }
+
+    public final void i(gq5 gq5Var) {
+        yt4 yt4Var = this.a;
+        er6 er6Var = gq5Var == null ? null : ((u65) gq5Var).a;
+        yt4Var.getClass();
+        try {
+            ule uleVar = (ule) yt4Var.b;
+            Parcel R = uleVar.R();
+            lwd.b(R, er6Var);
+            Parcel Q = uleVar.Q(R, 91);
+            Q.readInt();
+            Q.recycle();
+        } catch (RemoteException e) {
+            zad.g(e);
+        }
+    }
+
+    public final void j(int i) {
+        yt4 yt4Var = this.a;
+        if (i == 0) {
+            yt4Var.j0(1);
+        } else if (i == 1) {
+            yt4Var.j0(2);
+        } else {
+            if (i != 2) {
+                return;
+            }
+            yt4Var.j0(4);
+        }
+    }
+
+    public final void k(boolean z) {
+        yt4 yt4Var = this.a;
+        yt4Var.getClass();
+        try {
+            ule uleVar = (ule) yt4Var.b;
+            Parcel R = uleVar.R();
+            int i = lwd.a;
+            R.writeInt(z ? 1 : 0);
+            uleVar.V(R, 22);
+        } catch (RemoteException e) {
+            zad.g(e);
+        }
+    }
+
+    public final void l(lq5 lq5Var) {
+        yt4 yt4Var = this.a;
+        a65 a65Var = new a65((Object) lq5Var, (byte) 6);
+        yt4Var.getClass();
+        try {
+            ule uleVar = (ule) yt4Var.b;
+            mkd mkdVar = new mkd(a65Var, 0);
+            Parcel R = uleVar.R();
+            lwd.c(R, mkdVar);
+            uleVar.V(R, 96);
+        } catch (RemoteException e) {
+            zad.g(e);
+        }
+    }
+
+    public final void m(p32 p32Var) {
+        yt4 yt4Var = this.a;
+        a65 a65Var = new a65(this, p32Var);
+        yt4Var.getClass();
+        try {
+            ule uleVar = (ule) yt4Var.b;
+            mkd mkdVar = new mkd(a65Var);
+            Parcel R = uleVar.R();
+            lwd.c(R, mkdVar);
+            uleVar.V(R, 30);
+        } catch (RemoteException e) {
+            zad.g(e);
+        }
+    }
+
+    public final void n(int i, int i2, int i3, int i4) {
+        yt4 yt4Var = this.a;
+        yt4Var.getClass();
+        try {
+            ule uleVar = (ule) yt4Var.b;
+            Parcel R = uleVar.R();
+            R.writeInt(i);
+            R.writeInt(i2);
+            R.writeInt(i3);
+            R.writeInt(i4);
+            uleVar.V(R, 39);
+        } catch (RemoteException e) {
+            zad.g(e);
+        }
+    }
 }

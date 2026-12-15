@@ -1,27 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class y4d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b5d b;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.text.TextUtils;
+import android.view.View;
 
-    public /* synthetic */ y4d(b5d b5dVar, byte b) {
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class y4d implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d5d b;
+
+    public /* synthetic */ y4d(d5d d5dVar, byte b) {
         this.a = b;
-        this.b = b5dVar;
+        this.b = d5dVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        b5d b5dVar = this.b;
+        d5d d5dVar = this.b;
         switch (b) {
             case 0:
-                b5dVar.e0 = null;
+                if (d5dVar.y != null) {
+                    bm.w1(d5dVar.O);
+                    d5dVar.n0(d5dVar.y, null);
+                    break;
+                }
+                break;
+            case 1:
+                if (d5dVar.y != null) {
+                    bm.w1(d5dVar.O);
+                    d5dVar.n0(d5dVar.y, null);
+                    break;
+                }
+                break;
+            case 2:
+                ClipboardManager clipboardManager = (ClipboardManager) d5dVar.getParentActivity().getSystemService("clipboard");
+                if (clipboardManager != null && clipboardManager.hasPrimaryClip()) {
+                    ClipData primaryClip = clipboardManager.getPrimaryClip();
+                    if (primaryClip != null && primaryClip.getItemCount() != 0) {
+                        CharSequence coerceToText = primaryClip.getItemAt(0).coerceToText(d5dVar.getParentActivity());
+                        if (!TextUtils.isEmpty(coerceToText)) {
+                            d5dVar.O.setText(coerceToText.toString().trim());
+                            n7 n7Var = d5dVar.O;
+                            n7Var.setSelection(n7Var.length());
+                            break;
+                        } else {
+                            d5dVar.T = false;
+                            d5dVar.q0(true);
+                            break;
+                        }
+                    } else {
+                        d5dVar.T = false;
+                        d5dVar.q0(true);
+                        break;
+                    }
+                } else {
+                    d5dVar.T = false;
+                    d5dVar.q0(true);
+                    break;
+                }
                 break;
             default:
-                b5dVar.getClass();
-                m41.b0(b5dVar).N(hi6.M0(2131745501, null), hi6.M0(2131751064, null)).j();
+                d5dVar.j0();
                 break;
         }
     }

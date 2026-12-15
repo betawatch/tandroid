@@ -16,9 +16,9 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public class ShortcutInfoCompatSaverImpl extends tta {
+public class ShortcutInfoCompatSaverImpl extends uta {
     public static final Object h = new Object();
     public static volatile ShortcutInfoCompatSaverImpl i;
     public final Context a;
@@ -36,7 +36,7 @@ public class ShortcutInfoCompatSaverImpl extends tta {
         File file = new File(context.getFilesDir(), "ShortcutInfoCompatSaver_share_targets");
         this.g = new File(file, "ShortcutInfoCompatSaver_share_targets_bitmaps");
         this.f = new File(file, "targets.xml");
-        threadPoolExecutor.submit(new l1e((Object) this, (Object) file, false, (byte) 10));
+        threadPoolExecutor.submit(new n1e((Object) this, (Object) file, false, (byte) 10));
     }
 
     public static void f(File file) {
@@ -57,70 +57,70 @@ public class ShortcutInfoCompatSaverImpl extends tta {
         return i;
     }
 
-    @Override // tta
+    @Override // uta
     public final Object a(List list) {
         ArrayList arrayList = new ArrayList(list.size());
         Iterator it = list.iterator();
         while (it.hasNext()) {
-            rta rtaVar = (rta) it.next();
-            rta rtaVar2 = new rta();
-            rtaVar2.a = rtaVar.a;
-            rtaVar2.b = rtaVar.b;
-            Intent[] intentArr = rtaVar.c;
-            rtaVar2.c = (Intent[]) Arrays.copyOf(intentArr, intentArr.length);
-            rtaVar2.d = rtaVar.d;
-            rtaVar2.e = rtaVar.e;
-            rtaVar2.f = rtaVar.f;
-            rtaVar2.g = rtaVar.g;
-            rtaVar2.h = rtaVar.h;
-            rtaVar2.k = rtaVar.k;
-            rtaVar2.l = rtaVar.l;
-            rtaVar2.m = rtaVar.m;
-            rf8[] rf8VarArr = rtaVar.i;
-            if (rf8VarArr != null) {
-                rtaVar2.i = (rf8[]) Arrays.copyOf(rf8VarArr, rf8VarArr.length);
+            sta staVar = (sta) it.next();
+            sta staVar2 = new sta();
+            staVar2.a = staVar.a;
+            staVar2.b = staVar.b;
+            Intent[] intentArr = staVar.c;
+            staVar2.c = (Intent[]) Arrays.copyOf(intentArr, intentArr.length);
+            staVar2.d = staVar.d;
+            staVar2.e = staVar.e;
+            staVar2.f = staVar.f;
+            staVar2.g = staVar.g;
+            staVar2.h = staVar.h;
+            staVar2.k = staVar.k;
+            staVar2.l = staVar.l;
+            staVar2.m = staVar.m;
+            sf8[] sf8VarArr = staVar.i;
+            if (sf8VarArr != null) {
+                staVar2.i = (sf8[]) Arrays.copyOf(sf8VarArr, sf8VarArr.length);
             }
-            if (rtaVar.j != null) {
-                rtaVar2.j = new HashSet(rtaVar.j);
+            if (staVar.j != null) {
+                staVar2.j = new HashSet(staVar.j);
             }
-            PersistableBundle persistableBundle = rtaVar.n;
+            PersistableBundle persistableBundle = staVar.n;
             if (persistableBundle != null) {
-                rtaVar2.n = persistableBundle;
+                staVar2.n = persistableBundle;
             }
-            if (TextUtils.isEmpty(rtaVar2.e)) {
-                gi6.j("Shortcut must have a non-empty label");
+            if (TextUtils.isEmpty(staVar2.e)) {
+                hi6.j("Shortcut must have a non-empty label");
                 return null;
             }
-            Intent[] intentArr2 = rtaVar2.c;
+            Intent[] intentArr2 = staVar2.c;
             if (intentArr2 == null || intentArr2.length == 0) {
-                gi6.j("Shortcut must have an intent");
+                hi6.j("Shortcut must have an intent");
                 return null;
             }
-            arrayList.add(rtaVar2);
+            arrayList.add(staVar2);
         }
-        mm9 mm9Var = new mm9();
-        this.d.submit(new uta(this, arrayList, mm9Var, (byte) 1));
-        return mm9Var;
+        nm9 nm9Var = new nm9();
+        this.d.submit(new vta(this, arrayList, nm9Var, (byte) 1));
+        return nm9Var;
     }
 
-    @Override // tta
+    @Override // uta
     public final List b() {
-        return (List) this.d.submit(new in7(this, (byte) 1)).get();
+        return (List) this.d.submit(new jn7(this, (byte) 1)).get();
     }
 
-    @Override // tta
+    @Override // uta
     public final Object c() {
-        mm9 mm9Var = new mm9();
-        this.d.submit(new vw4(this, mm9Var, false, (byte) 13));
-        return mm9Var;
+        nm9 nm9Var = new nm9();
+        this.d.submit(new ww4(this, nm9Var, false, (byte) 13));
+        return nm9Var;
     }
 
-    @Override // tta
+    @Override // uta
     public final Object d(List list) {
         ArrayList arrayList = new ArrayList(list);
-        mm9 mm9Var = new mm9();
-        this.d.submit(new uta(this, arrayList, mm9Var, (byte) 0));
-        return mm9Var;
+        nm9 nm9Var = new nm9();
+        this.d.submit(new vta(this, arrayList, nm9Var, (byte) 0));
+        return nm9Var;
     }
 
     public final void e(ArrayList arrayList) {
@@ -130,9 +130,9 @@ public class ShortcutInfoCompatSaverImpl extends tta {
         while (i2 < size) {
             Object obj = arrayList.get(i2);
             i2++;
-            xta xtaVar = (xta) obj;
-            if (!TextUtils.isEmpty(xtaVar.b)) {
-                arrayList2.add(xtaVar.b);
+            yta ytaVar = (yta) obj;
+            if (!TextUtils.isEmpty(ytaVar.b)) {
+                arrayList2.add(ytaVar.b);
             }
         }
         for (File file : this.g.listFiles()) {
@@ -145,11 +145,11 @@ public class ShortcutInfoCompatSaverImpl extends tta {
     public final IconCompat g(String str) {
         int i2;
         Context context = this.a;
-        xta xtaVar = (xta) this.d.submit(new vta(this, str)).get();
-        if (xtaVar == null) {
+        yta ytaVar = (yta) this.d.submit(new wta(this, str)).get();
+        if (ytaVar == null) {
             return null;
         }
-        String str2 = xtaVar.a;
+        String str2 = ytaVar.a;
         if (!TextUtils.isEmpty(str2)) {
             try {
                 i2 = context.getResources().getIdentifier(str2, null, null);
@@ -160,20 +160,20 @@ public class ShortcutInfoCompatSaverImpl extends tta {
                 return IconCompat.d(context, i2);
             }
         }
-        if (TextUtils.isEmpty(xtaVar.b)) {
+        if (TextUtils.isEmpty(ytaVar.b)) {
             return null;
         }
-        Bitmap bitmap = (Bitmap) this.e.submit(new in7(xtaVar, (byte) 2)).get();
+        Bitmap bitmap = (Bitmap) this.e.submit(new jn7(ytaVar, (byte) 2)).get();
         if (bitmap != null) {
             return IconCompat.c(bitmap);
         }
         return null;
     }
 
-    public final void h(mm9 mm9Var) {
-        l1e l1eVar = new l1e((Object) this, (Object) new ArrayList(this.b.values()), false, (byte) 9);
-        mm9 mm9Var2 = new mm9();
-        this.e.submit(new vw4((Object) mm9Var2, (Object) l1eVar, (byte) 14));
-        mm9Var2.b(new vw4((Object) mm9Var2, (Object) mm9Var, (byte) 12), this.d);
+    public final void h(nm9 nm9Var) {
+        n1e n1eVar = new n1e((Object) this, (Object) new ArrayList(this.b.values()), false, (byte) 9);
+        nm9 nm9Var2 = new nm9();
+        this.e.submit(new ww4((Object) nm9Var2, (Object) n1eVar, (byte) 14));
+        nm9Var2.b(new ww4((Object) nm9Var2, (Object) nm9Var, (byte) 12), this.d);
     }
 }

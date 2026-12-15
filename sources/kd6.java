@@ -1,70 +1,108 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.List;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class kd6 implements t36 {
-    public final t36 a;
-    public final jd6 b;
+public final class kd6 implements pha {
+    public final pha a;
+    public final pha b;
 
-    public kd6(t36 t36Var) {
-        cnb cnbVar = cnb.a;
-        this.a = t36Var;
-        this.b = new jd6(cnb.b, t36Var.d());
+    public kd6(pha phaVar, pha phaVar2) {
+        phaVar.getClass();
+        phaVar2.getClass();
+        this.a = phaVar;
+        this.b = phaVar2;
     }
 
-    @Override // t36
-    public final void b(k40 k40Var, Object obj) {
-        Map map = (Map) obj;
-        map.getClass();
-        map.size();
-        jd6 jd6Var = this.b;
-        k40 a = k40Var.a(jd6Var);
-        Map map2 = (Map) obj;
-        map2.getClass();
-        int i = 0;
-        for (Map.Entry entry : map2.entrySet()) {
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            int i2 = i + 1;
-            a.i(jd6Var, i, cnb.a, key);
-            i += 2;
-            a.i(jd6Var, i2, this.a, value);
+    @Override // pha
+    public final String a() {
+        return "kotlin.collections.LinkedHashMap";
+    }
+
+    @Override // pha
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // pha
+    public final int d(String str) {
+        str.getClass();
+        Integer b = pnb.b(str);
+        if (b != null) {
+            return b.intValue();
         }
-        a.l(jd6Var);
+        hi6.j(str.concat(" is not a valid map index"));
+        return 0;
     }
 
-    @Override // t36
-    public final Object c(yvf yvfVar) {
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        int size = linkedHashMap.size() << 1;
-        yvf a = yvfVar.a(d());
-        while (true) {
-            int b = a.b(d());
-            if (b == -1) {
-                a.o(d());
-                return linkedHashMap;
-            }
-            int i = b + size;
-            LinkedHashMap linkedHashMap2 = linkedHashMap;
-            cnb cnbVar = cnb.a;
-            jd6 jd6Var = this.b;
-            Object k = a.k(jd6Var, i, cnbVar, null);
-            int b2 = a.b(jd6Var);
-            if (b2 == i + 1) {
-                boolean containsKey = linkedHashMap2.containsKey(k);
-                t36 t36Var = this.a;
-                linkedHashMap2.put(k, (!containsKey || (t36Var.d().e() instanceof kv8)) ? a.k(jd6Var, b2, t36Var, null) : a.k(jd6Var, b2, t36Var, nr6.a(linkedHashMap2, k)));
-            } else {
-                jja.j(o40.i(i, b2, "Value must follow key in a map, index for key: ", ", returned index for value: "));
-            }
+    @Override // pha
+    public final z9f e() {
+        return ynb.d;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof kd6)) {
+            return false;
+        }
+        kd6 kd6Var = (kd6) obj;
+        return ey5.a(this.a, kd6Var.a) && ey5.a(this.b, kd6Var.b);
     }
 
-    @Override // t36
-    public final oha d() {
-        return this.b;
+    @Override // pha
+    public final int f() {
+        return 2;
+    }
+
+    @Override // pha
+    public final String g(int i) {
+        return String.valueOf(i);
+    }
+
+    @Override // pha
+    public final List getAnnotations() {
+        return y54.a;
+    }
+
+    @Override // pha
+    public final List h(int i) {
+        if (i >= 0) {
+            return y54.a;
+        }
+        kja.j(jo4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
+        return null;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + ((this.a.hashCode() + 710441009) * 31);
+    }
+
+    @Override // pha
+    public final pha i(int i) {
+        if (i < 0) {
+            kja.j(jo4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
+            return null;
+        }
+        int i2 = i % 2;
+        if (i2 == 0) {
+            return this.a;
+        }
+        if (i2 == 1) {
+            return this.b;
+        }
+        trb.b("Unreached");
+        return null;
+    }
+
+    @Override // pha
+    public final boolean isInline() {
+        return false;
+    }
+
+    public final String toString() {
+        return "kotlin.collections.LinkedHashMap(" + this.a + ", " + this.b + ')';
     }
 }

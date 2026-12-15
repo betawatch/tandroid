@@ -1,17 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class bsf {
-    public final Integer a;
-    public final Integer b;
-    public final Integer c;
-    public final Integer d;
+import java.util.concurrent.locks.AbstractOwnableSynchronizer;
 
-    public /* synthetic */ bsf(zha zhaVar) {
-        this.a = (Integer) zhaVar.b;
-        this.b = (Integer) zhaVar.c;
-        this.c = (Integer) zhaVar.d;
-        this.d = (Integer) zhaVar.e;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class bsf extends AbstractOwnableSynchronizer implements Runnable {
+    public final qgc a;
+
+    public /* synthetic */ bsf(qgc qgcVar) {
+        this.a = qgcVar;
+    }
+
+    public final String toString() {
+        return this.a.toString();
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
     }
 }

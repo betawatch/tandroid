@@ -1,45 +1,70 @@
 // default package
 
 import android.os.SystemClock;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class vo9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yo9 b;
+public final class vo9 implements TextWatcher {
+    public final /* synthetic */ zo9 a;
 
-    public /* synthetic */ vo9(yo9 yo9Var, byte b) {
-        this.a = b;
-        this.b = yo9Var;
+    public vo9(zo9 zo9Var) {
+        this.a = zo9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        yo9 yo9Var = this.b;
-        switch (b) {
-            case 0:
-                if (yo9Var.A2 >= 0) {
-                    long uptimeMillis = (yo9Var.z2 + 500) - SystemClock.uptimeMillis();
-                    if (uptimeMillis > 0 && yo9Var.isFocused()) {
-                        yo9Var.postDelayed(this, uptimeMillis);
-                        break;
-                    } else {
-                        int i = yo9Var.A2;
-                        yo9Var.A2 = -1;
-                        yo9Var.setInputType(i);
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (!cyb.f1()) {
-                    yo9Var.K();
-                    break;
-                } else {
-                    yo9Var.postDelayed(this, 100L);
-                    break;
-                }
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        Editable editable2;
+        zo9 zo9Var = this.a;
+        if (zo9Var.j2 || zo9Var.f2 == null) {
+            return;
         }
+        if (!zo9Var.r2 || editable.length() <= 0) {
+            editable2 = editable;
+        } else {
+            editable2 = editable;
+            iv9.o(editable2, 0, editable.length(), 1, true, zo9Var.y2);
+        }
+        if (zo9Var.o2 || zo9Var.k2 || zo9Var.l2) {
+            zo9Var.f2.l1(editable2);
+            return;
+        }
+        zo9Var.j2 = true;
+        boolean z = false;
+        for (int length = editable2.length() - 1; length >= 0; length--) {
+            if (editable2.charAt(length) == '\n') {
+                editable2.delete(length, length + 1);
+                z = true;
+            }
+        }
+        zo9Var.j2 = false;
+        yo9 yo9Var = zo9Var.f2;
+        if (z) {
+            yo9Var.F1(zo9Var);
+        } else {
+            yo9Var.l1(editable2);
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        yo9 yo9Var;
+        zo9 zo9Var = this.a;
+        if (zo9Var.j2 || (yo9Var = zo9Var.f2) == null) {
+            return;
+        }
+        yo9Var.z(i2, i3);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        zo9 zo9Var = this.a;
+        if (i2 > 0 && i3 == 0) {
+            zo9Var.z2 = SystemClock.uptimeMillis();
+        }
+        zo9Var.w2 = true;
+        zo9Var.O();
+        zo9Var.setLongClickable(zo9Var.length() == 0);
     }
 }

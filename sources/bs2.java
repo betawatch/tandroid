@@ -10,7 +10,7 @@ import android.os.SystemClock;
 import android.view.WindowManager;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class bs2 implements SensorEventListener {
     public float E;
@@ -18,7 +18,7 @@ public final class bs2 implements SensorEventListener {
     public float G;
     public boolean H;
     public long I;
-    public final vi6 a;
+    public final wi6 a;
     public SensorManager b;
     public Sensor c;
     public Sensor d;
@@ -32,8 +32,8 @@ public final class bs2 implements SensorEventListener {
     public boolean x;
     public float y;
 
-    public bs2(vi6 vi6Var) {
-        this.a = vi6Var;
+    public bs2(wi6 wi6Var) {
+        this.a = wi6Var;
     }
 
     public final void a(Location location) {
@@ -43,7 +43,7 @@ public final class bs2 implements SensorEventListener {
         try {
             this.y = new GeomagneticField((float) location.getLatitude(), (float) location.getLongitude(), (float) location.getAltitude(), System.currentTimeMillis()).getDeclination();
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
     }
 
@@ -91,13 +91,13 @@ public final class bs2 implements SensorEventListener {
         try {
             windowManager = (WindowManager) a.b.getSystemService("window");
         } catch (Exception e) {
-            bg4.g(e, true);
+            cg4.g(e, true);
         }
         if (windowManager != null && windowManager.getDefaultDisplay() != null) {
             i = windowManager.getDefaultDisplay().getRotation();
-            i2 = rv7.M1;
+            i2 = sv7.M1;
             if (i == 1) {
-                i3 = rv7.N1;
+                i3 = sv7.N1;
                 if (i != 2) {
                     if (i != 3) {
                         i3 = 2;
@@ -161,7 +161,7 @@ public final class bs2 implements SensorEventListener {
             return;
         }
         i = 0;
-        i2 = rv7.M1;
+        i2 = sv7.M1;
         if (i == 1) {
         }
         if (SensorManager.remapCoordinateSystem(this.h, i2, i3, this.n)) {

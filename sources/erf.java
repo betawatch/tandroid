@@ -1,16 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class erf {
-    public final Throwable a;
+    public final elf a;
+    public final Long b;
+    public final gsf c;
 
-    static {
-        new erf(new j2("Failure occurred while trying to finish a future.", (byte) 5));
-    }
-
-    public erf(Throwable th) {
-        th.getClass();
-        this.a = th;
+    public /* synthetic */ erf(byd bydVar) {
+        this.a = (elf) bydVar.b;
+        this.b = (Long) bydVar.c;
+        this.c = (gsf) bydVar.d;
     }
 }

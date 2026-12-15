@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import android.os.Build;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzy extends zpb implements gw4 {
+final class zzy extends dqb implements hw4 {
     final /* synthetic */ zzz zza;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -18,14 +18,14 @@ final class zzy extends zpb implements gw4 {
         return new zzy(this.zza, qz2Var);
     }
 
-    @Override // gw4
+    @Override // hw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzy) create((zzhk) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+        return ((zzy) create((zzhk) obj, (qz2) obj2)).invokeSuspend(ojc.a);
     }
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
-        a9f.b(obj);
+        c9f.b(obj);
         zzyu zzf = zzyx.zzf();
         zzz zzzVar = this.zza;
         zzyw zzb = zzz.zzb(zzzVar, Build.MANUFACTURER);

@@ -1,79 +1,39 @@
 // default package
 
-import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.IBinder;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
 import android.util.SparseArray;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class yh9 implements IBinder.DeathRecipient {
-    public final Messenger a;
-    public final cd b;
-    public final Messenger c;
-    public int f;
-    public int h;
-    public final /* synthetic */ ei9 r;
-    public int d = 1;
-    public int e = 1;
-    public final SparseArray n = new SparseArray();
+public final class yh9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zh9 b;
 
-    public yh9(ei9 ei9Var, Messenger messenger) {
-        this.r = ei9Var;
-        this.a = messenger;
-        cd cdVar = new cd(this);
-        this.b = cdVar;
-        this.c = new Messenger(cdVar);
+    public /* synthetic */ yh9(zh9 zh9Var, byte b) {
+        this.a = b;
+        this.b = zh9Var;
     }
 
-    public final void a(int i) {
-        int i2 = this.d;
-        this.d = i2 + 1;
-        b(5, i2, i, null, null);
-    }
-
-    public final boolean b(int i, int i2, int i3, Object obj, Bundle bundle) {
-        Message obtain = Message.obtain();
-        obtain.what = i;
-        obtain.arg1 = i2;
-        obtain.arg2 = i3;
-        obtain.obj = obj;
-        obtain.setData(bundle);
-        obtain.replyTo = this.c;
-        try {
-            this.a.send(obtain);
-            return true;
-        } catch (DeadObjectException unused) {
-            return false;
-        } catch (RemoteException e) {
-            if (i == 2) {
-                return false;
-            }
-            Log.e("MediaRouteProviderProxy", "Could not send message to service.", e);
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        zh9 zh9Var = this.b;
+        switch (b) {
+            case 0:
+                SparseArray sparseArray = zh9Var.n;
+                int size = sparseArray.size();
+                for (int i = 0; i < size; i++) {
+                    ((ci9) sparseArray.valueAt(i)).getClass();
+                    ci9.a(null, null);
+                }
+                sparseArray.clear();
+                break;
+            default:
+                fi9 fi9Var = zh9Var.r;
+                if (fi9Var.E == zh9Var) {
+                    fi9Var.p();
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // android.os.IBinder.DeathRecipient
-    public final void binderDied() {
-        this.r.s.post(new xh9(this, (byte) 1));
-    }
-
-    public final void c(int i, int i2) {
-        Bundle j = d37.j(i2, "volume");
-        int i3 = this.d;
-        this.d = i3 + 1;
-        b(7, i3, i, null, j);
-    }
-
-    public final void d(int i, int i2) {
-        Bundle j = d37.j(i2, "volume");
-        int i3 = this.d;
-        this.d = i3 + 1;
-        b(8, i3, i, null, j);
     }
 }

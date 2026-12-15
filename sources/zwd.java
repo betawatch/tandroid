@@ -1,19 +1,13 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class zwd implements s8e, IInterface {
-    public final IBinder a;
+public final class zwd {
+    public final e9e a;
+    public final p84 b;
 
-    public zwd(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    public zwd(e9e e9eVar, p84 p84Var) {
+        this.a = e9eVar;
+        this.b = p84Var;
     }
 }

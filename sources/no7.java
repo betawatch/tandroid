@@ -1,24 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class no7 implements im7 {
-    public final long a;
-    public final long b;
-    public final long c;
+public final class no7 implements jm7 {
+    public final float a;
+    public final float b;
 
-    public no7(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+    public no7(float f, float f2) {
+        m7f.e("Invalid latitude or longitude", f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f);
+        this.a = f;
+        this.b = f2;
     }
 
-    @Override // im7
-    public final hs4 a() {
+    @Override // jm7
+    public final is4 a() {
         return null;
     }
 
-    @Override // im7
+    @Override // jm7
     public final byte[] c() {
         return null;
     }
@@ -27,22 +26,24 @@ public final class no7 implements im7 {
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof no7)) {
-            return false;
+        if (obj != null && no7.class == obj.getClass()) {
+            no7 no7Var = (no7) obj;
+            if (this.a == no7Var.a && this.b == no7Var.b) {
+                return true;
+            }
         }
-        no7 no7Var = (no7) obj;
-        return this.a == no7Var.a && this.b == no7Var.b && this.c == no7Var.c;
+        return false;
     }
 
     public final int hashCode() {
-        return d4f.b(this.c) + ((d4f.b(this.b) + ((d4f.b(this.a) + 527) * 31)) * 31);
+        return Float.valueOf(this.b).hashCode() + ((Float.valueOf(this.a).hashCode() + 527) * 31);
     }
 
     public final String toString() {
-        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
+        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
     }
 
-    @Override // im7
-    public final void b(qz6 qz6Var) {
+    @Override // jm7
+    public final void b(rz6 rz6Var) {
     }
 }

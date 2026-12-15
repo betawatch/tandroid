@@ -3,9 +3,9 @@
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnectionFactory;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vm0 implements wm0, re6, c47, ew2, NativeLifecycleLock.NativePointerCallable {
+public final /* synthetic */ class vm0 implements wm0, se6, d47, ew2, NativeLifecycleLock.NativePointerCallable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
     public final /* synthetic */ int c;
@@ -20,10 +20,10 @@ public final /* synthetic */ class vm0 implements wm0, re6, c47, ew2, NativeLife
     public final void accept(Object obj) {
         switch (this.a) {
             case 4:
-                ((ip8) obj).J(this.b, this.c);
+                ((jp8) obj).J(this.b, this.c);
                 break;
             default:
-                ((ip8) obj).s0(this.b, this.c);
+                ((jp8) obj).s0(this.b, this.c);
                 break;
         }
     }
@@ -35,25 +35,25 @@ public final /* synthetic */ class vm0 implements wm0, re6, c47, ew2, NativeLife
         return lambda$startAecDump$10;
     }
 
-    @Override // c47
-    public final void d(z27 z27Var, int i) {
-        z27Var.c(i, this.b, this.c);
+    @Override // d47
+    public final void d(a37 a37Var, int i) {
+        a37Var.c(i, this.b, this.c);
     }
 
-    @Override // re6
+    @Override // se6
     public final void invoke(Object obj) {
         switch (this.a) {
             case 1:
-                ((vo8) obj).M(this.b, this.c);
+                ((wo8) obj).M(this.b, this.c);
                 break;
             default:
-                ((vo8) obj).M(this.b, this.c);
+                ((wo8) obj).M(this.b, this.c);
                 break;
         }
     }
 
     @Override // wm0
-    public final int m(yxb yxbVar, boolean z) {
+    public final int m(ayb aybVar, boolean z) {
         return z ? this.b : this.c;
     }
 }

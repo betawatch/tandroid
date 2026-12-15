@@ -8,7 +8,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class d83 extends ImageView {
     public final /* synthetic */ byte a;
@@ -29,9 +29,9 @@ public final class d83 extends ImageView {
             case 1:
                 FrameLayout frameLayout = (FrameLayout) this.b;
                 int min = Math.min(View.MeasureSpec.getSize(i), bm.M(360.0f));
-                js5 js5Var = (js5) this.c;
-                if (js5Var.a.getHeight() > 0) {
-                    min = Math.min(min, Math.max(bm.M(120.0f), ((((js5Var.a.getHeight() - js5Var.a.getPaddingTop()) - js5Var.a.getPaddingBottom()) - frameLayout.getPaddingTop()) - frameLayout.getPaddingBottom()) - bm.M(16.0f)));
+                ks5 ks5Var = (ks5) this.c;
+                if (ks5Var.a.getHeight() > 0) {
+                    min = Math.min(min, Math.max(bm.M(120.0f), ((((ks5Var.a.getHeight() - ks5Var.a.getPaddingTop()) - ks5Var.a.getPaddingBottom()) - frameLayout.getPaddingTop()) - frameLayout.getPaddingBottom()) - bm.M(16.0f)));
                 }
                 super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30));
                 break;
@@ -53,16 +53,16 @@ public final class d83 extends ImageView {
                     removeCallbacks(f83Var.h);
                 }
                 super.onTouchEvent(motionEvent);
-                return ((GestureDetector) ((wl4) this.b).b).onTouchEvent(motionEvent);
+                return ((GestureDetector) ((xl4) this.b).b).onTouchEvent(motionEvent);
             default:
                 return super.onTouchEvent(motionEvent);
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d83(jd9 jd9Var, Context context) {
+    public d83(kd9 kd9Var, Context context) {
         super(context);
         this.a = (byte) 2;
-        this.c = jd9Var;
+        this.c = kd9Var;
     }
 }

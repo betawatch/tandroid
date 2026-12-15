@@ -1,164 +1,60 @@
 // default package
 
-import java.util.Arrays;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class gff {
-    public static final gff f = new gff(0, new int[0], new Object[0], false);
-    public int a;
-    public int[] b;
-    public Object[] c;
-    public int d = -1;
-    public boolean e;
-
-    public gff(int i, int[] iArr, Object[] objArr, boolean z) {
-        this.a = i;
-        this.b = iArr;
-        this.c = objArr;
-        this.e = z;
-    }
-
-    public static gff b() {
-        return new gff(0, new int[8], new Object[8], true);
-    }
-
-    public final void a(int i, Object obj) {
-        if (!this.e) {
-            xad.b();
-            return;
-        }
-        int i2 = this.a;
-        int[] iArr = this.b;
-        if (i2 == iArr.length) {
-            int i3 = i2 + (i2 < 4 ? 8 : i2 >> 1);
-            this.b = Arrays.copyOf(iArr, i3);
-            this.c = Arrays.copyOf(this.c, i3);
-        }
-        int[] iArr2 = this.b;
-        int i4 = this.a;
-        iArr2[i4] = i;
-        this.c[i4] = obj;
-        this.a = i4 + 1;
-    }
-
-    public final void c(vid vidVar) {
-        if (this.a != 0) {
-            vidVar.getClass();
-            bze bzeVar = (bze) vidVar.b;
-            for (int i = 0; i < this.a; i++) {
-                int i2 = this.b[i];
-                Object obj = this.c[i];
-                int i3 = i2 >>> 3;
-                int i4 = i2 & 7;
-                if (i4 == 0) {
-                    long longValue = ((Long) obj).longValue();
-                    bzeVar.c(i3, 0);
-                    bzeVar.d(longValue);
-                } else if (i4 == 1) {
-                    long longValue2 = ((Long) obj).longValue();
-                    bzeVar.c(i3, 1);
-                    bzeVar.j(longValue2);
-                } else if (i4 == 2) {
-                    vidVar.i(i3, (iye) obj);
-                } else if (i4 == 3) {
-                    bzeVar.c(i3, 3);
-                    ((gff) obj).c(vidVar);
-                    bzeVar.c(i3, 4);
-                } else if (i4 != 5) {
-                    prb.c(new l5f("Protocol message tag had invalid wire type."));
-                    return;
-                } else {
-                    int intValue = ((Integer) obj).intValue();
-                    bzeVar.c(i3, 5);
-                    bzeVar.l(intValue);
-                }
-            }
-        }
-    }
-
-    public final int d() {
-        int n;
-        int i = this.d;
-        if (i != -1) {
-            return i;
-        }
+public abstract class gff {
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String k;
+        int i = 0;
         int i2 = 0;
-        for (int i3 = 0; i3 < this.a; i3++) {
-            int i4 = this.b[i3];
-            int i5 = i4 >>> 3;
-            int i6 = i4 & 7;
-            if (i6 == 0) {
-                n = bze.n(i5, ((Long) this.c[i3]).longValue());
-            } else if (i6 == 1) {
-                ((Long) this.c[i3]).getClass();
-                n = bze.r(i5);
-            } else if (i6 == 2) {
-                n = bze.i(i5, (iye) this.c[i3]);
-            } else if (i6 == 3) {
-                i2 = ((gff) this.c[i3]).d() + (bze.m(i5) << 1) + i2;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
+                break;
+            }
+            Object obj = objArr[i2];
+            if (obj == null) {
+                k = "null";
             } else {
-                if (i6 != 5) {
-                    jja.l(new l5f("Protocol message tag had invalid wire type."));
-                    return 0;
+                try {
+                    k = obj.toString();
+                } catch (Exception e) {
+                    String x = jo4.x(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(x), (Throwable) e);
+                    k = o40.k("<", x, " threw ", e.getClass().getName(), ">");
                 }
-                ((Integer) this.c[i3]).getClass();
-                n = bze.v(i5);
             }
-            i2 = n + i2;
+            objArr[i2] = k;
+            i2++;
         }
-        this.d = i2;
-        return i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !(obj instanceof gff)) {
-            return false;
-        }
-        gff gffVar = (gff) obj;
-        int i = this.a;
-        if (i == gffVar.a) {
-            int[] iArr = this.b;
-            int[] iArr2 = gffVar.b;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= i) {
-                    Object[] objArr = this.c;
-                    Object[] objArr2 = gffVar.c;
-                    int i3 = this.a;
-                    for (int i4 = 0; i4 < i3; i4++) {
-                        if (objArr[i4].equals(objArr2[i4])) {
-                        }
-                    }
-                    return true;
-                }
-                if (iArr[i2] != iArr2[i2]) {
-                    break;
-                }
-                i2++;
+        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
             }
+            sb.append((CharSequence) str, i3, indexOf);
+            sb.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        int i2 = (i + 527) * 31;
-        int[] iArr = this.b;
-        int i3 = 17;
-        int i4 = 17;
-        for (int i5 = 0; i5 < i; i5++) {
-            i4 = (i4 * 31) + iArr[i5];
+        sb.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb.append(" [");
+            sb.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb.append(", ");
+                sb.append(objArr[i4]);
+            }
+            sb.append(']');
         }
-        int i6 = (i2 + i4) * 31;
-        Object[] objArr = this.c;
-        int i7 = this.a;
-        for (int i8 = 0; i8 < i7; i8++) {
-            i3 = (i3 * 31) + objArr[i8].hashCode();
-        }
-        return i6 + i3;
+        return sb.toString();
     }
 }

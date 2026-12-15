@@ -1,22 +1,43 @@
 // default package
 
-import android.os.SystemClock;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class zd4 implements fs4 {
-    @Override // fs4
-    public final void a() {
-        de4.b = SystemClock.elapsedRealtime();
+public final /* synthetic */ class zd4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ int c;
+
+    public /* synthetic */ zd4(int[] iArr, int i) {
+        this.a = (byte) 0;
+        this.c = i;
+        this.b = iArr;
     }
 
-    @Override // fs4
-    public final void b() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = de4.b;
-        if (j != 0 && elapsedRealtime - j > 300000) {
-            de4.c = elapsedRealtime;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                ee4.j.f(i, iArr[0], 0, false);
+                break;
+            case 1:
+                bm.f3(new zd4((byte) 2, i, iArr));
+                break;
+            default:
+                int i2 = iArr[0];
+                if (i2 != 0) {
+                    ee4.a(ee4.j.f(i, i2, 0, false));
+                    break;
+                }
+                break;
         }
-        de4.b = 0L;
+    }
+
+    public /* synthetic */ zd4(byte b, int i, int[] iArr) {
+        this.a = b;
+        this.b = iArr;
+        this.c = i;
     }
 }

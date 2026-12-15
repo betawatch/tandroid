@@ -1,71 +1,143 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.os.Bundle;
+import java.util.regex.Pattern;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class poa implements View.OnClickListener {
+public final /* synthetic */ class poa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qsa b;
+    public final /* synthetic */ rsa b;
 
-    public /* synthetic */ poa(qsa qsaVar, byte b) {
+    public /* synthetic */ poa(rsa rsaVar, byte b) {
         this.a = b;
-        this.b = qsaVar;
+        this.b = rsaVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        qsa qsaVar = this.b;
+        byte b2 = 0;
+        rsa rsaVar = this.b;
         switch (b) {
             case 0:
-                int closestTab = qsaVar.getClosestTab();
-                s06 K = s06.K(qsaVar.y1, view);
-                K.Q = false;
-                if (qsaVar.M(closestTab, new iv8(K, (byte) 15))) {
-                    if (closestTab == 13 || closestTab == 11) {
-                        K.d0(0.0f, -bm.M(52.0f));
-                    } else {
-                        K.q0 = true;
-                    }
-                    K.s = (short) 0;
-                    K.c0();
-                    break;
-                }
+                rsaVar.j0();
                 break;
             case 1:
-                iva ivaVar = qsaVar.J;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = ivaVar.b;
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.d();
+                rsaVar.u2 = (int) rsaVar.S0.c(rsa.A2);
+                rsaVar.p();
+                if (rsaVar.b0 != null) {
+                    rsaVar.K1();
                 }
-                if (qsaVar.M(qsaVar.getClosestTab(), new r89(qsaVar, (byte) 10))) {
-                    ivaVar.U(null, null);
+                lra[] lraVarArr = rsaVar.n0;
+                if (lraVarArr != null) {
+                    for (lra lraVar : lraVarArr) {
+                        if (lraVar != null) {
+                            int paddingTop = lraVar.h.getPaddingTop();
+                            upa upaVar = lraVar.h;
+                            int paddingLeft = upaVar.getPaddingLeft();
+                            int V = rsaVar.V(lraVar.F);
+                            int paddingRight = lraVar.h.getPaddingRight();
+                            upa upaVar2 = lraVar.h;
+                            int U = rsaVar.U(rsaVar.w0());
+                            upaVar2.j3 = U;
+                            upaVar.setPadding(paddingLeft, V, paddingRight, U);
+                            bm.K(lraVar.h, new toa(lraVar, paddingTop - lraVar.h.getPaddingTop(), b2));
+                        }
+                    }
                     break;
                 }
                 break;
             case 2:
-                qsaVar.F(true);
+                rsaVar.setVisibleHeight(rsaVar.S1);
                 break;
             case 3:
-                if (qsaVar.t0.getAlpha() >= 0.1f) {
-                    lpa lpaVar = qsaVar.b0;
-                    if (lpaVar != null && lpaVar.h()) {
-                        lpaVar.j();
-                    }
-                    ppa ppaVar = qsaVar.c0;
-                    if (ppaVar != null && ppaVar.f) {
-                        qsaVar.v1(true);
-                        break;
-                    }
+                dk.P(rsaVar.getContext(), rsaVar.y1, rsaVar.I1, new roa(rsaVar));
+                break;
+            case 4:
+                Bundle j = e37.j(2, TeXSymbolParser.TYPE_ATTR);
+                j.putLong("dialog_id", -rsaVar.g1.id);
+                xs6 xs6Var = new xs6(j, null);
+                xs6Var.c = rsaVar.g1;
+                rsaVar.y1.presentFragment(xs6Var);
+                break;
+            case 5:
+                e eVar = rsaVar.y1;
+                xlb D = xlb.D(eVar.getParentActivity(), eVar.getCurrentAccount());
+                long j2 = rsaVar.m1;
+                String currentLang = rsaVar.a0.getCurrentLang();
+                D.w0 = j2;
+                D.x0 = currentLang;
+                D.R(null);
+                D.w0 = j2;
+                D.x0 = currentLang;
+                break;
+            case 6:
+                rsaVar.a0.f();
+                break;
+            case 7:
+                lpa lpaVar = rsaVar.a0;
+                if (lpaVar.d()) {
+                    lpaVar.h();
+                    break;
+                } else {
+                    lpaVar.f();
+                    break;
+                }
+            case 8:
+                lpa lpaVar2 = rsaVar.a0;
+                lpaVar2.b(lpaVar2.getCurrentLang());
+                break;
+            case 9:
+                e eVar2 = rsaVar.y1;
+                eVar2.getMessagesController().c5(false);
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", eVar2.getUserConfig().e());
+                eVar2.presentFragment(new gw1(bundle), true);
+                break;
+            case 10:
+                e eVar3 = rsaVar.y1;
+                try {
+                    qy6 mediaDataController = eVar3.getMediaDataController();
+                    long e = eVar3.getUserConfig().e();
+                    Pattern pattern = qy6.U1;
+                    mediaDataController.z0(e, 0, null);
+                    break;
+                } catch (Exception e2) {
+                    cg4.g(e2, true);
+                    return;
+                }
+            case 11:
+                e eVar4 = rsaVar.y1;
+                TLRPC.User f = eVar4.getUserConfig().f();
+                dk.r(eVar4, false, null, f, false, true, false, true, new y0a(rsaVar, f, (byte) 7));
+                break;
+            case 12:
+                mpa mpaVar = rsaVar.b0;
+                mpaVar.getClass();
+                mpaVar.i(new p29(mpaVar, (byte) 1), null);
+                break;
+            case 13:
+                rsaVar.b0.setReordering(true);
+                break;
+            case 14:
+                if (!rsaVar.q0()) {
+                    rsaVar.H1();
+                    break;
                 }
                 break;
             default:
-                e eVar = qsaVar.y1;
-                eVar.getMessagesController().a4.edit().putBoolean("story_keep", true).apply();
-                ulb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
+                rsaVar.p1(false);
+                cva cvaVar = rsaVar.I;
+                if (cvaVar != null) {
+                    cvaVar.x(true);
+                } else {
+                    rsaVar.H.r(true);
+                }
+                rsaVar.d1 = 0;
                 break;
         }
     }

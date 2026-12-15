@@ -1,27 +1,34 @@
 // default package
 
-/* loaded from: classes.dex */
-public abstract class dqd {
-    public static final Class a;
-    public static final boolean b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    static {
-        Class<?> cls;
-        Class<?> cls2 = null;
-        try {
-            cls = Class.forName("libcore.io.Memory");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        try {
-            cls2 = Class.forName("org.robolectric.Robolectric");
-        } catch (Throwable unused2) {
-        }
-        b = cls2 != null;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class dqd extends c4 {
+    public static final Parcelable.Creator<dqd> CREATOR = new fpd((byte) 7);
+    public final String a;
+
+    public dqd(String str) {
+        this.a = str;
     }
 
-    public static boolean a() {
-        return (a == null || b) ? false : true;
+    public final boolean equals(Object obj) {
+        if (obj instanceof dqd) {
+            return j6f.a(this.a, ((dqd) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o9f.r(parcel, 20293);
+        o9f.l(parcel, 1, this.a);
+        o9f.s(parcel, r);
     }
 }

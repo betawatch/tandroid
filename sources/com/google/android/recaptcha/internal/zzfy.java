@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-final class zzfy extends zpb implements sv4 {
+final class zzfy extends dqb implements tv4 {
     int zza;
     final /* synthetic */ zzhk zzb;
     final /* synthetic */ zzgb zzc;
@@ -23,15 +23,15 @@ final class zzfy extends zpb implements sv4 {
         return new zzfy(this.zzb, this.zzc, this.zzd, this.zze, qz2Var);
     }
 
-    @Override // sv4
+    @Override // tv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj) {
-        return ((zzfy) create((qz2) obj)).invokeSuspend(mjc.a);
+        return ((zzfy) create((qz2) obj)).invokeSuspend(ojc.a);
     }
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        a9f.b(obj);
+        c9f.b(obj);
         if (i != 0) {
             return obj;
         }

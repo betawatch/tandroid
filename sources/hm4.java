@@ -1,29 +1,36 @@
 // default package
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
+import android.util.Log;
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class hm4 extends BroadcastReceiver {
-    public static final AtomicReference b = new AtomicReference();
-    public final Context a;
+public final class hm4 implements ye0 {
+    public static final AtomicReference a = new AtomicReference();
 
-    public hm4(Context context) {
-        this.a = context;
-    }
-
-    @Override // android.content.BroadcastReceiver
-    public final void onReceive(Context context, Intent intent) {
-        synchronized (im4.k) {
-            Iterator it = ((jt) im4.l.values()).iterator();
-            while (it.hasNext()) {
-                ((im4) it.next()).e();
+    @Override // ye0
+    public final void a(boolean z) {
+        synchronized (jm4.k) {
+            ArrayList arrayList = new ArrayList(jm4.l.values());
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                jm4 jm4Var = (jm4) obj;
+                if (jm4Var.e.get()) {
+                    Log.d("FirebaseApp", "Notifying background state change listeners.");
+                    Iterator it = jm4Var.i.iterator();
+                    while (it.hasNext()) {
+                        jm4 jm4Var2 = ((gm4) it.next()).a;
+                        if (!z) {
+                            ((de3) jm4Var2.h.get()).c();
+                        }
+                    }
+                }
             }
         }
-        this.a.unregisterReceiver(this);
     }
 }

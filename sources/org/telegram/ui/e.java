@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class e extends AnimatorListenerAdapter {
     public final /* synthetic */ o a;
@@ -29,11 +29,11 @@ public final class e extends AnimatorListenerAdapter {
             if (pxVar != null) {
                 pxVar.z();
             }
-            Object l = io4.l(1, oVar.e0);
+            Object l = jo4.l(1, oVar.e0);
             oVar.Q0.Q(oVar.v0[0].b);
-            fwb fwbVar = oVar.Q0;
-            fwbVar.z0 = oVar.v0[0].d;
-            fwbVar.e(true);
+            hwb hwbVar = oVar.Q0;
+            hwbVar.z0 = oVar.v0[0].d;
+            hwbVar.e(true);
             oVar.g0(false);
             oVar.d0();
             oVar.v0[1].a();
@@ -42,7 +42,7 @@ public final class e extends AnimatorListenerAdapter {
                 ((ww) l).a();
             }
             if (l instanceof TLRPC.WebPage) {
-                u8d.o((TLRPC.WebPage) l);
+                w8d.o((TLRPC.WebPage) l);
             }
         } else {
             oVar.S();

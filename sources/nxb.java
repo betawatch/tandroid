@@ -1,45 +1,97 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nxb implements xmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ String c;
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.TextureView;
+import android.view.View;
+import java.util.ArrayList;
 
-    public /* synthetic */ nxb(boolean z, String str, byte b) {
-        this.a = b;
-        this.b = z;
-        this.c = str;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final class nxb extends TextureView {
+    public static Boolean f;
+    public lxb a;
+    public final oo b;
+    public final ArrayList c;
+    public Runnable d;
+    public boolean e;
+
+    public nxb(Context context, Runnable runnable) {
+        super(context);
+        this.b = new oo(this, (byte) 1);
+        this.c = new ArrayList();
+        this.d = runnable;
+        setOpaque(false);
+        setSurfaceTextureListener(new hy5(this, (byte) 5));
     }
 
-    @Override // xmc
-    public final void a(Object obj) {
-        byte b = this.a;
-        String str = this.c;
-        boolean z = this.b;
-        x5d x5dVar = (x5d) obj;
-        switch (b) {
-            case 0:
-                if (x5dVar != null && z && cyb.vm.add(str)) {
-                    byb bybVar = cyb.I;
-                    ayb i = bybVar != null ? bybVar.i(false) : null;
-                    if (i != null && str.equals(i.o)) {
-                        cyb.s1(true);
-                        break;
-                    }
-                }
+    public static void b(Runnable runnable) {
+        if (runnable == null) {
+            return;
+        }
+        if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
+            bm.f3(runnable);
+        } else {
+            runnable.run();
+        }
+    }
+
+    public static boolean c() {
+        Boolean bool = f;
+        if (bool == null) {
+            bool = Boolean.valueOf(mj7.e1().getBoolean("nothanos", false));
+            f = bool;
+        }
+        return bool == null || !bool.booleanValue();
+    }
+
+    public final void a(View view) {
+        int i = 0;
+        int i2 = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i2 >= arrayList.size()) {
                 break;
-            default:
-                if (x5dVar != null && z && cyb.vm.add(str)) {
-                    byb bybVar2 = cyb.I;
-                    xxb xxbVar = bybVar2 != null ? bybVar2.j0 : null;
-                    if (xxbVar != null && str.equals(xxbVar.c)) {
-                        cyb.s1(true);
-                        break;
-                    }
+            }
+            mxb mxbVar = (mxb) arrayList.get(i2);
+            if (mxbVar.a == view) {
+                Runnable runnable = mxbVar.d;
+                if (runnable != null) {
+                    b(runnable);
+                    mxbVar.d = null;
                 }
-                break;
+                arrayList.remove(i2);
+                i2--;
+                z = true;
+            }
+            i2++;
+        }
+        if (z) {
+            return;
+        }
+        lxb lxbVar = this.a;
+        ArrayList arrayList2 = lxbVar.X;
+        if (lxbVar.b.get()) {
+            Handler handler = lxbVar.getHandler();
+            if (handler != null) {
+                handler.sendMessage(handler.obtainMessage(5, view));
+                return;
+            }
+            while (i < arrayList2.size()) {
+                kxb kxbVar = (kxb) arrayList2.get(i);
+                if (kxbVar.a.contains(view)) {
+                    Runnable runnable2 = kxbVar.f;
+                    if (runnable2 != null) {
+                        b(runnable2);
+                        kxbVar.f = null;
+                    }
+                    arrayList2.remove(i);
+                    i--;
+                }
+                i++;
+            }
         }
     }
 }

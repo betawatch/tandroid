@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class io1 implements pmc {
+public final /* synthetic */ class io1 implements rmc {
     public /* synthetic */ io1(gw1 gw1Var) {
     }
 
-    @Override // pmc
+    @Override // rmc
     public final Object run() {
-        return Boolean.valueOf(lxb.c() && ye6.e(65536));
+        return Boolean.valueOf(nxb.c() && ze6.e(65536));
     }
 }

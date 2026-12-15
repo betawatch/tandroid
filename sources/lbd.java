@@ -1,33 +1,27 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class lbd {
-    public final ArrayList a = new ArrayList();
+public final class lbd implements sb5 {
+    public final /* synthetic */ mbd a;
+    public final /* synthetic */ vbd b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ byte[] d;
 
-    public final synchronized boolean a(int i, int i2, boolean z) {
-        int i3 = 0;
-        while (true) {
-            if (i3 >= this.a.size()) {
-                break;
-            }
-            int[] iArr = (int[]) this.a.get(i3);
-            if (iArr[0] != i) {
-                i3++;
-            } else {
-                if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
-                    return false;
-                }
-                this.a.remove(i3);
-            }
-        }
-        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
-        while (this.a.size() > 4) {
-            ArrayList arrayList = this.a;
-            arrayList.remove(arrayList.size() - 1);
-        }
-        return true;
+    public lbd(mbd mbdVar, vbd vbdVar, long j, byte[] bArr) {
+        this.a = mbdVar;
+        this.b = vbdVar;
+        this.c = j;
+        this.d = bArr;
+    }
+
+    @Override // sb5
+    public final void a() {
+        this.b.b(5, null, this.c);
+    }
+
+    @Override // sb5
+    public final void b() {
+        this.b.b(3, null, this.c);
     }
 }

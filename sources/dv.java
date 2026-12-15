@@ -5,22 +5,22 @@ import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class dv extends og9 {
+public final class dv extends pg9 {
     public final /* synthetic */ jv a;
 
     public dv(jv jvVar) {
         this.a = jvVar;
     }
 
-    @Override // og9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, bh9 bh9Var) {
+    @Override // pg9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, ch9 ch9Var) {
         iv ivVar = this.a.w;
         int i = 0;
         rect.bottom = 0;
-        sa7 sa7Var = view instanceof zv ? (sa7) ivVar.b.get(((zv) view).O) : view instanceof uw ? (sa7) ivVar.b.get(((uw) view).M) : null;
-        if (sa7Var == null || sa7Var.m == null) {
+        ta7 ta7Var = view instanceof zv ? (ta7) ivVar.b.get(((zv) view).O) : view instanceof uw ? (ta7) ivVar.b.get(((uw) view).M) : null;
+        if (ta7Var == null || ta7Var.m == null) {
             return;
         }
         Point point = bm.q;
@@ -28,21 +28,21 @@ public final class dv extends og9 {
         int i2 = 0;
         int i3 = 0;
         while (true) {
-            if (i2 >= sa7Var.m.length) {
+            if (i2 >= ta7Var.m.length) {
                 break;
             }
             i3 += (int) Math.ceil(r2[i2] * max);
             i2++;
         }
-        int N = (bm.N(11.0f) * (sa7Var.d - sa7Var.c)) + i3;
+        int N = (bm.N(11.0f) * (ta7Var.d - ta7Var.c)) + i3;
         int size = ivVar.a.size();
         while (true) {
             if (i < size) {
-                sa7 sa7Var2 = (sa7) ivVar.a.get(i);
-                byte b = sa7Var2.c;
-                byte b2 = sa7Var.c;
-                if (b == b2 && ((sa7Var2.a != sa7Var.a || sa7Var2.b != sa7Var.b || b != b2 || sa7Var2.d != sa7Var.d) && b == b2)) {
-                    N = ps9.f(4.0f, (int) Math.ceil(max * sa7Var2.f), N);
+                ta7 ta7Var2 = (ta7) ivVar.a.get(i);
+                byte b = ta7Var2.c;
+                byte b2 = ta7Var.c;
+                if (b == b2 && ((ta7Var2.a != ta7Var.a || ta7Var2.b != ta7Var.b || b != b2 || ta7Var2.d != ta7Var.d) && b == b2)) {
+                    N = qs9.f(4.0f, (int) Math.ceil(max * ta7Var2.f), N);
                     break;
                 }
                 i++;

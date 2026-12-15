@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class q3e implements fz7 {
-    public static final q3e a = new q3e();
-
-    static {
-        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)));
+public final class q3e extends n2e {
+    @Override // n2e
+    public final void a(long j, Object obj) {
+        ((zpd) ((g0e) nfe.l(j, obj))).a = false;
     }
 
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // n2e
+    public final void b(pyd pydVar, pyd pydVar2, long j) {
+        g0e g0eVar = (g0e) nfe.l(j, pydVar);
+        g0e g0eVar2 = (g0e) nfe.l(j, pydVar2);
+        int size = g0eVar.size();
+        int size2 = g0eVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((zpd) g0eVar).a) {
+                g0eVar = g0eVar.f(size2 + size);
+            }
+            g0eVar.addAll(g0eVar2);
         }
-        throw null;
+        if (size > 0) {
+            g0eVar2 = g0eVar;
+        }
+        nfe.d(j, pydVar, g0eVar2);
     }
 }

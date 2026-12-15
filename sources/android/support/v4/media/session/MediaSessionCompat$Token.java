@@ -3,37 +3,37 @@ package android.support.v4.media.session;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class MediaSessionCompat$Token implements Parcelable {
-    public static final Parcelable.Creator<MediaSessionCompat$Token> CREATOR = new q37(3);
+    public static final Parcelable.Creator<MediaSessionCompat$Token> CREATOR = new r37(3);
     public final Parcelable b;
-    public xq5 c;
+    public yq5 c;
     public final Object a = new Object();
-    public ioc d = null;
+    public koc d = null;
 
     public MediaSessionCompat$Token(Parcelable parcelable, d dVar) {
         this.b = parcelable;
         this.c = dVar;
     }
 
-    public final xq5 a() {
-        xq5 xq5Var;
+    public final yq5 a() {
+        yq5 yq5Var;
         synchronized (this.a) {
-            xq5Var = this.c;
+            yq5Var = this.c;
         }
-        return xq5Var;
+        return yq5Var;
     }
 
-    public final void b(xq5 xq5Var) {
+    public final void b(yq5 yq5Var) {
         synchronized (this.a) {
-            this.c = xq5Var;
+            this.c = yq5Var;
         }
     }
 
-    public final void c(ioc iocVar) {
+    public final void c(koc kocVar) {
         synchronized (this.a) {
-            this.d = iocVar;
+            this.d = kocVar;
         }
     }
 

@@ -2,9 +2,9 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class lb0 extends uk6 {
+public final class lb0 extends vk6 {
     public final long a;
     public final Integer b;
     public final j90 c;
@@ -31,11 +31,11 @@ public final class lb0 extends uk6 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof uk6)) {
+        if (!(obj instanceof vk6)) {
             return false;
         }
-        uk6 uk6Var = (uk6) obj;
-        lb0 lb0Var = (lb0) uk6Var;
+        vk6 vk6Var = (vk6) obj;
+        lb0 lb0Var = (lb0) vk6Var;
         if (this.a != lb0Var.a) {
             return false;
         }
@@ -60,7 +60,7 @@ public final class lb0 extends uk6 {
         if (this.d != lb0Var.d) {
             return false;
         }
-        if (!Arrays.equals(this.e, (uk6Var instanceof lb0 ? (lb0) uk6Var : lb0Var).e)) {
+        if (!Arrays.equals(this.e, (vk6Var instanceof lb0 ? (lb0) vk6Var : lb0Var).e)) {
             return false;
         }
         String str = lb0Var.f;

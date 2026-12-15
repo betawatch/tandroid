@@ -1,10 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class vl2 implements c07, b07 {
-    public final c07 a;
-    public b07 b;
+public final class vl2 implements d07, c07 {
+    public final d07 a;
+    public c07 b;
     public ul2[] c = new ul2[0];
     public long d;
     public boolean e;
@@ -14,36 +14,36 @@ public final class vl2 implements c07, b07 {
     public long r;
     public xl2 s;
 
-    public vl2(c07 c07Var, boolean z, long j, long j2, int i) {
-        this.a = c07Var;
+    public vl2(d07 d07Var, boolean z, long j, long j2, int i) {
+        this.a = d07Var;
         this.d = z ? j : -9223372036854775807L;
         this.h = -9223372036854775807L;
         this.n = j;
         this.r = j2;
     }
 
-    @Override // b07
-    public final void a(c07 c07Var) {
+    @Override // c07
+    public final void a(d07 d07Var) {
         if (this.s != null) {
             return;
         }
-        b07 b07Var = this.b;
-        b07Var.getClass();
-        b07Var.a(this);
+        c07 c07Var = this.b;
+        c07Var.getClass();
+        c07Var.a(this);
     }
 
     public final boolean b() {
         return (this.d == -9223372036854775807L || this.e) ? false : true;
     }
 
-    @Override // hha
-    public final void c(iha ihaVar) {
-        b07 b07Var = this.b;
-        b07Var.getClass();
-        b07Var.c(this);
+    @Override // iha
+    public final void c(jha jhaVar) {
+        c07 c07Var = this.b;
+        c07Var.getClass();
+        c07Var.c(this);
     }
 
-    @Override // iha
+    @Override // jha
     public final boolean d() {
         return this.a.d();
     }
@@ -52,31 +52,31 @@ public final class vl2 implements c07, b07 {
     
         if (r4 == false) goto L34;
      */
-    @Override // c07
+    @Override // d07
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final long e(ca4[] ca4VarArr, boolean[] zArr, x1a[] x1aVarArr, boolean[] zArr2, long j) {
+    public final long e(da4[] da4VarArr, boolean[] zArr, y1a[] y1aVarArr, boolean[] zArr2, long j) {
         boolean z;
-        ca4 ca4Var;
-        this.c = new ul2[x1aVarArr.length];
-        x1a[] x1aVarArr2 = new x1a[x1aVarArr.length];
+        da4 da4Var;
+        this.c = new ul2[y1aVarArr.length];
+        y1a[] y1aVarArr2 = new y1a[y1aVarArr.length];
         int i = 0;
         while (true) {
-            x1a x1aVar = null;
-            if (i >= x1aVarArr.length) {
+            y1a y1aVar = null;
+            if (i >= y1aVarArr.length) {
                 break;
             }
             ul2[] ul2VarArr = this.c;
-            ul2 ul2Var = (ul2) x1aVarArr[i];
+            ul2 ul2Var = (ul2) y1aVarArr[i];
             ul2VarArr[i] = ul2Var;
             if (ul2Var != null) {
-                x1aVar = ul2Var.a;
+                y1aVar = ul2Var.a;
             }
-            x1aVarArr2[i] = x1aVar;
+            y1aVarArr2[i] = y1aVar;
             i++;
         }
-        long e = this.a.e(ca4VarArr, zArr, x1aVarArr2, zArr2, j);
+        long e = this.a.e(da4VarArr, zArr, y1aVarArr2, zArr2, j);
         long j2 = this.r;
         long max = Math.max(e, j);
         if (j2 != Long.MIN_VALUE) {
@@ -86,35 +86,35 @@ public final class vl2 implements c07, b07 {
         boolean z2 = false;
         while (true) {
             boolean z3 = true;
-            if (i2 >= x1aVarArr.length) {
+            if (i2 >= y1aVarArr.length) {
                 break;
             }
-            x1a x1aVar2 = x1aVarArr2[i2];
+            y1a y1aVar2 = y1aVarArr2[i2];
             ul2[] ul2VarArr2 = this.c;
-            if (x1aVar2 == null) {
+            if (y1aVar2 == null) {
                 ul2VarArr2[i2] = null;
             } else {
                 ul2 ul2Var2 = ul2VarArr2[i2];
-                if (ul2Var2 == null || ul2Var2.a != x1aVar2) {
+                if (ul2Var2 == null || ul2Var2.a != y1aVar2) {
                     if (b()) {
                         if (e < j) {
                             z = true;
-                        } else if (e == 0 || (ca4Var = ca4VarArr[i2]) == null) {
+                        } else if (e == 0 || (da4Var = da4VarArr[i2]) == null) {
                             z = false;
                         } else {
-                            hs4 n = ca4Var.n();
-                            z = !tm7.a(n.t, n.l);
+                            is4 n = da4Var.n();
+                            z = !um7.a(n.t, n.l);
                         }
                     }
                     z3 = false;
                     ul2[] ul2VarArr3 = this.c;
-                    x1a x1aVar3 = x1aVarArr2[i2];
-                    x1aVar3.getClass();
-                    ul2VarArr3[i2] = new ul2(this, x1aVar3, z3);
+                    y1a y1aVar3 = y1aVarArr2[i2];
+                    y1aVar3.getClass();
+                    ul2VarArr3[i2] = new ul2(this, y1aVar3, z3);
                     z2 |= z3;
                 }
             }
-            x1aVarArr[i2] = this.c[i2];
+            y1aVarArr[i2] = this.c[i2];
             i2++;
         }
         this.d = z2 ? max : -9223372036854775807L;
@@ -124,13 +124,13 @@ public final class vl2 implements c07, b07 {
         return max;
     }
 
-    @Override // c07
+    @Override // d07
     public final void f() {
         this.f = true;
         this.a.f();
     }
 
-    @Override // iha
+    @Override // jha
     public final long g() {
         long g = this.a.g();
         if (g != Long.MIN_VALUE) {
@@ -142,23 +142,23 @@ public final class vl2 implements c07, b07 {
         return Long.MIN_VALUE;
     }
 
-    @Override // c07
-    public final long h(long j, y7a y7aVar) {
+    @Override // d07
+    public final long h(long j, z7a z7aVar) {
         long j2 = this.n;
         if (j == j2) {
             return j2;
         }
-        long j3 = nmc.j(y7aVar.a, 0L, j - j2);
-        long j4 = y7aVar.b;
+        long j3 = pmc.j(z7aVar.a, 0L, j - j2);
+        long j4 = z7aVar.b;
         long j5 = this.r;
-        long j6 = nmc.j(j4, 0L, j5 == Long.MIN_VALUE ? Long.MAX_VALUE : j5 - j);
-        if (j3 != y7aVar.a || j6 != y7aVar.b) {
-            y7aVar = new y7a(j3, j6);
+        long j6 = pmc.j(j4, 0L, j5 == Long.MIN_VALUE ? Long.MAX_VALUE : j5 - j);
+        if (j3 != z7aVar.a || j6 != z7aVar.b) {
+            z7aVar = new z7a(j3, j6);
         }
-        return this.a.h(j, y7aVar);
+        return this.a.h(j, z7aVar);
     }
 
-    @Override // c07
+    @Override // d07
     public final void k() {
         xl2 xl2Var = this.s;
         if (xl2Var != null) {
@@ -167,7 +167,7 @@ public final class vl2 implements c07, b07 {
         this.a.k();
     }
 
-    @Override // c07
+    @Override // d07
     public final long m(long j) {
         this.d = -9223372036854775807L;
         for (ul2 ul2Var : this.c) {
@@ -182,12 +182,12 @@ public final class vl2 implements c07, b07 {
         return j3 != Long.MIN_VALUE ? Math.min(max, j3) : max;
     }
 
-    @Override // c07
+    @Override // d07
     public final void n(long j) {
         this.a.n(j);
     }
 
-    @Override // c07
+    @Override // d07
     public final long p() {
         if (b()) {
             this.e = true;
@@ -213,23 +213,23 @@ public final class vl2 implements c07, b07 {
         return -9223372036854775807L;
     }
 
-    @Override // c07
-    public final void q(b07 b07Var, long j) {
-        this.b = b07Var;
+    @Override // d07
+    public final void q(c07 c07Var, long j) {
+        this.b = c07Var;
         this.a.q(this, j);
     }
 
-    @Override // c07
-    public final acc s() {
+    @Override // d07
+    public final ccc s() {
         return this.a.s();
     }
 
-    @Override // iha
-    public final boolean u(ph6 ph6Var) {
-        return this.a.u(ph6Var);
+    @Override // jha
+    public final boolean u(qh6 qh6Var) {
+        return this.a.u(qh6Var);
     }
 
-    @Override // iha
+    @Override // jha
     public final long v() {
         long v = this.a.v();
         if (v != Long.MIN_VALUE) {
@@ -241,7 +241,7 @@ public final class vl2 implements c07, b07 {
         return Long.MIN_VALUE;
     }
 
-    @Override // iha
+    @Override // jha
     public final void w(long j) {
         this.a.w(j);
     }

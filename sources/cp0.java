@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cp0 implements xmc {
+public final /* synthetic */ class cp0 implements zmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ jp0 b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class cp0 implements xmc {
         this.b = jp0Var;
     }
 
-    @Override // xmc
+    @Override // zmc
     public final void a(Object obj) {
         byte b = this.a;
         byte b2 = 1;

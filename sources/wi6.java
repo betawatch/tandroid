@@ -1,66 +1,172 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wi6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nj6 b;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Intent;
+import android.graphics.PorterDuff;
+import android.location.Location;
+import android.net.Uri;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.messenger.a;
 
-    public /* synthetic */ wi6(nj6 nj6Var, byte b) {
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wi6 implements jq5, zp5, vd, lq5, xh0 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oj6 b;
+
+    public /* synthetic */ wi6(oj6 oj6Var, byte b) {
         this.a = b;
-        this.b = nj6Var;
+        this.b = oj6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // jq5
+    public final boolean a(MotionEvent motionEvent, w65 w65Var) {
+        MotionEvent motionEvent2;
+        Location location;
         byte b = this.a;
-        byte b2 = 1;
-        nj6 nj6Var = this.b;
+        oj6 oj6Var = this.b;
         switch (b) {
             case 0:
-                nj6Var.v0();
-                break;
-            case 1:
-                bq5 bq5Var = nj6Var.G;
-                if (bq5Var != null) {
-                    nj6Var.F.h(bq5Var);
-                    nj6Var.G = null;
-                    break;
+                oj6Var.E0();
+                if (oj6Var.K != 0.0f) {
+                    motionEvent = MotionEvent.obtain(motionEvent);
+                    motionEvent.offsetLocation(0.0f, (-oj6Var.K) / 2.0f);
+                    motionEvent2 = motionEvent;
+                } else {
+                    motionEvent2 = null;
                 }
-                break;
-            case 2:
-                nj6Var.y0();
-                break;
-            case 3:
-                nj6Var.getLocationController().o(0, nj6Var.m0, true);
-                nj6Var.y = false;
-                break;
-            case 4:
-                s65 s65Var = nj6Var.F;
-                if (s65Var != null) {
-                    s65Var.n(bm.M(70.0f), 0, bm.M(70.0f), nj6Var.p0());
+                boolean booleanValue = w65Var.a(motionEvent).booleanValue();
+                if (motionEvent2 != null) {
+                    motionEvent2.recycle();
                 }
-                if (!nj6Var.O.getRadiusSet()) {
-                    double d = nj6Var.M;
-                    qq4 qq4Var = nj6Var.L;
-                    if (d > 0.0d) {
-                        qq4Var.E(d);
-                    } else if (qq4Var != null) {
-                        qq4Var.B();
-                        nj6Var.L = null;
+                return booleanValue;
+            default:
+                if (oj6Var.J0 == null && oj6Var.H0 == null) {
+                    if (motionEvent.getAction() == 0) {
+                        AnimatorSet animatorSet = oj6Var.s0;
+                        if (animatorSet != null) {
+                            animatorSet.cancel();
+                        }
+                        AnimatorSet animatorSet2 = new AnimatorSet();
+                        oj6Var.s0 = animatorSet2;
+                        animatorSet2.setDuration(200L);
+                        oj6Var.s0.playTogether(ObjectAnimator.ofFloat(oj6Var.U, (Property<View, Float>) View.TRANSLATION_Y, oj6Var.B0 - bm.M(10.0f)));
+                        oj6Var.s0.start();
+                    } else if (motionEvent.getAction() == 1) {
+                        AnimatorSet animatorSet3 = oj6Var.s0;
+                        if (animatorSet3 != null) {
+                            animatorSet3.cancel();
+                        }
+                        oj6Var.K = 0.0f;
+                        AnimatorSet animatorSet4 = new AnimatorSet();
+                        oj6Var.s0 = animatorSet4;
+                        animatorSet4.setDuration(200L);
+                        oj6Var.s0.playTogether(ObjectAnimator.ofFloat(oj6Var.U, (Property<View, Float>) View.TRANSLATION_Y, oj6Var.B0));
+                        oj6Var.s0.start();
+                        oj6Var.Q.H();
+                    }
+                    if (motionEvent.getAction() == 2) {
+                        if (!oj6Var.K0) {
+                            ImageView imageView = oj6Var.a;
+                            int i = eyb.dj;
+                            gzb.s(imageView, i, oj6Var.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
+                            oj6Var.a.setTag(Integer.valueOf(i));
+                            oj6Var.K0 = true;
+                        }
+                        t65 t65Var = oj6Var.F;
+                        if (t65Var != null && (location = oj6Var.A0) != null) {
+                            location.setLatitude(((kq5) t65Var.d().b).a);
+                            oj6Var.A0.setLongitude(((kq5) oj6Var.F.d().b).b);
+                        }
+                        oj6Var.Q.L(oj6Var.A0);
                     }
                 }
-                nj6Var.O = null;
-                break;
-            case 5:
-                nj6Var.E0();
-                break;
-            case 6:
-                nj6Var.E0();
+                return w65Var.a(motionEvent).booleanValue();
+        }
+    }
+
+    @Override // xh0
+    public final void b() {
+        oj6 oj6Var = this.b;
+        oj6Var.w0 = false;
+        oj6Var.P0();
+    }
+
+    @Override // lq5
+    public final void c(int i) {
+        View childAt;
+        oj6 oj6Var = this.b;
+        byte b = oj6Var.N0;
+        if (i == 1) {
+            oj6Var.q0 = -1L;
+            if (oj6Var.r0) {
+                oj6Var.r0 = false;
+                oj6Var.S0();
+            }
+            if (oj6Var.N) {
+                return;
+            }
+            if ((b == 0 || b == 1) && oj6Var.R.getChildCount() > 0 && (childAt = oj6Var.R.getChildAt(0)) != null) {
+                cv cvVar = oj6Var.R;
+                View H = cvVar.H(childAt);
+                fh9 V = H == null ? null : cvVar.V(H);
+                if (V == null || V.b() != 0) {
+                    return;
+                }
+                int M = b == 0 ? 0 : bm.M(66.0f);
+                int top = childAt.getTop();
+                if (top < (-M)) {
+                    i15 d = oj6Var.F.d();
+                    oj6Var.I = ((aff) a.j()).newCameraUpdateLatLngZoom((kq5) d.b, d.a);
+                    oj6Var.R.B0(0, top + M, null);
+                }
+            }
+        }
+    }
+
+    @Override // vd
+    public final void o(de deVar, int i) {
+        byte b = this.a;
+        oj6 oj6Var = this.b;
+        switch (b) {
+            case 4:
+                if (oj6Var.getParentActivity() != null) {
+                    try {
+                        Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                        intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                        oj6Var.getParentActivity().startActivity(intent);
+                        break;
+                    } catch (Exception e) {
+                        cg4.g(e, true);
+                        return;
+                    }
+                }
                 break;
             default:
-                bm.f3(new wi6(nj6Var, b2));
+                if (oj6Var.getParentActivity() != null) {
+                    try {
+                        oj6Var.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
                 break;
         }
+    }
+
+    @Override // zp5
+    public final void onLocationChanged(Location location) {
+        if (location == null) {
+            return;
+        }
+        oj6 oj6Var = this.b;
+        oj6Var.F0(location);
+        oj6Var.getLocationController().n(location, oj6Var.l0);
+        oj6Var.l0 = false;
     }
 }

@@ -6,7 +6,7 @@ import java.nio.BufferUnderflowException;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public abstract class yz0 {
     public static final byte[] a = {-75, 0, 60, 0, 1, 4};
@@ -19,20 +19,20 @@ public abstract class yz0 {
     }
 
     public static void b(ByteBuffer byteBuffer, boolean z) {
-        ArrayList b = i6f.b(byteBuffer.asReadOnlyBuffer());
+        ArrayList b = k6f.b(byteBuffer.asReadOnlyBuffer());
         int size = b.size();
         int i = 0;
         while (i < size) {
             Object obj = b.get(i);
             i++;
-            kz7 kz7Var = (kz7) obj;
-            byte b2 = kz7Var.a;
-            ByteBuffer byteBuffer2 = kz7Var.b;
+            lz7 lz7Var = (lz7) obj;
+            byte b2 = lz7Var.a;
+            ByteBuffer byteBuffer2 = lz7Var.b;
             if (b2 == 5) {
                 try {
-                    k7f.f(b2 == 5);
+                    m7f.f(b2 == 5);
                     ByteBuffer asReadOnlyBuffer = byteBuffer2.asReadOnlyBuffer();
-                    if (i6f.a(asReadOnlyBuffer) == 4) {
+                    if (k6f.a(asReadOnlyBuffer) == 4) {
                         if (z && asReadOnlyBuffer.remaining() >= 6) {
                             int position = asReadOnlyBuffer.position();
                             for (int i2 = 0; i2 < 6; i2++) {

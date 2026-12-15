@@ -1,51 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.content.Context;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.LaunchActivity;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class buf extends zuf {
-    public final transient int h;
-    public final transient int n;
-    public final /* synthetic */ zuf r;
+public final class buf {
+    public static WeakReference b;
+    public final qe4 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public buf(zuf zufVar, int i, int i2) {
-        super((byte) 3);
-        this.r = zufVar;
-        this.h = i;
-        this.n = i2;
+    public buf(Context context) {
+        this.a = new qe4(context, w8e.a, xo.g, new wtf((byte) 19));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        jjf.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override // rod
-    public final int i() {
-        return this.r.j() + this.h + this.n;
-    }
-
-    @Override // rod
-    public final int j() {
-        return this.r.j() + this.h;
-    }
-
-    @Override // rod
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override // zuf, java.util.List
-    /* renamed from: l */
-    public final zuf subList(int i, int i2) {
-        jjf.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    public static synchronized buf a(LaunchActivity launchActivity) {
+        buf bufVar;
+        synchronized (buf.class) {
+            WeakReference weakReference = b;
+            bufVar = weakReference == null ? null : (buf) weakReference.get();
+            if (bufVar == null) {
+                bufVar = new buf(launchActivity.getApplicationContext());
+                b = new WeakReference(bufVar);
+            }
+        }
+        return bufVar;
     }
 }

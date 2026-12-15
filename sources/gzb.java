@@ -1,727 +1,883 @@
 // default package
 
-import android.graphics.Paint;
+import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.StateListDrawable;
-import android.text.SpannedString;
-import android.text.TextPaint;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.ScrollView;
 import android.widget.TextView;
-import java.lang.reflect.Field;
-import java.util.HashMap;
-import org.telegram.tgnet.TLObject;
+import androidx.recyclerview.widget.RecyclerView;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.Components.AnimatedArrowDrawable;
-import org.telegram.ui.Components.CheckBox;
 import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.GroupCreateCheckBox;
-import org.telegram.ui.Components.NumberTextView;
-import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class gzb {
-    public final View a;
-    public final Paint[] b;
-    public final Drawable[] c;
-    public final Class[] d;
-    public final int e;
-    public final String f;
-    public fzb g;
-    public int h;
-    public final boolean[] i;
-    public final int j;
-    public final String[] k;
-    public final HashMap l;
-    public final HashMap m;
-    public yxb n;
+public abstract class gzb {
+    public static final fzb a = new fzb();
+    public static int b = 1;
+    public static long c = -1;
+    public static float d;
 
-    public gzb(View view, int i, Class[] clsArr, String[] strArr, Drawable[] drawableArr, fzb fzbVar, int i2) {
-        this.i = new boolean[1];
-        this.e = i2;
-        this.b = null;
-        this.c = drawableArr;
-        this.a = view;
-        this.j = i;
-        this.d = clsArr;
-        this.k = strArr;
-        this.g = fzbVar;
-        this.l = new HashMap();
-        this.m = new HashMap();
-        if (view instanceof lx3) {
-            this.a = ((lx3) view).getEditText();
-        }
+    public static void A(EditTextBoldCursor editTextBoldCursor, int i, ayb aybVar) {
+        l(editTextBoldCursor, 34, i, aybVar);
     }
 
-    public static boolean b(int i, View view) {
-        if (i < 0 || view == null) {
-            return false;
-        }
-        Object tag = view.getTag();
-        return (tag instanceof Integer) && ((Integer) tag).intValue() == i;
+    public static void B(View view, Drawable drawable, czb czbVar, ayb aybVar) {
+        view.setBackground(drawable);
+        j(view, drawable, czbVar, null, aybVar);
     }
 
-    public final void a(Object obj, View view, int i) {
-        boolean z = obj instanceof View;
-        if (z) {
-            ((View) obj).invalidate();
+    public static void C(TextView textView, int i, ayb aybVar) {
+        n(textView, 3, i, -1, 0, 0.0f, aybVar);
+    }
+
+    public static void D(TextView textView, int i, ayb aybVar) {
+        n(textView, 1, i, -1, 0, 0.0f, aybVar);
+    }
+
+    public static void E(EditTextBoldCursor editTextBoldCursor, int i) {
+        D(editTextBoldCursor, i, null);
+    }
+
+    public static void F(EditTextBoldCursor editTextBoldCursor, int i, int i2, int i3, ayb aybVar) {
+        editTextBoldCursor.v(eyb.u0(i, aybVar), eyb.u0(i2, aybVar), eyb.u0(i3, aybVar));
+        T(editTextBoldCursor, 31, i, aybVar).g = editTextBoldCursor.getLineColor();
+        T(editTextBoldCursor, 32, i2, aybVar).g = editTextBoldCursor.getActiveLineColor();
+        T(editTextBoldCursor, 33, i3, aybVar).g = editTextBoldCursor.getErrorLineColor();
+    }
+
+    public static void G(TextView textView, int i, ayb aybVar) {
+        n(textView, 2, i, -1, 0, 0.0f, aybVar);
+    }
+
+    public static void H(RecyclerView recyclerView, int i, ayb aybVar) {
+        l(recyclerView, 21, i, aybVar);
+    }
+
+    public static void I(int i, ef5 ef5Var) {
+        l(ef5Var, 20, i, null);
+    }
+
+    public static void J(eg9 eg9Var, int i, ayb aybVar) {
+        l(eg9Var, 20, i, aybVar);
+    }
+
+    public static czb K(float f, int i) {
+        return new czb(i, -1, f, 2);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static fzb L(boolean z, int i, HashSet hashSet) {
+        fzb fzbVar = a;
+        if (fzbVar.e) {
+            fzbVar = new fzb();
         }
-        String str = this.f;
-        if (str != null && (obj instanceof gb9)) {
-            ((gb9) obj).h(i, str);
+        fzbVar.e = true;
+        fzbVar.b = z;
+        fzbVar.c = i;
+        fzbVar.d = hashSet;
+        fzbVar.a.clear();
+        return fzbVar;
+    }
+
+    public static czb M(int i) {
+        return new czb(i, -1, 0.0f, 0);
+    }
+
+    public static azb N(View view, int i, int i2, int i3, int i4, float f, ayb aybVar, int i5, PorterDuffColorFilter porterDuffColorFilter) {
+        azb[] azbVarArr = o(view, true).a;
+        azb azbVar = azbVarArr[i];
+        if (azbVar == null) {
+            azbVar = new azb();
+            azbVarArr[i] = azbVar;
         }
-        int i2 = this.j;
-        if ((131072 & i2) != 0 && z) {
-            obj = ((View) obj).getBackground();
-        }
-        if ((i2 & 1) != 0 && (obj instanceof View)) {
-            View view2 = (View) obj;
-            Drawable background = view2.getBackground();
-            if (!(background instanceof r97)) {
-                view2.setBackgroundColor(i);
-                return;
-            }
-            r97 r97Var = (r97) background;
-            r97Var.a.setColor(i);
-            r97Var.b = null;
-            return;
-        }
-        if (obj instanceof xw3) {
-            if ((8388608 & i2) != 0) {
-                xw3 xw3Var = (xw3) obj;
-                xw3Var.setHintColor(i);
-                xw3Var.setHintTextColor(i);
-                return;
-            } else if ((i2 & 16777216) != 0) {
-                ((xw3) obj).setCursorColor(i);
-                return;
-            } else {
-                ((xw3) obj).setTextColor(i);
-                return;
-            }
-        }
-        if (obj instanceof vva) {
-            if ((i2 & 2) != 0) {
-                ((vva) obj).setLinkTextColor(i);
-                return;
-            } else {
-                ((vva) obj).setTextColor(i);
-                return;
-            }
-        }
-        if (obj instanceof TextView) {
-            TextView textView = (TextView) obj;
-            if ((i2 & 8) != 0) {
-                Drawable[] compoundDrawables = textView.getCompoundDrawables();
-                if (compoundDrawables != null) {
-                    for (Drawable drawable : compoundDrawables) {
-                        if (drawable != null) {
+        azb azbVar2 = azbVar;
+        azbVar2.c(i2, i3, i4, f, aybVar);
+        azbVar2.g = i5;
+        azbVar2.i = porterDuffColorFilter;
+        return azbVar2;
+    }
+
+    public static void O(RadioButton radioButton, int i, int i2, ayb aybVar) {
+        radioButton.b(eyb.u0(i, aybVar), eyb.u0(i2, aybVar));
+        l(radioButton, 23, i, aybVar);
+        l(radioButton, 24, i2, aybVar);
+    }
+
+    public static int P(int i, int i2, int i3, float f, ayb aybVar) {
+        int u0 = eyb.u0(i, aybVar);
+        return i3 != 1 ? i3 != 2 ? i3 != 3 ? i3 != 4 ? i3 != 5 ? u0 : wxb.b(u0) : eyb.s(u0, eyb.u0(i2, aybVar)) : hp2.f(f, u0, eyb.u0(i2, aybVar)) : eyb.p1(f, u0) : hp2.o(u0, (int) f);
+    }
+
+    public static void Q(View view, xv9 xv9Var, czb czbVar, czb czbVar2) {
+        R(view, xv9Var, czbVar, czbVar2, null);
+    }
+
+    public static void R(View view, Drawable drawable, czb czbVar, czb czbVar2, ayb aybVar) {
+        view.setBackground(drawable);
+        j(view, drawable, czbVar, czbVar2, aybVar);
+    }
+
+    public static void S(View view, azb azbVar, int i) {
+        byte b2 = azbVar.l;
+        switch (b2) {
+            case 1:
+            case 2:
+                if (view instanceof a) {
+                    ((a) view).L(i, b2 == 2);
+                    break;
+                }
+                break;
+            case 3:
+            case 4:
+                if (view instanceof a) {
+                    ((a) view).K(i, b2 == 4);
+                    break;
+                }
+                break;
+            case 5:
+                if (view instanceof a) {
+                    ((a) view).setTitleColor(i);
+                    break;
+                }
+                break;
+            case 6:
+                if (view instanceof a) {
+                    ((a) view).setSubtitleColor(i);
+                    break;
+                }
+                break;
+            default:
+                switch (b2) {
+                    case 20:
+                        if (view instanceof eg9) {
+                            ((eg9) view).setSelectorDrawableColor(i);
+                            break;
+                        }
+                        break;
+                    case 21:
+                        if (view instanceof RecyclerView) {
+                            ((RecyclerView) view).setGlowColor(i);
+                            break;
+                        }
+                        break;
+                    case 22:
+                        WeakReference weakReference = azbVar.j;
+                        Drawable drawable = weakReference != null ? (Drawable) weakReference.get() : null;
+                        if (drawable != null && i != azbVar.g) {
                             drawable.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+                            view.invalidate();
+                            break;
                         }
-                    }
-                    return;
-                }
-                return;
-            }
-            if ((i2 & 2) != 0) {
-                textView.getPaint().linkColor = i;
-                textView.invalidate();
-                return;
-            }
-            if ((i2 & 33554432) == 0) {
-                textView.setTextColor(i);
-                return;
-            }
-            CharSequence text = textView.getText();
-            if (text instanceof SpannedString) {
-                SpannedString spannedString = (SpannedString) text;
-                dic[] dicVarArr = (dic[]) spannedString.getSpans(0, spannedString.length(), dic.class);
-                if (dicVarArr == null || dicVarArr.length <= 0) {
-                    return;
-                }
-                for (dic dicVar : dicVarArr) {
-                    dicVar.b = i;
-                }
-                return;
-            }
-            return;
-        }
-        if (obj instanceof ImageView) {
-            ImageView imageView = (ImageView) obj;
-            Drawable drawable2 = imageView.getDrawable();
-            if (!(drawable2 instanceof lp2)) {
-                imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
-                return;
-            }
-            Drawable drawable3 = (i2 & 32) != 0 ? ((lp2) drawable2).a : ((lp2) drawable2).b;
-            if (drawable3 != null) {
-                drawable3.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
-                return;
-            }
-            return;
-        }
-        if (obj instanceof mf0) {
-            mf0 mf0Var = (mf0) obj;
-            Drawable drawable4 = mf0Var.getImageReceiver() != null ? mf0Var.getImageReceiver().n0 : null;
-            if (!(drawable4 instanceof lp2)) {
-                if (drawable4 != null) {
-                    drawable4.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
-                    return;
-                }
-                return;
-            } else {
-                Drawable drawable5 = (i2 & 32) != 0 ? ((lp2) drawable4).a : ((lp2) drawable4).b;
-                if (drawable5 != null) {
-                    drawable5.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
-                    return;
-                }
-                return;
-            }
-        }
-        if (obj instanceof Drawable) {
-            if (obj instanceof h96) {
-                if ((i2 & 32) != 0) {
-                    h96.k.setColor(i);
-                    return;
-                } else {
-                    ((h96) obj).h.setColor(i);
-                    return;
-                }
-            }
-            if (obj instanceof lp2) {
-                Drawable drawable6 = (i2 & 32) != 0 ? ((lp2) obj).a : ((lp2) obj).b;
-                if (drawable6 != null) {
-                    drawable6.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
-                    return;
-                }
-                return;
-            }
-            if ((obj instanceof StateListDrawable) || (obj instanceof RippleDrawable)) {
-                cyb.F1((Drawable) obj, i, (i2 & 65536) != 0);
-                return;
-            } else if (obj instanceof GradientDrawable) {
-                ((GradientDrawable) obj).setColor(i);
-                return;
-            } else {
-                ((Drawable) obj).setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
-                return;
-            }
-        }
-        if (obj instanceof CheckBox) {
-            if ((i2 & TLObject.FLAG_13) != 0) {
-                ((CheckBox) obj).setBackgroundColor(i);
-                return;
-            } else {
-                if ((i2 & TLObject.FLAG_14) != 0) {
-                    ((CheckBox) obj).setCheckColor(i);
-                    return;
-                }
-                return;
-            }
-        }
-        if (obj instanceof GroupCreateCheckBox) {
-            ((GroupCreateCheckBox) obj).updateColors();
-            throw null;
-        }
-        if (obj instanceof RadioButton) {
-            if ((i2 & TLObject.FLAG_13) != 0) {
-                RadioButton radioButton = (RadioButton) obj;
-                radioButton.setBackgroundColor(i);
-                radioButton.invalidate();
-                return;
-            } else {
-                if ((i2 & TLObject.FLAG_14) != 0) {
-                    RadioButton radioButton2 = (RadioButton) obj;
-                    radioButton2.setCheckedColor(i);
-                    radioButton2.invalidate();
-                    return;
-                }
-                return;
-            }
-        }
-        if (obj instanceof TextPaint) {
-            if ((i2 & 2) != 0) {
-                ((TextPaint) obj).linkColor = i;
-                return;
-            } else {
-                ((TextPaint) obj).setColor(i);
-                return;
-            }
-        }
-        if (obj instanceof db6) {
-            if ((i2 & 2048) != 0) {
-                ((db6) obj).setProgressColor(i);
-                return;
-            } else {
-                ((db6) obj).setBackColor(i);
-                return;
-            }
-        }
-        if (obj instanceof RadialProgressView) {
-            ((RadialProgressView) obj).setProgressColor(i);
-            return;
-        }
-        if (obj instanceof Paint) {
-            ((Paint) obj).setColor(i);
-            view.invalidate();
-            return;
-        }
-        if (obj instanceof s7a) {
-            if ((i2 & 2048) != 0) {
-                ((s7a) obj).setOuterColor(i);
-                return;
-            } else {
-                ((s7a) obj).setInnerColor(i);
-                return;
-            }
-        }
-        if (obj instanceof j30) {
-            if ((33554432 & i2) != 0) {
-                int i3 = 0;
-                while (i3 < 2) {
-                    j30 j30Var = (j30) obj;
-                    TextView textView2 = i3 == 0 ? j30Var.getTextView() : j30Var.getNextTextView();
-                    if (textView2 != null) {
-                        CharSequence text2 = textView2.getText();
-                        if (text2 instanceof SpannedString) {
-                            SpannedString spannedString2 = (SpannedString) text2;
-                            dic[] dicVarArr2 = (dic[]) spannedString2.getSpans(0, spannedString2.length(), dic.class);
-                            if (dicVarArr2 != null && dicVarArr2.length > 0) {
-                                for (dic dicVar2 : dicVarArr2) {
-                                    dicVar2.b = i;
-                                }
+                        break;
+                    case 23:
+                        if (view instanceof RadioButton) {
+                            ((RadioButton) view).setBackgroundColor(i);
+                            break;
+                        }
+                        break;
+                    case 24:
+                        if (view instanceof RadioButton) {
+                            ((RadioButton) view).setCheckedColor(i);
+                            break;
+                        }
+                        break;
+                    default:
+                        if (view instanceof EditTextBoldCursor) {
+                            EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) view;
+                            switch (b2) {
+                                case sv7.S /* 30 */:
+                                    editTextBoldCursor.setCursorColor(i);
+                                    break;
+                                case 31:
+                                    editTextBoldCursor.setLineColor(i);
+                                    break;
+                                case 32:
+                                    editTextBoldCursor.setActiveLineColor(i);
+                                    break;
+                                case 33:
+                                    editTextBoldCursor.setErrorLineColor(i);
+                                    break;
+                                case 34:
+                                    editTextBoldCursor.setHintColor(i);
+                                    break;
+                                case 35:
+                                    editTextBoldCursor.setHeaderHintColor(i);
+                                    break;
+                                case 36:
+                                    editTextBoldCursor.setHandlesColor(i);
+                                    break;
                             }
                         }
-                    }
-                    i3++;
+                        break;
                 }
-                return;
-            }
-            if ((i2 & 4) != 0) {
-                if ((i2 & 262144) == 0 || b(this.e, (View) obj)) {
-                    int i4 = 0;
-                    while (i4 < 2) {
-                        j30 j30Var2 = (j30) obj;
-                        TextView textView3 = i4 == 0 ? j30Var2.getTextView() : j30Var2.getNextTextView();
-                        if (textView3 != null) {
-                            textView3.setTextColor(i);
-                            CharSequence text3 = textView3.getText();
-                            if (text3 instanceof SpannedString) {
-                                SpannedString spannedString3 = (SpannedString) text3;
-                                dic[] dicVarArr3 = (dic[]) spannedString3.getSpans(0, spannedString3.length(), dic.class);
-                                if (dicVarArr3 != null && dicVarArr3.length > 0) {
-                                    for (dic dicVar3 : dicVarArr3) {
-                                        dicVar3.b = i;
-                                    }
-                                }
-                            }
-                        }
-                        i4++;
-                    }
-                }
-            }
         }
     }
 
-    public final int c() {
-        yxb yxbVar = this.n;
-        int i = this.e;
-        Integer valueOf = yxbVar != null ? Integer.valueOf(yxbVar.i(i)) : null;
-        return valueOf != null ? valueOf.intValue() : cyb.v0(null, i, false);
+    public static azb T(View view, int i, int i2, ayb aybVar) {
+        azb w = w(i, view);
+        w.c(i2, -1, 0, 0.0f, aybVar);
+        w.n = null;
+        w.o = null;
+        w.m = true;
+        return w;
     }
 
-    public final void d(int i, View view) {
-        Class[] clsArr;
+    public static void U(jo joVar, int i, ayb aybVar) {
+        m(joVar, i, -1, 0, 0.0f, aybVar);
+    }
+
+    public static void V(wva wvaVar, int i) {
+        W(wvaVar, i, null);
+    }
+
+    public static void W(wva wvaVar, int i, ayb aybVar) {
+        m(wvaVar, i, -1, 0, 0.0f, aybVar);
+    }
+
+    public static void X(TextView textView, int i, ayb aybVar) {
+        m(textView, i, -1, 0, 0.0f, aybVar);
+    }
+
+    public static void Y(TextView textView, czb czbVar, ayb aybVar) {
+        m(textView, czbVar.a, czbVar.b, czbVar.c, czbVar.d, aybVar);
+    }
+
+    public static void Z(View view, Context context, int i, int i2) {
+        Drawable V0 = eyb.V0(context, i, eyb.u0(i2, null));
+        view.setBackground(V0);
+        if (V0 == null) {
+            return;
+        }
+        azb T = T(view, 22, i2, null);
+        T.j = new WeakReference(V0);
+        T.g = eyb.v0(null, i2, false);
+    }
+
+    public static void a(a aVar, int i, ayb aybVar, boolean z) {
+        l(aVar, z ? 4 : 3, i, aybVar);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:198:0x0358 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:202:0x035c  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x008b  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void a0(View view) {
+        int i;
+        int g;
+        int b2;
         boolean z;
-        String str;
-        Field field;
-        Object obj;
-        if (view == null || (clsArr = this.d) == null) {
-            return;
-        }
-        for (int i2 = 0; i2 < clsArr.length; i2++) {
-            Class cls = clsArr[i2];
-            if (cls != null && cls.isInstance(view)) {
-                view.invalidate();
-                int i3 = this.j;
-                int i4 = 262144 & i3;
-                String[] strArr = this.k;
-                int i5 = this.e;
-                if (i4 == 0 || b(i5, view)) {
-                    view.invalidate();
-                    if (strArr == null && (i3 & 32) != 0) {
-                        Drawable background = view.getBackground();
-                        if (background != null) {
-                            if ((i3 & 16) == 0) {
-                                if (background instanceof lp2) {
-                                    background = ((lp2) background).b;
-                                } else if ((background instanceof StateListDrawable) || (background instanceof RippleDrawable)) {
-                                    cyb.F1(background, i, (i3 & 65536) != 0);
+        int b3;
+        int textColor;
+        int currentTextColor;
+        int currentHintTextColor;
+        int defaultColor;
+        int color;
+        a aVar;
+        u5 u5Var;
+        bzb o = o(view, false);
+        if (o != null) {
+            for (int i2 = 0; i2 < 6; i2++) {
+                azb azbVar = o.a[i2];
+                if (azbVar != null && !azbVar.a()) {
+                    int b4 = azbVar.b();
+                    if (i2 != 0) {
+                        if (i2 == 1) {
+                            TextView textView = (TextView) view;
+                            if (textView.getHintTextColors() != null && !textView.getHintTextColors().isStateful() && ((currentHintTextColor = textView.getCurrentHintTextColor()) == azbVar.g || currentHintTextColor == b4)) {
+                                if (currentHintTextColor != b4) {
+                                    textView.setHintTextColor(b4);
                                 }
-                                if (background != null) {
-                                    background.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
-                                }
-                            } else if (background instanceof lp2) {
-                                Drawable drawable = ((lp2) background).a;
-                                if (drawable instanceof ColorDrawable) {
-                                    ((ColorDrawable) drawable).setColor(i);
-                                }
+                                azbVar.g = b4;
                             }
-                        }
-                    } else if ((i3 & 16) != 0) {
-                        view.setBackgroundColor(i);
-                    } else if ((i3 & 4) != 0) {
-                        if (view instanceof TextView) {
-                            ((TextView) view).setTextColor(i);
-                        } else if (view instanceof j30) {
-                            int i6 = 0;
-                            while (i6 < 2) {
-                                j30 j30Var = (j30) view;
-                                TextView textView = i6 == 0 ? j30Var.getTextView() : j30Var.getNextTextView();
-                                if (textView != null) {
-                                    textView.setTextColor(i);
+                        } else if (i2 == 2) {
+                            TextView textView2 = (TextView) view;
+                            if (textView2.getLinkTextColors() != null && !textView2.getLinkTextColors().isStateful() && ((defaultColor = textView2.getLinkTextColors().getDefaultColor()) == azbVar.g || defaultColor == b4)) {
+                                if (defaultColor != b4) {
+                                    textView2.setLinkTextColor(b4);
                                 }
-                                i6++;
+                                azbVar.g = b4;
                             }
-                        }
-                    } else if ((536870912 & i3) == 0) {
-                        if ((i3 & TLObject.FLAG_12) != 0) {
-                            view.setBackgroundDrawable(cyb.K0(false));
-                        } else if ((i3 & TLObject.FLAG_28) != 0) {
-                            view.setBackgroundDrawable(cyb.K0(true));
-                        }
-                    }
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (strArr != null) {
-                    if (i2 < strArr.length && (str = strArr[i2]) != null) {
-                        String str2 = cls + "_" + str;
-                        HashMap hashMap = this.m;
-                        if (hashMap == null || !hashMap.containsKey(str2)) {
-                            HashMap hashMap2 = this.l;
-                            if (hashMap2 != null) {
-                                try {
-                                    field = (Field) hashMap2.get(str2);
-                                } catch (Throwable th) {
-                                    bg4.g(th, true);
-                                    if (hashMap != null) {
-                                        hashMap.put(str2, Boolean.TRUE);
+                        } else if (i2 == 3) {
+                            TextView textView3 = (TextView) view;
+                            int highlightColor = textView3.getHighlightColor();
+                            if (highlightColor == azbVar.g || highlightColor == b4) {
+                                if (highlightColor != b4) {
+                                    textView3.setHighlightColor(b4);
+                                }
+                                azbVar.g = b4;
+                            }
+                        } else if (i2 != 4) {
+                            if (i2 == 5) {
+                                ImageView imageView = (ImageView) view;
+                                if (imageView.getColorFilter() == azbVar.i) {
+                                    if (b4 != azbVar.g) {
+                                        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(b4, azbVar.h);
+                                        imageView.setColorFilter(porterDuffColorFilter);
+                                        azbVar.i = porterDuffColorFilter;
                                     }
                                 }
+                            }
+                            azbVar.g = b4;
+                        } else {
+                            if (view instanceof a) {
+                                a aVar2 = (a) view;
+                                if (aVar2.M0) {
+                                    color = aVar2.getBackgroundColor();
+                                    if (color != azbVar.g || color == b4) {
+                                        if (color != b4) {
+                                            view.setBackgroundColor(b4);
+                                        }
+                                        azbVar.g = b4;
+                                    }
+                                }
+                            }
+                            if ((view instanceof s6) && (aVar = ((s6) view).b) != null && aVar.M0 && (u5Var = aVar.G) != null && u5Var == view) {
+                                color = u5Var == view ? aVar.x : 0;
                             } else {
-                                field = null;
-                            }
-                            if (field == null && (field = cls.getDeclaredField(str)) != null) {
-                                field.setAccessible(true);
-                                if (hashMap2 != null) {
-                                    hashMap2.put(str2, field);
+                                Drawable background = view.getBackground();
+                                if (background instanceof ColorDrawable) {
+                                    color = ((ColorDrawable) background).getColor();
                                 }
                             }
-                            if (field != null && (obj = field.get(view)) != null && (z || !(obj instanceof View) || b(i5, (View) obj))) {
-                                if (obj instanceof Integer) {
-                                    field.set(view, Integer.valueOf(i));
-                                } else {
-                                    a(obj, view, i);
-                                }
+                            if (color != azbVar.g) {
                             }
+                            if (color != b4) {
+                            }
+                            azbVar.g = b4;
                         }
-                    }
-                } else if (view instanceof ij5) {
-                    ((ij5) view).updateColors();
-                }
-            }
-        }
-    }
-
-    public final void e(int i, boolean z, boolean z2) {
-        Drawable[] compoundDrawables;
-        int i2 = this.e;
-        if (z2) {
-            cyb.y1(i2, i, z);
-        }
-        Paint[] paintArr = this.b;
-        int i3 = this.j;
-        if (paintArr != null) {
-            for (int i4 = 0; i4 < paintArr.length; i4++) {
-                if ((i3 & 2) != 0) {
-                    Paint paint = paintArr[i4];
-                    if (paint instanceof TextPaint) {
-                        ((TextPaint) paint).linkColor = i;
-                    }
-                }
-                paintArr[i4].setColor(i);
-            }
-        }
-        Drawable[] drawableArr = this.c;
-        if (drawableArr != null) {
-            for (Drawable drawable : drawableArr) {
-                if (drawable != null) {
-                    if (drawable instanceof pe0) {
-                        ((pe0) drawable).a(i);
-                    } else if (drawable instanceof v2a) {
-                        ((v2a) drawable).b(i);
-                    } else if (drawable instanceof db9) {
-                        String str = this.f;
-                        if (str != null) {
-                            ((db9) drawable).M(i, str);
+                    } else if (view instanceof TextView) {
+                        TextView textView4 = (TextView) view;
+                        if (!textView4.getTextColors().isStateful() && ((currentTextColor = textView4.getCurrentTextColor()) == azbVar.g || currentTextColor == b4)) {
+                            if (currentTextColor != b4) {
+                                textView4.setTextColor(b4);
+                            }
+                            azbVar.g = b4;
                         }
-                    } else if (drawable instanceof lp2) {
-                        if ((i3 & 32) != 0) {
-                            ((lp2) drawable).a.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
-                        } else {
-                            ((lp2) drawable).b.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
-                        }
-                    } else if (drawable instanceof ad0) {
-                        ((ad0) drawable).g(i);
-                    } else if (drawable instanceof AnimatedArrowDrawable) {
-                        AnimatedArrowDrawable animatedArrowDrawable = (AnimatedArrowDrawable) drawable;
-                        animatedArrowDrawable.a.setColor(i);
-                        animatedArrowDrawable.invalidateSelf();
                     } else {
-                        drawable.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+                        boolean z2 = view instanceof wva;
+                        if (z2) {
+                            textColor = ((wva) view).getTextColor();
+                        } else if (view instanceof jo) {
+                            textColor = ((jo) view).getTextColor();
+                        }
+                        int i3 = textColor & 16777215;
+                        if (i3 == (azbVar.g & 16777215) || i3 == (16777215 & b4)) {
+                            if (textColor != b4) {
+                                if (z2) {
+                                    ((wva) view).setTextColor(b4);
+                                } else {
+                                    ((jo) view).setTextColor(b4);
+                                }
+                            }
+                            azbVar.g = b4;
+                        }
                     }
                 }
             }
-        }
-        Class[] clsArr = this.d;
-        View view = this.a;
-        if (view != null && clsArr == null && this.k == null && ((i3 & 262144) == 0 || b(i2, view))) {
-            if ((i3 & 1) != 0) {
-                Drawable background = view.getBackground();
-                if (background instanceof r97) {
-                    r97 r97Var = (r97) background;
-                    r97Var.a.setColor(i);
-                    r97Var.b = null;
-                } else {
-                    view.setBackgroundColor(i);
+            if (o.b != null) {
+                boolean z3 = false;
+                for (int i4 = 0; i4 < o.b.size(); i4++) {
+                    azb azbVar2 = (azb) o.b.get(i4);
+                    Drawable drawable = (Drawable) azbVar2.j.get();
+                    if (drawable == null || azbVar2.a() || (!(azbVar2.k || drawable.getColorFilter() == azbVar2.i) || (b3 = azbVar2.b()) == azbVar2.g)) {
+                        z = false;
+                    } else {
+                        PorterDuffColorFilter porterDuffColorFilter2 = new PorterDuffColorFilter(b3, azbVar2.h);
+                        drawable.setColorFilter(porterDuffColorFilter2);
+                        azbVar2.i = porterDuffColorFilter2;
+                        azbVar2.g = b3;
+                        z = true;
+                    }
+                    z3 |= z;
+                }
+                if (z3) {
+                    view.invalidate();
                 }
             }
-            if ((i3 & 32) != 0) {
-                if ((i3 & 2048) == 0) {
-                    Drawable background2 = view.getBackground();
-                    if (background2 instanceof lp2) {
-                        background2 = (i3 & 65536) != 0 ? ((lp2) background2).a : ((lp2) background2).b;
+            if (o.d != null && view.getBackground() == o.d) {
+                azb azbVar3 = o.e;
+                if (azbVar3 != null && !azbVar3.a()) {
+                    int b5 = azbVar3.b();
+                    int t = t(o.d);
+                    if (t == azbVar3.g || t == b5) {
+                        if (t != b5) {
+                            Drawable drawable2 = o.d;
+                            Drawable drawable3 = drawable2 instanceof InsetDrawable ? ((InsetDrawable) drawable2).getDrawable() : drawable2;
+                            if (drawable3 instanceof RippleDrawable) {
+                                RippleDrawable rippleDrawable = (RippleDrawable) drawable3;
+                                drawable3 = (rippleDrawable.getNumberOfLayers() <= 0 || rippleDrawable.getId(0) == 16908334) ? null : rippleDrawable.getDrawable(0);
+                            }
+                            if (drawable3 instanceof ShapeDrawable) {
+                                ((ShapeDrawable) drawable3).getPaint().setColor(b5);
+                                drawable2.invalidateSelf();
+                            } else if (drawable3 instanceof ColorDrawable) {
+                                ((ColorDrawable) drawable3).setColor(b5);
+                            }
+                        }
+                        azbVar3.g = b5;
                     }
-                    if (background2 != null) {
-                        if ((background2 instanceof StateListDrawable) || (background2 instanceof RippleDrawable)) {
-                            cyb.F1(background2, i, (i3 & 65536) != 0);
-                        } else if (background2 instanceof ShapeDrawable) {
-                            ((ShapeDrawable) background2).getPaint().setColor(i);
+                }
+                azb azbVar4 = o.f;
+                if (azbVar4 != null && !azbVar4.a() && (o.d instanceof RippleDrawable) && (b2 = azbVar4.b()) != azbVar4.g) {
+                    ((RippleDrawable) o.d).setColor(ColorStateList.valueOf(b2));
+                    azbVar4.g = b2;
+                }
+            }
+            if (o.c != null) {
+                for (int i5 = 0; i5 < o.c.size(); i5++) {
+                    azb azbVar5 = (azb) o.c.get(i5);
+                    if (!azbVar5.a()) {
+                        int b6 = azbVar5.b();
+                        if (azbVar5.m) {
+                            byte b7 = azbVar5.l;
+                            switch (b7) {
+                                case 1:
+                                    if (view instanceof a) {
+                                        g = ((a) view).s0;
+                                        break;
+                                    } else {
+                                        i = azbVar5.g;
+                                        g = ~i;
+                                        break;
+                                    }
+                                case 2:
+                                    if (view instanceof a) {
+                                        g = ((a) view).t0;
+                                        break;
+                                    } else {
+                                        i = azbVar5.g;
+                                        g = ~i;
+                                        break;
+                                    }
+                                case 3:
+                                    if (view instanceof a) {
+                                        g = ((a) view).q0;
+                                        break;
+                                    } else {
+                                        i = azbVar5.g;
+                                        g = ~i;
+                                        break;
+                                    }
+                                case 4:
+                                    if (view instanceof a) {
+                                        g = ((a) view).r0;
+                                        break;
+                                    } else {
+                                        i = azbVar5.g;
+                                        g = ~i;
+                                        break;
+                                    }
+                                case 5:
+                                    if (view instanceof a) {
+                                        g = ((a) view).getTitleColorToSet();
+                                        break;
+                                    } else {
+                                        i = azbVar5.g;
+                                        g = ~i;
+                                        break;
+                                    }
+                                case 6:
+                                    if (view instanceof a) {
+                                        g = ((a) view).getSubtitleColorInternal();
+                                        break;
+                                    } else {
+                                        i = azbVar5.g;
+                                        g = ~i;
+                                        break;
+                                    }
+                                default:
+                                    switch (b7) {
+                                        case 20:
+                                            if (view instanceof eg9) {
+                                                g = ((eg9) view).getSelectorDrawableColor();
+                                                break;
+                                            } else {
+                                                i = azbVar5.g;
+                                                g = ~i;
+                                                break;
+                                            }
+                                        case 21:
+                                            if (view instanceof RecyclerView) {
+                                                g = ((RecyclerView) view).getGlowColor();
+                                                break;
+                                            } else {
+                                                i = azbVar5.g;
+                                                g = ~i;
+                                                break;
+                                            }
+                                        case 22:
+                                            WeakReference weakReference = azbVar5.j;
+                                            Drawable drawable4 = weakReference != null ? (Drawable) weakReference.get() : null;
+                                            if (drawable4 == null || view.getBackground() != drawable4) {
+                                                i = azbVar5.g;
+                                                g = ~i;
+                                                break;
+                                            } else {
+                                                g = azbVar5.g;
+                                                break;
+                                            }
+                                            break;
+                                        case 23:
+                                            if (view instanceof RadioButton) {
+                                                g = ((RadioButton) view).getColor();
+                                                break;
+                                            } else {
+                                                i = azbVar5.g;
+                                                g = ~i;
+                                                break;
+                                            }
+                                        case 24:
+                                            if (view instanceof RadioButton) {
+                                                g = ((RadioButton) view).getCheckedColor();
+                                                break;
+                                            } else {
+                                                i = azbVar5.g;
+                                                g = ~i;
+                                                break;
+                                            }
+                                        default:
+                                            if (view instanceof EditTextBoldCursor) {
+                                                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) view;
+                                                switch (b7) {
+                                                    case sv7.S /* 30 */:
+                                                        g = editTextBoldCursor.getCursorColor();
+                                                        break;
+                                                    case 31:
+                                                        g = editTextBoldCursor.getLineColor();
+                                                        break;
+                                                    case 32:
+                                                        g = editTextBoldCursor.getActiveLineColor();
+                                                        break;
+                                                    case 33:
+                                                        g = editTextBoldCursor.getErrorLineColor();
+                                                        break;
+                                                    case 34:
+                                                        g = editTextBoldCursor.getHintColor();
+                                                        break;
+                                                    case 35:
+                                                        g = editTextBoldCursor.getHeaderHintColor();
+                                                        break;
+                                                    case 36:
+                                                        g = editTextBoldCursor.getHandlesColor();
+                                                        break;
+                                                }
+                                            }
+                                            i = azbVar5.g;
+                                            g = ~i;
+                                            break;
+                                    }
+                            }
+                            if (g != azbVar5.g || g == b6) {
+                                if (g != b6) {
+                                    if (azbVar5.m) {
+                                        S(view, azbVar5, b6);
+                                    } else {
+                                        ezb ezbVar = azbVar5.o;
+                                        if (ezbVar != null) {
+                                            ezbVar.e(b6, view);
+                                        }
+                                    }
+                                }
+                                azbVar5.g = b6;
+                            }
                         } else {
-                            background2.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
-                        }
-                    }
-                } else if (view instanceof EditTextBoldCursor) {
-                    ((EditTextBoldCursor) view).setErrorLineColor(i);
-                }
-            }
-        }
-        if (view instanceof a) {
-            if ((i3 & 64) != 0) {
-                ((a) view).L(i, false);
-            }
-            if ((i3 & 128) != 0) {
-                ((a) view).setTitleColor(i);
-            }
-            if ((i3 & 256) != 0) {
-                ((a) view).K(i, false);
-            }
-            if ((i3 & 1024) != 0) {
-                ((a) view).setSubtitleColor(i);
-            }
-            if ((2097152 & i3) != 0) {
-                ((a) view).setActionModeTopColor(i);
-            }
-            if ((67108864 & i3) != 0) {
-                ((a) view).P(i, true);
-            }
-            if ((134217728 & i3) != 0) {
-                ((a) view).P(i, false);
-            }
-            if ((1073741824 & i3) != 0) {
-                ((a) view).N(i, (i3 & 8) != 0, false);
-            }
-            if ((Integer.MIN_VALUE & i3) != 0) {
-                ((a) view).M(i, false);
-            }
-        }
-        if (view instanceof b64) {
-            if ((i3 & 4) != 0) {
-                ((b64) view).setTextColor(i);
-            } else if ((i3 & 2048) != 0) {
-                ((b64) view).setProgressBarColor(i);
-            }
-        }
-        if (view instanceof RadialProgressView) {
-            ((RadialProgressView) view).setProgressColor(i);
-        } else if (view instanceof db6) {
-            if ((i3 & 2048) != 0) {
-                ((db6) view).setProgressColor(i);
-            } else {
-                ((db6) view).setBackColor(i);
-            }
-        } else if (view instanceof nz2) {
-            ((nz2) view).updateColors();
-        } else if ((view instanceof s7a) && (i3 & 2048) != 0) {
-            ((s7a) view).setOuterColor(i);
-        }
-        if ((i3 & 4) != 0 && ((i3 & 262144) == 0 || b(i2, view))) {
-            if (view instanceof TextView) {
-                ((TextView) view).setTextColor(i);
-            } else if (view instanceof NumberTextView) {
-                ((NumberTextView) view).setTextColor(i);
-            } else if (view instanceof vva) {
-                ((vva) view).setTextColor(i);
-            } else if (view instanceof ca2) {
-                ((ca2) view).setTextColor(i);
-            }
-        }
-        if ((16777216 & i3) != 0 && (view instanceof EditTextBoldCursor)) {
-            ((EditTextBoldCursor) view).setCursorColor(i);
-        }
-        if ((8388608 & i3) != 0) {
-            if (view instanceof EditTextBoldCursor) {
-                if ((i3 & 2048) != 0) {
-                    ((EditTextBoldCursor) view).setHeaderHintColor(i);
-                } else {
-                    ((EditTextBoldCursor) view).setHintColor(i);
-                }
-            } else if (view instanceof EditText) {
-                ((EditText) view).setHintTextColor(i);
-            }
-        }
-        if ((i3 & 8) != 0 && ((262144 & i3) == 0 || b(i2, view))) {
-            if (view instanceof ImageView) {
-                if ((131072 & i3) != 0) {
-                    Drawable drawable2 = ((ImageView) view).getDrawable();
-                    if ((drawable2 instanceof StateListDrawable) || (drawable2 instanceof RippleDrawable)) {
-                        cyb.F1(drawable2, i, (65536 & i3) != 0);
-                    }
-                } else {
-                    ((ImageView) view).setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
-                }
-            } else if (!(view instanceof mf0)) {
-                if (view instanceof vva) {
-                    ((vva) view).setSideDrawablesColor(i);
-                } else if ((view instanceof TextView) && (compoundDrawables = ((TextView) view).getCompoundDrawables()) != null) {
-                    for (Drawable drawable3 : compoundDrawables) {
-                        if (drawable3 != null) {
-                            drawable3.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+                            dzb dzbVar = azbVar5.n;
+                            if (dzbVar != null) {
+                                g = dzbVar.g(view);
+                                if (g != azbVar5.g) {
+                                }
+                                if (g != b6) {
+                                }
+                                azbVar5.g = b6;
+                            } else {
+                                i = azbVar5.g;
+                                g = ~i;
+                                if (g != azbVar5.g) {
+                                }
+                                if (g != b6) {
+                                }
+                                azbVar5.g = b6;
+                            }
                         }
                     }
                 }
             }
         }
-        if ((view instanceof ScrollView) && (i3 & 32768) != 0) {
-            bm.x3((ScrollView) view, i);
+    }
+
+    public static void b(a aVar, int i, ayb aybVar, boolean z) {
+        l(aVar, z ? 2 : 1, i, aybVar);
+    }
+
+    public static void b0(ActionBarLayout actionBarLayout, boolean z) {
+        b++;
+        fzb L = L(z, 0, null);
+        try {
+            List j = bm.j();
+            if (j == null) {
+                j = new ArrayList();
+            }
+            for (int i = 0; i < j.size(); i++) {
+                L.b((View) j.get(i));
+            }
+            L.b(actionBarLayout);
+        } finally {
+            L.a();
         }
-        if ((view instanceof nsc) && (i3 & 32768) != 0) {
-            bm.z3((nsc) view, i);
+    }
+
+    public static void c(pe5 pe5Var, int i) {
+        l(pe5Var, 5, i, null);
+    }
+
+    public static void c0(ViewGroup viewGroup, boolean z) {
+        fzb L = L(z, 0, null);
+        try {
+            L.b(viewGroup);
+        } finally {
+            L.a();
         }
-        boolean z3 = view instanceof dg9;
-        if (z3) {
-            dg9 dg9Var = (dg9) view;
-            if ((i3 & TLObject.FLAG_12) != 0) {
-                dg9Var.setListSelectorColor(Integer.valueOf(i));
+    }
+
+    public static void d(a aVar, int i, ayb aybVar) {
+        l(aVar, 5, i, aybVar);
+    }
+
+    public static czb e(int i) {
+        return new czb(i, -1, 0.0f, 5);
+    }
+
+    public static void f(azb azbVar, HashSet hashSet) {
+        hashSet.add(Integer.valueOf(azbVar.a));
+        int i = azbVar.b;
+        if (i >= 0) {
+            hashSet.add(Integer.valueOf(i));
+        }
+    }
+
+    public static czb g(int i, int i2) {
+        return new czb(i, -1, i2, 1);
+    }
+
+    public static void h(int i, ayb aybVar, View view) {
+        int P = P(i, -1, 0, 0.0f, aybVar);
+        view.setBackgroundColor(P);
+        N(view, 4, i, -1, 0, 0.0f, aybVar, P, null);
+    }
+
+    public static void i(View view, czb czbVar, ayb aybVar) {
+        int i = czbVar.a;
+        int i2 = czbVar.b;
+        byte b2 = czbVar.c;
+        float f = czbVar.d;
+        int P = P(i, i2, b2, f, aybVar);
+        view.setBackgroundColor(P);
+        N(view, 4, i, i2, b2, f, aybVar, P, null);
+    }
+
+    public static void j(View view, Drawable drawable, czb czbVar, czb czbVar2, ayb aybVar) {
+        bzb o = o(view, true);
+        o.d = drawable;
+        o.e = null;
+        o.f = null;
+        if (drawable != null) {
+            if (czbVar != null) {
+                azb azbVar = new azb();
+                o.e = azbVar;
+                azbVar.c(czbVar.a, czbVar.b, czbVar.c, czbVar.d, aybVar);
+                azbVar.g = t(drawable);
             }
-            if ((33554432 & i3) != 0) {
-                dg9Var.E1();
-            }
-            if ((i3 & 32768) != 0) {
-                dg9Var.setGlowColor(i);
-            }
-        } else if (view != null && (clsArr == null || clsArr.length == 0)) {
-            if ((i3 & TLObject.FLAG_12) != 0) {
-                view.setBackgroundDrawable(cyb.K0(false));
-            } else if ((i3 & TLObject.FLAG_28) != 0) {
-                view.setBackgroundDrawable(cyb.K0(true));
+            if (czbVar2 != null) {
+                azb azbVar2 = new azb();
+                o.f = azbVar2;
+                azbVar2.c(czbVar2.a, czbVar2.b, czbVar2.c, czbVar2.d, aybVar);
+                azbVar2.g = azbVar2.b();
             }
         }
-        if (clsArr != null) {
-            if (z3) {
-                dg9 dg9Var2 = (dg9) view;
-                dg9Var2.getRecycledViewPool().a();
-                int hiddenChildCount = dg9Var2.getHiddenChildCount();
-                for (int i5 = 0; i5 < hiddenChildCount; i5++) {
-                    d(i, dg9Var2.Y(i5));
-                }
-                int cachedChildCount = dg9Var2.getCachedChildCount();
-                for (int i6 = 0; i6 < cachedChildCount; i6++) {
-                    d(i, dg9Var2.R(i6));
-                }
-                int attachedScrapChildCount = dg9Var2.getAttachedScrapChildCount();
-                for (int i7 = 0; i7 < attachedScrapChildCount; i7++) {
-                    d(i, dg9Var2.Q(i7));
-                }
-            }
-            if (view instanceof ViewGroup) {
-                ViewGroup viewGroup = (ViewGroup) view;
-                int childCount = viewGroup.getChildCount();
-                for (int i8 = 0; i8 < childCount; i8++) {
-                    d(i, viewGroup.getChildAt(i8));
-                }
-            }
-            d(i, view);
+    }
+
+    public static void k(View view, Drawable drawable, int i, int i2, int i3, float f, ayb aybVar, PorterDuff.Mode mode) {
+        int P = P(i, i2, i3, f, aybVar);
+        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(P, mode);
+        drawable.setColorFilter(porterDuffColorFilter);
+        if (view == null) {
+            return;
         }
-        fzb fzbVar = this.g;
-        if (fzbVar != null) {
-            fzbVar.b();
+        bzb o = o(view, true);
+        ArrayList arrayList = o.b;
+        if (arrayList == null) {
+            arrayList = new ArrayList(2);
+            o.b = arrayList;
         }
+        azb azbVar = null;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            azb azbVar2 = (azb) o.b.get(size);
+            Drawable drawable2 = (Drawable) azbVar2.j.get();
+            if (drawable2 == drawable) {
+                azbVar = azbVar2;
+            } else if (drawable2 == null || (!azbVar2.k && drawable2.getColorFilter() != azbVar2.i)) {
+                o.b.remove(size);
+            }
+        }
+        if (azbVar == null) {
+            azbVar = new azb();
+            azbVar.j = new WeakReference(drawable);
+            o.b.add(azbVar);
+        }
+        azb azbVar3 = azbVar;
+        azbVar3.c(i, i2, i3, f, aybVar);
+        azbVar3.g = P;
+        azbVar3.i = porterDuffColorFilter;
+        azbVar3.h = mode;
+        azbVar3.k = drawable.getColorFilter() != porterDuffColorFilter;
+    }
+
+    public static void l(View view, int i, int i2, ayb aybVar) {
+        azb T = T(view, i, i2, aybVar);
+        int b2 = T.b();
+        S(view, T, b2);
+        T.g = b2;
+    }
+
+    public static void m(View view, int i, int i2, int i3, float f, ayb aybVar) {
+        int P = P(i, i2, i3, f, aybVar);
+        if (view instanceof TextView) {
+            ((TextView) view).setTextColor(P);
+        } else if (view instanceof wva) {
+            ((wva) view).setTextColor(P);
+        } else {
+            ((jo) view).setTextColor(P);
+        }
+        N(view, 0, i, i2, i3, f, aybVar, P, null);
+    }
+
+    public static void n(TextView textView, int i, int i2, int i3, int i4, float f, ayb aybVar) {
+        int P = P(i2, i3, i4, f, aybVar);
+        if (i == 1) {
+            textView.setHintTextColor(P);
+        } else if (i == 2) {
+            textView.setLinkTextColor(P);
+        } else if (i == 3) {
+            textView.setHighlightColor(P);
+        }
+        N(textView, i, i2, i3, i4, f, aybVar, P, null);
+    }
+
+    public static bzb o(View view, boolean z) {
+        Object tag = view.getTag(R.id.theme_bind);
+        if (tag instanceof bzb) {
+            return (bzb) tag;
+        }
+        if (!z) {
+            return null;
+        }
+        bzb bzbVar = new bzb();
+        view.setTag(R.id.theme_bind, bzbVar);
+        return bzbVar;
+    }
+
+    public static czb p(int i, int i2) {
+        return new czb(i, i2, 0.0f, 4);
+    }
+
+    public static void q(View view) {
         if (view != null) {
-            view.invalidate();
+            view.setTag(R.id.theme_bind, null);
         }
     }
 
-    public gzb(View view, int i, Class[] clsArr, Paint paint, Drawable[] drawableArr, fzb fzbVar, int i2) {
-        this.i = new boolean[1];
-        this.e = i2;
-        if (paint != null) {
-            this.b = new Paint[]{paint};
-        }
-        this.c = drawableArr;
-        this.a = view;
-        this.j = i;
-        this.d = clsArr;
-        this.g = fzbVar;
-        if (view instanceof lx3) {
-            this.a = ((lx3) view).getEditText();
+    public static HashSet r() {
+        HashSet hashSet = new HashSet();
+        fzb L = L(true, 1, hashSet);
+        try {
+            List j = bm.j();
+            if (j == null) {
+                j = new ArrayList();
+            }
+            for (int i = 0; i < j.size(); i++) {
+                L.b((View) j.get(i));
+            }
+            return hashSet;
+        } finally {
+            L.a();
         }
     }
 
-    public gzb(gb9 gb9Var, db9[] db9VarArr, String str, int i) {
-        this.i = new boolean[1];
-        this.e = i;
-        this.f = str;
-        this.c = db9VarArr;
-        this.a = gb9Var;
-        this.j = 0;
-        this.d = null;
+    public static void s(ImageView imageView, int i, ayb aybVar, PorterDuff.Mode mode) {
+        int P = P(i, -1, 0, 0.0f, aybVar);
+        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(P, mode);
+        imageView.setColorFilter(porterDuffColorFilter);
+        N(imageView, 5, i, -1, 0, 0.0f, aybVar, P, porterDuffColorFilter).h = mode;
     }
 
-    public gzb(int i, View view) {
-        this.i = new boolean[1];
-        this.e = i;
-        this.b = null;
-        this.c = null;
-        this.a = view;
-        this.j = 262148;
-        this.d = null;
-        this.g = null;
-        if (view instanceof lx3) {
-            this.a = ((lx3) view).getEditText();
+    public static int t(Drawable drawable) {
+        if (drawable instanceof InsetDrawable) {
+            drawable = ((InsetDrawable) drawable).getDrawable();
         }
+        if (drawable instanceof RippleDrawable) {
+            RippleDrawable rippleDrawable = (RippleDrawable) drawable;
+            drawable = (rippleDrawable.getNumberOfLayers() <= 0 || rippleDrawable.getId(0) == 16908334) ? null : rippleDrawable.getDrawable(0);
+        }
+        if (drawable instanceof ShapeDrawable) {
+            return ((ShapeDrawable) drawable).getPaint().getColor();
+        }
+        if (drawable instanceof ColorDrawable) {
+            return ((ColorDrawable) drawable).getColor();
+        }
+        return 0;
+    }
+
+    public static void u(EditTextBoldCursor editTextBoldCursor, int i) {
+        v(editTextBoldCursor, i, null);
+    }
+
+    public static void v(EditTextBoldCursor editTextBoldCursor, int i, ayb aybVar) {
+        l(editTextBoldCursor, 30, i, aybVar);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static azb w(int i, View view) {
+        bzb o = o(view, true);
+        if (o.c == null) {
+            o.c = new ArrayList(2);
+        }
+        for (int i2 = 0; i2 < o.c.size(); i2++) {
+            if (((azb) o.c.get(i2)).l == i) {
+                return (azb) o.c.get(i2);
+            }
+        }
+        azb azbVar = new azb();
+        azbVar.l = i;
+        o.c.add(azbVar);
+        return azbVar;
+    }
+
+    public static void x(View view, Drawable drawable, int i, ayb aybVar, PorterDuff.Mode mode) {
+        k(view, drawable, i, -1, 0, 0.0f, aybVar, mode);
+    }
+
+    public static void y(EditTextBoldCursor editTextBoldCursor, int i, ayb aybVar) {
+        l(editTextBoldCursor, 36, i, aybVar);
+    }
+
+    public static void z(EditTextBoldCursor editTextBoldCursor, int i, ayb aybVar) {
+        l(editTextBoldCursor, 35, i, aybVar);
     }
 }

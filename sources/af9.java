@@ -1,17 +1,110 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class af9 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
+import android.os.Bundle;
+import java.lang.reflect.Constructor;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 
-    public af9(float f, float f2, float f3, float f4) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-        this.d = f4;
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class af9 implements v96 {
+    public final /* synthetic */ byte a;
+    public final Object b;
+
+    public /* synthetic */ af9(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // v96
+    public final void b(y96 y96Var, o96 o96Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                t2a t2aVar = (t2a) obj;
+                if (o96Var != o96.ON_CREATE) {
+                    j57.a("Next event must be ON_CREATE");
+                    return;
+                }
+                y96Var.m().b(this);
+                Bundle c = t2aVar.g().c("androidx.savedstate.Restarter");
+                if (c != null) {
+                    ArrayList<String> stringArrayList = c.getStringArrayList("classes_to_restore");
+                    if (stringArrayList == null) {
+                        trb.b("Bundle with restored state for the component \"androidx.savedstate.Restarter\" must contain list of strings by the key \"classes_to_restore\"");
+                        return;
+                    }
+                    int size = stringArrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        String str = stringArrayList.get(i);
+                        i++;
+                        String str2 = str;
+                        try {
+                            Class<? extends U> asSubclass = Class.forName(str2, false, af9.class.getClassLoader()).asSubclass(r2a.class);
+                            asSubclass.getClass();
+                            try {
+                                Constructor declaredConstructor = asSubclass.getDeclaredConstructor(null);
+                                declaredConstructor.setAccessible(true);
+                                try {
+                                    Object newInstance = declaredConstructor.newInstance(null);
+                                    newInstance.getClass();
+                                    if (!(t2aVar instanceof dsc)) {
+                                        trb.b("Internal error: OnRecreation should be registered only on components that implement ViewModelStoreOwner");
+                                        return;
+                                    }
+                                    csc f = ((dsc) t2aVar).f();
+                                    op g = t2aVar.g();
+                                    f.getClass();
+                                    LinkedHashMap linkedHashMap = f.a;
+                                    Iterator it = new HashSet(linkedHashMap.keySet()).iterator();
+                                    while (it.hasNext()) {
+                                        String str3 = (String) it.next();
+                                        str3.getClass();
+                                        yrc yrcVar = (yrc) linkedHashMap.get(str3);
+                                        yrcVar.getClass();
+                                        p3f.a(yrcVar, g, t2aVar.m());
+                                    }
+                                    if (!new HashSet(linkedHashMap.keySet()).isEmpty()) {
+                                        g.g();
+                                    }
+                                } catch (Exception e) {
+                                    pfc.h(o40.j("Failed to instantiate ", str2), e);
+                                    return;
+                                }
+                            } catch (NoSuchMethodException e2) {
+                                throw new IllegalStateException("Class " + asSubclass.getSimpleName() + " must have default constructor in order to be automatically recreated", e2);
+                            }
+                        } catch (ClassNotFoundException e3) {
+                            pfc.h(jo4.x("Class ", str2, " wasn't found"), e3);
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                wy4[] wy4VarArr = (wy4[]) obj;
+                if (wy4VarArr.length > 0) {
+                    wy4 wy4Var = wy4VarArr[0];
+                    throw null;
+                }
+                if (wy4VarArr.length <= 0) {
+                    return;
+                }
+                wy4 wy4Var2 = wy4VarArr[0];
+                throw null;
+            default:
+                if (o96Var == o96.ON_CREATE) {
+                    y96Var.m().b(this);
+                    ((o2a) obj).a();
+                    return;
+                } else {
+                    throw new IllegalStateException(("Next event must be ON_CREATE, it was " + o96Var).toString());
+                }
+        }
     }
 }

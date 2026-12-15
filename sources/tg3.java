@@ -3,7 +3,7 @@
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class tg3 implements xg3 {
     public final /* synthetic */ byte a;
@@ -23,15 +23,15 @@ public final /* synthetic */ class tg3 implements xg3 {
     }
 
     @Override // xg3
-    public final ScheduledFuture a(xi9 xi9Var) {
+    public final ScheduledFuture a(yi9 yi9Var) {
         byte b = this.a;
         Runnable runnable = this.c;
         wg3 wg3Var = this.b;
         switch (b) {
             case 0:
-                return wg3Var.b.scheduleAtFixedRate(new ug3(wg3Var, runnable, xi9Var, (byte) 0), this.d, this.e, this.f);
+                return wg3Var.b.scheduleAtFixedRate(new ug3(wg3Var, runnable, yi9Var, (byte) 0), this.d, this.e, this.f);
             default:
-                return wg3Var.b.scheduleWithFixedDelay(new ug3(wg3Var, runnable, xi9Var, (byte) 2), this.d, this.e, this.f);
+                return wg3Var.b.scheduleWithFixedDelay(new ug3(wg3Var, runnable, yi9Var, (byte) 2), this.d, this.e, this.f);
         }
     }
 }

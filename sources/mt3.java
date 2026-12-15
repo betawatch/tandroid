@@ -1,39 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes2.dex */
-public final class mt3 implements it3 {
-    public long a;
-    public long b;
-    public final String c;
-    public final /* synthetic */ nt3 d;
+import org.telegram.tgnet.TLObject;
 
-    public mt3(nt3 nt3Var, String str) {
-        this.d = nt3Var;
-        this.c = str;
-    }
-
-    @Override // it3
-    public final int getObserverTag() {
-        return 0;
-    }
-
-    @Override // it3
-    public final void i(long j, long j2) {
-        this.b = j;
-        this.a = j2;
-        this.d.b();
-    }
-
-    @Override // it3
-    public final void C(boolean z) {
-    }
-
-    @Override // it3
-    public final void O(String str) {
-    }
-
-    @Override // it3
-    public final void m(long j, long j2) {
-    }
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes.dex */
+public final class mt3 {
+    public TLObject a;
+    public int b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public String f;
 }

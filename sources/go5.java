@@ -1,31 +1,24 @@
 // default package
 
 import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class go5 implements im7 {
-    public final String a;
-    public final String b;
-    public final List c;
+public final class go5 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    public go5(String str, String str2, List list) {
-        this.a = str;
-        this.b = str2;
-        this.c = DesugarCollections.unmodifiableList(new ArrayList(list));
-    }
-
-    @Override // im7
-    public final hs4 a() {
-        return null;
-    }
-
-    @Override // im7
-    public final byte[] c() {
-        return null;
+    public go5(int i, String str, int i2, String str2, String str3, String str4) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
+        this.e = str3;
+        this.f = str4;
     }
 
     public final boolean equals(Object obj) {
@@ -34,7 +27,7 @@ public final class go5 implements im7 {
         }
         if (obj != null && go5.class == obj.getClass()) {
             go5 go5Var = (go5) obj;
-            if (TextUtils.equals(this.a, go5Var.a) && TextUtils.equals(this.b, go5Var.b) && this.c.equals(go5Var.c)) {
+            if (this.a == go5Var.a && this.b == go5Var.b && TextUtils.equals(this.c, go5Var.c) && TextUtils.equals(this.d, go5Var.d) && TextUtils.equals(this.e, go5Var.e) && TextUtils.equals(this.f, go5Var.f)) {
                 return true;
             }
         }
@@ -42,18 +35,14 @@ public final class go5 implements im7 {
     }
 
     public final int hashCode() {
-        String str = this.a;
-        int hashCode = (str != null ? str.hashCode() : 0) * 31;
-        String str2 = this.b;
-        return this.c.hashCode() + ((hashCode + (str2 != null ? str2.hashCode() : 0)) * 31);
-    }
-
-    public final String toString() {
-        String str = this.a;
-        return "HlsTrackMetadataEntry".concat(str != null ? o40.l(ct8.p(" [", str, ", "), this.b, "]") : "");
-    }
-
-    @Override // im7
-    public final void b(qz6 qz6Var) {
+        int i = ((this.a * 31) + this.b) * 31;
+        String str = this.c;
+        int hashCode = (i + (str != null ? str.hashCode() : 0)) * 31;
+        String str2 = this.d;
+        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
+        String str3 = this.e;
+        int hashCode3 = (hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31;
+        String str4 = this.f;
+        return hashCode3 + (str4 != null ? str4.hashCode() : 0);
     }
 }

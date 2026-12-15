@@ -1,71 +1,8 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Log;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
-/* loaded from: classes.dex */
-public final class nsd extends c4 {
-    public static final Parcelable.Creator<nsd> CREATOR = new dpd((byte) 24);
-    public final gud a;
-    public final int b;
-    public final int c;
-    public final int d;
-
-    public nsd(gud gudVar, int i, int i2, int i3) {
-        this.a = gudVar;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-    }
-
-    public final void b(ai1 ai1Var) {
-        gud gudVar = this.a;
-        int i = this.b;
-        if (i == 1) {
-            ai1Var.a(gudVar);
-            return;
-        }
-        if (i == 2) {
-            ai1Var.b(gudVar);
-            return;
-        }
-        if (i == 3) {
-            ai1Var.c(gudVar);
-        } else {
-            if (i == 4) {
-                ai1Var.d(gudVar);
-                return;
-            }
-            Log.w("ChannelEventParcelable", "Unknown type: " + i);
-        }
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        int i = this.b;
-        String num = i != 1 ? i != 2 ? i != 3 ? i != 4 ? Integer.toString(i) : "OUTPUT_CLOSED" : "INPUT_CLOSED" : "CHANNEL_CLOSED" : "CHANNEL_OPENED";
-        int i2 = this.c;
-        String num2 = i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? Integer.toString(i2) : "CLOSE_REASON_LOCAL_CLOSE" : "CLOSE_REASON_REMOTE_CLOSE" : "CLOSE_REASON_DISCONNECTED" : "CLOSE_REASON_NORMAL";
-        StringBuilder l = j4c.l("ChannelEventParcelable[, channel=", valueOf, ", type=", num, ", closeReason=");
-        l.append(num2);
-        l.append(", appErrorCode=");
-        l.append(this.d);
-        l.append("]");
-        return l.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.k(parcel, 2, this.a, i);
-        m9f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        m9f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        m9f.q(parcel, 5, 4);
-        parcel.writeInt(this.d);
-        m9f.s(parcel, r);
-    }
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
+/* loaded from: classes2.dex */
+public abstract class nsd {
+    public static final float[][] a = {new float[]{1.1f, 27.0f, 1.05f, 23.0f, 1.15f, 33.0f, 3.8f, 1.0f, -1.0f, 1.0f, 1.0f, 2.0f, 3.0f}, new float[]{0.83f, 27.0f, 0.79f, 23.0f, 0.86f, 33.0f, 3.8f, 1.0f, -1.0f, 0.6f, 1.0f, 2.0f, 3.0f}, new float[]{1.1f, 27.0f, 1.05f, 23.0f, 1.15f, 18.0f, 3.8f, 1.0f, -1.0f, 1.2f, 1.0f, 2.0f, 3.0f}, new float[]{0.83f, 13.0f, 0.79f, 11.0f, 0.86f, 16.0f, 3.8f, 1.0f, -1.0f, 0.6f, 1.0f, 1.0f, 1.5f}};
+    public static final float[] b = {20.0f, 10.0f, 17.5f, 6.0f, 85.0f, 55.0f, 26.0f, 50.0f, 40.0f, 5.0f, 7.0f, 9.0f, 33.0f, 46.0f, 24.0f, 0.0f, 30.0f, 45.0f, 67.0f, 15.0f, 70.0f, 139.0f, 100.0f, 61.0f, 193.0f, 4.0f, 2.0f, 100.0f, 55.0f, 0.3f, 100.0f, 30.0f, 1.5f, 2.5f, 0.0f, 1.0f, 1.3f, 200.0f, 0.7f, 207.0f, 0.0f, 0.0f, 3.5f, 0.0f, 1.5f, 2.5f, 34.0f, 27.0f, 360.0f, 780.0f, 1.1f, 920.0f, 1.0f, 10.0f};
 }

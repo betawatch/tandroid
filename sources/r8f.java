@@ -1,31 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class r8f {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final ixf e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+public final class r8f implements gz7 {
+    public static final r8f a = new r8f();
 
-    public /* synthetic */ r8f(f8f f8fVar) {
-        this.a = f8fVar.a;
-        this.b = f8fVar.b;
-        this.c = f8fVar.c;
-        this.d = f8fVar.d;
-        this.e = (ixf) f8fVar.k;
-        this.f = f8fVar.e;
-        this.g = f8fVar.f;
-        this.h = f8fVar.g;
-        this.i = f8fVar.h;
-        this.j = f8fVar.i;
-        this.k = f8fVar.j;
+    static {
+        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // m64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

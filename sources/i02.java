@@ -19,9 +19,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public abstract class i02 extends View implements r06 {
+public abstract class i02 extends View implements s06 {
     public final io E;
     public final gn F;
     public final Paint G;
@@ -39,13 +39,13 @@ public abstract class i02 extends View implements r06 {
     public final gn S;
     public final e61 T;
     public boolean U;
-    public final ub4 V;
+    public final vb4 V;
     public boolean W;
     public boolean a;
     public float a0;
     public final gn b;
     public final gn b0;
-    public final yxb c;
+    public final ayb c;
     public final gn c0;
     public int d;
     private final Path d0;
@@ -80,7 +80,7 @@ public abstract class i02 extends View implements r06 {
     public boolean y;
     public final RectF y0;
 
-    public i02(int i, yxb yxbVar, Context context, boolean z) {
+    public i02(int i, ayb aybVar, Context context, boolean z) {
         super(context);
         f73 f73Var = f73.h;
         this.b = new gn(this, 0L, 260L, f73Var);
@@ -92,7 +92,7 @@ public abstract class i02 extends View implements r06 {
         this.R = new ip2[1];
         this.S = new gn(this, 0L, 420L, f73Var);
         this.T = new e61(this);
-        this.V = new ub4((byte) 1);
+        this.V = new vb4((byte) 1);
         this.b0 = new gn(this, 0L, 420L, f73Var);
         this.c0 = new gn(this, 0L, 500L, f73Var);
         this.d0 = new Path();
@@ -105,7 +105,7 @@ public abstract class i02 extends View implements r06 {
         this.q0 = new gn(1.0f, this, 0L, 320L, f73Var);
         this.y0 = new RectF();
         this.d = i;
-        this.c = yxbVar;
+        this.c = aybVar;
         this.H = z;
         io ioVar2 = new io(false, false, false);
         this.E = ioVar2;
@@ -152,7 +152,7 @@ public abstract class i02 extends View implements r06 {
         return false;
     }
 
-    @Override // r06
+    @Override // s06
     public final void d(RectF rectF) {
         float circleWidth = getCircleWidth();
         float circleHeight = getCircleHeight();
@@ -167,14 +167,14 @@ public abstract class i02 extends View implements r06 {
             super.draw(canvas);
             return;
         }
-        canvas.saveLayerAlpha(-bm.M(6.0f), -bm.M(6.0f), getWidth(), getHeight(), rv7.d4, 31);
+        canvas.saveLayerAlpha(-bm.M(6.0f), -bm.M(6.0f), getWidth(), getHeight(), sv7.d4, 31);
         super.draw(canvas);
         float M = bm.M(18.0f);
         RectF rectF = this.y0;
         float f = M / 2.0f;
         float M2 = (rectF.left + f) - bm.M(6.0f);
         float M3 = (rectF.top + f) - bm.M(6.0f);
-        canvas.drawCircle(M2, M3, bm.M(2.0f) + f, cyb.ym);
+        canvas.drawCircle(M2, M3, bm.M(2.0f) + f, eyb.ym);
         canvas.drawCircle(M2, M3, f, this.G);
         if (this.J == null) {
             Drawable mutate = getContext().getResources().getDrawable(R.drawable.mini_switch_lock).mutate();
@@ -194,7 +194,7 @@ public abstract class i02 extends View implements r06 {
         canvas.restore();
     }
 
-    @Override // r06
+    @Override // s06
     public final void e(Canvas canvas, float f) {
         float U1;
         float U12;
@@ -266,7 +266,7 @@ public abstract class i02 extends View implements r06 {
     }
 
     public int getFillColor() {
-        return cyb.u0(cyb.Je, this.c);
+        return eyb.u0(eyb.Je, this.c);
     }
 
     /* JADX WARN: Type inference failed for: r3v2, types: [int, short] */
@@ -292,7 +292,7 @@ public abstract class i02 extends View implements r06 {
         this.x = i;
         io ioVar = this.E;
         if (j > 0) {
-            ioVar.t(j9b.a1(false, "⭐️".concat(hi6.E(j * Math.max(1, i), ',')), this.R), z, true);
+            ioVar.t(k9b.a1(false, "⭐️".concat(ii6.E(j * Math.max(1, i), ',')), this.R), z, true);
         } else {
             ioVar.t("", z, true);
         }
@@ -309,10 +309,10 @@ public abstract class i02 extends View implements r06 {
 
     public final void k() {
         boolean z = this.H;
-        yxb yxbVar = this.c;
-        int u0 = z ? -1 : cyb.u0(cyb.Je, yxbVar);
-        int u02 = cyb.u0(cyb.Fl, yxbVar);
-        int u03 = cyb.u0(cyb.Nf, yxbVar);
+        ayb aybVar = this.c;
+        int u0 = z ? -1 : eyb.u0(eyb.Je, aybVar);
+        int u02 = eyb.u0(eyb.Fl, aybVar);
+        int u03 = eyb.u0(eyb.Nf, aybVar);
         if (u0 != this.u0 || u02 != this.v0 || u03 != this.w0) {
             this.u0 = u0;
             this.v0 = u02;
@@ -320,13 +320,13 @@ public abstract class i02 extends View implements r06 {
             Drawable drawable = this.e;
             PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
             drawable.setColorFilter(new PorterDuffColorFilter(u0, mode));
-            this.f.setColorFilter(new PorterDuffColorFilter(Color.argb(rv7.J2, Color.red(u02), Color.green(u02), Color.blue(u02)), mode));
+            this.f.setColorFilter(new PorterDuffColorFilter(Color.argb(sv7.J2, Color.red(u02), Color.green(u02), Color.blue(u02)), mode));
             this.h.setColorFilter(new PorterDuffColorFilter(u03, mode));
         }
         boolean z2 = this.H;
         Paint paint = this.G;
         if (z2) {
-            paint.setColor(cyb.u0(cyb.Je, yxbVar));
+            paint.setColor(eyb.u0(eyb.Je, aybVar));
         } else if (j()) {
             paint.setColor(getFillColor());
         } else {
@@ -409,7 +409,7 @@ public abstract class i02 extends View implements r06 {
             canvas2 = canvas;
         } else {
             canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), rv7.d4, 31);
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), sv7.d4, 31);
         }
         k();
         float O = bm.O(3.0f);
@@ -550,8 +550,8 @@ public abstract class i02 extends View implements r06 {
                     }
                     f3 = d3;
                     drawable3.setColorFilter(paint.getColor(), PorterDuff.Mode.MULTIPLY);
-                    au3.d(this.r0, centerX, centerY, 17);
-                    au3.b(canvas2, this.r0, this.r);
+                    bu3.d(this.r0, centerX, centerY, 17);
+                    bu3.b(canvas2, this.r0, this.r);
                 } else {
                     i = save;
                     f3 = d3;
@@ -582,9 +582,9 @@ public abstract class i02 extends View implements r06 {
                         int i8 = 0;
                         while (i8 < 4) {
                             int i9 = i8 * 1350;
-                            ub4 ub4Var = this.V;
-                            f29 += ub4Var.getInterpolation((r38 - i9) / 667.0f) * 250.0f;
-                            max += ub4Var.getInterpolation((r38 - (i9 + 667)) / 667.0f) * 250.0f;
+                            vb4 vb4Var = this.V;
+                            f29 += vb4Var.getInterpolation((r38 - i9) / 667.0f) * 250.0f;
+                            max += vb4Var.getInterpolation((r38 - (i9 + 667)) / 667.0f) * 250.0f;
                             i8++;
                             currentTimeMillis = currentTimeMillis;
                         }
@@ -700,7 +700,7 @@ public abstract class i02 extends View implements r06 {
                     canvas2.save();
                     canvas2.scale(U18, U18, measuredWidth, measuredHeight2);
                     if (!this.H) {
-                        canvas2.drawCircle(measuredWidth, measuredHeight2, (bm.M(2.0f) + f31) * i2 * this.g0, cyb.ym);
+                        canvas2.drawCircle(measuredWidth, measuredHeight2, (bm.M(2.0f) + f31) * i2 * this.g0, eyb.ym);
                         canvas2.drawCircle(measuredWidth, measuredHeight2, f31 * i2 * this.g0, paint2);
                     }
                     ioVar2.C = (int) (i2 * 255.0f);
@@ -815,8 +815,8 @@ public abstract class i02 extends View implements r06 {
     }
 
     public void setEffect(long j) {
-        TLRPC.TL_availableEffect Z0 = lj7.s1(dlc.t0).Z0(j);
-        setEmoji(Z0 != null ? qy3.g(Z0.emoticon) : null);
+        TLRPC.TL_availableEffect Z0 = mj7.s1(glc.t0).Z0(j);
+        setEmoji(Z0 != null ? ry3.g(Z0.emoticon) : null);
     }
 
     public void setEmoji(Drawable drawable) {
@@ -868,9 +868,9 @@ public abstract class i02 extends View implements r06 {
         }
     }
 
-    @Override // r06
+    @Override // s06
     public /* bridge */ /* synthetic */ void setScrimHidden(boolean z) {
-        io4.a(this, z);
+        jo4.a(this, z);
     }
 
     public void setScrimViewBackgroundColor(int i) {

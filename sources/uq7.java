@@ -1,34 +1,69 @@
 // default package
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.Socket;
+import java.net.SocketException;
+import java.net.SocketTimeoutException;
+import java.util.List;
+import java.util.logging.Level;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class uq7 {
-    public static final Pattern c = Pattern.compile("[ |\t]*([^/^ ^;^,]+/[^ ^;^,]+)", 2);
-    public static final Pattern d = Pattern.compile("[ |\t]*(charset)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
-    public static final Pattern e = Pattern.compile("[ |\t]*(boundary)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
-    public final String a;
-    public final String b;
+public final class uq7 implements Runnable {
+    public final InputStream a;
+    public final Socket b;
+    public final /* synthetic */ cr7 c;
 
-    public uq7(String str) {
-        String str2;
-        this.a = str;
-        str2 = "";
-        if (str != null) {
-            Matcher matcher = c.matcher(str);
-            str2 = matcher.find() ? matcher.group(1) : "";
-            Matcher matcher2 = d.matcher(str);
-            this.b = matcher2.find() ? matcher2.group(2) : null;
-        } else {
-            this.b = "UTF-8";
-        }
-        if ("multipart/form-data".equalsIgnoreCase(str2)) {
-            Matcher matcher3 = e.matcher(str);
-            if (matcher3.find()) {
-                matcher3.group(2);
+    public uq7(cr7 cr7Var, InputStream inputStream, Socket socket) {
+        this.c = cr7Var;
+        this.a = inputStream;
+        this.b = socket;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        OutputStream outputStream;
+        InputStream inputStream = this.a;
+        cr7 cr7Var = this.c;
+        Socket socket = this.b;
+        OutputStream outputStream2 = null;
+        try {
+            try {
+                outputStream = socket.getOutputStream();
+            } catch (Throwable th) {
+                th = th;
             }
+        } catch (Exception e) {
+            e = e;
         }
+        try {
+            yq7 yq7Var = new yq7(cr7Var, new xq7((byte) 0), this.a, outputStream, socket.getInetAddress());
+            while (!socket.isClosed()) {
+                yq7Var.c();
+            }
+            cr7.c(outputStream);
+        } catch (Exception e2) {
+            e = e2;
+            outputStream2 = outputStream;
+            if ((!(e instanceof SocketException) || !"NanoHttpd Shutdown".equals(e.getMessage())) && !(e instanceof SocketTimeoutException)) {
+                cr7.d.log(Level.SEVERE, "Communication with the client broken, or an bug in the handler code", (Throwable) e);
+            }
+            cr7.c(outputStream2);
+            cr7.c(inputStream);
+            cr7.c(socket);
+            ((List) cr7Var.c.c).remove(this);
+        } catch (Throwable th2) {
+            th = th2;
+            outputStream2 = outputStream;
+            cr7.c(outputStream2);
+            cr7.c(inputStream);
+            cr7.c(socket);
+            ((List) cr7Var.c.c).remove(this);
+            throw th;
+        }
+        cr7.c(inputStream);
+        cr7.c(socket);
+        ((List) cr7Var.c.c).remove(this);
     }
 }

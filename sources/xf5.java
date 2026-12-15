@@ -1,54 +1,131 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class xf5 extends bue {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ ag5 c;
+public abstract class xf5 extends ViewGroup {
+    public int a;
+    public int b;
+    public final LinkedHashMap c;
 
-    public xf5(ag5 ag5Var, ArrayList arrayList, ArrayList arrayList2) {
-        this.c = ag5Var;
-        this.a = arrayList;
-        this.b = arrayList2;
+    public xf5(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.c = new LinkedHashMap(16);
     }
 
-    @Override // bue
-    public final boolean a(int i, int i2) {
-        return true;
+    public final void a(wwc wwcVar) {
+        addView(wwcVar);
+        this.c.put(wwcVar, new wf5(wwcVar, new xb5(this, (byte) 4)));
     }
 
-    @Override // bue
-    public final boolean b(int i, int i2) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        ag5 ag5Var = this.c;
-        if (i < size && i2 < ag5Var.e.size()) {
-            return ((af2) arrayList.get(i)).equals(ag5Var.e.get(i2));
+    public final void b(boolean z, boolean z2) {
+        int min;
+        int i;
+        rb4 rb4Var;
+        int measuredWidth;
+        int i2;
+        int measuredWidth2 = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        boolean z3 = measuredWidth2 <= measuredHeight;
+        if (measuredWidth2 <= 0 || measuredHeight <= 0) {
+            return;
         }
-        int size2 = i - arrayList.size();
-        ArrayList arrayList2 = ag5Var.e;
-        ArrayList arrayList3 = ag5Var.e;
-        ArrayList arrayList4 = ag5Var.f;
-        int size3 = i2 - arrayList2.size();
-        ArrayList arrayList5 = this.b;
-        if (size3 < 0 || size3 >= arrayList4.size() || size2 < 0 || size2 >= arrayList5.size()) {
-            return ab7.C1((i < arrayList.size() ? ((af2) arrayList.get(i)).a : (TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == ab7.C1((i2 < arrayList3.size() ? ((af2) arrayList3.get(i2)).a : (TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
+        LinkedHashMap linkedHashMap = this.c;
+        Iterator it = linkedHashMap.values().iterator();
+        int i3 = 0;
+        while (it.hasNext()) {
+            if (((wf5) it.next()).h) {
+                i3++;
+            }
         }
-        return ab7.C1(((TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == ab7.C1(((TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
+        if (i3 == 0) {
+            i3 = 1;
+        }
+        if (z3) {
+            min = Math.min(bm.M(50.0f) + Math.max((int) ((measuredHeight - (bm.M(50.0f) * i3)) / (i3 + 0.333f)), 0), measuredHeight / i3);
+            i = (measuredHeight - (i3 * min)) / 2;
+        } else {
+            int min2 = Math.min(bm.M(50.0f) + Math.max((int) ((measuredWidth2 - (bm.M(50.0f) * i3)) / (i3 + 0.333f)), 0), measuredWidth2 / i3);
+            min = bm.M(76.0f);
+            i = (measuredWidth2 - (i3 * min2)) / 2;
+            measuredWidth2 = min2;
+        }
+        Iterator it2 = linkedHashMap.entrySet().iterator();
+        int i4 = 0;
+        while (it2.hasNext()) {
+            wf5 wf5Var = (wf5) ((Map.Entry) it2.next()).getValue();
+            boolean z4 = wf5Var.h;
+            wwc wwcVar = wf5Var.e;
+            rb4 rb4Var2 = wf5Var.b;
+            on0 on0Var = wf5Var.c;
+            rb4 rb4Var3 = wf5Var.a;
+            if (z4) {
+                if (z3) {
+                    measuredWidth = ((measuredWidth2 - wwcVar.getMeasuredWidth()) / 2) + (getMeasuredWidth() - measuredWidth2);
+                    i2 = (min * i4) + i;
+                } else {
+                    measuredWidth = ((measuredWidth2 - wwcVar.getMeasuredWidth()) / 2) + (measuredWidth2 * i4) + i;
+                    i2 = getMeasuredHeight() - bm.M(76.0f);
+                }
+                if (z2 || !((z || rb4Var3.h) && on0Var.f)) {
+                    rb4Var3.c(measuredWidth);
+                } else {
+                    rb4Var3.a(measuredWidth);
+                }
+                if (z2 || !((z || rb4Var2.h) && on0Var.f)) {
+                    rb4Var2.c(i2);
+                } else {
+                    rb4Var2.a(i2);
+                }
+                i4++;
+            }
+            on0Var.a(wf5Var.h, !z2 && (z || ((rb4Var = on0Var.h) != null && rb4Var.h)));
+        }
+        invalidate();
     }
 
-    @Override // bue
-    public final int c() {
-        ag5 ag5Var = this.c;
-        return ag5Var.f.size() + ag5Var.e.size();
+    public final void c(wwc wwcVar, boolean z, boolean z2) {
+        wf5 wf5Var = (wf5) this.c.get(wwcVar);
+        if (wf5Var == null || wf5Var.h == z) {
+            return;
+        }
+        wf5Var.h = z;
+        b(z2, false);
     }
 
-    @Override // bue
-    public final int d() {
-        return this.b.size() + this.a.size();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(bm.M(76.0f), TLObject.FLAG_30);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(bm.M(76.0f), TLObject.FLAG_30);
+        int childCount = getChildCount();
+        for (int i3 = 0; i3 < childCount; i3++) {
+            getChildAt(i3).measure(makeMeasureSpec, makeMeasureSpec2);
+        }
+        if (this.a == size && this.b == size2) {
+            b(true, false);
+            return;
+        }
+        b(false, true);
+        this.a = size;
+        this.b = size2;
     }
 }

@@ -1,59 +1,31 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q29 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ FrameLayout d;
+public final /* synthetic */ class q29 implements qb4, tmc {
+    public final /* synthetic */ mpa a;
 
-    public /* synthetic */ q29(FrameLayout frameLayout, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = frameLayout;
-        this.b = z;
-        this.c = i;
+    public /* synthetic */ q29(mpa mpaVar) {
+        this.a = mpaVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        boolean z = this.b;
-        FrameLayout frameLayout = this.d;
-        switch (b) {
-            case 0:
-                lpa lpaVar = (lpa) frameLayout;
-                if (lpaVar.e.h() && lpaVar.h.getCurrentPosition() != 0) {
-                    lpaVar.a();
-                    break;
-                } else {
-                    int i = this.c;
-                    if (!z) {
-                        t25.a1(false, zk0.a(i).b());
-                        break;
-                    } else {
-                        p35 p35Var = new p35(lpaVar.getContext(), i, lpaVar.c, null, null);
-                        p35Var.V0(zk0.a(i).c(lpaVar.c));
-                        p35Var.show();
-                        break;
-                    }
-                }
-                break;
-            default:
-                qsa qsaVar = (qsa) frameLayout;
-                e eVar = qsaVar.y1;
-                if (!z) {
-                    eVar.getMessagesController().a4.edit().putBoolean("story_keep", true).apply();
-                    ulb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
-                    break;
-                } else {
-                    qsaVar.Y0(this.c, qsaVar.m1, eVar);
-                    break;
-                }
+    @Override // tmc
+    public final Object f(Integer num, Object obj) {
+        mpa mpaVar = this.a;
+        mpaVar.j();
+        if (num.intValue() != -1) {
+            return Boolean.FALSE;
         }
+        mpaVar.i(new p29(mpaVar, (byte) 1), null);
+        return Boolean.TRUE;
+    }
+
+    @Override // qb4
+    public final void u(int i, float f, float f2, rb4 rb4Var) {
+        this.a.o();
+    }
+
+    @Override // qb4
+    public final void E(float f, int i) {
     }
 }

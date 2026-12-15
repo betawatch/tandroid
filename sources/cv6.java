@@ -1,116 +1,108 @@
 // default package
 
-import android.os.Binder;
+import android.media.MediaMetadata;
+import android.media.session.MediaController;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
+import android.os.Build;
 import android.os.Bundle;
-import android.os.IBinder;
 import android.os.Parcel;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.support.v4.media.MediaMetadataCompat;
 import android.support.v4.media.session.MediaSessionCompat$QueueItem;
 import android.support.v4.media.session.PlaybackStateCompat;
 import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class cv6 extends Binder implements tq5 {
+public final class cv6 extends MediaController.Callback {
     public final WeakReference a;
 
-    public cv6(c17 c17Var) {
-        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
-        this.a = new WeakReference(c17Var);
+    public cv6(d17 d17Var) {
+        this.a = new WeakReference(d17Var);
     }
 
-    @Override // tq5
-    public final void N(PlaybackStateCompat playbackStateCompat) {
-        c17 c17Var = (c17) this.a.get();
-        if (c17Var != null) {
-            c17Var.e(2, playbackStateCompat, null);
-        }
-    }
-
-    @Override // tq5
-    public final void g(int i) {
-        c17 c17Var = (c17) this.a.get();
-        if (c17Var != null) {
-            c17Var.e(9, Integer.valueOf(i), null);
+    @Override // android.media.session.MediaController.Callback
+    public final void onAudioInfoChanged(MediaController.PlaybackInfo playbackInfo) {
+        if (((d17) this.a.get()) != null) {
+            playbackInfo.getPlaybackType();
+            playbackInfo.getAudioAttributes();
+            if (Build.VERSION.SDK_INT >= 26) {
+            }
+            playbackInfo.getVolumeControl();
+            playbackInfo.getMaxVolume();
+            playbackInfo.getCurrentVolume();
         }
     }
 
-    @Override // tq5
-    public final void i(int i) {
-        c17 c17Var = (c17) this.a.get();
-        if (c17Var != null) {
-            c17Var.e(12, Integer.valueOf(i), null);
+    @Override // android.media.session.MediaController.Callback
+    public final void onExtrasChanged(Bundle bundle) {
+        w37.D(bundle);
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onMetadataChanged(MediaMetadata mediaMetadata) {
+        MediaMetadataCompat mediaMetadataCompat;
+        d17 d17Var = (d17) this.a.get();
+        if (d17Var != null) {
+            pt ptVar = MediaMetadataCompat.d;
+            if (mediaMetadata != null) {
+                Parcel obtain = Parcel.obtain();
+                mediaMetadata.writeToParcel(obtain, 0);
+                obtain.setDataPosition(0);
+                mediaMetadataCompat = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
+                obtain.recycle();
+                mediaMetadataCompat.b = mediaMetadata;
+            } else {
+                mediaMetadataCompat = null;
+            }
+            d17Var.a(mediaMetadataCompat);
         }
     }
 
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i >= 1 && i <= 16777215) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+    @Override // android.media.session.MediaController.Callback
+    public final void onPlaybackStateChanged(PlaybackState playbackState) {
+        d17 d17Var = (d17) this.a.get();
+        if (d17Var == null || d17Var.c != null) {
+            return;
         }
-        if (i == 1598968902) {
-            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
-            return true;
+        d17Var.b(PlaybackStateCompat.a(playbackState));
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onQueueChanged(List list) {
+        MediaSessionCompat$QueueItem mediaSessionCompat$QueueItem;
+        if (((d17) this.a.get()) == null || list == null) {
+            return;
         }
-        switch (i) {
-            case 1:
-                String readString = parcel.readString();
-                Bundle bundle = (Bundle) i0f.a(parcel, Bundle.CREATOR);
-                c17 c17Var = (c17) this.a.get();
-                if (c17Var != null) {
-                    c17Var.e(1, readString, bundle);
-                }
-                return true;
-            case 2:
-                g95.i();
-                return false;
-            case 3:
-                N((PlaybackStateCompat) i0f.a(parcel, PlaybackStateCompat.CREATOR));
-                return true;
-            case 4:
-                g95.i();
-                return false;
-            case 5:
-                parcel.createTypedArrayList(MediaSessionCompat$QueueItem.CREATOR);
-                g95.i();
-                return false;
-            case 6:
-                g95.i();
-                return false;
-            case 7:
-                g95.i();
-                return false;
-            case 8:
-                g95.i();
-                return false;
-            case 9:
-                g(parcel.readInt());
-                return true;
-            case 10:
-                parcel.readInt();
-                return true;
-            case 11:
-                boolean z = parcel.readInt() != 0;
-                c17 c17Var2 = (c17) this.a.get();
-                if (c17Var2 != null) {
-                    c17Var2.e(11, Boolean.valueOf(z), null);
-                }
-                return true;
-            case 12:
-                i(parcel.readInt());
-                return true;
-            case 13:
-                c17 c17Var3 = (c17) this.a.get();
-                if (c17Var3 != null) {
-                    c17Var3.e(13, null, null);
-                }
-                return true;
-            default:
-                return super.onTransact(i, parcel, parcel2, i2);
+        ArrayList arrayList = new ArrayList(list.size());
+        for (Object obj : list) {
+            if (obj != null) {
+                MediaSession.QueueItem queueItem = (MediaSession.QueueItem) obj;
+                mediaSessionCompat$QueueItem = new MediaSessionCompat$QueueItem(queueItem, MediaDescriptionCompat.a(s37.b(queueItem)), s37.c(queueItem));
+            } else {
+                mediaSessionCompat$QueueItem = null;
+            }
+            arrayList.add(mediaSessionCompat$QueueItem);
         }
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this;
+    @Override // android.media.session.MediaController.Callback
+    public final void onQueueTitleChanged(CharSequence charSequence) {
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onSessionDestroyed() {
+        d17 d17Var = (d17) this.a.get();
+        if (d17Var != null) {
+            d17Var.d();
+        }
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onSessionEvent(String str, Bundle bundle) {
+        w37.D(bundle);
     }
 }

@@ -4,9 +4,9 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class ls0 extends qo4 {
+public final class ls0 extends ro4 {
     public final Paint V;
     public final /* synthetic */ ps0 W;
 
@@ -17,20 +17,20 @@ public final class ls0 extends qo4 {
         this.V = new Paint();
     }
 
-    @Override // qo4
+    @Override // ro4
     public final int getColumnsCount() {
         return this.W.d;
     }
 
-    @Override // qo4
+    @Override // ro4
     public final int getViewType() {
         setIsSingleCell(false);
         return 27;
     }
 
-    @Override // qo4, android.view.View
+    @Override // ro4, android.view.View
     public final void onDraw(Canvas canvas) {
-        int u0 = cyb.u0(cyb.X5, this.W.a0.c);
+        int u0 = eyb.u0(eyb.X5, this.W.a0.c);
         Paint paint = this.V;
         paint.setColor(u0);
         canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);

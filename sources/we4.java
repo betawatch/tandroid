@@ -1,98 +1,111 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import android.net.Uri;
+import android.system.ErrnoException;
+import android.system.OsConstants;
+import android.text.TextUtils;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.RandomAccessFile;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class we4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gf4 b;
+public final class we4 extends ah0 {
+    public RandomAccessFile a;
+    public Uri b;
+    public long c;
+    public boolean d;
 
-    public /* synthetic */ we4(gf4 gf4Var, byte b) {
-        this.a = b;
-        this.b = gf4Var;
+    @Override // ca3
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                RandomAccessFile randomAccessFile = this.a;
+                if (randomAccessFile != null) {
+                    randomAccessFile.close();
+                }
+            } catch (IOException e) {
+                throw new ve4(e, 2000);
+            }
+        } finally {
+            this.a = null;
+            if (this.d) {
+                this.d = false;
+                transferEnded();
+            }
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        gf4 gf4Var = this.b;
-        switch (b) {
-            case 0:
-                if (gf4Var.Y == 1 && !gf4Var.Z) {
-                    gf4Var.q(-1);
-                    break;
+    @Override // ca3
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override // ca3
+    public final long open(ia3 ia3Var) {
+        Uri uri = ia3Var.a;
+        long j = ia3Var.e;
+        this.b = uri;
+        transferInitializing(ia3Var);
+        try {
+            String path = uri.getPath();
+            path.getClass();
+            RandomAccessFile randomAccessFile = new RandomAccessFile(path, "r");
+            this.a = randomAccessFile;
+            try {
+                randomAccessFile.seek(j);
+                long j2 = ia3Var.f;
+                if (j2 == -1) {
+                    j2 = this.a.length() - j;
                 }
-                break;
-            case 1:
-                if (gf4Var.j) {
-                    if (o21.a) {
-                        bg4.b("debug_loading: " + gf4Var.L0.getName() + " pause operation, clear requests");
-                    }
-                    gf4Var.c(null, false, true);
-                    break;
-                } else {
-                    while (i < gf4Var.G0.size()) {
-                        ConnectionsManager.getInstance(gf4Var.R).failNotRunningRequest(((ff4) gf4Var.G0.get(i)).a);
-                        i++;
-                    }
-                    break;
+                this.c = j2;
+                if (j2 < 0) {
+                    throw new ve4(null, null, 2008);
                 }
-            case 2:
-                if (gf4Var.Y == 5) {
-                    gf4Var.h(1, false);
-                    break;
-                }
-                break;
-            case 3:
-                gf4Var.F0.clear();
-                break;
-            case 4:
-                gf4Var.j();
-                wf4.H(gf4Var.R).e(null, null, null, null, null, gf4Var.r);
-                break;
-            case 5:
-                gf4Var.h(0, false);
-                break;
-            case 6:
-                gf4Var.q(-1);
-                break;
-            default:
-                if (gf4Var.Y != 3) {
-                    byte b2 = 2;
-                    if (gf4Var.Y != 2) {
-                        gf4Var.Y = (byte) 5;
-                        we4 we4Var = new we4(gf4Var, b2);
-                        bg4.b("cancelRequests with callback");
-                        if (gf4Var.G0 != null) {
-                            int[] iArr = new int[1];
-                            int[] iArr2 = new int[8];
-                            for (int i2 = 0; i2 < gf4Var.G0.size(); i2++) {
-                                ff4 ff4Var = (ff4) gf4Var.G0.get(i2);
-                                if (ff4Var.a != 0) {
-                                    ff4Var.j = true;
-                                    ff4Var.l = new g33(ff4Var, iArr, we4Var, (byte) 22);
-                                    iArr[0] = iArr[0] + 1;
-                                    bg4.b("cancelRequests cancel " + ff4Var.a + " with callback");
-                                    ConnectionsManager.getInstance(gf4Var.R).cancelRequest(ff4Var.a, true, new af4(ff4Var, (byte) 1));
-                                    int i3 = ff4Var.d >>> 16;
-                                    iArr2[i3] = iArr2[i3] + ff4Var.c;
-                                }
-                            }
-                            while (i < 8) {
-                                int i4 = (i << 16) | 2;
-                                if (iArr2[i] > ((!gf4Var.j || ot3.d()) ? TLObject.FLAG_20 : 262144)) {
-                                    ConnectionsManager.getInstance(gf4Var.R).discardConnection(gf4Var.u0 ? gf4Var.y0 : gf4Var.T, i4);
-                                }
-                                i++;
-                            }
-                            break;
-                        }
-                    }
-                }
-                break;
+                this.d = true;
+                transferStarted(ia3Var);
+                return this.c;
+            } catch (IOException e) {
+                throw new ve4(e, 2000);
+            }
+        } catch (FileNotFoundException e2) {
+            if (TextUtils.isEmpty(uri.getQuery()) && TextUtils.isEmpty(uri.getFragment())) {
+                throw new ve4(e2, ((e2.getCause() instanceof ErrnoException) && ((ErrnoException) e2.getCause()).errno == OsConstants.EACCES) ? 2006 : 2005);
+            }
+            String path2 = uri.getPath();
+            String query = uri.getQuery();
+            String fragment = uri.getFragment();
+            StringBuilder l = l4c.l("uri has query and/or fragment, which are not supported. Did you call Uri.parse() on a string containing '?' or '#'? Use Uri.fromFile(new File(path)) to avoid this. path=", path2, ",query=", query, ",fragment=");
+            l.append(fragment);
+            throw new ve4(l.toString(), e2, 1004);
+        } catch (SecurityException e3) {
+            throw new ve4(e3, 2006);
+        } catch (RuntimeException e4) {
+            throw new ve4(e4, 2000);
+        }
+    }
+
+    @Override // u93
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        long j = this.c;
+        if (j == 0) {
+            return -1;
+        }
+        try {
+            RandomAccessFile randomAccessFile = this.a;
+            String str = pmc.a;
+            int read = randomAccessFile.read(bArr, i, (int) Math.min(j, i2));
+            if (read > 0) {
+                this.c -= read;
+                bytesTransferred(read);
+            }
+            return read;
+        } catch (IOException e) {
+            throw new ve4(e, 2000);
         }
     }
 }

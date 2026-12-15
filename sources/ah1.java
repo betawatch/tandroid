@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
 public final class ah1 extends cd2 {
     public int W;
@@ -8,8 +8,8 @@ public final class ah1 extends cd2 {
     public final /* synthetic */ ih1 Y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ah1(ih1 ih1Var, dg9 dg9Var, yxb yxbVar) {
-        super(null, dg9Var, yxbVar);
+    public ah1(ih1 ih1Var, eg9 eg9Var, ayb aybVar) {
+        super(null, eg9Var, aybVar);
         this.Y = ih1Var;
         this.W = -1;
     }
@@ -37,7 +37,7 @@ public final class ah1 extends cd2 {
             this.X = null;
         }
         if (o21.a) {
-            bg4.b("admin logs chatItemAnimator disable notifications");
+            cg4.b("admin logs chatItemAnimator disable notifications");
         }
     }
 }

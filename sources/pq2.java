@@ -6,34 +6,34 @@ import android.view.View;
 import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final class pq2 extends fic {
+public final class pq2 extends hic {
     public static final /* synthetic */ int b = 0;
 
     static {
-        fic.h(new pq2());
+        hic.h(new pq2());
     }
 
-    @Override // fic
-    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
+    @Override // hic
+    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
         qq2 qq2Var = (qq2) view;
-        oq2 oq2Var = (oq2) gicVar.H;
+        oq2 oq2Var = (oq2) iicVar.H;
         TLRPC.User user = oq2Var.b;
         long j = oq2Var.a;
-        nq2 nq2Var = (nq2) gicVar.I;
+        nq2 nq2Var = (nq2) iicVar.I;
         boolean z2 = oq2Var.c;
-        boolean z3 = !gicVar.j;
+        boolean z3 = !iicVar.j;
         int i = qq2.I;
         TextView textView = qq2Var.d;
         qq2Var.F = nq2Var;
         qq2Var.G = j;
         qq2Var.H = user.id;
         int i2 = qq2Var.b;
-        TLRPC.Chat M0 = lj7.s1(i2).M0(Long.valueOf(-j));
-        TLRPC.User X1 = lj7.s1(i2).X1(Long.valueOf(j));
-        qq2Var.f.setText(si3.k(dlc.t0, j));
-        qq2Var.h.setText(bm.P2(hi6.a0(null, null, X1 != null ? 2131751857 : bf2.V(M0) ? 2131751856 : 2131751855, si3.t(user)), cyb.Rl, null, new vc((byte) 10), false));
+        TLRPC.Chat M0 = mj7.s1(i2).M0(Long.valueOf(-j));
+        TLRPC.User X1 = mj7.s1(i2).X1(Long.valueOf(j));
+        qq2Var.f.setText(si3.k(glc.t0, j));
+        qq2Var.h.setText(bm.P2(ii6.a0(null, null, X1 != null ? 2131751857 : bf2.V(M0) ? 2131751856 : 2131751855, si3.t(user)), eyb.Rl, null, new vc((byte) 10), false));
         if (X1 != null) {
             textView.setVisibility(8);
         } else if (M0 == null || M0.participants_count <= 0) {
@@ -42,7 +42,7 @@ public final class pq2 extends fic {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("* ");
             spannableStringBuilder.setSpan(qq2Var.s, 0, 1, 33);
             long j2 = M0.participants_count;
-            spannableStringBuilder.append((CharSequence) (j2 < 1000000 ? hi6.E(j2, ',') : bm.p0((int) j2, 1000000)));
+            spannableStringBuilder.append((CharSequence) (j2 < 1000000 ? ii6.E(j2, ',') : bm.p0((int) j2, 1000000)));
             textView.setText(spannableStringBuilder);
             textView.setVisibility(0);
         }
@@ -62,18 +62,18 @@ public final class pq2 extends fic {
         qq2Var.e.g(user, new ad0(0, user));
     }
 
-    @Override // fic
-    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
-        qq2 qq2Var = new qq2(i, yxbVar, context);
-        qq2Var.setLayoutParams(new qg9(-1, -2));
+    @Override // hic
+    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
+        qq2 qq2Var = new qq2(i, aybVar, context);
+        qq2Var.setLayoutParams(new rg9(-1, -2));
         qq2Var.setClickable(false);
         return qq2Var;
     }
 
-    @Override // fic
-    public final boolean e(gic gicVar, gic gicVar2) {
-        oq2 oq2Var = (oq2) gicVar.H;
-        oq2 oq2Var2 = (oq2) gicVar2.H;
+    @Override // hic
+    public final boolean e(iic iicVar, iic iicVar2) {
+        oq2 oq2Var = (oq2) iicVar.H;
+        oq2 oq2Var2 = (oq2) iicVar2.H;
         return oq2Var.a == oq2Var2.a && si3.d(oq2Var.b) == si3.d(oq2Var2.b);
     }
 }

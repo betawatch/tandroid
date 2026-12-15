@@ -1,33 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import j$.util.DesugarCollections;
+import java.util.List;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class qvf implements tvf {
-    public final tvf[] a;
+public abstract class qvf {
+    public static final mvf a = new mvf();
+    public static final ovf b = new ovf();
 
-    public qvf(tvf... tvfVarArr) {
-        this.a = tvfVarArr;
-    }
-
-    @Override // tvf
-    public final iwf zzb(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            tvf tvfVar = this.a[i];
-            if (tvfVar.zzc(cls)) {
-                return tvfVar.zzb(cls);
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) ywf.g(obj, j);
+        if (list instanceof kvf) {
+            unmodifiableList = ((kvf) list).zzd();
+        } else {
+            if (mvf.c.isAssignableFrom(list.getClass())) {
+                return;
             }
+            if ((list instanceof hwf) && (list instanceof vuf)) {
+                dtf dtfVar = (dtf) ((vuf) list);
+                boolean z = dtfVar.a;
+                if (z && z) {
+                    dtfVar.a = false;
+                    return;
+                }
+                return;
+            }
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        nfc.g("No factory is available for message type: ".concat(cls.getName()));
-        return null;
+        ywf.i(obj, j, unmodifiableList);
     }
 
-    @Override // tvf
-    public final boolean zzc(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            if (this.a[i].zzc(cls)) {
-                return true;
-            }
-        }
-        return false;
-    }
+    public abstract void b(long j, Object obj, Object obj2);
 }

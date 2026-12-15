@@ -1,44 +1,18 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public abstract class qob extends pc3 implements job {
-    public job a;
-    public long b;
+public final class qob implements Comparable {
+    public final long a;
+    public final byte[] b;
 
-    @Override // job
-    public final int b(long j) {
-        job jobVar = this.a;
-        jobVar.getClass();
-        return jobVar.b(j - this.b);
+    public qob(long j, byte[] bArr) {
+        this.a = j;
+        this.b = bArr;
     }
 
-    @Override // pc3, f21
-    public final void clear() {
-        super.clear();
-        this.a = null;
-    }
-
-    @Override // job
-    public final long d(int i) {
-        job jobVar = this.a;
-        jobVar.getClass();
-        return jobVar.d(i) + this.b;
-    }
-
-    @Override // job
-    public final List g(long j) {
-        job jobVar = this.a;
-        jobVar.getClass();
-        return jobVar.g(j - this.b);
-    }
-
-    @Override // job
-    public final int h() {
-        job jobVar = this.a;
-        jobVar.getClass();
-        return jobVar.h();
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return Long.compare(this.a, ((qob) obj).a);
     }
 }

@@ -9,7 +9,7 @@ import java.util.logging.Level;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class q6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -52,19 +52,19 @@ public final class q6 implements Runnable {
                 break;
             default:
                 try {
-                    ((br7) this.d).a.bind(new InetSocketAddress(61578));
+                    ((cr7) this.d).a.bind(new InetSocketAddress(61578));
                     this.b = true;
                     do {
                         try {
-                            Socket accept = ((br7) this.d).a.accept();
+                            Socket accept = ((cr7) this.d).a.accept();
                             accept.setSoTimeout(5000);
                             InputStream inputStream = accept.getInputStream();
-                            br7 br7Var = (br7) this.d;
-                            br7Var.c.u(new tq7(br7Var, inputStream, accept));
+                            cr7 cr7Var = (cr7) this.d;
+                            cr7Var.c.u(new uq7(cr7Var, inputStream, accept));
                         } catch (IOException e) {
-                            br7.d.log(Level.FINE, "Communication with the client broken", (Throwable) e);
+                            cr7.d.log(Level.FINE, "Communication with the client broken", (Throwable) e);
                         }
-                    } while (!((br7) this.d).a.isClosed());
+                    } while (!((cr7) this.d).a.isClosed());
                 } catch (IOException e2) {
                     this.c = e2;
                     return;
@@ -72,9 +72,9 @@ public final class q6 implements Runnable {
         }
     }
 
-    public q6(br7 br7Var) {
+    public q6(cr7 cr7Var) {
         this.a = (byte) 2;
-        this.d = br7Var;
+        this.d = cr7Var;
         this.b = false;
     }
 }

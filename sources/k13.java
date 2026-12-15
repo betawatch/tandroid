@@ -6,45 +6,45 @@ import java.io.File;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class k13 {
     public final k93 a;
-    public final v37 b;
+    public final w37 b;
 
-    public k13(k93 k93Var, gh4 gh4Var) {
+    public k13(k93 k93Var, hh4 hh4Var) {
         this.a = k93Var;
-        this.b = new v37(gh4Var);
+        this.b = new w37(hh4Var);
     }
 
     public final String a(String str) {
         String substring;
-        v37 v37Var = this.b;
-        synchronized (v37Var) {
-            if (Objects.equals((String) v37Var.c, str)) {
-                return (String) v37Var.d;
+        w37 w37Var = this.b;
+        synchronized (w37Var) {
+            if (Objects.equals((String) w37Var.c, str)) {
+                return (String) w37Var.d;
             }
-            gh4 gh4Var = (gh4) v37Var.b;
-            j13 j13Var = v37.n;
-            File file = new File((File) gh4Var.d, str);
+            hh4 hh4Var = (hh4) w37Var.b;
+            j13 j13Var = w37.n;
+            File file = new File((File) hh4Var.d, str);
             file.mkdirs();
-            List g = gh4.g(file.listFiles(j13Var));
+            List g = hh4.g(file.listFiles(j13Var));
             if (g.isEmpty()) {
                 substring = null;
                 Log.w("FirebaseCrashlytics", "Unable to read App Quality Sessions session id.", null);
             } else {
-                substring = ((File) Collections.min(g, v37.r)).getName().substring(4);
+                substring = ((File) Collections.min(g, w37.r)).getName().substring(4);
             }
             return substring;
         }
     }
 
     public final void b(String str) {
-        v37 v37Var = this.b;
-        synchronized (v37Var) {
-            if (!Objects.equals((String) v37Var.c, str)) {
-                v37.c0((gh4) v37Var.b, str, (String) v37Var.d);
-                v37Var.c = str;
+        w37 w37Var = this.b;
+        synchronized (w37Var) {
+            if (!Objects.equals((String) w37Var.c, str)) {
+                w37.c0((hh4) w37Var.b, str, (String) w37Var.d);
+                w37Var.c = str;
             }
         }
     }

@@ -1,33 +1,26 @@
 // default package
 
-import android.os.Bundle;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
-public final class mz6 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
+public abstract class mz6 {
+    public static final HashSet a = new HashSet();
+    public static String b = "media3.common";
 
-    static {
-        String str = nmc.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
+    public static synchronized void a(String str) {
+        synchronized (mz6.class) {
+            if (a.add(str)) {
+                b += ", " + str;
+            }
+        }
     }
 
-    public static mz6 a(Bundle bundle) {
-        Bundle o = nmc.o(bundle.getBundle(a));
-        bundle.getBoolean(b, false);
-        bundle.getBoolean(c, false);
-        bundle.getBoolean(d, false);
-        if (o == null) {
-            o = Bundle.EMPTY;
+    public static synchronized String b() {
+        String str;
+        synchronized (mz6.class) {
+            str = b;
         }
-        mz6 mz6Var = new mz6();
-        new Bundle(o);
-        return mz6Var;
+        return str;
     }
 }

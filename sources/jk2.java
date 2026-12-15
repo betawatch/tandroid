@@ -5,10 +5,10 @@ import android.os.Parcelable;
 import com.google.android.gms.maps.model.LatLng;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes.dex */
 public final class jk2 extends c4 {
-    public static final Parcelable.Creator<jk2> CREATOR = new zvd((byte) 2);
+    public static final Parcelable.Creator<jk2> CREATOR = new bwd((byte) 2);
     public LatLng a;
     public double b;
     public float c;
@@ -21,30 +21,30 @@ public final class jk2 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = m9f.r(parcel, 20293);
-        m9f.k(parcel, 2, this.a, i);
+        int r = o9f.r(parcel, 20293);
+        o9f.k(parcel, 2, this.a, i);
         double d = this.b;
-        m9f.q(parcel, 3, 8);
+        o9f.q(parcel, 3, 8);
         parcel.writeDouble(d);
         float f = this.c;
-        m9f.q(parcel, 4, 4);
+        o9f.q(parcel, 4, 4);
         parcel.writeFloat(f);
         int i2 = this.d;
-        m9f.q(parcel, 5, 4);
+        o9f.q(parcel, 5, 4);
         parcel.writeInt(i2);
         int i3 = this.e;
-        m9f.q(parcel, 6, 4);
+        o9f.q(parcel, 6, 4);
         parcel.writeInt(i3);
         float f2 = this.f;
-        m9f.q(parcel, 7, 4);
+        o9f.q(parcel, 7, 4);
         parcel.writeFloat(f2);
         boolean z = this.h;
-        m9f.q(parcel, 8, 4);
+        o9f.q(parcel, 8, 4);
         parcel.writeInt(z ? 1 : 0);
         boolean z2 = this.n;
-        m9f.q(parcel, 9, 4);
+        o9f.q(parcel, 9, 4);
         parcel.writeInt(z2 ? 1 : 0);
-        m9f.p(parcel, 10, this.r);
-        m9f.s(parcel, r);
+        o9f.p(parcel, 10, this.r);
+        o9f.s(parcel, r);
     }
 }

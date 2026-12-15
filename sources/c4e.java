@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import java.nio.charset.Charset;
+
 /* loaded from: classes.dex */
-public final class c4e implements fz7 {
-    public static final c4e a = new c4e();
+public final class c4e {
+    public static final myd b = new myd((byte) 1);
+    public final q4e a;
 
-    static {
-        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
-    }
-
-    @Override // l64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public c4e() {
+        i6e i6eVar;
+        try {
+            i6eVar = (i6e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            i6eVar = b;
         }
-        throw null;
+        i6e[] i6eVarArr = {myd.b, i6eVar};
+        q4e q4eVar = new q4e();
+        q4eVar.a = i6eVarArr;
+        Charset charset = yyd.a;
+        this.a = q4eVar;
     }
 }

@@ -1,32 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes2.dex */
-public final class wsb {
-    public final int a;
-    public final int b;
+public class wsb {
+    public int a;
+    public int b;
+    public int c;
 
-    public wsb(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public wsb() {
+        c();
     }
 
-    public final int a() {
-        return this.b - this.a;
+    public int a(ftb ftbVar, ysb ysbVar, rsb rsbVar, int i, boolean z) {
+        return this.a - rsbVar.a(ysbVar, i);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public void b(int i, int i2) {
+        this.a = Math.max(this.a, i);
+        this.b = Math.max(this.b, i2);
+    }
+
+    public void c() {
+        this.a = TLObject.FLAG_31;
+        this.b = TLObject.FLAG_31;
+        this.c = 2;
+    }
+
+    public int d(boolean z) {
+        if (!z) {
+            int i = this.c;
+            rsb rsbVar = ftb.U;
+            if ((i & 2) != 0) {
+                return 100000;
+            }
         }
-        if (obj == null || wsb.class != obj.getClass()) {
-            return false;
-        }
-        wsb wsbVar = (wsb) obj;
-        return this.b == wsbVar.b && this.a == wsbVar.a;
-    }
-
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
+        return this.a + this.b;
     }
 }

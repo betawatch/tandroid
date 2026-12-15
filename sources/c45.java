@@ -1,7 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+
+/* compiled from: r8-map-id-dac5369749e7fe4d18f86a5cd0fe580b1836d8be99eaf1221de6994bfdb9c7e3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class c45 {
-    public final /* synthetic */ l45 a;
+public abstract class c45 extends Drawable {
+    public final Rect a = new Rect();
+    public d55 b = m45.f();
+    public int c = sv7.d4;
+    public float d;
+    public float e;
+
+    public abstract void a();
+
+    public void b(Rect rect) {
+        rect.set(getBounds());
+    }
+
+    public int c() {
+        return 0;
+    }
+
+    public int d() {
+        return 0;
+    }
+
+    public abstract boolean e();
+
+    public abstract void f(int i);
+
+    public abstract void g(d55 d55Var);
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return this.c;
+    }
+
+    public final void i(float f, float f2) {
+        if (this.d == f && this.e == f2) {
+            return;
+        }
+        this.d = f;
+        this.e = f2;
+        h();
+    }
+
+    public abstract boolean j();
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        if (this.c != i) {
+            this.c = i;
+            f(i);
+        }
+    }
+
+    public abstract void updateColors();
+
+    public void h() {
+    }
 }
